@@ -5136,7 +5136,7 @@ function renderProducts() {
   // «សៀវភៅ» page: the results area shows book covers (not listings).
   if (booksPageOn()) { renderBooksGrid(); return; }
   const list = state.products.filter((item) => {
-    if (String(item.category || '').toLowerCase() === 'systems' && /\bpos\b/i.test([item.subcategory, item.detail_type, item.title].filter(Boolean).join(' '))) return false;
+    if (isRetiredPosSystemListing(item)) return false;
     
     if (item.listing_type === 'product' && state.activeCondition !== 'all') {
       const condition = String(item.condition || '').toLowerCase();
