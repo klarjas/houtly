@@ -6805,6 +6805,10 @@ function persistDetailPageRoute(context) {
 }
 
 async function openMarketplaceListing(type, id, options = {}) {
+  if (type === 'job' || type === 'real_estate') {
+    void showView('home');
+    return false;
+  }
   if (document.body.classList.contains('product-transition-lock')) return false;
   // Opened from «similar» on a detail page (the detail view is already showing).
   const fromDetailPage = Boolean($('view-product')?.classList.contains('active')) && !options.fromHistory;
@@ -6939,7 +6943,7 @@ async function openProduct(id, options = {}) {
   if (!shellReady || !isCurrent()) { clearProductDetailTransition(); return false; }
   persistDetailPageRoute(context);
   const remembered = productDetailMemory.get(productId);
-  if (remembered) {
+  if (remembered && String(remembered.product?.category || '') === 'computer_accessories') {
     state.currentProduct = { ...remembered.product };
     state.currentVendor = { ...remembered.vendor };
     state.currentVariantId = remembered.product.variants?.[0]?.id || null;
@@ -6959,6 +6963,14 @@ async function openProduct(id, options = {}) {
 
     const fetched = productResult?.data;
     if (!fetched) throw new Error('មិនមានព័ត៌មានទំនិញនេះទេ។');
+    if (String(fetched.category || '') !== 'computer_accessories') {
+      productDetailMemory.delete(productId);
+      clearProductDetailTransition();
+      state.detailHydratedKey = null;
+      state.currentProduct = null;
+      void showView('home');
+      return false;
+    }
     fetched.poster = cachedItem?.poster || fetched.poster || null;
 
     // Resolve the vendor from the fresh product response, not from a possibly stale card.
