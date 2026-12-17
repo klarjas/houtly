@@ -17,6 +17,9 @@ html[data-theme="dark"] {
   --theme-border: #2A475E;
   --theme-accent: #66C0F4;
   --theme-accent-strong: #2B74B8;
+  --theme-line: #2A475E;
+  --theme-icon: #A6B4C5;
+  --theme-price: #16A34A;
   --theme-brand-mid: #316282;
   --theme-accent-soft: rgba(102,192,244,.13);
   --theme-control: #101822;
@@ -42,8 +45,11 @@ html[data-theme="colorful"] {
   --theme-heading: #252C8E;
   --theme-muted: #62658B;
   --theme-border: #F0C7D6;
-  --theme-accent: #D93616;
-  --theme-accent-strong: #C92F16;
+  --theme-accent: #E94B91;
+  --theme-accent-strong: #D9367C;
+  --theme-line: #E9EAF2;
+  --theme-icon: #64748B;
+  --theme-price: #D93616;
   --theme-brand-mid: #252C8E;
   --theme-accent-soft: rgba(233,75,145,.12);
   --theme-control: #FFFFFF;
