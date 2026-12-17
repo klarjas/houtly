@@ -8,7 +8,7 @@
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY = '7inone:locale';
+  const STORAGE_KEY = 'houtly:locale';
   const DEFAULT_LOCALE = 'km';
   const LOCALES = Object.freeze({
     km: Object.freeze({ nativeName: 'ខ្មែរ', direction: 'ltr' }),
@@ -119,7 +119,7 @@
     currentLocale = normalized;
     try { global.localStorage.setItem(STORAGE_KEY, normalized); } catch (_) {}
     apply();
-    global.dispatchEvent(new CustomEvent('7inone:locale-change', {
+    global.dispatchEvent(new CustomEvent('houtly:locale-change', {
       detail: { locale: currentLocale }
     }));
     return currentLocale;
@@ -401,7 +401,7 @@
     if (nextLocale !== DEFAULT_LOCALE && !getCatalogStatus(nextLocale).ready) return;
     currentLocale = nextLocale;
     apply();
-    global.dispatchEvent(new CustomEvent('7inone:locale-change', {
+    global.dispatchEvent(new CustomEvent('houtly:locale-change', {
       detail: { locale: currentLocale }
     }));
   });
