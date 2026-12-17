@@ -31,30 +31,30 @@ html[data-theme="dark"] {
 }
 html[data-theme="colorful"] {
   color-scheme: light;
-  --theme-page: #F5F8FF;
+  --theme-page: #FFFAFC;
   --theme-header: #FFFFFF;
   --theme-surface: #FFFFFF;
   --theme-product-card: #FFFFFF;
-  --theme-surface-raised: #EFF6FF;
-  --theme-surface-soft: #DBEAFE;
+  --theme-surface-raised: #FFF4F7;
+  --theme-surface-soft: #FCE4ED;
   /* Stronger navy text keeps Colorful typography crisp on every light surface. */
-  --theme-text: #2C3852;
-  --theme-heading: #17213A;
-  --theme-muted: #4A5875;
-  --theme-border: #DCE6F5;
-  --theme-accent: #2563EB;
-  --theme-accent-strong: #1D4ED8;
-  --theme-brand-mid: #1E40AF;
-  --theme-accent-soft: rgba(37,99,235,.10);
+  --theme-text: #292D66;
+  --theme-heading: #252C8E;
+  --theme-muted: #62658B;
+  --theme-border: #F0C7D6;
+  --theme-accent: #D93616;
+  --theme-accent-strong: #C92F16;
+  --theme-brand-mid: #252C8E;
+  --theme-accent-soft: rgba(233,75,145,.12);
   --theme-control: #FFFFFF;
-  --theme-control-text: #26334F;
+  --theme-control-text: #292D66;
   --theme-shadow: 0 10px 28px rgba(46,56,105,.08);
   --theme-success: #15803D;
   --theme-warning: #92400E;
   --theme-danger: #B42345;
   --theme-on-photo-discount: #4e7f45; /* discount percentage in the Colorful theme */
-  --theme-product-title: #2563EB;
-  --theme-product-price: #DC2626;
+  --theme-product-title: #252C8E;
+  --theme-product-price: #D93616;
   --theme-on-accent: #FFFFFF;
 }
 
