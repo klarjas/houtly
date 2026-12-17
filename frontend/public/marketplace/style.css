@@ -17319,3 +17319,218 @@ html body #view-category.is-books-page #productGrid.books-grid.is-books .book-ca
 @media(max-width:640px){.houtly-contact-grid{grid-template-columns:1fr;gap:12px}.houtly-contact-card{padding:14px}}
 
 .home-jobs-rail[hidden],.listing-type-option[hidden],.marketplace-type-filter[hidden]{display:none}
+
+
+/* Houtly storefront refinement — approved reference and icon system.
+   Keep existing DOM hooks and product interactions; this block only refines presentation. */
+html[data-theme] body > header.hd {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--theme-header) 88%, transparent);
+  border: 0;
+  border-bottom: 1px solid var(--theme-line);
+  box-shadow: none;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+html[data-theme] body > header.hd > .shell {
+  min-height: 68px;
+  width: min(1440px, calc(100% - 40px));
+  max-width: 1440px;
+  gap: 18px;
+  padding-inline: 0;
+}
+html[data-theme] .site-brand-lockup,
+html[data-theme] .site-title { color: var(--theme-heading); }
+html[data-theme] .site-subtitle,
+html[data-theme] .delivery-location,
+html[data-theme] .delivery-location small,
+html[data-theme] .delivery-location b { color: var(--theme-muted); }
+html[data-theme] .delivery-pin { color: var(--theme-icon); }
+html[data-theme] .header-shortcuts button,
+html[data-theme] #notificationBtn,
+html[data-theme] #profileMenuBtn,
+html[data-theme] .theme-toggle,
+html[data-theme] .pwa-install-btn,
+html[data-theme] .site-language-control .lang-switch-btn {
+  color: var(--theme-icon);
+}
+html[data-theme] :is(.header-shortcuts button, #notificationBtn, #profileMenuBtn, .theme-toggle, .pwa-install-btn, .site-language-control .lang-switch-btn):hover {
+  color: var(--theme-accent);
+}
+html[data-theme] :is(.header-shortcuts button, #notificationBtn, .theme-toggle, .site-language-control .lang-switch-btn) svg,
+html[data-theme] [data-icon] svg,
+html[data-theme] #searchIcon svg,
+html[data-theme] #bellIcon svg,
+html[data-theme] #postIcon svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.85;
+}
+html[data-theme] .header-shortcuts button { gap: 5px; padding: 7px 8px; }
+html[data-theme] .header-shortcuts button span { font-size: 11px; font-weight: 500; }
+html[data-theme] #searchForm {
+  min-height: 42px;
+  border: 1px solid var(--theme-line);
+  border-radius: 999px;
+  background: var(--theme-surface);
+  box-shadow: none;
+}
+html[data-theme] #searchForm input,
+html[data-theme] #searchForm input::placeholder { color: var(--theme-text); }
+html[data-theme] #searchBtn {
+  background: transparent;
+  color: var(--theme-icon);
+  border: 0;
+  box-shadow: none;
+}
+html[data-theme] #searchBtn:hover { color: var(--theme-accent); }
+html[data-theme] .home-top-sections { width: min(1440px, calc(100% - 40px)); gap: 20px; padding-top: 22px; }
+html[data-theme] #view-home .home-hero-grid {
+  grid-template-columns: minmax(0, 1.75fr) minmax(280px, .85fr);
+  grid-template-areas: "hero side" "cats side";
+  gap: 18px;
+  align-items: stretch;
+}
+html[data-theme] #view-home .home-hero-carousel {
+  grid-area: hero;
+  height: 330px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--theme-surface-raised);
+}
+html[data-theme] #view-home .home-hero-slide > img { object-position: center; }
+html[data-theme] #view-home .home-hero-copy {
+  padding: clamp(24px, 4vw, 52px);
+  color: var(--theme-heading);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--theme-page) 90%, transparent), color-mix(in srgb, var(--theme-page) 48%, transparent) 62%, transparent);
+}
+html[data-theme] #view-home .home-hero-copy > span { color: var(--theme-accent); letter-spacing: .1em; }
+html[data-theme] #view-home .home-hero-copy h1,
+html[data-theme] #view-home .home-hero-copy h2 { max-width: 620px; color: var(--theme-heading); font-weight: 650; line-height: 1.2; }
+html[data-theme] #view-home .home-hero-copy p { max-width: 480px; color: var(--theme-muted); font-size: 14px; }
+html[data-theme] #view-home .home-highlights {
+  grid-area: side;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+html[data-theme] #view-home .home-hl-block {
+  justify-content: center;
+  padding: 18px;
+  border: 1px solid var(--theme-line);
+  border-radius: 18px;
+  background: var(--theme-surface);
+}
+html[data-theme] #view-home .home-hl-head h2 { font-weight: 600; }
+html[data-theme] #view-home .home-categories-card {
+  grid-area: cats;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+html[data-theme] #view-home .home-categories-card h2 {
+  padding: 0 0 12px;
+  color: var(--theme-heading);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+html[data-theme] #view-home .home-categories-grid {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding: 2px 1px 8px;
+  scrollbar-width: none;
+}
+html[data-theme] #view-home .home-category-cell {
+  min-width: 132px;
+  min-height: 42px;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 9px;
+  padding: 6px 12px;
+  border: 1px solid var(--theme-line);
+  border-radius: 999px;
+  background: var(--theme-surface);
+  color: var(--theme-text);
+}
+html[data-theme] #view-home .home-category-cell:hover { color: var(--theme-accent); }
+html[data-theme] #view-home .home-category-image {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+html[data-theme] #view-home .home-category-cell span { font-size: 11px; font-weight: 500; }
+html[data-theme] #view-home .home-layout-shell { width: min(1440px, calc(100% - 40px)); }
+html[data-theme] #view-home #productGrid,
+html[data-theme] #view-category #productGrid { gap: 24px 18px; }
+html[data-theme] .cd,
+html[data-theme] #view-category #productGrid .cd {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+html[data-theme] .cd .im {
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  background: var(--theme-surface-raised);
+}
+html[data-theme] .cd .im .cd-image-wrap img { border-radius: 18px; }
+html[data-theme] .cd .hv.heart {
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--theme-surface) 76%, transparent);
+  color: var(--theme-icon);
+  backdrop-filter: blur(12px);
+}
+html[data-theme] .cd .hv.heart:hover,
+html[data-theme] .cd .hv.heart.saved { color: var(--theme-accent); }
+html[data-theme] .cd .cb { padding: 11px 2px 0; }
+html[data-theme] .cd .cb h3 { color: var(--theme-heading); font-size: 14px; font-weight: 550; }
+html[data-theme] .cd .pr,
+html[data-theme] #view-category #productGrid .cd .pr { color: var(--theme-price); font-size: 16px; font-weight: 650; }
+html[data-theme] :is(button, a, [role="button"]) svg {
+  stroke-width: 1.85;
+}
+html[data-theme] button:focus-visible,
+html[data-theme] a:focus-visible,
+html[data-theme] input:focus-visible,
+html[data-theme] select:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 3px;
+}
+@media (max-width: 1023px) {
+  html[data-theme] #view-home .home-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "hero" "side" "cats";
+  }
+  html[data-theme] #view-home .home-hero-carousel { height: clamp(230px, 42vw, 320px); }
+  html[data-theme] #view-home .home-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
+  html[data-theme] #view-home .home-hl-block { padding: 12px; }
+}
+@media (max-width: 640px) {
+  html[data-theme] body > header.hd > .shell { width: calc(100% - 24px); min-height: 58px; gap: 8px; }
+  html[data-theme] .home-top-sections,
+  html[data-theme] #view-home .home-layout-shell { width: calc(100% - 24px); }
+  html[data-theme] #view-home .home-hero-carousel { height: 230px; border-radius: 16px; }
+  html[data-theme] #view-home .home-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  html[data-theme] #view-home .home-hl-block { min-width: 0; padding: 10px; }
+  html[data-theme] #view-home .home-category-cell { min-width: 118px; }
+  html[data-theme] #view-home #productGrid,
+  html[data-theme] #view-category #productGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; }
+  html[data-theme] .cd .cb h3 { font-size: 12px; }
+  html[data-theme] .header-shortcuts { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .cd,
+  html[data-theme] .cd .im .cd-image-wrap img { transition: none; }
+}
