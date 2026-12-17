@@ -4979,7 +4979,7 @@ function renderCategoryTypeTree(root) {
   const types = sub && sub !== 'all' ? subcategoryTypes(state.activeCategory, sub) : [];
   const anchor = [...root.querySelectorAll('[data-category-sub]')].find(el => el.dataset.categorySub === sub);
   if (!types.length || !anchor) return;
-  const inSub = state.products.filter(item => item.listing_type === 'product' && item.category === state.activeCategory && inferMarketplaceSubcategory(item) === sub);
+  const inSub = state.products.filter(item => !isRetiredPosSystemListing(item) && item.listing_type === 'product' && item.category === state.activeCategory && inferMarketplaceSubcategory(item) === sub);
   const counts = new Map();
   inSub.forEach(item => { const t = productTypeOf(item, sub); if (t) counts.set(t, (counts.get(t) || 0) + 1); });
   // Products without a type go in "ផ្សេងៗ" so the numbers always add up to the sub-category total.
@@ -4998,12 +4998,16 @@ function renderCategoryTypeTree(root) {
   anchor.after(tree);
 }
 
+function isRetiredPosSystemListing(item) {
+  return String(item?.category || '').toLowerCase() === 'systems' && /\\bpos\\b/i.test([item?.subcategory, item?.detail_type, item?.title].filter(Boolean).join(' '));
+}
 function listingCategoryKey(item) { return item?.listing_type === 'real_estate' ? 'property' : String(item?.category || ''); }
 function updateMarketplaceSubcategoryCounts() {
   const counts = new Map();
   // Count every listing in the category. Properties are real_estate rows whose own "category" is the
   // property type (house_sale…), so they count under "property" by real_estate_type.
   state.products.forEach(item => {
+    if (isRetiredPosSystemListing(item)) return;
     const key = listingCategoryKey(item);
     const inferred = item.listing_type === 'real_estate' ? String(item.real_estate_type || item.category || '') : inferMarketplaceSubcategory(item);
     if (inferred) counts.set(key + '::' + inferred, (counts.get(key + '::' + inferred) || 0) + 1);
@@ -5013,13 +5017,13 @@ function updateMarketplaceSubcategoryCounts() {
   renderCategoryTypeTree(chipRoot);
   if (chipRoot) {
     chipRoot.querySelector('[data-category-unsorted]')?.remove();
-    const unsorted = state.products.filter(item => item.listing_type === 'product' && item.category === state.activeCategory && !inferMarketplaceSubcategory(item)).length;
+    const unsorted = state.products.filter(item => !isRetiredPosSystemListing(item) && item.listing_type === 'product' && item.category === state.activeCategory && !inferMarketplaceSubcategory(item)).length;
     if (unsorted) {
       const last = [...chipRoot.querySelectorAll('[data-category-sub]')].pop();
       last?.insertAdjacentHTML('afterend', '<button type="button" class="store-filter-link category-sub-link' + (state.categoryUnsortedOnly ? ' active' : '') + '" data-category-unsorted aria-pressed="' + Boolean(state.categoryUnsortedOnly) + '"><span>ផ្សេងៗ</span><small class="chip-count">' + unsorted + '</small></button>');
     }
     chipRoot.querySelectorAll('[data-category-sub]').forEach(link => { if (state.categoryUnsortedOnly) link.classList.remove('active'); });
-    const inCategory = state.products.filter(item => listingCategoryKey(item) === state.activeCategory).length;
+    const inCategory = state.products.filter(item => !isRetiredPosSystemListing(item) && listingCategoryKey(item) === state.activeCategory).length;
     chipRoot.querySelectorAll('[data-chip-count]').forEach(badge => {
       const value = badge.dataset.chipCount;
       const count = value === 'all' ? inCategory : (counts.get(state.activeCategory + '::' + value) || 0);
@@ -5059,11 +5063,11 @@ function renderMarketplaceSubcategoryFilters() {
   }
   const populated = options.map(item => ({
     ...item,
-    count: state.products.filter(product => product.listing_type === 'product' && product.category === state.activeCategory && inferMarketplaceSubcategory(product) === item.value).length
+    count: state.products.filter(product => !isRetiredPosSystemListing(product) && product.listing_type === 'product' && product.category === state.activeCategory && inferMarketplaceSubcategory(product) === item.value).length
   })).filter(item => item.count > 0);
   root.hidden = false;
   root.innerHTML = '<span class="marketplace-subcategory-label">ផ្នែករង</span>' +
-    [{value:'all',label:'ទាំងអស់',count:state.products.filter(product => product.listing_type === 'product' && product.category === state.activeCategory).length}, ...populated].map(item =>
+    [{value:'all',label:'ទាំងអស់',count:state.products.filter(product => !isRetiredPosSystemListing(product) && product.listing_type === 'product' && product.category === state.activeCategory).length}, ...populated].map(item =>
       '<button type="button" class="store-filter-link' + (state.activeSubcategory === item.value ? ' active' : '') + '" data-marketplace-subcategory="' + esc(item.value) + '">' + esc(item.label) + ' <span class="category-subcategory-count">' + Number(item.count || 0).toLocaleString('km-KH') + '</span></button>'
     ).join('');
 }
@@ -5077,7 +5081,7 @@ function renderCategoryActiveFilters(resultCount) {
   if (description && inCategory) {
     const base = description.dataset.base || '';
     // Header shows the size of the whole category; the toolbar shows the filtered result count.
-    const categoryTotal = state.products.filter(item => item.category === state.activeCategory || (state.activeCategory === 'property' && item.listing_type === 'real_estate')).length;
+    const categoryTotal = state.products.filter(item => !isRetiredPosSystemListing(item) && (item.category === state.activeCategory || (state.activeCategory === 'property' && item.listing_type === 'real_estate'))).length;
     const countText = categoryTotal.toLocaleString('km-KH') + (state.activeCategory === 'property' ? ' ប្រកាស' : ' ផលិតផល');
     description.textContent = base ? base + ' · ' + countText : countText;
   }
