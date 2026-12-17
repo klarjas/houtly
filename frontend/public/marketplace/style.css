@@ -17323,9 +17323,6 @@ html body #view-category.is-books-page #productGrid.books-grid.is-books .book-ca
 
 /* Houtly storefront refinement — approved reference and icon system.
    Keep existing DOM hooks and product interactions; this block only refines presentation. */
-html[data-theme] {
-  --theme-line: var(--theme-line, var(--theme-border));
-}
 html[data-theme] body > header.hd {
   position: sticky;
   top: 0;
