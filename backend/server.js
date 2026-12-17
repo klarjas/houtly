@@ -215,8 +215,18 @@ async function vendorFor(userId) {
   return supabase.from('vendors').select('*').eq('user_id', userId).maybeSingle();
 }
 async function isAdmin(userId) {
-  const { data } = await supabase.from('profiles').select('role').eq('id', userId).maybeSingle();
-  return data?.role === 'admin';
+  const { data: roleRow, error: roleError } = await supabase.from('user_roles')
+    .select('role').eq('user_id', userId).maybeSingle();
+  if (!roleError && roleRow) return roleRow.role === 'admin';
+  if (roleError && !['42P01', 'PGRST205'].includes(roleError.code)) {
+    console.error('Admin role lookup failed:', roleError.message);
+    return false;
+  }
+  // Keep existing profile-based Admin accounts working if the allowlist table is not installed
+  // yet or this account has not been added to it.
+  const { data: profile, error: profileError } = await supabase.from('profiles')
+    .select('role').eq('id', userId).maybeSingle();
+  return !profileError && profile?.role === 'admin';
 }
 async function requireAdmin(req, res, nextMiddleware) {
   if (!await isAdmin(req.user.id)) return fail(res, 403, 'Admin only');
@@ -983,7 +993,7 @@ app.post('/api/user/presence', authenticate, (req, res) => {
 });
 setInterval(pruneUserPresence, 30_000).unref?.();
 
-app.get('/health', (_req, res) => res.json({ status: 'ok', service: '7inOne', database: Boolean(supabase) }));
+app.get('/health', (_req, res) => res.json({ status: 'ok', service: 'Houtly', database: Boolean(supabase) }));
 
 // Admin-only Telegram diagnostics. Never returns bot tokens or webhook secrets.
 app.get('/api/admin/telegram/diagnostics', authenticate, requireAdmin, async (_req, res) => {
@@ -3382,13 +3392,14 @@ app.post('/api/me/telegram/change-password', authenticate, telegramOtpLimiter, a
 
 // Profile and vendor onboarding.
 app.get('/api/me', authenticate, async (req, res) => {
-  const [{ data: profile }, { data: vendor }] = await Promise.all([
+  const [{ data: profile }, { data: vendor }, admin] = await Promise.all([
     supabase.from('profiles').select('*').eq('id', req.user.id).maybeSingle(),
-    vendorFor(req.user.id)
+    vendorFor(req.user.id),
+    isAdmin(req.user.id)
   ]);
-  const normalized = profile ? { ...withoutStorageFields(profile), avatar_url: normalizeMediaUrl(profile.avatar_url) || mediaProxyUrl(profile.avatar_file_id) || publicMediaUrl(profile.avatar_path), cover_url: normalizeMediaUrl(profile.cover_url) || mediaProxyUrl(profile.cover_file_id) || publicMediaUrl(profile.cover_path) } : null;
+  const normalized = profile ? { ...withoutStorageFields(profile), role: admin ? 'admin' : profile.role, avatar_url: normalizeMediaUrl(profile.avatar_url) || mediaProxyUrl(profile.avatar_file_id) || publicMediaUrl(profile.avatar_path), cover_url: normalizeMediaUrl(profile.cover_url) || mediaProxyUrl(profile.cover_file_id) || publicMediaUrl(profile.cover_path) } : null;
   const safeVendor = vendor ? { ...publicVendor(vendor), verification_docs: verificationDocsStatus(vendor) } : null;
-  res.json({ data: { user: { id: req.user.id, email: req.user.email, phone: req.user.phone || null }, profile: normalized, vendor: safeVendor, isAdmin: profile?.role === 'admin' } });
+  res.json({ data: { user: { id: req.user.id, email: req.user.email, phone: req.user.phone || null }, profile: normalized, vendor: safeVendor, isAdmin: admin } });
 });
 app.patch('/api/me', authenticate, async (req, res) => {
   const patch = {};
