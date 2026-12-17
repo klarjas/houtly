@@ -11,7 +11,7 @@
   <script>
     (function () {
       try {
-        var savedTheme = localStorage.getItem('7inone.theme');
+        var savedTheme = localStorage.getItem('houtly.theme');
         var hasSavedTheme = savedTheme === 'dark' || savedTheme === 'colorful';
         var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.dataset.theme = hasSavedTheme ? savedTheme : (prefersDark ? 'dark' : 'colorful');
@@ -24,16 +24,16 @@
     })();
   </script>
 
-  <title>7inOne — ផ្សារទិញលក់អនឡាញនៅកម្ពុជា</title>
-  <meta name="description" content="7inOne — ផ្សារទិញលក់ពិតប្រាកដនៅកម្ពុជា ដំណើរការដោយគណនី និងទិន្នន័យ Supabase។" />
-  <link rel="icon" data-site-favicon type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B74B8'/%3E%3Ctext x='32' y='47' font-family='Arial,sans-serif' font-size='44' font-weight='700' text-anchor='middle' fill='%23fff'%3E7%3C/text%3E%3C/svg%3E" data-site-favicon="true" />
+  <title>Houtly — ទិញគ្រឿង Accessories តាមអនឡាញ</title>
+  <meta name="description" content="Houtly — ទិញគ្រឿង Accessories និងផលិតផលផ្សេងៗតាមអនឡាញជាមួយ Houtly។" />
+  <link rel="icon" data-site-favicon type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F766E'/%3E%3Ctext x='32' y='46' font-family='Arial,sans-serif' font-size='42' font-weight='700' text-anchor='middle' fill='%23fff'%3EH%3C/text%3E%3C/svg%3E" data-site-favicon="true" />
   <script>
     // Paint cached public branding before the first frame; preload the splash artwork to avoid a late image swap.
     (function () {
       try {
-        var b = JSON.parse(localStorage.getItem('7inone:brand') || 'null');
+        var b = JSON.parse(localStorage.getItem('houtly:brand') || 'null');
         if (!b) return;
-        window.__7inoneCachedBrand = b;
+        window.__houtlyCachedBrand = b;
         if (b.favicon) { var l = document.querySelector('link[data-site-favicon]'); l.removeAttribute('type'); l.href = b.favicon; }
         if (b.title) document.title = b.title + (b.subtitle ? ' · ' + b.subtitle : '');
         if (b.splashScreenUrl) {
@@ -185,19 +185,19 @@
       var storeId = hashView === 'store' ? decodeRouteId(parts.slice(1).join('/')) : '';
 
       try {
-        fromStorage = sessionStorage.getItem('ecomstore.activeView') || '';
+        fromStorage = sessionStorage.getItem('houtly.activeView') || '';
         if (!listingType && !productId && (hashView === 'product' || fromStorage === 'product')) {
-          var storedListingType = sessionStorage.getItem('ecomstore.currentListingType') || '';
-          var storedListingId = sessionStorage.getItem('ecomstore.currentListingId') || '';
+          var storedListingType = sessionStorage.getItem('houtly.currentListingType') || '';
+          var storedListingId = sessionStorage.getItem('houtly.currentListingId') || '';
           if (['job', 'real_estate'].includes(storedListingType) && storedListingId) {
             listingType = storedListingType;
             listingId = storedListingId;
           } else {
-            productId = sessionStorage.getItem('ecomstore.currentProductId') || '';
+            productId = sessionStorage.getItem('houtly.currentProductId') || '';
           }
         }
         if (!storeId && (hashView === 'store' || fromStorage === 'store')) {
-          storeId = sessionStorage.getItem('ecomstore.currentStoreId') || '';
+          storeId = sessionStorage.getItem('houtly.currentStoreId') || '';
         }
       } catch (e) {}
 
@@ -216,7 +216,7 @@
       document.documentElement.dataset.refreshCategory = categoryId;
       document.documentElement.classList.add('route-restoring');
       // Fail open if the application bundle is delayed or fails to initialize.
-      window.__7inoneRouteRestoreSafetyTimer = window.setTimeout(function () {
+      window.__houtlyRouteRestoreSafetyTimer = window.setTimeout(function () {
         document.documentElement.classList.remove('route-restoring');
         if (document.body) document.body.classList.add('maintenance-ready');
       }, 8000);
@@ -267,13 +267,13 @@
   <div id="appSplashScreen" aria-hidden="true">
     <div class="splash-content">
       <div id="appSplashLogo" class="splash-brand-mark">P</div>
-      <div id="appSplashTitle" class="splash-title">Phsar</div>
+      <div id="appSplashTitle" class="splash-title">Houtly</div>
       <div id="appSplashSubtitle" class="splash-subtitle">ផ្សារទិញលក់កម្ពុជា</div>
     </div>
   </div>
   <script>
     (function () {
-      var b = window.__7inoneCachedBrand || {};
+      var b = window.__houtlyCachedBrand || {};
       var screen = document.getElementById('appSplashScreen');
       var logo = document.getElementById('appSplashLogo');
       var title = document.getElementById('appSplashTitle');
@@ -284,7 +284,7 @@
       if (b.splashTextColor && b.splashTextColor.toLowerCase() !== '#ffffff') screen.style.color = b.splashTextColor;
       else if (hasCustomSplashBackground) screen.style.color = '#FFFFFF';
       if (b.splashScreenUrl) screen.style.backgroundImage = 'linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)),url("' + safeUrl(b.splashScreenUrl) + '")';
-      if (title) title.textContent = b.splashTitle || b.title || 'Phsar';
+      if (title) title.textContent = b.splashTitle || b.title || 'Houtly';
       if (subtitle) subtitle.textContent = b.splashSubtitle || b.subtitle || '';
       if (logo) {
         if (b.logo) { var img = document.createElement('img'); img.src = b.logo; img.alt = ''; logo.replaceChildren(img); }
@@ -299,12 +299,12 @@
        ======================================================================== -->
   <header class="hd glass sticky top-0 z-50">
     <div class="shell flex flex-wrap items-center gap-3">
-      <button class="site-brand-lockup flex shrink-0 items-center gap-3 text-left" data-view="home" aria-label="ទំព័រដើម 7inOne">
+      <button class="site-brand-lockup flex shrink-0 items-center gap-3 text-left" data-view="home" aria-label="ទំព័រដើម Houtly">
         <span class="site-logo-mark grid place-items-center" id="siteLogoMark">
           <span id="logoIcon"></span>
         </span>
         <span class="min-w-0 leading-tight">
-          <b class="site-title block truncate" id="siteTitle">7inOne</b>
+          <b class="site-title block truncate" id="siteTitle">Houtly</b>
           <small class="site-subtitle block truncate" id="siteSubtitle">ផ្សារទិញលក់កម្ពុជា</small>
         </span>
       </button>
@@ -312,7 +312,7 @@
         // Same for the header logo and name: paint the saved brand first.
         (function () {
           try {
-            var b = JSON.parse(localStorage.getItem('7inone:brand') || 'null');
+            var b = JSON.parse(localStorage.getItem('houtly:brand') || 'null');
             if (!b) return;
             if (b.title) document.getElementById('siteTitle').textContent = b.title;
             if (b.subtitle) document.getElementById('siteSubtitle').textContent = b.subtitle;
@@ -410,7 +410,7 @@
           <div class="dropdown absolute right-0 top-[calc(100%+10px)] z-[70] w-56 bg-white p-2" id="profileMenu">
             <div class="border-b border-slate-100 px-3 py-3">
               <b class="text-sm" id="menuUserName" data-i18n="សួស្តី!">សួស្តី!</b>
-              <p class="text-[10px] text-slate-400" id="menuUserStatus" data-i18n="សូមស្វាគមន៍មកកាន់ 7inOne">សូមស្វាគមន៍មកកាន់ 7inOne</p>
+              <p class="text-[10px] text-slate-400" id="menuUserStatus" data-i18n="សូមស្វាគមន៍មកកាន់ Houtly">សូមស្វាគមន៍មកកាន់ Houtly</p>
             </div>
             <button class="menu-action" data-action="profile"><span id="menuUserIcon"></span><span data-i18n="គណនីរបស់ខ្ញុំ">គណនីរបស់ខ្ញុំ</span></button>
             <button class="menu-action" data-action="seller-dashboard"><span id="menuStoreIcon"></span><span data-i18n="គ្រប់គ្រងហាង">គ្រប់គ្រងហាង</span></button>
@@ -434,9 +434,9 @@
       <section class="home-top-sections shell" aria-label="Marketplace highlights" data-i18n-attr="aria-label:Marketplace highlights">
         <section class="home-hero-grid" aria-label="Featured banners" data-i18n-attr="aria-label:Featured banners">
           <div class="home-hero-carousel" id="homeTopCarousel">
-            <div class="home-hero-slide is-active"><img src="./banner-placeholder-1.svg" alt="Featured promotion placeholder" data-i18n-attr="alt:Featured promotion placeholder"><div class="home-hero-copy"><span data-i18n="7INONE MARKETPLACE">7INONE MARKETPLACE</span><h1 data-i18n="Discover something you’ll love.">Discover something you’ll love.</h1><p data-i18n="Explore trusted shops and great finds.">Explore trusted shops and great finds.</p></div></div>
+            <div class="home-hero-slide is-active"><img src="./banner-placeholder-1.svg" alt="Featured promotion placeholder" data-i18n-attr="alt:Featured promotion placeholder"><div class="home-hero-copy"><span data-i18n="HOUTLY MARKETPLACE">HOUTLY MARKETPLACE</span><h1 data-i18n="Discover something you’ll love.">Discover something you’ll love.</h1><p data-i18n="Explore trusted shops and great finds.">Explore trusted shops and great finds.</p></div></div>
             <div class="home-hero-slide"><img alt=""><div class="home-hero-copy"><span data-i18n="NEW ARRIVALS">NEW ARRIVALS</span><h2 data-i18n="Find your next favorite thing.">Find your next favorite thing.</h2><p data-i18n="Browse new products from local sellers.">Browse new products from local sellers.</p></div></div>
-            <div class="home-hero-slide"><img alt=""><div class="home-hero-copy"><span data-i18n="7INONE PICKS">7INONE PICKS</span><h2 data-i18n="Good finds. One marketplace.">Good finds. One marketplace.</h2><p data-i18n="Shop across categories in one place.">Shop across categories in one place.</p></div></div>
+            <div class="home-hero-slide"><img alt=""><div class="home-hero-copy"><span data-i18n="HOUTLY PICKS">HOUTLY PICKS</span><h2 data-i18n="Good finds. One marketplace.">Good finds. One marketplace.</h2><p data-i18n="Shop across categories in one place.">Shop across categories in one place.</p></div></div>
             <div class="home-hero-admin"><button type="button" data-hero-image-edit aria-label="ប្តូររូប banner" title="ប្តូររូប banner"><span data-icon="camera" data-icon-size="14"></span><span>ប្តូររូប</span></button><button type="button" data-hero-image-remove aria-label="ដករូបចេញ" title="ដករូបចេញ"><span data-icon="x" data-icon-size="14"></span></button></div>
             <div class="home-hero-dots"><button type="button" data-hero-go="0" class="is-active" aria-label="Banner 1" data-i18n-attr="aria-label:Banner 1"></button><button type="button" data-hero-go="1" aria-label="Banner 2" data-i18n-attr="aria-label:Banner 2"></button><button type="button" data-hero-go="2" aria-label="Banner 3" data-i18n-attr="aria-label:Banner 3"></button></div>
           </div>
@@ -591,13 +591,13 @@
         </div>
 
         <!-- Jobs panel replaces the homepage Community Photo Feed UI. -->
-        <aside class="home-promo-rail home-jobs-rail" id="homeJobsRail" aria-label="ការងារ 7inOne">
+        <aside class="home-promo-rail home-jobs-rail" id="homeJobsRail" aria-label="ការងារ Houtly">
           <div class="home-promo-slot horizontal" data-promo-slot="top" hidden></div>
           <div class="home-promo-slot horizontal" data-promo-slot="middle" hidden></div>
           <section class="jobs-panel" aria-label="បញ្ជីការងារ">
             <div class="jobs-panel-heading">
               <div>
-                <span class="jobs-panel-kicker">7INONE CAREERS</span>
+                <span class="jobs-panel-kicker">HOUTLY CAREERS</span>
                 <h2>ការងារ</h2>
                 <p>ស្វែងរកឱកាសការងារនៅកម្ពុជា</p>
               </div>
@@ -694,7 +694,7 @@
               </div>
               <div class="acc2-who-text">
                 <h2 id="profileHeadingName">គណនីអ្នកប្រើប្រាស់</h2>
-                <p id="profileHeadingMeta">សមាជិក 7inOne</p>
+                <p id="profileHeadingMeta">សមាជិក Houtly</p>
                 <div class="acc-badges" id="profileSellerBadge"></div>
                 <button type="button" class="acc2-edit" id="profileEditBtn" data-open-profile-modal="profileInfoModal"><span data-icon="pencil" data-icon-size="14"></span><span id="profileEditLabel">កែប្រវត្តិរូប</span></button>
               </div>
@@ -709,7 +709,7 @@
               <button type="button" class="acc2-sc" data-profile-tab="addresses"><span data-icon="pin" data-icon-size="26"></span><span>អាសយដ្ឋាន</span></button>
               <button type="button" class="acc2-sc" data-action="open-chat"><span data-icon="chat" data-icon-size="26"></span><span>សារ</span><b class="acc2-badge" id="accChatBadge" hidden></b></button>
             </div>
-            <button type="button" class="acc2-strip" id="profileApplyTop"><span data-icon="store" data-icon-size="20"></span><span class="acc2-strip-text" id="profileApplyLabel">បើកហាងលក់នៅ 7inOne</span><span data-icon="chevronRight" data-icon-size="16"></span></button>
+            <button type="button" class="acc2-strip" id="profileApplyTop"><span data-icon="store" data-icon-size="20"></span><span class="acc2-strip-text" id="profileApplyLabel">បើកហាងលក់នៅ Houtly</span><span data-icon="chevronRight" data-icon-size="16"></span></button>
           </section>
 
           <div class="acc2-cols">
@@ -803,7 +803,7 @@
                 <div class="flex items-center justify-between gap-2">
                   <div>
                     <b class="text-[11px]" id="telegramLoginLinkStatus">Telegram Login មិនទាន់ភ្ជាប់</b>
-                    <p class="mt-1 text-[9px] text-slate-500" id="telegramLoginLinkHint">ភ្ជាប់ Telegram ID ដើម្បីចូលគណនី 7inOne នៅពេលក្រោយ។</p>
+                    <p class="mt-1 text-[9px] text-slate-500" id="telegramLoginLinkHint">ភ្ជាប់ Telegram ID ដើម្បីចូលគណនី Houtly នៅពេលក្រោយ។</p>
                   </div>
                   <span class="rounded-full bg-white px-2.5 py-1 text-[9px] font-bold theme-accent-text">LOGIN</span>
                 </div>
@@ -1201,7 +1201,7 @@
                       <section class="rounded-2xl bg-slate-50 p-4">
                         <div class="mb-4 flex items-center gap-4 rounded-2xl bg-white p-4">
                           <div class="brand-logo-preview" id="brandLogoPreview"><span>7</span></div>
-                          <div><b class="block text-sm" id="brandPreviewTitle">7inOne</b><small class="text-[10px] text-slate-500" id="brandPreviewSubtitle">ផ្សារទិញលក់កម្ពុជា</small></div>
+                          <div><b class="block text-sm" id="brandPreviewTitle">Houtly</b><small class="text-[10px] text-slate-500" id="brandPreviewSubtitle">ផ្សារទិញលក់កម្ពុជា</small></div>
                         </div>
                         <label class="mb-3 block"><span class="label">Header Logo</span><input id="brandingLogoUpload" class="field bg-white" type="file" accept="image/jpeg,image/png,image/webp" /></label>
                         <div class="mb-3 flex items-center gap-4 rounded-2xl bg-white p-3">
@@ -1209,11 +1209,11 @@
                           <div><b class="block text-xs">Browser Favicon</b></div>
                         </div>
                         <label class="mb-3 block"><span class="label">Browser Favicon</span><input id="brandingFaviconUpload" class="field bg-white" type="file" accept="image/jpeg,image/png,image/webp" /></label>
-                        <label class="mb-3 block"><span class="label">ឈ្មោះ Brand</span><input id="brandTitleInput" class="field bg-white" maxlength="80" value="7inOne" /></label>
+                        <label class="mb-3 block"><span class="label">ឈ្មោះ Brand</span><input id="brandTitleInput" class="field bg-white" maxlength="80" value="Houtly" /></label>
                         <label class="block"><span class="label">អក្សរតូចក្រោមរូបសញ្ញា</span><input id="brandSubtitleInput" class="field bg-white" maxlength="120" value="ផ្សារទិញលក់កម្ពុជា" /></label>
                         <div class="mt-5 border-t border-slate-200 pt-4">
                           <h3 class="mb-3 text-sm font-bold">PWA App Name &amp; Icon</h3>
-                          <label class="mb-3 block"><span class="label">ឈ្មោះខ្លីក្រោម App Icon (Short Name)</span><input id="pwaShortNameInput" class="field bg-white" maxlength="24" placeholder="Phsar" /></label>
+                          <label class="mb-3 block"><span class="label">ឈ្មោះខ្លីក្រោម App Icon (Short Name)</span><input id="pwaShortNameInput" class="field bg-white" maxlength="24" placeholder="Houtly" /></label>
                           <p class="text-[10px] leading-5 text-slate-500">App Icon ប្រើ Browser Favicon ខាងលើ។ ឈ្មោះ និង Icon ថ្មីនឹងអនុវត្តលើការដំឡើង App ថ្មី/ពេល Chrome ធ្វើបច្ចុប្បន្នភាព Manifest។</p>
                         </div>
                       </section>
@@ -1221,11 +1221,11 @@
                         <h3 class="mb-3 text-sm font-bold">Splash Screen (រូបពេញពេលបើក App)</h3>
                         <div id="splashAdminPreview" class="mb-4 flex min-h-[230px] flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl p-5 text-center" style="background:#171A21;color:#FFFFFF">
                           <div id="splashAdminPreviewLogo" class="grid h-16 w-16 place-items-center rounded-2xl bg-slate-700 text-2xl font-bold">P</div>
-                          <b id="splashAdminPreviewTitle">Phsar</b>
+                          <b id="splashAdminPreviewTitle">Houtly</b>
                           <span id="splashAdminPreviewSubtitle" class="text-xs opacity-80">ផ្សារទិញលក់កម្ពុជា</span>
                         </div>
                         <label class="mb-3 block"><span class="label">រូប Splash Screen (JPG / PNG / WEBP · អតិបរមា 20MB)</span><input id="brandingSplashUpload" class="field bg-white" type="file" accept="image/jpeg,image/png,image/webp" /></label>
-                        <label class="mb-3 block"><span class="label">ចំណងជើង Splash Screen</span><input id="splashTitleInput" class="field bg-white" maxlength="80" placeholder="Phsar" /></label>
+                        <label class="mb-3 block"><span class="label">ចំណងជើង Splash Screen</span><input id="splashTitleInput" class="field bg-white" maxlength="80" placeholder="Houtly" /></label>
                         <label class="mb-3 block"><span class="label">អត្ថបទក្រោមចំណងជើង</span><input id="splashSubtitleInput" class="field bg-white" maxlength="160" placeholder="ផ្សារទិញលក់កម្ពុជា" /></label>
                         <div class="grid grid-cols-2 gap-3">
                           <label class="block"><span class="label">ពណ៌ផ្ទៃ Splash</span><input id="splashBackgroundColorInput" class="field h-11 bg-white" type="color" value="#171A21" /></label>
@@ -1325,7 +1325,7 @@
               <label class="admin-watermark-enabled"><input id="imageWatermarkEnabled" type="checkbox" checked /> បើក Watermark</label>
               <div class="admin-watermark-settings-grid">
                 <div class="grid grid-cols-2 gap-3">
-                  <label class="col-span-2 block"><span class="label">អក្សរ Watermark</span><input class="field" id="imageWatermarkText" maxlength="80" value="Phsar" /></label>
+                  <label class="col-span-2 block"><span class="label">អក្សរ Watermark</span><input class="field" id="imageWatermarkText" maxlength="80" value="Houtly" /></label>
                   <label class="block"><span class="label">ទំហំអក្សរ (គោល 1440px)</span><input class="field" id="imageWatermarkFontSize" type="number" min="8" max="96" value="72" /></label>
                   <label class="block"><span class="label">ពណ៌</span><input class="field h-11 p-1" id="imageWatermarkColor" type="color" value="#e5e7eb" /></label>
                   <label class="col-span-2 block"><span class="label">កម្រិតស្រាល (Opacity)</span><input class="w-full" id="imageWatermarkOpacity" type="range" min="3" max="50" value="22" /><small class="text-[10px] text-slate-500" id="imageWatermarkOpacityValue">12%</small></label>
@@ -1334,7 +1334,7 @@
                 <div><span class="label">Preview · អូស Watermark</span>
                   <div id="imageWatermarkPreview" class="relative mt-2 aspect-square w-full overflow-hidden rounded-xl border border-[var(--theme-border)]">
                     <img id="imageWatermarkPreviewImage" class="absolute inset-0 h-full w-full object-cover" alt="" aria-hidden="true" />
-                    <span id="imageWatermarkPreviewText" class="absolute cursor-move select-none whitespace-nowrap" style="left:50%;top:50%;transform:translate(-50%,-50%);touch-action:none;color:#fff;opacity:.12;font-size:12px;text-shadow:none" role="slider" aria-label="ទីតាំង Watermark" tabindex="0">Phsar</span>
+                    <span id="imageWatermarkPreviewText" class="absolute cursor-move select-none whitespace-nowrap" style="left:50%;top:50%;transform:translate(-50%,-50%);touch-action:none;color:#fff;opacity:.12;font-size:12px;text-shadow:none" role="slider" aria-label="ទីតាំង Watermark" tabindex="0">Houtly</span>
                   </div><p class="mt-2 text-[10px] text-slate-500" id="imageWatermarkPosition">X: 50% · Y: 50%</p>
                 </div>
               </div>
@@ -1360,11 +1360,11 @@
       <div class="flex items-center gap-2.5">
         <span class="brand-gradient grid h-8 w-8 place-items-center rounded-xl text-[11px] font-bold text-white" id="footerLogoMark">7</span>
         <div>
-          <b class="block text-[12px]" id="footerSiteTitle">7inOne</b>
+          <b class="block text-[12px]" id="footerSiteTitle">Houtly</b>
           <p class="text-[9.5px] text-slate-400" id="footerSiteSubtitle">ផ្សារទិញលក់កម្ពុជា</p>
         </div>
       </div>
-      <p class="text-[10px] text-slate-400">© <span id="year"></span> 7inOne · ទីផ្សារទិញលក់អនឡាញទំនុកចិត្តខ្ពស់នៅកម្ពុជា</p>
+      <p class="text-[10px] text-slate-400">© <span id="year"></span> Houtly · ទីផ្សារទិញលក់អនឡាញទំនុកចិត្តខ្ពស់នៅកម្ពុជា</p>
       <div class="flex gap-4 text-[11px] font-semibold text-slate-500">
         <button data-view="home">ទំព័រដើម</button>
         <button data-view="profile">គណនី</button>
@@ -1397,7 +1397,7 @@
     <section class="modal-box auth-box max-w-[400px] p-6 sm:p-7">
       <div class="auth-head">
         <div>
-          <h2 id="authTitle">សូមស្វាគមន៍មកកាន់ 7inOne</h2>
+          <h2 id="authTitle">សូមស្វាគមន៍មកកាន់ Houtly</h2>
           <p class="auth-sub">ទិញ លក់ និងរកការងារ ក្នុងកន្លែងតែមួយ</p>
         </div>
         <button class="close-btn" data-close="authModal" aria-label="បិទ" title="បិទ"></button>
@@ -1436,14 +1436,14 @@
         <label class="block"><span class="label">លេខទូរស័ព្ទ ឬ អ៊ីមែល</span><input class="field" id="authIdentity" placeholder="012 345 678 ឬ name@email.com" required /></label>
         <label class="block"><span class="auth-label-row"><span class="label">ពាក្យសម្ងាត់</span><button class="auth-forgot" id="forgotPasswordBtn" type="button" title="ភ្លេចពាក្យសម្ងាត់? សង្គ្រោះតាម Telegram">ភ្លេចពាក្យសម្ងាត់?</button></span><input class="field" id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="បញ្ចូលពាក្យសម្ងាត់" required /></label>
         <label class="hidden block" id="authOtpWrap"><span class="label">លេខកូដផ្ទៀងផ្ទាត់ SMS</span><input class="field" id="authOtp" inputmode="numeric" maxlength="8" placeholder="បញ្ចូលលេខកូដ SMS" type="text" /></label>
-        <label class="auth-agree hidden" id="authAgreeWrap"><input type="checkbox" id="authAgree" /><span class="auth-agree-box" aria-hidden="true"></span><span><span>ខ្ញុំបានអាន និងយល់ព្រមលើ</span> <button type="button" class="auth-agree-link" data-open-rules>ច្បាប់ការប្រើប្រាស់ 7inOne</button></span></label>
+        <label class="auth-agree hidden" id="authAgreeWrap"><input type="checkbox" id="authAgree" /><span class="auth-agree-box" aria-hidden="true"></span><span><span>ខ្ញុំបានអាន និងយល់ព្រមលើ</span> <button type="button" class="auth-agree-link" data-open-rules>ច្បាប់ការប្រើប្រាស់ Houtly</button></span></label>
         <button type="submit" class="auth-submit" id="authSubmit">ចូលគណនី</button>
-        <p class="auth-hint" id="authHint">ប្រើលេខទូរស័ព្ទ ឬអ៊ីមែលដែលភ្ជាប់ជាមួយគណនី 7inOne របស់អ្នក។</p>
+        <p class="auth-hint" id="authHint">ប្រើលេខទូរស័ព្ទ ឬអ៊ីមែលដែលភ្ជាប់ជាមួយគណនី Houtly របស់អ្នក។</p>
       </form>
 
       <!-- Telegram Password Recovery -->
       <form class="hidden mt-4 space-y-3" id="telegramRecoveryForm">
-        <label class="block"><span class="label">Email គណនី 7inOne</span><input class="field" id="recoveryEmail" type="email" autocomplete="email" required placeholder="name@email.com" /></label>
+        <label class="block"><span class="label">Email គណនី Houtly</span><input class="field" id="recoveryEmail" type="email" autocomplete="email" required placeholder="name@email.com" /></label>
         <div class="rounded-xl border border-amber-200 bg-amber-50 p-3">
           <b class="block text-[10px] text-amber-800">អ្នកគ្រប់គ្រងមិនទាន់ភ្ជាប់ Telegram?</b>
           <input class="field mt-2 bg-white" id="adminBootstrapKey" aria-label="Admin Recovery Key" type="password" autocomplete="current-password" placeholder="Admin Recovery Key" />
@@ -1607,7 +1607,7 @@
   <div aria-hidden="true" class="modal" id="listingTypeModal">
     <section class="modal-box listing-type-box p-6 sm:p-7">
       <div class="mb-5 flex items-start justify-between">
-        <div><p class="text-[10px] font-bold text-sky-400">7INONE MARKETPLACE</p><h2 class="mt-1 text-xl font-bold">តើអ្នកចង់បង្ហោះអ្វី?</h2><p class="mt-1 text-xs text-slate-400">ជ្រើសរើសប្រភេទប្រកាស ដើម្បីបន្ត</p></div>
+        <div><p class="text-[10px] font-bold text-sky-400">HOUTLY MARKETPLACE</p><h2 class="mt-1 text-xl font-bold">តើអ្នកចង់បង្ហោះអ្វី?</h2><p class="mt-1 text-xs text-slate-400">ជ្រើសរើសប្រភេទប្រកាស ដើម្បីបន្ត</p></div>
         <button class="close-btn" data-close="listingTypeModal" type="button" aria-label="បិទ"></button>
       </div>
       <div class="listing-type-grid">
@@ -2010,7 +2010,7 @@
   <div aria-hidden="true" class="maintenance-overlay hidden" id="maintenanceOverlay">
     <div class="maintenance-glass-card">
       <div class="maintenance-gear-wrap" data-icon="settings" data-icon-size="34"></div>
-      <p class="text-[10px] font-bold tracking-widest theme-accent-text">7INONE · SYSTEM UPDATE</p>
+      <p class="text-[10px] font-bold tracking-widest theme-accent-text">HOUTLY · SYSTEM UPDATE</p>
       <h2 class="mt-2 text-2xl font-bold">ប្រព័ន្ធកំពុងអភិវឌ្ឍន៍</h2>
       <p class="mt-3 text-xs leading-6 text-white/80" id="maintenanceOverlayMessage"></p>
       <button type="button" class="mt-6 inline-block text-[10px] text-white/60 underline" id="maintenanceAdminLogin">Admin Login</button>
