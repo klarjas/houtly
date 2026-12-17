@@ -340,7 +340,7 @@ function friendlyTelegramUploadError(error) {
 
 
 const DEFAULT_IMAGE_WATERMARK = Object.freeze({
-  enabled: true, text: 'Phsar', fontSize: 72, color: '#e5e7eb', opacity: 0.22, x: 50, y: 50
+  enabled: true, text: 'Houtly', fontSize: 72, color: '#e5e7eb', opacity: 0.22, x: 50, y: 50
 });
 let imageWatermarkCache = null;
 let imageWatermarkCacheAt = 0;
@@ -349,7 +349,7 @@ async function getImageWatermarkSettings(force = false) {
   const { data, error } = await supabase.from('site_settings').select('value').eq('key', 'image_watermark').maybeSingle();
   if (error) throw error;
   const raw = data?.value && typeof data.value === 'object' ? data.value : {};
-  // Upgrade the untouched original defaults to the approved modern Phsar style,
+  // Upgrade the untouched original defaults to the approved modern Houtly style,
   // while preserving any watermark settings the Admin has customized.
   const legacyDefaultStyle = clean(raw.text, 80) === 'Phsar'
     && Number(raw.fontSize) === 12 && String(raw.color || '').toLowerCase() === '#ffffff'
@@ -511,7 +511,7 @@ async function uploadToTelegram(file, maxBytes = 20 * 1024 * 1024, { allowPdf = 
       originalSize: file.size,
       webpSize: uploadFile.size
     });
-    throw new Error(friendlyTelegramUploadError(uploadError) + (isPdf ? '' : ' The original JPG/PNG was not uploaded; Phsar stores images as WEBP only.'));
+    throw new Error(friendlyTelegramUploadError(uploadError) + (isPdf ? '' : ' The original JPG/PNG was not uploaded; Houtly stores images as WEBP only.'));
   }
 }
 
@@ -1105,7 +1105,7 @@ async function getMaintenanceSettings() {
   return { maintenanceMode: value.maintenanceMode === true, maintenanceMessage: clean(value.maintenanceMessage, 1000) || DEFAULT_MAINTENANCE_MESSAGE };
 }
 const DEFAULT_SITE_BRANDING = {
-  siteTitle: '7inOne',
+  siteTitle: 'Houtly',
   siteSubtitle: 'ផ្សារទិញលក់កម្ពុជា',
   heroBadge: 'ផ្សារអនឡាញសម្រាប់អ្នកទាំងអស់គ្នា',
   heroTitle: 'ទិញលក់ងាយៗ នៅជិតអ្នក',
@@ -2530,8 +2530,8 @@ async function issueTelegramPasswordOtp(userId, telegramUserId, purpose = 'secur
   if (issued) {
     try {
       const message = purpose === 'recovery'
-        ? `7inOne Account Recovery\nលេខកូដសង្គ្រោះគណនី៖ ${code}\nមានសុពលភាព ៥ នាទី។ កុំចែករំលែកកូដនេះ។`
-        : `7inOne Security\nលេខកូដផ្ទៀងផ្ទាត់ Password របស់អ្នក៖ ${code}\nកូដនេះមានសុពលភាព ៥ នាទី។ កុំចែករំលែកកូដនេះជាមួយអ្នកណា។`;
+        ? `Houtly Account Recovery\nលេខកូដសង្គ្រោះគណនី៖ ${code}\nមានសុពលភាព ៥ នាទី។ កុំចែករំលែកកូដនេះ។`
+        : `Houtly Security\nលេខកូដផ្ទៀងផ្ទាត់ Password របស់អ្នក៖ ${code}\nកូដនេះមានសុពលភាព ៥ នាទី។ កុំចែករំលែកកូដនេះជាមួយអ្នកណា។`;
       await sendTelegramMessage(telegramUserId, message);
     } catch (error) {
       await supabase.from(telegramOtpTable).delete().eq('user_id', userId).eq('otp_hash', otpHash);
@@ -2629,7 +2629,7 @@ async function claimTelegramWidgetPayload(identity) {
       /relation .* does not exist|could not find the table|column .* does not exist|schema cache/i.test(dbError.message);
     const failure = new Error(missingSchema
       ? 'Supabase cannot find the Telegram Login database objects. Confirm the SQL was run in the same Supabase project used by SUPABASE_URL, then reload the API schema cache.'
-      : 'Telegram Login reached Supabase, but the database rejected the login verification record. Check the 7inOne Render server logs for “Telegram widget replay protection insert failed”.');
+      : 'Telegram Login reached Supabase, but the database rejected the login verification record. Check the Houtly Render server logs for “Telegram widget replay protection insert failed”.');
     failure.status = 503;
     throw failure;
   }
@@ -2802,13 +2802,13 @@ app.post('/api/me/telegram', authenticate, telegramWidgetLinkLimiter, async (req
       return fail(res, 503, 'សូម Run supabase/telegram_login_widget.sql និង Telegram Account Security SQL ជាមុន។');
     }
     if (linkedProfile && linkedProfile.id !== req.user.id) {
-      return fail(res, 409, 'Telegram នេះបានភ្ជាប់ជាមួយគណនី 7inOne ផ្សេងរួចហើយ។');
+      return fail(res, 409, 'Telegram នេះបានភ្ជាប់ជាមួយគណនី Houtly ផ្សេងរួចហើយ។');
     }
     if (botLink && botLink.user_id !== req.user.id) {
-      return fail(res, 409, 'Telegram នេះត្រូវបានប្រើជាមួយគណនី 7inOne ផ្សេងរួចហើយ។');
+      return fail(res, 409, 'Telegram នេះត្រូវបានប្រើជាមួយគណនី Houtly ផ្សេងរួចហើយ។');
     }
     if (currentProfile?.telegram_id && String(currentProfile.telegram_id) !== identity.id) {
-      return fail(res, 409, 'គណនី 7inOne នេះបានភ្ជាប់ Telegram ផ្សេងរួចហើយ។ សូមទាក់ទង Admin ដើម្បីប្ដូរ។');
+      return fail(res, 409, 'គណនី Houtly នេះបានភ្ជាប់ Telegram ផ្សេងរួចហើយ។ សូមទាក់ទង Admin ដើម្បីប្ដូរ។');
     }
     const patch = {
       telegram_id: identity.id,
@@ -2935,21 +2935,21 @@ app.post('/api/telegram/webhook', async (req, res) => {
     if (payload.startsWith('login_')) {
       const rawLoginToken = payload.slice(6);
       if (!/^[A-Za-z0-9_-]{32,80}$/.test(rawLoginToken)) {
-        await sendTelegramMessage(chat.id, 'តំណ Login មិនត្រឹមត្រូវ ឬផុតកំណត់។ សូមត្រឡប់ទៅ 7inOne ហើយសាកល្បងម្ដងទៀត។');
+        await sendTelegramMessage(chat.id, 'តំណ Login មិនត្រឹមត្រូវ ឬផុតកំណត់។ សូមត្រឡប់ទៅ Houtly ហើយសាកល្បងម្ដងទៀត។');
         return;
       }
       const loginHash = sha256(rawLoginToken);
       const { data: loginToken, error: loginTokenError } = await supabase.from('telegram_login_tokens')
         .select('token_hash,expires_at,consumed_at').eq('token_hash', loginHash).maybeSingle();
       if (loginTokenError || !loginToken || loginToken.consumed_at || new Date(loginToken.expires_at).getTime() < Date.now()) {
-        await sendTelegramMessage(chat.id, 'តំណ Login នេះបានប្រើរួច ឬផុតកំណត់។ សូមចាប់ផ្ដើមម្ដងទៀតពី 7inOne។');
+        await sendTelegramMessage(chat.id, 'តំណ Login នេះបានប្រើរួច ឬផុតកំណត់។ សូមចាប់ផ្ដើមម្ដងទៀតពី Houtly។');
         return;
       }
       const { data: linkedAccount, error: linkedAccountError } = await supabase.from(telegramLinkTable)
         .select('user_id,account_email').eq('telegram_user_id', chat.id).maybeSingle();
       if (linkedAccountError) throw linkedAccountError;
       if (!linkedAccount?.account_email) {
-        await sendTelegramMessage(chat.id, 'Telegram នេះមិនទាន់ភ្ជាប់ជាមួយគណនី 7inOne ទេ។ សូមចូល 7inOne ដោយ Email/Password រួច Connect Telegram ក្នុង Profile ជាមុនសិន។');
+        await sendTelegramMessage(chat.id, 'Telegram នេះមិនទាន់ភ្ជាប់ជាមួយគណនី Houtly ទេ។ សូមចូល Houtly ដោយ Email/Password រួច Connect Telegram ក្នុង Profile ជាមុនសិន។');
         return;
       }
       const { data: consumed, error: consumeError } = await supabase.from('telegram_login_tokens')
@@ -2961,7 +2961,7 @@ app.post('/api/telegram/webhook', async (req, res) => {
         return;
       }
       const baseUrl = clean(process.env.PUBLIC_APP_URL || '', 500).replace(/\/$/, '');
-      if (!/^https:\/\//i.test(baseUrl)) throw new Error('Set PUBLIC_APP_URL to the public HTTPS 7inOne website URL in Render.');
+      if (!/^https:\/\//i.test(baseUrl)) throw new Error('Set PUBLIC_APP_URL to the public HTTPS Houtly website URL in Render.');
       const { data: magic, error: magicError } = await supabase.auth.admin.generateLink({
         type: 'magiclink',
         email: linkedAccount.account_email,
@@ -2969,23 +2969,23 @@ app.post('/api/telegram/webhook', async (req, res) => {
       });
       if (magicError || !magic?.properties?.action_link) throw magicError || new Error('Supabase did not generate a sign-in link.');
       await sendTelegramMessage(chat.id,
-        '7inOne Login៖ សូមចុចតំណសុវត្ថិភាពខាងក្រោម ដើម្បីចូលគណនីរបស់អ្នក។ តំណនេះប្រើបានតែម្តង និងមានសុពលភាពខ្លី។\n' + magic.properties.action_link);
+        'Houtly Login៖ សូមចុចតំណសុវត្ថិភាពខាងក្រោម ដើម្បីចូលគណនីរបស់អ្នក។ តំណនេះប្រើបានតែម្តង និងមានសុពលភាពខ្លី។\n' + magic.properties.action_link);
       return;
     }
     if (!payload.startsWith('connect_')) {
-      await sendTelegramMessage(chat.id, 'សូមត្រឡប់ទៅ 7inOne ហើយចុច Connect Telegram ឬ Continue with Telegram ដើម្បីបន្ត។');
+      await sendTelegramMessage(chat.id, 'សូមត្រឡប់ទៅ Houtly ហើយចុច Connect Telegram ឬ Continue with Telegram ដើម្បីបន្ត។');
       return;
     }
     const rawToken = payload.slice(8);
     if (!/^[A-Za-z0-9_-]{32,80}$/.test(rawToken)) {
-      await sendTelegramMessage(chat.id, 'តំណភ្ជាប់មិនត្រឹមត្រូវ ឬផុតកំណត់។ សូមបង្កើតតំណថ្មីពី 7inOne។');
+      await sendTelegramMessage(chat.id, 'តំណភ្ជាប់មិនត្រឹមត្រូវ ឬផុតកំណត់។ សូមបង្កើតតំណថ្មីពី Houtly។');
       return;
     }
     const tokenHash = sha256(rawToken);
     const { data: linkToken, error: tokenError } = await supabase.from(telegramLinkTokenTable)
       .select('user_id,account_email,expires_at,consumed_at').eq('token_hash', tokenHash).maybeSingle();
     if (tokenError || !linkToken || linkToken.consumed_at || new Date(linkToken.expires_at).getTime() < Date.now()) {
-      await sendTelegramMessage(chat.id, 'តំណភ្ជាប់នេះបានប្រើរួច ឬផុតកំណត់។ សូមបង្កើតតំណថ្មីពី 7inOne។');
+      await sendTelegramMessage(chat.id, 'តំណភ្ជាប់នេះបានប្រើរួច ឬផុតកំណត់។ សូមបង្កើតតំណថ្មីពី Houtly។');
       return;
     }
     const [{ data: prior, error: priorError }, { data: profileOwner, error: profileOwnerError }, { data: targetProfile, error: targetProfileError }] = await Promise.all([
@@ -3000,11 +3000,11 @@ app.post('/api/telegram/webhook', async (req, res) => {
     }
     if ((prior && prior.user_id !== linkToken.user_id) ||
         (profileOwner && profileOwner.id !== linkToken.user_id)) {
-      await sendTelegramMessage(chat.id, 'Telegram នេះបានភ្ជាប់ជាមួយគណនី 7inOne ផ្សេងរួចហើយ។');
+      await sendTelegramMessage(chat.id, 'Telegram នេះបានភ្ជាប់ជាមួយគណនី Houtly ផ្សេងរួចហើយ។');
       return;
     }
     if (targetProfile?.telegram_id && String(targetProfile.telegram_id) !== String(chat.id)) {
-      await sendTelegramMessage(chat.id, 'គណនី 7inOne នេះបានភ្ជាប់ Telegram ផ្សេងរួចហើយ។ សូមចូល Profile ដើម្បីពិនិត្យ។');
+      await sendTelegramMessage(chat.id, 'គណនី Houtly នេះបានភ្ជាប់ Telegram ផ្សេងរួចហើយ។ សូមចូល Profile ដើម្បីពិនិត្យ។');
       return;
     }
     const username = clean(message.from?.username, 80) || null;
@@ -3032,7 +3032,7 @@ app.post('/api/telegram/webhook', async (req, res) => {
     }
     await supabase.from(telegramLinkTokenTable).update({ consumed_at: new Date().toISOString() })
       .eq('token_hash', tokenHash).is('consumed_at', null);
-    await sendTelegramMessage(chat.id, 'បានភ្ជាប់ Telegram ជាមួយគណនី 7inOne រួចរាល់។ អ្នកអាចប្រើ Telegram នេះសម្រាប់ផ្ទៀងផ្ទាត់ការប្ដូរ Password និងទទួលសារសុវត្ថិភាព។');
+    await sendTelegramMessage(chat.id, 'បានភ្ជាប់ Telegram ជាមួយគណនី Houtly រួចរាល់។ អ្នកអាចប្រើ Telegram នេះសម្រាប់ផ្ទៀងផ្ទាត់ការប្ដូរ Password និងទទួលសារសុវត្ថិភាព។');
   } catch (error) {
     console.error('Telegram webhook processing failed:', error.message);
   }
@@ -3046,7 +3046,7 @@ const telegramLoginLimiter = rateLimit({
   message: { error: 'សូមរង់ចាំមុនពេលស្នើ Login តាម Telegram ម្ដងទៀត។' }
 });
 
-// Start Telegram sign-in. The Telegram identity must already be linked to a 7inOne account.
+// Start Telegram sign-in. The Telegram identity must already be linked to a Houtly account.
 app.post('/api/auth/telegram/login/start', telegramLoginLimiter, async (req, res) => {
   try {
     if (!process.env.TELEGRAM_BOT_TOKEN) return fail(res, 503, 'Telegram Bot មិនទាន់កំណត់នៅ Render ទេ។');
@@ -3341,7 +3341,7 @@ app.post('/api/auth/telegram/recovery/confirm', recoveryOtpLimiter, async (req, 
     await supabase.from(telegramOtpTable).delete().eq('user_id', link.user_id);
     try {
       await sendTelegramMessage(link.telegram_user_id,
-        '7inOne Security៖ Password គណនីរបស់អ្នកត្រូវបានសង្គ្រោះ និងកំណត់ថ្មីជោគជ័យ។ ប្រសិនបើមិនមែនជាអ្នក សូមទាក់ទងក្រុមការងារ 7inOne។');
+        'Houtly Security៖ Password គណនីរបស់អ្នកត្រូវបានសង្គ្រោះ និងកំណត់ថ្មីជោគជ័យ។ ប្រសិនបើមិនមែនជាអ្នក សូមទាក់ទងក្រុមការងារ Houtly។');
     } catch (notifyError) {
       console.warn('Account recovered but Telegram notification failed:', notifyError.message);
     }
@@ -3378,7 +3378,7 @@ app.post('/api/me/telegram/change-password', authenticate, telegramOtpLimiter, a
     if (link) {
       try {
         await sendTelegramMessage(link.telegram_user_id,
-          '7inOne Security៖ Password របស់អ្នកត្រូវបានប្ដូរជោគជ័យ។ ប្រសិនបើមិនមែនជាអ្នកធ្វើសកម្មភាពនេះ សូមទាក់ទងក្រុមការងារ 7inOne ភ្លាមៗ។');
+          'Houtly Security៖ Password របស់អ្នកត្រូវបានប្ដូរជោគជ័យ។ ប្រសិនបើមិនមែនជាអ្នកធ្វើសកម្មភាពនេះ សូមទាក់ទងក្រុមការងារ Houtly ភ្លាមៗ។');
       } catch (notifyError) {
         console.warn('Password changed but Telegram notification failed:', notifyError.message);
       }
@@ -3627,7 +3627,7 @@ app.post('/api/products', authenticate, async (req, res) => {
     } else {
       const { data: createdVendor, error } = await supabase.from('vendors').insert({
         user_id: req.user.id,
-        store_name: '7inOne Admin',
+        store_name: 'Houtly Admin',
         description: 'Official products managed by the marketplace administrator.',
         status: 'approved'
       }).select().single();
@@ -4354,8 +4354,8 @@ app.patch('/api/admin/vendors/:id', authenticate, requireAdmin, async (req, res)
     const html = s => String(s || '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
     const docNames = { owner_with_id: 'រូបម្ចាស់កាន់អត្តសញ្ញាណប័ណ្ណនៅហាង', id_card: 'អត្តសញ្ញាណប័ណ្ណ', shop_front: 'រូបមុខហាង' };
     const text = status === 'approved'
-      ? `✅ <b>7inOne · ហាង «${html(currentVendor.store_name)}» ត្រូវបានផ្ទៀងផ្ទាត់</b>\n\nអ្នកអាចលក់បានហើយ។`
-      : `⚠️ <b>7inOne · ពាក្យស្នើសុំហាង «${html(currentVendor.store_name)}» មិនទាន់ឆ្លងកាត់</b>`
+      ? `✅ <b>Houtly · ហាង «${html(currentVendor.store_name)}» ត្រូវបានផ្ទៀងផ្ទាត់</b>\n\nអ្នកអាចលក់បានហើយ។`
+      : `⚠️ <b>Houtly · ពាក្យស្នើសុំហាង «${html(currentVendor.store_name)}» មិនទាន់ឆ្លងកាត់</b>`
         + (reviewNote ? `\n\n📝 ${html(reviewNote)}` : '')
         + (redoKinds.length ? `\n\n📎 សូមដាក់ម្តងទៀត៖ ${redoKinds.map(k => docNames[k]).join(' · ')}` : '')
         + '\n\nសូមកែ ហើយដាក់ស្នើម្តងទៀតពីទំព័រហាងរបស់អ្នក។';
@@ -4469,7 +4469,7 @@ async function galleryFetchPage(rawUrl) {
   let url = await gallerySafeRemoteUrl(rawUrl);
   if (!url) throw new Error('Unsafe source URL.');
   for (let attempt = 0; attempt <= 3; attempt++) {
-    const response = await fetch(url, { redirect: 'manual', headers: { 'user-agent': 'Mozilla/5.0 (compatible; 7inOneGallery/1.0)', accept: 'text/html,application/xhtml+xml' }, signal: AbortSignal.timeout(12000) });
+    const response = await fetch(url, { redirect: 'manual', headers: { 'user-agent': 'Mozilla/5.0 (compatible; HoutlyGallery/1.0)', accept: 'text/html,application/xhtml+xml' }, signal: AbortSignal.timeout(12000) });
     if ([301,302,303,307,308].includes(response.status)) {
       const location = response.headers.get('location');
       if (!location || attempt === 3) throw new Error('Too many redirects.');
@@ -4518,7 +4518,7 @@ async function galleryFetchImage(rawUrl) {
   let url = await gallerySafeRemoteUrl(rawUrl);
   if (!url) throw new Error('Unsafe image URL.');
   for (let attempt = 0; attempt <= 3; attempt++) {
-    const response = await fetch(url, { redirect: 'manual', headers: { 'user-agent': '7inOne-ProductGallery/1.0', accept: 'image/jpeg,image/png,image/webp' }, signal: AbortSignal.timeout(15000) });
+    const response = await fetch(url, { redirect: 'manual', headers: { 'user-agent': 'Houtly-ProductGallery/1.0', accept: 'image/jpeg,image/png,image/webp' }, signal: AbortSignal.timeout(15000) });
     if ([301,302,303,307,308].includes(response.status)) {
       const location = response.headers.get('location');
       if (!location || attempt === 3) throw new Error('Too many image redirects.');
@@ -4606,7 +4606,7 @@ async function discoverProductGalleryCandidates(productId) {
   for (const query of queries) {
     try {
       const response = await fetch('https://html.duckduckgo.com/html/?q=' + encodeURIComponent(query), {
-        headers: { 'user-agent': 'Mozilla/5.0 (compatible; 7inOneGallery/1.0)', accept: 'text/html' },
+        headers: { 'user-agent': 'Mozilla/5.0 (compatible; HoutlyGallery/1.0)', accept: 'text/html' },
         signal: AbortSignal.timeout(15000)
       });
       if (!response.ok) continue;
@@ -4973,14 +4973,14 @@ app.use((error, _req, res, _next) => {
   if (error instanceof multer.MulterError) return fail(res, 400, error.message);
   if (error?.type === 'entity.too.large') return fail(res, 413, 'Request body is too large.');
   if (error?.type === 'entity.parse.failed') return fail(res, 400, 'Invalid JSON request body.');
-  console.error('7inOne request error:', error);
+  console.error('Houtly request error:', error);
   return fail(res, 500, 'Internal server error');
 });
 
 await nextApp.prepare();
 app.use((req, res) => nextHandler(req, res));
-const server = app.listen(port, '0.0.0.0', () => console.log(`7inOne full-stack service listening on 0.0.0.0:${port}`));
-server.on('error', error => console.error('7inOne HTTP server failed to bind:', error));
+const server = app.listen(port, '0.0.0.0', () => console.log(`Houtly full-stack service listening on 0.0.0.0:${port}`));
+server.on('error', error => console.error('Houtly HTTP server failed to bind:', error));
 process.on('unhandledRejection', reason => console.error('Unhandled promise rejection:', reason));
 process.on('SIGTERM', () => {
   console.log('SIGTERM received, shutting down gracefully.');
