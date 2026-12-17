@@ -151,3 +151,78 @@ html[data-theme] #view-home .market-listing-header h2 { font-size: 22px; font-we
   html[data-theme] #view-home #productGrid .cd,
   html[data-theme] #view-home #productGrid .product-card { transition: none; }
 }
+
+
+/* Houtly storefront identity — inspired by the physical shop signboard.
+   The Dark theme remains unchanged; these brand accents follow the Colorful theme. */
+html[data-theme="colorful"] body > header.hd.glass {
+  border-bottom: 4px solid #E94B91;
+  box-shadow: 0 3px 14px rgba(37, 44, 142, .06);
+}
+html[data-theme="colorful"] body > header.hd .site-title {
+  color: #252C8E;
+  letter-spacing: .2px;
+}
+html[data-theme="colorful"] body > header.hd .site-subtitle {
+  color: #D93616;
+  opacity: 1;
+}
+html[data-theme="colorful"] body > header.hd .header-search-group #searchForm {
+  border-color: #F0C7D6;
+  background: #FFFAFC;
+}
+html[data-theme="colorful"] #view-home .home-hero-carousel {
+  border-color: #F0C7D6;
+  background: linear-gradient(112deg, #FFFFFF 0%, #FFF5F8 58%, #FCE4ED 100%);
+  box-shadow: 0 8px 24px rgba(37, 44, 142, .06);
+}
+html[data-theme="colorful"] #view-home .home-hero-copy {
+  color: #252C8E;
+}
+html[data-theme="colorful"] #view-home .home-hero-copy > span {
+  color: #D93616;
+  letter-spacing: 1.1px;
+}
+html[data-theme="colorful"] #view-home .home-hero-copy p {
+  color: #62658B;
+}
+html[data-theme="colorful"] #view-home .home-hero-dots button {
+  background: rgba(37, 44, 142, .24);
+}
+html[data-theme="colorful"] #view-home .home-hero-dots button.is-active {
+  background: #D93616;
+}
+html[data-theme="colorful"] #view-home .home-categories-card,
+html[data-theme="colorful"] #view-home .houtly-contact-card {
+  border-color: #F0C7D6;
+  box-shadow: 0 4px 16px rgba(37, 44, 142, .035);
+}
+html[data-theme="colorful"] #view-home .home-categories-card h2,
+html[data-theme="colorful"] #view-home .houtly-contact-card h2 {
+  color: #252C8E;
+  border-bottom-color: #F0C7D6;
+  box-shadow: inset 0 -3px 0 #E94B91;
+}
+html[data-theme="colorful"] #view-home .home-category-cell:hover {
+  background: #FFF4F7;
+}
+html[data-theme="colorful"] #view-home .home-category-image {
+  background: #FFF4F7;
+}
+html[data-theme="colorful"] #view-home .houtly-contact-item {
+  border-color: #F0C7D6;
+  background: #FFFAFC;
+}
+html[data-theme="colorful"] #view-home .houtly-contact-item b {
+  color: #252C8E;
+}
+html[data-theme="colorful"] #view-home .houtly-contact-item a {
+  color: #D93616;
+}
+html[data-theme="colorful"] #view-home #productGrid .cd .pr {
+  color: #D93616;
+}
+html[data-theme="colorful"] #view-home .market-listing-header h1,
+html[data-theme="colorful"] #view-home .market-listing-header h2 {
+  color: #252C8E;
+}
