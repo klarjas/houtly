@@ -14741,7 +14741,7 @@ function bindEvents() {
     if (kind === 'product') {
       if (isSellerAccount()) renderProductForm();
       else openSellerModal();
-    else if (kind === 'real_estate') openPropertyListingForm();
+    } else if (kind === 'real_estate') openPropertyListingForm();
     else if (kind === 'book' && isAdmin()) { void loadLibraryBooks().catch(() => {}); void openBookDrawer(null); }
   }));
   $('productCategory').addEventListener('change', () => { renderProductTaxonomy($('productCategory').value); renderProductTagPicker(); });
