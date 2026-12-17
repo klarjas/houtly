@@ -839,3 +839,11 @@ Do not change a similarly named file until the actual route and call chain prove
 - `frontend/public/marketplace/index.html` retains the existing application entry point and runtime scripts. Its default brand subtitle is now “ហាងលក់ Accessories”; the first hero slide is presented as an Accessories Store message.
 - The change is presentation-only: preserve existing Supabase authentication/API, product data, Telegram media pipeline, cart/order behavior, account/admin routes, Dark/Colorful themes and Khmer/English/Chinese language controls. No database schema, backend, credentials or deployment changes are part of this work.
 - Do not merge until the user explicitly approves after reviewing the PR and checks. Deployment remains the user's responsibility.
+
+
+## 13.17 Houtly signboard-inspired brand palette
+
+- The owner requested the public website to follow the physical Houtly shop signboard: white base, pink highlight, orange-red display accents, and deep navy lettering.
+- In the Colorful theme, use white (#FFFFFF) / warm-white (#FFFAFC) surfaces, pink (#E94B91) highlights, orange-red (#D93616) accents, and navy (#252C8E) brand typography. Keep supporting tints light and borders subtle.
+- The Dark theme remains available and must retain its existing dark palette. Do not force a theme switch or remove the user's saved theme preference.
+- Keep the Accessories-only E-commerce scope, product discovery, product cards, cart, checkout, contact details and all existing interactions unchanged. This is a presentation-only brand refresh; no backend, database, API, Telegram, Supabase, or deployment changes.
