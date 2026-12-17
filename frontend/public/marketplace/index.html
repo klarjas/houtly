@@ -174,13 +174,14 @@
       var rawHash = String(window.location.hash || '').replace(/^#/, '');
       if (rawHash === 'systems') { rawHash = 'category/systems'; window.history.replaceState(null, '', '#category/systems'); }
       var parts = rawHash.split('/');
+      if (parts[0] === 'product' && parts[1] === 'real_estate') { window.history.replaceState(null, '', '#home'); rawHash = 'home'; parts = ['home']; }
       var hashView = parts[0] || '';
       var fromStorage = '';
       var decodeRouteId = function (val) {
         try { return decodeURIComponent(val); } catch (e) { return val; }
       };
       var categoryId = hashView === 'category' ? decodeRouteId(parts[1] || '') : '';
-      var listingType = hashView === 'product' && ['job', 'real_estate'].includes(parts[1]) ? parts[1] : '';
+      var listingType = hashView === 'product' && ['job'].includes(parts[1]) ? parts[1] : '';
       var listingId = listingType ? decodeRouteId(parts[2] || '') : '';
       var productId = hashView === 'product' && !listingType ? decodeRouteId(parts.slice(1).join('/')) : '';
       var storeId = hashView === 'store' ? decodeRouteId(parts.slice(1).join('/')) : '';
@@ -190,7 +191,7 @@
         if (!listingType && !productId && (hashView === 'product' || fromStorage === 'product')) {
           var storedListingType = sessionStorage.getItem('houtly.currentListingType') || '';
           var storedListingId = sessionStorage.getItem('houtly.currentListingId') || '';
-          if (['job', 'real_estate'].includes(storedListingType) && storedListingId) {
+          if (['job'].includes(storedListingType) && storedListingId) {
             listingType = storedListingType;
             listingId = storedListingId;
           } else {
@@ -445,9 +446,9 @@
             <div class="home-jobs-head"><h2 id="homeJobsTitle">ការងារថ្មីៗ</h2><button type="button" class="home-jobs-all" data-home-jobs>មើលទាំងអស់</button></div>
             <div class="home-jobs-list job-cards" id="homeJobsList" aria-live="polite"></div>
           </section>
-          <section class="home-highlights" aria-label="បញ្ចុះតម្លៃ និងអចលនទ្រព្យ">
+          <section class="home-highlights" aria-label="បញ្ចុះតម្លៃ">
             <div class="home-hl-block"><div class="home-hl-head"><h2><span data-icon="percent" data-icon-size="15"></span>បញ្ចុះតម្លៃ</h2></div><div class="home-hl-items" id="homeDeals"></div></div>
-            <div class="home-hl-block home-hl-property" hidden><div class="home-hl-head"><h2 id="homePropertyTitle"><span data-icon="home" data-icon-size="15"></span>បន្ទប់ជួល និងអចលនទ្រព្យ</h2><button type="button" class="home-jobs-all" data-home-category data-category="property">មើលទាំងអស់</button></div><div class="home-stores-list home-property-list" id="homePropertyList" aria-live="polite"></div></div>
+
           </section>
           <section class="home-categories-card" aria-labelledby="homeCategoriesTitle"><h2 id="homeCategoriesTitle">CATEGORIES</h2><div class="home-categories-grid" data-drag-scroll></div></section>
         </section>
@@ -475,7 +476,7 @@
             <button class="store-filter-link active" type="button" data-listing-type="all" data-i18n="ទាំងអស់">ទាំងអស់</button>
             <button class="store-filter-link" type="button" data-listing-type="product" data-i18n="ផលិតផល">ផលិតផល</button>
             <button class="store-filter-link" type="button" data-listing-type="job" data-i18n="ការងារ">ការងារ</button>
-            <button class="store-filter-link" type="button" data-listing-type="real_estate" data-i18n="អចលនទ្រព្យ">អចលនទ្រព្យ</button>
+
           </section>
           <section class="store-filter-group" id="marketplaceCategoryGroups">
             <div class="marketplace-category-group" data-marketplace-category-group="all" hidden>
@@ -504,22 +505,7 @@
               <button class="store-filter-link" type="button" data-marketplace-job-category="services">សម្រស់ និង សេវាកម្ម</button>
               <button class="store-filter-link" type="button" data-marketplace-job-category="other">ការងារផ្សេងៗ</button>
             </div>
-            <div class="marketplace-category-group" data-marketplace-category-group="real_estate" hidden>
-              <h3>ប្រភេទអចលនទ្រព្យ</h3>
-              <button class="store-filter-link active" type="button" data-property-type="all">អចលនទ្រព្យទាំងអស់</button>
-              <button class="store-filter-link" type="button" data-property-type="house_sale">ផ្ទះលក់</button>
-              <button class="store-filter-link" type="button" data-property-type="house_rent">ផ្ទះជួល</button>
-              <button class="store-filter-link" type="button" data-property-type="condo_sale">ខុនដូសម្រាប់លក់</button>
-              <button class="store-filter-link" type="button" data-property-type="apartment_rent">អាផាតមិនសម្រាប់ជួល</button>
-              <button class="store-filter-link" type="button" data-property-type="land">ដីលក់</button>
-              <button class="store-filter-link" type="button" data-property-type="land_rent">ដីសម្រាប់ជួល</button>
-              <button class="store-filter-link" type="button" data-property-type="commercial_sale">អចលនទ្រព្យពាណិជ្ជកម្មសម្រាប់លក់</button>
-              <button class="store-filter-link" type="button" data-property-type="commercial_rent">អចលនទ្រព្យពាណិជ្ជកម្មសម្រាប់ជួល</button>
-              <button class="store-filter-link" type="button" data-property-type="room_rent">បន្ទប់ជួល</button>
-              <button class="store-filter-link" type="button" data-property-type="properties_wanted">ត្រូវការអចលនទ្រព្យ</button>
-              <button class="store-filter-link" type="button" data-property-type="agent_services">សេវាកម្មភ្នាក់ងារ</button>
-              <button class="store-filter-link" type="button" data-property-type="others_properties">ផ្សេងទៀត</button>
-            </div>
+
           </section>
           <button type="button" id="clearCategoryFilters" class="store-filter-link">សម្អាតតម្រងទាំងអស់</button>
           <section class="store-filter-group category-sub-filter" id="categorySubFilter" aria-label="ប្រភេទរង"></section>
@@ -904,7 +890,7 @@
             <nav class="sd-kinds" id="sellerKindTabs" hidden>
               <button type="button" data-seller-tab="products" data-sd-kind="product"><span>ផលិតផល</span><small id="sellerProductsCount">0</small></button>
               <button type="button" data-seller-tab="jobs" data-sd-kind="job" hidden><span>ការងារ</span><small data-sd-post-count="job">0</small></button>
-              <button type="button" data-seller-tab="property" data-sd-kind="property" hidden><span>អចលនទ្រព្យ</span><small data-sd-post-count="property">0</small></button>
+
             </nav>
 
             <!-- Overview -->
@@ -957,10 +943,6 @@
             <section class="seller-tab-panel sd-panel" id="sellerTabJobs" data-seller-panel="jobs" hidden>
               <div class="sd-toolbar"><label class="sd-search"><span data-seller-icon="search"></span><input type="search" data-sd-post-search="job" placeholder="ស្វែងរកការងារ..." /></label><label class="sd-select"><small>ប្រភេទ៖</small><select data-sd-post-select="job" aria-label="ប្រភេទ"></select></label></div>
               <div class="sd-table sd-posts"><div class="sd-thead"><span>ការងារ</span><span>ប្រាក់ខែ</span><span>ស្ថានភាព</span><span>អ្នកមើល</span><span>ថ្ងៃប្រកាស</span><span></span></div><div class="sd-list" id="sellerJobPosts"></div></div>
-            </section>
-            <section class="seller-tab-panel sd-panel" id="sellerTabProperty" data-seller-panel="property" hidden>
-              <div class="sd-toolbar"><label class="sd-search"><span data-seller-icon="search"></span><input type="search" data-sd-post-search="property" placeholder="ស្វែងរកអចលនទ្រព្យ..." /></label><label class="sd-select"><small>ប្រភេទ៖</small><select data-sd-post-select="property" aria-label="ប្រភេទ"></select></label></div>
-              <div class="sd-table sd-posts"><div class="sd-thead"><span>អចលនទ្រព្យ</span><span>តម្លៃ</span><span>ស្ថានភាព</span><span>អ្នកមើល</span><span>ថ្ងៃប្រកាស</span><span></span></div><div class="sd-list" id="sellerPropertyPosts"></div></div>
             </section>
 
             <!-- Orders -->
@@ -1623,7 +1605,7 @@
       <div class="listing-type-grid">
         <button type="button" class="listing-type-option" data-create-kind="product"><span data-icon="package"></span><b>ផលិតផល</b><small>ទំនិញថ្មី និងមួយទឹក</small></button>
         <button type="button" class="listing-type-option" data-create-kind="job" hidden><span data-icon="briefcase"></span><b>ការងារ</b><small>ជ្រើសរើសបុគ្គលិក និងប្រកាសការងារ</small></button>
-        <button type="button" class="listing-type-option" data-create-kind="real_estate" hidden><span data-icon="home"></span><b>អចលនទ្រព្យ</b><small>ផ្ទះ ដី ខុនដូ និងអចលនទ្រព្យផ្សេងៗ</small></button>
+
         <button type="button" class="listing-type-option" data-create-kind="book" hidden><span data-icon="book"></span><b>សៀវភៅ</b><small>សៀវភៅ PDF (Admin ប៉ុណ្ណោះ)</small></button>
       </div>
     </section>
@@ -1692,65 +1674,6 @@
           <label class="hidden" aria-hidden="true"><span class="label">មុខតំណែងលម្អិត</span><select class="field" id="jobDetailType" name="detail_type"><option value="">ជ្រើសរើសមុខតំណែង</option></select></label>
         <div id="jobSpecificationFields" class="listing-spec-fields hidden"></div>
         <div class="flex justify-end gap-2 pt-3"><button class="rounded-full border border-slate-600 px-5 py-2.5 text-[11px] font-bold" data-close="jobFormModal" type="button">បោះបង់</button><button class="brand-gradient rounded-full px-6 py-2.5 text-[11px] font-bold text-white" type="submit">បង្ហោះការងារ</button></div>
-      </form>
-    </section>
-  </div>
-
-  <!-- 3C. Real estate listing form -->
-  <div aria-hidden="true" class="modal" id="propertyFormModal">
-    <section class="modal-box max-w-[720px] p-6 sm:p-7">
-      <div class="mb-5 flex items-start justify-between"><div><p class="text-[10px] font-bold text-sky-400">REAL ESTATE LISTING</p><h2 class="mt-1 text-xl font-bold">បង្ហោះអចលនទ្រព្យ</h2><p class="mt-1 text-xs text-slate-400">ព័ត៌មានលក់ ជួល និងលក្ខណៈសម្បត្តិអចលនទ្រព្យ</p></div><button class="close-btn" data-close="propertyFormModal" type="button"></button></div>
-      <form id="propertyListingForm" class="space-y-3">
-        <div class="grid gap-3 sm:grid-cols-2">
-          <label class="sm:col-span-2"><span class="label">ចំណងជើងប្រកាស *</span><input class="field" name="title" maxlength="160" placeholder="ឧ. ផ្ទះវីឡាលក់នៅបុរី..." required></label>
-          <label><span class="label">ប្រភេទអចលនទ្រព្យ *</span><select class="field" id="propertyCategory" name="category" required><option value="">ជ្រើសរើសប្រភេទ</option></select></label>
-          <label><span class="label">តម្លៃ (USD)</span><input class="field" name="price" type="number" min="0" step="0.01" placeholder="តម្លៃ"></label>
-          <label><span class="label">រយៈពេល / ប្រភេទតម្លៃ</span><select class="field" name="price_period"><option value="total">តម្លៃសរុប</option><option value="monthly">ប្រចាំខែ</option><option value="yearly">ប្រចាំឆ្នាំ</option><option value="daily">ប្រចាំថ្ងៃ</option><option value="negotiable">ចរចា</option></select></label>
-          <label><span class="label">ទំហំ (m²)</span><input class="field" name="area_sqm" type="number" min="0" step="0.01" placeholder="ទំហំផ្ទៃក្រឡា"></label>
-          <label data-property-rooms><span class="label">បន្ទប់គេង</span><input class="field" name="bedrooms" type="number" min="0" step="1" placeholder="ចំនួន"></label>
-          <label data-property-rooms><span class="label">បន្ទប់ទឹក</span><input class="field" name="bathrooms" type="number" min="0" step="1" placeholder="ចំនួន"></label>
-          <div class="sm:col-span-2 cambodia-location-picker" data-location-picker="property">
-            <span class="label">ទីតាំងអចលនទ្រព្យ *</span>
-            <div class="grid gap-2 sm:grid-cols-2">
-              <select class="field" data-location-level="province" aria-label="ជ្រើសរើសរាជធានី ឬខេត្ត"><option value="">ជ្រើសរើសរាជធានី/ខេត្ត</option></select>
-              <select class="field" data-location-level="district" aria-label="ជ្រើសរើសស្រុក ឬខណ្ឌ" disabled><option value="">ជ្រើសរើសស្រុក/ខណ្ឌ</option></select>
-              <select class="field" data-location-level="commune" aria-label="ជ្រើសរើសឃុំ ឬសង្កាត់" disabled><option value="">ជ្រើសរើសឃុំ/សង្កាត់</option></select>
-              <select class="field" data-location-level="village" aria-label="ជ្រើសរើសភូមិ" disabled><option value="">ជ្រើសរើសភូមិ</option></select>
-            </div>
-            <input type="hidden" name="location" data-location-value required>
-            <input type="hidden" name="province_code" data-location-code="province">
-            <input type="hidden" name="district_code" data-location-code="district">
-            <input type="hidden" name="commune_code" data-location-code="commune">
-            <input type="hidden" name="village_code" data-location-code="village">
-            <label class="location-default-option"><input type="checkbox" data-location-default><span>កំណត់ទីតាំងនេះជាលំនាំដើម</span></label>
-            <small class="block text-[10px] text-slate-400" data-location-summary>ប្រភព៖ DataEF / MLMUPC · Cambodia Geographical List 2025 · បង្ហាញត្រឹមភូមិ</small>
-          
-          </div>
-          <label class="sm:col-span-2"><span class="label">ការពិពណ៌នាលម្អិត *</span><textarea class="field min-h-[110px]" name="description" maxlength="5000" rows="5" placeholder="ពិពណ៌នាព័ត៌មានលម្អិត..." required></textarea></label>
-          <details class="post-more sm:col-span-2"><summary>ទំនាក់ទំនង និងតំណ <small>មិនចាំបាច់</small></summary><div class="post-more-body grid gap-3 sm:grid-cols-2">
-            <div class="listing-contact-fields grid gap-3 sm:grid-cols-2 sm:col-span-2">
-              <label class="block"><span class="label">លេខទូរស័ព្ទ</span><input class="field" type="tel" name="contact_phone" maxlength="40" inputmode="tel" placeholder="012 345 678"></label>
-              <label class="block"><span class="label">Telegram</span><input class="field" type="text" name="contact_telegram" maxlength="64" placeholder="@username"></label>
-            </div>
-            <label class="sm:col-span-2"><span class="label">Google Maps តំណ</span><input class="field" type="url" name="google_map_url" maxlength="1000" placeholder="https://maps.app.goo.gl/... ឬ https://www.google.com/maps/..."></label>
-          <label class="sm:col-span-2"><span class="label">YouTube Video តំណ</span><input class="field" name="youtube_video_url" type="url" maxlength="1000" placeholder="https://www.youtube.com/watch?v=VIDEO_ID"><small class="text-[10px] text-slate-500">ភ្ជាប់វីដេអូណែនាំអចលនទ្រព្យ (16:9)</small></label>
-          </div></details>
-          <div class="sm:col-span-2 listing-image-album" data-listing-image-album="property">
-            <span class="label">រូបភាពអចលនទ្រព្យ (JPG/PNG/WEBP · អតិបរមា ១០ រូប · 20MB/រូប)</span>
-            <label class="product-album-picker" data-listing-image-picker>
-              <span class="product-album-picker-icon" data-icon="image"></span>
-              <span class="min-w-0 flex-1"><b>ជ្រើសរើសរូបភាពច្រើន</b><small data-listing-image-count>0 / ១០ រូបបានជ្រើសរើស</small></span>
-              <span class="product-album-add">+ បន្ថែមរូប</span>
-              <input class="sr-only" type="file" accept="image/jpeg,image/png,image/webp" multiple data-listing-image-input aria-label="ជ្រើសរើសរូបភាពសម្រាប់ប្រកាស" >
-            </label>
-            <div class="product-image-album" data-listing-image-grid><div class="product-album-empty"><span data-icon="image"></span><b>មិនទាន់មានរូបភាពទេ</b><small>ជ្រើសរើសរូបភាពរហូតដល់ ១០ រូប</small></div></div>
-            <p class="product-album-hint">រូបទី១ ជារូបមេ · អាចប្តូររូបមេ លុបរូប និងរៀបលំដាប់បាន</p>
-          </div>
-        </div>
-          <label class="hidden" aria-hidden="true"><span class="label">ផ្នែករង</span><select class="field" id="propertySubcategory" name="subcategory"><option value="">ជ្រើសរើសផ្នែករង</option></select></label>
-          <label class="hidden" aria-hidden="true"><span class="label">ប្រភេទលម្អិត</span><select class="field" id="propertyDetailType" name="detail_type"><option value="">ជ្រើសរើសប្រភេទលម្អិត</option></select></label>
-        <div id="propertySpecificationFields" class="listing-spec-fields hidden"></div>
-        <div class="flex justify-end gap-2 pt-3"><button class="rounded-full border border-slate-600 px-5 py-2.5 text-[11px] font-bold" data-close="propertyFormModal" type="button">បោះបង់</button><button class="brand-gradient rounded-full px-6 py-2.5 text-[11px] font-bold text-white" type="submit">បង្ហោះអចលនទ្រព្យ</button></div>
       </form>
     </section>
   </div>

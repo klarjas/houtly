@@ -847,3 +847,10 @@ Do not change a similarly named file until the actual route and call chain prove
 - In the Colorful theme, use white (#FFFFFF) / warm-white (#FFFAFC) surfaces, pink (#E94B91) highlights, orange-red (#D93616) accents, and navy (#252C8E) brand typography. Keep supporting tints light and borders subtle.
 - The Dark theme remains available and must retain its existing dark palette. Do not force a theme switch or remove the user's saved theme preference.
 - Keep the Accessories-only E-commerce scope, product discovery, product cards, cart, checkout, contact details and all existing interactions unchanged. This is a presentation-only brand refresh; no backend, database, API, Telegram, Supabase, or deployment changes.
+
+## 13.18 Houtly public property scope removal
+
+- The public Houtly storefront must not display property/rental content or controls. Keep the home-page property highlight, property category filters, property listing-type option, seller property-post tab, property creation option, and property-post form out of the rendered public UI.
+- Legacy property source code, API routes, database tables, migrations, and stored records are retained for compatibility and are not deleted or modified by this storefront-only change.
+- Legacy direct property-detail URLs should safely return to the Houtly home page rather than expose property listings.
+- Keep the public storefront focused on Accessories E-commerce. Do not reintroduce property/rental navigation or sections without a new explicit owner request.
