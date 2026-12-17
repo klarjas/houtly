@@ -56,6 +56,8 @@
 
 ## 3. Repository safety and protected systems
 
+- Admin authorization uses `public.user_roles` as the explicit Admin allowlist (`role = 'admin'`). Only trusted backend/service-role operations may assign or change roles; never let browser clients self-promote. Existing `profiles.role = 'admin'` remains a compatibility fallback for accounts not yet represented in `user_roles`.
+
 - Backend changes are prohibited unless the owner explicitly authorizes the specific backend change.
 - Do not modify database schema or create migrations unless explicitly authorized.
 - Preserve existing Supabase Auth, API, checkout, Telegram upload, and deployment behavior. Do not change these flows as collateral to an unrelated task.
