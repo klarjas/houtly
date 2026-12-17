@@ -1,4 +1,4 @@
-// Universal owner-scoped management for every user-published 7inOne post.
+// Universal owner-scoped management for every user-published Houtly post.
 // Product image upload endpoints and storage lifecycle remain unchanged.
 export function registerMyPostsRoutes(app, {
   supabase, authenticate, mediaProxyUrl, deleteTelegramMessage, vendorFor, upload, uploadToTelegram, imageUploadError
