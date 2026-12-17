@@ -17317,3 +17317,5 @@ html body #view-category.is-books-page #productGrid.books-grid.is-books .book-ca
 .houtly-contact-item>p{margin:0;color:var(--theme-text);font-size:12px;line-height:1.7}
 .home-jobs-panel[hidden],.home-hl-property[hidden]{display:none}
 @media(max-width:640px){.houtly-contact-grid{grid-template-columns:1fr;gap:12px}.houtly-contact-card{padding:14px}}
+
+.home-jobs-rail[hidden],.listing-type-option[hidden],.marketplace-type-filter[hidden]{display:none}
