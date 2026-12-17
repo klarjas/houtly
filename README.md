@@ -1,6 +1,6 @@
-# EcomStore
+# Houtly
 
-Full-stack marketplace for Cambodia and international customers. One Render Web Service runs the Next.js storefront and Express API; Supabase provides Auth/Postgres and a Telegram channel stores product images.
+Houtly is an independent full-stack online store for accessories and other products, built for Cambodia and international customers. One Render Web Service runs the Next.js storefront and Express API; Supabase provides Auth/Postgres and a Telegram channel stores product images.
 
 ## Features
 
@@ -29,7 +29,7 @@ Full-stack marketplace for Cambodia and international customers. One Render Web 
 
 ## Supabase setup
 
-1. Open the Supabase SQL Editor for the EcomStore project.
+1. Open the Supabase SQL Editor for your separate Houtly Supabase project.
 2. Run the complete `supabase/schema.sql` file from this repository.
 3. Run `supabase/p2p_marketplace_migration.sql` after the base schema. This adds Telegram media metadata fields and proxy URLs, saved items, real seller ratings, offers, listing locations/conditions, and listing view counts.
 4. Create a customer account through the storefront.
@@ -106,3 +106,8 @@ Checkout currently supports cash on delivery and a bank-transfer option that rec
 ## Important
 
 This is the functional marketplace foundation. Real online payment gateway integration, shipping carrier integration, email/SMS notifications, refunds, tax rules, and full accounting are not configured. Configure and test those integrations before accepting live paid orders. Keep the Supabase service-role key and Telegram token only in Render's secret environment variables.
+
+
+## Houtly brand and infrastructure
+
+This repository is the independent Houtly application. Use only Houtly-owned hosting, Supabase, Telegram bot, private media channel, domain, and secrets. The intended domain is `houtly.com`. Do not reuse any Phsar/7inOne project credentials, database, Telegram bot, storage channel, or deployment URL. The owner manages DNS and deployment.

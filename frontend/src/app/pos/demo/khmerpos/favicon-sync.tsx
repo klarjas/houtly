@@ -28,7 +28,7 @@ export default function SiteFaviconSync() {
         const title = String(result?.data?.title || '').trim();
         if (!active || !title) return;
 
-        document.title = title + ' | Phsar';
+        document.title = title + ' | Houtly';
         const iframe = document.querySelector('iframe');
         iframe?.setAttribute('title', title);
 

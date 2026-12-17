@@ -1,5 +1,5 @@
 // ==========================================================================
-// 7inOne Production Frontend (Supabase Auth + Authenticated Server API)
+// Houtly Production Frontend (Supabase Auth + Authenticated Server API)
 // Cleaned, modularized, and formatted for maintainability
 // ==========================================================================
 
@@ -148,10 +148,10 @@ const CATEGORIES = {
 };
 
 const DEFAULT_MAINTENANCE_MSG = 'ប្រព័ន្ធកំពុងធ្វើការអភិវឌ្ឍន៍ និងបន្ថែមមុខងារថ្មីៗ សូមអធ្យាស្រ័យចំពោះការរំខាន!';
-const PRODUCT_DESC_SEPARATOR = '\n<!--7INONE:MORE-->\n';
+const PRODUCT_DESC_SEPARATOR = '\n<!--HOUTLY:MORE-->\n';
 // The marker splits the short caption from the full description. Edits and trimming can leave it with
 // different spacing or repeated, so read it loosely and never show it to people.
-const PRODUCT_DESC_MARKER_PATTERN = /\s*<!--\s*(?:7INONE:)?MORE\s*-->\s*/g;
+const PRODUCT_DESC_MARKER_PATTERN = /\s*<!--\s*(?:HOUTLY:)?MORE\s*-->\s*/g;
 function stripProductDescMarkers(text) { return String(text || '').replace(PRODUCT_DESC_MARKER_PATTERN, '\n').trim(); }
 function composeProductDescription(short, full) {
   const head = stripProductDescMarkers(short), body = stripProductDescMarkers(full);
@@ -281,7 +281,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "គ្រប់គ្រងក្រុមការងារ": { 'zh-CN': "管理团队", en: "Manage team" },
   "គ្រប់គ្រងទីតាំង": { 'zh-CN': "管理地点", en: "Manage locations" },
   "ចូល / ចេញ / កែលេខ": { 'zh-CN': "入库 / 出库 / 改数量", en: "In / out / edit count" },
-  "ចូលគណនី 7inOne ជាមុនសិន ដើម្បីទទួលការអញ្ជើញ។": { 'zh-CN': "请先登录 7inOne 账户以接受邀请。", en: "Sign in to 7inOne first to accept the invite." },
+  "ចូលគណនី Houtly ជាមុនសិន ដើម្បីទទួលការអញ្ជើញ។": { 'zh-CN': "请先登录 Houtly 账户以接受邀请。", en: "Sign in to Houtly first to accept the invite." },
   "ចូលរួម": { 'zh-CN': "加入", en: "Join" },
   "ចូលរួមក្រុមការងារហាង": { 'zh-CN': "加入店铺团队", en: "Join a shop team" },
   "ជ្រើសសមាជិកម្នាក់ ដើម្បីមើលសិទ្ធិ": { 'zh-CN': "选择成员以查看权限", en: "Pick a member to see their permissions" },
@@ -305,7 +305,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "បានរក្សាទុកសិទ្ធិ។": { 'zh-CN': "权限已保存。", en: "Permissions saved." },
   "បិទ = មើលតែតម្លៃលក់": { 'zh-CN': "关闭 = 只看售价", en: "Off = selling price only" },
   "បុគ្គលិកស្តុក": { 'zh-CN': "库存员", en: "Stock staff" },
-  "ផ្ញើតំណនេះទៅសមាជិក · គេត្រូវចូលគណនី 7inOne ហើយចុច «ចូលរួម»": { 'zh-CN': "把链接发给成员 · 对方登录 7inOne 后点「加入」", en: "Send this link to the member · they sign in to 7inOne and tap «Join»" },
+  "ផ្ញើតំណនេះទៅសមាជិក · គេត្រូវចូលគណនី Houtly ហើយចុច «ចូលរួម»": { 'zh-CN': "把链接发给成员 · 对方登录 Houtly 后点「加入」", en: "Send this link to the member · they sign in to Houtly and tap «Join»" },
   "មិនអាចចូលរួមបានទេ។": { 'zh-CN': "无法加入。", en: "Could not join." },
   "មិនអាចរក្សាទុកសិទ្ធិបានទេ។": { 'zh-CN': "无法保存权限。", en: "Could not save permissions." },
   "មើលតម្លៃដើម": { 'zh-CN': "查看成本价", en: "See cost price" },
@@ -428,7 +428,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ប្រភេទគណនី": { 'zh-CN': "账户类型", en: "Account type" },
   "ទិញ និងឆាតជាមួយហាង": { 'zh-CN': "购物并与店铺聊天", en: "Shop and chat with stores" },
   "បើកហាង និងលក់ទំនិញ": { 'zh-CN': "开店并销售商品", en: "Open a shop and sell" },
-  "បង្កើតគណនី 7inOne": { 'zh-CN': "创建 7inOne 账户", en: "Create a 7inOne account" },
+  "បង្កើតគណនី Houtly": { 'zh-CN': "创建 Houtly 账户", en: "Create a Houtly account" },
   "មានស្តុក": { 'zh-CN': "有货", en: "In stock" },
   "ឆាត": { 'zh-CN': "聊天", en: "Chat" },
   "កន្ត្រក": { 'zh-CN': "购物车", en: "Cart" },
@@ -501,7 +501,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "មិនទាន់រកឃើញហាង AURORA Computer។": { 'zh-CN': "尚未找到 AURORA Computer 店铺。", en: "AURORA Computer shop was not found." },
   "បានរក្សាទុកព័ត៌មាន AURORA Computer។": { 'zh-CN': "AURORA Computer 信息已保存。", en: "AURORA Computer information saved." },
   "ទំនិញនេះអស់ស្តុកហើយ។": { 'zh-CN': "该商品已售罄。", en: "This product is out of stock." },
-  "សូមចូលគណនី 7inOne ជាមុនសិន។": { 'zh-CN': "请先登录 7inOne 账户。", en: "Please sign in to your 7inOne account first." },
+  "សូមចូលគណនី Houtly ជាមុនសិន។": { 'zh-CN': "请先登录 Houtly 账户。", en: "Please sign in to your Houtly account first." },
   "បានចាកចេញពីគណនីរួចរាល់។": { 'zh-CN': "已成功退出账户。", en: "Signed out successfully." },
   "បានចូលគណនីជោគជ័យ!": { 'zh-CN': "登录成功！", en: "Signed in successfully!" },
   "បានរក្សាទុកទំនិញជោគជ័យ!": { 'zh-CN': "商品保存成功！", en: "Product saved successfully!" },
@@ -596,11 +596,11 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "សម្លៀកបំពាក់": { 'zh-CN': "服装", en: "Fashion" },
   "គ្រឿងសង្ហារិម": { 'zh-CN': "家具", en: "Furniture" },
   "ភ្នំពេញ": { 'zh-CN': "金边", en: "Phnom Penh" },
-  "សមាជិក 7inOne": { 'zh-CN': "7inOne 会员", en: "7inOne member" },
+  "សមាជិក Houtly": { 'zh-CN': "Houtly 会员", en: "Houtly member" },
   "អ្នកគ្រប់គ្រង": { 'zh-CN': "管理员", en: "Administrator" },
   "អ្នកលក់ទូទៅ": { 'zh-CN': "普通卖家", en: "Regular seller" },
   "មើលស្ថានភាពហាង": { 'zh-CN': "查看店铺状态", en: "View shop status" },
-  "បើកហាងលក់នៅ 7inOne": { 'zh-CN': "在 7inOne 开设店铺", en: "Open a shop on 7inOne" },
+  "បើកហាងលក់នៅ Houtly": { 'zh-CN': "在 Houtly 开设店铺", en: "Open a shop on Houtly" },
   "មិនទាន់មានសំណើតថ្លៃទេ": { 'zh-CN': "暂无议价请求", en: "No price offers yet" },
   "មិនទាន់មានការបញ្ជាទិញទេ": { 'zh-CN': "暂无订单", en: "No orders yet" },
   "ទទួលយក": { 'zh-CN': "接受", en: "Accept" },
@@ -781,7 +781,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "SELLER STUDIO": { km: "ផ្ទាំងការងារអ្នកលក់", 'zh-CN': "卖家工作室", en: "SELLER STUDIO" },
   "ភ្ជាប់ Telegram និងប្ដូរពាក្យសម្ងាត់": { 'zh-CN': "关联 Telegram 并更改密码", en: "Connect Telegram & change password" },
   "Telegram Login មិនទាន់ភ្ជាប់": { 'zh-CN': "Telegram 登录尚未关联", en: "Telegram Login not connected" },
-  "ភ្ជាប់ Telegram ID ដើម្បីចូលគណនី 7inOne នៅពេលក្រោយ។": { 'zh-CN': "关联 Telegram ID，以便日后登录 7inOne 账户。", en: "Connect your Telegram ID to sign in to 7inOne later." },
+  "ភ្ជាប់ Telegram ID ដើម្បីចូលគណនី Houtly នៅពេលក្រោយ។": { 'zh-CN': "关联 Telegram ID，以便日后登录 Houtly 账户。", en: "Connect your Telegram ID to sign in to Houtly later." },
   "Telegram បូតមិនទាន់ភ្ជាប់": { 'zh-CN': "Telegram 机器人尚未连接", en: "Telegram Bot not connected" },
   "ភ្ជាប់បូត Chat ដើម្បីទទួល OTP និងសារសុវត្ថិភាព។": { 'zh-CN': "连接机器人聊天以接收验证码和安全通知。", en: "Connect the Bot chat to receive OTPs and security messages." },
   "បើក Telegram បូតដើម្បីចុច Start": { 'zh-CN': "打开 Telegram Bot 并点击 Start", en: "Open the Telegram Bot and press Start" },
@@ -893,7 +893,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "បានអនុម័ត": { km: "បានអនុម័ត", 'zh-CN': "已批准", en: "Approved" },
   "បានបដិសេធ": { km: "បានបដិសេធ", 'zh-CN': "已拒绝", en: "Rejected" },
   "ពាក្យស្នើសុំអ្នកលក់": { 'zh-CN': "卖家申请", en: "Seller applications" },
-  "សូមស្វាគមន៍មកកាន់ 7inOne": { 'zh-CN': "欢迎来到 7inOne", en: "Welcome to 7inOne" },
+  "សូមស្វាគមន៍មកកាន់ Houtly": { 'zh-CN': "欢迎来到 Houtly", en: "Welcome to Houtly" },
   "បង្កើតគណនី": { 'zh-CN': "创建账户", en: "Create account" },
   "ឈ្មោះរបស់អ្នក": { 'zh-CN': "您的姓名", en: "Your name" },
   "លេខទូរស័ព្ទ ឬ អ៊ីមែល": { 'zh-CN': "电话号码或电子邮件", en: "Phone number or email" },
@@ -902,9 +902,9 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "លេខកូដផ្ទៀងផ្ទាត់ SMS": { 'zh-CN': "短信验证码", en: "SMS verification code" },
   "បញ្ចូលលេខកូដ SMS": { 'zh-CN': "输入短信验证码", en: "Enter SMS code" },
   "ឬ ចូលគណនីតាម Telegram": { 'zh-CN': "或使用 Telegram 登录", en: "Or sign in with Telegram" },
-  "ប្រើលេខទូរស័ព្ទ ឬអ៊ីមែលដែលភ្ជាប់ជាមួយគណនី 7inOne របស់អ្នក។": { 'zh-CN': "使用与您的 7inOne 账户关联的电话号码或电子邮件。", en: "Use the phone number or email linked to your 7inOne account." },
+  "ប្រើលេខទូរស័ព្ទ ឬអ៊ីមែលដែលភ្ជាប់ជាមួយគណនី Houtly របស់អ្នក។": { 'zh-CN': "使用与您的 Houtly 账户关联的电话号码或电子邮件。", en: "Use the phone number or email linked to your Houtly account." },
   "ភ្លេចពាក្យសម្ងាត់? សង្គ្រោះតាម Telegram": { 'zh-CN': "忘记密码？通过 Telegram 找回", en: "Forgot password? Recover via Telegram" },
-  "Email គណនី 7inOne": { 'zh-CN': "7inOne 账户邮箱", en: "7inOne account email" },
+  "Email គណនី Houtly": { 'zh-CN': "Houtly 账户邮箱", en: "Houtly account email" },
   "អ្នកគ្រប់គ្រងមិនទាន់ភ្ជាប់ Telegram?": { 'zh-CN': "管理员尚未连接 Telegram？", en: "Admin Telegram not connected yet?" },
   "Admin Recovery Key": { km: "សោសង្គ្រោះអ្នកគ្រប់គ្រង", 'zh-CN': "管理员恢复密钥", en: "Admin recovery key" },
   "ភ្ជាប់ Telegram ទៅអ្នកគ្រប់គ្រង": { 'zh-CN': "将 Telegram 连接到管理员", en: "Connect Telegram to Admin" },
@@ -1108,7 +1108,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ផុសរូបភាព": { 'zh-CN': "发布图片", en: "Post an image" },
   "ប្រើរួច": { 'zh-CN': "二手", en: "Used" },
   "ប្រកាសថ្មីៗទាំងអស់": { 'zh-CN': "所有最新帖子", en: "All recent posts" },
-  "7inOne — ផ្សារទិញលក់អនឡាញនៅកម្ពុជា": { km: "7inOne — ផ្សារទិញលក់អនឡាញនៅកម្ពុជា", en: "7inOne — Cambodia Online Marketplace", 'zh-CN': "7inOne — 柬埔寨在线交易市场" },
+  "Houtly — ផ្សារទិញលក់អនឡាញនៅកម្ពុជា": { km: "Houtly — ផ្សារទិញលក់អនឡាញនៅកម្ពុជា", en: "Houtly — Cambodia Online Marketplace", 'zh-CN': "Houtly — 柬埔寨在线交易市场" },
   "ពណ៌ស្រស់": { km: "ពណ៌ស្រស់", en: "Colorful", 'zh-CN': "彩色模式" },
   "Favorite Deals": { km: "ការផ្តល់ជូនដែលអ្នកចូលចិត្ត", en: "Favorite Deals", 'zh-CN': "精选优惠" },
   "Brand Store": { km: "ហាងម៉ាកផ្លូវការ", en: "Brand Store", 'zh-CN': "品牌店铺" },
@@ -1123,7 +1123,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "Category": { km: "ប្រភេទ", en: "Category", 'zh-CN': "分类" },
   "IT & Technology": { km: "បច្ចេកវិទ្យាព័ត៌មាន និងបច្ចេកវិទ្យា", en: "IT & Technology", 'zh-CN': "信息技术与科技" },
   "សម្អាតតម្រងទាំងអស់": { km: "សម្អាតតម្រងទាំងអស់", en: "Clear all filters", 'zh-CN': "清除所有筛选" },
-  "7INONE CAREERS": { km: "ការងារ 7INONE", en: "7INONE CAREERS", 'zh-CN': "7INONE 招聘" },
+  "HOUTLY CAREERS": { km: "ការងារ HOUTLY", en: "HOUTLY CAREERS", 'zh-CN': "HOUTLY 招聘" },
   "Office & Administration": { km: "ការិយាល័យ និងរដ្ឋបាល", en: "Office & Administration", 'zh-CN': "办公室与行政" },
   "Sales & Marketing": { km: "ការលក់ និងទីផ្សារ", en: "Sales & Marketing", 'zh-CN': "销售与市场营销" },
   "Transport & Delivery": { km: "ដឹកជញ្ជូន និងចែកចាយ", en: "Transport & Delivery", 'zh-CN': "运输与配送" },
@@ -1136,7 +1136,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "Beauty & Services": { km: "សម្រស់ និងសេវាកម្ម", en: "Beauty & Services", 'zh-CN': "美容与服务" },
   "Other Jobs": { km: "ការងារផ្សេងៗ", en: "Other Jobs", 'zh-CN': "其他工作" },
   "0 ការងារ": { km: "0 ការងារ", en: "0 jobs", 'zh-CN': "0 个职位" },
-  "7INONE MEMBER": { km: "សមាជិក 7INONE", en: "7INONE MEMBER", 'zh-CN': "7INONE 会员" },
+  "HOUTLY MEMBER": { km: "សមាជិក HOUTLY", en: "HOUTLY MEMBER", 'zh-CN': "HOUTLY 会员" },
   "ACCOUNT PROFILE": { km: "ប្រវត្តិរូបគណនី", en: "ACCOUNT PROFILE", 'zh-CN': "账户资料" },
   "ACCOUNT SETTINGS": { km: "ការកំណត់គណនី", en: "ACCOUNT SETTINGS", 'zh-CN': "账户设置" },
   "ទីតាំង / ខេត្ត": { km: "ទីតាំង / ខេត្ត", en: "Location / Province", 'zh-CN': "位置 / 省份" },
@@ -1182,11 +1182,11 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ផលិតផលរង់ចាំពិនិត្យ": { km: "ផលិតផលរង់ចាំពិនិត្យ", en: "Products pending review", 'zh-CN': "待审核商品" },
   "មិនមានផលិតផលរង់ចាំអ្នកគ្រប់គ្រងពិនិត្យទេ។": { en: "No products are pending Admin review.", 'zh-CN': "没有待管理员审核的商品。" },
   "កំពុងផ្ទុកផលិតផល...": { km: "កំពុងផ្ទុកផលិតផល...", en: "Loading products...", 'zh-CN': "正在加载商品..." },
-  "7inOne · ទីផ្សារទិញលក់អនឡាញទំនុកចិត្តខ្ពស់នៅកម្ពុជា": { km: "7inOne · ទីផ្សារអនឡាញដែលអាចទុកចិត្តបាននៅកម្ពុជា", en: "7inOne · Trusted online marketplace in Cambodia", 'zh-CN': "7inOne · 柬埔寨值得信赖的在线交易市场" },
+  "Houtly · ទីផ្សារទិញលក់អនឡាញទំនុកចិត្តខ្ពស់នៅកម្ពុជា": { km: "Houtly · ទីផ្សារអនឡាញដែលអាចទុកចិត្តបាននៅកម្ពុជា", en: "Houtly · Trusted online marketplace in Cambodia", 'zh-CN': "Houtly · 柬埔寨值得信赖的在线交易市场" },
   "គណនី": { km: "គណនី", en: "Account", 'zh-CN': "账户" },
   "ហាងខ្ញុំ": { km: "ហាងរបស់ខ្ញុំ", en: "My shop", 'zh-CN': "我的店铺" },
   "សារ": { km: "សារ", en: "Messages", 'zh-CN': "消息" },
-  "7INONE ACCOUNT": { km: "គណនី 7INONE", en: "7INONE ACCOUNT", 'zh-CN': "7INONE 账户" },
+  "HOUTLY ACCOUNT": { km: "គណនី HOUTLY", en: "HOUTLY ACCOUNT", 'zh-CN': "HOUTLY 账户" },
   "បន្តជាមួយ Google": { km: "បន្តជាមួយ Google", en: "Continue with Google", 'zh-CN': "使用 Google 继续" },
   "ឬ ប្រើអ៊ីមែល / លេខទូរស័ព្ទ": { km: "ឬប្រើអ៊ីមែល / លេខទូរស័ព្ទ", en: "Or use email / phone number", 'zh-CN': "或使用电子邮箱 / 手机号码" },
   "JPG, PNG ឬ WEBP · ទំហំអតិបរមា 20MB": { km: "JPG, PNG ឬ WEBP · ទំហំអតិបរមា 20MB", en: "JPG, PNG, or WEBP · Maximum size 20MB", 'zh-CN': "JPG、PNG 或 WEBP · 最大 20MB" },
@@ -1202,10 +1202,10 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ប្រភព៖ DataEF / MLMUPC · Cambodia Geographical List 2025 · បង្ហាញត្រឹមភូមិ": { km: "ប្រភព៖ DataEF / MLMUPC · បញ្ជីភូមិសាស្ត្រកម្ពុជាឆ្នាំ ២០២៥ · បង្ហាញត្រឹមកម្រិតភូមិ", en: "Source: DataEF / MLMUPC · Cambodia Geographical List 2025 · Shown down to village level", 'zh-CN': "来源：DataEF / MLMUPC · 2025 柬埔寨地理列表 · 显示至村级" },
   "PRICE OFFER": { km: "ការស្នើសុំតម្លៃ", en: "PRICE OFFER", 'zh-CN': "价格报价" },
   "កំពុងផ្ទុកសារ...": { km: "កំពុងផ្ទុកសារ...", en: "Loading messages...", 'zh-CN': "正在加载消息..." },
-  "7INONE · SYSTEM UPDATE": { km: "7INONE · ការធ្វើបច្ចុប្បន្នភាពប្រព័ន្ធ", en: "7INONE · SYSTEM UPDATE", 'zh-CN': "7INONE · 系统更新" },
+  "HOUTLY · SYSTEM UPDATE": { km: "HOUTLY · ការធ្វើបច្ចុប្បន្នភាពប្រព័ន្ធ", en: "HOUTLY · SYSTEM UPDATE", 'zh-CN': "HOUTLY · 系统更新" },
   "Admin Login": { km: "ចូលគណនីអ្នកគ្រប់គ្រង", en: "Admin Login", 'zh-CN': "管理员登录" },
   "កំពុងស្ថិតក្នុងទម្រង់អភិវឌ្ឍន៍ (មើលជាមុនសម្រាប់អ្នកគ្រប់គ្រង)": { km: "កំពុងស្ថិតក្នុងទម្រង់សាកល្បងសម្រាប់អ្នកគ្រប់គ្រង", en: "Development mode (Admin Preview)", 'zh-CN': "当前处于开发模式（管理员预览）" },
-  "7INONE PICKS": { km: "ជម្រើសពិសេសពី 7INONE", en: "7INONE PICKS", 'zh-CN': "7INONE 精选" },
+  "HOUTLY PICKS": { km: "ជម្រើសពិសេសពី HOUTLY", en: "HOUTLY PICKS", 'zh-CN': "HOUTLY 精选" },
   "Marketplace highlights": { km: "ចំណុចពិសេសនៃផ្សារ", en: "Marketplace highlights", 'zh-CN': "市场亮点" },
   "Featured banners": { km: "បដាពិសេស", en: "Featured banners", 'zh-CN': "精选横幅" },
   "Featured promotion placeholder": { km: "រូបភាពជំនួសសម្រាប់ប្រូម៉ូសិន", en: "Featured promotion placeholder", 'zh-CN': "促销占位图" },
@@ -1220,7 +1220,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "Featured deals placeholder": { km: "រូបភាពជំនួសសម្រាប់ការផ្តល់ជូន", en: "Featured deals placeholder", 'zh-CN': "精选优惠占位图" },
   "New arrivals": { km: "ទំនិញថ្មីៗ", en: "New arrivals", 'zh-CN': "新品上架" },
   "Featured finds": { km: "ទំនិញពិសេស", en: "Featured finds", 'zh-CN': "精选好物" },
-  "7INONE MARKETPLACE": { km: "ទីផ្សារអនឡាញ 7INONE", en: "7INONE MARKETPLACE", 'zh-CN': "7INONE 网上商城" },
+  "HOUTLY MARKETPLACE": { km: "ទីផ្សារអនឡាញ HOUTLY", en: "HOUTLY MARKETPLACE", 'zh-CN': "HOUTLY 网上商城" },
   "Discover something you’ll love.": { km: "ស្វែងរកអ្វីដែលអ្នកនឹងពេញចិត្ត។", en: "Discover something you’ll love.", 'zh-CN': "发现心仪好物。" },
   "Explore trusted shops and great finds.": { km: "ស្វែងរកហាងដែលគួរឱ្យទុកចិត្ត និងទំនិញល្អៗ។", en: "Explore trusted shops and great finds.", 'zh-CN': "探索值得信赖的店铺与精选好物。" },
   "NEW ARRIVALS": { km: "ទំនិញថ្មីៗ", en: "NEW ARRIVALS", 'zh-CN': "新品上架" },
@@ -1752,7 +1752,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "កូដ": { 'zh-CN': "编号", en: "Code" },
   "ចម្លងកូដផុស": { 'zh-CN': "复制帖子编号", en: "Copy post code" },
   "ខ្ញុំបានអាន និងយល់ព្រមលើ": { 'zh-CN': "我已阅读并同意", en: "I have read and agree to the" },
-  "ច្បាប់ការប្រើប្រាស់ 7inOne": { 'zh-CN': "7inOne 使用规则", en: "7inOne Terms of Use" },
+  "ច្បាប់ការប្រើប្រាស់ Houtly": { 'zh-CN': "Houtly 使用规则", en: "Houtly Terms of Use" },
   "ច្បាប់ការប្រើប្រាស់": { 'zh-CN': "使用规则", en: "Terms of Use" },
   "សូមអាន និងយល់ព្រមលើច្បាប់ការប្រើប្រាស់ជាមុនសិន។": { 'zh-CN': "请先阅读并同意使用规则。", en: "Please read and accept the Terms of Use first." },
   "សូមអានមុនបង្កើតគណនី និងមុនផុស": { 'zh-CN': "创建账户和发帖前请阅读", en: "Please read before creating an account and posting" },
@@ -2085,7 +2085,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "អនុម័ត": { km: "អនុម័ត", en: "Approve", 'zh-CN': "批准" },
   "បដិសេធ": { km: "បដិសេធ", en: "Reject", 'zh-CN': "拒绝" },
   "បានរក្សាទុក KHQR និងតម្លៃសមាជិកភាព": { km: "បានរក្សាទុក KHQR និងតម្លៃសមាជិកភាព", en: "KHQR and membership price saved", 'zh-CN': "KHQR 和会员价格已保存" },
-  "សូមចូលគណនី Phsar ជាមុនសិន។": { km: "សូមចូលគណនី Phsar ជាមុនសិន។", en: "Please sign in to your Phsar account first.", 'zh-CN': "请先登录您的 Phsar 账户。" },
+  "សូមចូលគណនី Houtly ជាមុនសិន។": { km: "សូមចូលគណនី Houtly ជាមុនសិន។", en: "Please sign in to your Houtly account first.", 'zh-CN': "请先登录您的 Houtly 账户。" },
   "KHQR មិនទាន់រួចរាល់ទេ។": { km: "KHQR មិនទាន់រួចរាល់ទេ។", en: "KHQR is not ready yet.", 'zh-CN': "KHQR 尚未准备就绪。" },
   "សូមជ្រើសរើសបង្កាន់ដៃបង់ប្រាក់។": { km: "សូមជ្រើសរើសបង្កាន់ដៃបង់ប្រាក់។", en: "Please select a payment receipt.", 'zh-CN': "请选择付款凭证。" },
   "ឯកសារមិនអាចលើស 20MB។": { km: "ឯកសារមិនអាចលើស 20MB។", en: "The file cannot exceed 20MB.", 'zh-CN': "文件不能超过 20MB。" },
@@ -2144,7 +2144,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
 
   "ប្រវត្តិបង់ប្រាក់": { km: "ប្រវត្តិបង់ប្រាក់", en: "Payment history", 'zh-CN': "付款记录" },
   "កំពុងផ្ទុកប្រវត្តិបង់ប្រាក់…": { km: "កំពុងផ្ទុកប្រវត្តិបង់ប្រាក់…", en: "Loading payment history…", 'zh-CN': "正在加载付款记录…" },
-  "សូមចូលគណនី Phsar ដើម្បីមើលប្រវត្តិបង់ប្រាក់។": { km: "សូមចូលគណនី Phsar ដើម្បីមើលប្រវត្តិបង់ប្រាក់។", en: "Sign in to Phsar to view your payment history.", 'zh-CN': "请登录 Phsar 查看付款记录。" },
+  "សូមចូលគណនី Houtly ដើម្បីមើលប្រវត្តិបង់ប្រាក់។": { km: "សូមចូលគណនី Houtly ដើម្បីមើលប្រវត្តិបង់ប្រាក់។", en: "Sign in to Houtly to view your payment history.", 'zh-CN': "请登录 Houtly 查看付款记录。" },
   "មូលហេតុ៖": { km: "មូលហេតុ៖", en: "Reason:", 'zh-CN': "原因：" },
   "មិនទាន់មានប្រវត្តិបង់ប្រាក់ទេ។": { km: "មិនទាន់មានប្រវត្តិបង់ប្រាក់ទេ។", en: "No payment history yet.", 'zh-CN': "暂无付款记录。" },
   "មិនអាចផ្ទុកប្រវត្តិបង់ប្រាក់បានទេ។": { km: "មិនអាចផ្ទុកប្រវត្តិបង់ប្រាក់បានទេ។", en: "Could not load payment history.", 'zh-CN': "无法加载付款记录。" },
@@ -2368,7 +2368,7 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "រូបភាពបន្ទាប់": { en: "Next image", 'zh-CN': "下一张图片" },
   "លទ្ធភាព Upgrade និងពង្រីក": { en: "Upgrade & Expandability", 'zh-CN': "升级与扩展" },
   "ចំនួនអ្នកមើល": { en: "Views", 'zh-CN': "浏览量" },
-  "ទំព័រដើម 7inOne": { en: "7inOne home", 'zh-CN': "7inOne 首页" },
+  "ទំព័រដើម Houtly": { en: "Houtly home", 'zh-CN': "Houtly 首页" },
   "តំណរហ័ស": { en: "Quick links", 'zh-CN': "快捷链接" },
   "ទីតាំងទំព័រ": { en: "Breadcrumb", 'zh-CN': "页面路径" },
   "លទ្ធផលតាមប្រភេទ": { en: "Category results", 'zh-CN': "分类结果" },
@@ -2381,7 +2381,7 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "ត្រូវការបន្តសុពលភាព": { en: "Needs renewal", 'zh-CN': "需要续期" },
   "លេខកូដអ្នកផ្គត់ផ្គង់": { en: "Supplier key", 'zh-CN': "供应商代码" },
   "ប្រភេទទំនិញ": { en: "Product categories", 'zh-CN': "商品分类" },
-  "ការងារ 7inOne": { en: "7inOne jobs", 'zh-CN': "7inOne 招聘" },
+  "ការងារ Houtly": { en: "Houtly jobs", 'zh-CN': "Houtly 招聘" },
   "បញ្ជីការងារ": { en: "Job listings", 'zh-CN': "职位列表" },
   "សរសេរព័ត៌មានខ្លីៗអំពីខ្លួនអ្នក...": { en: "Write a short bio about yourself...", 'zh-CN': "简单介绍一下自己..." },
   "បិទ Popup": { en: "Close", 'zh-CN': "关闭" },
@@ -2890,7 +2890,7 @@ const state = {
   maintenanceMessage: DEFAULT_MAINTENANCE_MSG,
   faviconUrl: '',
   siteBranding: {
-    siteTitle: '7inOne',
+    siteTitle: 'Houtly',
     siteSubtitle: 'ផ្សារទិញលក់កម្ពុជា',
     heroBadge: 'ផ្សារអនឡាញសម្រាប់អ្នកទាំងអស់គ្នា',
     heroTitle: 'ទិញលក់ងាយៗ នៅជិតអ្នក',
@@ -3122,8 +3122,8 @@ function marketplaceUiTextForLocale(value, locale) {
 function installMarketplaceDynamicTranslations() {
   const run = () => {
     applyMarketplaceDynamicTranslations(document.body);
-    if (window.__7inoneLocaleObserver) window.__7inoneLocaleObserver.disconnect();
-    window.__7inoneLocaleObserver = new MutationObserver(records => {
+    if (window.__houtlyLocaleObserver) window.__houtlyLocaleObserver.disconnect();
+    window.__houtlyLocaleObserver = new MutationObserver(records => {
       records.forEach(record => {
         record.addedNodes.forEach(node => {
           if (node.nodeType === Node.ELEMENT_NODE) applyMarketplaceDynamicTranslations(node);
@@ -3138,23 +3138,23 @@ function installMarketplaceDynamicTranslations() {
         });
       });
     });
-    window.__7inoneLocaleObserver.observe(document.body, { childList: true, subtree: true });
+    window.__houtlyLocaleObserver.observe(document.body, { childList: true, subtree: true });
     // aria-label/title/placeholder set after render (e.g. Save toggles) and text
     // rewritten in place must be translated too.
-    if (window.__7inoneLocaleAttrObserver) window.__7inoneLocaleAttrObserver.disconnect();
-    window.__7inoneLocaleAttrObserver = new MutationObserver(records => {
+    if (window.__houtlyLocaleAttrObserver) window.__houtlyLocaleAttrObserver.disconnect();
+    window.__houtlyLocaleAttrObserver = new MutationObserver(records => {
       const seen = new Set();
       records.forEach(record => {
         const el = record.type === 'characterData' ? record.target.parentElement : record.target;
         if (el && !seen.has(el)) { seen.add(el); applyMarketplaceDynamicTranslations(el); }
       });
     });
-    window.__7inoneLocaleAttrObserver.observe(document.body, { subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'title', 'placeholder'] });
+    window.__houtlyLocaleAttrObserver.observe(document.body, { subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'title', 'placeholder'] });
   };
   if (document.body) run();
   else document.addEventListener('DOMContentLoaded', run, { once: true });
 }
-window.addEventListener('7inone:locale-change', () => {
+window.addEventListener('houtly:locale-change', () => {
   applyMarketplaceDynamicTranslations(document.body);
   const languageSelect = $('siteLanguageSelect');
   if (languageSelect && window.SiteI18n) languageSelect.value = window.SiteI18n.locale;
@@ -3485,7 +3485,7 @@ async function openShopSettings() {
   document.querySelector('[data-seller-tab="shop"]')?.click();
 }
 const isVerifiedSeller = () => state.me?.vendor?.status === 'approved';
-const isInternalAuthEmail = (email) => /@auth\.7inone\.invalid$/i.test(String(email || '').trim());
+const isInternalAuthEmail = (email) => /@auth\.houtly\.invalid$/i.test(String(email || '').trim());
 const profileName = () => state.me?.profile?.display_name || state.session?.user?.user_metadata?.display_name || (isInternalAuthEmail(state.session?.user?.email) ? '' : state.session?.user?.email?.split('@')[0]) || 'គណនីអ្នកប្រើប្រាស់';
 
 function requireLogin() {
@@ -3617,7 +3617,7 @@ function restoreCategoryLayoutToHome() {
   state.activeSubcategory = 'all';
 }
 
-const ROUTE_STATE_SNAPSHOT_KEY = 'ecomstore.routeStateSnapshot';
+const ROUTE_STATE_SNAPSHOT_KEY = 'houtly.routeStateSnapshot';
 function readRouteStateSnapshot(routeHash = window.location.hash) {
   try {
     const navigation = performance.getEntriesByType?.('navigation')?.[0];
@@ -3795,10 +3795,10 @@ function showView(name, options = {}) {
       : name;
 
   try {
-    sessionStorage.setItem('ecomstore.activeView', name);
-    if (name === 'product' && state.currentProduct?.id) sessionStorage.setItem('ecomstore.currentProductId', String(state.currentProduct.id));
-    if (name === 'store' && state.currentStoreId) sessionStorage.setItem('ecomstore.currentStoreId', String(state.currentStoreId));
-    if (name === 'category' && state.activeCategory) sessionStorage.setItem('ecomstore.currentCategory', String(state.activeCategory));
+    sessionStorage.setItem('houtly.activeView', name);
+    if (name === 'product' && state.currentProduct?.id) sessionStorage.setItem('houtly.currentProductId', String(state.currentProduct.id));
+    if (name === 'store' && state.currentStoreId) sessionStorage.setItem('houtly.currentStoreId', String(state.currentStoreId));
+    if (name === 'category' && state.activeCategory) sessionStorage.setItem('houtly.currentCategory', String(state.activeCategory));
   } catch {}
 
   if (!options.fromHistory && window.location.hash !== '#' + routeHash) {
@@ -3973,7 +3973,7 @@ function applyFavicon(url) {
 function applySiteBranding(data = {}) {
   state.siteBranding = { ...state.siteBranding, ...data };
   const b = state.siteBranding;
-  const title = String(b.siteTitle || '7inOne');
+  const title = String(b.siteTitle || 'Houtly');
   const subtitle = String(b.siteSubtitle || 'ផ្សារទិញលក់កម្ពុជា');
 
   document.title = `${title} · ${subtitle}`;
@@ -3983,7 +3983,7 @@ function applySiteBranding(data = {}) {
   if ($('footerSiteSubtitle')) $('footerSiteSubtitle').textContent = subtitle;
 
   // Remember the brand so the next visit paints it at once (see index.html).
-  try { localStorage.setItem('7inone:brand', JSON.stringify({ title, subtitle, logo: b.siteLogoUrl || '', favicon: b.faviconUrl || '', splashScreenUrl: b.splashScreenUrl || '', splashTitle: b.splashTitle || '', splashSubtitle: b.splashSubtitle || '', splashBackgroundColor: b.splashBackgroundColor && b.splashBackgroundColor.toLowerCase() !== '#171a21' ? b.splashBackgroundColor : '', splashTextColor: b.splashTextColor && b.splashTextColor.toLowerCase() !== '#ffffff' ? b.splashTextColor : '' })); } catch {}
+  try { localStorage.setItem('houtly:brand', JSON.stringify({ title, subtitle, logo: b.siteLogoUrl || '', favicon: b.faviconUrl || '', splashScreenUrl: b.splashScreenUrl || '', splashTitle: b.splashTitle || '', splashSubtitle: b.splashSubtitle || '', splashBackgroundColor: b.splashBackgroundColor && b.splashBackgroundColor.toLowerCase() !== '#171a21' ? b.splashBackgroundColor : '', splashTextColor: b.splashTextColor && b.splashTextColor.toLowerCase() !== '#ffffff' ? b.splashTextColor : '' })); } catch {}
   const mark = $('siteLogoMark');
   const shown = mark?.querySelector('img');
   if (mark && b.siteLogoUrl && shown && shown.src === new URL(b.siteLogoUrl, location.href).href) {
@@ -4032,10 +4032,10 @@ async function renderAppSplashScreen() {
     if (typeof image.decode === 'function') image.decode().then(finish, finish);
     window.setTimeout(finish, 3500);
   });
-  const renderVersion = (window.__7inoneSplashRenderVersion || 0) + 1;
-  window.__7inoneSplashRenderVersion = renderVersion;
+  const renderVersion = (window.__houtlySplashRenderVersion || 0) + 1;
+  window.__houtlySplashRenderVersion = renderVersion;
   await Promise.all([preloadImage(splashUrl), preloadImage(logoUrl)]);
-  if (renderVersion !== window.__7inoneSplashRenderVersion) return;
+  if (renderVersion !== window.__houtlySplashRenderVersion) return;
 
   const themeStyles = getComputedStyle(document.documentElement);
   const themePage = themeStyles.getPropertyValue('--theme-page').trim() || '#F5F8FF';
@@ -4049,7 +4049,7 @@ async function renderAppSplashScreen() {
   screen.style.backgroundImage = splashUrl ? `linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)),url("${splashUrl.replace(/["\\]/g, '')}")` : 'none';
   screen.style.backgroundSize = 'cover';
   screen.style.backgroundPosition = 'center';
-  if ($('appSplashTitle')) $('appSplashTitle').textContent = b.splashTitle || b.siteTitle || 'Phsar';
+  if ($('appSplashTitle')) $('appSplashTitle').textContent = b.splashTitle || b.siteTitle || 'Houtly';
   if ($('appSplashSubtitle')) $('appSplashSubtitle').textContent = b.splashSubtitle || b.siteSubtitle || '';
   const logo = $('appSplashLogo');
   if (logo) {
@@ -4080,7 +4080,7 @@ function renderBrandingPreviews() {
   if ($('brandHeroPreviewBadge')) $('brandHeroPreviewBadge').textContent = $('heroBadgeInput')?.value || b.heroBadge || '';
   if ($('brandHeroPreviewTitle')) $('brandHeroPreviewTitle').textContent = $('heroTitleInput')?.value || b.heroTitle || '';
   if ($('brandHeroPreviewSubtitle')) $('brandHeroPreviewSubtitle').textContent = $('heroSubtitleInput')?.value || b.heroSubtitle || '';
-  const splashTitle = $('splashTitleInput')?.value || b.splashTitle || $('brandTitleInput')?.value || b.siteTitle || 'Phsar';
+  const splashTitle = $('splashTitleInput')?.value || b.splashTitle || $('brandTitleInput')?.value || b.siteTitle || 'Houtly';
   const splashSubtitle = $('splashSubtitleInput')?.value || b.splashSubtitle || $('brandSubtitleInput')?.value || b.siteSubtitle || '';
   const splashFile = $('brandingSplashUpload')?.files?.[0];
   const splashImage = splashFile ? URL.createObjectURL(splashFile) : ($('clearSplashImage')?.checked ? '' : (b.splashScreenUrl || ''));
@@ -4134,7 +4134,7 @@ function renderHomeSidePosters() {
       return;
     }
 
-    const content = `<img src="${esc(item.url)}" alt="${esc(item.alt || '7inOne promotion')}" loading="lazy" />`;
+    const content = `<img src="${esc(item.url)}" alt="${esc(item.alt || 'Houtly promotion')}" loading="lazy" />`;
     target.innerHTML = item.link
       ? `<a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">${content}</a>`
       : content;
@@ -4174,7 +4174,7 @@ function productCardShortCaption(product = {}) {
 
 function productDescriptionParts(product = {}) {
   const raw = String(product.description || '');
-  if (/<!--\s*(?:7INONE:)?MORE\s*-->/.test(raw)) {
+  if (/<!--\s*(?:HOUTLY:)?MORE\s*-->/.test(raw)) {
     const parts = raw.split(PRODUCT_DESC_MARKER_PATTERN).map(part => part.trim());
     const head = parts[0];
     const rest = parts.slice(1).filter(Boolean).join('\n\n');
@@ -4961,8 +4961,8 @@ document.addEventListener('click', event => {
   event.stopPropagation();
   if (!isAdmin()) { toast(marketplaceUiText('សម្រាប់ Admin ប៉ុណ្ណោះ។'), 'error'); return; }
   const product = state.products.find(item => String(item.id) === String(editButton.dataset.id)) ||
-    (editButton.dataset.id === '__phsar_pos_demo__khmerpos-v1' ? {
-      id: '__phsar_pos_demo__khmerpos-v1',
+    (editButton.dataset.id === '__houtly_pos_demo__khmerpos-v1' ? {
+      id: '__houtly_pos_demo__khmerpos-v1',
       demoProduct: true,
       demoStyle: 'khmerpos',
       title: khmerPosDemoCardSettings?.title || 'KhmerPOS Demo v1.0',
@@ -4999,7 +4999,7 @@ function marketplaceCard(item, index) {
       <div class="sh listing-poster-row">
         <span class="listing-poster-avatar">${item.poster?.avatar_url ? `<img src="${esc(item.poster.avatar_url)}" alt="">` : esc(Array.from(item.poster?.display_name || '7')[0])}</span>
         <span class="listing-poster-name">${esc(item.poster?.display_name || 'អ្នកប្រើប្រាស់')}</span>
-        <span class="listing-poster-kind">${esc(item.listing_subtitle || labels[item.listing_type] || '7inOne')}</span>
+        <span class="listing-poster-kind">${esc(item.listing_subtitle || labels[item.listing_type] || 'Houtly')}</span>
       </div>
       <p class="mt"><span class="cd-time-meta">${timeAgoKm(item.created_at)}</span><span class="cd-location-meta">${ic('pin', 11)}<span>${esc(normalizeKhLocation(item.location))}</span></span></p>
     </div>
@@ -5288,7 +5288,7 @@ function renderProducts() {
       (state.activeSubcategory === 'all' || state.activeSubcategory === 'ប្រព័ន្ធ POS') &&
       !hasActiveProductFilters && posDemoMatchesSearch) {
     list.push({
-      id: '__phsar_pos_demo__khmerpos-v1',
+      id: '__houtly_pos_demo__khmerpos-v1',
       listing_type: 'product',
       demoProduct: true,
       demoIndustry: 'khmerpos',
@@ -5593,7 +5593,7 @@ async function loadProducts(options = {}) {
     state.productsCacheByKey ||= new Map();
     state.productsCacheByKey.set(cacheKey, { savedAt: Date.now(), data: loadedListings, hasMore: state.listingsHasMore, nextOffset: state.listingsNextOffset });
     if (state.productsCacheByKey.size > 12) state.productsCacheByKey.delete(state.productsCacheByKey.keys().next().value);
-    try { sessionStorage.removeItem('7inone.marketplace.products.v1'); } catch {}
+    try { sessionStorage.removeItem('houtly.marketplace.products.v1'); } catch {}
 
     if (typeof state.productsEmptyHomeOriginal === 'string') {
       emptyHome.innerHTML = state.productsEmptyHomeOriginal;
@@ -5680,7 +5680,7 @@ function syncHomeHeroImagesFromProducts() {
 
 // Show the last banner images immediately on refresh instead of flashing the
 // placeholder artwork and then swapping to the real banner a moment later.
-const HERO_CACHE_KEY = '7inone.hero.images.v1';
+const HERO_CACHE_KEY = 'houtly.hero.images.v1';
 (function restoreCachedHeroImages() {
   try {
     const urls = JSON.parse(localStorage.getItem(HERO_CACHE_KEY) || '[]');
@@ -6794,14 +6794,14 @@ async function showDetailPageShell(context) {
 function persistDetailPageRoute(context) {
   if (!context) return;
   try {
-    sessionStorage.setItem('ecomstore.activeView', 'product');
-    sessionStorage.setItem('ecomstore.currentProductId', context.listingId);
+    sessionStorage.setItem('houtly.activeView', 'product');
+    sessionStorage.setItem('houtly.currentProductId', context.listingId);
     if (context.type !== 'product') {
-      sessionStorage.setItem('ecomstore.currentListingType', context.type);
-      sessionStorage.setItem('ecomstore.currentListingId', context.listingId);
+      sessionStorage.setItem('houtly.currentListingType', context.type);
+      sessionStorage.setItem('houtly.currentListingId', context.listingId);
     } else {
-      sessionStorage.removeItem('ecomstore.currentListingType');
-      sessionStorage.removeItem('ecomstore.currentListingId');
+      sessionStorage.removeItem('houtly.currentListingType');
+      sessionStorage.removeItem('houtly.currentListingId');
     }
   } catch {}
 }
@@ -7258,7 +7258,7 @@ function bindListingDetailActions(root, item) {
     }
     if (action === 'share') {
       const route = item.listing_type === 'product' ? '#product/' + encodeURIComponent(item.id) : '#product/' + encodeURIComponent(item.listing_type) + '/' + encodeURIComponent(item.id);
-      openShareSheet({ url: location.origin + location.pathname + route, title: item.title || '7inOne' });
+      openShareSheet({ url: location.origin + location.pathname + route, title: item.title || 'Houtly' });
       return;
     }
     if (!requireLogin()) return;
@@ -7779,7 +7779,7 @@ function initProductImageSaveContextMenu() {
       if (pendingUrl) {
         const link = document.createElement('a');
         link.href = pendingUrl;
-        link.download = 'phsar-image.webp';
+        link.download = 'houtly-image.webp';
         link.hidden = true;
         document.body.append(link);
         link.click();
@@ -8388,8 +8388,8 @@ async function openStorefront(vendorId, options = {}) {
     currentStoreBrand: 'all', currentStoreKind: 'product', currentStoreListings: [], currentStoreListingCat: 'all', currentStoreMoreOpen: false
   });
   try {
-    sessionStorage.setItem('ecomstore.currentStoreId', storeId);
-    sessionStorage.setItem('ecomstore.activeView', 'store');
+    sessionStorage.setItem('houtly.currentStoreId', storeId);
+    sessionStorage.setItem('houtly.activeView', 'store');
     await showView('store', { preserveScroll: Boolean(options.preserveScroll) });
     if (!isCurrent()) return false;
     void loadStoreFollow(storeId);
@@ -9137,7 +9137,7 @@ async function renderProfile() {
   $('profileHeadingName').textContent = accountDisplayName();
   $('profileHeadingMeta').textContent = shop
     ? [shop.public_shop_id ? 'ID ' + shop.public_shop_id : '', shop.store_location || shop.address || '', contactLine].filter(Boolean).join(' · ')
-    : (contactLine || 'សមាជិក 7inOne');
+    : (contactLine || 'សមាជិក Houtly');
   // Shop accounts edit the shop (name, logo, cover) instead of a personal profile.
   $('view-profile').classList.toggle('is-shop-account', Boolean(shop));
   $('avatarCam')?.classList.toggle('hidden', Boolean(shop));
@@ -9157,7 +9157,7 @@ async function renderProfile() {
 
   const cover = $('view-profile').querySelector('.cover');
   setProfileCover(cover, shop ? (shop.store_cover_url || '') : (p.cover_url || ''));
-  $('profileApplyLabel').textContent = isAdmin() ? 'ផ្ទាំងអ្នកគ្រប់គ្រង' : shop ? 'គ្រប់គ្រងហាង' : state.me.vendor ? 'មើលស្ថានភាពហាង' : 'បើកហាងលក់នៅ 7inOne';
+  $('profileApplyLabel').textContent = isAdmin() ? 'ផ្ទាំងអ្នកគ្រប់គ្រង' : shop ? 'គ្រប់គ្រងហាង' : state.me.vendor ? 'មើលស្ថានភាពហាង' : 'បើកហាងលក់នៅ Houtly';
   // Posts and the shop live in «ផ្ទាំងគ្រប់គ្រងហាង» for anyone who has a shop.
   document.querySelectorAll('#view-profile [data-no-shop]').forEach(node => { node.hidden = Boolean(state.me.vendor); });
   document.querySelectorAll('#view-profile [data-shop-only]').forEach(node => { node.hidden = !state.me.vendor; });
@@ -10228,7 +10228,7 @@ function enhanceSearchCategoryPicker() {
       }
     });
     select.addEventListener('change', syncSearchCategoryPicker);
-    window.addEventListener('7inone:locale-change', enhanceSearchCategoryPicker);
+    window.addEventListener('houtly:locale-change', enhanceSearchCategoryPicker);
   }
 
   const menu = picker.querySelector('.search-category-menu');
@@ -11208,7 +11208,7 @@ function postingDraftEntityId(kind, form) {
 }
 function postingDraftStorageKey(kind, form, entityIdOverride = null) {
   const entityId = entityIdOverride == null ? postingDraftEntityId(kind, form) : String(entityIdOverride || 'new');
-  return '7inone:posting-draft:v1:' + encodeURIComponent(postingDraftOwnerId()) + ':' +
+  return 'houtly:posting-draft:v1:' + encodeURIComponent(postingDraftOwnerId()) + ':' +
     kind + ':' + encodeURIComponent(entityId);
 }
 function postingDraftFieldEntries(form) {
@@ -12387,7 +12387,7 @@ function printSellerOrder() {
   const panel = $('sellerOrderDrawer')?.querySelector('.sdo-body'); if (!panel) return;
   const title = $('sellerOrderTitle')?.textContent || '';
   const w = window.open('', '_blank', 'width=720,height=900'); if (!w) return;
-  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:system-ui,"Noto Sans Khmer",sans-serif;padding:24px;color:#111}h1{font-size:20px}h4{margin:18px 0 6px;color:#555;font-size:13px}img{width:48px;height:48px;object-fit:cover;border-radius:8px}svg{width:14px;height:14px}.sdo-item{display:flex;gap:10px;align-items:center;margin:6px 0}.sdo-item-copy{flex:1;display:flex;flex-direction:column}.sdo-kv{display:grid;grid-template-columns:110px 1fr;gap:4px 10px}button,.sdo-ib,.sdo-steps{display:none!important}.sdo-total{display:flex;justify-content:space-between;font-weight:700;border-top:1px dashed #ccc;margin-top:6px;padding-top:6px}</style></head><body><h1>${esc(document.title.split('|')[0] || '7inOne')} · ${esc(title)}</h1>${panel.innerHTML}</body></html>`);
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:system-ui,"Noto Sans Khmer",sans-serif;padding:24px;color:#111}h1{font-size:20px}h4{margin:18px 0 6px;color:#555;font-size:13px}img{width:48px;height:48px;object-fit:cover;border-radius:8px}svg{width:14px;height:14px}.sdo-item{display:flex;gap:10px;align-items:center;margin:6px 0}.sdo-item-copy{flex:1;display:flex;flex-direction:column}.sdo-kv{display:grid;grid-template-columns:110px 1fr;gap:4px 10px}button,.sdo-ib,.sdo-steps{display:none!important}.sdo-total{display:flex;justify-content:space-between;font-weight:700;border-top:1px dashed #ccc;margin-top:6px;padding-top:6px}</style></head><body><h1>${esc(document.title.split('|')[0] || 'Houtly')} · ${esc(title)}</h1>${panel.innerHTML}</body></html>`);
   w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
 }
 function exportSellerOrdersCsv() {
@@ -12561,7 +12561,7 @@ async function loadAdminImageWatermark() {
     const result = await api('/api/admin/image-watermark');
     const value = result.data || {};
     $('imageWatermarkEnabled').checked = value.enabled !== false;
-    $('imageWatermarkText').value = value.text || 'Phsar';
+    $('imageWatermarkText').value = value.text || 'Houtly';
     $('imageWatermarkFontSize').value = value.fontSize || 72;
     $('imageWatermarkColor').value = value.color || '#e5e7eb';
     $('imageWatermarkOpacity').value = Math.round((value.opacity || 0.22) * 100);
@@ -12582,7 +12582,7 @@ function syncImageWatermarkPreview() {
     sampleImage.src = homeProductImage;
     sampleImage.dataset.source = homeProductImage;
   }
-  marker.textContent = $('imageWatermarkText')?.value || 'Phsar';
+  marker.textContent = $('imageWatermarkText')?.value || 'Houtly';
   marker.style.left = position.x + '%'; marker.style.top = position.y + '%';
   const configuredSize = Math.max(8, Number($('imageWatermarkFontSize')?.value) || 72);
   const stageRect = stage.getBoundingClientRect();
@@ -12655,7 +12655,7 @@ function bindImageWatermarkControls() {
   ['pointerup','pointercancel','lostpointercapture'].forEach(name => marker.addEventListener(name, () => { dragging = false; }));
   $('saveImageWatermark')?.addEventListener('click', async () => {
     const position = window.imageWatermarkPosition || { x: 50, y: 50 };
-    const payload = { enabled: Boolean($('imageWatermarkEnabled')?.checked), text: $('imageWatermarkText')?.value || 'Phsar', fontSize: Number($('imageWatermarkFontSize')?.value) || 12, color: $('imageWatermarkColor')?.value || '#ffffff', opacity: (Number($('imageWatermarkOpacity')?.value) || 12) / 100, x: position.x, y: position.y };
+    const payload = { enabled: Boolean($('imageWatermarkEnabled')?.checked), text: $('imageWatermarkText')?.value || 'Houtly', fontSize: Number($('imageWatermarkFontSize')?.value) || 12, color: $('imageWatermarkColor')?.value || '#ffffff', opacity: (Number($('imageWatermarkOpacity')?.value) || 12) / 100, x: position.x, y: position.y };
     try { await api('/api/admin/image-watermark', { method: 'PATCH', body: JSON.stringify(payload) }); toast('បានរក្សាទុក Watermark ជោគជ័យ។'); closeModal(); }
     catch (error) { toast(error.message || 'មិនអាចរក្សាទុក Watermark បានទេ។', 'error'); }
   });
@@ -13078,7 +13078,7 @@ async function renderAdmin() {
   switchAdminPanel(state.adminPanel || 'system');
   api('/api/admin/moderation/reports').then(res => syncReportsBadge(res.total || 0)).catch(() => {});
   const b = state.siteBranding;
-  $('brandTitleInput').value = b.siteTitle || '7inOne';
+  $('brandTitleInput').value = b.siteTitle || 'Houtly';
   $('brandSubtitleInput').value = b.siteSubtitle || '';
   $('heroBadgeInput').value = b.heroBadge || '';
   $('heroTitleInput').value = b.heroTitle || '';
@@ -13307,8 +13307,8 @@ function renderSellerChatMessages(messages, forceScroll = false) {
 
 // Skeletons use the same row/bubble classes as the real chat, and as many rows / the same bubble
 // sides and kinds as the person had last time (kept on this device), so loading looks like the real list.
-const CHAT_SK_COUNT_KEY = 'phsar.chatInboxCount';
-const CHAT_SK_SHAPE_KEY = 'phsar.chatSkShape:';
+const CHAT_SK_COUNT_KEY = 'houtly.chatInboxCount';
+const CHAT_SK_SHAPE_KEY = 'houtly.chatSkShape:';
 function chatInboxSkeleton() {
   let count = 3;
   try { const saved = Number(localStorage.getItem(CHAT_SK_COUNT_KEY)); if (saved > 0) count = Math.min(8, saved); } catch {}
@@ -13824,7 +13824,7 @@ function syncSellerChatComposer() {
    option. The server re-checks every price and stock level at checkout
    (POST /api/orders already takes several items).
    -------------------------------------------------------------------------- */
-const CART_KEY = '7inone.cart.v1';
+const CART_KEY = 'houtly.cart.v1';
 // The cart belongs to the signed-in account (kept per account on this device):
 // signed out → empty cart; signing in again brings that account's cart back.
 function cartStorageKey() {
@@ -13912,7 +13912,7 @@ function renderCart() {
 // ===== «បានមើលថ្មីៗ» (recently viewed, per account) =====
 function countJobView(id) {
   if (!id) return;
-  const key = '7inone.jobViewed.' + id;
+  const key = 'houtly.jobViewed.' + id;
   try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch {}
   void api('/api/jobs/' + encodeURIComponent(id) + '/view', { method: 'POST', silent: true }).catch(() => {});
 }
@@ -14199,7 +14199,7 @@ function openAuth(mode = 'login') {
 }
 
 function mountTelegramLoginWidget() {
-  return mountTelegramWidget('telegramLoginWidget', 'on7inOneTelegramLogin', 'telegramLoginWidgetMounted');
+  return mountTelegramWidget('telegramLoginWidget', 'onHoutlyTelegramLogin', 'telegramLoginWidgetMounted');
 }
 
 function mountTelegramWidget(containerId, callbackName, mountedKey) {
@@ -14267,7 +14267,7 @@ async function completeTelegramLogin(identity) {
 async function completeTelegramLink(identity) {
   if (state.telegramAuthPending) return;
   if (!state.session) {
-    toast('សូមចូលគណនី 7inOne ជាមុនសិន។', 'warning');
+    toast('សូមចូលគណនី Houtly ជាមុនសិន។', 'warning');
     return;
   }
   state.telegramAuthPending = true;
@@ -14287,12 +14287,12 @@ async function completeTelegramLink(identity) {
   }
 }
 
-window.on7inOneTelegramLogin = identity => { void completeTelegramLogin(identity); };
-window.on7inOneTelegramLink = identity => { void completeTelegramLink(identity); }
+window.onHoutlyTelegramLogin = identity => { void completeTelegramLogin(identity); };
+window.onHoutlyTelegramLink = identity => { void completeTelegramLink(identity); }
 
 // Sign-up: buyer or seller. A seller is sent straight to the open-shop form after the
 // account exists (password, Google or Telegram), so the account becomes a shop account.
-const PENDING_SELLER_SIGNUP_KEY = '7inone.pendingSellerSignup';
+const PENDING_SELLER_SIGNUP_KEY = 'houtly.pendingSellerSignup';
 function setSignupRole(role) {
   state.signupRole = role === 'seller' ? 'seller' : 'buyer';
   document.querySelectorAll('[data-auth-role]').forEach(button => {
@@ -14340,7 +14340,7 @@ function authNeedsAgreement() {
 }
 document.addEventListener('change', event => { if (event.target.id === 'authAgree') syncAuthAgree(); });
 
-// «ច្បាប់ការប្រើប្រាស់ 7inOne»: read before creating an account; also linked in the footer and in notices.
+// «ច្បាប់ការប្រើប្រាស់ Houtly»: read before creating an account; also linked in the footer and in notices.
 const SITE_RULES = [
   ['ព័ត៌មានពិត', 'ឈ្មោះ តម្លៃ ស្ថានភាព និងរូបភាពទំនិញ ត្រូវតែពិត។ ប្រើរូបថតផ្ទាល់របស់ទំនិញ។'],
   ['ទំនិញ និងសេវាហាមឃាត់', 'ហាមផុស ឬលក់៖', ['គ្រឿងញៀន', 'អាវុធ / គ្រឿងផ្ទុះ', 'ឯកសារក្លែង', 'ទំនិញលួច / ក្លែងក្លាយ', 'សត្វព្រៃការពារ', 'ថ្នាំគ្មានច្បាប់', 'ល្បែងស៊ីសង', 'សេវាផ្លូវភេទ']],
@@ -14354,7 +14354,7 @@ function openRules({ agree = false } = {}) {
   if (!sheet) { sheet = document.createElement('div'); sheet.id = 'rulesSheet'; sheet.className = 'rules-sheet'; sheet.hidden = true; document.body.appendChild(sheet); }
   sheet.innerHTML = `<div class="rules-dim" data-rules-close></div>
     <section class="rules-box" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
-      <header class="rules-head"><span class="rules-icon">${ic('shield', 20)}</span><span class="rules-title"><b id="rulesTitle">ច្បាប់ការប្រើប្រាស់ 7inOne</b><small>សូមអានមុនបង្កើតគណនី និងមុនផុស</small></span><button type="button" class="rules-x" data-rules-close aria-label="បិទ" title="បិទ">${ic('x', 18)}</button></header>
+      <header class="rules-head"><span class="rules-icon">${ic('shield', 20)}</span><span class="rules-title"><b id="rulesTitle">ច្បាប់ការប្រើប្រាស់ Houtly</b><small>សូមអានមុនបង្កើតគណនី និងមុនផុស</small></span><button type="button" class="rules-x" data-rules-close aria-label="បិទ" title="បិទ">${ic('x', 18)}</button></header>
       <div class="rules-body">
         ${SITE_RULES.map(([title, text, banned], i) => `<div class="rules-row"><span class="rules-n">${i + 1}</span><span><b>${esc(title)}</b><p>${esc(text)}</p>${banned ? `<span class="rules-ban">${banned.map(x => `<span>✕ <span>${esc(x)}</span></span>`).join('')}</span>` : ''}</span></div>`).join('')}
         <div class="rules-row is-warn"><span class="rules-n">!</span><span><b>បើបំពានច្បាប់</b><p>អ្នកគ្រប់គ្រងនឹងលុបការផុស ហើយផ្ញើសារជូនដំណឹងប្រាប់មូលហេតុ។</p>
@@ -14421,7 +14421,7 @@ function setAuthMode(mode) {
   $('authName').required = reg;
   $('authPassword').minLength = reg ? 8 : 6;
   $('authPassword').setAttribute('autocomplete', reg ? 'new-password' : 'current-password');
-  $('authTitle').textContent = reg ? 'បង្កើតគណនី 7inOne' : 'សូមស្វាគមន៍មកកាន់ 7inOne';
+  $('authTitle').textContent = reg ? 'បង្កើតគណនី Houtly' : 'សូមស្វាគមន៍មកកាន់ Houtly';
   $('authSubmit').textContent = reg ? 'បង្កើតគណនី' : 'ចូលគណនី';
   $('authRoleWrap')?.classList.toggle('hidden', !reg);
   $('authAgreeWrap')?.classList.toggle('hidden', !reg);
@@ -14436,7 +14436,7 @@ function setAuthMode(mode) {
 
 async function renderTelegramSecurity() {
   if (!state.session) return;
-  mountTelegramWidget('telegramProfileWidget', 'on7inOneTelegramLink', 'telegramProfileWidgetMounted');
+  mountTelegramWidget('telegramProfileWidget', 'onHoutlyTelegramLink', 'telegramProfileWidgetMounted');
   try {
     const res = await api('/api/me/telegram');
     const connected = Boolean(res.data?.connected);
@@ -15253,7 +15253,7 @@ function applySiteTheme(theme, persist = true) {
   const themeColor = document.querySelector('meta[name="theme-color"]');
   if (themeColor) themeColor.setAttribute('content', selected === 'colorful' ? '#F5F7FF' : '#1B2838');
   if (persist) {
-    try { localStorage.setItem('7inone.theme', selected); } catch (error) {
+    try { localStorage.setItem('houtly.theme', selected); } catch (error) {
       console.warn('Could not save theme preference:', error.message);
     }
   }
@@ -15287,7 +15287,7 @@ function bindEvents() {
   });
   document.addEventListener('click', (event) => { if (!event.target.closest?.('#siteLanguageControl')) closeLang(); });
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeLang(); });
-  window.addEventListener('7inone:locale-change', syncLangSwitch);
+  window.addEventListener('houtly:locale-change', syncLangSwitch);
   syncLangSwitch();
   if (languageSelect && window.SiteI18n) {
     languageSelect.value = window.SiteI18n.locale;
@@ -15938,7 +15938,7 @@ function bindEvents() {
 
     button.disabled = true;
     try {
-      sessionStorage.setItem('7inone.googleOAuthPending', '1');
+      sessionStorage.setItem('houtly.googleOAuthPending', '1');
       const redirectTo = window.location.origin + window.location.pathname + window.location.search;
       const { error } = await state.supabase.auth.signInWithOAuth({
         provider: 'google',
@@ -15946,7 +15946,7 @@ function bindEvents() {
       });
       if (error) throw error;
     } catch (error) {
-      try { sessionStorage.removeItem('7inone.googleOAuthPending'); } catch {}
+      try { sessionStorage.removeItem('houtly.googleOAuthPending'); } catch {}
       toast(error.message || 'មិនអាចចូលតាម Google បានទេ។', 'error');
       button.disabled = false;
     }
@@ -16266,7 +16266,7 @@ function bindEvents() {
     const go = e.target.closest('[data-sd-go]');
     if (go) { const [tab, filter] = go.dataset.sdGo.split(':'); switchSellerTab(tab, filter || null); return; }
     if (e.target.closest('[data-sd-verify]')) { openSellerModal(); return; }
-    if (e.target.closest('#sellerShareShop, [data-sd-share-shop]')) { const v = state.me?.vendor; if (v?.id) openShareSheet({ url: location.origin + location.pathname + '#store/' + encodeURIComponent(v.id), title: v.store_name || '7inOne' }); return; }
+    if (e.target.closest('#sellerShareShop, [data-sd-share-shop]')) { const v = state.me?.vendor; if (v?.id) openShareSheet({ url: location.origin + location.pathname + '#store/' + encodeURIComponent(v.id), title: v.store_name || 'Houtly' }); return; }
     if (e.target.closest('#sellerViewShop, [data-sd-view-shop]')) { const id = state.me?.vendor?.id; if (id) void openStorefront(id); return; }
     const tab = e.target.closest('[data-seller-tab]');
     if (tab) { switchSellerTab(tab.dataset.sellerTab); return; }
@@ -17079,8 +17079,8 @@ function startSitePresence() {
   const newId = () => { try { return crypto.randomUUID(); } catch { return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2); } };
   // One ID per browser (shared by all its tabs) so a person counts once; each tab has its own tab ID.
   let visitorId = '';
-  try { visitorId = localStorage.getItem('7inone:visitor') || ''; } catch {}
-  if (!/^[A-Za-z0-9-]{16,80}$/.test(visitorId)) { visitorId = newId(); try { localStorage.setItem('7inone:visitor', visitorId); } catch {} }
+  try { visitorId = localStorage.getItem('houtly:visitor') || ''; } catch {}
+  if (!/^[A-Za-z0-9-]{16,80}$/.test(visitorId)) { visitorId = newId(); try { localStorage.setItem('houtly:visitor', visitorId); } catch {} }
   state.sitePresenceVisitorId = visitorId;
   state.sitePresenceTabId = newId();
   void sendSitePresence();
@@ -17304,7 +17304,7 @@ function invTeamDetailHtml() {
   const link = m.status === 'invited' && m.invite_code ? invInviteUrl(m.invite_code) : '';
   return `<div class="inv-tm-head"><span class="inv-av is-big">${invInitials(m.name || m.label || '+')}</span><span><b>${esc(m.name || m.label || 'សមាជិកថ្មី')}</b><small>${m.status === 'active' ? esc(INV_ROLE_NAMES[m.role]) : sel === 'new' ? 'អញ្ជើញតាមតំណ' : m.invite_expired ? 'តំណផុតកំណត់' : 'កំពុងរង់ចាំការទទួល'}</small></span></div>
     ${m.status !== 'active' ? `<label class="inv-f"><span>ឈ្មោះសម្គាល់ (មិនចាំបាច់)</span><input data-tm-label maxlength="60" value="${esc(m.label || '')}" placeholder="ឧ. Sokha"></label>` : ''}
-    ${link ? `<div class="inv-tm-link"><p class="ad-lbl"><span>តំណអញ្ជើញ</span> · <span>ផុតកំណត់</span> <span>${esc(fmtDate(m.invite_expires_at))}</span></p><div class="inv-tm-linkbox"><input readonly value="${esc(link)}" aria-label="តំណអញ្ជើញ"><button type="button" class="inv-ghost" data-tm-copy>${ic('copy', 15)} ចម្លង</button><a class="inv-ghost" data-tm-tg href="https://t.me/share/url?url=${encodeURIComponent(link)}" target="_blank" rel="noopener">${ic('send', 15)} Telegram</a></div><small class="inv-tm-note">ផ្ញើតំណនេះទៅសមាជិក · គេត្រូវចូលគណនី 7inOne ហើយចុច «ចូលរួម»</small></div>` : ''}
+    ${link ? `<div class="inv-tm-link"><p class="ad-lbl"><span>តំណអញ្ជើញ</span> · <span>ផុតកំណត់</span> <span>${esc(fmtDate(m.invite_expires_at))}</span></p><div class="inv-tm-linkbox"><input readonly value="${esc(link)}" aria-label="តំណអញ្ជើញ"><button type="button" class="inv-ghost" data-tm-copy>${ic('copy', 15)} ចម្លង</button><a class="inv-ghost" data-tm-tg href="https://t.me/share/url?url=${encodeURIComponent(link)}" target="_blank" rel="noopener">${ic('send', 15)} Telegram</a></div><small class="inv-tm-note">ផ្ញើតំណនេះទៅសមាជិក · គេត្រូវចូលគណនី Houtly ហើយចុច «ចូលរួម»</small></div>` : ''}
     ${m.invite_expired ? `<button type="button" class="inv-ghost" data-tm-renew>${ic('refresh-cw', 15)} បង្កើតតំណថ្មី</button>` : ''}
     <p class="ad-lbl">តួនាទី</p>
     <div class="inv-tabs inv-tm-roles">${['manager', 'stock', 'seller', 'custom'].map(r => `<button type="button" class="${m.role === r ? 'is-active' : ''}" data-tm-role="${r}">${esc(INV_ROLE_NAMES[r])}</button>`).join('')}</div>
@@ -17562,7 +17562,7 @@ async function openJoinDialog(code) {
   if (!code) return;
   if (!state.session) {
     state.pendingJoinCode = code;
-    invDialog('invJoinDialog', `<div class="ad-dlg-head"><h3>ចូលរួមក្រុមការងារហាង</h3><button type="button" class="ad-ib" data-inv-close aria-label="បិទ" title="បិទ">${ic('x', 18)}</button></div><p class="inv-none">ចូលគណនី 7inOne ជាមុនសិន ដើម្បីទទួលការអញ្ជើញ។</p><div class="ad-dlg-foot"><span class="inv-sp"></span><button type="button" class="inv-main" data-join-login>ចូលគណនី</button></div>`);
+    invDialog('invJoinDialog', `<div class="ad-dlg-head"><h3>ចូលរួមក្រុមការងារហាង</h3><button type="button" class="ad-ib" data-inv-close aria-label="បិទ" title="បិទ">${ic('x', 18)}</button></div><p class="inv-none">ចូលគណនី Houtly ជាមុនសិន ដើម្បីទទួលការអញ្ជើញ។</p><div class="ad-dlg-foot"><span class="inv-sp"></span><button type="button" class="inv-main" data-join-login>ចូលគណនី</button></div>`);
     return;
   }
   state.pendingJoinCode = '';
@@ -18170,8 +18170,8 @@ const BOOK_LANG_NAME = { km: 'ខ្មែរ', en: 'English', zh: '中文' };
 const BOOK_COLORS = [['#0f766e', '#115e59'], ['#1e3a8a', '#1d4ed8'], ['#9a3412', '#c2410c'], ['#3730a3', '#4f46e5'], ['#831843', '#be185d'], ['#365314', '#4d7c0f'], ['#7c2d12', '#b45309'], ['#134e4a', '#0e7490'], ['#4c1d95', '#7c3aed'], ['#1f2937', '#4b5563'], ['#7f1d1d', '#b91c1c'], ['#164e63', '#0369a1']];
 const library = { list: [], loaded: false, loading: null, q: '', shops: null, progress: {}, progressUserId: null, progressLoading: null };
 const bookStore = {
-  get(key, fallback) { try { const v = localStorage.getItem('phsar:books:' + key); return v === null ? fallback : JSON.parse(v); } catch { return fallback; } },
-  set(key, value) { try { localStorage.setItem('phsar:books:' + key, JSON.stringify(value)); } catch {} }
+  get(key, fallback) { try { const v = localStorage.getItem('houtly:books:' + key); return v === null ? fallback : JSON.parse(v); } catch { return fallback; } },
+  set(key, value) { try { localStorage.setItem('houtly:books:' + key, JSON.stringify(value)); } catch {} }
 };
 const bookSiteLang = () => { const l = window.SiteI18n?.locale || 'km'; return l === 'zh-CN' ? 'zh' : (l === 'en' ? 'en' : 'km'); };
 // Readers get PDF versions only (older Word versions are listed for Admin, to be replaced).
@@ -18638,7 +18638,7 @@ const bookDocs = new Map();
 function bookOpenDoc(book, ver, fresh) {
   const url = bookPdfUrl(book, ver, fresh);
   if (!bookDocs.has(url)) {
-    const p = loadPdfJs().then(pdfjs => pdfjs.getDocument({ url, disableAutoFetch: true, disableStream: true, rangeChunkSize: 262144, worker: window.phsarPdfWorker || undefined }).promise);
+    const p = loadPdfJs().then(pdfjs => pdfjs.getDocument({ url, disableAutoFetch: true, disableStream: true, rangeChunkSize: 262144, worker: window.houtlyPdfWorker || undefined }).promise);
     p.catch(() => bookDocs.delete(url));
     bookDocs.set(url, p);
     for (const [k, v] of bookDocs) {
@@ -19422,7 +19422,7 @@ function bindBookReader() {
       lastW = window.innerWidth; lastH = window.innerHeight; bookRelayout();
     }, 220);
   });
-  window.addEventListener('7inone:locale-change', () => {
+  window.addEventListener('houtly:locale-change', () => {
     bookStore.set('chosen', {});
     renderBooksGrid();
     const lang = bookSiteLang();
@@ -19445,7 +19445,7 @@ function loadPdfJs() {
         if (!window.pdfjsLib) { reject(new Error('pdf.js')); return; }
         window.pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdfjs/pdf.worker.min.js';
         // start the worker now (its script is the big part), and reuse it for every book
-        try { window.phsarPdfWorker = window.phsarPdfWorker || new window.pdfjsLib.PDFWorker({ name: 'phsar-books' }); } catch {}
+        try { window.houtlyPdfWorker = window.houtlyPdfWorker || new window.pdfjsLib.PDFWorker({ name: 'houtly-books' }); } catch {}
         resolve(window.pdfjsLib);
       };
       s.onerror = () => { pdfjsScript = null; reject(new Error('pdf.js')); };
@@ -19765,7 +19765,7 @@ async function bookReadPdf(lang, file) {
   let doc = null;
   try {
     const pdfjs = await loadPdfJs();
-    doc = await pdfjs.getDocument({ data: await file.arrayBuffer(), worker: window.phsarPdfWorker || undefined }).promise;
+    doc = await pdfjs.getDocument({ data: await file.arrayBuffer(), worker: window.houtlyPdfWorker || undefined }).promise;
     if (doc.numPages > BOOK_MAX_PAGES) { warn('សៀវភៅវែងពេក (អតិបរមា ៥០០០ ទំព័រ)។'); return; }
     const first = await doc.getPage(1), base = first.getViewport({ scale: 1 });
     // contents (PDF outline) → [{ t, p }]
@@ -20127,9 +20127,9 @@ async function boot() {
   void showView(initialView, { optimistic: true, deferLoad: true, preserveScroll: true, fromHistory: true });
   if (bootRouteParts[0] === 'systems') { history.replaceState(null, '', '#category/systems'); openCategoryPage('systems', 'all', { fromHistory: true, preserveScroll: true }); }
   document.documentElement.classList.remove('route-restoring');
-  if (window.__7inoneRouteRestoreSafetyTimer) {
-    window.clearTimeout(window.__7inoneRouteRestoreSafetyTimer);
-    window.__7inoneRouteRestoreSafetyTimer = null;
+  if (window.__houtlyRouteRestoreSafetyTimer) {
+    window.clearTimeout(window.__houtlyRouteRestoreSafetyTimer);
+    window.__houtlyRouteRestoreSafetyTimer = null;
   }
 
   try {
@@ -20182,8 +20182,8 @@ async function boot() {
         }
         const isGoogleOAuthSignIn = event === 'SIGNED_IN' && (() => {
           try {
-            const pending = sessionStorage.getItem('7inone.googleOAuthPending') === '1';
-            if (pending) sessionStorage.removeItem('7inone.googleOAuthPending');
+            const pending = sessionStorage.getItem('houtly.googleOAuthPending') === '1';
+            if (pending) sessionStorage.removeItem('houtly.googleOAuthPending');
             return pending;
           } catch {
             return false;

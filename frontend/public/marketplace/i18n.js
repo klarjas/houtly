@@ -1,5 +1,5 @@
 /* ==========================================================================
-   7inOne Site Internationalization Foundation
+   Houtly Site Internationalization Foundation
    - Supported locales: Khmer, Simplified Chinese, English
    - Language switching is blocked until the target catalog covers every
      registered UI key. This prevents partially translated mixed-language UI.
@@ -8,7 +8,7 @@
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY = '7inone:locale';
+  const STORAGE_KEY = 'houtly:locale';
   const DEFAULT_LOCALE = 'km';
   const LOCALES = Object.freeze({
     km: Object.freeze({ nativeName: 'ខ្មែរ', direction: 'ltr' }),
@@ -38,7 +38,7 @@
 
   function registerCatalog(locale, catalog) {
     const normalized = normalizeLocale(locale);
-    if (!normalized) throw new Error('Unsupported 7inOne locale.');
+    if (!normalized) throw new Error('Unsupported Houtly locale.');
     if (!catalog || typeof catalog !== 'object' || Array.isArray(catalog)) {
       throw new TypeError('A locale catalog must be a plain object.');
     }
@@ -107,7 +107,7 @@
 
   function setLanguage(locale) {
     const normalized = normalizeLocale(locale);
-    if (!normalized) throw new Error('Unsupported 7inOne locale.');
+    if (!normalized) throw new Error('Unsupported Houtly locale.');
     const status = getCatalogStatus(normalized);
     if (!status.ready) {
       const sample = status.missing.slice(0, 5).join(', ');
@@ -119,7 +119,7 @@
     currentLocale = normalized;
     try { global.localStorage.setItem(STORAGE_KEY, normalized); } catch (_) {}
     apply();
-    global.dispatchEvent(new CustomEvent('7inone:locale-change', {
+    global.dispatchEvent(new CustomEvent('houtly:locale-change', {
       detail: { locale: currentLocale }
     }));
     return currentLocale;
@@ -153,7 +153,7 @@
     "ភ្ញៀវ": "ភ្ញៀវ",
     "មិនទាន់ចូលគណនី": "មិនទាន់ចូលគណនី",
     "សួស្តី!": "សួស្តី!",
-    "សូមស្វាគមន៍មកកាន់ 7inOne": "សូមស្វាគមន៍មកកាន់ 7inOne",
+    "សូមស្វាគមន៍មកកាន់ Houtly": "សូមស្វាគមន៍មកកាន់ Houtly",
     "គណនីរបស់ខ្ញុំ": "គណនីរបស់ខ្ញុំ",
     "គ្រប់គ្រងហាង": "គ្រប់គ្រងហាង",
     "ផ្ទាំងគ្រប់គ្រង": "ផ្ទាំងគ្រប់គ្រង",
@@ -170,13 +170,13 @@
     "កំពុងផ្ទុកទំនិញ...": "កំពុងផ្ទុកទំនិញ...",
     "រកមិនឃើញទំនិញទេ": "រកមិនឃើញទំនិញទេ",
     "សាកល្បងពាក្យស្វែងរក ឬប្រភេទផ្សេងទៀត។": "សាកល្បងពាក្យស្វែងរក ឬប្រភេទផ្សេងទៀត។",
-    "7INONE MARKETPLACE": "ទីផ្សារអនឡាញ 7INONE",
+    "HOUTLY MARKETPLACE": "ទីផ្សារអនឡាញ HOUTLY",
     "Discover something you’ll love.": "ស្វែងរកអ្វីដែលអ្នកនឹងពេញចិត្ត។",
     "Explore trusted shops and great finds.": "ស្វែងរកហាងដែលគួរឱ្យទុកចិត្ត និងទំនិញល្អៗ។",
     "NEW ARRIVALS": "ទំនិញថ្មីៗ",
     "Find your next favorite thing.": "ស្វែងរកទំនិញដែលអ្នកចូលចិត្តបន្ទាប់។",
     "Browse new products from local sellers.": "មើលទំនិញថ្មីៗពីអ្នកលក់ក្នុងស្រុក។",
-    "7INONE PICKS": "ជម្រើសពិសេសពី 7INONE",
+    "HOUTLY PICKS": "ជម្រើសពិសេសពី HOUTLY",
     "Good finds. One marketplace.": "ទំនិញល្អៗ នៅក្នុងផ្សារតែមួយ។",
     "Shop across categories in one place.": "ទិញទំនិញគ្រប់ប្រភេទនៅកន្លែងតែមួយ។",
     "Marketplace highlights": "ចំណុចពិសេសនៃផ្សារ",
@@ -239,7 +239,7 @@
     "ភ្ញៀវ": "访客",
     "មិនទាន់ចូលគណនី": "尚未登录",
     "សួស្តី!": "您好！",
-    "សូមស្វាគមន៍មកកាន់ 7inOne": "欢迎来到 7inOne",
+    "សូមស្វាគមន៍មកកាន់ Houtly": "欢迎来到 Houtly",
     "គណនីរបស់ខ្ញុំ": "我的账户",
     "គ្រប់គ្រងហាង": "管理店铺",
     "ផ្ទាំងគ្រប់គ្រង": "管理后台",
@@ -256,13 +256,13 @@
     "កំពុងផ្ទុកទំនិញ...": "正在加载商品...",
     "រកមិនឃើញទំនិញទេ": "未找到商品",
     "សាកល្បងពាក្យស្វែងរក ឬប្រភេទផ្សេងទៀត។": "请尝试其他搜索词或类别。",
-    "7INONE MARKETPLACE": "7INONE 网上商城",
+    "HOUTLY MARKETPLACE": "HOUTLY 网上商城",
     "Discover something you’ll love.": "发现心仪好物。",
     "Explore trusted shops and great finds.": "探索值得信赖的店铺与精选好物。",
     "NEW ARRIVALS": "新品上架",
     "Find your next favorite thing.": "发现下一件心仪好物。",
     "Browse new products from local sellers.": "浏览本地卖家的新品。",
-    "7INONE PICKS": "7INONE 精选",
+    "HOUTLY PICKS": "HOUTLY 精选",
     "Good finds. One marketplace.": "好物汇聚，一站购齐。",
     "Shop across categories in one place.": "一个平台，选购多个品类。",
     "Marketplace highlights": "市场亮点",
@@ -325,7 +325,7 @@
     "ភ្ញៀវ": "Guest",
     "មិនទាន់ចូលគណនី": "Not signed in",
     "សួស្តី!": "Hello!",
-    "សូមស្វាគមន៍មកកាន់ 7inOne": "Welcome to 7inOne",
+    "សូមស្វាគមន៍មកកាន់ Houtly": "Welcome to Houtly",
     "គណនីរបស់ខ្ញុំ": "My account",
     "គ្រប់គ្រងហាង": "Manage shop",
     "ផ្ទាំងគ្រប់គ្រង": "Admin dashboard",
@@ -342,13 +342,13 @@
     "កំពុងផ្ទុកទំនិញ...": "Loading products...",
     "រកមិនឃើញទំនិញទេ": "No products found",
     "សាកល្បងពាក្យស្វែងរក ឬប្រភេទផ្សេងទៀត។": "Try another search term or category.",
-    "7INONE MARKETPLACE": "7INONE MARKETPLACE",
+    "HOUTLY MARKETPLACE": "HOUTLY MARKETPLACE",
     "Discover something you’ll love.": "Discover something you’ll love.",
     "Explore trusted shops and great finds.": "Explore trusted shops and great finds.",
     "NEW ARRIVALS": "NEW ARRIVALS",
     "Find your next favorite thing.": "Find your next favorite thing.",
     "Browse new products from local sellers.": "Browse new products from local sellers.",
-    "7INONE PICKS": "7INONE PICKS",
+    "HOUTLY PICKS": "HOUTLY PICKS",
     "Good finds. One marketplace.": "Good finds. One marketplace.",
     "Shop across categories in one place.": "Shop across categories in one place.",
     "Marketplace highlights": "Marketplace highlights",
@@ -386,8 +386,8 @@
     "សាកល្បង Demo": "Try demo",
     }
   };
-  const marketplaceKeys = ["ផ្សារទិញលក់កម្ពុជា","ទីតាំងរបស់អ្នក","ប្រទេសកម្ពុជា","អ្នកតាមដាន","នាក់អនឡាញ","គ្រប់ប្រភេទ","ស្វែងរកទំនិញដែលអ្នកចង់បាន...","ស្វែងរក","ប្រកាស","រក្សាទុក","ទំនិញដែលបានរក្សាទុក","ផលិតផលដែលអ្នកចាប់អារម្មណ៍","ការបញ្ជាទិញ","ការជូនដំណឹង","ភ្ញៀវ","មិនទាន់ចូលគណនី","សួស្តី!","សូមស្វាគមន៍មកកាន់ 7inOne","គណនីរបស់ខ្ញុំ","គ្រប់គ្រងហាង","ផ្ទាំងគ្រប់គ្រង","ចូល / ប្តូរគណនី","ប្រភេទប្រកាស","ទាំងអស់","ផលិតផល","ការងារ","អចលនទ្រព្យ","ប្រភេទទាំងអស់","ប្រកាសទាំងអស់","ប្រភេទផលិតផល","ទំនិញទាំងអស់","កំពុងផ្ទុកទំនិញ...","រកមិនឃើញទំនិញទេ","សាកល្បងពាក្យស្វែងរក ឬប្រភេទផ្សេងទៀត។"];
-  marketplaceKeys.push("7INONE MARKETPLACE","Discover something you’ll love.","Explore trusted shops and great finds.","NEW ARRIVALS","Find your next favorite thing.","Browse new products from local sellers.","7INONE PICKS","Good finds. One marketplace.","Shop across categories in one place.");
+  const marketplaceKeys = ["ផ្សារទិញលក់កម្ពុជា","ទីតាំងរបស់អ្នក","ប្រទេសកម្ពុជា","អ្នកតាមដាន","នាក់អនឡាញ","គ្រប់ប្រភេទ","ស្វែងរកទំនិញដែលអ្នកចង់បាន...","ស្វែងរក","ប្រកាស","រក្សាទុក","ទំនិញដែលបានរក្សាទុក","ផលិតផលដែលអ្នកចាប់អារម្មណ៍","ការបញ្ជាទិញ","ការជូនដំណឹង","ភ្ញៀវ","មិនទាន់ចូលគណនី","សួស្តី!","សូមស្វាគមន៍មកកាន់ Houtly","គណនីរបស់ខ្ញុំ","គ្រប់គ្រងហាង","ផ្ទាំងគ្រប់គ្រង","ចូល / ប្តូរគណនី","ប្រភេទប្រកាស","ទាំងអស់","ផលិតផល","ការងារ","អចលនទ្រព្យ","ប្រភេទទាំងអស់","ប្រកាសទាំងអស់","ប្រភេទផលិតផល","ទំនិញទាំងអស់","កំពុងផ្ទុកទំនិញ...","រកមិនឃើញទំនិញទេ","សាកល្បងពាក្យស្វែងរក ឬប្រភេទផ្សេងទៀត។"];
+  marketplaceKeys.push("HOUTLY MARKETPLACE","Discover something you’ll love.","Explore trusted shops and great finds.","NEW ARRIVALS","Find your next favorite thing.","Browse new products from local sellers.","HOUTLY PICKS","Good finds. One marketplace.","Shop across categories in one place.");
   marketplaceKeys.push("Marketplace highlights","Featured banners","Featured promotion placeholder","New arrivals placeholder","Special offers placeholder","Previous banner","Next banner","Banner 1","Banner 2","Banner 3","Shop new arrivals placeholder","Featured deals placeholder","EXPLORE MORE","New arrivals","Featured finds");
   marketplaceKeys.push("ប្រព័ន្ធសម្រាប់លក់","ផលិតផលឌីជីថល","ជ្រើសរើសប្រព័ន្ធអាជីវកម្មដែលអ្នកត្រូវការ។","ប្រព័ន្ធ POS","ប្រព័ន្ធ Website","ប្រព័ន្ធគ្រប់គ្រងស្តុក","ប្រព័ន្ធភោជនីយដ្ឋាន","ប្រព័ន្ធកក់សេវាកម្ម","ប្រព័ន្ធគិតលុយ និងគ្រប់គ្រងការលក់សម្រាប់ហាង។","បង្កើត Website សម្រាប់អាជីវកម្ម និងហាងរបស់អ្នក។","គ្រប់គ្រងទំនិញ ចំនួនស្តុក និងប្រវត្តិចេញចូល។","គ្រប់គ្រងតុ ការកុម្ម៉ង់ និងការទូទាត់។","គ្រប់គ្រងការកក់ និងកាលវិភាគសេវាកម្ម។","អាចប្រើបាន","កំពុងរៀបចំ","នឹងមានក្នុងពេលឆាប់ៗ","មើលព័ត៌មាន","សាកល្បង Demo");
   marketplaceKeys.push("ស្ថានភាព","ប្រភេទតម្លៃ","ថ្មី","ចាស់","ទើបមកដល់","Free","Pay");
@@ -401,7 +401,7 @@
     if (nextLocale !== DEFAULT_LOCALE && !getCatalogStatus(nextLocale).ready) return;
     currentLocale = nextLocale;
     apply();
-    global.dispatchEvent(new CustomEvent('7inone:locale-change', {
+    global.dispatchEvent(new CustomEvent('houtly:locale-change', {
       detail: { locale: currentLocale }
     }));
   });

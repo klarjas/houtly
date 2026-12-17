@@ -4,7 +4,7 @@
  * NEXT_PUBLIC_PLATFORM_BRAND can override the display brand at build time.
  */
 export const platformConfig = Object.freeze({
-  brandName: process.env.NEXT_PUBLIC_PLATFORM_BRAND?.trim() || 'Phsar',
+  brandName: process.env.NEXT_PUBLIC_PLATFORM_BRAND?.trim() || 'Houtly',
   tagline: process.env.NEXT_PUBLIC_PLATFORM_TAGLINE?.trim() || 'One platform. Multiple business tools.',
   marketplacePath: '/marketplace/',
 });
