@@ -42,7 +42,7 @@ function zipSignature(buffer) {
 function registerProductStudioRoutes(app, { authenticate, requireAdmin }) {
   const config = () => ({
     token: process.env.PRODUCT_STUDIO_GITHUB_TOKEN,
-    repo: clean(process.env.PRODUCT_STUDIO_GITHUB_REPO || 'klarjas/7inOne', 100),
+    repo: clean(process.env.PRODUCT_STUDIO_GITHUB_REPO || 'klarjas/houtly', 100),
     branch: clean(process.env.PRODUCT_STUDIO_GITHUB_BRANCH || 'product-studio-inbox', 100),
     baseBranch: clean(process.env.PRODUCT_STUDIO_BASE_BRANCH || 'main', 100)
   });
