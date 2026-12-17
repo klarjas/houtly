@@ -246,7 +246,7 @@ export function registerModerationRoutes(app, { supabase, authenticate, requireA
         const tail = blocked
           ? `⛔ <b>ហាង/គណនីរបស់អ្នកត្រូវបានបិទ</b> ព្រោះបំពានច្បាប់ ${MAX_STRIKES} ដង។ សូមទាក់ទង Admin ក្នុង Live Chat។`
           : `ការព្រមាន ${strike}/${MAX_STRIKES} — បើបំពានដល់ ${MAX_STRIKES} ដង ហាងរបស់អ្នកនឹងត្រូវបិទ។`;
-        notifyUser?.(userId, `⚠️ <b>7inOne · ការផុសរបស់អ្នកត្រូវបានលុប</b>\n\n${list}\n❗ មូលហេតុ៖ ${esc(MODERATION_REASONS[reasonKey])}${note ? '\n📝 ' + esc(note) : ''}\n\n${tail}\n\n${RULES_SHORT}`);
+        notifyUser?.(userId, `⚠️ <b>Houtly · ការផុសរបស់អ្នកត្រូវបានលុប</b>\n\n${list}\n❗ មូលហេតុ៖ ${esc(MODERATION_REASONS[reasonKey])}${note ? '\n📝 ' + esc(note) : ''}\n\n${tail}\n\n${RULES_SHORT}`);
         results.push({ user_id: userId, strike, blocked });
       }
       res.json({ data: { deleted: done.length, owners: results, max_strikes: MAX_STRIKES } });
