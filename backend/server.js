@@ -357,7 +357,7 @@ async function getImageWatermarkSettings(force = false) {
     && Number(raw.x ?? 50) === 50 && Number(raw.y ?? 50) === 50;
   imageWatermarkCache = {
     enabled: raw.enabled !== false,
-    text: clean(raw.text, 80) || DEFAULT_IMAGE_WATERMARK.text,
+    text: legacyDefaultStyle ? DEFAULT_IMAGE_WATERMARK.text : (clean(raw.text, 80) || DEFAULT_IMAGE_WATERMARK.text),
     fontSize: legacyDefaultStyle ? DEFAULT_IMAGE_WATERMARK.fontSize : Math.min(96, Math.max(8, Number(raw.fontSize) || DEFAULT_IMAGE_WATERMARK.fontSize)),
     color: legacyDefaultStyle ? DEFAULT_IMAGE_WATERMARK.color : (/^#[0-9a-f]{6}$/i.test(String(raw.color || '')) ? raw.color : DEFAULT_IMAGE_WATERMARK.color),
     opacity: legacyDefaultStyle ? DEFAULT_IMAGE_WATERMARK.opacity : Math.min(0.5, Math.max(0.03, Number(raw.opacity) || DEFAULT_IMAGE_WATERMARK.opacity)),
@@ -1712,11 +1712,11 @@ app.get('/api/media/download/:mediaId', telegramMediaRateLimit, async (req, res)
     const originalBuffer = Buffer.from(await fileResponse.arrayBuffer());
     const mimeType = detectSupportedImageMimeType(originalBuffer);
     if (!mimeType) return fail(res, 415, 'Only JPG, PNG, and WEBP images can be downloaded.');
-    const originalFile = { buffer: originalBuffer, size: originalBuffer.length, mimetype: mimeType, originalname: 'phsar-image' };
+    const originalFile = { buffer: originalBuffer, size: originalBuffer.length, mimetype: mimeType, originalname: 'houtly-image' };
     const preparedWebp = await prepareTelegramImage(originalFile);
     const downloadFile = await applyImageWatermarkToWebp(preparedWebp);
     res.set('Content-Type', 'image/webp');
-    res.set('Content-Disposition', 'attachment; filename="phsar-image.webp"');
+    res.set('Content-Disposition', 'attachment; filename="houtly-image.webp"');
     res.set('X-Content-Type-Options', 'nosniff');
     res.set('Cache-Control', 'private, no-store');
     res.set('Content-Length', String(downloadFile.buffer.length));
