@@ -1,4 +1,4 @@
-/** Tailwind v3 build for the static 7inOne marketplace. */
+/** Tailwind v3 build for the static Houtly marketplace. */
 export default {
   content: [
     './frontend/public/marketplace/index.html',
