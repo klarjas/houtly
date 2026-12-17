@@ -3,25 +3,24 @@
 ## Product hierarchy
 
 - Marketplace is the main platform and storefront: `/marketplace/`.
-- POS is a separately routed product: `/pos/`, with its future demo at `/pos/demo/`.
-- Website Builder is a separately routed product: `/website/`, with its future demo at `/website/demo/`.
-- Marketplace does not have a demo route.
+- Website Builder is the only separately routed product scaffold: `/website/`, with its preparation page at `/website/demo/`.
+- Houtly has no public Jobs board or Jobs posting flow.
 
 ## Brand and URLs
 
 - Product pages read the brand name and tagline from `frontend/src/lib/platform-config.ts`.
 - `NEXT_PUBLIC_PLATFORM_BRAND` and `NEXT_PUBLIC_PLATFORM_TAGLINE` can override defaults at build time.
-- Product paths are defined in `platformProducts`; pages must use these values rather than hardcoding the current domain.
-- Internal links are relative paths, so a domain change does not require changing product route logic.
+- Product paths are defined in `platformProducts`; internal links are relative paths so domain changes do not require route changes.
 
 ## Boundaries
 
 - Product pages live under separate Next.js route folders.
-- Marketplace's existing public app remains at `frontend/public/marketplace/` and is not moved or rewritten by this foundation change.
-- No POS sales API, Website Builder editor, demo data, payment processing, or database tables are created by this scaffold.
-- Future POS transactions must use the existing authenticated shop/stock services and must never write stock directly from the browser.
-- Demo implementations must use isolated demo data and must not mutate real shop inventory, sales, or payments.
+- Marketplace's existing public app remains at `frontend/public/marketplace/`.
+- Product Studio supports Website, Stock Management, and Other. POS has been retired from Houtly.
+- Inventory remains an independent stock-management capability and is not a POS terminal.
+- Legacy POS sales/settings tables and migration files are retained as historical data/schema; no POS UI, demo, runtime route, or API remains active.
+- Existing Job records and related database structures are retained, but public Jobs browsing, posting, saving, and owner-managed Jobs flows are retired.
 
 ## Current status
 
-The four product routes are available as branded preparation pages. Demo routes clearly state that interactive testing is not enabled yet; they are not presented as working demos.
+Website Builder is a landing/preparation scaffold. Its demo page clearly states that interactive testing is not enabled yet; it is not presented as a completed website editor.

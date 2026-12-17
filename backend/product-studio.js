@@ -143,6 +143,9 @@ function registerProductStudioRoutes(app, { authenticate, requireAdmin }) {
     const category = clean(pickField(metadata.category, req.body?.category), 60);
     const subcategory = clean(pickField(metadata.subcategory, req.body?.subcategory), 60);
     const styleName = clean(pickField(metadata.styleName, req.body?.styleName, req.body?.style_name), 100);
+    if (category.toLowerCase() === 'pos') {
+      return res.status(400).json({ error: 'POS is no longer an available Houtly product category.' });
+    }
     if (!productName || !category || !subcategory) {
       const missing = [
         !productName ? 'ឈ្មោះផលិតផល' : '',

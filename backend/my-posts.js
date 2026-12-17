@@ -25,7 +25,6 @@ export function registerMyPostsRoutes(app, {
   };
 
   const sources = [
-    { type:'job', label:'ការងារ', table:'jobs', fields:'*' },
     { type:'property', label:'អចលនទ្រព្យ', table:'property_listings', fields:'*' },
     { type:'rental', label:'ផ្ទះ/បន្ទប់ជួល', table:'rentals', fields:'*' },
     { type:'land', label:'ដី', table:'land_listings', fields:'*' },

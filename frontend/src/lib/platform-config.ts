@@ -10,15 +10,6 @@ export const platformConfig = Object.freeze({
 });
 
 export const platformProducts = Object.freeze({
-  pos: {
-    key: 'pos',
-    name: 'POS System',
-    // The /pos landing page was removed; the POS entry point is its demo list.
-    path: '/pos/demo/',
-    terminalPath: '/pos/terminal/',
-    demoPath: '/pos/demo/',
-    description: 'Point of sale and shop operations.',
-  },
   website: {
     key: 'website',
     name: 'Website Builder',

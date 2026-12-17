@@ -174,7 +174,7 @@
       var rawHash = String(window.location.hash || '').replace(/^#/, '');
       if (rawHash === 'systems') { rawHash = 'category/systems'; window.history.replaceState(null, '', '#category/systems'); }
       var parts = rawHash.split('/');
-      if (parts[0] === 'product' && parts[1] === 'real_estate') { window.history.replaceState(null, '', '#home'); rawHash = 'home'; parts = ['home']; }
+      if ((parts[0] === 'product' && ['job', 'real_estate'].includes(parts[1])) || (parts[0] === 'category' && parts[1] === 'jobs')) { window.history.replaceState(null, '', '#home'); rawHash = 'home'; parts = ['home']; }
       var hashView = parts[0] || '';
       var fromStorage = '';
       var decodeRouteId = function (val) {
@@ -214,7 +214,7 @@
       document.documentElement.dataset.initialStoreId = storeId;
       document.documentElement.dataset.initialCategory = categoryId;
       document.documentElement.dataset.refreshView = initial;
-      document.documentElement.dataset.refreshKind = listingType || (categoryId === 'jobs' ? 'job' : '');
+      document.documentElement.dataset.refreshKind = listingType || '';
       document.documentElement.dataset.refreshCategory = categoryId;
       document.documentElement.classList.add('route-restoring');
       // Fail open if the application bundle is delayed or fails to initialize.
@@ -442,10 +442,6 @@
             <div class="home-hero-admin"><button type="button" data-hero-image-edit aria-label="ប្តូររូប banner" title="ប្តូររូប banner"><span data-icon="camera" data-icon-size="14"></span><span>ប្តូររូប</span></button><button type="button" data-hero-image-remove aria-label="ដករូបចេញ" title="ដករូបចេញ"><span data-icon="x" data-icon-size="14"></span></button></div>
             <div class="home-hero-dots"><button type="button" data-hero-go="0" class="is-active" aria-label="Banner 1" data-i18n-attr="aria-label:Banner 1"></button><button type="button" data-hero-go="1" aria-label="Banner 2" data-i18n-attr="aria-label:Banner 2"></button><button type="button" data-hero-go="2" aria-label="Banner 3" data-i18n-attr="aria-label:Banner 3"></button></div>
           </div>
-          <section class="home-hero-side home-jobs-panel" aria-labelledby="homeJobsTitle" hidden>
-            <div class="home-jobs-head"><h2 id="homeJobsTitle">ការងារថ្មីៗ</h2><button type="button" class="home-jobs-all" data-home-jobs>មើលទាំងអស់</button></div>
-            <div class="home-jobs-list job-cards" id="homeJobsList" aria-live="polite"></div>
-          </section>
           <section class="home-highlights" aria-label="បញ្ចុះតម្លៃ">
             <div class="home-hl-block"><div class="home-hl-head"><h2><span data-icon="percent" data-icon-size="15"></span>បញ្ចុះតម្លៃ</h2></div><div class="home-hl-items" id="homeDeals"></div></div>
 
@@ -586,59 +582,11 @@
           </div>
         </div>
 
-        <!-- Jobs panel replaces the homepage Community Photo Feed UI. -->
-        <aside class="home-promo-rail home-jobs-rail" id="homeJobsRail" aria-label="ការងារ Houtly" hidden>
+        <!-- Configurable Houtly promotional rail. -->
+        <aside class="home-promo-rail" id="homePromoRail" aria-label="ការផ្សព្វផ្សាយ Houtly" hidden>
           <div class="home-promo-slot horizontal" data-promo-slot="top" hidden></div>
           <div class="home-promo-slot horizontal" data-promo-slot="middle" hidden></div>
-          <section class="jobs-panel" aria-label="បញ្ជីការងារ">
-            <div class="jobs-panel-heading">
-              <div>
-                <span class="jobs-panel-kicker">HOUTLY CAREERS</span>
-                <h2>ការងារ</h2>
-                <p>ស្វែងរកឱកាសការងារនៅកម្ពុជា</p>
-              </div>
-              <span class="jobs-panel-icon" data-icon="arrowUpRight" aria-hidden="true"></span>
-            </div>
-            <label class="jobs-search">
-              <span data-icon="search" aria-hidden="true"></span>
-              <input id="jobsSearchInput" type="search" placeholder="ស្វែងរកការងារ ឬក្រុមហ៊ុន..." autocomplete="off">
-            </label>
-            <div class="jobs-filter-heading">
-              <b>ប្រភេទការងារ</b>
-            </div>
-            <div class="jobs-category-list" id="jobsCategoryList">
-              <button type="button" data-job-category="all" class="is-active">ការងារទាំងអស់</button>
-              <button type="button" data-job-category="it">IT &amp; Technology</button>
-              <button type="button" data-job-category="office">Office &amp; Administration</button>
-              <button type="button" data-job-category="sales">Sales &amp; Marketing</button>
-              <button type="button" data-job-category="transport">Transport &amp; Delivery</button>
-              <button type="button" data-job-category="hospitality">Restaurant &amp; Hotel</button>
-              <button type="button" data-job-category="construction">Construction &amp; Engineering</button>
-              <button type="button" data-job-category="education">Education</button>
-              <button type="button" data-job-category="healthcare">Healthcare</button>
-              <button type="button" data-job-category="factory">Factory &amp; Manufacturing</button>
-              <button type="button" data-job-category="agriculture">Agriculture</button>
-              <button type="button" data-job-category="services">Beauty &amp; Services</button>
-              <button type="button" data-job-category="other">Other Jobs</button>
-            </div>
-            <div class="jobs-subcategory-list" id="jobsSubcategoryList" hidden></div>
-            <div class="jobs-results-heading">
-              <div><b>ការងារទាំងអស់</b><small id="jobsResultCount">0 ការងារ</small></div>
-              <select id="jobsSortSelect" aria-label="តម្រៀបការងារ">
-                <option value="newest">បង្ហោះថ្មីៗ</option>
-                <option value="salary_asc">តម្លៃទាបទៅខ្ពស់</option>
-                <option value="salary_desc">តម្លៃខ្ពស់ទៅទាប</option>
-              </select>
-            </div>
-            <div class="jobs-list" id="jobsList" aria-live="polite">
-              <div class="jobs-empty-state">
-                <span data-icon="briefcase" aria-hidden="true"></span>
-                <b>មិនទាន់មានការងារបង្ហោះទេ</b>
-                <p>ការងារថ្មីៗនឹងបង្ហាញនៅទីនេះ នៅពេលនិយោជកចាប់ផ្តើមប្រកាសជ្រើសរើសបុគ្គលិក។</p>
-              </div>
-            </div>
-            <div class="home-promo-slot tall jobs-promo-slot" data-promo-slot="tall" hidden></div>
-          </section>
+          <div class="home-promo-slot tall" data-promo-slot="tall" hidden></div>
         </aside>
 
       </div>
@@ -889,7 +837,6 @@
             <!-- «ការប្រកាស»: one tab per kind the shop really posted -->
             <nav class="sd-kinds" id="sellerKindTabs" hidden>
               <button type="button" data-seller-tab="products" data-sd-kind="product"><span>ផលិតផល</span><small id="sellerProductsCount">0</small></button>
-              <button type="button" data-seller-tab="jobs" data-sd-kind="job" hidden><span>ការងារ</span><small data-sd-post-count="job">0</small></button>
 
             </nav>
 
@@ -937,12 +884,6 @@
                   <div id="sellerProducts" class="sd-list"></div>
                 </div>
               </div>
-            </section>
-
-            <!-- Jobs / property posts -->
-            <section class="seller-tab-panel sd-panel" id="sellerTabJobs" data-seller-panel="jobs" hidden>
-              <div class="sd-toolbar"><label class="sd-search"><span data-seller-icon="search"></span><input type="search" data-sd-post-search="job" placeholder="ស្វែងរកការងារ..." /></label><label class="sd-select"><small>ប្រភេទ៖</small><select data-sd-post-select="job" aria-label="ប្រភេទ"></select></label></div>
-              <div class="sd-table sd-posts"><div class="sd-thead"><span>ការងារ</span><span>ប្រាក់ខែ</span><span>ស្ថានភាព</span><span>អ្នកមើល</span><span>ថ្ងៃប្រកាស</span><span></span></div><div class="sd-list" id="sellerJobPosts"></div></div>
             </section>
 
             <!-- Orders -->
@@ -1604,77 +1545,9 @@
       </div>
       <div class="listing-type-grid">
         <button type="button" class="listing-type-option" data-create-kind="product"><span data-icon="package"></span><b>ផលិតផល</b><small>ទំនិញថ្មី និងមួយទឹក</small></button>
-        <button type="button" class="listing-type-option" data-create-kind="job" hidden><span data-icon="briefcase"></span><b>ការងារ</b><small>ជ្រើសរើសបុគ្គលិក និងប្រកាសការងារ</small></button>
 
         <button type="button" class="listing-type-option" data-create-kind="book" hidden><span data-icon="book"></span><b>សៀវភៅ</b><small>សៀវភៅ PDF (Admin ប៉ុណ្ណោះ)</small></button>
       </div>
-    </section>
-  </div>
-
-  <!-- 3B. Job listing form -->
-  <div aria-hidden="true" class="modal" id="jobFormModal">
-    <section class="modal-box max-w-[720px] p-6 sm:p-7">
-      <div class="mb-5 flex items-start justify-between"><div><p class="text-[10px] font-bold text-sky-400">JOB LISTING</p><h2 class="mt-1 text-xl font-bold">បង្ហោះប្រកាសការងារ</h2><p class="mt-1 text-xs text-slate-400">បំពេញព័ត៌មានការងារ និងលក្ខខណ្ឌជ្រើសរើស</p></div><button class="close-btn" data-close="jobFormModal" type="button"></button></div>
-      <form id="jobListingForm" class="space-y-3">
-        <div class="grid gap-3 sm:grid-cols-2">
-          <label class="sm:col-span-2"><span class="label">មុខតំណែង / Job Title *</span><input class="field" name="title" maxlength="160" placeholder="ឧ. IT Support" required></label>
-          <label><span class="label">ប្រភេទការងារ *</span><select class="field" id="jobCategory" name="category" required><option value="">ជ្រើសរើសប្រភេទ</option></select></label>
-          <label><span class="label">ក្រុមហ៊ុន / អ្នកជ្រើសរើស</span><input class="field" name="company_name" maxlength="160" placeholder="ឈ្មោះក្រុមហ៊ុន"></label>
-          <div class="sm:col-span-2 cambodia-location-picker" data-location-picker="job">
-            <span class="label">ទីតាំងការងារ *</span>
-            <div class="grid gap-2 sm:grid-cols-2">
-              <select class="field" data-location-level="province" aria-label="ជ្រើសរើសរាជធានី ឬខេត្ត"><option value="">ជ្រើសរើសរាជធានី/ខេត្ត</option></select>
-              <select class="field" data-location-level="district" aria-label="ជ្រើសរើសស្រុក ឬខណ្ឌ" disabled><option value="">ជ្រើសរើសស្រុក/ខណ្ឌ</option></select>
-              <select class="field" data-location-level="commune" aria-label="ជ្រើសរើសឃុំ ឬសង្កាត់" disabled><option value="">ជ្រើសរើសឃុំ/សង្កាត់</option></select>
-              <select class="field" data-location-level="village" aria-label="ជ្រើសរើសភូមិ" disabled><option value="">ជ្រើសរើសភូមិ</option></select>
-            </div>
-            <input type="hidden" name="location" data-location-value required>
-            <input type="hidden" name="province_code" data-location-code="province">
-            <input type="hidden" name="district_code" data-location-code="district">
-            <input type="hidden" name="commune_code" data-location-code="commune">
-            <input type="hidden" name="village_code" data-location-code="village">
-            <label class="location-default-option"><input type="checkbox" data-location-default><span>កំណត់ទីតាំងនេះជាលំនាំដើម</span></label>
-            <small class="block text-[10px] text-slate-400" data-location-summary>ប្រភព៖ DataEF / MLMUPC · Cambodia Geographical List 2025 · មិនត្រូវការលេខផ្ទះ/ផ្លូវ</small>
-          </div>
-          <label><span class="label">ប្រភេទការងារ</span><select class="field" name="employment_type"><option value="full_time">ពេញម៉ោង</option><option value="part_time">ក្រៅម៉ោង</option><option value="contract">កិច្ចសន្យា</option><option value="internship">ហាត់ការ</option><option value="freelance">Freelance</option></select></label>
-          <label><span class="label">ម៉ោងធ្វើការ</span><input class="field" name="work_schedule" placeholder="ឧ. 8:00 ព្រឹក - 5:00 ល្ងាច"></label>
-          <label><span class="label">ប្រាក់ខែអប្បបរមា (USD)</span><input class="field" name="salary_min" type="number" min="0" step="0.01" placeholder="0"></label>
-          <label><span class="label">ប្រាក់ខែអតិបរមា (USD)</span><input class="field" name="salary_max" type="number" min="0" step="0.01" placeholder="0"></label>
-          <label><span class="label">របៀបបង្ហាញប្រាក់ខែ</span><select class="field" name="salary_period"><option value="monthly">ប្រចាំខែ</option><option value="daily">ប្រចាំថ្ងៃ</option><option value="hourly">ប្រចាំម៉ោង</option><option value="negotiable">ចរចា</option></select></label>
-          <label><span class="label">ចំនួនត្រូវជ្រើសរើស</span><input class="field" name="vacancies" type="number" min="1" max="999" value="1"></label>
-          
-          <label class="sm:col-span-2"><span class="label">ព័ត៌មានលម្អិត និងតួនាទីការងារ *</span><textarea class="field min-h-[110px]" name="description" maxlength="5000" rows="5" placeholder="ពិពណ៌នាអំពីតួនាទី ភារកិច្ច និងលក្ខខណ្ឌ..." required></textarea></label>
-          <details class="post-more sm:col-span-2"><summary>លក្ខខណ្ឌ និងអត្ថប្រយោជន៍ <small>មិនចាំបាច់</small></summary><div class="post-more-body grid gap-3 sm:grid-cols-2">
-          <label><span class="label">បទពិសោធន៍</span><input class="field" name="experience" placeholder="ឧ. 1-2 ឆ្នាំ / មិនទាមទារ"></label>
-          <label><span class="label">កម្រិតសិក្សា</span><input class="field" name="education" placeholder="ឧ. បរិញ្ញាបត្រ / មិនកំណត់"></label>
-          <label class="sm:col-span-2"><span class="label">ជំនាញដែលត្រូវការ (បំបែកដោយសញ្ញាក្បៀស)</span><input class="field" name="skills_text" placeholder="ឧ. Computer, Excel, Communication"></label>
-          <label class="sm:col-span-2"><span class="label">អត្ថប្រយោជន៍ (បំបែកដោយសញ្ញាក្បៀស)</span><input class="field" name="benefits_text" placeholder="ឧ. ប្រាក់ខែបន្ថែម, ធានារ៉ាប់រង"></label>
-          </div></details>
-          <details class="post-more sm:col-span-2"><summary>ទំនាក់ទំនង និងតំណ <small>មិនចាំបាច់</small></summary><div class="post-more-body grid gap-3 sm:grid-cols-2">
-            <div class="listing-contact-fields grid gap-3 sm:grid-cols-2 sm:col-span-2">
-              <label class="block"><span class="label">លេខទូរស័ព្ទ</span><input class="field" type="tel" name="contact_phone" maxlength="40" inputmode="tel" placeholder="012 345 678"></label>
-              <label class="block"><span class="label">Telegram</span><input class="field" type="text" name="contact_telegram" maxlength="64" placeholder="@username"></label>
-            </div>
-            <label class="sm:col-span-2"><span class="label">Google Maps តំណ</span><input class="field" type="url" name="google_map_url" maxlength="1000" placeholder="https://maps.app.goo.gl/... ឬ https://www.google.com/maps/..."></label>
-          </div></details>
-          <div class="sm:col-span-2 listing-image-album" data-listing-image-album="job" data-listing-image-max="1">
-            <span class="label">រូបភាព ១ (មិនបាច់ដាក់ក៏បាន · JPG/PNG/WEBP · 20MB)</span>
-            <label class="product-album-picker" data-listing-image-picker>
-              <span class="product-album-picker-icon" data-icon="image"></span>
-              <span class="min-w-0 flex-1"><b>ជ្រើសរើសរូបភាព</b><small data-listing-image-count>មិនទាន់មានរូប</small></span>
-              <span class="product-album-add">+ ដាក់រូប</span>
-              <input class="sr-only" type="file" accept="image/jpeg,image/png,image/webp" data-listing-image-input aria-label="ជ្រើសរើសរូបភាពសម្រាប់ប្រកាសការងារ" >
-            </label>
-            <div class="product-image-album" data-listing-image-grid></div>
-            <p class="product-album-hint">ឧ. រូបសញ្ញាក្រុមហ៊ុន ឬ ប័ណ្ណប្រកាសជ្រើសរើស</p>
-          </div>
-        </div>
-
-          <label class="hidden" aria-hidden="true"><span class="label">ផ្នែករង</span><select class="field" id="jobSubcategory" name="subcategory"><option value="">ជ្រើសរើសផ្នែករង</option></select></label>
-          <label class="hidden" aria-hidden="true"><span class="label">មុខតំណែងលម្អិត</span><select class="field" id="jobDetailType" name="detail_type"><option value="">ជ្រើសរើសមុខតំណែង</option></select></label>
-        <div id="jobSpecificationFields" class="listing-spec-fields hidden"></div>
-        <div class="flex justify-end gap-2 pt-3"><button class="rounded-full border border-slate-600 px-5 py-2.5 text-[11px] font-bold" data-close="jobFormModal" type="button">បោះបង់</button><button class="brand-gradient rounded-full px-6 py-2.5 text-[11px] font-bold text-white" type="submit">បង្ហោះការងារ</button></div>
-      </form>
     </section>
   </div>
 
