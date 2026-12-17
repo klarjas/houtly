@@ -1,8 +1,8 @@
 export const LOGO_PRESETS = [
-  { id: "logo-default", label: "Phsar Market", src: "assets/logo/phsar-logo-default.svg" },
-  { id: "logo-coffee", label: "Phsar Café", src: "assets/logo/phsar-logo-coffee.svg" },
-  { id: "logo-mart", label: "Phsar Mart", src: "assets/logo/phsar-logo-mart.svg" },
-  { id: "logo-bakery", label: "Phsar Bakery", src: "assets/logo/phsar-logo-bakery.svg" },
+  { id: "logo-default", label: "Houtly Market", src: "assets/logo/phsar-logo-default.svg" },
+  { id: "logo-coffee", label: "Houtly Café", src: "assets/logo/phsar-logo-coffee.svg" },
+  { id: "logo-mart", label: "Houtly Mart", src: "assets/logo/phsar-logo-mart.svg" },
+  { id: "logo-bakery", label: "Houtly Bakery", src: "assets/logo/phsar-logo-bakery.svg" },
 ];
 
 export const CATEGORY_IMAGE_PRESETS = [
@@ -37,7 +37,7 @@ export const DISPLAY_STYLES = [
 export function createInitialState() {
   return {
     shop: {
-      name: "Phsar Fresh & Café",
+      name: "Houtly Fresh & Café",
       tagline: "BKK1 Flagship • Phnom Penh",
       logo: "assets/logo/phsar-logo-default.svg",
       currency: "USD / KHR",
@@ -109,7 +109,7 @@ export const SAMPLE_PRODUCTS = [
   { name: "Iced Lemon Tea", price: "$2.25", categoryId: "cat-beverages", subcategory: "Iced Tea" },
   { name: "Mango Passion Smoothie", price: "$3.50", categoryId: "cat-beverages", subcategory: "Smoothies" },
   { name: "Sparkling Yuzu", price: "$2.00", categoryId: "cat-beverages", subcategory: "Soft Drinks" },
-  { name: "Phsar Iced Latte", price: "$2.80", categoryId: "cat-coffee", subcategory: "Iced Latte" },
+  { name: "Houtly Iced Latte", price: "$2.80", categoryId: "cat-coffee", subcategory: "Iced Latte" },
   { name: "Double Espresso", price: "$2.10", categoryId: "cat-coffee", subcategory: "Espresso" },
   { name: "Mondulkiri Pour Over", price: "$3.75", categoryId: "cat-coffee", subcategory: "Pour Over" },
   { name: "Butter Croissant", price: "$2.40", categoryId: "cat-bakery", subcategory: "Croissants" },
