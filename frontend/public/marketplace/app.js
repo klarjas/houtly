@@ -3665,7 +3665,7 @@ function restoreCategoryRouteState(snapshot, category, subcategory) {
   const saved = snapshot?.category;
   if (!saved || saved.activeCategory !== category || (saved.activeSubcategory || 'all') !== subcategory) return false;
   const allowedSorts = ['newest', 'low', 'high'];
-  state.activeListingType = ['all', 'product', 'job', 'real_estate'].includes(saved.activeListingType) ? saved.activeListingType : 'product';
+  state.activeListingType = 'product';
   state.activeCondition = saved.activeCondition || 'all';
   state.categoryStatus = saved.categoryStatus || 'all';
   state.activePriceType = saved.activePriceType || 'all';
@@ -6123,7 +6123,7 @@ function setListingType(type) {
   state.activeDetailType = 'all';
   state.specPriceMin = '';
   state.specPriceMax = '';
-  state.activeListingType = ['all','product','job','real_estate'].includes(type) ? type : 'all';
+  state.activeListingType = 'product';
   state.activeCategory = 'computer_accessories';
   updateMarketplaceCategoryHeading();
   $('searchCategory').value = 'all';
