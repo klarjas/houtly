@@ -10057,7 +10057,7 @@ function bindListingImageAlbums() {
 
 const MARKETPLACE_TAXONOMY = {
   computer_accessories: {
-    title: "Accessories",
+    title: "គ្រឿង Accessories",
     description: "Phone screen protectors, computer skins and everyday device accessories.",
     icon: "⌨️",
     subs: [
@@ -10126,7 +10126,7 @@ function initializeMarketplaceTaxonomy() {
     const sourceChildren = id === 'property'
       ? Object.entries(meta.types || {}).map(([value, label]) => ({ value, label, slug: value.replace(/_/g, '-') }))
       : (meta.subs || []).map((label, index) => ({ value: label, label, slug: (MARKETPLACE_SUBCATEGORY_SLUGS[id] || [])[index] || ('subcategory-' + (index + 1)) }));
-    const categoryEnglishLabels={computers:'Computers',computer_accessories:'Computer Accessories',phones:'Phones & Electronics',systems:'Systems for Sale',vehicles:'Vehicles',property:'Property',fashion:'Fashion',furniture:'Furniture'};
+    const categoryEnglishLabels={computers:'Computers',computer_accessories:'Accessories',phones:'Phones & Electronics',systems:'Systems for Sale',vehicles:'Vehicles',property:'Property',fashion:'Fashion',furniture:'Furniture'};
     const childEnglishLabels={computers:['Laptops','Desktop PCs','All-in-One PCs','Monitors','Computer Hardware'],systems:['POS System','Website System','Stock Management System','Restaurant System','Booking System'],computer_accessories:['Phone & Tablet Screen Protectors','Computer Skins & Wraps','Phone Accessories','Laptop Bags','Keyboards','Computer Mice','Chargers','Cables & Adapters','Webcams','Headphones & Speakers','Other Accessories'],phones:['Smartphones','Tablets & iPad','Computers & Laptops','Computer Hardware','Phone Accessories','Cameras','Audio','Gaming','Network & Internet','Printers & Scanners','Software & Licenses','Other Electronics'],vehicles:['Cars','Motorcycles','Tuk-Tuks','Trucks','Bicycles','Vehicle Parts & Accessories'],property:['Houses for Sale','Houses for Rent','Condos for Sale','Apartments for Rent','Land for Sale','Land for Rent','Commercial Property for Sale','Commercial Property for Rent','Rooms for Rent','Property Wanted','Agent Services','Other Properties'],fashion:['Men’s Clothing','Women’s Clothing','Kids’ Clothing','Shoes','Bags','Watches & Jewelry'],furniture:['Bedroom','Living Room','Kitchen','Office','Home Decor']};
     meta.label_en=categoryEnglishLabels[id] || meta.label_en;
     const icons = {computers:['💻','🖥️','🖥️','🖥️','🧩'],systems:['🖥️','🌐','🧩','🍽️','🤝'],computer_accessories:['🎒','⌨️','🖱️','🔌','🔗','📷','🎧','🧩'],phones:['📱','📲','💻','🧩','📱','📷','🎧','🎮','🌐','🖨️','💿','🔌'],vehicles:['🚗','🏍️','🛺','🚚','🚲','⚙️'],property:['🏠','🏘️','🏢','🏬','🏡','🌳','🏢','🏬','🚪','🔎','🤝','🏠'],fashion:['👔','👗','🧒','👟','👜','⌚'],furniture:['🛏️','🛋️','🍽️','🪑','🖼️']}[id] || [];
