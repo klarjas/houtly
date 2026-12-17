@@ -93,7 +93,7 @@
 - Before editing repository UI code, provide the Live Preview when practical and obtain the owner's approval. Prefer real repository components, styles, and data; if unavailable, label it clearly as a prototype.
 - Clearly label a preview as prototype/sample if it does not use real repository components or data. Never imply a prototype is already integrated.
 - Match approved references and feedback closely. If a preview misses the agreed direction, correct it before proposing implementation.
-- Current Jobs card direction: compact, simple name-card style fitting Houtly; preserve content hierarchy; avoid oversized icons, loud colorful fills, and bulky cards. A generic redesign is not approved.
+- Jobs browsing, posting, and Seller Jobs management were retired by the owner on 2026-12-18. The earlier Jobs-card design note is historical only.
 
 ## 5. Interaction feedback and motion stability
 
@@ -176,7 +176,7 @@
 
 ## 10. Houtly Product Studio — all products and systems
 
-- Use one centralized **Houtly Product Studio** workflow for every installable or sellable system, not POS alone: POS styles, website templates/systems, Stock Management, and future products/modules.
+- Use one centralized **Houtly Product Studio** workflow for installable products: website templates/systems, Stock Management, and future approved products/modules. POS is retired and must not be reintroduced.
 - Product Studio is a product lifecycle manager, not merely a ZIP upload form. Track upload status, source ZIP/link, extracted folder, GitHub branch/commit, validation/review status, demo URL, product category/subcategory, version history, PR status, approval/rejection, and rollback availability.
 - Admin upload flow: upload/register source ZIP in Houtly Admin Dashboard → store/reference source safely in GitHub → run code-based extraction and validation (GitHub Actions where suitable) → report exact result and source commit. Prefer free GitHub capabilities and existing hosting; do not add paid AI APIs or paid services without explicit cost approval.
 - ChatGPT does not continuously monitor new dashboard uploads. After an upload, the owner must share its upload ID, GitHub link, commit, or PR in chat for inspection. Never claim automatic AI review or background monitoring unless actually implemented.
@@ -188,14 +188,12 @@
 - Product lifecycle: upload → extract/validate → inspect → propose classification/version → build isolated demo → test → owner reviews and gives feedback → propose fixes → obtain explicit permission before code changes → retest → owner reviews again → open PR → owner explicitly says **Merge** → merge. The owner handles deployment/publication unless explicitly authorized otherwise.
 - Provide clear revision history and safe rollback for each product/version. Rejected or superseded versions remain preserved unless the owner explicitly asks to remove them.
 - Dashboard statuses should distinguish at least: Uploaded, Extracting, Validation Failed, Ready for Review, Demo Ready, Changes Requested, Approved for PR, PR Open, Merged, and Published. Do not label an item Published merely because a PR was merged; verify deployment/publication separately.
-- Product Studio applies equally to POS, websites, Stock Management, and all future product systems. Keep products modular and independently versioned; do not mix unrelated product source folders or let one import break another.
+- Product Studio applies to websites, Stock Management, and future approved product systems. Keep products modular and independently versioned; do not mix unrelated product source folders or let one import break another.
 - Keep the workflow free-first where practical, but disclose GitHub Actions, hosting, storage, bandwidth, and platform quota limits. Never promise unlimited free usage.
 
 ## 11. Project-specific product and architecture decisions
 
 - Marketplace is the parent product; POS is a separate product/folder. Keep architecture rename-friendly.
-- POS is sold as a product and must offer a live demo before purchase.
-- POS has multiple styles and subcategories (e.g. Café/Coffee, Mart, Club; Coffee POS A/B). Importing a ZIP creates a new style/version; it must never overwrite another style.
 - Product category pages should follow the product-list presentation and show accurate counts.
 - Stock Management is a shared standard multi-store system, not tied to one shop. Each shop can view/manage only its own authorized stock and product listings.
 - Product/profile/store photos must continue through the Telegram channel pipeline and media proxy; preserve existing Supabase auth/API and Telegram upload functionality.
@@ -232,12 +230,9 @@
 | Buyer account / profile / addresses / follows | Marketplace account/profile sections in app.js | backend/account-home.js, backend/server.js and SQL migrations |
 | Seller dashboard / products / orders / shop | Marketplace seller sections in app.js and seller IDs in index.html | backend/server.js, my-posts.js, inventory.js, seller-chat.js |
 | Admin / moderation / platform settings | Marketplace admin sections in app.js and admin IDs in index.html | backend/server.js, moderation.js, product-studio.js |
-| POS demo | frontend/src/app/pos/demo/[slug]/page.tsx | iframe target frontend/public/pos/khmerpos/index.html and its demo modules |
-| Live POS terminal | frontend/src/app/pos/terminal/page.tsx | frontend/src/components/pos-terminal.tsx, pos-terminal.module.css, backend/pos.js and inventory SQL |
-| POS shop settings | frontend/src/app/pos/settings/page.tsx | pos-settings-frame.tsx, frontend/public/pos/settings/, backend/pos.js |
 | Product Studio | frontend/src/app/product-studio/page.tsx | product-studio-panel.tsx, product-studio.module.css, backend/product-studio.js and GitHub Actions workflow |
 | Website product page / demo scaffold | frontend/src/app/website/page.tsx and website/demo/page.tsx | product-landing.tsx, product-landing.module.css, platform-config.ts |
-| Shared stock management | Marketplace stock view and POS terminal | backend/inventory.js, backend/pos.js and inventory migrations |
+| Shared stock management | Marketplace stock view | backend/inventory.js and inventory migrations |
 | Buyer/seller chat | Marketplace chat UI in app.js | backend/seller-chat.js |
 | Support chat | Marketplace support chat UI in app.js | backend/support-chat.js |
 | Telegram order notifications | Marketplace account/order UI | backend/order-bot.js |
@@ -252,7 +247,7 @@
 | backend/ | Express API, auth/authorization, Supabase, Telegram media and feature route modules |
 | capacitor-web/ | Minimal Capacitor web shell and offline fallback |
 | docs/ | Architecture, POS system/settings notes, image source notes and screenshot fonts |
-| frontend/ | Next.js routes/components plus static Marketplace, POS demo and POS settings apps |
+| frontend/ | Next.js routes/components plus the static Marketplace app |
 | scripts/ | Translation checks/scans, Marketplace CSS build, UI screenshots and Windows sync/update helpers |
 | supabase/ | Schema snapshots, standalone SQL scripts and ordered migrations |
 | package.json | Root npm workspaces and primary build/check scripts |
@@ -291,12 +286,12 @@ Search these IDs in index.html, then find their references in app.js.
 
 | View | IDs / anchors |
 |---|---|
-| Home | view-home, homeTopCarousel, homeDeals, homeCategoriesTitle, homeJobsRail, homePropertyList |
+| Home | view-home, homeTopCarousel, homeDeals, homeCategoriesTitle, homePromoRail, homePropertyList |
 | Category results | marketplaceCategoryPage, view-category, categoryViewMount, categoryPageBreadcrumb, categoryResultsTitle, marketplaceTaxonomySidebar, marketplaceSubcategoryFilters, categoryResultsBar, productGrid, productLoadMore, productGridSentinel |
 | Product detail | view-product, productDetail |
 | Storefront | view-store, storefrontContent |
 | Profile/account | view-profile (`.acc2` home: `.acc2-band`, `.acc2-sheet`, `.acc2-cols`, `#accOrderTrack`, `#accOrderBot`, `#accFeed`; `.acc-panel` section page), profileTabContent, profileForm, telegramSecurityModal |
-| Seller | view-seller, sellerDashboardContent, sellerTabProducts, sellerTabJobs, sellerTabProperty, sellerTabOrders, sellerTabOffers, sellerTabShop |
+| Seller | view-seller, sellerDashboardContent, sellerTabProducts, (retired Jobs panel), sellerTabProperty, sellerTabOrders, sellerTabOffers, sellerTabShop |
 | Stock | view-stock, stockApp |
 | Admin | view-admin, adminPageTitle, adminVendorApplicationsPanel, adminSupplierProductsPanel, adminSmartGalleryPanel, adminModSearch |
 | Shared navigation | searchForm, siteLanguageControl, themeToggleBtn, notificationMenu, profileMenu |
@@ -313,9 +308,8 @@ Search exact function names in frontend/public/marketplace/app.js.
 | Products/cards | productCard, renderProducts, loadProducts, productImage, productDetailContentParts, renderProductDescriptionHtml |
 | Category taxonomy/filters | normalizeTaxonomyText, inferMarketplaceSubcategory, renderCategoryTypeTree, renderMarketplaceSubcategoryFilters, renderCategoryActiveFilters, renderCategorySpecFilters, updateMarketplaceSubcategoryCounts, removeCategoryFilter |
 | Category page | renderCategoryPage, openCategoryPage, leaveCategoryPage, updateMarketplaceCategoryHeading, renderCategoryDrawer, openCategoryDrawer, closeCategoryDrawer, renderCategoryNotFound |
-| Jobs | openJobsPage, renderJobsSidebar, renderJobsFilters, jobMatchesFilters, jobCardHtml, jobListRowHtml |
 | UX feedback | uxBusy, uxDone, uxFlash, uxRemove, uxIn, toast |
-| POS system-sale card | loadKhmerPosDemoCardSettings, openSystemSaleCardEditor, closeSystemSaleCardEditor, marketplaceCard |
+| System Sale card | openSystemSaleCardEditor, closeSystemSaleCardEditor, marketplaceCard (Website / Stock Management products only) |
 | Account/profile | Account and profile sections in app.js; search the current section headings, profile form IDs and event handlers; do not assume a single renderAccount function exists |
 | Seller/shop | Seller section in app.js; shop settings, product/order tabs, renewals and seller action handlers |
 | Admin | Admin section in app.js; vendor/product moderation, supplier products, gallery and platform settings |
@@ -323,21 +317,21 @@ Search exact function names in frontend/public/marketplace/app.js.
 
 For cart/checkout, search the current app.js for cart state, cart view and checkout event handlers before editing; do not rely on a guessed symbol name.
 
-### Posting forms (ផលិតផល / ការងារ / អចលនទ្រព្យ) — function and feature records
+### Posting forms (ផលិតផល / អចលនទ្រព្យ; Jobs retired) — function and feature records
 
 | Location | Purpose; caller / route; related files and tests |
 |---|---|
 | `frontend/public/marketplace/app.js` — `openListingTypeChooser()` | Opens «តើអ្នកចង់បង្ហោះអ្វី?» (`#listingTypeModal`); called by `#postAdBtn` / `#mobilePostBtn` / `#floatingPostBtn` / bottom-bar «ប្រកាស» (`data-action="post-ad"`); choices `[data-create-kind]` open the forms below; `book` (Admin only, hidden for others) opens the book post drawer `openBookDrawer(null)` |
-| `frontend/public/marketplace/app.js` — `renderProductForm()`, `openJobListingForm()`, `openPropertyListingForm()` | Open `#productFormModal` / `#jobFormModal` / `#propertyFormModal`, restore drafts (`restorePostingDraft()`), start the location picker; markup in `index.html` |
-| `frontend/public/marketplace/app.js` — `submitNewListing()` | Job/property submit (`#jobListingForm`, `#propertyListingForm`) → `POST /api/jobs` / `POST /api/real-estate` (`backend/server.js`); requires location to district (`district_code`) |
+| `frontend/public/marketplace/app.js` — `renderProductForm()`, `openPropertyListingForm()` | Product and legacy property forms; Jobs form was removed |
+| `frontend/public/marketplace/app.js` — `submitNewListing()` | Legacy property form → `POST /api/real-estate`; Jobs submission was removed |
 | `frontend/public/marketplace/app.js` — `initCambodiaLocationPicker()` | Fills the hidden province/district/commune/village selects from `loadCambodiaGeo()` (`GET /api/locations/cambodia`), writes `location` + `*_code` inputs and `[data-location-summary]`; used by all posting forms and the post edit form (`[data-location-picker="edit"]`) |
 | `frontend/public/marketplace/app.js` — `enhanceLocationPicker()` | Replaces the four visible selects with one `.loc-pick-btn` (selects stay hidden and are still what is saved); called at the start of `initCambodiaLocationPicker()`; styles `.loc-pick-btn` in `style.css` |
 | `frontend/public/marketplace/app.js` — `openLocationStepSheet()` | Step list `.loc-sheet` (province → district → commune → village, search, back, «បញ្ចប់ត្រឹមនេះ»); sets each hidden select and fires `change`; phone Back via `overlayBackGuard()`; scroll lock via `syncBodyScrollLock()`; styles `.loc-sheet*` in `style.css` |
 | `frontend/public/marketplace/app.js` — `openFilledPostMore()` | Opens optional groups `<details class="post-more">` that already hold a value; called from `openModal()` and `restorePostingDraft()`; groups and styles in `index.html` / `style.css` (`.post-more`) |
 | `frontend/public/marketplace/app.js` — `DRAWER_MOTION_MS`, `prefersReducedMotion()` | Shared drawer/sheet motion duration (260 ms) and reduced-motion check (Note.md §5); used by `openCategoryFilterDrawer()` / `closeCategoryFilterDrawer()`, `openSellerChatImageSendSheet()` and `openLocationStepSheet()` |
-| `frontend/public/marketplace/style.css` — block «Posting forms» at the end; `theme.css` colorful `.field` rule | Phone full-screen forms (≤640px), sticky header/submit bar, lighter fields, chooser bottom sheet; the old colorful `#jobFormModal/#propertyFormModal .field` rule was removed from `theme.css` so the new field style applies |
+| `frontend/public/marketplace/style.css` — block «Posting forms» at the end; `theme.css` colorful `.field` rule | Phone full-screen forms (≤640px), sticky header/submit bar, lighter fields, chooser bottom sheet; the old colorful property form field rule was removed from `theme.css` so the new field style applies |
 | Translations | `MARKETPLACE_UI_MESSAGES` in `app.js`: «ជ្រើសរើសទីតាំង», «ស្រុក/ខណ្ឌ», «រកមិនឃើញ», «លក្ខខណ្ឌ និងអត្ថប្រយោជន៍», «ទំនាក់ទំនង និងតំណ», «វីដេអូ និងផែនទី», «Google Maps តំណ», «YouTube Video តំណ» |
-| Tests | `npm run check`, `npm run translation:scan`; Playwright (mocked `/api/**`, geo rows): location path → codes, draft restore, job submit payload, EN/中文 switch, Colorful/Dark, phone/PC |
+| Tests | `npm run check`, `npm run translation:scan`; Playwright (mocked `/api/**`, geo rows): location path → codes, draft restore, property form, EN/中文 switch, Colorful/Dark, phone/PC |
 
 ### Category Page — exact location
 
@@ -357,7 +351,7 @@ For cart/checkout, search the current app.js for cart state, cart view and check
 
 | Location | Purpose; caller / route; related files and tests |
 |---|---|
-| `frontend/public/marketplace/app.js` — `mainCategoryChipsHtml()` | Main category chips on the category page (`#categorySubcategoryTiles`); shows the admin photo from `state.siteBranding.categoryImages[id]` (same photos as home tiles via `renderHomeTaxonomyTiles()`), icon when none; called by `renderCategoryPage()` and the jobs page; styles `.category-subcategory-icon.has-image` in `category-page.css`; admin upload `POST /api/admin/category-image` in `backend/server.js` |
+| `frontend/public/marketplace/app.js` — `mainCategoryChipsHtml()` | Main category chips on the category page (`#categorySubcategoryTiles`); shows the admin photo from `state.siteBranding.categoryImages[id]` (same photos as home tiles via `renderHomeTaxonomyTiles()`), icon when none; called by the category page; styles `.category-subcategory-icon.has-image` in `category-page.css`; admin upload `POST /api/admin/category-image` in `backend/server.js` |
 | `frontend/public/marketplace/app.js` — `refreshMainCategoryChips()` | Redraws the main category chips only when their HTML changed; called after config load in `boot()` and after `uploadCategoryImage()` / `removeCategoryImage()` |
 | `frontend/public/marketplace/app.js` — `isCurrentCategorySelection()` | True when the category page already shows that category + sub-category with no extra list filter; the category click handler returns early so tapping the current category does not redraw or jump |
 | `frontend/public/marketplace/app.js` — `openCategoryFilterDrawer()`, `closeCategoryFilterDrawer()` | Phone (≤640px) «តម្រង»: the existing filter sidebar (`aside.amazon-filter-sidebar`) opens as a right side drawer; opened by `#categoryFilterToggle`; closed by `[data-close-category-filters]` (× / backdrop / «មើលលទ្ធផល»), phone Back (`overlayBackGuard()`), `hashchange` and `showView()` when leaving the category view; classes `filter-drawer-open` / `filter-drawer-closing` / `filter-drawer-seen` on `#view-category`; scroll lock in `syncBodyScrollLock()`; markup (head, backdrop, footer) in `index.html`; styles at the end of `style.css`; motion uses `DRAWER_MOTION_MS` / `prefersReducedMotion()` |
@@ -390,7 +384,7 @@ Decision (2026-12-15, replaces the WEBP-pages decision of the same day): books a
 | Location | Purpose; caller / route; related files and tests |
 |---|---|
 | `frontend/public/marketplace/index.html` — `#bookReader` (`#bookReaderBack` see-through back button at the top left, always shown except while the bar is open; `#bookStage` → `#bookHost` → `.book-spread` (`.is-two`) → `.book-sheet` canvases (`.book-wait` while loading); `.book-turn` overlay (`.book-under`, `.book-leaf` → `.book-face`) during a page turn; `#bookZoomIn` / `#bookZoomOut` / `#bookZoomLevel`, `#bookArrowPrev` / `#bookArrowNext`, `#bookSlider`, `#bookReaderToc`, `#bookReaderSpread`), `#bookDrawer` (PDF slots) | The sheet for a tapped book, the PDF reader and the Admin post/edit drawer. The results use the category page (`#categoryViewMount`) |
-| `frontend/public/marketplace/app.js` — `openBooksPage()`, `leaveBooksPage()`, `booksPageOn()`, `state.booksPage` (`{ cat }`) | Route `#category/books` (and old `#library`); reached from Home tile `[data-home-books]`, category chip `[data-category-books]` and the category drawer; like `openJobsPage()`: `#view-category.is-books-page`, `showView('category')`. `leaveBooksPage()` runs from `openCategoryPage()`, `openJobsPage()` and `showView()` (other views) |
+| `frontend/public/marketplace/app.js` — `openBooksPage()`, `leaveBooksPage()`, `booksPageOn()`, `state.booksPage` (`{ cat }`) | Route `#category/books` (and old `#library`); reached from Home tile `[data-home-books]`, category chip `[data-category-books]` and the category drawer; uses `#view-category.is-books-page` and `showView('category')`. `leaveBooksPage()` runs from `openCategoryPage()` and `showView()` (other views) |
 | `app.js` — `renderBooksGrid()`, `renderBooksSidebar()`, `bookHistory()`, `renderProducts()` (early branch), `libToggleSave()`, `BOOK_CATEGORIES`, `booksRowsHtml()`, `bookTopAuthors()`, `bookAuthorKey()`, `bookAuthorPhotoHtml()`, `bookCountRead()` | Covers in `#productGrid` (`.books-grid.is-books`); no «ផុសសៀវភៅ» button and no count line on the books page (2026-12-15: Admin posts a book from «ប្រកាស» → «សៀវភៅ», `[data-create-kind="book"]` in `#listingTypeModal`, shown only to Admin by `openListingTypeChooser()`, opens `openBookDrawer(null)`; `#categoryResultCount` hidden there, the whole `#categoryResultsBar` hidden ≥1024px); while the list loads: skeleton author circles, popular covers and cards (as many as last time, `houtly:books:lastCount`, 6–18); a cover / author photo shows a shimmer behind it until the picture paints over it (the picture is never hidden — a missed load event once left covers grey; `bookMarkLoadedCovers()` + load / error listeners only stop the shimmer); no book sheet since 2026-12-15 — tapping the cover (`.book-open[data-book-open]`) opens the reader at once — the «អាន» / «អានបន្ត» button under the cards was removed on 2026-12-16 (owner); the reading bar on the cover shows progress; under the title, option «A» chosen by the owner: 🕒 time since posted (`bookAgo()`: ថ្មីៗ / Nម៉ោង / Nថ្ងៃ / Nខែ / Nឆ្នាំ, uses `created_at` (sent by the list since 2026-12-16), else `updated_at`), 📄 pages, 👁 readers (`bookCompact()`: 12k) — `bookCardStatsHtml()`, one line on PC, wraps on a phone; the language chip on the cover has no fill, no border and no box-shadow — only a soft text-shadow on the white text (owner, after trying a frame and a box-shadow: «ដក box shadow ប្រើ text shadow វិញ») (the PDF warms on pointerdown), ☆ on the cover saves; title one line with «…» (full title in `title`); reading progress only as the bar on the cover (glass track, glowing fill); on «ទាំងអស់» (not searching) two rows on top, each one line that fits (`.books-row.is-authors` up to 10 / `.is-popular` up to 9 per line, smaller on narrow screens, never cut; `grid-auto-rows:0`) with «មើលទាំងអស់» / «បង្រួម» (`[data-books-row-all]`, `state.booksPage.rowsOpen`, hidden by `booksRowsFit()` when all fit; popular keeps up to 60): «អ្នកនិពន្ធពេញនិយម» (authors by their books' readers, then book count; tap = `state.booksPage.author` filter + «មើលទាំងអស់»; the same filter from the left column trigger «អ្នកនិពន្ធទាំងអស់» (`booksAuthorSelectHtml()`, `[data-books-authors-open]`): no inline dropdown; it opens the existing `#booksAllDrawer` via `openBooksAll('all-authors')`, showing every author (photo or initials + name + book count) in a grid; on a phone the existing «តម្រង» drawer closes before the authors Drawer opens; choosing an author applies the same `state.booksPage.author` filter; the selected-author note's «មើលទាំងអស់» clears it; while an author is chosen the «សៀវភៅពេញនិយម» row is hidden and all of that author's books show) and «សៀវភៅពេញនិយម» (top 10 by `read_count`, «N អ្នកអាន»; no rank number on the covers); `bookCountRead()` posts once per book per browser (`houtly:books:counted`, random `houtly:books:device`, no personal data); Admin «ផុសសៀវភៅ» (no «អានបន្ត» row since 2026-12-15); left column (phone: «តម្រង» drawer) = «ប្រភេទ»: ទាំងអស់ + every book category (empty ones dimmed), then «សៀវភៅរបស់ខ្ញុំ»: «ប្រវត្តិអាន» (books with progress, last read first) and «សៀវភៅរក្សាទុក» (`[data-books-cat]` = all / category / recent (reading history) / saved — «recent», because «history» is the ប្រវត្តិសាស្ត្រ category); saved books `houtly:books:saved`; books show in pages of `BOOKS_PAGE_SIZE` (24): «បង្ហាញបន្ថែម» (`#categoryShowMore`, `state.booksPage.pages`, reset when category / author / search changes) adds the next page. Sidebar/grid write only when the markup changed |
 | `app.js` — `loadLibraryBooks()`, `openBook()`, `closeBook()`, `bookOpenDoc()` (shared pdf.js documents, started when the sheet opens), `bookLoadVersion()`, `bookShow()`, `bookPageCanvas()` (cache near the current page), `bookTurn()`, `bookGoTo()`, `bookZoomAt()` / `bookApplyZoom()` / `bookSharpen()`, `bookPlaceArrows()`, `bindBookReader()` (pointer gestures, wheel, keys), `bookIsPdf()` / `bookLangs()` / `bookVersion()` | Book list API and the PDF reader (`/api/library/books/:id/:lang/pdf?r=` with `disableAutoFetch` + 256 KB ranges); `openBook()` shows the stand-in pages at once (size from the version's `ratio`), `bookShow()` keeps them and fills them in; pdf.js and one shared `PDFWorker` load while the books page is open; contents from the PDF outline; progress is account-only in `library_reading_progress` (latest language / reader page / percentage per user + book), loaded by `bookProgressLoad()` and saved by `bookSaveProgress()` through authenticated APIs; guests can read but do not save progress; one account syncs across devices. The legacy local `houtly:books:progress` key is no longer read or written. |
 | `app.js` — `openBookDrawer()`, `bookReadPdf()`, `bookUploadPdf()`, `bookRenderPdfPage()`, `saveBookDraft()`, `deleteBookDraft()`, `loadPdfJs()` | Admin shops only: cover (or page 1 as cover), author, category, one PDF per language (km/en/zh, ≤200 MB); checks pages / outline / language, then uploads the file in 2 MB parts (`BOOK_PART_BYTES`) and saves the version. While posting, «បង្រួមចុះ» (`#bookDrawerMinimize`, also Back / closing) hides the panel and the posting goes on: the % shows as a ring on the book's cover (`bookUploads`, `bookUploadBadgeHtml()`, `bookUploadShow()`; a new book's draft card appears at once) and in the pill `#bookUploadPill` (bottom left, tap = open the panel again, `bookDrawerRestore()`); a problem opens the panel again; leaving the site asks first (`onbeforeunload`); a second post waits for the first. Any browser. pdf.js from `vendor/pdfjs/` (Apache-2.0) |
@@ -405,7 +399,7 @@ Decision (2026-12-15, replaces the WEBP-pages decision of the same day): books a
 | Paid Library access / KHQR payments — `frontend/public/marketplace/index.html` Admin panel `data-admin-panel="library-payments"`, chat-style `#adminDrawer.admin-chat-drawer`, `#bookAccessAdminOpen`, `#bookAccessType`, `[data-book-access-pick]`; `app.js` `switchAdminPanel()`, `syncBookAccessOptions()`, `bindBookDrawer()`; `library-payment.js` `openLibraryAdminSettingsDrawer()`, `closeLibraryAdminSettingsDrawer()`, `setLibraryAdminTab()`, `renderPaymentRequestList()`, `renderPaymentRequestDetail()`, `openPaymentAdmin()`; `style.css` `.admin-chat-drawer`, `.admin-chat-layout`, `.admin-chat-list-col`, `.admin-chat-detail-col`; `backend/library.js` payment settings, request submission, `GET /api/library/my-access`; SQL RPCs `library_update_payment_settings()`, `library_approve_payment()`, `library_has_book_access()`, `library_add_calendar_months()`; migration `supabase/migrations/20261216150000_library_paid_access_khqr.sql`; SQL checks `supabase/tests/library_paid_access_dates.sql` | Library Admin opens from the book Free/Paid area or the Admin dashboard Library entry in a right-side Drawer that reuses the Book Upload drawer shell: same 520px desktop width, full-height edge alignment, header spacing, close control, backdrop and slide motion; phone uses the same full-screen drawer. The drawer opens to a four-tab Admin menu (payment requests, books and users — books/users marked for the next phase — and KHQR settings); selecting a request or settings tab switches to its detail view with «← បញ្ជី» to return. Request APIs and approve/reject actions remain unchanged. Payment requests use the existing payment-request API; selecting one shows its details and the existing approve/reject actions. The Admin panel is temporarily moved into the Drawer and restored to its original Admin-page location on close. Free/Paid buttons sync with the native access value and show/hide book price fields. Buyer payment / history / support drawers remain separate. `library-payment.js` `requestBookOpen()` checks the signed-in buyer's `/api/library/my-access` payment list before opening the payment drawer; if the same book already has a `pending` request, it shows the translated «កំពុងរង់ចាំការពិនិត្យ» status and does not reopen the payment form. A rejected request can start a new payment flow; approved entitlement still opens the reader. Existing payment APIs, entitlements, receipt versioning and Cambodia calendar-month approvals are unchanged. Settings + audit are atomic; membership approvals serialize on the Auth user row. Migration must run before deploying the backend routes. |
 | Reading progress sync (decision 2026-12-16) — `app.js` `bookProgressLoad()`, `bookProgress()`, `bookSaveProgress()`; `backend/library.js` `GET /api/library/progress`, `PUT /api/library/books/:id/progress`; `supabase/migrations/20261216130000_library_reading_progress.sql` | Guests can read but never save personal reading position. Signed-in readers save one latest position per account + book (language, reader page, percentage, updated time); opening on another device with the same account resumes there. Progress history is account-scoped; saved-book choices remain separate/local. Migration must run before deploying the backend that uses these routes. |
 | Highlights («ហាយឡាយ», decision 2026-12-15) — `app.js` `bookMarksLoad()`, `bookMarksSave()` + `bookMarksFlush()` (PUT 0.7 s after drawing, one page at a time), `bookMarksPaint()` / `bookMarksSvg()`, `bookMarksRenderList()`; `index.html` `#bookMarkBtn`, `#bookMarkTools` (yellow / green / pink, eraser, `#bookMarkLevel` strength 20–75 %, «បិទហាយឡាយ»), `#bookMarksMenu` «ហាយឡាយរបស់ខ្ញុំ»; `backend/library.js` `GET /api/library/progress` (signed-in account's latest position per book), `PUT /api/library/books/:id/progress` (signed in; validates published PDF + language + page and upserts by account + book), `GET /api/library/books/:id/highlights`, `PUT /api/library/books/:id/highlights/:lang/:page` (signed in; a reader sees only their own; ≤ 200 strokes a page, ≤ 300 points a stroke, colours and 0–1 checked); `supabase/migrations/20261215200000_library_highlights.sql` (`library_highlights` user + book + lang + page → strokes jsonb, RLS on, service role only) | Scanned books have no words to select, so a highlight is a marker stroke kept in page units (0–1) and drawn as SVG over the page (one group per colour + strength, so crossing strokes do not darken); it follows zoom, screen size and the page turn. Signing in is required (not signed in: message + sign-in, leaving full screen first so the sign-in can show). Highlights show only once their page is drawn (`.book-sheet:has(> canvas) .book-marks`), fading in with it — never over the waiting page. While marking, the mouse pointer is never hidden: it is a round tip the size of the stroke in the chosen colour and strength (eraser: an empty ring), resized with zoom (`markCursor`); the reading rule that hides the pointer skips `.marking`. While marking, one finger / the mouse draws (two fingers still zoom, ‹ › still turn) and the bar stays away. |
-| Tests | `npm run check`, `npm run translation:scan`; Playwright (mocked `/api/**`): PC 1366, phone 390; Colorful / Dark; Home tile → books, «ប្រលោមលោក» / «បានទុក», sheet + Back, «អាន» → reader + Back, other category / jobs chip and Back, direct `#library`; EN / 中文 switch |
+| Tests | `npm run check`, `npm run translation:scan`; Playwright (mocked `/api/**`): PC 1366, phone 390; Colorful / Dark; Home tile → books, «ប្រលោមលោក» / «បានទុក», sheet + Back, «អាន» → reader + Back, other category and Back, direct `#library`; EN / 中文 switch |
 | Tests (authors / popular) | Playwright (mocked `/api/**`) PC 1366 Colorful / phone 390 Dark: rows order by readers; sidebar «អ្នកនិពន្ធទាំងអស់» opens the existing all-authors Drawer (no dropdown), selecting an author filters books, «មើលទាំងអស់» clears the filter, phone Filter Drawer closes before the authors Drawer opens; title «…», «អាន» / «អានបន្ត» opens the reader at once and counts the read once, back button closes; Admin drawer: edit shows the author, search, pick, create with photo; EN / 中文. `library.js` routes on a local Express server with a fake Supabase: read counted once per device, draft 404, bad device 400, author create / same name / empty name, book create with `author_id`, unknown author 400; migration parsed with pglast |
 | Tests (page turn, no flicker) | Animations paused at 99.9 % vs the finished page: 0 changed pixels for flip forward / back (PC two pages, phone one page) and cover close; open shows only the page-edge shadow appearing |
 | Tests (page turn) | Playwright with the owner's 165-page PDF served by a mocked Range route: PC 1366 Colorful / phone 390 Dark — stand-in cover same size as the real cover, magic reveal, cover opens / closes, flip forward and back, rapid clicks (one spread left, right page), zoom 250% max and «100%», EN / 中文 («One moment…» / «请稍候…», «Original size» / «原始大小») |
@@ -439,7 +433,7 @@ Decision (2026-12-15, replaces the WEBP-pages decision of the same day): books a
 |---|---|
 | `frontend/public/marketplace/app.js` — `syncHomeHeader(instant)` + scroll listener (just before «ត្រឡប់ទៅខាងលើ») | Home on phone: scrolling past 60px adds `is-compact` to `body > header.hd` (logo `.site-brand-lockup` and `.hd-actions` language/theme fade out; header slides up by `--hd-hide` so only the search box stays); removed only at ≤2px (top). Called by the scroll listener and by `showView()` (instant, so Back restores without animation); off on other views and above 640px |
 | `frontend/public/marketplace/index.html` — `body > header.hd .hd-actions` | Class on the right-side header group (language, theme, …) used by the compact header |
-| `frontend/public/marketplace/style.css` — block «Phone home: blocks without boxes…» at the end | ≤640px: 8px sides (`.home-top-sections`, `.home-layout-shell`); categories, deals, jobs and property without background/border, one thin line between them; swipe rows (`#homeJobsList`, `#homeDeals`, `#homePropertyList`) run to the right edge; compact-header transform/opacity (reduced motion: no transition). Old `!important` paddings/margins for `.home-categories-card`, `.home-jobs-panel`, `#homeJobsList` removed at source (tablet/PC computed styles verified unchanged) |
+| `frontend/public/marketplace/style.css` — block «Phone home: blocks without boxes…» at the end | ≤640px: 8px sides (`.home-top-sections`, `.home-layout-shell`); categories, deals and property without background/border, one thin line between them; swipe rows (`#homeDeals`, `#homePropertyList`) run to the right edge; compact-header transform/opacity (reduced motion: no transition). Old `!important` paddings/margins for `.home-categories-card`, `.home-jobs-panel`, `#homeJobsList` removed at source (tablet/PC computed styles verified unchanged) |
 | Tests | `npm run check`, `npm run translation:scan`; Playwright (mocked `/api/**`): phone 390 Colorful / Dark (scroll 30 → 400 → 30 → 3 → 0, product → Back keeps compact at the same position, no sideways scroll), tablet 800 and PC 1366 computed styles identical to `main`; EN / 中文 |
 
 ## 13.5 Next.js routes and shared React components
@@ -452,12 +446,6 @@ Decision (2026-12-15, replaces the WEBP-pages decision of the same day): books a
 | layout.tsx | Root HTML/body layout and default metadata |
 | globals.css | Global Next.js styles |
 | dashboard/page.tsx | /dashboard/ — authenticated buyer/vendor/admin dashboard; embeds Product Studio for Admin |
-| pos/demo/page.tsx | /pos/demo/ — redirects to canonical demo slug |
-| pos/demo/[slug]/page.tsx | /pos/demo/:slug/ — demo wrapper; currently iframes /pos/khmerpos/index.html |
-| pos/demo/khmerpos/page.tsx | Legacy POS demo route implementation; inspect before changing legacy URL behavior |
-| pos/demo/khmerpos/favicon-sync.tsx | Demo favicon synchronization |
-| pos/terminal/page.tsx | /pos/terminal/ — React POS terminal route |
-| pos/settings/page.tsx | /pos/settings/ — POS settings route wrapper |
 | product-studio/page.tsx | /product-studio/ — standalone Product Studio |
 | product-studio/embed/page.tsx | Embedded Product Studio |
 | product-studio/product-studio.module.css | Product Studio styles |
@@ -468,9 +456,6 @@ Decision (2026-12-15, replaces the WEBP-pages decision of the same day): books a
 
 | File | Responsibility |
 |---|---|
-| pos-terminal.tsx | React POS terminal: authenticated shop session, inventory products, cart/sale UI and POS API workflows |
-| pos-terminal.module.css | POS terminal styles |
-| pos-settings-frame.tsx | Auth/session gate and iframe bridge for static POS settings; sends access token through same-origin postMessage |
 | product-landing.tsx | Shared product landing/demo presentation used by Website Builder |
 | product-landing.module.css | Product landing/demo styles |
 | product-studio-panel.tsx | Product Studio upload/list/status/demo/version/rollback UI |
@@ -485,69 +470,7 @@ Decision (2026-12-15, replaces the WEBP-pages decision of the same day): books a
 
 **Frontend config:** frontend/package.json, next.config.mjs, postcss.config.mjs, tsconfig.json, next-env.d.ts and .env.example.
 
-## 13.6 POS demo — legacy standalone application
-
-**Directory:** frontend/public/pos/khmerpos/
-
-The current /pos/demo/:slug/ Next.js route wraps this static application in an iframe. It is an isolated browser demo, not the authenticated live POS terminal.
-
-| File | Responsibility |
-|---|---|
-| index.html | Demo shell, navigation, panels, drawer/modal mounts and asset loading |
-| README_HANDOFF.md | POS demo handoff/design notes |
-| data/mockData.js | Demo categories, products, customers, suppliers, sales, FX rates/history, stock history, expenses and settings |
-| js/app.js | Demo bootstrap and route-to-renderer registry |
-| js/store.js | Demo state store, initialization and browser-local demo persistence |
-| js/i18n.js | Demo language translation/application |
-| js/demo-media.js | Demo media URL loading and local demo media persistence helpers |
-| js/components/Drawer.js | Drawer, confirmation modal and toast controls |
-| js/components/PosTerminal.js | Demo register/cart/payment and currency-exchange drawer |
-| js/components/Modules.js | Demo Dashboard, FX, sales history, products, categories, customers, suppliers, inventory, expenses, reports and settings |
-| styles/tokens.css | Demo design tokens |
-| styles/main.css | Demo layout/component styles |
-
-The route registry in js/app.js includes pos, fx, dashboard, sales, products, categories, customers, suppliers, inventory, expenses, reports and settings. Keep mock data separate from real shop inventory, sales, customers and payments.
-
-**Navigation note:** the sidebar and phone bottom bar / «More» list no longer show FX, Dashboard, Customers & Suppliers and Expenses & Reports (owner decision). Their routes and renderers are kept in `js/app.js` / `js/components/Modules.js` as retained legacy entries; they are not reachable from the demo menus.
-
-| Location | Purpose; caller / route; related files and tests |
-|---|---|
-| `frontend/public/pos/khmerpos/js/components/Modules.js` — `openCategoryDrawer()` | Add/Edit category drawer (image preview, change/remove image, name); image is staged and saved on Save via `saveDemoMedia()` / `deleteDemoMedia()` (`js/demo-media.js`) and `store.updateCategoryImage()`; called from Settings (`#btn-settings-add-cat`, `[data-category-edit]`) and the Categories page (`#btn-add-cat`, `[data-edit-category]`) |
-| `frontend/public/pos/khmerpos/js/store.js` — `saveCategory()` | Creates/updates a demo category; returns `{ ok, id }` so a new category can get its image |
-| `frontend/public/pos/khmerpos/js/i18n.js` — `bindPosLanguageSelect()` | Binds any extra language picker (Settings, phone «More») to the demo language; all pickers stay in sync (`syncLanguageSelects()`); called from `js/app.js` (More drawer) and `renderSettings()` in `Modules.js` |
-| `frontend/public/pos/khmerpos/js/app.js` — `syncStoreCardLogo()`, `watchHeaderLogo()` | Desktop (≥1440px) hides the top bar; the sidebar store card shows the same logo as `#header-logo-image`; `watchHeaderLogo()` is started in `init()`, `syncStoreCardLogo()` runs in `renderApp()`; styles `.store-status-logo` / `.sidebar-desktop-actions` in `styles/main.css` |
-| `frontend/public/pos/khmerpos/index.html` + `js/app.js` — `[data-theme-toggle]`, `#sidebar-khr-input` | Desktop sidebar BuyNow / theme toggle and editable KHR rate (same `store.setKhrRate()` as `#header-khr-input`) |
-| Tests for the rows above | `npm run check`; Playwright 1600 / 1100 / 390px, Dark / Colorful: category add/edit with image, language switch from More and Settings, sidebar rate and theme |
-
-## 13.7 POS settings — static app embedded in Next.js
-
-**Directory:** frontend/public/pos/settings/
-
-| File/folder | Responsibility |
-|---|---|
-| index.html | Settings app shell and asset loading |
-| src/main.js | Bootstrap, parent theme sync, responsive/mobile mode, action handlers and render |
-| src/state/store.js | Settings state, subscriptions, persistence queue and iframe message bridge |
-| src/data/seed.js | Default shop/category/display-style data and preset assets |
-| src/components/ShopIdentityCard.js | Shop identity card |
-| src/components/ShopEditDrawer.js | Shop name/tagline/logo edit drawer |
-| src/components/CategoryManager.js | Category list, reorder and management UI |
-| src/components/CategoryEditDrawer.js | Category name/image/subcategory edit drawer |
-| src/components/DisplayStyleSelector.js | Category display style selector |
-| src/components/PosLivePreview.js | Live POS register preview |
-| src/components/Drawer.js | Shared settings drawer |
-| src/components/Toast.js | Settings toast/feedback UI |
-| src/components/icons.js | SVG icon definitions |
-| src/styles/tokens.css | Settings design tokens |
-| src/styles/base.css | Base typography/reset |
-| src/styles/layout.css | Main settings and responsive layout |
-| src/styles/components.css | Settings component styles |
-| assets/categories/*.svg | Preset category illustrations |
-| assets/logo/*.svg | Preset shop logos |
-
-Current display styles: dropdown, image-custom and list. The Next.js host is frontend/src/components/pos-settings-frame.tsx; server persistence/access checks are in backend/pos.js; additional notes are in docs/pos-settings.md. **Route cross-check:** the current Next.js route tree exposes the authenticated terminal at /pos/terminal/. The older docs/pos-system.md still describes /pos/ as the terminal route; treat the current App Router file and platform-config.ts as the route implementation, and update the older doc only in a separately scoped documentation change.
-
-## 13.8 Product Studio and Website Builder
+## 13.6 Product Studio and Website Builder
 
 ### Product Studio
 
@@ -575,7 +498,7 @@ Product Studio is shared across product types, not POS-only. Follow Section 10 f
 
 **Current limitation at verified snapshot:** Website Builder is a product landing/preparation scaffold. Its demo copy says interactive testing is not enabled yet. Do not describe it as a completed website editor unless later implementation is inspected and verified.
 
-## 13.9 Backend — Express server and feature modules
+## 13.7 Backend — Express server and feature modules
 
 **Main entry:** backend/server.js
 
@@ -589,26 +512,10 @@ server.js is the Express + Next.js integration point. It initializes middleware,
 | moderation.js | Admin moderation search/reports/delete/unblock and user notices; /api/admin/moderation/* and /api/me/notices* |
 | my-posts.js | Owner-scoped list/update/delete across supported post types; /api/my-posts |
 | order-bot.js | Separate Telegram order-notification bot linking/preferences/webhook; /api/me/order-bot* and /api/order-bot/webhook |
-| pos.js | Authenticated POS bootstrap/checkout/sales/payment verification/cancellation/reports/settings; /api/pos/* |
 | product-studio.js | Product Studio list/upload/rollback API; /api/admin/product-studio* |
 | seller-chat.js | Buyer/seller conversations, preferences, archive and text/voice/image/location messages; /api/seller-chat/* |
 | shopping-assistant.js | Rate-limited assistant chat endpoint; /api/assistant/chat; model endpoint/config is environment-driven |
 | support-chat.js | User/Admin support conversations, messages and archives; /api/chat* and /api/admin/chats* |
-
-### POS endpoints — backend/pos.js
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | /api/pos/bootstrap | Authenticated shop/POS bootstrap |
-| POST | /api/pos/checkout | Transactional sale creation; database RPC is the stock-changing path |
-| GET | /api/pos/sales | Shop-scoped sales history |
-| POST | /api/pos/sales/:id/verify-qr | Verify pending QR payment |
-| POST | /api/pos/sales/:id/cancel-pending | Cancel pending QR sale |
-| GET | /api/pos/reports | Sales reports |
-| GET | /api/pos/settings | Read shop POS settings |
-| PATCH | /api/pos/settings | Save shop POS settings |
-| POST | /api/pos/settings/categories/:categoryId/image | Upload category image |
-| POST | /api/pos/settings/logo | Upload shop logo |
 
 ### Other feature API families
 
@@ -629,7 +536,7 @@ Core Marketplace APIs (products, categories, listings, vendors, orders, offers, 
 
 Backend workspace files also include backend/package.json and backend/.env.example. The latter is a variable-name template only. Never copy real secrets into docs or commits.
 
-## 13.10 Supabase database and migration index
+## 13.8 Supabase database and migration index
 
 **Directory:** supabase/
 
@@ -728,7 +635,7 @@ Filenames are navigation clues, not substitutes for reading SQL. Check dependenc
 
 **Database rule:** Migrations are not applied automatically. Follow Section 8 of this Note. Never modify schema/migrations without explicit authorization for that specific database change.
 
-## 13.11 Scripts, automation and workflows
+## 13.9 Scripts, automation and workflows
 
 ### Root scripts
 
@@ -762,13 +669,12 @@ Inspect PowerShell scripts before execution; they may change local files or Git 
 | capacitor-web/offline.html | Offline/connection error page |
 | .github/workflows/build-android-apk.yml | Generates/syncs Android project and builds debug APK |
 
-## 13.12 Docs and static assets
+## 13.10 Docs and static assets
 
 | Path | Responsibility |
 |---|---|
-| docs/platform-product-architecture.md | Marketplace/POS/Website product boundaries, route strategy and scaffold limitations |
+| docs/platform-product-architecture.md | Marketplace/Website product boundaries, route strategy and scaffold limitations |
 | docs/pos-system.md | Live POS routes, API, migration dependencies and checkout rules |
-| docs/pos-settings.md | POS settings iframe, persistence, API and display styles |
 | docs/gift-image-sources.md | Sources and usage notes for generic product gift fallback images |
 | docs/fonts/README.md | Screenshot-only font installation notes |
 | docs/fonts/Kantumruy_Pro/ | Kantumruy Pro font files and OFL license |
@@ -777,14 +683,14 @@ Inspect PowerShell scripts before execution; they may change local files or Git 
 
 The fonts under docs/fonts/ are documented as screenshot/test assets, not website runtime fonts.
 
-## 13.13 Commands and checks
+## 13.11 Commands and checks
 
 Run from repository root unless stated otherwise.
 
 | Command | What it does |
 |---|---|
 | npm install | Installs root npm workspaces |
-| npm run check | JavaScript syntax checks for backend and selected static POS/Marketplace files, then translation completeness validation |
+| npm run check | JavaScript syntax checks for backend and selected Marketplace files, then translation completeness validation |
 | npm run build | Runs frontend Next.js production build; root prebuild runs Marketplace CSS build first |
 | npm run translation:scan | Runs Marketplace translation scanner |
 | npm run dev --workspace frontend | Starts Next.js frontend development server |
@@ -794,7 +700,7 @@ Run from repository root unless stated otherwise.
 
 Exact command behavior is defined by the current root/workspace package.json files. Never report a check as passed unless it was actually run and its result inspected.
 
-## 13.14 Safe feature-change trace
+## 13.12 Safe feature-change trace
 
 Before changing a feature, trace all relevant layers:
 
@@ -810,7 +716,7 @@ Before changing a feature, trace all relevant layers:
 
 Do not change a similarly named file until the actual route and call chain prove it owns the behavior. A feature may span several files and layers.
 
-## 13.15 Navigation index maintenance rules
+## 13.13 Navigation index maintenance rules
 
 ### Function and feature location records
 
@@ -832,7 +738,7 @@ Do not change a similarly named file until the actual route and call chain prove
 - Keep this index navigational. Detailed implementation rules and owner approvals remain in Sections 1–12 above.
 
 
-## 13.16 Houtly premium accessories storefront presentation
+## 13.14 Houtly premium accessories storefront presentation
 
 - Public storefront direction: premium, clean, product-focused Accessories E-commerce; it is not a general marketplace, job board or social-posting platform.
 - `frontend/public/marketplace/premium-store.css` is the scoped visual layer for the storefront header, accessories hero, category discovery, product cards, Houtly contact panel and responsive layout. It is loaded after the existing Marketplace styles from `frontend/public/marketplace/index.html`.
@@ -841,16 +747,28 @@ Do not change a similarly named file until the actual route and call chain prove
 - Do not merge until the user explicitly approves after reviewing the PR and checks. Deployment remains the user's responsibility.
 
 
-## 13.17 Houtly signboard-inspired brand palette
+## 13.15 Houtly signboard-inspired brand palette
 
 - The owner requested the public website to follow the physical Houtly shop signboard: white base, pink highlight, orange-red display accents, and deep navy lettering.
 - In the Colorful theme, use white (#FFFFFF) / warm-white (#FFFAFC) surfaces, pink (#E94B91) highlights, orange-red (#D93616) accents, and navy (#252C8E) brand typography. Keep supporting tints light and borders subtle.
 - The Dark theme remains available and must retain its existing dark palette. Do not force a theme switch or remove the user's saved theme preference.
 - Keep the Accessories-only E-commerce scope, product discovery, product cards, cart, checkout, contact details and all existing interactions unchanged. This is a presentation-only brand refresh; no backend, database, API, Telegram, Supabase, or deployment changes.
 
-## 13.18 Houtly public property scope removal
+## 13.16 Houtly public property scope removal
 
 - The public Houtly storefront must not display property/rental content or controls. Keep the home-page property highlight, property category filters, property listing-type option, seller property-post tab, property creation option, and property-post form out of the rendered public UI.
 - Legacy property source code, API routes, database tables, migrations, and stored records are retained for compatibility and are not deleted or modified by this storefront-only change.
 - Legacy direct property-detail URLs should safely return to the Houtly home page rather than expose property listings.
 - Keep the public storefront focused on Accessories E-commerce. Do not reintroduce property/rental navigation or sections without a new explicit owner request.
+
+## 13.17 Owner decision — retire POS and Jobs (2026-12-18)
+
+- POS is retired from Houtly's active product surface and runtime: no POS demo, terminal, settings route, POS frontend assets/components, POS backend module/API registration, POS demo-card endpoints, Product Studio POS category, or POS system-sale demo card.
+- POS sales/settings database tables and migration files remain as historical data/schema. Do not DROP tables, delete POS sales/settings records, apply or alter POS migrations as part of this removal, or touch the independent Inventory module.
+- Product Studio remains available for Website, Stock Management, and Other. Existing historical registry records categorized as POS remain stored but are hidden from active UI; new POS-category uploads are rejected.
+- Jobs browsing, homepage/Careers blocks, category and search filters, posting form, Seller Jobs tab, owner My Posts integration, public saved/recently-viewed integration, public Jobs create/view APIs, and unified public Jobs feed are retired.
+- Existing `jobs` rows, migrations, moderation/report records, and Telegram media are retained. Do not DROP the Jobs table or purge Job rows/media. Automatic Jobs expiry cleanup that deletes rows and Telegram images is disabled.
+- Legacy `/pos/*` routes no longer resolve. Legacy Jobs hashes and detail URLs return to Houtly Home.
+- Inventory remains separate and active. Do not remove `backend/inventory.js`, inventory APIs, inventory tables, or Stock Management as part of POS removal.
+- Historical Jobs reports and moderation records remain available to Admin for data review; they are not a public Jobs feature.
+- This decision supersedes earlier POS demo, POS checkout, POS settings, POS Product Studio, and Jobs-card requirements above. This is feature retirement, not database erasure.

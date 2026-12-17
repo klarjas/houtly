@@ -17,7 +17,6 @@ import { registerOrderBotRoutes } from './order-bot.js';
 import { registerAccountHomeRoutes } from './account-home.js';
 import { registerModerationRoutes, postingBlocked } from './moderation.js';
 import { registerInventoryRoutes } from './inventory.js';
-import { registerPosRoutes } from './pos.js';
 import { registerLibraryRoutes } from './library.js';
 import { randomUUID, randomBytes, randomInt, createHash, createHmac, timingSafeEqual, createCipheriv, createDecipheriv } from 'node:crypto';
 import { lookup } from 'node:dns/promises';
@@ -1270,92 +1269,6 @@ app.patch('/api/admin/image-watermark', authenticate, requireAdmin, async (req, 
   return res.json({ data: settings });
 });
 
-// Public KhmerPOS demo card settings; writes are restricted to Admin and stored in the existing site_settings table.
-const DEFAULT_KHMERPOS_DEMO_CARD = Object.freeze({
-  title: 'KhmerPOS Demo v1.0',
-  description: 'សាកល្បងប្រព័ន្ធ POS ដោយប្រើទិន្នន័យគំរូ។',
-  price: 0,
-  image_url: ''
-});
-async function readKhmerPosDemoCard() {
-  const { data, error } = await supabase.from('site_settings').select('value')
-    .eq('key', 'khmerpos_demo_card').maybeSingle();
-  if (error) throw error;
-  const raw = data?.value && typeof data.value === 'object' ? data.value : {};
-  return {
-    ...DEFAULT_KHMERPOS_DEMO_CARD,
-    title: clean(raw.title, 160) || DEFAULT_KHMERPOS_DEMO_CARD.title,
-    description: clean(raw.description, 5000) || DEFAULT_KHMERPOS_DEMO_CARD.description,
-    price: Number.isFinite(Number(raw.price)) && Number(raw.price) >= 0 ? Number(raw.price) : 0,
-    image_url: clean(raw.image_url, 2048)
-  };
-}
-app.get('/api/site/pos-demo-card', async (_req, res) => {
-  try {
-    if (!supabase) return fail(res, 503, 'Demo card settings are unavailable.');
-    const data = await readKhmerPosDemoCard();
-    res.set('Cache-Control', 'no-store');
-    return res.json({ data });
-  } catch (error) {
-    console.error('Could not load KhmerPOS demo card settings:', error.message);
-    return fail(res, 500, 'Could not load demo card settings.');
-  }
-});
-app.patch('/api/admin/pos-demo-card', authenticate, requireAdmin, async (req, res) => {
-  const body = req.body || {};
-  const title = clean(body.title, 160);
-  const description = clean(body.description, 5000);
-  const price = Number(body.price);
-  if (title.length < 2 || !Number.isFinite(price) || price < 0 || typeof body.description !== 'string') {
-    return fail(res, 400, 'Invalid demo card settings.');
-  }
-  try {
-    const { data: current, error: lookupError } = await supabase.from('site_settings')
-      .select('value').eq('key', 'khmerpos_demo_card').maybeSingle();
-    if (lookupError) throw lookupError;
-    const previous = current?.value && typeof current.value === 'object' ? current.value : {};
-    const value = { ...previous, title, description, price };
-    const { error } = await supabase.from('site_settings').upsert({
-      key: 'khmerpos_demo_card', value, updated_at: new Date().toISOString()
-    }, { onConflict: 'key' });
-    if (error) throw error;
-    res.set('Cache-Control', 'no-store');
-    return res.json({ data: await readKhmerPosDemoCard() });
-  } catch (error) {
-    console.error('Could not save KhmerPOS demo card settings:', error.message);
-    return fail(res, 500, 'Could not save demo card settings.');
-  }
-});
-app.post('/api/admin/pos-demo-card/cover-image', authenticate, requireAdmin, upload.single('image'), async (req, res) => {
-  const invalid = imageUploadError(req.file, 20 * 1024 * 1024);
-  if (invalid) return fail(res, 400, invalid);
-  let uploaded;
-  try {
-    const { data: current, error: lookupError } = await supabase.from('site_settings')
-      .select('value').eq('key', 'khmerpos_demo_card').maybeSingle();
-    if (lookupError) throw lookupError;
-    const previous = current?.value && typeof current.value === 'object' ? current.value : {};
-    uploaded = await uploadToTelegram(req.file, 20 * 1024 * 1024);
-    const value = {
-      ...DEFAULT_KHMERPOS_DEMO_CARD, ...previous,
-      image_file_id: uploaded.fileId,
-      image_telegram_message_id: uploaded.messageId,
-      image_url: mediaProxyUrl(uploaded.fileId)
-    };
-    const { error } = await supabase.from('site_settings').upsert({
-      key: 'khmerpos_demo_card', value, updated_at: new Date().toISOString()
-    }, { onConflict: 'key' });
-    if (error) throw error;
-    if (previous.image_telegram_message_id) await deleteTelegramMessage(previous.image_telegram_message_id);
-    res.set('Cache-Control', 'no-store');
-    return res.status(200).json({ data: { id: '__khmerpos_demo_cover__', image_url: value.image_url } });
-  } catch (error) {
-    if (uploaded?.messageId) await deleteTelegramMessage(uploaded.messageId);
-    console.error('Could not update KhmerPOS demo card image:', error.message);
-    return fail(res, 502, 'Could not update demo card image.');
-  }
-});
-
 app.get('/api/site/logo', async (_req,res)=>{
   try{if(!supabase)return fail(res,503,'Website logo is unavailable.');const {data,error}=await supabase.from('site_settings').select('value').eq('key','site_branding').maybeSingle();if(error)throw error;const value=data?.value||{};const fileId=clean(value.siteLogoFileId,2048)||(value.siteLogoFileId&&value.siteLogoFileId===value.faviconFileId?clean(value.faviconFileId,2048):'');if(!fileId)return res.status(404).end();return await streamTelegramFile(fileId,res,clean(value.siteLogoMimeType,80)||(value.siteLogoFileId&&value.siteLogoFileId===value.faviconFileId?clean(value.faviconMimeType,80):'')||'image/png','inline',_req.query?.v?'public, max-age=31536000, immutable':'public, max-age=300, stale-while-revalidate=3600')}catch(error){console.error('Website logo proxy failed:',error.message);return fail(res,502,'Could not load website logo.')}
 });
@@ -1849,34 +1762,6 @@ async function cleanupExpiredProducts(){
   return productCleanupPromise;
 }
 
-// Jobs: shown for 7 days after posting / renewing (expires_at), can be renewed for 7 more days,
-// and are deleted 7 days after expiring (14 days after the last post / renew), with their Telegram images.
-const JOB_DELETE_AFTER_EXPIRY_MS=7*86400000;
-let jobCleanupPromise=null;
-async function cleanupExpiredJobs(){
-  if(!supabase)return {deleted:0};
-  if(jobCleanupPromise)return jobCleanupPromise;
-  jobCleanupPromise=(async()=>{
-    // Older jobs without an expiry get a fresh 7 days instead of being deleted straight away.
-    const {error:fillError}=await supabase.from('jobs').update({expires_at:new Date(Date.now()+7*86400000).toISOString()}).is('expires_at',null);
-    if(fillError)console.warn('Could not set expiry on old jobs:',fillError.message);
-    const cutoff=new Date(Date.now()-JOB_DELETE_AFTER_EXPIRY_MS).toISOString();
-    const {data:stale,error}=await supabase.from('jobs').select('id,image_message_id,image_gallery').lt('expires_at',cutoff).limit(200);
-    if(error){console.error('Job cleanup failed:',error.message);return {deleted:0,error:error.message}}
-    let deleted=0;
-    for(const job of stale||[]){
-      const {error:deleteError}=await supabase.from('jobs').delete().eq('id',job.id);
-      if(deleteError){console.warn('Could not delete expired job:',job.id,deleteError.message);continue}
-      deleted++;
-      const ids=new Set([job.image_message_id,...(Array.isArray(job.image_gallery)?job.image_gallery:[]).map(item=>item?.message_id)].filter(Boolean).map(String));
-      for(const messageId of ids)await deleteTelegramMessage(messageId);
-    }
-    if(deleted)console.log('Job cleanup: deleted',deleted);
-    return {deleted};
-  })().finally(()=>{jobCleanupPromise=null});
-  return jobCleanupPromise;
-}
-
 // Seller Live / YouTube Shorts links. Only verified sellers can publish.
 function youtubeShortsId(value) {
   try {
@@ -2150,10 +2035,10 @@ app.get('/api/marketplace/listings', async (req, res) => {
   const propertyType = clean(req.query.property_type || 'all', 30).toLowerCase();
   const allowedPropertyTypes = ['all','house_sale','house_rent','condo_sale','apartment_rent','land','land_rent','commercial_sale','commercial_rent','room_rent','properties_wanted','agent_services','others_properties'];
   const cutoff = new Date(Date.now() - PRODUCT_PUBLIC_MAX_AGE_MS).toISOString();
-  if (!['all','product','job','real_estate'].includes(type)) return fail(res, 400, 'Invalid listing type.');
+  if (!['all','product','real_estate'].includes(type)) return fail(res, 400, 'Invalid listing type.');
   if ((type === 'all' || type === 'real_estate') && !allowedPropertyTypes.includes(propertyType)) return fail(res, 400, 'Invalid property type.');
 
-  // vendor_id: only this shop's own jobs / real-estate posts (shop page tabs).
+  // vendor_id: legacy property posts belong to the owner's shop tab.
   const vendorFilter = clean(req.query.vendor_id, 80);
   let ownerUserId = null;
   if (vendorFilter) {
@@ -2195,24 +2080,6 @@ app.get('/api/marketplace/listings', async (req, res) => {
         });
       })());
     }
-    if (type === 'all' || type === 'job') tasks.push((async () => {
-      const fields = 'id,user_id,title,company_name,description,short_description,category,subcategory,detail_type,specifications,location,vacancies,salary_min,salary_max,salary_period,employment_type,work_schedule,experience,education,skills,languages,benefits,youtube_video_url,image_file_id,image_mime_type,image_gallery,status,expires_at,created_at,view_count';
-      const legacyFields = 'id,user_id,title,company_name,description,short_description,category,subcategory,location,vacancies,salary_min,salary_max,salary_period,employment_type,work_schedule,experience,education,skills,languages,benefits,youtube_video_url,image_file_id,image_mime_type,status,expires_at,created_at';
-      const runJobs = async (legacy = false) => {
-        let query = supabase.from('jobs').select(legacy ? legacyFields : fields)
-          .eq('status','active').order('created_at',{ascending:false}).limit(limit);
-        const filters=[`or(expires_at.is.null,expires_at.gt.${new Date().toISOString()})`];
-        if(q) filters.push(`or(title.ilike.%${q}%,company_name.ilike.%${q}%,location.ilike.%${q}%)`);
-        query=query.or(`and(${filters.join(',')})`); if(ownerUserId) query=query.eq('user_id',ownerUserId);
-        if(category) query=query.eq('category',category);
-        return query;
-      };
-      let result = await runJobs(false);
-      if (result.error && (result.error.code === '42703' || /detail_type|specifications/i.test(result.error.message || ''))) result = await runJobs(true);
-      if(result.error && ['42P01','PGRST205'].includes(result.error.code)) return [];
-      if(result.error) throw result.error;
-      return (result.data||[]).map(row=>({...row,detail_type:row.detail_type||'',specifications:row.specifications||{},listing_type:'job',image_url:row.image_file_id?mediaProxyUrl(row.image_file_id,row.image_mime_type):null,image_urls:(Array.isArray(row.image_gallery)&&row.image_gallery.length?row.image_gallery.map(item=>mediaProxyUrl(item.file_id,item.mime_type)):row.image_file_id?[mediaProxyUrl(row.image_file_id,row.image_mime_type)]:[]),price_label:[row.salary_min,row.salary_max].filter(v=>v!=null).join(' - ')||'ចរចា',listing_subtitle:row.company_name||'និយោជក'}));
-    })());
     if (type === 'all' || type === 'real_estate') {
       if (type === 'all' || propertyType === 'all' || propertyType === 'house_rent' || propertyType === 'room_rent') tasks.push((async () => {
         let query = supabase.from('rentals').select('id,user_id,title,description,short_description,category,property_type,location,address,rent_amount,rent_period,bedrooms,bathrooms,area_sqm,furnished,youtube_video_url,image_file_id,image_mime_type,status,expires_at,created_at')
@@ -2294,7 +2161,6 @@ app.get('/api/marketplace/listings', async (req, res) => {
 });
 
 // Independent job and real-estate publishing APIs. Product routes and Telegram product-upload flow are not modified.
-const JOB_CATEGORIES = new Set(['it','office','sales','transport','hospitality','construction','education','healthcare','factory','agriculture','services','other']);
 const PROPERTY_CATEGORIES = new Set(['house_sale','house_rent','condo_sale','apartment_rent','land','land_rent','commercial_sale','commercial_rent','room_rent','properties_wanted','agent_services','others_properties']);
 const listingText = (value, max = 5000) => clean(value, max);
 const listingObject = value => { if (value && typeof value === 'object' && !Array.isArray(value)) return value; if (typeof value === 'string') { try { const parsed = JSON.parse(value); return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {}; } catch {} } return {}; };
@@ -2304,52 +2170,7 @@ const orderBot = registerOrderBotRoutes(app, { supabase, authenticate });
 registerAccountHomeRoutes(app, { supabase, authenticate, productMaxAgeMs: PRODUCT_PUBLIC_MAX_AGE_MS, mediaProxyUrl });
 registerModerationRoutes(app, { supabase, authenticate, requireAdmin, mediaProxyUrl, deleteTelegramMessage, notifyUser: orderBot.notifyUser });
 registerInventoryRoutes(app, { supabase, authenticate, upload, uploadToTelegram, imageUploadError, deleteTelegramMessage, mediaProxyUrl, clean, fail });
-registerPosRoutes(app, { supabase, authenticate, upload, uploadToTelegram, imageUploadError, deleteTelegramMessage, mediaProxyUrl, clean, fail });
 const POSTING_BLOCKED_MESSAGE = 'គណនីរបស់អ្នកត្រូវបានបិទមិនឲ្យផុស ព្រោះបំពានច្បាប់ការផុស។ សូមទាក់ទង Admin។';
-app.post('/api/jobs', authenticate, upload.fields([{name:'images',maxCount:10},{name:'image',maxCount:1}]), async (req, res) => {
-  if (await postingBlocked(supabase, req.user.id)) return fail(res, 403, POSTING_BLOCKED_MESSAGE);
-  if (!db(res)) return;
-  const body=req.body||{};
-  const title=listingText(body.title,160);
-  const category=listingText(body.category,40).toLowerCase();
-  const youtubeVideoUrl=normalizeYoutubeVideoUrl(body.youtube_video_url);
-  if(youtubeVideoUrl===false)return fail(res,400,'YouTube Video Link មិនត្រឹមត្រូវទេ។');
-  const salaryMin=body.salary_min===''||body.salary_min==null?null:Number(body.salary_min);
-  const salaryMax=body.salary_max===''||body.salary_max==null?null:Number(body.salary_max);
-  const vacancies=Number(body.vacancies||1);
-  if(title.length<2||!/^[a-z0-9_]{2,40}$/.test(category))return fail(res,400,'សូមបំពេញចំណងជើង និងប្រភេទការងារត្រឹមត្រូវ។');
-  if(!Number.isInteger(vacancies)||vacancies<1||(salaryMin!=null&&(!Number.isFinite(salaryMin)||salaryMin<0))||(salaryMax!=null&&(!Number.isFinite(salaryMax)||salaryMax<0))||(salaryMin!=null&&salaryMax!=null&&salaryMax<salaryMin))return fail(res,400,'ព័ត៌មានប្រាក់ខែ ឬចំនួនបុគ្គលិកមិនត្រឹមត្រូវ។');
-  const images=[...(req.files?.images||[]),...(req.files?.image||[])].slice(0,1); // jobs: one photo
-  for(const image of images){const problem=imageUploadError(image, 20 * 1024 * 1024);if(problem)return fail(res,400,problem);}
-  const uploaded=[];
-  try{
-    for(const image of images)uploaded.push(await uploadToTelegram(image));
-    const primary=uploaded[0]||null;
-    const row={
-      user_id:req.user.id,title,company_name:listingText(body.company_name,160),description:listingText(body.description,5000),
-      short_description:listingText(body.short_description,300),category,subcategory:listingText(body.subcategory,100),
-      detail_type:listingText(body.detail_type,120),location:listingText(body.location,120),
-      province_code:listingText(body.province_code,2),district_code:listingText(body.district_code,4),
-      commune_code:listingText(body.commune_code,6),village_code:listingText(body.village_code,8),vacancies,
-      salary_min:salaryMin,salary_max:salaryMax,salary_period:['hourly','daily','monthly','negotiable'].includes(body.salary_period)?body.salary_period:'monthly',
-      employment_type:listingText(body.employment_type,40)||'full_time',work_schedule:listingText(body.work_schedule,120),
-      days_off:listingText(body.days_off,120),experience:listingText(body.experience,120),education:listingText(body.education,120),
-      skills:listingArray(body.skills).map(v=>listingText(v,80)).filter(Boolean).slice(0,30),
-      languages:listingArray(body.languages).map(v=>listingText(v,60)).filter(Boolean).slice(0,20),
-      benefits:listingArray(body.benefits).map(v=>listingText(v,120)).filter(Boolean).slice(0,30),
-      specifications:listingObject(body.specifications),youtube_video_url:youtubeVideoUrl,
-      image_file_id:primary?.fileId||null,image_message_id:primary?.messageId||null,image_mime_type:primary?.mimeType||null,
-      image_gallery:uploaded.map(item=>({file_id:item.fileId,message_id:item.messageId,mime_type:item.mimeType})),status:'active',expires_at:new Date(Date.now()+7*86400000).toISOString()
-    };
-    const {data,error}=await supabase.from('jobs').insert(row).select().single();
-    if(error)throw error;
-    return res.status(201).json({data:{...data,image_url:primary?mediaProxyUrl(primary.fileId,primary.mimeType):null,image_urls:uploaded.map(item=>mediaProxyUrl(item.fileId,item.mimeType))}});
-  }catch(error){
-    for(const item of uploaded)if(item?.messageId)await deleteTelegramMessage(item.messageId);
-    console.error('Job listing create failed:',error.message);
-    return fail(res,400,'មិនអាចបង្កើតប្រកាសការងារបានទេ។ សូមពិនិត្យ Database migration និងព័ត៌មានដែលបានបំពេញ។');
-  }
-});
 app.post('/api/real-estate', authenticate, upload.fields([{name:'images',maxCount:10},{name:'image',maxCount:1}]), async (req, res) => {
   if (await postingBlocked(supabase, req.user.id)) return fail(res, 403, POSTING_BLOCKED_MESSAGE);
   if(!db(res))return;
@@ -4051,31 +3872,28 @@ app.delete('/api/saved/:productId', authenticate, async (req, res) => {
 });
 
 
-const allowedSavedListingTypes = new Set(['product','job','real_estate']);
+const allowedSavedListingTypes = new Set(['product','real_estate']);
 async function verifyPublicListing(type, id) {
-  const table = type === 'product' ? 'products' : type === 'job' ? 'jobs' : 'property_listings';
+  const table = type === 'product' ? 'products' : 'property_listings';
   let query = supabase.from(table).select('id').eq('id', id).eq('status','active');
   const {data,error}=await query.maybeSingle();
   if(error) throw error;
   return data;
 }
-// Saved jobs and real-estate posts for the signed-in user (products use /api/saved).
+// Saved legacy property posts for the signed-in user (products use /api/saved).
 app.get('/api/listing-saves', authenticate, async (req,res) => {
   try {
     const {data:rows,error}=await supabase.from('saved_listings').select('listing_type,listing_id,created_at')
-      .eq('user_id',req.user.id).in('listing_type',['job','real_estate']).order('created_at',{ascending:false}).limit(200);
+      .eq('user_id',req.user.id).eq('listing_type','real_estate').order('created_at',{ascending:false}).limit(200);
     if(error) throw error;
     const ids=type=>(rows||[]).filter(row=>row.listing_type===type).map(row=>row.listing_id);
-    const jobIds=ids('job'), propertyIds=ids('real_estate');
-    const [jobs,properties]=await Promise.all([
-      jobIds.length?supabase.from('jobs').select('id,title,company_name,salary_min,salary_max,salary_period,location,image_file_id,image_mime_type,status').in('id',jobIds).eq('status','active'):{data:[]},
+    const propertyIds=ids('real_estate');
+    const [properties]=await Promise.all([
       propertyIds.length?supabase.from('property_listings').select('id,title,price,price_period,location,subcategory,detail_type,image_file_id,image_mime_type,status').in('id',propertyIds).eq('status','active'):{data:[]}
     ]);
-    if(jobs.error) throw jobs.error;
     if(properties.error) throw properties.error;
     const image=row=>row.image_file_id?mediaProxyUrl(row.image_file_id,row.image_mime_type):null;
     const byKey=new Map();
-    (jobs.data||[]).forEach(row=>byKey.set('job:'+row.id,{listing_type:'job',id:row.id,title:row.title,image_url:image(row),price_label:[row.salary_min,row.salary_max].filter(v=>v!=null).join(' - ')||'ចរចា',salary_period:row.salary_period,location:row.location,listing_subtitle:row.company_name||'និយោជក'}));
     (properties.data||[]).forEach(row=>byKey.set('real_estate:'+row.id,{listing_type:'real_estate',id:row.id,title:row.title,image_url:image(row),price_label:row.price,price_period:row.price_period,location:row.location,listing_subtitle:row.subcategory||row.detail_type||'អចលនទ្រព្យ'}));
     const data=(rows||[]).map(row=>{const item=byKey.get(row.listing_type+':'+row.listing_id);return item?{...item,saved_at:row.created_at}:null;}).filter(Boolean);
     return res.json({data});
@@ -4108,19 +3926,6 @@ app.delete('/api/listing-saves/:type/:id', authenticate, async (req,res) => {
 });
 // «បានមើលថ្មីៗ» — recently viewed products / jobs / real-estate for the signed-in user (max 50).
 const RECENTLY_VIEWED_LIMIT = 50;
-// Job views (👁 on job cards). Counted once per visitor session by the frontend.
-app.post('/api/jobs/:id/view', async (req,res) => {
-  const id=clean(req.params.id,80);
-  if(!id) return fail(res,400,'ប្រភេទប្រកាសមិនត្រឹមត្រូវ។');
-  try {
-    const {data,error}=await supabase.rpc('increment_job_view',{p_job_id:id});
-    if(error) throw error;
-    return res.json({data:{view_count:Number(data)||0}});
-  } catch(error) {
-    console.error('Job view failed:',error.message);
-    return res.json({data:{view_count:null}});
-  }
-});
 app.post('/api/recently-viewed', authenticate, async (req,res) => {
   const type=clean(req.body?.listing_type,20), id=clean(req.body?.id,80);
   if(!allowedSavedListingTypes.has(type)||!id) return fail(res,400,'ប្រភេទប្រកាសមិនត្រឹមត្រូវ។');
@@ -4144,14 +3949,13 @@ app.get('/api/recently-viewed', authenticate, async (req,res) => {
       .eq('user_id',req.user.id).order('viewed_at',{ascending:false}).limit(RECENTLY_VIEWED_LIMIT);
     if(error) throw error;
     const ids=type=>(rows||[]).filter(row=>row.listing_type===type).map(row=>row.listing_id);
-    const productIds=ids('product'), jobIds=ids('job'), propertyIds=ids('real_estate');
-    const [products,variants,jobs,properties]=await Promise.all([
+    const productIds=ids('product'), propertyIds=ids('real_estate');
+    const [products,variants,properties]=await Promise.all([
       productIds.length?supabase.from('products').select('id,title,price,stock,stock_quantity,status,category,product_images(id,file_id,image_url,sort_order),vendors(id,store_name,status,store_logo_file_id)').in('id',productIds).eq('status','active'):{data:[]},
       productIds.length?supabase.from('product_variants').select('product_id').eq('is_active',true).in('product_id',productIds):{data:[]},
-      jobIds.length?supabase.from('jobs').select('id,title,company_name,salary_min,salary_max,salary_period,location,image_file_id,image_mime_type,status').in('id',jobIds).eq('status','active'):{data:[]},
       propertyIds.length?supabase.from('property_listings').select('id,title,price,price_period,location,subcategory,detail_type,image_file_id,image_mime_type,status').in('id',propertyIds).eq('status','active'):{data:[]}
     ]);
-    for(const r of [products,variants,jobs,properties]) if(r.error) throw r.error;
+    for(const r of [products,variants,properties]) if(r.error) throw r.error;
     const withVariants=new Set((variants.data||[]).map(row=>String(row.product_id)));
     const image=row=>row.image_file_id?mediaProxyUrl(row.image_file_id,row.image_mime_type):null;
     const byKey=new Map();
@@ -4160,7 +3964,6 @@ app.get('/api/recently-viewed', authenticate, async (req,res) => {
       const img=(p.product_images||[]).slice().sort((a,b)=>(a.sort_order||0)-(b.sort_order||0))[0]?.image_url||null;
       byKey.set('product:'+row.id,{listing_type:'product',id:row.id,title:row.title,image_url:img,price:row.price,stock:row.stock,stock_quantity:row.stock_quantity,has_variants:withVariants.has(String(row.id)),category:row.category||'',store_name:p.vendors?.store_name||'',product:{id:row.id,title:row.title,price:row.price,stock:row.stock,stock_quantity:row.stock_quantity,product_images:p.product_images,vendors:{store_name:p.vendors?.store_name||''}}});
     });
-    (jobs.data||[]).forEach(row=>byKey.set('job:'+row.id,{listing_type:'job',id:row.id,title:row.title,image_url:image(row),price_label:[row.salary_min,row.salary_max].filter(v=>v!=null).join(' - ')||'ចរចា',salary_period:row.salary_period,location:row.location,listing_subtitle:row.company_name||''}));
     (properties.data||[]).forEach(row=>byKey.set('real_estate:'+row.id,{listing_type:'real_estate',id:row.id,title:row.title,image_url:image(row),price_label:row.price,price_period:row.price_period,location:row.location,listing_subtitle:row.subcategory||row.detail_type||''}));
     const data=(rows||[]).map(row=>{const item=byKey.get(row.listing_type+':'+row.listing_id);return item?{...item,viewed_at:row.viewed_at}:null;}).filter(Boolean);
     return res.json({data});
@@ -5180,7 +4983,4 @@ vendorShortCleanupTimer.unref?.();
 void cleanupExpiredVendorShorts();
 productLifecycleTimer.unref?.();
 void cleanupExpiredProducts();
-const jobLifecycleTimer=setInterval(()=>{void cleanupExpiredJobs()},60*60*1000);
-jobLifecycleTimer.unref?.();
-void cleanupExpiredJobs();
 

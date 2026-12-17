@@ -94,7 +94,7 @@ export default function ProductLanding({ productKey, demo = false }: Props) {
 
       <section className={styles.content}>
         <div className={styles.eyebrow}>{demo ? t.demo : t.product}</div>
-        <div className={styles.productMark}>{productKey === 'pos' ? 'POS' : 'WEB'}</div>
+        <div className={styles.productMark}>WEB</div>
         <h1>{product.name}</h1>
         <p className={styles.status}>{t.preparing}</p>
         <p className={styles.description}>{demo ? t.demoIntro : t.productIntro}</p>

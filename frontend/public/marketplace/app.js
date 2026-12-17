@@ -404,7 +404,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ម្សិលមិញ": { 'zh-CN': "昨天", en: "Yesterday" },
   "មុននេះ": { 'zh-CN': "更早", en: "Earlier" },
   "មិនទាន់មានអ្វីដែលបានមើលទេ។": { 'zh-CN': "还没有浏览记录。", en: "Nothing viewed yet." },
-  "ទំនិញ ការងារ និងអចលនទ្រព្យដែលអ្នកបើកមើល នឹងបង្ហាញនៅទីនេះ។": { 'zh-CN': "您打开过的商品、职位和房产会显示在这里。", en: "Products, jobs and properties you open will show here." },
+  "ទំនិញ និងអចលនទ្រព្យដែលអ្នកបើកមើល នឹងបង្ហាញនៅទីនេះ។": { 'zh-CN': "您打开过的商品、职位和房产会显示在这里。", en: "Products, jobs and properties you open will show here." },
   "សម្អាតបញ្ជីដែលបានមើល?": { 'zh-CN': "清空浏览记录？", en: "Clear recently viewed?" },
   "បញ្ជីនេះនឹងត្រូវលុបចេញពីគណនីរបស់អ្នក។": { 'zh-CN': "此记录将从您的账户中删除。", en: "This list will be removed from your account." },
   "មិនអាចផ្ទុកបញ្ជីដែលបានមើលបានទេ។": { 'zh-CN': "无法加载浏览记录。", en: "Couldn't load recently viewed." },
@@ -1793,11 +1793,9 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ម៉ាក": { 'zh-CN': "品牌", en: "Brand" },
   "ស្វែងរកក្នុងហាងនេះ": { 'zh-CN': "搜索本店", en: "Search this shop" },
   "ផ្ទាំងគ្រប់គ្រងហាង": { 'zh-CN': "店铺管理", en: "Shop dashboard" },
-  "សាកល្បងប្រព័ន្ធ POS ដោយប្រើទិន្នន័យគំរូ។": { en: "Try the POS system with sample data.", 'zh-CN': "使用示例数据试用 POS 系统。" },
   "សាកល្បងផ្ទាល់": { en: "Live demo", 'zh-CN': "在线演示" },
   "មិនប៉ះពាល់ទិន្នន័យហាងពិត": { en: "Does not affect real shop data", 'zh-CN': "不会影响真实店铺数据" },
   "បើក Demo": { en: "Open demo", 'zh-CN': "打开演示" },
-  "POS ហាងកាហ្វេ": { en: "Cafe POS", 'zh-CN': "咖啡店 POS" },
   "POS ម៉ាត": { en: "Mart POS", 'zh-CN': "超市 POS" },
   "POS ក្លឹប": { en: "Club POS", 'zh-CN': "俱乐部 POS" },
   "POS A": { en: "POS A", 'zh-CN': "POS A" },
@@ -2167,7 +2165,6 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "ប្រព័ន្ធសម្រាប់លក់": { en: "Systems for Sale", 'zh-CN': "销售系统" },
   "ផលិតផលឌីជីថល": { en: "Digital Products", 'zh-CN': "数字产品" },
   "ជ្រើសរើសប្រព័ន្ធអាជីវកម្មដែលអ្នកត្រូវការ។": { en: "Choose the business system you need.", 'zh-CN': "选择您需要的商业系统。" },
-  "ប្រព័ន្ធ POS": { en: "POS System", 'zh-CN': "POS 系统" },
   "ប្រព័ន្ធ Website": { en: "Website System", 'zh-CN': "网站系统" },
   "ប្រព័ន្ធគ្រប់គ្រងស្តុក": { en: "Stock Management System", 'zh-CN': "库存管理系统" },
   "ប្រព័ន្ធភោជនីយដ្ឋាន": { en: "Restaurant System", 'zh-CN': "餐饮管理系统" },
@@ -2640,7 +2637,7 @@ const MARKETPLACE_ZH_BY_EN = {
   'Phone & Tablet Screen Protectors':'手机和平板保护膜',
   'Computer Skins & Wraps':'电脑外壳贴膜',
   'Phone Accessories':'手机配件',
-  'Computers':'电脑','Computer Accessories':'电脑配件','Phones & Electronics':'手机与电子产品','Systems for Sale':'销售系统','POS System':'POS 系统','Cafe POS':'咖啡店 POS','Mart POS':'超市 POS','Club POS':'俱乐部 POS','Website System':'网站系统','Stock Management System':'库存管理系统','Restaurant System':'餐饮管理系统','Booking System':'预约系统','Vehicles':'汽车与摩托车','Property':'房地产','Fashion':'服装','Furniture':'家具',
+  'Computers':'电脑','Computer Accessories':'电脑配件','Phones & Electronics':'手机与电子产品','Systems for Sale':'销售系统','Website System':'网站系统','Stock Management System':'库存管理系统','Restaurant System':'餐饮管理系统','Booking System':'预约系统','Vehicles':'汽车与摩托车','Property':'房地产','Fashion':'服装','Furniture':'家具',
   'Laptops':'笔记本电脑','Desktop PCs':'台式电脑','All-in-One PCs':'一体机','Monitors':'显示器','Computer Hardware':'电脑硬件',
   'Laptop Bags':'电脑包','Keyboards':'键盘','Computer Mice':'鼠标','Chargers':'充电器','Cables & Adapters':'线材与转接头','Webcams':'摄像头','Headphones & Speakers':'耳机与音箱','Other Accessories':'其他配件',
   'Smartphones':'智能手机','Tablets & iPad':'平板与 iPad','Computers & Laptops':'电脑与笔记本','Phone Accessories':'手机配件','Cameras':'相机','Audio':'音频设备','Gaming':'游戏','Network & Internet':'网络设备','Printers & Scanners':'打印机与扫描仪','Software & Licenses':'软件与授权','Other Electronics':'其他电子产品',
@@ -2809,11 +2806,6 @@ const state = {
   products: [],
   productsRequestId: 0,
   productsAbortController: null,
-  jobs: [],
-  jobsRequestId: 0,
-  activeJobCategory: 'all',
-  activeJobSubcategory: 'all',
-  jobsSort: 'newest',
   savedIds: new Set(),
   savedListingKeys: new Set(),
   savedListings: [],
@@ -3379,7 +3371,7 @@ function uxRemove(el) {
 function uxIn(el) { if (!el || uxReduced()) return; el.classList.remove('ux-in'); void el.offsetWidth; el.classList.add('ux-in'); }
 // Taps that only open something (a card, a link, the logo, a nav item) never get the ✓:
 // a background save that happens to follow them (view count, «បានមើល») is not their action.
-const UX_NAV = 'a[href], .site-brand-lockup, [data-view], [data-home-product], [data-home-job], [data-home-property], [data-action="view-listing"], [data-action="open-product"], [data-sd-go], [data-stk-go], [data-inv-open], .product-card, .cd, .job-card-b, .home-hl-item, .home-store-row';
+const UX_NAV = 'a[href], .site-brand-lockup, [data-view], [data-home-product], [data-home-property], [data-action="view-listing"], [data-action="open-product"], [data-sd-go], [data-stk-go], [data-inv-open], .product-card, .cd, .home-hl-item, .home-store-row';
 async function api(path, options = {}) {
   const method = String(options.method || 'GET').toUpperCase();
   const fresh = method !== 'GET' && !options.silent && uxAction.el && performance.now() - uxAction.at < 1200 && !uxAction.el.closest?.(UX_NAV);
@@ -3632,7 +3624,7 @@ function saveRouteStateSnapshot() {
       version: 1, route, view, scrollY: Math.max(0, Math.round(window.scrollY || 0)),
       savedAt: Date.now()
     };
-    if (view === 'category' && !state.booksPage && !state.jobsPage) {
+    if (view === 'category' && !state.booksPage) {
       snapshot.category = {
         activeCategory: state.activeCategory,
         activeSubcategory: state.activeSubcategory,
@@ -3726,14 +3718,13 @@ function showView(name, options = {}) {
     // Clear that stale state whenever Home is shown, not only on Category -> Home.
     // Also when a category filter is still set after a Category -> Product -> Home trip:
     // restoreCategoryLayoutToHome() below only resets the state, it does not reload the product list.
-    const homeFilterDirty = leavingCategoryPage || state.jobsPage
+    const homeFilterDirty = leavingCategoryPage
       || state.activeCategory !== 'all' || state.activeSubcategory !== 'all' || state.activeListingType !== 'all'
       || state.categoryUnsortedOnly || state.activeDetailType !== 'all'
       || state.specPriceMin || state.specPriceMax || Object.keys(state.activeSpecFilters || {}).length > 0;
     if (homeFilterDirty) {
-      state.jobsPage = null;
       state.categoryUnsortedOnly = false;
-      $('view-category')?.classList.remove('is-jobs-page', 'is-subcategory-page');
+      $('view-category')?.classList.remove('is-subcategory-page');
       setListingType('all');
     }
     // Also restore the Home layout when returning from a product/detail route.
@@ -3779,10 +3770,10 @@ function showView(name, options = {}) {
   document.documentElement.dataset.initialView = name;
   syncHomeHeader(true);
   if (name === 'home' && previousView !== 'home') {
-    void Promise.all([loadHomeJobs(), loadHomeProperties(), loadHomeHighlights()]);
+    void Promise.all([loadHomeProperties(), loadHomeHighlights()]);
   }
   const routeHash = name === 'category'
-    ? (state.booksPage ? 'category/books' : state.jobsPage ? jobsRoute() : categoryRoute(state.activeCategory, state.activeSubcategory))
+    ? (state.booksPage ? 'category/books' : categoryRoute(state.activeCategory, state.activeSubcategory))
     : name === 'product'
     ? (state.currentProduct?.listing_type && ['job', 'real_estate'].includes(state.currentProduct.listing_type)
       ? 'product/' + encodeURIComponent(state.currentProduct.listing_type) + '/' + encodeURIComponent(state.currentProduct.id)
@@ -4117,7 +4108,7 @@ document.addEventListener('input', event => {
 });
 
 function renderHomeSidePosters() {
-  const rail = $('homeJobsRail');
+  const rail = $('homePromoRail');
   if (!rail) return;
 
   ['top', 'middle', 'tall'].forEach((slot) => {
@@ -4569,8 +4560,8 @@ function renderCategorySpecFilters() {
   const priceFloor = prices.length ? Math.floor(Math.min(...prices)) : 0, priceCeil = prices.length ? Math.ceil(Math.max(...prices)) : 0;
   const priceBlock = hasPrice ? '<div class="spec-filter-field spec-price-filter"><b>តម្លៃ ($)</b><div class="spec-price-inputs"><input type="number" min="0" step="1" data-price-filter="min" placeholder="' + priceFloor + '" value="' + esc(state.specPriceMin) + '"><span>–</span><input type="number" min="0" step="1" data-price-filter="max" placeholder="' + priceCeil + '" value="' + esc(state.specPriceMax) + '"></div>' +
     (priceCeil > priceFloor ? '<div class="spec-price-range"><input type="range" data-price-range="min" min="' + priceFloor + '" max="' + priceCeil + '" step="1" value="' + esc(state.specPriceMin || priceFloor) + '" aria-label="តម្លៃតិចបំផុត"><input type="range" data-price-range="max" min="' + priceFloor + '" max="' + priceCeil + '" step="1" value="' + esc(state.specPriceMax || priceCeil) + '" aria-label="តម្លៃច្រើនបំផុត"></div>' : '') + '</div>' : '';
-  // Products and properties share it; jobs have their own filter panel.
-  const placed = state.products.filter(item => item.listing_type !== 'job').map(listingProvinceDistrict);
+  // Products and legacy property rows share it.
+  const placed = state.products.map(listingProvinceDistrict);
   const provinces = countValues(placed.map(loc => loc.province));
   const districts = state.activeLocation ? countValues(placed.filter(loc => loc.province === state.activeLocation).map(loc => loc.district)) : [];
   const locationBlock = provinces.length > 1 || state.activeLocation ? locationFilterSelectsHtml({ provinces, districts, province: state.activeLocation, district: state.activeLocationDistrict, attr: 'data-location-filter' }) : '';
@@ -4676,71 +4667,7 @@ function discountPercent(original, price) {
   const o = Number(original), p = Number(price);
   return Number.isFinite(o) && Number.isFinite(p) && o > p && p >= 0 ? Math.round((1 - p / o) * 100) : 0;
 }
-let khmerPosDemoCardSettings = null;
-let khmerPosDemoCardSettingsPromise = null;
-function loadKhmerPosDemoCardSettings() {
-  if (khmerPosDemoCardSettingsPromise) return khmerPosDemoCardSettingsPromise;
-  khmerPosDemoCardSettingsPromise = api('/api/site/pos-demo-card').then(result => {
-    khmerPosDemoCardSettings = result.data || {};
-    if (state.activeCategory === 'systems') renderProducts();
-    return khmerPosDemoCardSettings;
-  }).catch(() => {
-    khmerPosDemoCardSettingsPromise = null;
-    return null;
-  });
-  return khmerPosDemoCardSettingsPromise;
-}
-// Open POS demo links in a separate tab on desktop, while keeping mobile navigation in the same tab.
-document.addEventListener('click', event => {
-  const link = event.target?.closest?.('a.pos-demo-product-link');
-  if (!link) return;
-  link.target = window.matchMedia('(min-width: 1024px)').matches ? '_blank' : '_self';
-  link.rel = 'noopener noreferrer';
-}, true);
-
 function productCard(p, index) {
-  if (p.demoProduct) {
-    const industryLabels = { cafe: 'POS ហាងកាហ្វេ', mart: 'POS ម៉ាត', club: 'POS ក្លឹប', khmerpos: 'KhmerPOS' };
-    const isKhmerPosDemo = p.demoStyle === 'khmerpos';
-    if (isKhmerPosDemo && !khmerPosDemoCardSettingsPromise) loadKhmerPosDemoCardSettings();
-    const title = isKhmerPosDemo ? (p.title || 'KhmerPOS Demo v1.0') : marketplaceUiText(industryLabels[p.demoIndustry] || 'ប្រព័ន្ធ POS');
-    const description = isKhmerPosDemo ? (p.description || 'សាកល្បងប្រព័ន្ធ POS ដោយប្រើទិន្នន័យគំរូ។') : marketplaceUiText('សាកល្បងប្រព័ន្ធ POS ដោយប្រើទិន្នន័យគំរូ។');
-    const styleLabel = marketplaceUiText(p.demoStyle === 'khmerpos' ? 'v1.0' : (p.demoStyle === 'b' ? 'POS B' : 'POS A'));
-    const demoHref = p.demoStyle === 'khmerpos'
-      ? '/pos/demo/khmerpos/'
-      : '/pos/demo/?industry=' + encodeURIComponent(p.demoIndustry || 'cafe') + '&style=' + encodeURIComponent(p.demoStyle || 'a');
-    const demoImage = isKhmerPosDemo ? (p.image_url || p.product_images?.[0]?.image_url || '') : '';
-    const canEditDemoCard = isKhmerPosDemo && isAdmin();
-    return `
-    <article class="cd pos-demo-product-card${state.activeCategory === 'systems' ? ' system-sale-category-card system-sale-compact' : ''}" style="animation-delay:${Math.min(index, 12) * 30}ms">
-      <div class="ph im pos-demo-product-art" ${demoImage ? '' : 'aria-hidden="true"'}>
-        ${demoImage ? `<img src="${esc(demoImage)}" alt="${esc(title)}" loading="lazy" decoding="async" class="cd-main">` : `<div class="pos-demo-product-mark">${ic('monitor', 38)}<span>${esc(styleLabel)}</span></div>`}
-        ${canEditDemoCard ? `<button type="button" class="system-sale-card-edit" data-demo-card-edit data-id="${esc(p.id)}" title="${esc(marketplaceUiText('កែប្រែព័ត៌មានកាត'))}" aria-label="${esc(marketplaceUiText('កែប្រែព័ត៌មានកាត'))}">${ic('pencil', 14)}</button>` : ''}
-      </div>
-      <div class="cb">
-        ${state.activeCategory === 'systems' ? `
-          <h3 class="system-sale-compact-title">${esc(title)}</h3>
-          <div class="system-sale-compact-actions">
-            <p class="system-sale-compact-price">${esc(money(p.price ?? 0))}</p>
-            <div class="system-sale-compact-buttons">
-              <a class="system-sale-compact-button" href="${esc(demoHref)}">Demo</a>
-              <a class="system-sale-compact-button" href="/marketplace/index.html#category/systems">BuyNow</a>
-            </div>
-          </div>
-        ` : `
-          <h3>${esc(title)}${isKhmerPosDemo ? ` <a class="pos-demo-product-title-buy" href="/marketplace/index.html#category/systems">${ic('shopping-bag', 12)} ${esc(marketplaceUiText('ទិញឥឡូវនេះ'))}</a>` : ''}</h3>
-          <p class="cd-spec-line">${esc(marketplaceUiText('សាកល្បងផ្ទាល់'))}</p>
-          <p class="cd-description">${esc(description)}</p>
-          ${isKhmerPosDemo ? `<p class="pos-demo-product-price">${esc(money(p.price ?? 0))}</p>` : ''}
-          <p class="cd-description pos-demo-product-note">${ic('shield-check', 13)}<span>${esc(marketplaceUiText('មិនប៉ះពាល់ទិន្នន័យហាងពិត'))}</span></p>
-          <div class="pos-demo-product-actions">
-            <a class="pos-demo-product-link" href="${esc(demoHref)}">${esc(marketplaceUiText('បើក Demo'))} ${ic('arrowUpRight', 14)}</a>
-            ${isKhmerPosDemo ? '' : `<a class="pos-demo-product-buy" href="/marketplace/index.html#category/systems">${ic('shopping-bag', 14)} ${esc(marketplaceUiText('ទិញឥឡូវនេះ'))}</a>`}
-          </div>
-        `}
-      </div>
-    </article>`;
-  }
   const images = (p.product_images || []).filter((item) => item.image_url).sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0));
   const image = images[0]?.image_url || '';
   const secondImage = images[1]?.image_url || '';
@@ -4754,9 +4681,7 @@ function productCard(p, index) {
   // The category route is authoritative: its listing query already filters to
   // Systems for Sale. Do not depend on an optional product category field or
   // which view currently owns the shared product grid.
-  const canEditSystemSaleCard = isAdmin() &&
-    state.activeCategory === 'systems' &&
-    !p.demoProduct;
+  const canEditSystemSaleCard = isAdmin() && state.activeCategory === 'systems';
 
   const location = normalizeKhLocation(p.location, normalizeKhLocation(p.vendors?.store_location));
   const specLine = cardSpecs.slice(0, 3).map(([, value]) => String(value).trim()).filter(Boolean).join(' · ');
@@ -4806,13 +4731,13 @@ function closeSystemSaleCardEditor() {
   syncBodyScrollLock();
 }
 function openSystemSaleCardEditor(product) {
-  if (!isAdmin() || (!product?.demoProduct && state.activeCategory !== 'systems') || !product) {
+  if (!isAdmin() || state.activeCategory !== 'systems' || !product) {
     toast(marketplaceUiText('សម្រាប់ Admin ប៉ុណ្ណោះ។'), 'error');
     return;
   }
   closeSystemSaleCardEditor();
-  const currentImage = product.demoProduct ? (product.image_url || product.product_images?.[0]?.image_url || '') : productImage(product);
-  const descriptionParts = product.demoProduct ? { short: product.description || '', full: '' } : productDescriptionParts(product);
+  const currentImage = productImage(product);
+  const descriptionParts = productDescriptionParts(product);
   const overlay = document.createElement('div');
   overlay.className = 'system-sale-editor-backdrop';
   overlay.innerHTML = `
@@ -4886,7 +4811,7 @@ function openSystemSaleCardEditor(product) {
         const formData = new FormData();
         formData.append('image', selectedImage);
         const imageResult = await apiUploadWithProgress(
-          (product.demoProduct ? '/api/admin/pos-demo-card/cover-image' : '/api/admin/system-sale/products/' + encodeURIComponent(product.id) + '/cover-image'),
+          '/api/admin/system-sale/products/' + encodeURIComponent(product.id) + '/cover-image',
           formData,
           percent => {
             const status = overlay.querySelector('#systemSaleCardImageStatus');
@@ -4901,11 +4826,6 @@ function openSystemSaleCardEditor(product) {
           if (imageIndex >= 0) existing[imageIndex] = nextImage;
           else existing.push(nextImage);
           product.product_images = existing;
-          if (product.demoProduct) {
-            product.image_url = nextImage.image_url;
-            khmerPosDemoCardSettings = { ...(khmerPosDemoCardSettings || {}), image_url: nextImage.image_url };
-            khmerPosDemoCardSettingsPromise = Promise.resolve(khmerPosDemoCardSettings);
-          }
           const preview = overlay.querySelector('#systemSaleCardImagePreview');
           if (nextImage.image_url && preview) {
             if (preview.tagName === 'IMG') preview.src = nextImage.image_url;
@@ -4919,19 +4839,13 @@ function openSystemSaleCardEditor(product) {
         }
       }
 
-      const updated = product.demoProduct
-        ? await api('/api/admin/pos-demo-card', { method: 'PATCH', body: JSON.stringify({ title, description: summary, price }) })
-        : await api('/api/admin/system-sale/products/' + encodeURIComponent(product.id), { method: 'PATCH', body: JSON.stringify(patch) });
+      const updated = await api('/api/admin/system-sale/products/' + encodeURIComponent(product.id), { method: 'PATCH', body: JSON.stringify(patch) });
       Object.assign(product, updated.data || patch);
-      if (product.demoProduct) {
-        khmerPosDemoCardSettings = { ...(khmerPosDemoCardSettings || {}), ...(updated.data || { title, description: summary, price }) };
-        khmerPosDemoCardSettingsPromise = Promise.resolve(khmerPosDemoCardSettings);
-      }
       const productIndex = state.products.findIndex(item => String(item.id) === String(product.id));
       if (productIndex >= 0) state.products[productIndex] = { ...state.products[productIndex], ...product };
       closeSystemSaleCardEditor();
       renderProducts();
-      uxFlash(document.querySelector('[data-system-sale-card="' + product.id + '"], .pos-demo-product-card'));
+      uxFlash(document.querySelector('[data-system-sale-card="' + product.id + '"]'));
       toast(marketplaceUiText('បានរក្សាទុកព័ត៌មានកាត។'));
     } catch (error) {
       uxDone(saveButton, false);
@@ -4952,23 +4866,13 @@ function openSystemSaleCardEditor(product) {
   overlay.querySelector('input[name="title"]')?.focus();
 }
 document.addEventListener('click', event => {
-  const editButton = event.target.closest?.('[data-system-sale-edit], [data-demo-card-edit]');
+  const editButton = event.target.closest?.('[data-system-sale-edit]');
   if (!editButton) return;
   event.preventDefault();
   event.stopPropagation();
   if (!isAdmin()) { toast(marketplaceUiText('សម្រាប់ Admin ប៉ុណ្ណោះ។'), 'error'); return; }
-  const product = state.products.find(item => String(item.id) === String(editButton.dataset.id)) ||
-    (editButton.dataset.id === '__houtly_pos_demo__khmerpos-v1' ? {
-      id: '__houtly_pos_demo__khmerpos-v1',
-      demoProduct: true,
-      demoStyle: 'khmerpos',
-      title: khmerPosDemoCardSettings?.title || 'KhmerPOS Demo v1.0',
-      description: khmerPosDemoCardSettings?.description || 'សាកល្បងប្រព័ន្ធ POS ដោយប្រើទិន្នន័យគំរូ។',
-      price: khmerPosDemoCardSettings?.price ?? 0,
-      image_url: khmerPosDemoCardSettings?.image_url || '',
-      product_images: khmerPosDemoCardSettings?.image_url ? [{ id: '__khmerpos_demo_cover__', image_url: khmerPosDemoCardSettings.image_url }] : []
-    } : null);
-  openSystemSaleCardEditor(product);
+  const product = state.products.find(item => String(item.id) === String(editButton.dataset.id));
+  if (product) openSystemSaleCardEditor(product);
 });
 
 function marketplaceCard(item, index) {
@@ -5075,7 +4979,7 @@ function renderCategoryTypeTree(root) {
   const types = sub && sub !== 'all' ? subcategoryTypes(state.activeCategory, sub) : [];
   const anchor = [...root.querySelectorAll('[data-category-sub]')].find(el => el.dataset.categorySub === sub);
   if (!types.length || !anchor) return;
-  const inSub = state.products.filter(item => item.listing_type === 'product' && !item.demoProduct && item.category === state.activeCategory && inferMarketplaceSubcategory(item) === sub);
+  const inSub = state.products.filter(item => !isRetiredPosSystemListing(item) && item.listing_type === 'product' && item.category === state.activeCategory && inferMarketplaceSubcategory(item) === sub);
   const counts = new Map();
   inSub.forEach(item => { const t = productTypeOf(item, sub); if (t) counts.set(t, (counts.get(t) || 0) + 1); });
   // Products without a type go in "ផ្សេងៗ" so the numbers always add up to the sub-category total.
@@ -5094,30 +4998,32 @@ function renderCategoryTypeTree(root) {
   anchor.after(tree);
 }
 
+function isRetiredPosSystemListing(item) {
+  return String(item?.category || '').toLowerCase() === 'systems' && /\\bpos\\b/i.test([item?.subcategory, item?.detail_type, item?.title].filter(Boolean).join(' '));
+}
 function listingCategoryKey(item) { return item?.listing_type === 'real_estate' ? 'property' : String(item?.category || ''); }
 function updateMarketplaceSubcategoryCounts() {
   const counts = new Map();
   // Count every listing in the category. Properties are real_estate rows whose own "category" is the
   // property type (house_sale…), so they count under "property" by real_estate_type.
-  state.products.filter(item => item.listing_type !== 'job').forEach(item => {
+  state.products.forEach(item => {
+    if (isRetiredPosSystemListing(item)) return;
     const key = listingCategoryKey(item);
     const inferred = item.listing_type === 'real_estate' ? String(item.real_estate_type || item.category || '') : inferMarketplaceSubcategory(item);
     if (inferred) counts.set(key + '::' + inferred, (counts.get(key + '::' + inferred) || 0) + 1);
   });
-  // Keep the virtual POS demo in sync with the visible systems/POS category counts.
-  counts.set('systems::ប្រព័ន្ធ POS', (counts.get('systems::ប្រព័ន្ធ POS') || 0) + 1);
+  
   const chipRoot = $('categorySubFilter');
   renderCategoryTypeTree(chipRoot);
   if (chipRoot) {
     chipRoot.querySelector('[data-category-unsorted]')?.remove();
-    const unsorted = state.products.filter(item => item.listing_type === 'product' && item.category === state.activeCategory && !inferMarketplaceSubcategory(item)).length;
+    const unsorted = state.products.filter(item => !isRetiredPosSystemListing(item) && item.listing_type === 'product' && item.category === state.activeCategory && !inferMarketplaceSubcategory(item)).length;
     if (unsorted) {
       const last = [...chipRoot.querySelectorAll('[data-category-sub]')].pop();
       last?.insertAdjacentHTML('afterend', '<button type="button" class="store-filter-link category-sub-link' + (state.categoryUnsortedOnly ? ' active' : '') + '" data-category-unsorted aria-pressed="' + Boolean(state.categoryUnsortedOnly) + '"><span>ផ្សេងៗ</span><small class="chip-count">' + unsorted + '</small></button>');
     }
     chipRoot.querySelectorAll('[data-category-sub]').forEach(link => { if (state.categoryUnsortedOnly) link.classList.remove('active'); });
-    const inCategory = state.products.filter(item => item.listing_type !== 'job' && listingCategoryKey(item) === state.activeCategory).length +
-      (state.activeCategory === 'systems' ? 1 : 0);
+    const inCategory = state.products.filter(item => !isRetiredPosSystemListing(item) && listingCategoryKey(item) === state.activeCategory).length;
     chipRoot.querySelectorAll('[data-chip-count]').forEach(badge => {
       const value = badge.dataset.chipCount;
       const count = value === 'all' ? inCategory : (counts.get(state.activeCategory + '::' + value) || 0);
@@ -5157,12 +5063,11 @@ function renderMarketplaceSubcategoryFilters() {
   }
   const populated = options.map(item => ({
     ...item,
-    count: state.products.filter(product => product.listing_type === 'product' && product.category === state.activeCategory && inferMarketplaceSubcategory(product) === item.value).length +
-      (state.activeCategory === 'systems' && item.value === 'ប្រព័ន្ធ POS' ? 1 : 0)
+    count: state.products.filter(product => !isRetiredPosSystemListing(product) && product.listing_type === 'product' && product.category === state.activeCategory && inferMarketplaceSubcategory(product) === item.value).length
   })).filter(item => item.count > 0);
   root.hidden = false;
   root.innerHTML = '<span class="marketplace-subcategory-label">ផ្នែករង</span>' +
-    [{value:'all',label:'ទាំងអស់',count:state.products.filter(product => product.listing_type === 'product' && product.category === state.activeCategory).length + (state.activeCategory === 'systems' ? 1 : 0)}, ...populated].map(item =>
+    [{value:'all',label:'ទាំងអស់',count:state.products.filter(product => !isRetiredPosSystemListing(product) && product.listing_type === 'product' && product.category === state.activeCategory).length}, ...populated].map(item =>
       '<button type="button" class="store-filter-link' + (state.activeSubcategory === item.value ? ' active' : '') + '" data-marketplace-subcategory="' + esc(item.value) + '">' + esc(item.label) + ' <span class="category-subcategory-count">' + Number(item.count || 0).toLocaleString('km-KH') + '</span></button>'
     ).join('');
 }
@@ -5176,8 +5081,7 @@ function renderCategoryActiveFilters(resultCount) {
   if (description && inCategory) {
     const base = description.dataset.base || '';
     // Header shows the size of the whole category; the toolbar shows the filtered result count.
-    const categoryTotal = state.products.filter(item => item.category === state.activeCategory || (state.activeCategory === 'property' && item.listing_type === 'real_estate')).length +
-      (state.activeCategory === 'systems' ? 1 : 0);
+    const categoryTotal = state.products.filter(item => !isRetiredPosSystemListing(item) && (item.category === state.activeCategory || (state.activeCategory === 'property' && item.listing_type === 'real_estate'))).length;
     const countText = categoryTotal.toLocaleString('km-KH') + (state.activeCategory === 'property' ? ' ប្រកាស' : ' ផលិតផល');
     description.textContent = base ? base + ' · ' + countText : countText;
   }
@@ -5232,9 +5136,8 @@ function renderProducts() {
   // «សៀវភៅ» page: the results area shows book covers (not listings).
   if (booksPageOn()) { renderBooksGrid(); return; }
   const list = state.products.filter((item) => {
-    if (state.jobsPage) return jobMatchesFilters(item);
-    // Jobs live on their own page; never mix them into product grids.
-    if (item.listing_type === 'job') return false;
+    if (isRetiredPosSystemListing(item)) return false;
+    
     if (item.listing_type === 'product' && state.activeCondition !== 'all') {
       const condition = String(item.condition || '').toLowerCase();
       const isNew = condition.includes('new') || condition.includes('ថ្មី');
@@ -5249,7 +5152,7 @@ function renderProducts() {
       if (amount === null && !/free|ឥតគិតថ្លៃ/i.test(rawPrice)) return false;
       if (state.activePriceType === 'free' ? !isFree : isFree || amount === null || amount <= 0) return false;
     }
-    if (item.listing_type !== 'job' && state.activeLocation) {
+    if (state.activeLocation) {
       const loc = listingProvinceDistrict(item);
       if (loc.province !== state.activeLocation) return false;
       if (state.activeLocationDistrict && loc.district !== state.activeLocationDistrict) return false;
@@ -5275,33 +5178,6 @@ function renderProducts() {
     }
     return true;
   });
-  const posDemoQuery = String(state.searchTerm || '').trim().toLocaleLowerCase();
-  const posDemoMatchesSearch = !posDemoQuery || ['pos', 'ប្រព័ន្ធ pos', 'pos 系统', 'khmerpos', 'khmer pos', 'khmerpos demo']
-    .some(term => term.includes(posDemoQuery) || posDemoQuery.includes(term));
-  const hasActiveProductFilters = state.activeCondition !== 'all' || state.activePriceType !== 'all' ||
-    Boolean(state.activeLocation || state.activeLocationDistrict || state.specPriceMin !== '' || state.specPriceMax !== '') ||
-    Boolean(state.categoryUnsortedOnly) || Object.values(state.activeSpecFilters || {}).some(values => values?.length);
-  if (!state.jobsPage && state.activeCategory === 'systems' &&
-      (state.activeSubcategory === 'all' || state.activeSubcategory === 'ប្រព័ន្ធ POS') &&
-      !hasActiveProductFilters && posDemoMatchesSearch) {
-    list.push({
-      id: '__houtly_pos_demo__khmerpos-v1',
-      listing_type: 'product',
-      demoProduct: true,
-      demoIndustry: 'khmerpos',
-      demoStyle: 'khmerpos',
-      title: 'KhmerPOS v1.0',
-      category: 'systems',
-      subcategory: 'ប្រព័ន្ធ POS',
-      detail_type: 'KhmerPOS',
-      description: 'សាកល្បងប្រព័ន្ធ POS ដោយប្រើទិន្នន័យគំរូ។',
-      created_at: '2026-12-10T00:00:00.000Z',
-      ...(khmerPosDemoCardSettings || {}),
-      product_images: khmerPosDemoCardSettings?.image_url
-        ? [{ id: '__khmerpos_demo_cover__', image_url: khmerPosDemoCardSettings.image_url, sort_order: 0 }]
-        : []
-    });
-  }
   const getSortPrice = (item) => {
     const rawPrice = item.price_label ?? item.display_price ?? item.price ?? '';
     const match = String(rawPrice).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
@@ -5324,7 +5200,7 @@ function renderProducts() {
   // Category pages show the results in pages of CATEGORY_PAGE_SIZE with a "show more" button.
   const inCategoryView = document.querySelector('.view.active')?.id === 'view-category';
   // New filters/sort/route start again at the first 20.
-  const filterSignature = [state.productsWantedKey, inCategoryView, JSON.stringify(state.jobsPage || null), Boolean(state.categoryUnsortedOnly), state.activeCondition, state.activePriceType, state.activeSubcategory, state.activeDetailType, JSON.stringify(state.activeSpecFilters || {}), state.activeLocation, state.activeLocationDistrict, state.specPriceMin, state.specPriceMax, state.marketplaceSort].join('|');
+  const filterSignature = [state.productsWantedKey, inCategoryView, Boolean(state.categoryUnsortedOnly), state.activeCondition, state.activePriceType, state.activeSubcategory, state.activeDetailType, JSON.stringify(state.activeSpecFilters || {}), state.activeLocation, state.activeLocationDistrict, state.specPriceMin, state.specPriceMax, state.marketplaceSort].join('|');
   if (filterSignature !== state.productFilterSignature) {
     state.productFilterSignature = filterSignature;
     if (!state.restoreCategoryVisibleCount) state.categoryVisibleCount = PRODUCT_PAGE_SIZE;
@@ -5333,12 +5209,9 @@ function renderProducts() {
   state.productListTotal = list.length;
   const moreButton = $('categoryShowMore');
   if (moreButton) moreButton.hidden = true;
-  $('productGrid').classList.toggle('is-list', inCategoryView && state.categoryGridMode === 'list' && !state.jobsPage);
+  $('productGrid').classList.toggle('is-list', inCategoryView && state.categoryGridMode === 'list');
   $('productGrid').classList.toggle('is-system-sale-category', Boolean(inCategoryView && state.activeCategory === 'systems'));
-  $('productGrid').classList.toggle('is-job-list', Boolean(state.jobsPage && inCategoryView));
-  $('productGrid').classList.toggle('job-card-grid', Boolean(state.jobsPage && inCategoryView));
-  // Jobs category page: soft cards (title, poster, 2-line summary, salary + place).
-  const productGridHtml = state.jobsPage && inCategoryView ? visibleList.map(job => jobCardHtml(job)).join('') : visibleList.map(marketplaceCard).join('');
+  const productGridHtml = visibleList.map(marketplaceCard).join('');
   if (productGridHtml !== state.lastProductGridHtml) {
     const previous = state.lastProductGridHtml || '';
     const grid = $('productGrid');
@@ -5355,15 +5228,10 @@ function renderProducts() {
   updateProductGridFooter();
   const categoryCount=$('categoryResultCount');
   const visibleResultCount = list.length;
-  if(categoryCount && document.querySelector('.view.active')?.id==='view-category') categoryCount.textContent=visibleResultCount.toLocaleString('km-KH')+(state.jobsPage?' ការងារ':state.activeCategory==='property'?' ប្រកាស':' ផលិតផល');
-  if (state.jobsPage && inCategoryView) {
-    renderJobsSidebar();
-    if (!document.activeElement?.matches?.('[data-jobs-salary]')) renderJobsFilters();
-  } else {
-    updateMarketplaceSubcategoryCounts();
-    renderMarketplaceSubcategoryFilters();
-    renderCategorySpecFilters();
-  }
+  if(categoryCount && document.querySelector('.view.active')?.id==='view-category') categoryCount.textContent=visibleResultCount.toLocaleString('km-KH')+(state.activeCategory==='property'?' ប្រកាស':' ផលិតផល');
+  updateMarketplaceSubcategoryCounts();
+  renderMarketplaceSubcategoryFilters();
+  renderCategorySpecFilters();
   renderCategoryActiveFilters(list.length);
   $('emptyHome').classList.toggle('hidden', list.length > 0);
   $('productGrid').classList.toggle('hidden', list.length === 0);
@@ -5634,7 +5502,6 @@ async function loadProducts(options = {}) {
         grid.classList.add('hidden');
         emptyHome.classList.remove('hidden');
       } else if (!state.products.length && !(state.productListTotal > 0)) {
-        // Only when nothing is shown: «ប្រព័ន្ធ» can show the POS demo card with no real listings.
         emptyHome.classList.remove('hidden');
       }
       if (state.productsPendingCacheKey === cacheKey) {
@@ -5704,7 +5571,7 @@ function renderCategoryNotFound(category, subcategory='') {
  if(error){ error.hidden=false; error.textContent='រកមិនឃើញប្រភេទឬផ្នែករងនេះទេ ('+[category,subcategory].filter(Boolean).join(' / ')+')។ សូមពិនិត្យតំណភ្ជាប់ ឬត្រឡប់ទៅទំព័រដើម។'; }
  void showView('category',{fromHistory:true,preserveScroll:true});
 }
-// Top row of main categories (shared by category pages and the jobs page).
+// Top row of main categories for category pages.
 function mainCategoryChipsHtml(active) {
   const order = ['computer_accessories'];
   // Show all current main categories; add the overflow link only when the list grows beyond the layout limit.
@@ -5717,8 +5584,7 @@ function mainCategoryChipsHtml(active) {
     : (icon ? '<span class="category-subcategory-icon">' + icon + '</span>' : '');
   const tiles = visibleOrder.map(id => {
     if (id === 'books') { const on = active === 'books'; return '<button type="button" class="category-subcategory-tile category-main-tile' + (on ? ' active' : '') + (images.books ? ' has-image' : '') + '" data-category-books aria-pressed="' + on + '">' + chipVisual('books', ic('book', 17)) + '<span>សៀវភៅ</span></button>'; }
-    if (id === 'jobs') { const on = active === 'jobs'; return '<button type="button" class="category-subcategory-tile category-main-tile' + (on ? ' active' : '') + (images.jobs ? ' has-image' : '') + '" data-category-jobs aria-pressed="' + on + '">' + chipVisual('jobs', ic('briefcase', 17)) + '<span>ការងារ</span></button>'; }
-    const m = MARKETPLACE_TAXONOMY[id]; if (!m) return '';
+      const m = MARKETPLACE_TAXONOMY[id]; if (!m) return '';
     const on = id === active;
     return '<button type="button" class="category-subcategory-tile category-main-tile' + (on ? ' active' : '') + (images[id] ? ' has-image' : '') + '" data-category="' + esc(id) + '" aria-pressed="' + on + '">' + chipVisual(id, m.icon) + '<span>' + esc(marketplaceUiText(m.label_km || m.title)) + '</span></button>';
   }).join('');
@@ -5731,7 +5597,7 @@ function mainCategoryChipsHtml(active) {
 function refreshMainCategoryChips() {
   const tiles = $('categorySubcategoryTiles');
   if (!tiles || tiles.hidden || !tiles.querySelector('.category-main-tile')) return;
-  const active = tiles.querySelector('[data-category-jobs].active') ? 'jobs' : state.activeCategory;
+  const active = state.activeCategory;
   if (!active) return;
   const html = mainCategoryChipsHtml(active);
   if (tiles.innerHTML !== html) tiles.innerHTML = html;
@@ -5739,10 +5605,10 @@ function refreshMainCategoryChips() {
 function renderCategoryDrawer() {
   const grid = $('categoryDrawerGrid'); if (!grid) return;
   const images = state.siteBranding?.categoryImages || {};
-  const active = state.booksPage ? 'books' : state.jobsPage ? 'jobs' : state.activeCategory;
+  const active = state.booksPage ? 'books' : state.activeCategory;
   const order = ['computer_accessories'];
   grid.innerHTML = order.map(id => {
-    const meta = id === 'jobs' ? { label_km: 'ការងារ', icon: ic('briefcase', 24) } : id === 'books' ? { label_km: 'សៀវភៅ', icon: ic('book', 24) } : MARKETPLACE_TAXONOMY[id];
+    const meta = id === 'books' ? { label_km: 'សៀវភៅ', icon: ic('book', 24) } : MARKETPLACE_TAXONOMY[id];
     if (!meta) return '';
     const visual = images[id] ? '<img src="' + esc(images[id]) + '" alt="" loading="lazy">' : (meta.icon || '▦');
     return '<button type="button" class="cat-drawer-cell' + (id === active ? ' is-active' : '') + '" data-cat-drawer-go="' + esc(id) + '"' + (id === active ? ' aria-current="page"' : '') + '><span class="cat-drawer-img">' + visual + '</span><span class="cat-drawer-name">' + esc(meta.label_km || meta.title || id) + '</span></button>';
@@ -5804,7 +5670,7 @@ document.addEventListener('click', event => {
   const id = go.dataset.catDrawerGo;
   closeCategoryDrawer();
   // Navigate through the same category-page handler used by the home category tiles.
-  setTimeout(() => { if (id === 'jobs') openJobsPage('all'); else if (id === 'books') openBooksPage(); else openCategoryPage(id); }, 60);
+  setTimeout(() => { if (id === 'books') openBooksPage(); else openCategoryPage(id); }, 60);
 });
 
 // Phone home: scrolling down hides the logo / language / theme row (only the search box stays);
@@ -5842,168 +5708,6 @@ function syncHomeHeader(instant = false) {
   btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
   sync();
 })();
-
-// ---- Jobs page: category-page layout, results as a list ----------------------
-function jobsRoute(category = state.jobsPage?.category || 'all') {
-  return 'category/jobs' + (category && category !== 'all' ? '/' + encodeURIComponent(category) : '');
-}
-function jobCategoryLabel(id) { return LISTING_TAXONOMY.jobs?.[id]?.label_km || id; }
-const JOB_EMPLOYMENT_LABELS = { full_time: 'ពេញម៉ោង', part_time: 'ក្រៅម៉ោង', contract: 'តាមកិច្ចសន្យា', internship: 'កម្មសិក្សា', temporary: 'បណ្តោះអាសន្ន', freelance: 'Freelance' };
-function openJobsPage(category = 'all', options = {}) {
-  return openCategoryPage('computer_accessories', 'all', options);
-  leaveBooksPage();
-  const cat = category && LISTING_TAXONOMY.jobs?.[category] ? category : 'all';
-  const keep = state.jobsPage && options.keepFilters ? state.jobsPage : {};
-  state.jobsPage = { category: cat, employment: keep.employment || 'all', province: keep.province || '', district: keep.district || '', commune: keep.commune || '', village: keep.village || '', salaryMin: keep.salaryMin || '' };
-  state.categoryUnsortedOnly = false; state.activeSpecFilters = {}; state.activeDetailType = 'all'; state.specPriceMin = ''; state.specPriceMax = ''; state.activeLocation = ''; state.activeLocationDistrict = '';
-  state.activeCondition = 'all'; state.activeCategory = 'computer_accessories'; state.activeSubcategory = 'all'; state.activeListingType = 'job'; state.searchTerm = '';
-  state.categoryVisibleCount = CATEGORY_PAGE_SIZE;
-  if ($('searchInput')) $('searchInput').value = '';
-  // The header category picker shows "ការងារ" on the jobs page (it showed "ប្រភេទទាំងអស់").
-  if ($('searchCategory')) { $('searchCategory').value = [...$('searchCategory').options].some(o => o.value === 'jobs') ? 'jobs' : 'all'; syncSearchCategoryPicker(); }
-  const root = $('marketplaceCategoryPage'); const mount = $('categoryViewMount');
-  const layout = document.querySelector('#view-home > .home-layout-shell') || mount?.querySelector('.home-layout-shell');
-  if (root && layout && mount) { mount.append(root, layout); root.hidden = false; layout.hidden = false; }
-  $('view-category')?.classList.add('is-jobs-page');
-  $('view-category')?.classList.toggle('is-subcategory-page', cat !== 'all');
-  root?.querySelector('.category-page-breadcrumb')?.removeAttribute('hidden');
-  const error = $('categoryNotFound'); if (error) error.hidden = true;
-  const crumb = $('categoryPageBreadcrumb'); if (crumb) { crumb.textContent = 'ការងារ'; crumb.removeAttribute('data-category'); crumb.dataset.jobsCrumb = ''; }
-  const crumbSub = $('categoryPageBreadcrumbSub'); if (crumbSub) { crumbSub.textContent = cat === 'all' ? '' : jobCategoryLabel(cat); crumbSub.hidden = cat === 'all'; }
-  const sep = $('categoryPageBreadcrumbSeparator'); if (sep) sep.hidden = cat === 'all';
-  const tiles = $('categorySubcategoryTiles'); if (tiles) { tiles.innerHTML = mainCategoryChipsHtml('jobs'); tiles.hidden = false; }
-  const resultsBar = $('categoryResultsBar'); if (resultsBar) resultsBar.hidden = false;
-  const paymentHistoryButton = $('libraryPaymentHistoryOpen'); if (paymentHistoryButton) paymentHistoryButton.hidden = false;
-  renderJobsSidebar();
-  void showView('category', { fromHistory: true, preserveScroll: options.preserveScroll === true });
-  const route = jobsRoute(cat);
-  if (!options.fromHistory) window.location.hash = route;
-  else if (String(window.location.hash || '').replace(/^#/, '') !== route) history.replaceState(null, '', '#' + route);
-  void loadProducts();
-}
-const JOB_LOCATION_LEVELS = ['province', 'district', 'commune', 'village'];
-function jobMatchesFilters(item, ignore = '') {
-  const page = state.jobsPage || {};
-  if (item.listing_type !== 'job') return false;
-  if (ignore !== 'category' && page.category && page.category !== 'all' && String(item.category || '') !== page.category) return false;
-  if (ignore !== 'employment' && page.employment && page.employment !== 'all' && String(item.employment_type || '') !== page.employment) return false;
-  // Location levels: ignoring a level also ignores the levels below it.
-  const stop = JOB_LOCATION_LEVELS.indexOf(ignore);
-  const loc = parseCambodiaLocation(item.location);
-  for (let i = 0; i < JOB_LOCATION_LEVELS.length && (stop < 0 || i < stop); i++) {
-    const level = JOB_LOCATION_LEVELS[i];
-    if (page[level] && loc[level] !== page[level]) return false;
-  }
-  if (page.salaryMin !== '' && page.salaryMin != null && Number(item.salary_max || item.salary_min || 0) < Number(page.salaryMin)) return false;
-  return true;
-}
-function renderJobsSidebar() {
-  const sub = $('categorySubFilter');
-  if (!sub || !state.jobsPage) return;
-  const jobs = state.products.filter(item => item.listing_type === 'job');
-  const page = state.jobsPage;
-  const inScope = jobs.filter(item => jobMatchesFilters(item, 'category'));
-  const count = id => inScope.filter(item => id === 'all' || String(item.category || '') === id).length;
-  sub.innerHTML = '<h3>ប្រភេទការងារ</h3>' + [['all', 'ទាំងអស់'], ...Object.keys(LISTING_TAXONOMY.jobs || {}).map(id => [id, jobCategoryLabel(id)])].map(([id, label]) => {
-    const n = count(id), on = page.category === id;
-    return '<button type="button" class="store-filter-link category-sub-link' + (on ? ' active' : '') + (n || id === 'all' ? '' : ' is-empty') + '" data-jobs-category="' + esc(id) + '" aria-pressed="' + on + '"><span>' + esc(label) + '</span><small class="chip-count">' + n + '</small></button>';
-  }).join('');
-  sub.hidden = false;
-}
-function renderJobsFilters() {
-  const root = $('specificationFilters'), group = $('specificationFilterGroup');
-  if (!root || !group || !state.jobsPage) return;
-  const page = state.jobsPage;
-  const jobs = state.products.filter(item => item.listing_type === 'job');
-  const empScope = jobs.filter(item => jobMatchesFilters(item, 'employment'));
-  const empKeys = [...new Set(jobs.map(item => String(item.employment_type || '')).filter(Boolean))];
-  const employment = empKeys.length ? '<div class="spec-filter-field job-filter"><b>ទម្រង់ការងារ</b><div class="tag-list">' + [['all', 'ទាំងអស់'], ...empKeys.map(k => [k, JOB_EMPLOYMENT_LABELS[k] || k])].map(([k, label]) => '<button type="button" class="tag-chip' + (page.employment === k ? ' is-active' : '') + '" data-jobs-employment="' + esc(k) + '">' + esc(label) + ' <small>' + (k === 'all' ? empScope.length : empScope.filter(i => i.employment_type === k).length) + '</small></button>').join('') + '</div></div>' : '';
-  const salary = '<div class="spec-filter-field job-filter"><b>ប្រាក់ខែចាប់ពី ($)</b><div><input type="number" min="0" step="10" class="job-salary-input" data-jobs-salary placeholder="ឧ. 300" value="' + esc(page.salaryMin || '') + '"></div></div>';
-  // Location: province then district dropdowns (stops at district).
-  const valuesAt = i => {
-    const level = JOB_LOCATION_LEVELS[i];
-    return countValues(jobs.filter(item => jobMatchesFilters(item, level)).map(item => parseCambodiaLocation(item.location)[level]));
-  };
-  const province = locationFilterSelectsHtml({ provinces: valuesAt(0), districts: page.province ? valuesAt(1) : [], province: page.province, district: page.district, attr: 'data-jobs-loc-select' }).replace('spec-location-filter', 'spec-location-filter job-filter job-location-filter');
-  root.innerHTML = province + employment + salary;
-  group.hidden = false;
-}
-// Jobs show the poster's profile photo (falls back to the first letter of their name).
-// Standard job row, used everywhere jobs are listed (home «ការងារថ្មីៗ», «ការងារផ្សេងទៀត»):
-// title + salary, one-line summary, place, then the poster's photo + name.
-// Standard job card everywhere (home, similar jobs, category page).
-function jobStdRowHtml(job, dataAttr = '') { return jobCardHtml(job, dataAttr); }
-// Standard job card: title → summary (1 line) → salary · place → poster photo + name.
-// Fresh posts: "5 នាទីមុន / 3 ម៉ោងមុន / 2 ថ្ងៃមុន"; a week or older: day.month.year (12.10.26).
-function jobPostedLabel(value) {
-  const t = new Date(value).getTime();
-  if (!Number.isFinite(t)) return '';
-  if (Date.now() - t < 7 * 86400000) return timeAgoKm(value);
-  const d = new Date(t), two = n => String(n).padStart(2, '0');
-  return two(d.getDate()) + '.' + two(d.getMonth() + 1) + '.' + two(d.getFullYear() % 100); // 12.10.26
-}
-function jobCardHtml(job, dataAttr = '') {
-  dataAttr = typeof dataAttr === 'string' ? dataAttr : '';
-  const posterName = job.poster?.display_name || job.company_name || 'អ្នកប្រើប្រាស់';
-  const avatar = job.poster?.avatar_url
-    ? '<img src="' + esc(job.poster.avatar_url) + '" alt="" loading="lazy">'
-    : esc(Array.from(posterName)[0] || '7');
-  const summary = String(job.short_description || job.description || '').split(/\n/).map(line => line.trim()).filter(Boolean).join(' ');
-  const place = cardLocation(job.location) || '';
-  const posted = job.created_at ? jobPostedLabel(job.created_at) : '';
-  const views = job.view_count != null
-    ? '<span class="jcb-views" title="អ្នកចូលមើល">' + ic('eye', 12) + '<span>' + Number(job.view_count || 0).toLocaleString('en-US') + ' views</span></span>'
-    : '';
-  const meta = [posted ? '<span class="jcb-posted">' + esc(posted) + '</span>' : '', views].filter(Boolean).join('<span class="jcb-meta-dot">·</span>');
-  const photo = job.image_url || (Array.isArray(job.image_urls) ? job.image_urls[0] : '') || '';
-  const tag = JOB_EMPLOYMENT_LABELS[job.employment_type] || '';
-  const thumb = '<span class="jcb-thumb' + (photo ? '' : ' is-letter') + '">' + (photo ? '<img src="' + esc(photo) + '" alt="" loading="lazy" decoding="async">' : ic('briefcase', 30)) + '</span>';
-  return '<button type="button" class="job-card-b has-thumb" ' + (dataAttr || 'data-action="view-listing" data-id="' + esc(job.id) + '" data-type="job"') + '>'
-    + thumb + '<span class="jcb-body">'
-    + '<b class="jcb-title jcb-t2" data-user-content>' + esc(job.title || 'ការងារ') + '</b>'
-    + '<span class="jcb-line">' + ic('clock', 12) + '<span>' + esc([posted, place].filter(Boolean).join(' · ')) + '</span></span>'
-    + ([tag, jobExperienceLabel(job)].filter(Boolean).length ? '<span class="jcb-line jcb-sub">' + esc([tag, jobExperienceLabel(job)].filter(Boolean).join(' · ')) + '</span>' : '')
-    + '<span class="jcb-sal jcb-sal2">' + esc(jobSalaryLabel(job)) + '</span>'
-    + '</span>'
-    + '<span class="jcb-classic">'
-    + '<span class="jcb-head"><span class="jcb-av">' + avatar + '</span>'
-    + '<span class="jcb-title-wrap"><b class="jcb-title" data-user-content>' + esc(job.title || 'ការងារ') + '</b>'
-    + '<span class="jcb-byline"><span class="jcb-name" data-user-content>' + esc(posterName) + '</span>'
-    + (meta ? '<span class="jcb-meta-dot">·</span><span class="jcb-stats">' + meta + '</span>' : '') + '</span></span>'
-    + '<span class="jcb-open" aria-hidden="true">' + ic('chevronRight', 16) + '</span></span>'
-    + (summary ? '<span class="jcb-sum" data-user-content>' + esc(summary) + '</span>' : '')
-    + '<span class="jcb-foot"><span class="jcb-sal">' + esc(jobSalaryLabel(job)) + '</span>'
-    + (Number(job.vacancies) > 0 ? '<span class="jcb-fact" title="ចំនួនបុគ្គលិក"><span>រើស ' + Number(job.vacancies) + ' នាក់</span></span>' : '')
-    + (place ? '<span class="jcb-place">' + ic('pin', 12) + '<span>' + esc(place) + '</span></span>' : '') + '</span>'
-    + '</span></button>';
-}
-// "បទពិសោធន៍ 2 ឆ្នាំ" for job rows (no company name, like Khmer24).
-function jobExperienceLabel(job) {
-  const raw = String(job?.experience ?? '').trim();
-  if (!raw || /^(none|entry|0)$/i.test(raw) || raw === 'មិនទាមទារ') return '';
-  return 'បទពិសោធន៍ ' + (/^\d+$/.test(raw) ? raw + ' ឆ្នាំ' : raw);
-}
-function jobPosterAvatarHtml(job, cls = 'job-avatar') {
-  const name = job.poster?.display_name || job.company_name || 'អ្នកប្រើប្រាស់';
-  const url = job.poster?.avatar_url || '';
-  return '<span class="' + cls + '">' + (url ? '<img src="' + esc(url) + '" alt="' + esc(name) + '" loading="lazy">' : '<b>' + esc(Array.from(name)[0] || '7') + '</b>') + '</span>';
-}
-function jobListRowHtml(job) {
-  // Compact card: poster's profile photo, title, salary, caption, then company / location / time.
-  const caption = String(job.short_description || job.description || '').split(/\n/).map(line => line.trim()).find(Boolean) || '';
-  const who = job.company_name || job.poster?.display_name || '';
-  const tag = JOB_EMPLOYMENT_LABELS[job.employment_type] || (job.category ? jobCategoryLabel(job.category) : '');
-  const saved = isItemSaved('job', job.id);
-  return '<article class="job-list-row">' +
-    '<button type="button" class="job-list-open" data-action="view-listing" data-id="' + esc(job.id) + '" data-type="job" aria-label="មើល ' + esc(job.title || 'ការងារ') + '"></button>' +
-    '<div class="job-list-head">' + jobPosterAvatarHtml(job, 'job-avatar job-list-avatar') +
-      '<div class="job-list-title"><h3>' + esc(job.title || 'ការងារ') + '</h3>' + (who ? '<small>' + esc(who) + '</small>' : '') + '</div>' +
-      '<button type="button" class="job-list-save' + (saved ? ' is-saved' : '') + '" data-action="save-listing" data-save-type="job" data-save-id="' + esc(job.id) + '" aria-pressed="' + saved + '" aria-label="' + (saved ? 'បានរក្សាទុក' : 'រក្សាទុក') + '">' + ic('heart', 17) + '</button></div>' +
-    '<strong class="job-list-salary">' + esc(jobSalaryLabel(job)) + '</strong>' +
-    '<p class="job-list-caption">' + esc(caption) + '</p>' +
-    '<p class="job-list-meta">' + (tag ? '<span class="job-list-tag">' + esc(tag) + '</span>' : '') + '<span>' + ic('pin', 12) + ' ' + esc(cardLocation(job.location) || 'កម្ពុជា') + '</span>' + (job.created_at ? '<span class="job-list-time">' + timeAgoKm(job.created_at) + '</span>' : '') + '</p>' +
-  '</article>';
-}
 
 function renderCategoryPage(category) {
  const root=$('marketplaceCategoryPage');
@@ -6051,12 +5755,10 @@ function renderCategoryPage(category) {
  renderMarketplaceSubcategoryFilters();
 }
 function openCategoryPage(category, subcategory='all', options={}) {
- if(category==='jobs') return openJobsPage(subcategory, options);
  if(category==='books') return openBooksPage(options);
  leaveBooksPage();
  const selected=resolveMarketplaceSubcategory(category,subcategory);
  if(!MARKETPLACE_TAXONOMY[category] || !selected){ renderCategoryNotFound(category,subcategory); return; }
- state.jobsPage=null; $('view-category')?.classList.remove('is-jobs-page'); const crumbReset=$('categoryPageBreadcrumb'); if(crumbReset) delete crumbReset.dataset.jobsCrumb;
  state.categoryUnsortedOnly=false; state.activeSpecFilters={}; state.activeDetailType='all'; state.specPriceMin=''; state.specPriceMax=''; state.activeLocation=''; state.activeLocationDistrict=''; state.categoryVisibleCount=CATEGORY_PAGE_SIZE;
  state.activeCategory=category; state.activeSubcategory=selected.value;
   state.activeCondition='all'; state.categoryStatus='all'; state.activePriceType='all'; state.activeListingType=category==='property'?'real_estate':'product'; state.searchTerm='';
@@ -6471,23 +6173,6 @@ function renderProductDetailSkeleton(kind = 'product') {
   const root = $('productDetail');
   if (!root) return;
   const bar = (className = '') => `<div class="skeleton ${className}"></div>`;
-  if (kind === 'job') {
-    // Same blocks as a job page: header card + description on the left, salary card on the right.
-    root.innerHTML = `
-    <div class="product-detail-page job-detail-page job-detail-skeleton" aria-busy="true" aria-label="កំពុងផ្ទុកព័ត៌មានលម្អិត">
-      <div class="job-body job-layout-a">
-        <div class="job-main">
-          <section class="job-card job-main-card">
-            <div class="job-head-mini">${bar('sk-job-logo')}<div class="job-head-copy">${bar('sk-title')}${bar('sk-line short')}</div></div>
-            <div class="sk-job-lines">${bar('sk-line')}${bar('sk-line')}${bar('sk-line short')}${bar('sk-line')}${bar('sk-line shorter')}</div>
-          </section>
-          <section class="job-card">${bar('sk-section-title')}<div class="sk-job-similar">${Array.from({ length: 2 }, () => `<div>${bar('sk-job-thumb')}<span>${bar('sk-line')}${bar('sk-line short')}</span></div>`).join('')}</div></section>
-        </div>
-        <aside class="job-side"><section class="job-card">${bar('sk-line shorter')}${bar('sk-price')}${bar('sk-action')}${bar('sk-line')}${bar('sk-line short')}</section></aside>
-      </div>
-    </div>`;
-    return;
-  }
   root.innerHTML = `
     <div class="product-detail-page product-detail-skeleton-page" aria-busy="true" aria-label="កំពុងផ្ទុកព័ត៌មានលម្អិត">
       <section class="product-hero-grid product-detail-skeleton-hero">
@@ -6537,7 +6222,7 @@ function renderProductDetailSkeleton(kind = 'product') {
 }
 
 // Shared detail-page lifecycle: one route context and shell for every listing type.
-const DETAIL_PAGE_TYPES = new Set(['product', 'job', 'real_estate']);
+const DETAIL_PAGE_TYPES = new Set(['product']);
 function createDetailPageContext(type, id, options = {}, cachedItem = null) {
   const listingId = String(id || '');
   if (!DETAIL_PAGE_TYPES.has(type) || !listingId) return null;
@@ -6549,7 +6234,7 @@ function createDetailPageContext(type, id, options = {}, cachedItem = null) {
     String(state.currentProduct?.id || '') === listingId &&
     state.currentProduct?.listing_type === type;
   state.detailHydratedKey = null;
-  // Product, job and real-estate details all start from an empty shell: the skeleton is shown
+  // Product detail starts from an empty shell: the skeleton is shown
   // until the real record arrives, so cached card data is never rendered as the detail page.
   state.currentProduct = { id: listingId, listing_type: type };
   state.currentMarketplaceListing = null;
@@ -6569,8 +6254,8 @@ let productDetailTransition = null;
 let productDetailTransitionTimer = null;
 
 function captureProductDetailTransitionSource(sourceElement) {
-  const card = sourceElement?.closest('.cd, .jobs-result-card, .job-card-b, .home-prop-row');
-  const image = card?.querySelector('.cd-main, .jobs-result-image, .home-prop-img, .jcb-av') || card;
+  const card = sourceElement?.closest('.cd, .home-prop-row');
+  const image = card?.querySelector('.cd-main, .home-prop-img') || card;
   const sourceView = card?.closest('.view') || sourceElement?.closest('.view');
   if (!card || !image || !sourceView || !sourceView.classList.contains('active')) return null;
   const rect = image.getBoundingClientRect();
@@ -6704,7 +6389,7 @@ function beginProductDetailBack(targetName, fromHistory = false) {
       !source.sourceElement?.isConnected || !view?.classList.contains('active') ||
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
 
-  const image = source.sourceElement.querySelector('.cd-main, .jobs-result-image, .home-prop-img, .jcb-av') || source.image;
+  const image = source.sourceElement.querySelector('.cd-main, .home-prop-img') || source.image;
   source.sourceView.style.removeProperty('--product-transition-scroll-offset');
   window.scrollTo({ top: source.scrollY, behavior: 'instant' });
   const measuredRect = image?.getBoundingClientRect();
@@ -6782,7 +6467,7 @@ async function showDetailPageShell(context) {
     deferLoad: true
   });
   if (!context.isCurrent()) return false;
-  renderProductDetailSkeleton(context.type === 'job' ? 'job' : 'product');
+  renderProductDetailSkeleton('product');
   if (context.options.transitionSource) {
     startProductDetailTransition(context.options.transitionSource);
   }
@@ -6805,30 +6490,28 @@ function persistDetailPageRoute(context) {
 }
 
 async function openMarketplaceListing(type, id, options = {}) {
-  if (type === 'job' || type === 'real_estate') {
+  if (type === 'real_estate') {
     void showView('home');
     return false;
   }
   if (document.body.classList.contains('product-transition-lock')) return false;
   // Opened from «similar» on a detail page (the detail view is already showing).
   const fromDetailPage = Boolean($('view-product')?.classList.contains('active')) && !options.fromHistory;
-  if (!id || !['job', 'real_estate'].includes(type)) return false;
+  if (!id || type !== 'real_estate') return false;
   const transitionSource = (options.fromHistory || options.routeSyncNavigationId != null)
     ? null : (options.transitionSource || captureProductDetailTransitionSource(options.sourceElement));
   clearProductDetailTransition();
   if (transitionSource && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
     document.body.classList.add('product-transition-lock');
   }
-  const cachedItem = state.products.find(row => row.listing_type === type && String(row.id) === String(id))
-    || state.jobs.find(row => row.listing_type === type && String(row.id) === String(id));
+  const cachedItem = state.products.find(row => row.listing_type === type && String(row.id) === String(id));
   const context = createDetailPageContext(type, id, { ...options, transitionSource }, cachedItem);
   if (!context) { clearProductDetailTransition(); return false; }
   const { listingId, detailKey, isCurrent } = context;
 
   const shellReady = await showDetailPageShell(context);
   recordRecentlyViewed(type, listingId);
-  if (type === 'job') countJobView(listingId);
-  if (!shellReady || !isCurrent()) {
+    if (!shellReady || !isCurrent()) {
     if (!isCurrent()) clearProductDetailTransition();
     return false;
   }
@@ -6844,7 +6527,7 @@ async function openMarketplaceListing(type, id, options = {}) {
     if (options.restoreScrollY != null) restoreRouteScroll({ scrollY: options.restoreScrollY });
   };
   // "Similar" lists come from recentJobs / recentProperties; until the refresh lands, use what the page already has.
-  const similarKey = type === 'job' ? 'recentJobs' : 'recentProperties';
+  const similarKey = 'recentProperties';
   if (!(state[similarKey] || []).length) state[similarKey] = state.products.filter(row => row.listing_type === type);
   const similarCountAtFirstRender = (state[similarKey] || []).length;
   // Until the list arrives, the «similar» section shows placeholders (like products) instead of nothing.
@@ -6864,8 +6547,7 @@ async function openMarketplaceListing(type, id, options = {}) {
   try {
     const result = await api('/api/marketplace/listings?limit=100&type=' + encodeURIComponent(type)).finally(() => { if (state.similarLoadingType === type) state.similarLoadingType = null; });
     if (!isCurrent()) return Boolean(cachedItem);
-    if (type === 'job') state.recentJobs = result.data || [];
-    if (type === 'real_estate') state.recentProperties = result.data || [];
+        if (type === 'real_estate') state.recentProperties = result.data || [];
     const freshItem = (result.data || []).find(row => String(row.id) === listingId);
     if (!freshItem && !cachedItem) throw new Error('មិនមានព័ត៌មានប្រកាសនេះទេ។');
     const merged = { ...(cachedItem || {}), ...(freshItem || {}), listing_type: type };
@@ -7308,510 +6990,10 @@ function detailBottomActions(item, { save = true } = {}) {
   return `<div class="detail-bottom-actions${save ? '' : ' no-save'}">${save ? `<button type="button" ${listingSaveButtonAttrs(item)}>${ic('heart',16)} <span>${saved ? 'បានរក្សាទុក' : 'រក្សាទុក'}</span></button>` : ''}<button type="button" data-detail-action="report">${ic('flag',16)} <span>រាយការណ៍</span></button><button type="button" data-detail-action="share">${ic('share',16)} <span>ចែករំលែក</span></button>${postCodeChip(item.id)}</div>`;
 }
 
-// Modern job detail: header card (logo, title, company, salary, location, actions),
-// description on the left, summary / location / poster on the right.
-const LISTING_HIDDEN_SPECS = ['google_map_url', 'contact_phone', 'contact_telegram'];
-// One plain list (no dividers): phone, Telegram and the full location, one icon per row.
-function jobContactListHtml(item, mapUrl = '') {
-  const specs = item.specifications && typeof item.specifications === 'object' ? item.specifications : {};
-  const phone = String(specs.contact_phone || item.contact_phone || '').trim();
-  const telegram = String(specs.contact_telegram || '').trim().replace(/^@/, '');
-  const loc = parseCambodiaLocation(item.location);
-  const place = [fullLocationText(item.location), item.address].filter(Boolean).join(', ') || 'កម្ពុជា';
-  const rows = [];
-  if (phone) rows.push('<li>' + ic('phone', 15) + '<a href="tel:' + esc(phone.replace(/[^\d+]/g, '')) + '" data-user-content>' + esc(phone) + '</a></li>');
-  if (/^[A-Za-z0-9_]{5,32}$/.test(telegram)) rows.push('<li>' + ic('send', 15) + '<a href="https://t.me/' + esc(telegram) + '" target="_blank" rel="noopener" data-user-content>@' + esc(telegram) + '</a></li>');
-  rows.push('<li>' + ic('pin', 15) + '<span data-user-content>' + esc(place) + '</span></li>');
-  // Small map: the poster's Google Maps link if given, otherwise the written location.
-  const rawMap = specs.google_map_url || item.google_map_url || '';
-  const loc2 = parseCambodiaLocation(item.location);
-  const query = [loc2.village, loc2.commune, loc2.district, loc2.province, 'Cambodia'].filter(Boolean).join(', ');
-  const embed = extractGoogleMapEmbedUrl(rawMap, query);
-  const openUrl = rawMap || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
-  const mapHtml = embed ? '<div class="job-map-mini"><iframe src="' + esc(embed) + '" title="ផែនទីទីតាំង" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a class="job-map-mini-open" href="' + esc(openUrl) + '" target="_blank" rel="noopener">' + ic('external-link', 13) + ' មើលផែនទី</a></div>' : '';
-  return '<h3 class="job-contact-title">ទំនាក់ទំនង</h3><ul class="job-contact-list">' + rows.join('') + '</ul>' + mapHtml;
-}
-// Phone (tap to call) and Telegram (opens t.me) for job / property posts.
-function listingContactHtml(item) {
-  const specs = item.specifications && typeof item.specifications === 'object' ? item.specifications : {};
-  const phone = String(specs.contact_phone || item.contact_phone || '').trim();
-  const telegram = String(specs.contact_telegram || '').trim().replace(/^@/, '');
-  if (!phone && !/^[A-Za-z0-9_]{5,32}$/.test(telegram)) return '';
-  return '<h3 class="listing-contact-title">' + ic('phone', 15) + ' ទំនាក់ទំនង</h3><div class="listing-contact-links">' +
-    (phone ? '<a href="tel:' + esc(phone.replace(/[^\d+]/g, '')) + '" aria-label="ហៅទូរស័ព្ទ">' + ic('phone', 15) + '<span data-user-content>' + esc(phone) + '</span></a>' : '') +
-    (/^[A-Za-z0-9_]{5,32}$/.test(telegram) ? '<a href="https://t.me/' + esc(telegram) + '" target="_blank" rel="noopener" aria-label="Telegram">' + ic('send', 15) + '<span data-user-content>@' + esc(telegram) + '</span></a>' : '') +
-    '</div>';
-}
-// Real estate detail: same layout as the product detail page (gallery left; title, price,
-// actions, poster, facts, description and location right; similar listings below).
-function propertyGallery(item) {
-  return (Array.isArray(item.image_urls) && item.image_urls.length ? item.image_urls : (item.image_url ? [item.image_url] : [])).filter(Boolean);
-}
-// Bottom bar for listings: call (when there is a phone) + chat, or a main button.
-function k24ContactBar(item, mainLabel, mainAttrs = 'data-listing-chat') {
-  const specs = item.specifications && typeof item.specifications === 'object' ? item.specifications : {};
-  const phone = String(specs.contact_phone || item.contact_phone || '').trim();
-  return (phone ? `<a class="k24-bar-call" href="tel:${esc(phone.replace(/[^\d+]/g, ''))}">${ic('phone', 18)} ហៅ</a>` : '') + `<button type="button" class="k24-bar-chat" ${mainAttrs}>${mainLabel === 'ឆាត' ? ic('chat', 18) + ' ' : ''}${esc(mainLabel)}</button>`;
-}
-function renderPropertyDetailMarkup(item, { price, facts, imageHtml }) {
-  const typeKey = item.real_estate_type || item.property_type || item.category || '';
-  const typeLabel = MARKETPLACE_TAXONOMY.property?.types?.[typeKey] || 'អចលនទ្រព្យ';
-  const saved = isItemSaved(item.listing_type, item.id);
-  const rows = facts.map(([key, value]) => [key === 'ប្រភេទអចលនទ្រព្យ' ? key : key, key === 'ប្រភេទអចលនទ្រព្យ' ? (MARKETPLACE_TAXONOMY.property?.types?.[value] || value) : value])
-    .filter(([key, value]) => key !== 'អាសយដ្ឋាន' && value !== null && value !== undefined && String(value).trim() !== '');
-  const pool = (state.recentProperties || []).filter(row => row.listing_type === 'real_estate' && String(row.id) !== String(item.id));
-  const similar = [...pool.filter(row => (row.real_estate_type || row.category) === typeKey), ...pool.filter(row => (row.real_estate_type || row.category) !== typeKey)].slice(0, 6);
-  return `
-    <div class="product-detail-page property-detail-page">
-      ${k24DetailHtml({
-        saveItem: item,
-        images: propertyGallery(item),
-        placeholderIcon: 'home',
-        title: item.title || typeLabel,
-        meta: [cardLocation(item.location), item.created_at ? timeAgoKm(item.created_at) : ''].filter(Boolean).join(' · '),
-        subMeta: typeLabel,
-        priceHtml: `<b>${esc(price)}</b>`,
-        stickyPrice: price,
-        lines: [['ID', esc(String(item.id || '').slice(0, 8).toUpperCase())], ['ប្រភេទ', `<span class="k24-link">${esc(typeLabel)}</span>`], ...rows.map(([key, value]) => [esc(key), esc(value)])],
-        descHtml: jobDescriptionHtml(item.description || item.short_description),
-        locationHtml: renderProductDetailLocation(item),
-        sellerHtml: k24PosterHtml(item),
-        barHtml: k24ContactBar(item, 'ឆាត')
-      })}
-      <section class="product-hero-grid">
-        <div class="product-detail-gallery marketplace-listing-detail-media">${imageHtml}${listingVideoButton(item)}</div>
-        <div class="product-detail-info">
-          <div class="product-heading-block">
-            <h1 class="product-detail-title">${esc(item.title || typeLabel)}</h1>
-            <div class="product-id-meta-row">
-              <div class="product-top-meta">
-                <span class="product-category-badge">${esc(typeLabel)}</span>
-                ${item.created_at ? `<span class="product-meta-item">${ic('clock', 14)} ${timeAgoKm(item.created_at)}</span>` : ''}
-                <span class="product-meta-item">${ic('pin', 14)} ${esc(cardLocation(item.location) || 'ភ្នំពេញ')}</span>
-              </div>
-            </div>
-            <div class="product-price-stock-row"><strong class="product-facts-price">${esc(price)}</strong></div>
-            <div class="product-primary-actions property-primary-actions">
-              <button type="button" class="product-chat-primary" data-listing-chat>${ic('chat', 18)} ឆាត</button>
-              <button type="button" ${listingSaveButtonAttrs(item).replace('class="', 'class="product-chat-primary ')}>${ic('heart', 18)} ${saved ? 'បានរក្សាទុក' : 'រក្សាទុក'}</button>
-            </div>
-            <div class="property-contact">${listingContactHtml(item)}</div>
-          </div>
-          <section class="product-seller-card">
-            <div class="product-seller-heading">
-              <div class="product-seller-logo">${item.poster?.avatar_url ? `<img src="${esc(item.poster.avatar_url)}" alt="">` : `<span class="product-seller-logo-fallback">${esc(Array.from(item.poster?.display_name || '7')[0])}</span>`}</div>
-              <div class="product-seller-identity"><small>អ្នកផុសប្រកាសនេះ</small><b>${esc(item.poster?.display_name || 'អ្នកប្រើប្រាស់')}</b></div>
-            </div>
-          </section>
-          <article class="product-detail-description">
-            ${rows.length ? `<section class="product-spec-section"><h2>${ic('sliders', 18)} ព័ត៌មានអចលនទ្រព្យ</h2><div class="product-spec-list">${rows.map(([key, value]) => `<p><strong>${esc(key)} :</strong> ${esc(value)}</p>`).join('')}</div></section>` : ''}
-            <section class="product-description-copy">
-              <h2>${ic('file', 18)} ការពិពណ៌នា</h2>
-              <div class="product-full-description product-narrative-description">${jobDescriptionHtml(item.description || item.short_description)}</div>
-            </section>
-            ${renderProductDetailLocation(item)}
-          <div class="detail-bottom-actions job-bottom-actions"><button type="button" data-detail-action="report">${ic('flag',16)} <span>រាយការណ៍</span></button><button type="button" data-detail-action="share">${ic('share',16)} <span>ចែករំលែក</span></button>${postCodeChip(item.id)}</div>
-          </article>
-        </div>
-      </section>
-      ${!similar.length && state.similarLoadingType === 'real_estate' ? similarSkeletonHtml('real_estate') : similar.length ? `<section class="product-related-section"><h2>អចលនទ្រព្យស្រដៀងគ្នា</h2><div class="product-related-grid">${similar.map(marketplaceCard).join('')}</div></section>` : ''}
-      <div class="product-mobile-actions listing-mobile-actions" aria-label="សកម្មភាពប្រកាស">
-        <button type="button" class="listing-mobile-chat" data-listing-chat>${ic('chat',16)}<span>ឆាត</span></button>
-        <button type="button" ${listingSaveButtonAttrs(item).replace('class="', 'class="listing-mobile-save ')}>${ic('heart',16)}<span>${saved ? 'បានរក្សាទុក' : 'រក្សាទុក'}</span></button>
-      </div>
-    </div>`;
-}
-
-// Job description: "- item" lines become a list, short lines ending with ":" become small headings.
-function jobDescriptionHtml(text) {
-  const lines = String(text || '').split(/\r?\n/);
-  let html = '', list = [], para = [];
-  const flushList = () => { if (list.length) html += '<ul>' + list.map(li => '<li>' + esc(li) + '</li>').join('') + '</ul>'; list = []; };
-  const flushPara = () => { if (para.length) html += '<p>' + para.map(esc).join('<br>') + '</p>'; para = []; };
-  for (const raw of lines) {
-    const line = raw.trim();
-    const bullet = line.match(/^(?:[-•*·✓✔]|\d+[.)])\s*(.+)$/);
-    if (!line) { flushList(); flushPara(); }
-    else if (bullet) { flushPara(); list.push(bullet[1]); }
-    else if (/[:៖]$/.test(line) && line.length <= 60) { flushList(); flushPara(); html += '<h3>' + esc(line.replace(/[:៖]$/, '')) + '</h3>'; }
-    else { flushList(); para.push(line); }
-  }
-  flushList(); flushPara();
-  return html || '<p>មិនទាន់មានការពិពណ៌នាលម្អិតទេ។</p>';
-}
-// Splits the description into the intro text and the headed parts (lists such as requirements / benefits).
-function jobDescriptionParts(text) {
-  const html = jobDescriptionHtml(text);
-  const at = html.indexOf('<h3>');
-  return at <= 0 ? { intro: at === 0 ? '' : html, sections: at === 0 ? html : '' } : { intro: html.slice(0, at), sections: html.slice(at) };
-}
-const JOB_FACT_ICONS = { 'ប្រភេទការងារ': 'briefcase', 'ប្រភេទរង': 'layers', 'ចំនួនបុគ្គលិក': 'users', 'បទពិសោធន៍': 'star', 'ការអប់រំ': 'file', 'ម៉ោងធ្វើការ': 'clock', 'ប្រភេទប្រាក់ខែ': 'wallet' };
-// One chat button and one save button (in the header card); the poster card and bottom row do not repeat them.
-// Placeholder for a «similar» section while its list is still loading.
-function similarSkeletonHtml(kind) {
-  const bar = cls => `<div class="skeleton ${cls}"></div>`;
-  if (kind === 'job') return `<section class="job-card job-similar is-loading" aria-busy="true"><h2>${ic('briefcase', 17)} ការងារផ្សេងទៀត</h2><div class="job-similar-list job-cards">${Array.from({ length: 3 }, () => `<div class="job-card-b has-thumb sk-job-row">${bar('sk-job-thumb')}<span class="jcb-body">${bar('sk-line')}${bar('sk-line short')}${bar('sk-line shorter')}</span></div>`).join('')}</div></section>`;
-  return `<section class="product-related-section is-loading" aria-busy="true"><h2>អចលនទ្រព្យស្រដៀងគ្នា</h2><div class="product-related-grid">${Array.from({ length: 5 }, () => `<div class="sk-related-card">${bar('sk-related-image')}${bar('sk-line')}${bar('sk-line short')}</div>`).join('')}</div></section>`;
-}
-// Readable label for a saved detail field: "spec_2" → the category's field name, known keys in Khmer.
-const LISTING_SPEC_KEY_LABELS = { skills: 'ជំនាញ', benefits: 'អត្ថប្រយោជន៍', deadline: 'ថ្ងៃផុតកំណត់', gender: 'ភេទ', age_range: 'អាយុ', language: 'ភាសា', languages: 'ភាសា' };
-const JOB_SAFETY_TIPS = [
-  'កុំបង់ប្រាក់ណាមួយ ដើម្បីបានការងារ ឬបណ្តុះបណ្តាល។',
-  'ពិនិត្យឈ្មោះ និងទីតាំងក្រុមហ៊ុន មុនផ្ញើឯកសារ។',
-  'ទៅសម្ភាសន៍នៅការិយាល័យពិត ឬកន្លែងសាធារណៈ ហើយប្រាប់គ្រួសារ។',
-  'កុំផ្ញើអត្តសញ្ញាណប័ណ្ណ ឬលេខគណនីធនាគារ មុនពេលទទួលការងារជាផ្លូវការ។'
-];
-function listingSpecLabel(group, category, key) {
-  const match = /^spec_(\d+)$/.exec(String(key));
-  if (match) return (LISTING_SPEC_FIELDS[group]?.[category] || [])[Number(match[1])] || 'ព័ត៌មានបន្ថែម';
-  return LISTING_SPEC_KEY_LABELS[key] || String(key).replace(/_/g, ' ');
-}
-function renderJobDetailMarkup(item, { price, facts, gallery, displayJobValue }) {
-  const company = item.company_name || item.poster?.display_name || 'អ្នកប្រើប្រាស់';
-  const logo = item.company_logo_url || item.poster?.avatar_url || '';
-  const categoryLabel = item.category ? jobCategoryLabel(item.category) : '';
-  const tags = [categoryLabel].filter(Boolean);
-  const vacancies = displayJobValue('vacancies', item.vacancies);
-  const saved = isItemSaved(item.listing_type, item.id);
-  const descParts = jobDescriptionParts(item.description || item.short_description);
-  const skillsHtml = () => (skills.length ? '<h3>ជំនាញដែលត្រូវការ</h3><ul>' + skills.map(v => '<li>' + esc(v) + '</li>').join('') + '</ul>' : '') + (benefits.length ? '<h3>អត្ថប្រយោជន៍</h3><ul>' + benefits.map(v => '<li>' + esc(v) + '</li>').join('') + '</ul>' : '');
-  const overview = facts.filter(([key, value]) => value !== null && value !== undefined && String(value).trim() !== '' && key !== 'ក្រុមហ៊ុន');
-  // Don't repeat a fact that the poster already wrote in the description.
-  const descLines = String(item.description || item.short_description || '').split(/\n/);
-  const inDescription = (key, value) => descLines.some(line => line.includes(key) && line.includes(String(value)));
-  // Salary period is already in the salary («/ ខែ»), so drop that row too.
-  for (let k = overview.length - 1; k >= 0; k--) if (inDescription(overview[k][0], overview[k][1]) || (overview[k][0] === 'ប្រភេទប្រាក់ខែ' && / \/ /.test(price))) overview.splice(k, 1);
-  const specs = item.specifications && typeof item.specifications === 'object' ? item.specifications : {};
-  const mapUrl = specs.google_map_url || item.google_map_url || '';
-  const embedUrl = mapUrl ? extractGoogleMapEmbedUrl(mapUrl, [item.location, item.address].filter(Boolean).join(' · ') || 'Cambodia') : '';
-  const listOf = value => (Array.isArray(value) ? value : String(value || '').split(',')).map(v => String(v).trim()).filter(Boolean);
-  const skills = listOf(item.skills || specs.skills), benefits = listOf(item.benefits || specs.benefits);
-  const headPhoto = gallery[0] || logo;
-  // The chips under the title already say the job type and how many people; don't repeat them below.
-  const pcFacts = overview.filter(([key]) => !['ប្រភេទការងារ', 'ចំនួនបុគ្គលិក'].includes(key));
-  const headChips = [['briefcase', JOB_EMPLOYMENT_LABELS[item.employment_type] || ''], ['pin', cardLocation(item.location)], ['users', vacancies ? vacancies + (/នាក់/.test(String(vacancies)) ? '' : ' នាក់') : '']].filter(([, text]) => text);
-  const pool = (state.recentJobs && state.recentJobs.length ? state.recentJobs : state.products).filter(job => job.listing_type === 'job' && String(job.id) !== String(item.id));
-  const similar = [...pool.filter(job => job.category && job.category === item.category), ...pool.filter(job => !job.category || job.category !== item.category)].slice(0, 12);
-  const similarHtml = !similar.length && state.similarLoadingType === 'job' ? similarSkeletonHtml('job') : similar.length ? `<section class="job-card job-similar"><h2>${ic('briefcase', 17)} ការងារផ្សេងទៀត</h2><div class="job-similar-list job-cards">${similar.map(job => jobStdRowHtml(job)).join('')}</div></section>` : '';
-  return `
-    <div class="product-detail-page job-detail-page">
-      <nav class="job-crumbs" aria-label="ទីតាំងទំព័រ"><button type="button" data-job-home>ទំព័រដើម</button><span>›</span><button type="button" data-jobs-crumb>ការងារ</button>${categoryLabel ? `<span>›</span><button type="button" data-jobs-category="${esc(item.category)}">${esc(categoryLabel)}</button>` : ''}</nav>
-      ${k24DetailHtml({
-        saveItem: item,
-        images: gallery,
-        placeholderIcon: 'briefcase',
-        safetyTitle: 'ព័ត៌មានសុវត្ថិភាពសម្រាប់អ្នកដាក់ពាក្យ',
-        safetyHint: 'ចុចអានមុនដាក់ពាក្យ',
-        safetyTips: JOB_SAFETY_TIPS,
-        title: item.title || 'ការងារ',
-        meta: [cardLocation(item.location), item.created_at ? timeAgoKm(item.created_at) : ''].filter(Boolean).join(' · '),
-        subMeta: [JOB_EMPLOYMENT_LABELS[item.employment_type] || '', jobExperienceLabel(item)].filter(Boolean).join(' · '),
-        priceHtml: `<b>${esc(price)}</b>`,
-        stickyPrice: price,
-        descTitle: 'ការពិពណ៌នាការងារ',
-        lines: overview.map(([key, value]) => [esc(key), `<b>${esc(value)}</b>`]),
-        descHtml: `${descParts.intro}${descParts.sections}${skills.length ? `<h3>ជំនាញដែលត្រូវការ</h3><div class="job-skill-chips">${skills.map(v => `<span>${esc(v)}</span>`).join('')}</div>` : ''}${benefits.length ? `<h3>អត្ថប្រយោជន៍</h3><ul class="job-benefit-list">${benefits.map(v => `<li>${ic('checkcircle', 16)}<span>${esc(v)}</span></li>`).join('')}</ul>` : ''}`,
-        locationHtml: `<section class="k24-job-contact">${jobContactListHtml(item, embedUrl ? mapUrl : '')}</section>`,
-        sellerHtml: k24PosterHtml(item),
-        extraHtml: similarHtml ? `<div class="k24-extra">${similarHtml}</div>` : '',
-        barHtml: `<button type="button" class="k24-bar-call" data-listing-chat>${ic('chat', 18)} ឆាត</button><button type="button" class="k24-bar-chat" data-listing-chat>ដាក់ពាក្យឥឡូវនេះ</button>`
-      })}
-      <div class="job-body job-layout-a">
-        <div class="job-main">
-          <section class="job-card job-main-card">
-            <div class="job-head-mini">
-              <button type="button" class="job-hero-logo${headPhoto ? ' has-photo' : ''}" ${gallery.length ? 'data-job-photo="0"' : 'tabindex="-1"'} aria-label="រូបភាព">${headPhoto ? `<img src="${esc(headPhoto)}" alt="">` : ic('briefcase', 30)}</button>
-              <div class="job-head-copy">
-                <h1 class="job-hero-title">${esc(item.title || 'ការងារ')}</h1>
-                <p class="job-hero-company"><span>${esc(company)}</span>${item.created_at ? `<span>· ${timeAgoKm(item.created_at)}</span>` : ''}</p>
-                <div class="job-head-chips">${headChips.map(([icon, text]) => `<span class="job-chip">${ic(icon, 14)} ${esc(text)}</span>`).join('')}</div>
-              </div>
-            </div>
-            ${pcFacts.length ? `<div class="job-facts-grid">${pcFacts.map(([key, value]) => `<div><small>${esc(key)}</small><b>${esc(value)}</b></div>`).join('')}</div>` : ''}
-          </section>
-          <section class="job-card job-text-card">
-            <h2>${ic('file', 17)} ការពិពណ៌នាការងារ</h2>
-            <div class="job-desc-rich">${descParts.intro}${descParts.sections}${descParts.intro || descParts.sections ? '' : '<p>មិនទាន់មានការពិពណ៌នាលម្អិតទេ។</p>'}</div>
-          </section>
-          ${skills.length ? `<section class="job-card job-text-card"><h2>${ic('spark', 17)} ជំនាញដែលត្រូវការ</h2><div class="job-skill-chips">${skills.map(v => `<span>${esc(v)}</span>`).join('')}</div></section>` : ''}
-          ${benefits.length ? `<section class="job-card job-text-card"><h2>${ic('giftbag', 17)} អត្ថប្រយោជន៍</h2><ul class="job-benefit-list">${benefits.map(v => `<li>${ic('checkcircle', 16)}<span>${esc(v)}</span></li>`).join('')}</ul></section>` : ''}
-          ${similarHtml}
-          ${listingVideoButton(item)}
-        </div>
-        <aside class="job-side"><div class="job-side-sticky">
-          <section class="job-card job-summary-card">
-            <small class="job-summary-label">ប្រាក់ខែ</small>
-            <span class="job-salary">${esc(price)}</span>
-            <div class="job-hero-actions">
-              <button type="button" class="job-btn-primary" data-listing-chat>${ic('send', 16)} ដាក់ពាក្យឥឡូវនេះ</button>
-              <button type="button" ${listingSaveButtonAttrs(item).replace('class="', 'class="job-btn-icon ')} aria-label="${saved ? 'បានរក្សាទុក' : 'រក្សាទុក'}" title="${saved ? 'បានរក្សាទុក' : 'រក្សាទុក'}">${ic('heart', 18)}</button>
-            </div>
-            <button type="button" class="job-btn-secondary" data-listing-chat>${ic('chat', 16)} ឆាតសួរព័ត៌មាន</button>
-          </section>
-          <section class="job-card job-contact-card">${jobContactListHtml(item, embedUrl ? mapUrl : '')}</section>
-          <div class="detail-bottom-actions job-bottom-actions"><button type="button" data-detail-action="report">${ic('flag',16)} <span>រាយការណ៍</span></button><button type="button" data-detail-action="share">${ic('share',16)} <span>ចែករំលែក</span></button>${postCodeChip(item.id)}</div>
-        </div></aside>
-      </div>
-    </div>`;
-}
-
-function renderMarketplaceListingInProductDetail(item, options = {}) {
-  const root = $('productDetail');
-  if (!root) return;
-  const type = item.listing_type;
-  const isJob = type === 'job';
-  const label = isJob ? 'ការងារ' : 'អចលនទ្រព្យ';
-  const gallery = Array.isArray(item.image_urls) && item.image_urls.length
-    ? item.image_urls.filter(Boolean)
-    : (item.image_url ? [item.image_url] : []);
-  const price = isJob
-    ? (item.price_label === 'ចរចា' ? 'ចរចាប្រាក់ខែ' : (item.price_label ? '$' + String(item.price_label).replace(' - ', ' - $') : 'ទាក់ទងសួរប្រាក់ខែ') + ({hourly:' / ម៉ោង',daily:' / ថ្ងៃ',monthly:' / ខែ',negotiable:''}[item.salary_period] || ''))
-    : (item.price_label == null ? 'ទាក់ទងសួរតម្លៃ' : money(item.price_label) + (({daily:' / ថ្ងៃ',monthly:' / ខែ',yearly:' / ឆ្នាំ'})[item.rent_period || item.price_period] || ''));
-  const displayJobValue = (key, value) => {
-    if (value === null || value === undefined || String(value).trim() === '') return '';
-    const raw = String(value).trim();
-    const maps = {
-      employment_type: { full_time: 'ពេញម៉ោង', part_time: 'ក្រៅម៉ោង', contract: 'តាមកិច្ចសន្យា', internship: 'កម្មសិក្សា', temporary: 'បណ្តោះអាសន្ន', freelance: 'ឯករាជ្យ' },
-      salary_period: { hourly: 'តាមម៉ោង', daily: 'តាមថ្ងៃ', monthly: 'ប្រចាំខែ', yearly: 'ប្រចាំឆ្នាំ', negotiable: 'ចរចា' },
-      work_schedule: { day: 'វេនថ្ងៃ', night: 'វេនយប់', rotating: 'ប្តូរវេន', flexible: 'បត់បែន' },
-      education: { none: 'មិនទាមទារ', primary: 'បឋមសិក្សា', secondary: 'មធ្យមសិក្សា', high_school: 'វិទ្យាល័យ', bachelor: 'បរិញ្ញាបត្រ', master: 'អនុបណ្ឌិត', phd: 'បណ្ឌិត' },
-      experience: { none: 'មិនទាមទារ', entry: 'មិនទាមទារបទពិសោធន៍', junior: 'កម្រិតដំបូង', mid: 'មធ្យម', senior: 'ជាន់ខ្ពស់' }
-    };
-    if (maps[key]?.[raw]) return maps[key][raw];
-    if (key === 'experience' && /^\d+$/.test(raw)) return Number(raw) === 0 ? 'មិនទាមទារបទពិសោធន៍' : raw + ' ឆ្នាំ';
-    if (key === 'education' && /^\d+$/.test(raw)) return 'ថ្នាក់ទី' + raw;
-    if (key === 'vacancies' && /^\d+$/.test(raw)) return raw + ' នាក់';
-    return raw.replace(/_/g, ' ');
-  };
-  const specs = item.specifications && typeof item.specifications === 'object' ? item.specifications : {};
-  const facts = isJob
-    ? [['ក្រុមហ៊ុន',item.company_name],['ប្រភេទការងារ',displayJobValue('employment_type',item.employment_type)],['ប្រភេទរង',item.subcategory],['ចំនួនបុគ្គលិក',displayJobValue('vacancies',item.vacancies)],['បទពិសោធន៍',displayJobValue('experience',item.experience)],['ការអប់រំ',displayJobValue('education',item.education)],['ម៉ោងធ្វើការ',displayJobValue('work_schedule',item.work_schedule)],['ប្រភេទប្រាក់ខែ',displayJobValue('salary_period',item.salary_period)],...Object.entries(specs).filter(([key,value])=>!LISTING_HIDDEN_SPECS.includes(key)&&!['skills','benefits'].includes(key)&&value!=null&&String(value).trim()!=='').map(([key,value])=>[listingSpecLabel('jobs',item.category,key),value])]
-    : [['ប្រភេទអចលនទ្រព្យ',item.property_type || item.real_estate_type],['ប្រភេទរង',item.subcategory],['បន្ទប់គេង',item.bedrooms],['បន្ទប់ទឹក',item.bathrooms],['ទំហំ',item.area_sqm ? item.area_sqm + ' m²' : ''],['ប្រភេទដី',item.land_type],['ប្លង់',item.title_deed],['ផ្លូវចូល',item.road_access],['អាសយដ្ឋាន',item.address],...Object.entries(specs).filter(([key,value])=>!LISTING_HIDDEN_SPECS.includes(key)&&value!=null&&String(value).trim()!=='').map(([key,value])=>[listingSpecLabel('properties',item.category,key),value])];
-  const imageHtml = gallery.length
-    ? `<div class="product-gallery-stage"><img class="product-listing-main-image" src="${esc(gallery[0])}" alt="${esc(item.title)}"></div>${gallery.length > 1 ? `<div class="product-gallery-thumbs">${gallery.map((url,index)=>`<button type="button" class="product-gallery-thumb ${index===0?'active':''}" data-shared-listing-image="${index}"><img src="${esc(url)}" alt="រូបភាព ${index+1}" loading="lazy"></button>`).join('')}</div>` : ''}`
-    : `<div class="product-gallery-stage">${ic('image',48)}</div>`;
-  renderProductDetailMarkup(root, isJob ? renderJobDetailMarkup(item, { price, facts, gallery, displayJobValue }) : type === 'real_estate' ? renderPropertyDetailMarkup(item, { price, facts, imageHtml }) : `
-    <div class="product-detail-page marketplace-listing-detail-page">
-      <section class="product-hero-grid marketplace-listing-detail-layout">
-        <div class="product-detail-gallery marketplace-listing-detail-media">${imageHtml}${listingVideoButton(item)}</div>
-        <div class="product-detail-info marketplace-listing-detail-info">
-          <div class="product-top-meta">
-            <span class="product-category-badge">${label}</span>
-            <span class="product-meta-item">${ic('clock',14)} ${item.created_at ? timeAgoKm(item.created_at) : ''}</span>
-          </div>
-          <ul class="product-facts-list">
-            <li><span>ចំណងជើង</span><h1 class="product-detail-title">${esc(item.title || label)}</h1></li>
-            <li><span>${isJob ? 'ប្រាក់ខែ' : 'តម្លៃ'}</span><strong class="product-facts-price">${esc(price)}</strong></li>
-            <li><span>ទីតាំង</span><strong>${ic('pin',14)} ${esc(normalizeKhLocation(item.location))}</strong></li>
-          </ul>
-          <section class="listing-poster-detail">
-            <div class="listing-poster-detail-avatar">${item.poster?.avatar_url ? `<img src="${esc(item.poster.avatar_url)}" alt="">` : esc(Array.from(item.poster?.display_name || '7')[0])}</div>
-            <div class="listing-poster-detail-copy"><small>អ្នកផុសប្រកាសនេះ</small><b>${esc(item.poster?.display_name || 'អ្នកប្រើប្រាស់')}</b><time>${item.created_at ? timeAgoKm(item.created_at) : ''}</time></div>
-            <button type="button" class="listing-poster-chat" data-listing-chat>${ic('chat',16)} ឆាតជាមួយអ្នកផុស</button>
-          </section>
-          <section class="product-detail-description">
-            <h2>${ic('file',18)} ការពិពណ៌នា</h2>
-            <div class="product-spec-grid detail-spec-grid">${facts.filter(([,value])=>value!==null&&value!==undefined&&String(value).trim()!=='').map(([key,value])=>`<div><small>${esc(key)}</small><b>${esc(value)}</b></div>`).join('')}</div>
-            <p class="product-full-description">${esc(item.description || item.short_description || 'មិនទាន់មានការពិពណ៌នាលម្អិតទេ។')}</p>
-            ${renderDetailMapSection(item)}
-          </section>
-          ${detailBottomActions(item)}
-          <p class="product-meta-item">${esc(item.contact_phone || item.phone || '')}</p>
-        </div>
-      </section>
-      <div class="product-mobile-actions listing-mobile-actions" aria-label="សកម្មភាពប្រកាស">
-        <button type="button" class="listing-mobile-chat" data-listing-chat>${ic('chat',16)}<span>ឆាត</span></button>
-        <button type="button" ${listingSaveButtonAttrs(item).replace('class="', 'class="listing-mobile-save ')}>${ic('heart',16)}<span>${isItemSaved(item.listing_type, item.id) ? 'បានរក្សាទុក' : 'រក្សាទុក'}</span></button>
-      </div>
-    </div>`, options);
-  bindListingDetailActions(root, item);
-  bindK24Detail(root, gallery);
-  // Similar job/property cards live inside #productDetail, outside #productGrid.
-  // Keep one delegated handler here so both listing types can open their detail page.
-  if (root.dataset.similarListingClickReady !== 'true') {
-    root.dataset.similarListingClickReady = 'true';
-    root.addEventListener('click', event => {
-      if (event.target.closest('[data-save-listing],[data-action="save"],.save-btn')) return;
-      const listing = event.target.closest('[data-action="view-listing"]');
-      if (!listing || !root.contains(listing)) return;
-      event.preventDefault();
-      void openMarketplaceListing(listing.dataset.type, listing.dataset.id);
-    });
-  }
-  root.querySelectorAll('[data-listing-chat]').forEach(button => button.addEventListener('click', () => { void startListingPosterChat(item); }));
-  root.querySelectorAll('[data-job-photo]').forEach(button => button.addEventListener('click', () => openReviewPhotoViewer(gallery, Number(button.dataset.jobPhoto) || 0)));
-  root.querySelectorAll('[data-shared-listing-image]').forEach(button => button.addEventListener('click', () => {
-    const index = Number(button.dataset.sharedListingImage);
-    if (!gallery[index]) return;
-    const main = root.querySelector('.product-listing-main-image');
-    if (main) {
-      main.src = gallery[index];
-      setImageGalleryBlur(main.closest('.product-gallery-stage'), gallery[index]);
-    }
-    root.querySelectorAll('[data-shared-listing-image]').forEach(node => node.classList.toggle('active', node === button));
-  }));
-}
-
-const storefrontProductCountCache = new Map();
-
-async function refreshProductStoreCount(vendorId) {
-  const id = String(vendorId || '');
-  if (!id) return;
-  const target = $('productDetail')?.querySelector('[data-store-product-count]');
-  if (!target) return;
-  const cached = storefrontProductCountCache.get(id);
-  if (cached && Date.now() - cached.at < 30000) {
-    target.textContent = Number(cached.count).toLocaleString('km-KH');
-    return;
-  }
-  try {
-    const result = await api('/api/products?page=1&limit=1&vendor_id=' + encodeURIComponent(id) + '&include_out_of_stock=true');
-    const count = Number(result.total);
-    if (!Number.isFinite(count) || count < 0) return;
-    storefrontProductCountCache.set(id, { count, at: Date.now() });
-    const currentTarget = $('productDetail')?.querySelector('[data-store-product-count]');
-    if (currentTarget && currentTarget.dataset.storeProductCount === id) {
-      currentTarget.textContent = count.toLocaleString('km-KH');
-    }
-  } catch (error) {
-    console.warn('Could not refresh storefront product count:', error.message);
-  }
-}
-// Phone product page: a section opens in a side panel (same look as the cart) instead of
-// stretching the page. The section node is moved in and moved back, so its listeners stay.
-const PRODUCT_SHEET_SECTIONS = {
-  spec: '.product-spec-section',
-  desc: '.product-description-copy',
-  warranty: '.product-warranty-section',
-  location: '.detail-location-layout',
-  reviews: '.product-trust-reviews-grid'
-};
-let productSheetPlaceholder = null;
-let productSheetHistory = false;
-let productSheetGlobalsBound = false;
-function ensureProductSheet() {
-  let sheet = $('productSheet');
-  if (sheet) return sheet;
-  sheet = document.createElement('div');
-  sheet.className = 'modal cart-drawer product-sheet';
-  sheet.id = 'productSheet';
-  sheet.setAttribute('aria-hidden', 'true');
-  sheet.innerHTML = `<section class="cart-panel product-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="productSheetTitle"><header class="cart-head product-sheet-head"><button type="button" class="product-sheet-back" data-close-product-sheet aria-label="ត្រឡប់ក្រោយ" title="ត្រឡប់ក្រោយ">${ic('chevronLeft', 20)}</button><h2 id="productSheetTitle"></h2><button type="button" class="cart-close" data-close-product-sheet aria-label="បិទ">${ic('x', 18)}</button></header><div class="product-sheet-body" id="productSheetBody"></div></section>`;
-  // Lives inside the product page so the sections keep their product-page styles.
-  const host = $('productDetail')?.querySelector('.product-detail-page') || $('productDetail') || document.body;
-  host.appendChild(sheet);
-  sheet.addEventListener('click', event => {
-    if (event.target === sheet || event.target.closest('[data-close-product-sheet]')) dismissProductSheet();
-  });
-  if (!productSheetGlobalsBound) {
-    productSheetGlobalsBound = true;
-    document.addEventListener('keydown', event => { if (event.key === 'Escape' && $('productSheet')?.classList.contains('open')) dismissProductSheet(); });
-    // Phone Back button closes the panel first, like an app.
-    window.addEventListener('popstate', () => { productSheetHistory = false; if ($('productSheet')?.classList.contains('open')) closeProductSheet(); });
-  }
-  return sheet;
-}
-function openProductSheet(key, title) {
-  const root = $('productDetail');
-  const section = root?.querySelector(PRODUCT_SHEET_SECTIONS[key] || '');
-  if (!section) return;
-  closeProductSheet();
-  const sheet = ensureProductSheet();
-  productSheetPlaceholder = document.createComment('product-sheet');
-  section.before(productSheetPlaceholder);
-  $('productSheetTitle').textContent = title;
-  const body = $('productSheetBody');
-  body.replaceChildren(section);
-  body.scrollTop = 0;
-  sheet.dataset.section = key;
-  openModal('productSheet');
-  try { history.pushState({ productSheet: key }, '', window.location.href); productSheetHistory = true; } catch {}
-}
-function dismissProductSheet() {
-  if (productSheetHistory && history.state?.productSheet) { history.back(); return; }
-  closeProductSheet();
-}
-function closeProductSheet() {
-  const sheet = $('productSheet');
-  if (!sheet) return;
-  const section = $('productSheetBody')?.firstElementChild;
-  if (section && productSheetPlaceholder?.isConnected) productSheetPlaceholder.replaceWith(section);
-  else productSheetPlaceholder?.remove();
-  $('productSheetBody')?.replaceChildren();
-  productSheetPlaceholder = null;
-  if (sheet.classList.contains('open')) closeModal('productSheet');
-}
-
-function productImageDownloadUrl(imageUrl) {
-  const marker = '/api/media/image/';
-  const source = String(imageUrl || '');
-  const markerIndex = source.indexOf(marker);
-  if (markerIndex < 0) return '';
-  const token = source.slice(markerIndex + marker.length).split(/[/?#]/, 1)[0];
-  return token ? '/api/media/download/' + token : '';
-}
-
-function initProductImageSaveContextMenu() {
-  if (document.documentElement.dataset.productImageSaveMenuReady === 'true') return;
-  document.documentElement.dataset.productImageSaveMenuReady = 'true';
-
-  const menu = document.createElement('div');
-  menu.id = 'productImageSaveMenu';
-  menu.className = 'product-image-save-menu';
-  menu.hidden = true;
-  menu.innerHTML = `<button type="button" data-save-image-context><span class="product-image-save-menu-icon">${ic('download', 16)}</span><span>រក្សាទុករូបភាពជា…</span></button>`;
-  document.body.append(menu);
-
-  let pendingUrl = '';
-  const closeMenu = () => {
-    menu.hidden = true;
-    pendingUrl = '';
-  };
-
-  document.addEventListener('contextmenu', event => {
-    const image = event.target.closest?.('#productMainImage, .product-gallery-thumb img, .product-lightbox img');
-    if (!image) return;
-    const downloadUrl = productImageDownloadUrl(image.currentSrc || image.src);
-    if (!downloadUrl) return;
-
-    event.preventDefault();
-    pendingUrl = downloadUrl;
-    menu.hidden = false;
-    const left = Math.max(8, Math.min(event.clientX, window.innerWidth - menu.offsetWidth - 8));
-    const top = Math.max(8, Math.min(event.clientY, window.innerHeight - menu.offsetHeight - 8));
-    menu.style.left = left + 'px';
-    menu.style.top = top + 'px';
-  });
-
-  document.addEventListener('click', event => {
-    if (event.target.closest?.('[data-save-image-context]')) {
-      event.preventDefault();
-      if (pendingUrl) {
-        const link = document.createElement('a');
-        link.href = pendingUrl;
-        link.download = 'houtly-image.webp';
-        link.hidden = true;
-        document.body.append(link);
-        link.click();
-        link.remove();
-      }
-      closeMenu();
-      return;
-    }
-    if (!event.target.closest?.('#productImageSaveMenu')) closeMenu();
-  });
-
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeMenu();
-  });
-  window.addEventListener('scroll', closeMenu, true);
-  window.addEventListener('resize', closeMenu);
-}
-
-// ===== Phone detail page (Khmer24-style), shared by products, property and jobs =====
+// ===== Phone detail page (Khmer24-style), shared by products and legacy property =====
 // Photo edge to edge with back / report / save / home / share on it, 3 small photos (+N),
 // title · place/time · price, buyer tips, one description list, location, poster, extra
-// content (e.g. similar jobs) and a bottom bar. Shown only ≤640px.
+// content and a bottom bar. Shown only ≤640px.
 function k24DetailHtml(o) {
   const images = (o.images || []).filter(Boolean);
   const thumbs = images;
@@ -7906,7 +7088,7 @@ function renderProductDetail(options = {}) {
   const p = state.currentProduct;
   const vendorRecord = state.currentVendor || p?.vendors || p?.vendor || {};
   if (!p) return;
-  if (p.listing_type === 'job' || p.listing_type === 'real_estate') {
+  if (p.listing_type === 'real_estate') {
     renderMarketplaceListingInProductDetail(p, options);
     return;
   }
@@ -8422,8 +7604,8 @@ async function openStorefront(vendorId, options = {}) {
     state.currentStoreLoadError = false;
     renderStorefront();
     // The shop's own jobs and real-estate posts (tabs appear only when there are some).
-    Promise.all(['job', 'real_estate'].map(type => api('/api/marketplace/listings?limit=50&type=' + type + '&vendor_id=' + encodeURIComponent(storeId)).then(r => r.data || []).catch(() => [])))
-      .then(([jobs, homes]) => { if (!isCurrent() || String(state.currentStoreId) !== storeId) return; state.currentStoreListings = [...jobs, ...homes]; if (state.currentStoreListings.length) renderStorefront(); });
+    void api('/api/marketplace/listings?limit=50&type=real_estate&vendor_id=' + encodeURIComponent(storeId)).then(r => r.data || []).catch(() => [])
+      .then(homes => { if (!isCurrent() || String(state.currentStoreId) !== storeId) return; state.currentStoreListings = homes; if (homes.length) renderStorefront(); });
     return true;
   } catch (error) {
     if (!isCurrent()) return false;
@@ -8566,12 +7748,12 @@ function storeProductCount(category, subcategory = 'all') {
 // Store catalogue laid out like a category page: main categories on top, sub-categories and filters on the left.
 function storeKindCounts() {
   const other = state.currentStoreListings || [];
-  return { product: storePublicProducts().length, job: other.filter(x => x.listing_type === 'job').length, real_estate: other.filter(x => x.listing_type === 'real_estate').length };
+  return { product: storePublicProducts().length, real_estate: other.filter(x => x.listing_type === 'real_estate').length };
 }
 // Shop page: «ផលិតផល · ការងារ · អចលនទ្រព្យ» tabs, shown only when the shop really posted more than products.
 function renderStoreCatalogTop() {
   const counts = storeKindCounts();
-  const kinds = [['product', 'ផលិតផល'], ['job', 'ការងារ'], ['real_estate', 'អចលនទ្រព្យ']].filter(([k]) => counts[k]);
+  const kinds = [['product', 'ផលិតផល'], ['real_estate', 'អចលនទ្រព្យ']].filter(([k]) => counts[k]);
   if (kinds.length < 2) return '';
   const on = counts[state.currentStoreKind] ? state.currentStoreKind : kinds[0][0];
   return '<div class="store-kinds" role="tablist" aria-label="ប្រភេទការផុស">' + kinds.map(([k, l]) => `<button type="button" role="tab" class="${k === on ? 'is-active' : ''}" aria-selected="${k === on}" data-store-kind="${k}"><span>${esc(l)}</span><small>${counts[k]}</small></button>`).join('') + '</div>';
@@ -8582,15 +7764,13 @@ function storeListingsMainHtml() {
   const q = String(state.currentStoreSearch || '').trim().toLowerCase();
   const cat = state.currentStoreListingCat || 'all';
   const rows = (state.currentStoreListings || []).filter(x => x.listing_type === kind && (cat === 'all' || x.category === cat) && (!q || String(x.title || '').toLowerCase().includes(q)));
-  const unit = kind === 'job' ? 'ការងារ' : 'ការផុស';
-  return `<div class="store-listings"><div class="store-cat-toolbar"><span class="store-cat-count">${rows.length} ${unit}</span></div>
-    ${rows.length ? (kind === 'job' ? `<div class="job-cards store-job-grid">${rows.map(job => jobCardHtml(job)).join('')}</div>` : `<div class="store-home-grid">${rows.map((x, i) => marketplaceCard(x, i)).join('')}</div>`)
-      : `<div class="storefront-empty"><span>${ic(kind === 'job' ? 'briefcase' : 'home', 30)}</span><strong>មិនមានការផុសដែលត្រូវនឹងការស្វែងរកទេ</strong></div>`}</div>`;
+  return '<div class="store-listings"><div class="store-cat-toolbar"><span class="store-cat-count">' + rows.length + ' ការផុស</span></div>' +
+    (rows.length ? '<div class="store-home-grid">' + rows.map((x, i) => marketplaceCard(x, i)).join('') + '</div>' : '<div class="storefront-empty"><span>' + ic('home', 30) + '</span><strong>មិនមានការផុសដែលត្រូវនឹងការស្វែងរកទេ</strong></div>') + '</div>';
 }
 function storeActiveKind() {
   const counts = storeKindCounts();
   if (counts[state.currentStoreKind]) return state.currentStoreKind;
-  return counts.product ? 'product' : counts.job ? 'job' : counts.real_estate ? 'real_estate' : 'product';
+  return counts.product ? 'product' : counts.real_estate ? 'real_estate' : 'product';
 }
 
 function renderStoreCatalogSidebar() {
@@ -8599,7 +7779,7 @@ function renderStoreCatalogSidebar() {
   if (kind !== 'product') {
     const rows = (state.currentStoreListings || []).filter(x => x.listing_type === kind);
     const cats = [...new Set(rows.map(x => x.category).filter(Boolean))];
-    const label = c => kind === 'job' ? jobCategoryLabel(c) : (LISTING_TAXONOMY.real_estate?.[c]?.label_km || c);
+    const label = c => LISTING_TAXONOMY.real_estate?.[c]?.label_km || c;
     const cat = state.currentStoreListingCat || 'all';
     return '<aside class="store-cat-sidebar" aria-label="តម្រង">' + search + (cats.length > 1 ? '<section class="store-cat-group"><h3>ប្រភេទ</h3>' + [['all', 'ទាំងអស់', rows.length], ...cats.map(c => [c, label(c), rows.filter(x => x.category === c).length])].map(([k, l, n]) => `<button type="button" data-store-listing-cat="${esc(k)}" class="store-cat-link${k === cat ? ' active' : ''}"><span>${esc(l)}</span><small>${n}</small></button>`).join('') + '</section>' : '') + '</aside>';
   }
@@ -8825,7 +8005,7 @@ function renderStorefront() {
     const listingCat = event.target.closest('[data-store-listing-cat]');
     if (listingCat) { state.currentStoreListingCat = listingCat.dataset.storeListingCat; renderStorefront(); return; }
     const viewListing = event.target.closest('.store-listings [data-action="view-listing"]');
-    if (viewListing) { void openMarketplaceListing(viewListing.dataset.type === 'job' ? 'job' : 'real_estate', viewListing.dataset.id, { sourceElement: viewListing }); return; }
+    if (viewListing) { void showView('home'); return; }
     const brandBtn = event.target.closest('[data-store-brand]');
     if (brandBtn) { state.currentStoreBrand = brandBtn.dataset.storeBrand; state.currentStoreMoreOpen = Boolean(brandBtn.closest('details[open]')); renderStorefront(); return; }
     const category = event.target.closest('[data-store-category]');
@@ -9073,11 +8253,9 @@ function savedEntryCard(entry) {
     return savedItemMarkup({ type: 'product', id: p.id, title: p.title, image: productImage(p), price: money(p.price), subtitle: p.vendors?.store_name || '' });
   }
   const item = entry.listing;
-  const period = item.listing_type === 'job' ? ({hourly:' / ម៉ោង',daily:' / ថ្ងៃ',monthly:' / ខែ'}[item.salary_period] || '') : ({daily:' / ថ្ងៃ',monthly:' / ខែ',yearly:' / ឆ្នាំ'}[item.price_period] || '');
-  const price = item.listing_type === 'job'
-    ? (item.price_label === 'ចរចា' ? 'ចរចាប្រាក់ខែ' : '$' + String(item.price_label).replace(' - ', ' - $') + period)
-    : item.price_label == null ? 'ទាក់ទងសួរតម្លៃ' : money(item.price_label) + period;
-  return savedItemMarkup({ type: item.listing_type, id: item.id, title: item.title, image: item.image_url, price, subtitle: (item.listing_type === 'job' ? 'ការងារ' : 'អចលនទ្រព្យ') + (item.listing_subtitle ? ' · ' + item.listing_subtitle : '') });
+  const period = ({daily:' / ថ្ងៃ',monthly:' / ខែ',yearly:' / ឆ្នាំ'}[item.price_period] || '');
+  const price = item.price_label == null ? 'ទាក់ទងសួរតម្លៃ' : money(item.price_label) + period;
+  return savedItemMarkup({ type: item.listing_type, id: item.id, title: item.title, image: item.image_url, price, subtitle: 'អចលនទ្រព្យ' + (item.listing_subtitle ? ' · ' + item.listing_subtitle : '') });
 }
 
 function savedItemMarkup({ type, id, title, image, price, subtitle }) {
@@ -10139,9 +9317,9 @@ function initializeMarketplaceTaxonomy() {
       ? Object.entries(meta.types || {}).map(([value, label]) => ({ value, label, slug: value.replace(/_/g, '-') }))
       : (meta.subs || []).map((label, index) => ({ value: label, label, slug: (MARKETPLACE_SUBCATEGORY_SLUGS[id] || [])[index] || ('subcategory-' + (index + 1)) }));
     const categoryEnglishLabels={computers:'Computers',computer_accessories:'Accessories',phones:'Phones & Electronics',systems:'Systems for Sale',vehicles:'Vehicles',property:'Property',fashion:'Fashion',furniture:'Furniture'};
-    const childEnglishLabels={computers:['Laptops','Desktop PCs','All-in-One PCs','Monitors','Computer Hardware'],systems:['POS System','Website System','Stock Management System','Restaurant System','Booking System'],computer_accessories:['Phone & Tablet Screen Protectors','Computer Skins & Wraps','Phone Accessories','Laptop Bags','Keyboards','Computer Mice','Chargers','Cables & Adapters','Webcams','Headphones & Speakers','Other Accessories'],phones:['Smartphones','Tablets & iPad','Computers & Laptops','Computer Hardware','Phone Accessories','Cameras','Audio','Gaming','Network & Internet','Printers & Scanners','Software & Licenses','Other Electronics'],vehicles:['Cars','Motorcycles','Tuk-Tuks','Trucks','Bicycles','Vehicle Parts & Accessories'],property:['Houses for Sale','Houses for Rent','Condos for Sale','Apartments for Rent','Land for Sale','Land for Rent','Commercial Property for Sale','Commercial Property for Rent','Rooms for Rent','Property Wanted','Agent Services','Other Properties'],fashion:['Men’s Clothing','Women’s Clothing','Kids’ Clothing','Shoes','Bags','Watches & Jewelry'],furniture:['Bedroom','Living Room','Kitchen','Office','Home Decor']};
+    const childEnglishLabels={computers:['Laptops','Desktop PCs','All-in-One PCs','Monitors','Computer Hardware'],systems:['Website System','Stock Management System'],computer_accessories:['Phone & Tablet Screen Protectors','Computer Skins & Wraps','Phone Accessories','Laptop Bags','Keyboards','Computer Mice','Chargers','Cables & Adapters','Webcams','Headphones & Speakers','Other Accessories'],phones:['Smartphones','Tablets & iPad','Computers & Laptops','Computer Hardware','Phone Accessories','Cameras','Audio','Gaming','Network & Internet','Printers & Scanners','Software & Licenses','Other Electronics'],vehicles:['Cars','Motorcycles','Tuk-Tuks','Trucks','Bicycles','Vehicle Parts & Accessories'],property:['Houses for Sale','Houses for Rent','Condos for Sale','Apartments for Rent','Land for Sale','Land for Rent','Commercial Property for Sale','Commercial Property for Rent','Rooms for Rent','Property Wanted','Agent Services','Other Properties'],fashion:['Men’s Clothing','Women’s Clothing','Kids’ Clothing','Shoes','Bags','Watches & Jewelry'],furniture:['Bedroom','Living Room','Kitchen','Office','Home Decor']};
     meta.label_en=categoryEnglishLabels[id] || meta.label_en;
-    const icons = {computers:['💻','🖥️','🖥️','🖥️','🧩'],systems:['🖥️','🌐','🧩','🍽️','🤝'],computer_accessories:['🎒','⌨️','🖱️','🔌','🔗','📷','🎧','🧩'],phones:['📱','📲','💻','🧩','📱','📷','🎧','🎮','🌐','🖨️','💿','🔌'],vehicles:['🚗','🏍️','🛺','🚚','🚲','⚙️'],property:['🏠','🏘️','🏢','🏬','🏡','🌳','🏢','🏬','🚪','🔎','🤝','🏠'],fashion:['👔','👗','🧒','👟','👜','⌚'],furniture:['🛏️','🛋️','🍽️','🪑','🖼️']}[id] || [];
+    const icons = {computers:['💻','🖥️','🖥️','🖥️','🧩'],systems:['🌐','🧩'],computer_accessories:['🎒','⌨️','🖱️','🔌','🔗','📷','🎧','🧩'],phones:['📱','📲','💻','🧩','📱','📷','🎧','🎮','🌐','🖨️','💿','🔌'],vehicles:['🚗','🏍️','🛺','🚚','🚲','⚙️'],property:['🏠','🏘️','🏢','🏬','🏡','🌳','🏢','🏬','🚪','🔎','🤝','🏠'],fashion:['👔','👗','🧒','👟','👜','⌚'],furniture:['🛏️','🛋️','🍽️','🪑','🖼️']}[id] || [];
     registerTaxonomyTranslations(meta.label_km, categoryEnglishLabels[id] || meta.label_en);
     if (!String(meta.icon || '').startsWith('<svg')) { meta.iconGlyph = meta.icon; meta.icon = lineIcon(meta.icon, 24); }
     meta.children = sourceChildren.map((child, index) => ({ id: child.slug, slug: child.slug, value: child.value, label_km: child.label, label_en: childEnglishLabels[id]?.[index] || child.label, icon: lineIcon(icons[index] || meta.iconGlyph || '▦', 22)}));
@@ -10225,8 +9403,7 @@ function enhanceSearchCategoryPicker() {
       const item = event.target.closest('[data-search-category-value]');
       if (!item) return;
       // "ការងារ" opens the jobs page (jobs are not a product category).
-      if (item.dataset.searchCategoryValue === 'jobs') { close(); openJobsPage('all'); return; }
-      select.value = item.dataset.searchCategoryValue;
+            select.value = item.dataset.searchCategoryValue;
       select.dispatchEvent(new Event('change', { bubbles: true }));
       close();
       trigger.focus();
@@ -10259,7 +9436,7 @@ function enhanceSearchCategoryPicker() {
 function renderMarketplaceTaxonomyNavigation() {
   const categories=Object.entries(MARKETPLACE_TAXONOMY);
   const option=$('searchCategory');
-  if(option) option.innerHTML='<option value="all">ប្រភេទទាំងអស់</option>'+categories.map(([id,meta])=>'<option value="'+esc(id)+'">'+esc(meta.label_km || meta.title)+'</option>').join('')+'<option value="jobs">ការងារ</option>';
+  if(option) option.innerHTML='<option value="all">ប្រភេទទាំងអស់</option>'+categories.map(([id,meta])=>'<option value="'+esc(id)+'">'+esc(meta.label_km || meta.title)+'</option>').join('');
   enhanceSearchCategoryPicker();
   const productCategory=$('productCategory');
   if(productCategory) productCategory.innerHTML='<option value="">ជ្រើសរើសប្រភេទ</option>'+categories.map(([id,meta])=>'<option value="'+esc(id)+'">'+esc(meta.label_km || meta.title)+'</option>').join('');
@@ -10281,8 +9458,6 @@ async function loadMarketplaceSidebarCategoryCounts() {
       Object.entries(response?.data || {}).forEach(([category, count]) => {
         if (Object.prototype.hasOwnProperty.call(counts, category)) counts[category] = Number(count) || 0;
       });
-      // The built-in POS demo is a visible Marketplace system listing, although it is not stored in products.
-      counts.systems += 1;
       document.querySelectorAll('[data-category-count]').forEach(node => {
         node.textContent = Number(counts[node.dataset.categoryCount] || 0).toLocaleString('km-KH');
       });
@@ -10297,7 +9472,7 @@ async function loadMarketplaceSidebarCategoryCounts() {
 function renderHomeTaxonomyTiles() {
   const root = document.querySelector('.home-categories-grid');
   if (!root) return;
-  // Same order as the category page; "ការងារ" (jobs) sits after phones and opens the job listings.
+  // Use the same category order as the category page.
   // Admin can set a picture per category (small glass buttons on each tile).
   const images = state.siteBranding?.categoryImages || {};
   // The icon stays in the markup as a fallback if the photo cannot load.
@@ -10452,7 +9627,7 @@ const SUBCATEGORY_TYPES = {
     'នាឡិកា និងគ្រឿងអលង្ការ': ['នាឡិកា', 'វ៉ែនតា', 'គ្រឿងអលង្ការ']
   },
   systems: {
-    'ប្រព័ន្ធ POS': ['POS ហាងកាហ្វេ', 'POS ម៉ាត', 'POS ក្លឹប', 'KhmerPOS']
+    'ប្រព័ន្ធ Website': ['Website Template'], 'ប្រព័ន្ធគ្រប់គ្រងស្តុក': ['Stock Management']
   },
   furniture: {
     'បន្ទប់គេង': ['គ្រែ', 'ពូក', 'ទូខោអាវ', 'តុតុបតែងមុខ'],
@@ -10462,10 +9637,6 @@ const SUBCATEGORY_TYPES = {
     'គ្រឿងតុបតែងផ្ទះ': ['ភ្លើងបំភ្លឺ', 'វាំងនន', 'កំរាល', 'គ្រឿងតុបតែង']
   }
 };
-registerTaxonomyTranslations('POS ហាងកាហ្វេ', 'Cafe POS');
-registerTaxonomyTranslations('POS ម៉ាត', 'Mart POS');
-registerTaxonomyTranslations('POS ក្លឹប', 'Club POS');
-registerTaxonomyTranslations('KhmerPOS', 'KhmerPOS');
 function subcategoryTypes(category, subcategory) {
   return SUBCATEGORY_TYPES[category]?.[subcategory] || [];
 }
@@ -10894,8 +10065,8 @@ const LISTING_SPEC_FIELDS = {
   }
 };
 function renderListingSpecFields(kind, category) {
-  const target = $(kind === 'job' ? 'jobSpecificationFields' : 'propertySpecificationFields');
-  const fields = LISTING_SPEC_FIELDS[kind === 'job' ? 'jobs' : 'properties'][category] || [];
+  const target = $('propertySpecificationFields');
+  const fields = LISTING_SPEC_FIELDS.properties[category] || [];
   target.innerHTML = fields.length
     ? '<h3 class="sm:col-span-2 text-xs font-bold text-slate-300">លក្ខណៈសម្បត្តិលម្អិត</h3>' + fields.map((label, index) =>
         '<label><span class="label">' + esc(label) + '</span><input class="field" data-listing-spec="' + esc('spec_' + index) + '" placeholder="' + esc(label) + '"></label>'
@@ -10917,8 +10088,7 @@ function normalizeListingFormTaxonomy() {
   }
   initializeMarketplaceTaxonomy();
   const populate=(id,registry,placeholder)=>{const select=$(id);if(select)select.innerHTML='<option value="">'+placeholder+'</option>'+Object.entries(registry).map(([key,entry])=>'<option value="'+esc(key)+'">'+esc(entry.label_km || key)+'</option>').join('');};
-  populate('jobCategory',LISTING_TAXONOMY.jobs,'ជ្រើសរើសប្រភេទ');
-  populate('propertyCategory',LISTING_TAXONOMY.properties,'ជ្រើសរើសប្រភេទ');
+    populate('propertyCategory',LISTING_TAXONOMY.properties,'ជ្រើសរើសប្រភេទ');
 }
 normalizeListingFormTaxonomy();
 function fillTaxonomySelect(categorySelect, subSelect, detailSelect, registry) {
@@ -11207,7 +10377,6 @@ async function initCambodiaLocationPicker(root, legacyLocation = '', preset = nu
 
 const POSTING_DRAFT_CONFIG = Object.freeze({
   product: { formId: 'productForm', modalId: 'productFormModal' },
-  job: { formId: 'jobListingForm', modalId: 'jobFormModal' },
   property: { formId: 'propertyListingForm', modalId: 'propertyFormModal' }
 });
 const postingDraftTimers = new Map();
@@ -11336,7 +10505,7 @@ async function restorePostingDraft(form, kind, draft, { skipLocation = false } =
   const values = new Map(draft.fields.map(item => [item.key, item.value]));
   form.dataset.restoringPostingDraft = 'true';
   try {
-    const categoryId = kind === 'product' ? 'productCategory' : kind === 'job' ? 'jobCategory' : 'propertyCategory';
+    const categoryId = kind === 'product' ? 'productCategory' : 'propertyCategory';
     setPostingDraftField(form, 'id:' + categoryId + '#0', values.get('id:' + categoryId + '#0') || '', true);
     if (kind === 'product') {
       setPostingDraftField(form, 'id:productSubcategory#0', values.get('id:productSubcategory#0') || '', true);
@@ -11464,24 +10633,6 @@ function openListingTypeChooser() {
   const book = document.querySelector('#listingTypeModal [data-create-kind="book"]'); if (book) book.hidden = !isAdmin();
   openModal('listingTypeModal');
 }
-async function openJobListingForm() {
-  const form = $('jobListingForm'), modal = $('jobFormModal');
-  const key = postingDraftStorageKey('job', form);
-  if (modal.dataset.postingDraftKey === key) { openModal('jobFormModal'); return; }
-  if (modal.dataset.postingDraftKey && modal.dataset.postingDraftKey !== key) revokeListingAlbum('job');
-  modal.dataset.postingDraftKey = key;
-  form.reset();
-  fillTaxonomySelect($('jobCategory'), $('jobSubcategory'), $('jobDetailType'), LISTING_TAXONOMY.jobs);
-  $('jobSpecificationFields').innerHTML = '';
-  const draft = readPostingDraft('job', form);
-  if (draft) {
-    await restorePostingDraft(form, 'job', draft, { skipLocation: true });
-    showPostingDraftRestoreNotice(draft, 'job');
-  }
-  updatePostingDraftClearButton(form, 'job');
-  openModal('jobFormModal');
-  await finishPostingFormLocation(form, draft);
-}
 async function openPropertyListingForm() {
   const form = $('propertyListingForm'), modal = $('propertyFormModal');
   const key = postingDraftStorageKey('property', form);
@@ -11521,9 +10672,6 @@ async function submitNewListing(form, endpoint, kind) {
     toast('សូមជ្រើសរើសទីតាំងយ៉ាងហោចណាស់ដល់ស្រុក/ខណ្ឌ។', 'error');
     return;
   }
-  const skills = String(data.get('skills_text') || '').split(',').map(v => v.trim()).filter(Boolean);
-  const benefits = String(data.get('benefits_text') || '').split(',').map(v => v.trim()).filter(Boolean);
-  data.delete('skills_text'); data.delete('benefits_text');
   const listingSpecifications = collectListingSpecs(form);
   const mapUrl = String(data.get('google_map_url') || '').trim();
   if (mapUrl) listingSpecifications.google_map_url = mapUrl;
@@ -11533,23 +10681,11 @@ async function submitNewListing(form, endpoint, kind) {
   const phone = String(data.get('contact_phone') || '').trim();
   const telegram = String(data.get('contact_telegram') || '').trim().replace(/^https?:\/\/(t\.me|telegram\.me)\//i, '').replace(/^@/, '');
   data.delete('contact_phone'); data.delete('contact_telegram');
-  if (kind === 'job') {
-    const salaryMin = String(data.get('salary_min') || '').trim(), salaryMax = String(data.get('salary_max') || '').trim();
-    if (salaryMin !== '' && salaryMax !== '' && Number(salaryMax) < Number(salaryMin)) {
-      toast('ប្រាក់ខែអតិបរមា ត្រូវតែធំជាង ឬស្មើប្រាក់ខែអប្បបរមា។', 'error');
-      form.querySelector('[name="salary_max"]')?.focus();
-      return;
-    }
-  }
   if (phone && !/^[+\d][\d\s\-().]{5,30}$/.test(phone)) { toast('លេខទូរស័ព្ទមិនត្រឹមត្រូវទេ។', 'error'); return; }
   if (telegram && !/^[A-Za-z0-9_]{5,32}$/.test(telegram)) { toast('Telegram username មិនត្រឹមត្រូវទេ។', 'error'); return; }
   if (phone) listingSpecifications.contact_phone = phone; else delete listingSpecifications.contact_phone;
   if (telegram) listingSpecifications.contact_telegram = telegram; else delete listingSpecifications.contact_telegram;
   data.set('specifications', JSON.stringify(listingSpecifications));
-  if (kind === 'job') {
-    data.set('skills', JSON.stringify(skills));
-    data.set('benefits', JSON.stringify(benefits));
-  }
   if (kind === 'property' && ['properties_wanted','agent_services','others_properties'].includes(String(data.get('category')))) {
     if (!data.get('price')) data.set('price', '');
   }
@@ -11572,19 +10708,19 @@ async function submitNewListing(form, endpoint, kind) {
     revokeListingAlbum(kind);
     clearPostingDraft(kind, form);
     form.reset();
-    $(kind === 'job' ? 'jobSpecificationFields' : 'propertySpecificationFields').innerHTML = '';
-    const successModalId = kind === 'job' ? 'jobFormModal' : 'propertyFormModal';
+    $('propertySpecificationFields').innerHTML = '';
+    const successModalId = 'propertyFormModal';
     $(successModalId).dataset.postingDraftKey = '';
     closeModal(successModalId);
-    state.activeListingType = kind === 'job' ? 'job' : 'real_estate';
+    state.activeListingType = 'real_estate';
     state.productsCacheByKey?.clear();
     state.activeCategory = 'computer_accessories'; state.activeSubcategory = 'all';
     updateMarketplaceCategoryHeading();
     document.querySelectorAll('[data-listing-type]').forEach((button) => button.classList.toggle('active', button.dataset.listingType === state.activeListingType));
     document.querySelectorAll('[data-property-type]').forEach((button) => button.classList.toggle('active', button.dataset.propertyType === 'all'));
     await loadProducts({ force: true });
-    await Promise.all([loadHomeJobs(), loadHomeProperties()]);
-    toast(kind === 'job' ? 'បានបង្ហោះប្រកាសការងារជោគជ័យ!' : 'បានបង្ហោះអចលនទ្រព្យជោគជ័យ!');
+    await loadHomeProperties();
+    toast('បានបង្ហោះអចលនទ្រព្យជោគជ័យ!');
   } catch (error) {
     toast(error.message || 'មិនអាចបង្ហោះប្រកាសបានទេ។', 'error');
   } finally {
@@ -11741,7 +10877,7 @@ async function renderSeller() {
       api('/api/vendor/orders'),
       api('/api/my-posts').catch(() => ({ data: [] }))
     ]);
-    state.sellerPosts = (postsRes?.data || []).filter(p => p.type === 'job' || SELLER_PROPERTY_TYPES.includes(p.type));
+    state.sellerPosts = (postsRes?.data || []).filter(p => SELLER_PROPERTY_TYPES.includes(p.type));
     const kpi = stats?.data || {};
     const count = value => Number.isFinite(Number(value)) ? Number(value).toLocaleString('en-US') : '0';
     const ownProducts = productsRes.data || [];
@@ -12217,20 +11353,17 @@ function sellerPostStatus(post) {
 }
 function renderSellerPosts() {
   const posts = state.sellerPosts || [];
-  const jobs = posts.filter(p => p.type === 'job');
-  const property = posts.filter(p => SELLER_PROPERTY_TYPES.includes(p.type));
-  const counts = { product: (state.sellerProductCache || []).length, job: jobs.length, property: property.length };
-  counts.all = counts.product + counts.job + counts.property;
+    const property = posts.filter(p => SELLER_PROPERTY_TYPES.includes(p.type));
+  const counts = { product: (state.sellerProductCache || []).length, property: property.length };
+  counts.all = counts.product + counts.property;
   document.querySelectorAll('#view-seller [data-sd-kind]').forEach(node => { node.hidden = !counts[node.dataset.sdKind]; });
   document.querySelectorAll('#view-seller [data-sd-post-count]').forEach(node => { node.textContent = String(counts[node.dataset.sdPostCount] || 0); });
   const row = post => {
     const [stKey, stText] = sellerPostStatus(post);
-    const amount = post.type === 'job'
-      ? (post.salary_min != null || post.salary_max != null ? [post.salary_min, post.salary_max].filter(v => v != null && v !== '').map(v => money(v)).join(' - ') : 'តាមការចរចា')
-      : money(post.price ?? post.rent_amount ?? 0);
-    const kind = post.type === 'job' ? 'job' : 'real_estate';
+    const amount = money(post.price ?? post.rent_amount ?? 0);
+    const kind = 'real_estate';
     return `<article class="sd-row sd-post">
-      <div class="sd-cell-product"><span class="sd-thumb">${post.image_url ? `<img src="${esc(post.image_url)}" alt="" loading="lazy">` : ic(post.type === 'job' ? 'briefcase' : 'home', 20)}</span><span class="sd-row-main"><b>${esc(post.title || '')}</b><small>${esc(post.type_label || '')}${post.location ? ' · ' + esc(normalizeKhLocation(post.location)) : ''}</small>
+      <div class="sd-cell-product"><span class="sd-thumb">${post.image_url ? `<img src="${esc(post.image_url)}" alt="" loading="lazy">` : ic('home', 20)}</span><span class="sd-row-main"><b>${esc(post.title || '')}</b><small>${esc(post.type_label || '')}${post.location ? ' · ' + esc(normalizeKhLocation(post.location)) : ''}</small>
         <span class="sd-meta sd-ph"><span class="sd-prod-price">${amount}</span><span class="sd-status is-${esc(stKey)}">${esc(stText)}</span><span>${ic('eye', 12)} ${Number(post.view_count || 0).toLocaleString('en-US')}</span></span></span></div>
       <span class="sd-cell sd-prod-price">${amount}</span>
       <span class="sd-cell sd-status is-${esc(stKey)}">${esc(stText)}</span>
@@ -12238,15 +11371,15 @@ function renderSellerPosts() {
       <span class="sd-cell sd-muted">${post.created_at ? esc(fmtDate(post.created_at)) : ''}</span>
       <div class="sd-row-actions">
         <button type="button" class="sd-act" data-sd-post-open="${esc(kind)}" data-id="${esc(post.id)}" title="មើល" aria-label="មើល">${ic('eye', 16)}</button>
-        ${post.renewable && ['job', ...SELLER_PROPERTY_TYPES].includes(post.type) ? `<button type="button" class="sd-act" data-sd-post-renew="${esc(post.type)}" data-id="${esc(post.id)}" title="បន្តសុពលភាពប្រកាស" aria-label="បន្តសុពលភាពប្រកាស">${ic('refresh-cw', 16)}</button>` : ''}
+        ${post.renewable && SELLER_PROPERTY_TYPES.includes(post.type) ? `<button type="button" class="sd-act" data-sd-post-renew="${esc(post.type)}" data-id="${esc(post.id)}" title="បន្តសុពលភាពប្រកាស" aria-label="បន្តសុពលភាពប្រកាស">${ic('refresh-cw', 16)}</button>` : ''}
         ${post.editable ? `<button type="button" class="sd-act" data-sd-post-edit="${esc(post.type)}" data-id="${esc(post.id)}" title="កែប្រែ" aria-label="កែប្រែ">${ic('edit', 16)}</button>` : ''}
         <button type="button" class="sd-act is-danger" data-sd-post-delete="${esc(post.type)}" data-id="${esc(post.id)}" title="លុប" aria-label="លុប">${ic('trash', 16)}</button>
       </div>
     </article>`;
   };
   // category chips per kind: «ទាំងអស់» + each category with its count
-  const catKey = post => post.type === 'job' ? String(post.category || 'other') : String(post.category || post.real_estate_type || post.property_type || post.type);
-  const catLabel = (post, key) => post.type === 'job' ? jobCategoryLabel(key) : (MARKETPLACE_TAXONOMY.property?.types?.[key] || post.type_label || key);
+  const catKey = post => String(post.category || post.real_estate_type || post.property_type || post.type);
+  const catLabel = (post, key) => MARKETPLACE_TAXONOMY.property?.types?.[key] || post.type_label || key;
   state.sellerPostCategory = state.sellerPostCategory || {};
   const withChips = (kind, list) => {  // category dropdown + search for one kind
     const chosen = state.sellerPostCategory[kind] || 'all';
@@ -12261,10 +11394,9 @@ function renderSellerPosts() {
     if (term) list = list.filter(post => [post.title, post.description, post.location, post.company_name].some(v => String(v || '').toLowerCase().includes(term)));
     return chosen === 'all' ? list : list.filter(post => catKey(post) === chosen);
   };
-  if ($('sellerJobPosts')) $('sellerJobPosts').innerHTML = withChips('job', jobs).map(row).join('') || sellerEmptyState('briefcase', 'មិនទាន់មានការងារទេ', '');
-  if ($('sellerPropertyPosts')) $('sellerPropertyPosts').innerHTML = withChips('property', property).map(row).join('') || sellerEmptyState('home', 'មិនទាន់មានអចលនទ្រព្យទេ', '');
+    if ($('sellerPropertyPosts')) $('sellerPropertyPosts').innerHTML = withChips('property', property).map(row).join('') || sellerEmptyState('home', 'មិនទាន់មានអចលនទ្រព្យទេ', '');
   // if the open section has nothing any more, go back to the dashboard
-  if ((state.sellerActiveTab === 'jobs' && !jobs.length) || (state.sellerActiveTab === 'property' && !property.length)) state.sellerActiveTab = 'shop';
+  if (state.sellerActiveTab === 'property' && !property.length) state.sellerActiveTab = 'shop';
 }
 
 // ===== Shop dashboard › ការបញ្ជាទិញ: list (tabs, search, period, payment) + detail drawer =====
@@ -12408,8 +11540,8 @@ function exportSellerOrdersCsv() {
   const csv = '﻿' + rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'orders-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
-const SELLER_POST_TABS = ['products', 'jobs', 'property'];
-const SELLER_PAGE_TITLES = { inventory: 'ស្តុក', supplier: 'ផលិតផលអ្នកផ្គត់ផ្គង់', jobs: 'ការប្រកាស', property: 'ការប្រកាស', overview: 'ផ្ទាំងដើម', products: 'ការប្រកាស', orders: 'ការបញ្ជាទិញ', offers: 'សំណើតថ្លៃ', shop: 'ព័ត៌មានហាង' };
+const SELLER_POST_TABS = ['products', 'property'];
+const SELLER_PAGE_TITLES = { inventory: 'ស្តុក', supplier: 'ផលិតផលអ្នកផ្គត់ផ្គង់', property: 'ការប្រកាស', overview: 'ផ្ទាំងដើម', products: 'ការប្រកាស', orders: 'ការបញ្ជាទិញ', offers: 'សំណើតថ្លៃ', shop: 'ព័ត៌មានហាង' };
 function switchSellerTab(tab, filter) {
   if (tab === 'inventory') { inv.section = 'items'; void showView('stock'); return; }  // old links: «ស្តុក» has its own page (account menu)
   if (!tab || tab === 'overview') tab = 'shop';  // «ផ្ទាំងដើម» was removed: the shop page is the first page
@@ -12417,7 +11549,7 @@ function switchSellerTab(tab, filter) {
   if (tab === 'supplier' && !state.supplierLoaded) { state.supplierLoaded = true; void renderAdminSupplierProducts(); }
   // «ការប្រកាស» opens the first kind the shop has (products, then jobs, then real estate)
   if (tab === 'posts') {
-    const kinds = { products: (state.sellerProductCache || []).length, jobs: (state.sellerPosts || []).filter(p => p.type === 'job').length, property: (state.sellerPosts || []).filter(p => SELLER_PROPERTY_TYPES.includes(p.type)).length };
+    const kinds = { products: (state.sellerProductCache || []).length, property: (state.sellerPosts || []).filter(p => SELLER_PROPERTY_TYPES.includes(p.type)).length };
     tab = SELLER_POST_TABS.includes(state.sellerLastPostTab) && kinds[state.sellerLastPostTab] ? state.sellerLastPostTab : (SELLER_POST_TABS.find(k => kinds[k]) || 'products');
   }
   if (SELLER_POST_TABS.includes(tab)) state.sellerLastPostTab = tab;
@@ -13717,7 +12849,7 @@ function minimizeSellerChatPanel() {
 // so close it first (same as the close button) and show the product like on PC.
 // True when the category page already shows exactly this category / sub-category with no extra list filter.
 function isCurrentCategorySelection(category, sub = 'all') {
-  return document.querySelector('.view.active')?.id === 'view-category' && !state.jobsPage
+  return document.querySelector('.view.active')?.id === 'view-category'
     && String(category) === String(state.activeCategory)
     && String(sub || 'all') === String(state.activeSubcategory || 'all')
     && !state.categoryUnsortedOnly && (state.activeDetailType || 'all') === 'all';
@@ -13922,14 +13054,8 @@ function renderCart() {
   }).join('') : `<div class="cart-empty">${ic('cart', 34)}<b>កន្ត្រករបស់អ្នកនៅទទេ</b><p>ចុច "បញ្ចូលកន្ត្រក" នៅទំព័រផលិតផល ដើម្បីបន្ថែមទំនិញ។</p><button type="button" data-close-cart>បន្តទិញទំនិញ</button></div>`;
 }
 // ===== «បានមើលថ្មីៗ» (recently viewed, per account) =====
-function countJobView(id) {
-  if (!id) return;
-  const key = 'houtly.jobViewed.' + id;
-  try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch {}
-  void api('/api/jobs/' + encodeURIComponent(id) + '/view', { method: 'POST', silent: true }).catch(() => {});
-}
 function recordRecentlyViewed(type, id) {
-  if (!state.session || !id || !['product', 'job', 'real_estate'].includes(type)) return;
+  if (!state.session || !id || !['product', 'real_estate'].includes(type)) return;
   void api('/api/recently-viewed', { method: 'POST', silent: true, body: JSON.stringify({ listing_type: type, id: String(id) }) }).catch(() => {});
 }
 function viewedDayGroup(iso) {
@@ -13941,11 +13067,7 @@ function viewedDayGroup(iso) {
 }
 function viewedPriceLabel(item) {
   if (item.listing_type === 'product') return money(item.price);
-  if (item.listing_type === 'job') {
-    const period = ({ hourly: ' / ម៉ោង', daily: ' / ថ្ងៃ', monthly: ' / ខែ' })[item.salary_period] || '';
-    return item.price_label === 'ចរចា' ? 'ចរចាប្រាក់ខែ' : '$' + String(item.price_label).replace(' - ', ' - $') + period;
-  }
-  const period = ({ daily: ' / ថ្ងៃ', monthly: ' / ខែ', yearly: ' / ឆ្នាំ' })[item.price_period] || '';
+    const period = ({ daily: ' / ថ្ងៃ', monthly: ' / ខែ', yearly: ' / ឆ្នាំ' })[item.price_period] || '';
   return item.price_label == null ? 'ទាក់ទងសួរតម្លៃ' : money(item.price_label) + period;
 }
 function viewedRowMarkup(item) {
@@ -13966,7 +13088,7 @@ function viewedRowMarkup(item) {
         : `<span class="viewed-out">អស់ស្តុក</span>`;
   }
   return `<article class="viewed-row" data-viewed-row="${key}">
-    <button type="button" class="viewed-thumb" data-viewed-open="${key}" aria-label="${esc(item.title)}">${item.image_url ? `<img src="${esc(item.image_url)}" alt="" loading="lazy">` : ic(item.listing_type === 'job' ? 'briefcase' : item.listing_type === 'real_estate' ? 'building' : 'image', 20)}</button>
+    <button type="button" class="viewed-thumb" data-viewed-open="${key}" aria-label="${esc(item.title)}">${item.image_url ? `<img src="${esc(item.image_url)}" alt="" loading="lazy">` : ic(item.listing_type === 'real_estate' ? 'building' : 'image', 20)}</button>
     <button type="button" class="viewed-info" data-viewed-open="${key}">
       <b data-user-content>${esc(item.title)}</b>
       <span class="viewed-price">${esc(viewedPriceLabel(item))}</span>
@@ -14874,15 +13996,6 @@ async function syncVendorPresence() {
    14. Event Bindings & Bootstrapping
    -------------------------------------------------------------------------- */
 
-// Home: latest job posts in the box beside the banner.
-function jobSalaryLabel(item) {
-  const period = ({ hourly: ' / ម៉ោង', daily: ' / ថ្ងៃ' })[item.salary_period] || '';
-  const min = Number(item.salary_min), max = Number(item.salary_max);
-  if (item.price_label === 'ចរចា' || item.salary_period === 'negotiable' || (!min && !max)) return 'ចរចាប្រាក់ខែ';
-  if (min && max && min !== max) return '$' + min.toLocaleString('en') + ' - $' + max.toLocaleString('en') + period;
-  return '$' + (max || min).toLocaleString('en') + period;
-}
-let homeJobsRequestId = 0;
 let homePropertiesRequestId = 0;
 let homeHighlightsRequestId = 0;
 
@@ -14903,25 +14016,6 @@ function homeSetHtml(el, html) {
   });
   el.replaceChildren(tpl.content);
 }
-async function loadHomeJobs() {
-  const requestId = ++homeJobsRequestId;
-  const list = $('homeJobsList');
-  if (!list) return;
-  if (!list.children.length) list.innerHTML = Array.from({ length: 4 }, () => '<div class="home-job-row is-loading"><span class="skeleton home-job-logo"></span><span class="home-job-text"><span class="skeleton" style="width:70%;height:10px"></span><span class="skeleton" style="width:45%;height:8px"></span></span></div>').join('');
-  try {
-    const res = await api('/api/marketplace/listings?type=job&limit=6');
-    if (requestId !== homeJobsRequestId) return;
-    const jobs = (res.data || []).filter(item => item.listing_type === 'job').slice(0, 6);
-    homeSetHtml(list, jobs.length ? jobs.map(job => {
-      return jobStdRowHtml(job, 'data-home-job="' + esc(job.id) + '"');
-    }).join('') : '<div class="home-jobs-empty">' + ic('briefcase', 22) + '<span>មិនទាន់មានការងារថ្មីទេ</span></div>');
-  } catch (error) {
-    if (requestId !== homeJobsRequestId) return;
-    console.warn('Could not load home jobs:', error.message);
-    list.innerHTML = '<div class="home-jobs-empty">' + ic('briefcase', 22) + '<span>មិនទាន់មានការងារថ្មីទេ</span></div>';
-  }
-}
-
 // Home: best sellers and discounted products (small tiles: photo + price).
 // Rows marked [data-drag-scroll] scroll sideways by dragging with the mouse (touch swipes natively).
 function enableDragScroll(root) {
@@ -15123,130 +14217,6 @@ function initIcons() {
   document.querySelectorAll('.close-btn').forEach((b) => { b.innerHTML = ic('x', 16); });
 }
 
-function jobsSalaryValue(job) {
-  const min = Number(job.salary_min);
-  const max = Number(job.salary_max);
-  if (Number.isFinite(min) && job.salary_min !== null && job.salary_min !== '') return min;
-  if (Number.isFinite(max) && job.salary_max !== null && job.salary_max !== '') return max;
-  return null;
-}
-
-function renderJobs() {
-  const root = $('jobsList');
-  if (!root) return;
-  const query = $('jobsSearchInput')?.value?.trim() || '';
-  const category = state.activeJobCategory || 'all';
-  const subcategory = state.activeJobSubcategory || 'all';
-  const sort = state.jobsSort || 'newest';
-  let jobs = (state.jobs || []).filter(job => subcategory === 'all' || String(job.subcategory || '') === subcategory);
-  if (sort === 'salary_asc' || sort === 'salary_desc') {
-    jobs.sort((a,b) => {
-      const av = jobsSalaryValue(a), bv = jobsSalaryValue(b);
-      if (av === null && bv === null) return 0;
-      if (av === null) return 1;
-      if (bv === null) return -1;
-      return sort === 'salary_asc' ? av - bv : bv - av;
-    });
-  } else {
-    jobs.sort((a,b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime());
-  }
-  const heading = document.querySelector('.jobs-results-heading b');
-  if (heading) {
-    const active = $('jobsCategoryList')?.querySelector('[data-job-category].is-active');
-    heading.textContent = category === 'all' ? 'ការងារទាំងអស់' : (active?.textContent?.trim() || 'ការងារ');
-  }
-  const count = $('jobsResultCount');
-  if (count) count.textContent = jobs.length + ' ការងារ';
-  if (!jobs.length) {
-    root.innerHTML = `<div class="jobs-empty-state"><span aria-hidden="true">▤</span><b>មិនមានការងារត្រូវនឹងលក្ខខណ្ឌទេ</b><p>${query ? 'សូមសាកល្បងពាក្យស្វែងរកផ្សេង។' : 'ការងារថ្មីៗនឹងបង្ហាញនៅទីនេះ នៅពេលមានការប្រកាស។'}</p></div>`;
-    return;
-  }
-  root.innerHTML = jobs.map(job => {
-    const image = job.image_url || job.image_urls?.[0] || '';
-    const salary = job.price_label === 'ចរចា' ? 'ចរចាប្រាក់ខែ' : (job.price_label ? '$' + String(job.price_label).replace(' - ', ' - $') : 'ទាក់ទងសួរប្រាក់ខែ');
-    return `<button type="button" class="jobs-result-card" data-job-open="${esc(job.id)}">
-      <span class="jobs-result-image">${image ? `<img src="${esc(image)}" alt="" loading="lazy">` : ic('briefcase',22)}</span>
-      <span class="jobs-result-content">
-        <span class="jobs-result-poster"><span class="listing-poster-avatar">${job.poster?.avatar_url ? `<img src="${esc(job.poster.avatar_url)}" alt="">` : esc(Array.from(job.poster?.display_name || '7')[0])}</span><b>${esc(job.poster?.display_name || job.company_name || 'អ្នកប្រើប្រាស់')}</b><time>${timeAgoKm(job.created_at)}</time></span>
-        <b>${esc(job.title || 'ការងារ')}</b>
-        <small>${esc(job.company_name || 'និយោជក')} · ${esc(normalizeKhLocation(job.location))}</small>
-        <strong>${esc(salary)}${({hourly:' / ម៉ោង',daily:' / ថ្ងៃ',monthly:' / ខែ'}[job.salary_period] || '')}</strong>
-      </span>
-      <span class="jobs-result-arrow" aria-hidden="true">›</span>
-    </button>`;
-  }).join('');
-}
-
-function scheduleSkeleton(render, delay = 160) {
-  let timer = setTimeout(render, delay);
-  return () => { if (timer) { clearTimeout(timer); timer = null; } };
-}
-
-function renderJobsSkeleton() {
-  const root = $('jobsList');
-  if (!root) return;
-  const bar = (className = '') => `<span class="skeleton jobs-skeleton-block ${className}" aria-hidden="true"></span>`;
-  root.innerHTML = Array.from({ length: 5 }, (_, index) => `
-    <div class="jobs-result-card jobs-skeleton-card" aria-hidden="true">
-      <span class="jobs-result-image jobs-skeleton-image">${bar('jobs-sk-image')}</span>
-      <span class="jobs-result-content jobs-skeleton-content">
-        <span class="jobs-result-poster jobs-skeleton-poster">
-          ${bar('jobs-sk-avatar')}${bar('jobs-sk-poster-name')}${bar('jobs-sk-time')}
-        </span>
-        ${bar('jobs-sk-title ' + (index % 2 ? 'is-short' : ''))}
-        ${bar('jobs-sk-company')}
-        ${bar('jobs-sk-salary')}
-      </span>
-      <span class="jobs-result-arrow" aria-hidden="true">${bar('jobs-sk-arrow')}</span>
-    </div>`).join('');
-}
-
-async function loadJobs() {
-  const requestId = ++state.jobsRequestId;
-  const params = new URLSearchParams({ limit: '50', type: 'job' });
-  const query = $('jobsSearchInput')?.value?.trim() || '';
-  if (query) params.set('q', query);
-  if (state.activeJobCategory && state.activeJobCategory !== 'all') params.set('category', state.activeJobCategory);
-  const root = $('jobsList');
-  if (root) root.setAttribute('aria-busy','true');
-  const cancelSkeleton = root ? scheduleSkeleton(renderJobsSkeleton) : () => {};
-  try {
-    const result = await api('/api/marketplace/listings?' + params.toString());
-    if (requestId !== state.jobsRequestId) return;
-    cancelSkeleton();
-    state.jobs = Array.isArray(result.data) ? result.data : [];
-    renderJobs();
-  } catch (error) {
-    if (requestId !== state.jobsRequestId) return;
-    cancelSkeleton();
-    state.jobs = [];
-    renderJobs();
-    toast('មិនអាចទាញយកការងារបានទេ៖ ' + error.message, 'error');
-  } finally {
-    cancelSkeleton();
-    if (requestId === state.jobsRequestId && root) root.setAttribute('aria-busy','false');
-  }
-}
-
-function renderJobSubcategories() {
-  const root = $('jobsSubcategoryList');
-  if (!root) return;
-  const category = state.activeJobCategory;
-  const subs = category === 'all' ? [] : (LISTING_TAXONOMY.jobs[category]?.subs || []);
-  if (!subs.length) {
-    root.hidden = true;
-    root.innerHTML = '';
-    state.activeJobSubcategory = 'all';
-    return;
-  }
-  root.hidden = false;
-  root.innerHTML = ['all', ...subs].map((value,index) => {
-    const label = index === 0 ? 'ទាំងអស់' : value;
-    const selected = state.activeJobSubcategory === value;
-    return `<button type="button" data-job-subcategory="${esc(value)}" class="${selected ? 'is-active' : ''}">${esc(label)}</button>`;
-  }).join('');
-}
-
 function applySiteTheme(theme, persist = true) {
   const selected = theme === 'colorful' ? 'colorful' : 'dark';
   document.documentElement.dataset.theme = selected;
@@ -15313,57 +14283,6 @@ function bindEvents() {
       }
     });
   }
-
-  // Jobs category, subcategory, keyword and salary sorting filters.
-  const jobsSearch = $('jobsSearchInput');
-  const jobsCategories = $('jobsCategoryList');
-  jobsCategories?.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-job-category]');
-    if (!button) return;
-    state.activeJobCategory = button.dataset.jobCategory || 'all';
-    state.activeJobSubcategory = 'all';
-    jobsCategories.querySelectorAll('[data-job-category]').forEach(item => item.classList.toggle('is-active', item === button));
-    document.querySelectorAll('[data-marketplace-job-category]').forEach(item => {
-      const selected = item.dataset.marketplaceJobCategory === state.activeJobCategory;
-      item.classList.toggle('active', selected);
-    });
-    renderJobSubcategories();
-    void loadJobs();
-  });
-  document.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-marketplace-job-category]');
-    if (!button) return;
-    state.activeJobCategory = button.dataset.marketplaceJobCategory || 'all';
-    state.activeJobSubcategory = 'all';
-    document.querySelectorAll('[data-marketplace-job-category]').forEach(item => {
-      item.classList.toggle('active', item === button);
-    });
-    jobsCategories?.querySelectorAll('[data-job-category]').forEach(item => {
-      item.classList.toggle('is-active', item.dataset.jobCategory === state.activeJobCategory);
-    });
-    renderJobSubcategories();
-    void loadJobs();
-  });
-  $('jobsSubcategoryList')?.addEventListener('click', event => {
-    const button = event.target.closest('[data-job-subcategory]');
-    if (!button) return;
-    state.activeJobSubcategory = button.dataset.jobSubcategory || 'all';
-    $('jobsSubcategoryList').querySelectorAll('[data-job-subcategory]').forEach(item => item.classList.toggle('is-active', item === button));
-    renderJobs();
-  });
-  $('jobsSortSelect')?.addEventListener('change', event => {
-    state.jobsSort = event.target.value || 'newest';
-    renderJobs();
-  });
-  jobsSearch?.addEventListener('input', () => {
-    clearTimeout(window.jobsSearchWait);
-    window.jobsSearchWait = setTimeout(() => void loadJobs(), 300);
-  });
-  $('jobsList')?.addEventListener('click', event => {
-    const card = event.target.closest('[data-job-open]');
-    if (!card) return;
-    void openMarketplaceListing('job', card.dataset.jobOpen, { sourceElement: card });
-  });
 
   // Search & Category Filters
   document.querySelectorAll('[data-property-type]').forEach((button) => {
@@ -15495,16 +14414,10 @@ function bindEvents() {
     else if(document.querySelector('.view.active')?.id==='view-category') leaveCategoryPage();
     else setCategory('all');
   });
-  document.addEventListener('input', (e) => {
-    const salary = e.target.closest?.('[data-jobs-salary]');
-    if (salary && state.jobsPage) { state.jobsPage.salaryMin = salary.value.trim(); clearTimeout(window.jobsSalaryWait); window.jobsSalaryWait = setTimeout(() => renderProducts(), 250); }
-  });
   document.addEventListener('click', (e) => {
   const homeLanding = e.target.closest('[data-home-nav="home"]');
   if (homeLanding) { leaveCategoryPage(); return; }
-  const jobHome = e.target.closest('[data-job-home]');
-  if (jobHome) { void showView('home'); return; }
-  if (e.target.closest('[data-hero-image-edit]')) {
+    if (e.target.closest('[data-hero-image-edit]')) {
     const slot = activeHeroSlot();
     const input = document.createElement('input');
     input.type = 'file'; input.accept = 'image/jpeg,image/png,image/webp';
@@ -15527,31 +14440,13 @@ function bindEvents() {
   if (homeNav) { openCategoryPage(homeNav.dataset.category); return; }
   const homeBack = e.target.closest('[data-category-home]');
   if (homeBack) { leaveCategoryPage(); return; }
-  if (e.target.closest('[data-category-jobs], [data-home-jobs], [data-jobs-crumb]')) { openJobsPage('all'); return; }
-  if (e.target.closest('[data-category-books], [data-home-books]')) { openBooksPage(); return; }
-  const jobsCat = e.target.closest('[data-jobs-category]');
-  if (jobsCat) { openJobsPage(jobsCat.dataset.jobsCategory, { keepFilters: true }); return; }
-  const jobsEmp = e.target.closest('[data-jobs-employment]');
-  if (jobsEmp && state.jobsPage) { state.jobsPage.employment = jobsEmp.dataset.jobsEmployment; renderProducts(); return; }
+    if (e.target.closest('[data-category-books], [data-home-books]')) { openBooksPage(); return; }
   const homeProperty = e.target.closest('[data-home-property]');
   if (homeProperty) { void openMarketplaceListing('real_estate', homeProperty.dataset.homeProperty, { sourceElement: homeProperty }); return; }
   const homeProduct = e.target.closest('[data-home-product]');
   if (homeProduct) { void openProduct(homeProduct.dataset.homeProduct); return; }
   const homeStore = e.target.closest('[data-home-store]');
   if (homeStore) { void openStorefront(homeStore.dataset.homeStore); return; }
-  const locPick = e.target.closest('[data-jobs-loc-pick]');
-  if (locPick && state.jobsPage) {
-    const at = JOB_LOCATION_LEVELS.indexOf(locPick.dataset.jobsLocPick);
-    const value = state.jobsPage[locPick.dataset.jobsLocPick] === locPick.dataset.value ? '' : locPick.dataset.value;
-    JOB_LOCATION_LEVELS.forEach((level, i) => { if (i === at) state.jobsPage[level] = value; else if (i > at) state.jobsPage[level] = ''; });
-    renderProducts(); return;
-  }
-  const locUp = e.target.closest('[data-jobs-loc-up]');
-  if (locUp && state.jobsPage) {
-    const keep = Number(locUp.dataset.jobsLocUp);
-    JOB_LOCATION_LEVELS.forEach((level, i) => { if (i > keep) state.jobsPage[level] = ''; });
-    renderProducts(); return;
-  }
   if (e.target.closest('[data-category-unsorted]')) {
     if (state.activeSubcategory !== 'all') openCategoryPage(state.activeCategory, 'all');
     state.categoryUnsortedOnly = !state.categoryUnsortedOnly; state.activeDetailType = 'all'; renderProducts(); return;
@@ -15704,12 +14599,6 @@ function bindEvents() {
       else { state.activeLocation = locationSelect.value || ''; state.activeLocationDistrict = ''; }
       renderProducts(); return;
     }
-    const jobsLocSelect = event.target.closest('[data-jobs-loc-select]');
-    if (jobsLocSelect && state.jobsPage) {
-      const at = JOB_LOCATION_LEVELS.indexOf(jobsLocSelect.dataset.jobsLocSelect);
-      JOB_LOCATION_LEVELS.forEach((level, i) => { if (i === at) state.jobsPage[level] = jobsLocSelect.value || ''; else if (i > at) state.jobsPage[level] = ''; });
-      renderProducts(); return;
-    }
     const priceRange = event.target.closest('[data-price-range]');
     if (priceRange) {
       const ranges = $('specificationFilters').querySelectorAll('[data-price-range]');
@@ -15782,15 +14671,7 @@ function bindEvents() {
       if (!(activeView === 'category' && state.booksPage)) openBooksPage({ fromHistory: true, preserveScroll: true });
       return;
     }
-    if (routeName === 'category' && routeId === 'jobs') {
-      let jobCat='all'; try { jobCat=routeParts[2]?decodeURIComponent(routeParts[2]):'all'; } catch {}
-      if (activeView === 'category' && state.jobsPage && state.jobsPage.category === (LISTING_TAXONOMY.jobs?.[jobCat] ? jobCat : 'all')) return;
-      // Back from a job to the same jobs list: show it as it was (no reload, no re-render, same scroll).
-      if (activeView === 'product' && state.jobsPage && state.jobsPage.category === (LISTING_TAXONOMY.jobs?.[jobCat] ? jobCat : 'all')) { void showView('category', { fromHistory: true, preserveScroll: true }); return; }
-      openJobsPage(jobCat, { fromHistory: true, preserveScroll: true });
-      return;
-    }
-    if (routeName === 'category') {
+        if (routeName === 'category') {
       let categorySubroute='all'; try { categorySubroute=routeParts[2]?decodeURIComponent(routeParts[2]):'all'; } catch {}
       const resolved=resolveMarketplaceSubcategory(routeId,categorySubroute);
       if(!MARKETPLACE_TAXONOMY[routeId] || !resolved){ renderCategoryNotFound(routeId,categorySubroute); return; }
@@ -15800,7 +14681,7 @@ function bindEvents() {
       if(activeView==='category' && state.activeCategory===routeId && (currentCategorySelection||'all')===resolved.value) return;
       // Back from a product to the same category: show the page as it was (filters, loaded cards, scroll) —
       // reopening it reset the list and re-rendered every card, which blinked.
-      if(activeView==='product' && !state.jobsPage && state.activeCategory===routeId && (currentCategorySelection||'all')===resolved.value && state.lastProductGridHtml){ void showView('category',{fromHistory:true,preserveScroll:true}); return; }
+      if(activeView==='product' && state.activeCategory===routeId && (currentCategorySelection||'all')===resolved.value && state.lastProductGridHtml){ void showView('category',{fromHistory:true,preserveScroll:true}); return; }
       openCategoryPage(routeId, resolved.value, {fromHistory:true,preserveScroll:true});
       return;
     }
@@ -15813,7 +14694,12 @@ function bindEvents() {
       }
       return;
     }
-    if (routeName === 'product' && ['job', 'real_estate'].includes(routeParts[1]) && routeParts[2]) {
+    if (routeName === 'product' && routeParts[1] === 'job') {
+      history.replaceState(null, '', '#home');
+      void showView('home', { fromHistory: true, preserveScroll: true });
+      return;
+    }
+    if (routeName === 'product' && routeParts[1] === 'real_estate' && routeParts[2]) {
       let listingId = '';
       try { listingId = decodeURIComponent(routeParts[2]); } catch {}
       if (activeView === 'product' && String(state.currentProduct?.id || '') === listingId && state.currentProduct?.listing_type === routeParts[1]) return;
@@ -15859,8 +14745,7 @@ function bindEvents() {
     if (kind === 'product') {
       if (isSellerAccount()) renderProductForm();
       else openSellerModal();
-    } else if (kind === 'job') openJobListingForm();
-    else if (kind === 'real_estate') openPropertyListingForm();
+    } else if (kind === 'real_estate') openPropertyListingForm();
     else if (kind === 'book' && isAdmin()) { void loadLibraryBooks().catch(() => {}); void openBookDrawer(null); }
   }));
   $('productCategory').addEventListener('change', () => { renderProductTaxonomy($('productCategory').value); renderProductTagPicker(); });
@@ -15875,7 +14760,6 @@ function bindEvents() {
 
   $('productDetailType').addEventListener('change', () => renderProductSpecFields($('productCategory').value));
   $('productSubcategory').addEventListener('change', () => renderProductTypeOptions($('productCategory').value, ''));
-  $('jobCategory').addEventListener('change', () => { fillTaxonomySelect($('jobCategory'), $('jobSubcategory'), $('jobDetailType'), LISTING_TAXONOMY.jobs); renderListingSpecFields('job', $('jobCategory').value); });
   $('propertyCategory').addEventListener('change', () => { fillTaxonomySelect($('propertyCategory'), $('propertySubcategory'), $('propertyDetailType'), LISTING_TAXONOMY.properties); renderListingSpecFields('property', $('propertyCategory').value); });
   // Rooms only make sense for homes / rooms / condos, not land or shops.
   const syncPropertyRooms = () => {
@@ -15884,7 +14768,6 @@ function bindEvents() {
   };
   $('propertyCategory').addEventListener('change', syncPropertyRooms);
   bindListingImageAlbums();
-  $('jobListingForm').addEventListener('submit', (event) => { event.preventDefault(); void submitNewListing(event.currentTarget, '/api/jobs', 'job'); });
   $('propertyListingForm').addEventListener('submit', (event) => { event.preventDefault(); void submitNewListing(event.currentTarget, '/api/real-estate', 'property'); });
   bindPostingDraftPersistence();
   applySiteTheme(document.documentElement.dataset.theme, false);
@@ -18293,8 +17176,7 @@ const booksPageOn = () => Boolean(state.booksPage) && document.querySelector('.v
 function openBooksPage(options = {}) {
   return openCategoryPage('computer_accessories', 'all', options);
   const cat = options.cat || state.booksPage?.cat || 'all';
-  state.jobsPage = null;
-  state.booksPage = { cat };
+    state.booksPage = { cat };
   state.categoryUnsortedOnly = false; state.activeSpecFilters = {}; state.activeDetailType = 'all'; state.specPriceMin = ''; state.specPriceMax = '';
   state.activeCategory = 'computer_accessories'; state.activeSubcategory = 'all'; state.searchTerm = '';
   const root = $('marketplaceCategoryPage'); const mount = $('categoryViewMount');
@@ -20114,9 +18996,8 @@ async function boot() {
   // The whole top of the home page stays one skeleton (banner, titles, categories, lists) until its
   // data is in, so real and placeholder content never show mixed. Never longer than 10 s.
   const homeReady = () => $('view-home')?.classList.remove('home-loading');
-  void Promise.allSettled([loadHomeJobs(), loadHomeProperties(), loadHomeHighlights()]).then(homeReady);
+  void Promise.allSettled([loadHomeProperties(), loadHomeHighlights()]).then(homeReady);
   setTimeout(homeReady, 10000);
-  $('homeJobsList')?.addEventListener('click', e => { const row = e.target.closest('[data-home-job]'); if (row) void openMarketplaceListing('job', row.dataset.homeJob, { sourceElement: row }); });
   bindEvents();
   startSitePresence();
 
@@ -20243,12 +19124,12 @@ async function boot() {
 
     // Always load the public storefront even if session restoration or profile lookup fails.
     const tasks = isLibraryRoute
-      ? (openBooksPage({ fromHistory: true }), [loadJobs()])
+      ? (openBooksPage({ fromHistory: true }), [])
       : bootRouteParts[0] === 'systems'
-      ? [loadJobs()]
+      ? [loadProducts()]
       : bootRouteParts[0] === 'category'
-        ? (openCategoryPage(initialCategory || '__missing__', initialCategorySubroute, { fromHistory: true, preserveScroll: true, restoreSnapshot: initialRouteSnapshot }), [loadJobs()])
-        : [loadProducts(), loadJobs()];
+        ? (openCategoryPage(initialCategory || '__missing__', initialCategorySubroute, { fromHistory: true, preserveScroll: true, restoreSnapshot: initialRouteSnapshot }), [loadProducts()])
+        : [loadProducts()];
     if (!initialCategory && initialView === 'product' && initialListingType && initialListingId) {
       tasks.push(openMarketplaceListing(initialListingType, initialListingId, { preserveScroll: true, restoreScrollY: initialRouteSnapshot?.scrollY }));
     } else if (!initialCategory && initialView === 'product' && initialProductId) {
