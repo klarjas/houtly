@@ -17304,3 +17304,16 @@ html body #view-category.is-books-page #productGrid.books-grid.is-books .book-ca
       0 8px 15px rgba(20,30,50,.2);
   }
 }
+
+
+/* Houtly official contact section */
+.houtly-contact-card{margin:18px auto 24px;padding:18px;border-radius:14px;background:var(--theme-surface)}
+.houtly-contact-card>h2{margin:0 0 8px;color:var(--theme-heading);font-size:15px;font-weight:700}
+.houtly-contact-intro{margin:0 0 14px;color:var(--theme-muted);font-size:13px}
+.houtly-contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.houtly-contact-item{display:grid;align-content:start;gap:6px;min-width:0}
+.houtly-contact-item>b{color:var(--theme-heading);font-size:12px;font-weight:600}
+.houtly-contact-item>a{width:fit-content;color:var(--theme-accent);font-size:13px;text-decoration:none}
+.houtly-contact-item>p{margin:0;color:var(--theme-text);font-size:12px;line-height:1.7}
+.home-jobs-panel[hidden],.home-hl-property[hidden]{display:none}
+@media(max-width:640px){.houtly-contact-grid{grid-template-columns:1fr;gap:12px}.houtly-contact-card{padding:14px}}
