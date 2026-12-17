@@ -178,7 +178,15 @@
     "Browse new products from local sellers.": "មើលទំនិញថ្មីៗពីអ្នកលក់ក្នុងស្រុក។",
     "HOUTLY PICKS": "ជម្រើសពិសេសពី HOUTLY",
     "Good finds. One marketplace.": "ទំនិញល្អៗ នៅក្នុងផ្សារតែមួយ។",
+    "Accessories for your devices.": "គ្រឿង Accessories សម្រាប់ឧបករណ៍របស់អ្នក។",
     "Shop across categories in one place.": "ទិញទំនិញគ្រប់ប្រភេទនៅកន្លែងតែមួយ។",
+    "Contact Houtly": "ទំនាក់ទំនង Houtly",
+    "Screen protectors and computer skins for all types.": "មានបិតស្គ្រីន និង អ៊ុតស្កុតកុំព្យូទ័រគ្រប់ប្រភេទ",
+    "Call us": "ទូរស័ព្ទមកយើង",
+    "Visit our shop": "មកហាងយើង",
+    "ផ្លូវកម្ពុជាក្រោម (St.128), ផ្ទះលេខ 431Eo, ខាងលិចស្តុប D.N. (ស្តុប iBC) ប្រហែល 250 ម៉ែត្រ ជាប់ BRED BANK, ភ្នំពេញ។": "ផ្លូវកម្ពុជាក្រោម (St.128), ផ្ទះលេខ 431Eo, ខាងលិចស្តុប D.N. (ស្តុប iBC) ប្រហែល 250 ម៉ែត្រ ជាប់ BRED BANK, ភ្នំពេញ។",
+    "Open map": "បើកផែនទី",
+    "Facebook page": "ទំព័រ Facebook",
     "Marketplace highlights": "ចំណុចពិសេសនៃផ្សារ",
     "Featured banners": "បដាពិសេស",
     "Featured promotion placeholder": "រូបភាពជំនួសសម្រាប់ប្រូម៉ូសិន",
@@ -264,7 +272,15 @@
     "Browse new products from local sellers.": "浏览本地卖家的新品。",
     "HOUTLY PICKS": "HOUTLY 精选",
     "Good finds. One marketplace.": "好物汇聚，一站购齐。",
+    "Accessories for your devices.": "为您的设备挑选配件。",
     "Shop across categories in one place.": "一个平台，选购多个品类。",
+    "Contact Houtly": "联系 Houtly",
+    "Screen protectors and computer skins for all types.": "提供各种手机屏幕保护膜和电脑外壳贴膜。",
+    "Call us": "致电我们",
+    "Visit our shop": "到店访问",
+    "ផ្លូវកម្ពុជាក្រោម (St.128), ផ្ទះលេខ 431Eo, ខាងលិចស្តុប D.N. (ស្តុប iBC) ប្រហែល 250 ម៉ែត្រ ជាប់ BRED BANK, ភ្នំពេញ។": "柬埔寨克罗姆大道（128街），431Eo号，位于D.N.（iBC）路口以西约250米，BRED BANK旁，金边。",
+    "Open map": "打开地图",
+    "Facebook page": "Facebook 页面",
     "Marketplace highlights": "市场亮点",
     "Featured banners": "精选横幅",
     "Featured promotion placeholder": "促销占位图",
@@ -350,7 +366,15 @@
     "Browse new products from local sellers.": "Browse new products from local sellers.",
     "HOUTLY PICKS": "HOUTLY PICKS",
     "Good finds. One marketplace.": "Good finds. One marketplace.",
+    "Accessories for your devices.": "Accessories for your devices.",
     "Shop across categories in one place.": "Shop across categories in one place.",
+    "Contact Houtly": "Contact Houtly",
+    "Screen protectors and computer skins for all types.": "Screen protectors and computer skins for all types.",
+    "Call us": "Call us",
+    "Visit our shop": "Visit our shop",
+    "ផ្លូវកម្ពុជាក្រោម (St.128), ផ្ទះលេខ 431Eo, ខាងលិចស្តុប D.N. (ស្តុប iBC) ប្រហែល 250 ម៉ែត្រ ជាប់ BRED BANK, ភ្នំពេញ។": "Cambodia-Krom Blvd (St.128), House 431Eo, about 250 m west of D.N. (iBC) intersection, next to BRED BANK, Phnom Penh.",
+    "Open map": "Open map",
+    "Facebook page": "Facebook page",
     "Marketplace highlights": "Marketplace highlights",
     "Featured banners": "Featured banners",
     "Featured promotion placeholder": "Featured promotion placeholder",
@@ -387,7 +411,8 @@
     }
   };
   const marketplaceKeys = ["ផ្សារទិញលក់កម្ពុជា","ទីតាំងរបស់អ្នក","ប្រទេសកម្ពុជា","អ្នកតាមដាន","នាក់អនឡាញ","គ្រប់ប្រភេទ","ស្វែងរកទំនិញដែលអ្នកចង់បាន...","ស្វែងរក","ប្រកាស","រក្សាទុក","ទំនិញដែលបានរក្សាទុក","ផលិតផលដែលអ្នកចាប់អារម្មណ៍","ការបញ្ជាទិញ","ការជូនដំណឹង","ភ្ញៀវ","មិនទាន់ចូលគណនី","សួស្តី!","សូមស្វាគមន៍មកកាន់ Houtly","គណនីរបស់ខ្ញុំ","គ្រប់គ្រងហាង","ផ្ទាំងគ្រប់គ្រង","ចូល / ប្តូរគណនី","ប្រភេទប្រកាស","ទាំងអស់","ផលិតផល","ការងារ","អចលនទ្រព្យ","ប្រភេទទាំងអស់","ប្រកាសទាំងអស់","ប្រភេទផលិតផល","ទំនិញទាំងអស់","កំពុងផ្ទុកទំនិញ...","រកមិនឃើញទំនិញទេ","សាកល្បងពាក្យស្វែងរក ឬប្រភេទផ្សេងទៀត។"];
-  marketplaceKeys.push("HOUTLY MARKETPLACE","Discover something you’ll love.","Explore trusted shops and great finds.","NEW ARRIVALS","Find your next favorite thing.","Browse new products from local sellers.","HOUTLY PICKS","Good finds. One marketplace.","Shop across categories in one place.");
+  marketplaceKeys.push("HOUTLY MARKETPLACE","Discover something you’ll love.","Explore trusted shops and great finds.","NEW ARRIVALS","Find your next favorite thing.","Browse new products from local sellers.","HOUTLY PICKS","Good finds. One marketplace.","Shop across categories in one place.","Accessories for your devices.");
+  marketplaceKeys.push("Contact Houtly","Screen protectors and computer skins for all types.","Call us","Visit our shop","ផ្លូវកម្ពុជាក្រោម (St.128), ផ្ទះលេខ 431Eo, ខាងលិចស្តុប D.N. (ស្តុប iBC) ប្រហែល 250 ម៉ែត្រ ជាប់ BRED BANK, ភ្នំពេញ។","Open map","Facebook page");
   marketplaceKeys.push("Marketplace highlights","Featured banners","Featured promotion placeholder","New arrivals placeholder","Special offers placeholder","Previous banner","Next banner","Banner 1","Banner 2","Banner 3","Shop new arrivals placeholder","Featured deals placeholder","EXPLORE MORE","New arrivals","Featured finds");
   marketplaceKeys.push("ប្រព័ន្ធសម្រាប់លក់","ផលិតផលឌីជីថល","ជ្រើសរើសប្រព័ន្ធអាជីវកម្មដែលអ្នកត្រូវការ។","ប្រព័ន្ធ POS","ប្រព័ន្ធ Website","ប្រព័ន្ធគ្រប់គ្រងស្តុក","ប្រព័ន្ធភោជនីយដ្ឋាន","ប្រព័ន្ធកក់សេវាកម្ម","ប្រព័ន្ធគិតលុយ និងគ្រប់គ្រងការលក់សម្រាប់ហាង។","បង្កើត Website សម្រាប់អាជីវកម្ម និងហាងរបស់អ្នក។","គ្រប់គ្រងទំនិញ ចំនួនស្តុក និងប្រវត្តិចេញចូល។","គ្រប់គ្រងតុ ការកុម្ម៉ង់ និងការទូទាត់។","គ្រប់គ្រងការកក់ និងកាលវិភាគសេវាកម្ម។","អាចប្រើបាន","កំពុងរៀបចំ","នឹងមានក្នុងពេលឆាប់ៗ","មើលព័ត៌មាន","សាកល្បង Demo");
   marketplaceKeys.push("ស្ថានភាព","ប្រភេទតម្លៃ","ថ្មី","ចាស់","ទើបមកដល់","Free","Pay");

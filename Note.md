@@ -14,6 +14,21 @@
 - Before changing any legacy key, route, asset filename, API identifier, database object, or storage namespace, check whether it is used by existing code/data. Prefer a safe Houtly-facing label while preserving a legacy technical identifier when renaming would break compatibility.
 - When this inherited note refers to Phsar/7inOne screens, filenames, routes, localStorage keys, or historical decisions, treat those references as upstream implementation history—not permission to brand Houtly as Phsar/7inOne. Update the user-facing implementation to Houtly and keep the underlying behavior unless explicitly authorized otherwise.
 
+
+## 0.1 Accessories-only storefront scope and official business information
+
+- Houtly's public Marketplace is an **Accessories-only** storefront. The only public product category is computer_accessories, displayed as **Accessories**. Keep the existing category key for compatibility; do not rename database category identifiers as part of this frontend scope.
+- Public product subcategories include phone and tablet screen protectors, computer skins/wraps, phone accessories, laptop bags, keyboards, mice, chargers, cables/adapters, webcams, headphones/speakers, and other accessories.
+- Do not show or promote clothing/fashion, cars/vehicles, general phones/electronics, computers, property, furniture, jobs, books/Library, or other non-accessory categories on the public storefront. Do not expose the public Books/Library navigation or book purchase flows on Houtly.
+- Preserve existing book-reader source code, book database tables, migrations, and stored data. Do not delete book data, alter the reader experience, or modify backend/database behavior as part of the accessories-only storefront change.
+- Keep seller/public product listings scoped to the Accessories category. Do not physically delete legacy non-accessory listings or user data without a separate explicit authorization and data-impact review.
+- Official business service: **មានបិតស្គ្រីន និង អ៊ុតស្កុតកុំព្យូទ័រគ្រប់ប្រភេទ** (screen protectors and computer skins/wraps of all types).
+- Official telephone numbers: 010 33 33 38 and 099 33 33 38.
+- Official address: ផ្លូវកម្ពុជាក្រោម (St.128), ផ្ទះលេខ 431Eo, ខាងលិចស្តុប D.N. (ស្តុប iBC) ប្រហែល 250 ម៉ែត្រ ជាប់ BRED BANK, ភ្នំពេញ។
+- Official map: https://goo.gl/maps/JA7Sb58dUmDYzYg6A
+- Official Facebook page: https://web.facebook.com/houtlyshop
+- Keep these contact details consistent across the public contact area and future Houtly business information. Do not reuse contact or infrastructure details from Phsar/7inOne.
+
 ## 1. Communication and decision authority
 
 - Communicate with the owner in Khmer (ខ្មែរ), briefly, clearly, and practically.
