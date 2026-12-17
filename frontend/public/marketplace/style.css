@@ -10599,7 +10599,7 @@ html body #view-home #homeJobsList .home-job-row.is-loading{display:flex!importa
 /* Phones / tablets: jobs under the banner as an app-style row of cards you swipe sideways.
    Same order inside each card as on PC: title + salary, summary, place, photo + name. */
 @media (max-width:1023px){
-  html body #view-home .home-hero-side.home-jobs-panel{display:flex!important;height:auto;gap:10px;margin-top:10px;padding:14px 0 14px}
+  html body #view-home .home-hero-side.home-jobs-panel:not([hidden]){display:flex;height:auto;gap:10px;margin-top:10px;padding:14px 0 14px}
   html body #view-home .home-jobs-panel .home-jobs-head{padding:0 14px}
   html body #view-home #homeJobsList{
     display:flex!important;flex-direction:row;gap:10px;column-gap:10px!important;overflow-x:auto;overscroll-behavior-x:contain;
@@ -11022,7 +11022,7 @@ html body :is(#productGrid.job-card-grid,.job-cards) .jcb-place{gap:2px}
 /* ===== Home top (owner): jobs panel tall on the right showing 4 jobs;
    left under the banner: «បញ្ចុះតម្លៃ» (was «លក់ដាច់») + «បន្ទប់ជួល និងអចលនទ្រព្យ» (was «បញ្ចុះតម្លៃ»). ===== */
 @media (min-width:1024px){
-  html body #view-home .home-hero-grid.home-hero-grid{grid-template-columns:minmax(0,1.78fr) minmax(250px,1fr);grid-template-areas:"hero jobs" "hl jobs";align-items:stretch}
+  html body #view-home .home-hero-grid.home-hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "hl";align-items:stretch}
   html body #view-home .home-hero-grid > .home-hero-carousel{grid-area:hero}
   html body #view-home .home-hero-grid > .home-jobs-panel{grid-area:jobs;height:auto;min-height:0}
   html body #view-home .home-hero-grid > .home-highlights{grid-area:hl;align-self:stretch}
@@ -11053,7 +11053,7 @@ html body #view-home .home-hl-property .home-property-list{display:grid;min-widt
 
 /* ===== Home: categories as a drag / swipe strip under the jobs panel (PC), no scrollbar ===== */
 @media (min-width:1024px){
-  html body #view-home .home-hero-grid.home-hero-grid{grid-template-areas:"hero jobs" "hl jobs" "hl cats";grid-template-rows:auto auto 1fr}
+  html body #view-home .home-hero-grid.home-hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "hl" "cats";grid-template-rows:auto auto auto}
   html body #view-home .home-hero-grid > .home-categories-card{grid-area:cats;min-width:0;display:flex;flex-direction:column;justify-content:center}
   html body #view-home .home-hero-grid > .home-categories-card h2{padding:10px 14px 0;font-size:14px}
   html body #view-home .home-hero-grid .home-categories-grid.home-categories-grid{display:flex;gap:2px;padding:6px 8px 8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none}
