@@ -830,3 +830,12 @@ Do not change a similarly named file until the actual route and call chain prove
 - Remove stale paths only after confirming they no longer exist on the target branch; distinguish legacy routes/assets from active routes.
 - Refresh the repository tree and relevant source files from the target branch before changing this map. Do not rely on this snapshot's file counts or cached paths.
 - Keep this index navigational. Detailed implementation rules and owner approvals remain in Sections 1–12 above.
+
+
+## 13.16 Houtly premium accessories storefront presentation
+
+- Public storefront direction: premium, clean, product-focused Accessories E-commerce; it is not a general marketplace, job board or social-posting platform.
+- `frontend/public/marketplace/premium-store.css` is the scoped visual layer for the storefront header, accessories hero, category discovery, product cards, Houtly contact panel and responsive layout. It is loaded after the existing Marketplace styles from `frontend/public/marketplace/index.html`.
+- `frontend/public/marketplace/index.html` retains the existing application entry point and runtime scripts. Its default brand subtitle is now “ហាងលក់ Accessories”; the first hero slide is presented as an Accessories Store message.
+- The change is presentation-only: preserve existing Supabase authentication/API, product data, Telegram media pipeline, cart/order behavior, account/admin routes, Dark/Colorful themes and Khmer/English/Chinese language controls. No database schema, backend, credentials or deployment changes are part of this work.
+- Do not merge until the user explicitly approves after reviewing the PR and checks. Deployment remains the user's responsibility.
