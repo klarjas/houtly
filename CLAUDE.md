@@ -1,4 +1,4 @@
-# 7inOne / Phsar — Claude entry point
+# Houtly — Claude entry point
 
 **Mandatory first step:** Read the complete `Note.md` in the repository root before any repository work, especially before editing. Treat `Note.md` as the single source of truth for project rules and current decisions.
 

@@ -86,10 +86,10 @@ const dashboardCatalog: Record<string, [string, string, string]> = {
     "店铺设置",
     "Shop settings"
   ],
-  "EcomStore Dashboard": [
-    "ផ្ទាំងគ្រប់គ្រង EcomStore",
-    "EcomStore 管理面板",
-    "EcomStore Dashboard"
+  "Houtly Dashboard": [
+    "ផ្ទាំងគ្រប់គ្រង Houtly",
+    "Houtly 管理面板",
+    "Houtly Dashboard"
   ],
   "Processing…": [
     "កំពុងដំណើរការ…",

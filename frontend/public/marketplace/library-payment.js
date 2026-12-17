@@ -111,7 +111,7 @@
   async function reloadPaymentHistory(targetId = 'libraryPaymentHistory') {
     const root = $id(targetId);
     if (!root) return;
-    if (!state.session?.user?.id) { root.textContent = tx('សូមចូលគណនី Phsar ដើម្បីមើលប្រវត្តិបង់ប្រាក់។'); return; }
+    if (!state.session?.user?.id) { root.textContent = tx('សូមចូលគណនី Houtly ដើម្បីមើលប្រវត្តិបង់ប្រាក់។'); return; }
     root.textContent = tx('កំពុងផ្ទុកប្រវត្តិបង់ប្រាក់…');
     try {
       const data = await loadMyAccess(true);
@@ -132,7 +132,7 @@
   }
   function openPaymentHistory() {
     if (!state.session?.user?.id) {
-      toast(tx('សូមចូលគណនី Phsar ដើម្បីមើលប្រវត្តិបង់ប្រាក់។'), 'warning');
+      toast(tx('សូមចូលគណនី Houtly ដើម្បីមើលប្រវត្តិបង់ប្រាក់។'), 'warning');
       return;
     }
     setDrawer($id('libraryPaymentHistoryDrawer'), true);
@@ -181,7 +181,7 @@
   }
   async function submitPayment() {
     const status = $id('libraryPaymentStatus'), file = $id('libraryPaymentReceipt')?.files?.[0];
-    if (!state.session?.user?.id) { status.textContent = tx('សូមចូលគណនី Phsar ជាមុនសិន។'); return; }
+    if (!state.session?.user?.id) { status.textContent = tx('សូមចូលគណនី Houtly ជាមុនសិន។'); return; }
     if (!paymentSettings?.khqr_url) { status.textContent = tx('KHQR មិនទាន់រួចរាល់ទេ។'); return; }
     if (!file) { status.textContent = tx('សូមជ្រើសរើសបង្កាន់ដៃបង់ប្រាក់។'); return; }
     if (file.size > 20 * 1024 * 1024) { status.textContent = tx('ឯកសារមិនអាចលើស 20MB។'); return; }
@@ -405,7 +405,7 @@
   window.loadLibraryPaymentAdminPanel = openPaymentAdmin;
   async function loadSupportChat() {
     if (!state.session?.user?.id) {
-      $id('libraryPaymentChatMessages').textContent = tx('សូមចូលគណនី Phsar ជាមុនសិន។');
+      $id('libraryPaymentChatMessages').textContent = tx('សូមចូលគណនី Houtly ជាមុនសិន។');
       return;
     }
     const root = $id('libraryPaymentChatMessages');
@@ -425,7 +425,7 @@
   }
   async function openSupportChat() {
     if (!state.session?.user?.id) {
-      toast(tx('សូមចូលគណនី Phsar ជាមុនសិន។'), 'warning');
+      toast(tx('សូមចូលគណនី Houtly ជាមុនសិន។'), 'warning');
       return;
     }
     setDrawer($id('libraryPaymentChatDrawer'), true);

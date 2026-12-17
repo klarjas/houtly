@@ -1,4 +1,4 @@
-// 7inOne «Order Bot»: a second Telegram bot, separate from the upload/login bot.
+// Houtly «Order Bot»: a second Telegram bot, separate from the upload/login bot.
 // Buyers follow their orders; sellers get new orders with ✅/❌/🚚 buttons.
 // Env (Render): ORDER_BOT_TOKEN, ORDER_BOT_WEBHOOK_SECRET (32–256 chars [A-Za-z0-9_-]), PUBLIC_APP_URL.
 // Tables: supabase/migrations/20261207120000_order_bot.sql (order_bot_links, order_bot_link_tokens).
@@ -14,9 +14,8 @@ export function registerOrderBotRoutes(app, { supabase, authenticate }) {
   const esc = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const money = value => '$' + Number(value || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
   const shortId = id => '#' + String(id || '').slice(0, 8).toUpperCase();
-  // Website address for the webhook and «បើកក្នុង 7inOne» links: PUBLIC_APP_URL if set, otherwise the
-  // address real visitors use (e.g. https://phsar.onrender.com). RENDER_EXTERNAL_URL can be an old
-  // service name that no longer answers, so it is not used.
+  // Website address for the webhook and «បើកក្នុង Houtly» links comes from PUBLIC_APP_URL or the current request host.
+  // RENDER_EXTERNAL_URL is intentionally not used because it may refer to a retired service.
   let seenBase = '';
   const appUrl = () => clean(process.env.PUBLIC_APP_URL || seenBase || '', 500).replace(/\/$/, '');
   const requestBase = req => req ? `${req.get('x-forwarded-proto') || req.protocol}://${req.get('host')}`.replace(/\/$/, '') : '';
@@ -112,7 +111,7 @@ export function registerOrderBotRoutes(app, { supabase, authenticate }) {
     completed: ['📦', 'បានបញ្ចប់'], cancelled: ['❌', 'បានបោះបង់']
   };
   const sellerButtons = (orderId, status) => {
-    const open = appUrl() ? [[{ text: '📦 បើកក្នុង 7inOne', url: appUrl() + '/marketplace/index.html#seller' }]] : [];
+    const open = appUrl() ? [[{ text: '📦 បើកក្នុង Houtly', url: appUrl() + '/marketplace/index.html#seller' }]] : [];
     if (status === 'pending') return [[{ text: '✅ ទទួលយក', callback_data: 'st:processing:' + orderId }, { text: '❌ បោះបង់', callback_data: 'st:cancelled:' + orderId }], ...open];
     if (status === 'processing') return [[{ text: '🚚 ដឹកជញ្ជូនឥឡូវ', callback_data: 'st:shipped:' + orderId }], ...open];
     if (status === 'shipped') return [[{ text: '📦 បញ្ចប់', callback_data: 'st:completed:' + orderId }], ...open];
@@ -207,7 +206,7 @@ export function registerOrderBotRoutes(app, { supabase, authenticate }) {
   app.delete('/api/me/order-bot', authenticate, async (req, res) => {
     const link = await linkFor(req.user.id);
     await supabase.from('order_bot_links').delete().eq('user_id', req.user.id);
-    if (link && configured()) await send(link.telegram_chat_id, 'បានផ្តាច់ Telegram ពីគណនី 7inOne។ អ្នកនឹងលែងទទួលដំណឹងការបញ្ជាទិញទៀតហើយ។').catch(() => {});
+    if (link && configured()) await send(link.telegram_chat_id, 'បានផ្តាច់ Telegram ពីគណនី Houtly។ អ្នកនឹងលែងទទួលដំណឹងការបញ្ជាទិញទៀតហើយ។').catch(() => {});
     res.json({ data: { linked: null } });
   });
 
@@ -233,7 +232,7 @@ export function registerOrderBotRoutes(app, { supabase, authenticate }) {
     const revenue = rows.filter(r => r.fulfillment_status !== 'cancelled').reduce((sum, r) => sum + Number(r.unit_price || 0) * Number(r.quantity || 0), 0);
     return `📊 <b>ថ្ងៃនេះ</b>\nការបញ្ជាទិញថ្មី ${orders} · ត្រូវរៀបចំ/ដឹក ${toShip}\nតម្លៃសរុប ${money(revenue)}`;
   }
-  const HELP = '🤖 <b>7inOne · តាមដានការបញ្ជាទិញ</b>\n/orders — ការបញ្ជាទិញរបស់ខ្ញុំ\n/today — សង្ខេបថ្ងៃនេះ (អ្នកលក់)\n/help — ជំនួយ';
+  const HELP = '🤖 <b>Houtly · តាមដានការបញ្ជាទិញ</b>\n/orders — ការបញ្ជាទិញរបស់ខ្ញុំ\n/today — សង្ខេបថ្ងៃនេះ (អ្នកលក់)\n/help — ជំនួយ';
 
   app.post('/api/order-bot/webhook', async (req, res) => {
     if (!webhookAllowed(req)) return fail(res, 401, 'Unauthorized webhook');
@@ -274,26 +273,26 @@ export function registerOrderBotRoutes(app, { supabase, authenticate }) {
             ? await supabase.from('order_bot_link_tokens').select('token_hash,user_id,expires_at,consumed_at').eq('token_hash', sha256(raw)).maybeSingle()
             : { data: null };
           if (!row || row.consumed_at || new Date(row.expires_at).getTime() < Date.now()) {
-            await send(chatId, 'តំណភ្ជាប់នេះបានប្រើរួច ឬផុតកំណត់។ សូមចុច «ភ្ជាប់ Telegram» ម្ដងទៀតក្នុង 7inOne › គណនី។');
+            await send(chatId, 'តំណភ្ជាប់នេះបានប្រើរួច ឬផុតកំណត់។ សូមចុច «ភ្ជាប់ Telegram» ម្ដងទៀតក្នុង Houtly › គណនី។');
             return;
           }
           await supabase.from('order_bot_link_tokens').update({ consumed_at: new Date().toISOString() }).eq('token_hash', row.token_hash);
-          // One Telegram ↔ one 7inOne account: drop any older link of this chat.
+          // One Telegram ↔ one Houtly account: drop any older link of this chat.
           await supabase.from('order_bot_links').delete().eq('telegram_chat_id', chatId).neq('user_id', row.user_id);
           const { error } = await supabase.from('order_bot_links').upsert({
             user_id: row.user_id, telegram_chat_id: chatId, telegram_username: clean(message.from?.username, 64) || null, linked_at: new Date().toISOString()
           }, { onConflict: 'user_id' });
           if (error) { console.error('Order bot link save failed:', error.message); await send(chatId, 'មិនអាចភ្ជាប់គណនីបានទេ។ សូមសាកល្បងម្ដងទៀត។'); return; }
           const { data: profile } = await supabase.from('profiles').select('display_name').eq('id', row.user_id).maybeSingle();
-          await send(chatId, `✅ <b>បានភ្ជាប់ជាមួយគណនី 7inOne</b>${profile?.display_name ? ' · ' + esc(profile.display_name) : ''}\nអ្នកនឹងទទួលដំណឹងការបញ្ជាទិញនៅទីនេះ។\n\n${HELP}`);
+          await send(chatId, `✅ <b>បានភ្ជាប់ជាមួយគណនី Houtly</b>${profile?.display_name ? ' · ' + esc(profile.display_name) : ''}\nអ្នកនឹងទទួលដំណឹងការបញ្ជាទិញនៅទីនេះ។\n\n${HELP}`);
           return;
         }
         const link = await linkByChat(chatId);
-        await send(chatId, link ? HELP : 'សូមស្វាគមន៍មកកាន់ 7inOne 👋\nដើម្បីតាមដានការបញ្ជាទិញ សូមចូល 7inOne › គណនី › ចុច «ភ្ជាប់ Telegram»។');
+        await send(chatId, link ? HELP : 'សូមស្វាគមន៍មកកាន់ Houtly 👋\nដើម្បីតាមដានការបញ្ជាទិញ សូមចូល Houtly › គណនី › ចុច «ភ្ជាប់ Telegram»។');
         return;
       }
       const link = await linkByChat(chatId);
-      if (!link) { await send(chatId, 'Telegram នេះមិនទាន់ភ្ជាប់ជាមួយគណនី 7inOne ទេ។ សូមចូល 7inOne › គណនី › «ភ្ជាប់ Telegram»។'); return; }
+      if (!link) { await send(chatId, 'Telegram នេះមិនទាន់ភ្ជាប់ជាមួយគណនី Houtly ទេ។ សូមចូល Houtly › គណនី › «ភ្ជាប់ Telegram»។'); return; }
       if (/^\/orders\b/.test(textValue)) { await send(chatId, await ordersText(link.user_id)); return; }
       if (/^\/today\b/.test(textValue)) { await send(chatId, await todayText(link.user_id)); return; }
       await send(chatId, HELP);

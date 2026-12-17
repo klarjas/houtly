@@ -26,9 +26,9 @@ function assistantBudget(value) {
   return null;
 }
 function assistantFallbackMessage(language, count) {
-  if (language === 'zh') return count ? '我已根据7inOne当前在售商品整理了以下选项。价格和规格以商品页面为准。' : '目前没有找到符合条件的商品。请尝试更换关键词或预算。';
-  if (language === 'en') return count ? 'I found these currently listed products in 7inOne. Please open a product to verify its latest price and specifications.' : 'I could not find a matching product in the current 7inOne catalogue. Try another keyword or budget.';
-  return count ? 'ខ្ញុំបានរកឃើញផលិតផលដែលកំពុងមានក្នុង 7inOne ដូចខាងក្រោម។ សូមចុចលើផលិតផល ដើម្បីមើលតម្លៃ និងលក្ខណៈបច្ចេកទេសលម្អិត។' : 'ខ្ញុំមិនទាន់រកឃើញផលិតផលដែលត្រូវនឹងលក្ខខណ្ឌទេ។ សាកល្បងប្ដូរពាក្យស្វែងរក ឬថវិកា។';
+  if (language === 'zh') return count ? '我已根据Houtly当前在售商品整理了以下选项。价格和规格以商品页面为准。' : '目前没有找到符合条件的商品。请尝试更换关键词或预算。';
+  if (language === 'en') return count ? 'I found these currently listed products in Houtly. Please open a product to verify its latest price and specifications.' : 'I could not find a matching product in the current Houtly catalogue. Try another keyword or budget.';
+  return count ? 'ខ្ញុំបានរកឃើញផលិតផលដែលកំពុងមានក្នុង Houtly ដូចខាងក្រោម។ សូមចុចលើផលិតផល ដើម្បីមើលតម្លៃ និងលក្ខណៈបច្ចេកទេសលម្អិត។' : 'ខ្ញុំមិនទាន់រកឃើញផលិតផលដែលត្រូវនឹងលក្ខខណ្ឌទេ។ សាកល្បងប្ដូរពាក្យស្វែងរក ឬថវិកា។';
 }
 async function loadAssistantKnowledge(supabase) {
   try {
@@ -51,13 +51,13 @@ async function askOpenSourceModel(message, language, products, knowledge = []) {
   }));
   const languageRule = language === 'km' ? 'Answer in Khmer.' : language === 'zh' ? 'Answer in Simplified Chinese.' : language === 'en' ? 'Answer in English.' : 'Detect the language of the customer and answer in that same language.';
   const system = [
-    'You are ANANTA AI, the 7inOne Smart Shopping Assistant for customers.',
+    'You are ANANTA AI, the Houtly Smart Shopping Assistant for customers.',
     languageRule,
     'Use only the supplied product catalogue as factual evidence. Never invent products, prices, specifications, stock, ratings, or shop verification.',
     'Recommend products by matching the customer need first. Prefer verified shops (verified_shop=true) among similarly relevant products, but do not hide a more suitable regular shop.',
     'Explain technical terms simply. If a specification is missing, say it is not listed.',
     'Do not claim a product is available unless stock is greater than zero.',
-    'Use approved 7inOne knowledge notes when relevant; they are guidance, not evidence for product prices or stock.',
+    'Use approved Houtly knowledge notes when relevant; they are guidance, not evidence for product prices or stock.',
     'Keep the answer concise and helpful. Product cards are rendered separately from this answer.'
   ].join(' ');
   const response = await fetch(AI_CHAT_URL, {
@@ -157,13 +157,13 @@ export function registerShoppingAssistant(app, { supabase, clean, fail, ratingsF
       let answer = null;
       const knowledge = await loadAssistantKnowledge(supabase);
       try { answer = await askOpenSourceModel(message, detectedLanguage, products, knowledge); }
-      catch (modelError) { console.warn('7inOne assistant model fallback:', modelError.message); }
+      catch (modelError) { console.warn('Houtly assistant model fallback:', modelError.message); }
       return res.json({
         message: answer || assistantFallbackMessage(detectedLanguage, products.length),
         products, language: detectedLanguage, ai_enabled: Boolean(answer)
       });
     } catch (error) {
-      console.error('7inOne shopping assistant failed:', error.message);
+      console.error('Houtly shopping assistant failed:', error.message);
       return fail(res, 500, 'មិនអាចស្វែងរកផលិតផលបានទេ។ សូមព្យាយាមម្ដងទៀត។');
     }
   });

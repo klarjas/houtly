@@ -15,7 +15,7 @@ export function registerSupportChat(app, deps) {
         method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
           chat_id: String(link.telegram_user_id),
-          text: '7inOne · សារថ្មីពី ' + clean(name, 80) + '\n' + clean(body, 220) +
+          text: 'Houtly · សារថ្មីពី ' + clean(name, 80) + '\n' + clean(body, 220) +
             '\n\nសូមចូល Website → Admin → Live Chat ដើម្បីឆ្លើយតប។'
         })
       })));
@@ -23,7 +23,7 @@ export function registerSupportChat(app, deps) {
   }
 
   function archiveText(messages) {
-    const rows = ['7inOne Support Chat Archive', 'Format: ISO_TIMESTAMP<TAB>ROLE<TAB>MESSAGE', ''];
+    const rows = ['Houtly Support Chat Archive', 'Format: ISO_TIMESTAMP<TAB>ROLE<TAB>MESSAGE', ''];
     for (const m of messages) {
       const body = String(m.body || '').replace(/\\/g, '\\\\').replace(/\r\n|\r|\n/g, '\\n').replace(/\t/g, '\\t');
       rows.push(new Date(m.created_at).toISOString() + '\t' +
@@ -75,11 +75,11 @@ export function registerSupportChat(app, deps) {
         if (!messages.length) continue;
         const compressed = gzipSync(Buffer.from(archiveText(messages), 'utf8'), { level: 9 });
         if (compressed.length > 15 * 1024 * 1024) continue;
-        const fileName = '7inOne-chat-' + conversationId + '-' +
+        const fileName = 'Houtly-chat-' + conversationId + '-' +
           new Date(messages[0].created_at).toISOString().slice(0, 10) + '.txt.gz';
         const form = new FormData();
         form.append('chat_id', telegramStorageChatId());
-        form.append('caption', '7inOne Chat Archive · ' + messages.length + ' messages');
+        form.append('caption', 'Houtly Chat Archive · ' + messages.length + ' messages');
         form.append('document', new Blob([compressed], { type: 'application/gzip' }), fileName);
         const uploaded = await telegram('sendDocument', { method: 'POST', body: form });
         const fileId = uploaded?.document?.file_id, messageId = uploaded?.message_id;
