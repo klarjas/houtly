@@ -1,4 +1,4 @@
-name: EcomStore CI
+name: Houtly CI
 
 on:
   push:
