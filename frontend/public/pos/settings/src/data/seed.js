@@ -1,8 +1,8 @@
 export const LOGO_PRESETS = [
-  { id: "logo-default", label: "Houtly Market", src: "assets/logo/phsar-logo-default.svg" },
-  { id: "logo-coffee", label: "Houtly Café", src: "assets/logo/phsar-logo-coffee.svg" },
-  { id: "logo-mart", label: "Houtly Mart", src: "assets/logo/phsar-logo-mart.svg" },
-  { id: "logo-bakery", label: "Houtly Bakery", src: "assets/logo/phsar-logo-bakery.svg" },
+  { id: "logo-default", label: "Houtly Market", src: "assets/logo/houtly-logo-default.svg" },
+  { id: "logo-coffee", label: "Houtly Café", src: "assets/logo/houtly-logo-coffee.svg" },
+  { id: "logo-mart", label: "Houtly Mart", src: "assets/logo/houtly-logo-mart.svg" },
+  { id: "logo-bakery", label: "Houtly Bakery", src: "assets/logo/houtly-logo-bakery.svg" },
 ];
 
 export const CATEGORY_IMAGE_PRESETS = [
@@ -39,7 +39,7 @@ export function createInitialState() {
     shop: {
       name: "Houtly Fresh & Café",
       tagline: "BKK1 Flagship • Phnom Penh",
-      logo: "assets/logo/phsar-logo-default.svg",
+      logo: "assets/logo/houtly-logo-default.svg",
       currency: "USD / KHR",
     },
     displayStyle: "image-custom",
