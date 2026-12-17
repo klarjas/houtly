@@ -2636,6 +2636,10 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
 // MARKETPLACE_TAXONOMY using its English labels and this Chinese table.
 const MARKETPLACE_DYNAMIC_MESSAGES = Object.create(null);
 const MARKETPLACE_ZH_BY_EN = {
+  'Accessories':'配件',
+  'Phone & Tablet Screen Protectors':'手机和平板保护膜',
+  'Computer Skins & Wraps':'电脑外壳贴膜',
+  'Phone Accessories':'手机配件',
   'Computers':'电脑','Computer Accessories':'电脑配件','Phones & Electronics':'手机与电子产品','Systems for Sale':'销售系统','POS System':'POS 系统','Cafe POS':'咖啡店 POS','Mart POS':'超市 POS','Club POS':'俱乐部 POS','Website System':'网站系统','Stock Management System':'库存管理系统','Restaurant System':'餐饮管理系统','Booking System':'预约系统','Vehicles':'汽车与摩托车','Property':'房地产','Fashion':'服装','Furniture':'家具',
   'Laptops':'笔记本电脑','Desktop PCs':'台式电脑','All-in-One PCs':'一体机','Monitors':'显示器','Computer Hardware':'电脑硬件',
   'Laptop Bags':'电脑包','Keyboards':'键盘','Computer Mice':'鼠标','Chargers':'充电器','Cables & Adapters':'线材与转接头','Webcams':'摄像头','Headphones & Speakers':'耳机与音箱','Other Accessories':'其他配件',
@@ -10103,13 +10107,15 @@ const MARKETPLACE_SUBCATEGORY_SLUGS = {
     'other-accessories'
   ]
 };
-MARKETPLACE_TAXONOMY.property.types = {
-  house_sale:'ផ្ទះលក់', house_rent:'ផ្ទះជួល', condo_sale:'ខុនដូលក់',
-  apartment_rent:'អាផាតមិនជួល', land:'ដីលក់', land_rent:'ដីជួល',
-  commercial_sale:'អគារពាណិជ្ជកម្មលក់', commercial_rent:'អគារពាណិជ្ជកម្មជួល',
-  room_rent:'បន្ទប់ជួល', properties_wanted:'ត្រូវការទិញ/ជួល',
-  agent_services:'សេវាភ្នាក់ងារ', others_properties:'អចលនទ្រព្យផ្សេងៗ'
-};
+if (MARKETPLACE_TAXONOMY.property) {
+  MARKETPLACE_TAXONOMY.property.types = {
+    house_sale:'ផ្ទះលក់', house_rent:'ផ្ទះជួល', condo_sale:'ខុនដូលក់',
+    apartment_rent:'អាផាតមិនជួល', land:'ដីលក់', land_rent:'ដីជួល',
+    commercial_sale:'អគារពាណិជ្ជកម្មលក់', commercial_rent:'អគារពាណិជ្ជកម្មជួល',
+    room_rent:'បន្ទប់ជួល', properties_wanted:'ត្រូវការទិញ/ជួល',
+    agent_services:'សេវាភ្នាក់ងារ', others_properties:'អចលនទ្រព្យផ្សេងៗ'
+  };
+}
 function initializeMarketplaceTaxonomy() {
   Object.entries(MARKETPLACE_TAXONOMY).forEach(([id, meta]) => {
     const english = String(meta.title || '').match(/\(([^)]+)\)/)?.[1] || String(meta.title || '');
@@ -10121,7 +10127,7 @@ function initializeMarketplaceTaxonomy() {
       ? Object.entries(meta.types || {}).map(([value, label]) => ({ value, label, slug: value.replace(/_/g, '-') }))
       : (meta.subs || []).map((label, index) => ({ value: label, label, slug: (MARKETPLACE_SUBCATEGORY_SLUGS[id] || [])[index] || ('subcategory-' + (index + 1)) }));
     const categoryEnglishLabels={computers:'Computers',computer_accessories:'Computer Accessories',phones:'Phones & Electronics',systems:'Systems for Sale',vehicles:'Vehicles',property:'Property',fashion:'Fashion',furniture:'Furniture'};
-    const childEnglishLabels={computers:['Laptops','Desktop PCs','All-in-One PCs','Monitors','Computer Hardware'],systems:['POS System','Website System','Stock Management System','Restaurant System','Booking System'],computer_accessories:['Laptop Bags','Keyboards','Computer Mice','Chargers','Cables & Adapters','Webcams','Headphones & Speakers','Other Accessories'],phones:['Smartphones','Tablets & iPad','Computers & Laptops','Computer Hardware','Phone Accessories','Cameras','Audio','Gaming','Network & Internet','Printers & Scanners','Software & Licenses','Other Electronics'],vehicles:['Cars','Motorcycles','Tuk-Tuks','Trucks','Bicycles','Vehicle Parts & Accessories'],property:['Houses for Sale','Houses for Rent','Condos for Sale','Apartments for Rent','Land for Sale','Land for Rent','Commercial Property for Sale','Commercial Property for Rent','Rooms for Rent','Property Wanted','Agent Services','Other Properties'],fashion:['Men’s Clothing','Women’s Clothing','Kids’ Clothing','Shoes','Bags','Watches & Jewelry'],furniture:['Bedroom','Living Room','Kitchen','Office','Home Decor']};
+    const childEnglishLabels={computers:['Laptops','Desktop PCs','All-in-One PCs','Monitors','Computer Hardware'],systems:['POS System','Website System','Stock Management System','Restaurant System','Booking System'],computer_accessories:['Phone & Tablet Screen Protectors','Computer Skins & Wraps','Phone Accessories','Laptop Bags','Keyboards','Computer Mice','Chargers','Cables & Adapters','Webcams','Headphones & Speakers','Other Accessories'],phones:['Smartphones','Tablets & iPad','Computers & Laptops','Computer Hardware','Phone Accessories','Cameras','Audio','Gaming','Network & Internet','Printers & Scanners','Software & Licenses','Other Electronics'],vehicles:['Cars','Motorcycles','Tuk-Tuks','Trucks','Bicycles','Vehicle Parts & Accessories'],property:['Houses for Sale','Houses for Rent','Condos for Sale','Apartments for Rent','Land for Sale','Land for Rent','Commercial Property for Sale','Commercial Property for Rent','Rooms for Rent','Property Wanted','Agent Services','Other Properties'],fashion:['Men’s Clothing','Women’s Clothing','Kids’ Clothing','Shoes','Bags','Watches & Jewelry'],furniture:['Bedroom','Living Room','Kitchen','Office','Home Decor']};
     meta.label_en=categoryEnglishLabels[id] || meta.label_en;
     const icons = {computers:['💻','🖥️','🖥️','🖥️','🧩'],systems:['🖥️','🌐','🧩','🍽️','🤝'],computer_accessories:['🎒','⌨️','🖱️','🔌','🔗','📷','🎧','🧩'],phones:['📱','📲','💻','🧩','📱','📷','🎧','🎮','🌐','🖨️','💿','🔌'],vehicles:['🚗','🏍️','🛺','🚚','🚲','⚙️'],property:['🏠','🏘️','🏢','🏬','🏡','🌳','🏢','🏬','🚪','🔎','🤝','🏠'],fashion:['👔','👗','🧒','👟','👜','⌚'],furniture:['🛏️','🛋️','🍽️','🪑','🖼️']}[id] || [];
     registerTaxonomyTranslations(meta.label_km, categoryEnglishLabels[id] || meta.label_en);
@@ -10894,7 +10900,9 @@ function normalizeListingFormTaxonomy() {
     entry.id=id; entry.slug=id; entry.label_km=(group==='jobs'?jobLabels:propertyLabels)[id] || id; entry.label_en=(group==='jobs'?jobEnglish:propertyEnglish)[id] || id;
     entry.children=(entry.subs || []).map((label,index)=>({id:id+'-subcategory-'+(index+1),slug:id+'-subcategory-'+(index+1),value:label,label_km:label,label_en:label}));
   }));
-  MARKETPLACE_TAXONOMY.property.types=Object.fromEntries(Object.entries(LISTING_TAXONOMY.properties).map(([id,entry])=>[id,entry.label_km]));
+  if (MARKETPLACE_TAXONOMY.property) {
+    MARKETPLACE_TAXONOMY.property.types=Object.fromEntries(Object.entries(LISTING_TAXONOMY.properties).map(([id,entry])=>[id,entry.label_km]));
+  }
   initializeMarketplaceTaxonomy();
   const populate=(id,registry,placeholder)=>{const select=$(id);if(select)select.innerHTML='<option value="">'+placeholder+'</option>'+Object.entries(registry).map(([key,entry])=>'<option value="'+esc(key)+'">'+esc(entry.label_km || key)+'</option>').join('');};
   populate('jobCategory',LISTING_TAXONOMY.jobs,'ជ្រើសរើសប្រភេទ');
