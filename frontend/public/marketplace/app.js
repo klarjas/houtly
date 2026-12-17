@@ -5059,11 +5059,11 @@ function renderMarketplaceSubcategoryFilters() {
   }
   const populated = options.map(item => ({
     ...item,
-    count: state.products.filter(product => product.listing_type === 'product' && product.category === state.activeCategory && inferMarketplaceSubcategory(product) === item.value).length +
+    count: state.products.filter(product => product.listing_type === 'product' && product.category === state.activeCategory && inferMarketplaceSubcategory(product) === item.value).length
   })).filter(item => item.count > 0);
   root.hidden = false;
   root.innerHTML = '<span class="marketplace-subcategory-label">ផ្នែករង</span>' +
-    [{value:'all',label:'ទាំងអស់',count:state.products.filter(product => product.listing_type === 'product' && product.category === state.activeCategory).length + (state.activeCategory === 'systems' ? 1 : 0)}, ...populated].map(item =>
+    [{value:'all',label:'ទាំងអស់',count:state.products.filter(product => product.listing_type === 'product' && product.category === state.activeCategory).length}, ...populated].map(item =>
       '<button type="button" class="store-filter-link' + (state.activeSubcategory === item.value ? ' active' : '') + '" data-marketplace-subcategory="' + esc(item.value) + '">' + esc(item.label) + ' <span class="category-subcategory-count">' + Number(item.count || 0).toLocaleString('km-KH') + '</span></button>'
     ).join('');
 }
@@ -5077,8 +5077,7 @@ function renderCategoryActiveFilters(resultCount) {
   if (description && inCategory) {
     const base = description.dataset.base || '';
     // Header shows the size of the whole category; the toolbar shows the filtered result count.
-    const categoryTotal = state.products.filter(item => item.category === state.activeCategory || (state.activeCategory === 'property' && item.listing_type === 'real_estate')).length +
-      (state.activeCategory === 'systems' ? 1 : 0);
+    const categoryTotal = state.products.filter(item => item.category === state.activeCategory || (state.activeCategory === 'property' && item.listing_type === 'real_estate')).length;
     const countText = categoryTotal.toLocaleString('km-KH') + (state.activeCategory === 'property' ? ' ប្រកាស' : ' ផលិតផល');
     description.textContent = base ? base + ' · ' + countText : countText;
   }
