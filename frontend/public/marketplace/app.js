@@ -3122,8 +3122,8 @@ function marketplaceUiTextForLocale(value, locale) {
 function installMarketplaceDynamicTranslations() {
   const run = () => {
     applyMarketplaceDynamicTranslations(document.body);
-    if (window.__7inoneLocaleObserver) window.__7inoneLocaleObserver.disconnect();
-    window.__7inoneLocaleObserver = new MutationObserver(records => {
+    if (window.__houtlyLocaleObserver) window.__houtlyLocaleObserver.disconnect();
+    window.__houtlyLocaleObserver = new MutationObserver(records => {
       records.forEach(record => {
         record.addedNodes.forEach(node => {
           if (node.nodeType === Node.ELEMENT_NODE) applyMarketplaceDynamicTranslations(node);
@@ -3138,23 +3138,23 @@ function installMarketplaceDynamicTranslations() {
         });
       });
     });
-    window.__7inoneLocaleObserver.observe(document.body, { childList: true, subtree: true });
+    window.__houtlyLocaleObserver.observe(document.body, { childList: true, subtree: true });
     // aria-label/title/placeholder set after render (e.g. Save toggles) and text
     // rewritten in place must be translated too.
-    if (window.__7inoneLocaleAttrObserver) window.__7inoneLocaleAttrObserver.disconnect();
-    window.__7inoneLocaleAttrObserver = new MutationObserver(records => {
+    if (window.__houtlyLocaleAttrObserver) window.__houtlyLocaleAttrObserver.disconnect();
+    window.__houtlyLocaleAttrObserver = new MutationObserver(records => {
       const seen = new Set();
       records.forEach(record => {
         const el = record.type === 'characterData' ? record.target.parentElement : record.target;
         if (el && !seen.has(el)) { seen.add(el); applyMarketplaceDynamicTranslations(el); }
       });
     });
-    window.__7inoneLocaleAttrObserver.observe(document.body, { subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'title', 'placeholder'] });
+    window.__houtlyLocaleAttrObserver.observe(document.body, { subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'title', 'placeholder'] });
   };
   if (document.body) run();
   else document.addEventListener('DOMContentLoaded', run, { once: true });
 }
-window.addEventListener('7inone:locale-change', () => {
+window.addEventListener('houtly:locale-change', () => {
   applyMarketplaceDynamicTranslations(document.body);
   const languageSelect = $('siteLanguageSelect');
   if (languageSelect && window.SiteI18n) languageSelect.value = window.SiteI18n.locale;
@@ -3485,7 +3485,7 @@ async function openShopSettings() {
   document.querySelector('[data-seller-tab="shop"]')?.click();
 }
 const isVerifiedSeller = () => state.me?.vendor?.status === 'approved';
-const isInternalAuthEmail = (email) => /@auth\.7inone\.invalid$/i.test(String(email || '').trim());
+const isInternalAuthEmail = (email) => /@auth\.houtly\.invalid$/i.test(String(email || '').trim());
 const profileName = () => state.me?.profile?.display_name || state.session?.user?.user_metadata?.display_name || (isInternalAuthEmail(state.session?.user?.email) ? '' : state.session?.user?.email?.split('@')[0]) || 'គណនីអ្នកប្រើប្រាស់';
 
 function requireLogin() {
@@ -3617,7 +3617,7 @@ function restoreCategoryLayoutToHome() {
   state.activeSubcategory = 'all';
 }
 
-const ROUTE_STATE_SNAPSHOT_KEY = 'ecomstore.routeStateSnapshot';
+const ROUTE_STATE_SNAPSHOT_KEY = 'houtly.routeStateSnapshot';
 function readRouteStateSnapshot(routeHash = window.location.hash) {
   try {
     const navigation = performance.getEntriesByType?.('navigation')?.[0];
@@ -3795,10 +3795,10 @@ function showView(name, options = {}) {
       : name;
 
   try {
-    sessionStorage.setItem('ecomstore.activeView', name);
-    if (name === 'product' && state.currentProduct?.id) sessionStorage.setItem('ecomstore.currentProductId', String(state.currentProduct.id));
-    if (name === 'store' && state.currentStoreId) sessionStorage.setItem('ecomstore.currentStoreId', String(state.currentStoreId));
-    if (name === 'category' && state.activeCategory) sessionStorage.setItem('ecomstore.currentCategory', String(state.activeCategory));
+    sessionStorage.setItem('houtly.activeView', name);
+    if (name === 'product' && state.currentProduct?.id) sessionStorage.setItem('houtly.currentProductId', String(state.currentProduct.id));
+    if (name === 'store' && state.currentStoreId) sessionStorage.setItem('houtly.currentStoreId', String(state.currentStoreId));
+    if (name === 'category' && state.activeCategory) sessionStorage.setItem('houtly.currentCategory', String(state.activeCategory));
   } catch {}
 
   if (!options.fromHistory && window.location.hash !== '#' + routeHash) {
@@ -3983,7 +3983,7 @@ function applySiteBranding(data = {}) {
   if ($('footerSiteSubtitle')) $('footerSiteSubtitle').textContent = subtitle;
 
   // Remember the brand so the next visit paints it at once (see index.html).
-  try { localStorage.setItem('7inone:brand', JSON.stringify({ title, subtitle, logo: b.siteLogoUrl || '', favicon: b.faviconUrl || '', splashScreenUrl: b.splashScreenUrl || '', splashTitle: b.splashTitle || '', splashSubtitle: b.splashSubtitle || '', splashBackgroundColor: b.splashBackgroundColor && b.splashBackgroundColor.toLowerCase() !== '#171a21' ? b.splashBackgroundColor : '', splashTextColor: b.splashTextColor && b.splashTextColor.toLowerCase() !== '#ffffff' ? b.splashTextColor : '' })); } catch {}
+  try { localStorage.setItem('houtly:brand', JSON.stringify({ title, subtitle, logo: b.siteLogoUrl || '', favicon: b.faviconUrl || '', splashScreenUrl: b.splashScreenUrl || '', splashTitle: b.splashTitle || '', splashSubtitle: b.splashSubtitle || '', splashBackgroundColor: b.splashBackgroundColor && b.splashBackgroundColor.toLowerCase() !== '#171a21' ? b.splashBackgroundColor : '', splashTextColor: b.splashTextColor && b.splashTextColor.toLowerCase() !== '#ffffff' ? b.splashTextColor : '' })); } catch {}
   const mark = $('siteLogoMark');
   const shown = mark?.querySelector('img');
   if (mark && b.siteLogoUrl && shown && shown.src === new URL(b.siteLogoUrl, location.href).href) {
@@ -4032,10 +4032,10 @@ async function renderAppSplashScreen() {
     if (typeof image.decode === 'function') image.decode().then(finish, finish);
     window.setTimeout(finish, 3500);
   });
-  const renderVersion = (window.__7inoneSplashRenderVersion || 0) + 1;
-  window.__7inoneSplashRenderVersion = renderVersion;
+  const renderVersion = (window.__houtlySplashRenderVersion || 0) + 1;
+  window.__houtlySplashRenderVersion = renderVersion;
   await Promise.all([preloadImage(splashUrl), preloadImage(logoUrl)]);
-  if (renderVersion !== window.__7inoneSplashRenderVersion) return;
+  if (renderVersion !== window.__houtlySplashRenderVersion) return;
 
   const themeStyles = getComputedStyle(document.documentElement);
   const themePage = themeStyles.getPropertyValue('--theme-page').trim() || '#F5F8FF';
@@ -4961,8 +4961,8 @@ document.addEventListener('click', event => {
   event.stopPropagation();
   if (!isAdmin()) { toast(marketplaceUiText('សម្រាប់ Admin ប៉ុណ្ណោះ។'), 'error'); return; }
   const product = state.products.find(item => String(item.id) === String(editButton.dataset.id)) ||
-    (editButton.dataset.id === '__phsar_pos_demo__khmerpos-v1' ? {
-      id: '__phsar_pos_demo__khmerpos-v1',
+    (editButton.dataset.id === '__houtly_pos_demo__khmerpos-v1' ? {
+      id: '__houtly_pos_demo__khmerpos-v1',
       demoProduct: true,
       demoStyle: 'khmerpos',
       title: khmerPosDemoCardSettings?.title || 'KhmerPOS Demo v1.0',
@@ -5288,7 +5288,7 @@ function renderProducts() {
       (state.activeSubcategory === 'all' || state.activeSubcategory === 'ប្រព័ន្ធ POS') &&
       !hasActiveProductFilters && posDemoMatchesSearch) {
     list.push({
-      id: '__phsar_pos_demo__khmerpos-v1',
+      id: '__houtly_pos_demo__khmerpos-v1',
       listing_type: 'product',
       demoProduct: true,
       demoIndustry: 'khmerpos',
@@ -5593,7 +5593,7 @@ async function loadProducts(options = {}) {
     state.productsCacheByKey ||= new Map();
     state.productsCacheByKey.set(cacheKey, { savedAt: Date.now(), data: loadedListings, hasMore: state.listingsHasMore, nextOffset: state.listingsNextOffset });
     if (state.productsCacheByKey.size > 12) state.productsCacheByKey.delete(state.productsCacheByKey.keys().next().value);
-    try { sessionStorage.removeItem('7inone.marketplace.products.v1'); } catch {}
+    try { sessionStorage.removeItem('houtly.marketplace.products.v1'); } catch {}
 
     if (typeof state.productsEmptyHomeOriginal === 'string') {
       emptyHome.innerHTML = state.productsEmptyHomeOriginal;
@@ -5680,7 +5680,7 @@ function syncHomeHeroImagesFromProducts() {
 
 // Show the last banner images immediately on refresh instead of flashing the
 // placeholder artwork and then swapping to the real banner a moment later.
-const HERO_CACHE_KEY = '7inone.hero.images.v1';
+const HERO_CACHE_KEY = 'houtly.hero.images.v1';
 (function restoreCachedHeroImages() {
   try {
     const urls = JSON.parse(localStorage.getItem(HERO_CACHE_KEY) || '[]');
@@ -6794,14 +6794,14 @@ async function showDetailPageShell(context) {
 function persistDetailPageRoute(context) {
   if (!context) return;
   try {
-    sessionStorage.setItem('ecomstore.activeView', 'product');
-    sessionStorage.setItem('ecomstore.currentProductId', context.listingId);
+    sessionStorage.setItem('houtly.activeView', 'product');
+    sessionStorage.setItem('houtly.currentProductId', context.listingId);
     if (context.type !== 'product') {
-      sessionStorage.setItem('ecomstore.currentListingType', context.type);
-      sessionStorage.setItem('ecomstore.currentListingId', context.listingId);
+      sessionStorage.setItem('houtly.currentListingType', context.type);
+      sessionStorage.setItem('houtly.currentListingId', context.listingId);
     } else {
-      sessionStorage.removeItem('ecomstore.currentListingType');
-      sessionStorage.removeItem('ecomstore.currentListingId');
+      sessionStorage.removeItem('houtly.currentListingType');
+      sessionStorage.removeItem('houtly.currentListingId');
     }
   } catch {}
 }
@@ -7779,7 +7779,7 @@ function initProductImageSaveContextMenu() {
       if (pendingUrl) {
         const link = document.createElement('a');
         link.href = pendingUrl;
-        link.download = 'phsar-image.webp';
+        link.download = 'houtly-image.webp';
         link.hidden = true;
         document.body.append(link);
         link.click();
@@ -8388,8 +8388,8 @@ async function openStorefront(vendorId, options = {}) {
     currentStoreBrand: 'all', currentStoreKind: 'product', currentStoreListings: [], currentStoreListingCat: 'all', currentStoreMoreOpen: false
   });
   try {
-    sessionStorage.setItem('ecomstore.currentStoreId', storeId);
-    sessionStorage.setItem('ecomstore.activeView', 'store');
+    sessionStorage.setItem('houtly.currentStoreId', storeId);
+    sessionStorage.setItem('houtly.activeView', 'store');
     await showView('store', { preserveScroll: Boolean(options.preserveScroll) });
     if (!isCurrent()) return false;
     void loadStoreFollow(storeId);
@@ -10228,7 +10228,7 @@ function enhanceSearchCategoryPicker() {
       }
     });
     select.addEventListener('change', syncSearchCategoryPicker);
-    window.addEventListener('7inone:locale-change', enhanceSearchCategoryPicker);
+    window.addEventListener('houtly:locale-change', enhanceSearchCategoryPicker);
   }
 
   const menu = picker.querySelector('.search-category-menu');
@@ -11208,7 +11208,7 @@ function postingDraftEntityId(kind, form) {
 }
 function postingDraftStorageKey(kind, form, entityIdOverride = null) {
   const entityId = entityIdOverride == null ? postingDraftEntityId(kind, form) : String(entityIdOverride || 'new');
-  return '7inone:posting-draft:v1:' + encodeURIComponent(postingDraftOwnerId()) + ':' +
+  return 'houtly:posting-draft:v1:' + encodeURIComponent(postingDraftOwnerId()) + ':' +
     kind + ':' + encodeURIComponent(entityId);
 }
 function postingDraftFieldEntries(form) {
@@ -13307,8 +13307,8 @@ function renderSellerChatMessages(messages, forceScroll = false) {
 
 // Skeletons use the same row/bubble classes as the real chat, and as many rows / the same bubble
 // sides and kinds as the person had last time (kept on this device), so loading looks like the real list.
-const CHAT_SK_COUNT_KEY = 'phsar.chatInboxCount';
-const CHAT_SK_SHAPE_KEY = 'phsar.chatSkShape:';
+const CHAT_SK_COUNT_KEY = 'houtly.chatInboxCount';
+const CHAT_SK_SHAPE_KEY = 'houtly.chatSkShape:';
 function chatInboxSkeleton() {
   let count = 3;
   try { const saved = Number(localStorage.getItem(CHAT_SK_COUNT_KEY)); if (saved > 0) count = Math.min(8, saved); } catch {}
@@ -13824,7 +13824,7 @@ function syncSellerChatComposer() {
    option. The server re-checks every price and stock level at checkout
    (POST /api/orders already takes several items).
    -------------------------------------------------------------------------- */
-const CART_KEY = '7inone.cart.v1';
+const CART_KEY = 'houtly.cart.v1';
 // The cart belongs to the signed-in account (kept per account on this device):
 // signed out → empty cart; signing in again brings that account's cart back.
 function cartStorageKey() {
@@ -13912,7 +13912,7 @@ function renderCart() {
 // ===== «បានមើលថ្មីៗ» (recently viewed, per account) =====
 function countJobView(id) {
   if (!id) return;
-  const key = '7inone.jobViewed.' + id;
+  const key = 'houtly.jobViewed.' + id;
   try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch {}
   void api('/api/jobs/' + encodeURIComponent(id) + '/view', { method: 'POST', silent: true }).catch(() => {});
 }
@@ -14292,7 +14292,7 @@ window.onHoutlyTelegramLink = identity => { void completeTelegramLink(identity);
 
 // Sign-up: buyer or seller. A seller is sent straight to the open-shop form after the
 // account exists (password, Google or Telegram), so the account becomes a shop account.
-const PENDING_SELLER_SIGNUP_KEY = '7inone.pendingSellerSignup';
+const PENDING_SELLER_SIGNUP_KEY = 'houtly.pendingSellerSignup';
 function setSignupRole(role) {
   state.signupRole = role === 'seller' ? 'seller' : 'buyer';
   document.querySelectorAll('[data-auth-role]').forEach(button => {
@@ -15253,7 +15253,7 @@ function applySiteTheme(theme, persist = true) {
   const themeColor = document.querySelector('meta[name="theme-color"]');
   if (themeColor) themeColor.setAttribute('content', selected === 'colorful' ? '#F5F7FF' : '#1B2838');
   if (persist) {
-    try { localStorage.setItem('7inone.theme', selected); } catch (error) {
+    try { localStorage.setItem('houtly.theme', selected); } catch (error) {
       console.warn('Could not save theme preference:', error.message);
     }
   }
@@ -15287,7 +15287,7 @@ function bindEvents() {
   });
   document.addEventListener('click', (event) => { if (!event.target.closest?.('#siteLanguageControl')) closeLang(); });
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeLang(); });
-  window.addEventListener('7inone:locale-change', syncLangSwitch);
+  window.addEventListener('houtly:locale-change', syncLangSwitch);
   syncLangSwitch();
   if (languageSelect && window.SiteI18n) {
     languageSelect.value = window.SiteI18n.locale;
@@ -15938,7 +15938,7 @@ function bindEvents() {
 
     button.disabled = true;
     try {
-      sessionStorage.setItem('7inone.googleOAuthPending', '1');
+      sessionStorage.setItem('houtly.googleOAuthPending', '1');
       const redirectTo = window.location.origin + window.location.pathname + window.location.search;
       const { error } = await state.supabase.auth.signInWithOAuth({
         provider: 'google',
@@ -15946,7 +15946,7 @@ function bindEvents() {
       });
       if (error) throw error;
     } catch (error) {
-      try { sessionStorage.removeItem('7inone.googleOAuthPending'); } catch {}
+      try { sessionStorage.removeItem('houtly.googleOAuthPending'); } catch {}
       toast(error.message || 'មិនអាចចូលតាម Google បានទេ។', 'error');
       button.disabled = false;
     }
@@ -17079,8 +17079,8 @@ function startSitePresence() {
   const newId = () => { try { return crypto.randomUUID(); } catch { return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2); } };
   // One ID per browser (shared by all its tabs) so a person counts once; each tab has its own tab ID.
   let visitorId = '';
-  try { visitorId = localStorage.getItem('7inone:visitor') || ''; } catch {}
-  if (!/^[A-Za-z0-9-]{16,80}$/.test(visitorId)) { visitorId = newId(); try { localStorage.setItem('7inone:visitor', visitorId); } catch {} }
+  try { visitorId = localStorage.getItem('houtly:visitor') || ''; } catch {}
+  if (!/^[A-Za-z0-9-]{16,80}$/.test(visitorId)) { visitorId = newId(); try { localStorage.setItem('houtly:visitor', visitorId); } catch {} }
   state.sitePresenceVisitorId = visitorId;
   state.sitePresenceTabId = newId();
   void sendSitePresence();
@@ -18170,8 +18170,8 @@ const BOOK_LANG_NAME = { km: 'ខ្មែរ', en: 'English', zh: '中文' };
 const BOOK_COLORS = [['#0f766e', '#115e59'], ['#1e3a8a', '#1d4ed8'], ['#9a3412', '#c2410c'], ['#3730a3', '#4f46e5'], ['#831843', '#be185d'], ['#365314', '#4d7c0f'], ['#7c2d12', '#b45309'], ['#134e4a', '#0e7490'], ['#4c1d95', '#7c3aed'], ['#1f2937', '#4b5563'], ['#7f1d1d', '#b91c1c'], ['#164e63', '#0369a1']];
 const library = { list: [], loaded: false, loading: null, q: '', shops: null, progress: {}, progressUserId: null, progressLoading: null };
 const bookStore = {
-  get(key, fallback) { try { const v = localStorage.getItem('phsar:books:' + key); return v === null ? fallback : JSON.parse(v); } catch { return fallback; } },
-  set(key, value) { try { localStorage.setItem('phsar:books:' + key, JSON.stringify(value)); } catch {} }
+  get(key, fallback) { try { const v = localStorage.getItem('houtly:books:' + key); return v === null ? fallback : JSON.parse(v); } catch { return fallback; } },
+  set(key, value) { try { localStorage.setItem('houtly:books:' + key, JSON.stringify(value)); } catch {} }
 };
 const bookSiteLang = () => { const l = window.SiteI18n?.locale || 'km'; return l === 'zh-CN' ? 'zh' : (l === 'en' ? 'en' : 'km'); };
 // Readers get PDF versions only (older Word versions are listed for Admin, to be replaced).
@@ -18638,7 +18638,7 @@ const bookDocs = new Map();
 function bookOpenDoc(book, ver, fresh) {
   const url = bookPdfUrl(book, ver, fresh);
   if (!bookDocs.has(url)) {
-    const p = loadPdfJs().then(pdfjs => pdfjs.getDocument({ url, disableAutoFetch: true, disableStream: true, rangeChunkSize: 262144, worker: window.phsarPdfWorker || undefined }).promise);
+    const p = loadPdfJs().then(pdfjs => pdfjs.getDocument({ url, disableAutoFetch: true, disableStream: true, rangeChunkSize: 262144, worker: window.houtlyPdfWorker || undefined }).promise);
     p.catch(() => bookDocs.delete(url));
     bookDocs.set(url, p);
     for (const [k, v] of bookDocs) {
@@ -19422,7 +19422,7 @@ function bindBookReader() {
       lastW = window.innerWidth; lastH = window.innerHeight; bookRelayout();
     }, 220);
   });
-  window.addEventListener('7inone:locale-change', () => {
+  window.addEventListener('houtly:locale-change', () => {
     bookStore.set('chosen', {});
     renderBooksGrid();
     const lang = bookSiteLang();
@@ -19445,7 +19445,7 @@ function loadPdfJs() {
         if (!window.pdfjsLib) { reject(new Error('pdf.js')); return; }
         window.pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdfjs/pdf.worker.min.js';
         // start the worker now (its script is the big part), and reuse it for every book
-        try { window.phsarPdfWorker = window.phsarPdfWorker || new window.pdfjsLib.PDFWorker({ name: 'phsar-books' }); } catch {}
+        try { window.houtlyPdfWorker = window.houtlyPdfWorker || new window.pdfjsLib.PDFWorker({ name: 'houtly-books' }); } catch {}
         resolve(window.pdfjsLib);
       };
       s.onerror = () => { pdfjsScript = null; reject(new Error('pdf.js')); };
@@ -19765,7 +19765,7 @@ async function bookReadPdf(lang, file) {
   let doc = null;
   try {
     const pdfjs = await loadPdfJs();
-    doc = await pdfjs.getDocument({ data: await file.arrayBuffer(), worker: window.phsarPdfWorker || undefined }).promise;
+    doc = await pdfjs.getDocument({ data: await file.arrayBuffer(), worker: window.houtlyPdfWorker || undefined }).promise;
     if (doc.numPages > BOOK_MAX_PAGES) { warn('សៀវភៅវែងពេក (អតិបរមា ៥០០០ ទំព័រ)។'); return; }
     const first = await doc.getPage(1), base = first.getViewport({ scale: 1 });
     // contents (PDF outline) → [{ t, p }]
@@ -20127,9 +20127,9 @@ async function boot() {
   void showView(initialView, { optimistic: true, deferLoad: true, preserveScroll: true, fromHistory: true });
   if (bootRouteParts[0] === 'systems') { history.replaceState(null, '', '#category/systems'); openCategoryPage('systems', 'all', { fromHistory: true, preserveScroll: true }); }
   document.documentElement.classList.remove('route-restoring');
-  if (window.__7inoneRouteRestoreSafetyTimer) {
-    window.clearTimeout(window.__7inoneRouteRestoreSafetyTimer);
-    window.__7inoneRouteRestoreSafetyTimer = null;
+  if (window.__houtlyRouteRestoreSafetyTimer) {
+    window.clearTimeout(window.__houtlyRouteRestoreSafetyTimer);
+    window.__houtlyRouteRestoreSafetyTimer = null;
   }
 
   try {
@@ -20182,8 +20182,8 @@ async function boot() {
         }
         const isGoogleOAuthSignIn = event === 'SIGNED_IN' && (() => {
           try {
-            const pending = sessionStorage.getItem('7inone.googleOAuthPending') === '1';
-            if (pending) sessionStorage.removeItem('7inone.googleOAuthPending');
+            const pending = sessionStorage.getItem('houtly.googleOAuthPending') === '1';
+            if (pending) sessionStorage.removeItem('houtly.googleOAuthPending');
             return pending;
           } catch {
             return false;
