@@ -1,8 +1,18 @@
-# 7inOne / Phsar — Canonical Project Notes
+# Houtly — Canonical Project Notes
 
 > **Mandatory:** Before any repository inspection that may lead to a change, and always before editing, read this complete file from the target branch. Do not rely on memory, cached copies, or the old contents of `CLAUDE.md` / `CHATGPT_NOTES.md`. If this file is missing or cannot be read, stop before editing and tell the owner.
 >
 > This is the single source of truth for project rules. Add or update future project guidance here only. Keep `CLAUDE.md` and `CHATGPT_NOTES.md` as short entry-point pointers to this file.
+
+## 0. Houtly identity and independent-project boundary (highest priority)
+
+- This repository is **Houtly**. All user-facing identity must be **Houtly**: website title, metadata, browser title, visible brand labels, logo, favicon, PWA/app name, splash screen, default brand settings, documentation, package/app display names, and new screenshots or marketing assets.
+- Do not display Phsar, 7inOne, or EcomStore as the current product/brand. Those names identify the upstream source project only and may appear in historical migration notes or legacy technical identifiers that cannot safely be renamed without a separate compatibility review.
+- Houtly is an independent website intended for accessories and future commerce. Preserve the imported features unless the owner separately requests product-scope changes; do not assume Houtly is still the Phsar marketplace brand.
+- Keep Houtly fully isolated from the source project: separate GitHub repository, Render service, Supabase project/database, Telegram bot, private Telegram media channel/storage, domains, secrets, and environment variables. Never reuse source-project IDs, tokens, URLs, databases, buckets, or user data.
+- Canonical domain: `houtly.com`. Keep app routes origin-relative and production base URLs configurable. Do not hardcode the old Phsar Render URL or the old 7inOne Render URL anywhere in active Houtly configuration.
+- Before changing any legacy key, route, asset filename, API identifier, database object, or storage namespace, check whether it is used by existing code/data. Prefer a safe Houtly-facing label while preserving a legacy technical identifier when renaming would break compatibility.
+- When this inherited note refers to Phsar/7inOne screens, filenames, routes, localStorage keys, or historical decisions, treat those references as upstream implementation history—not permission to brand Houtly as Phsar/7inOne. Update the user-facing implementation to Houtly and keep the underlying behavior unless explicitly authorized otherwise.
 
 ## 1. Communication and decision authority
 
@@ -11,7 +21,7 @@
 - Be explicit about what is known, uncertain, inspected, changed, tested, committed, pushed, merged, or deployed. Never claim work is complete if it is only proposed, previewed, or partially implemented.
 - The owner's latest explicit instruction takes precedence over older preferences. If instructions conflict and there is no clear latest decision, stop and ask rather than silently choosing. Follow the more restrictive safety rule in the meantime.
 - The owner controls deployment (including Render). Do not deploy on the owner's behalf unless the owner explicitly authorizes that specific deployment.
-- `https://phsar.onrender.com/` is a temporary/current Render address, not a permanent canonical domain. Do not hardcode it throughout the application or assume it will remain unchanged. The owner may change the domain in the future; keep the production base URL centralized/configurable (prefer environment or deployment configuration where appropriate), and update references consistently when the owner supplies the replacement domain. Do not deploy or change the domain without explicit authorization.
+- `https://houtly.com/` is the intended canonical Houtly domain. Keep production URLs configurable and relative wherever possible; never hardcode a temporary hosting URL. Houtly must use its own Render service, Supabase project, Telegram bot, private Telegram storage channel, and all other infrastructure. Never connect Houtly to Phsar/7inOne infrastructure or reuse its credentials, project IDs, bot, storage channel, or production data. The owner handles deployment and DNS; do not deploy or change DNS without explicit authorization.
 
 ## 2. Mandatory work and approval workflow
 
