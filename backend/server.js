@@ -2235,13 +2235,9 @@ app.post('/api/real-estate', authenticate, upload.fields([{name:'images',maxCoun
 // Store hierarchical product taxonomy outside the legacy product record and image workflow.
 app.put('/api/products/:id/listing-details', authenticate, async (req, res) => {
   if (!db(res)) return;
-  const { data: vendor } = await vendorFor(req.user.id);
   const admin = await isAdmin(req.user.id);
+  if (!admin) return fail(res, 403, 'Only Houtly administrators can edit product details.');
   let productQuery = supabase.from('products').select('id,vendor_id').eq('id', req.params.id);
-  if (!admin) {
-    if (!vendor || vendor.status === 'blocked') return fail(res,403,'Active seller account required');
-    productQuery = productQuery.eq('vendor_id',vendor.id);
-  }
   const { data: product, error: productError } = await productQuery.maybeSingle();
   if (productError) return fail(res,500,'Could not verify product ownership');
   if (!product) return fail(res,404,'Product not found');
@@ -3618,7 +3614,7 @@ app.patch('/api/products/:id', authenticate, async (req, res) => {
   const admin = await isAdmin(req.user.id);
   const { data: existing } = await supabase.from('products').select('id,vendor_id,status,price,renewed_at,updated_at,created_at').eq('id', req.params.id).maybeSingle();
   if (!existing) return fail(res, 404, 'Product not found');
-  if (!admin && (!vendor || vendor.status === 'blocked' || vendor.id !== existing.vendor_id)) return fail(res, 403, 'Active store ownership required');
+  if (!admin) return fail(res, 403, 'Only Houtly administrators can manage products.');
   const patch = {};
   const isRenewal=req.body.renew===true;
   if(isRenewal){const renewedAt=Date.parse(existing.renewed_at||existing.updated_at||existing.created_at||'');const age=Number.isFinite(renewedAt)?Date.now()-renewedAt:0;if(existing.status!=='active'||age>PRODUCT_AUTO_DELETE_AGE_MS)return fail(res,410,'This product is no longer eligible for renewal.');patch.renewed_at=new Date().toISOString();patch.status='active';}
@@ -3713,7 +3709,7 @@ app.delete('/api/products/:id', authenticate, async (req, res) => {
   const [{ data: vendor }, admin] = await Promise.all([vendorFor(req.user.id), isAdmin(req.user.id)]);
   const { data: product } = await supabase.from('products').select('id,vendor_id,product_images(id,telegram_message_id),product_gift_images(telegram_message_id)').eq('id', req.params.id).maybeSingle();
   if (!product) return fail(res, 404, 'Product not found');
-  if (!admin && (!vendor || vendor.status === 'blocked' || product.vendor_id !== vendor.id)) return fail(res, 403, 'Active store ownership required');
+  if (!admin) return fail(res, 403, 'Only Houtly administrators can manage products.');
   const { count: soldCount } = await supabase.from('order_items').select('id', { count: 'exact', head: true }).eq('product_id', product.id);
   if ((soldCount || 0) > 0) {
     const { error } = await supabase.from('products').update({ status: 'archived', updated_at: new Date().toISOString() }).eq('id', product.id);
@@ -3729,11 +3725,11 @@ app.delete('/api/products/:id', authenticate, async (req, res) => {
 app.post('/api/products/:id/images', authenticate, upload.array('images', 10), async (req, res) => {
   const admin = await isAdmin(req.user.id);
   const { data: vendor } = await vendorFor(req.user.id);
-  if (!admin && (!vendor || vendor.status === 'blocked')) return fail(res, 403, 'Active vendor account required');
+  if (!admin) return fail(res, 403, 'Only Houtly administrators can manage product images.');
   let productQuery = supabase.from('products').select('id').eq('id', req.params.id);
   // Admins may manage official-store products without owning a separate vendor account.
   // Non-admin sellers remain strictly scoped to their own vendor ID.
-  if (!admin) productQuery = productQuery.eq('vendor_id', vendor.id);
+  if (!admin) return fail(res, 403, 'Only Houtly administrators can manage product images.');
   const { data: product } = await productQuery.maybeSingle();
   if (!product) return fail(res, 404, 'Product not found');
   const files = req.files || [];
@@ -3775,7 +3771,7 @@ app.patch('/api/products/:id/images/order', authenticate, async (req, res) => {
   if (admin) {
     if (vendor) productQuery = productQuery.eq('vendor_id', vendor.id);
     else return fail(res, 404, 'Admin store not found');
-  } else productQuery = productQuery.eq('vendor_id', vendor.id);
+  } else return fail(res, 403, 'Only Houtly administrators can manage product images.');
   const { data: product } = await productQuery.maybeSingle();
   if (!product) return fail(res, 404, 'Product not found');
   const imageIds = Array.isArray(req.body?.image_ids) ? req.body.image_ids.map(id => clean(id, 80)) : [];
