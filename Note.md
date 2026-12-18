@@ -774,3 +774,14 @@ Do not change a similarly named file until the actual route and call chain prove
 - Inventory remains separate and active. Do not remove `backend/inventory.js`, inventory APIs, inventory tables, or Stock Management as part of POS removal.
 - Historical Jobs reports and moderation records remain available to Admin for data review; they are not a public Jobs feature.
 - This decision supersedes earlier POS demo, POS checkout, POS settings, POS Product Studio, and Jobs-card requirements above. This is feature retirement, not database erasure.
+
+
+## 13.18 Owner decision — single-store Houtly E-commerce (2026-12-18)
+
+- Houtly is a **single-store E-commerce website**, not a multi-vendor Marketplace.
+- Public users may register/sign in only as customers. Do not expose seller-role selection, seller registration, create-shop flows, seller dashboards, or seller application/verification UI.
+- Only the official Houtly Admin account may publish, edit, delete, or manage product images. Keep the existing official Houtly vendor record/product ownership compatibility where required by the current schema and APIs; do not let customers create vendor records.
+- Retire public non-commerce posting/listing surfaces such as property, jobs, community posts and stories. Public discovery, saved items and recently viewed should be product-only.
+- Preserve customer authentication, customer profile, Accessories product discovery, cart, checkout, orders, Admin product management, Telegram product media, and the independent Inventory implementation unless the owner separately changes scope.
+- This is a feature-scope retirement, **not permission to erase historical data**. Keep legacy seller/vendor records, old listing rows, reports, Telegram media, tables and migrations unless the owner gives separate explicit authorization after a data-impact review. Do not drop database tables as part of this frontend/backend change.
+- For the approved implementation, see PR #10 (branch refactor/houtly-single-store-ecommerce). No merge or deployment is implied by this decision.
