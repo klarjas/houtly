@@ -224,7 +224,7 @@
 |---|---|---|
 | Marketplace home, search, category, product, cart, checkout, account, seller/admin | frontend/public/marketplace/index.html and app.js | style.css, theme.css, category-page.css, mobile-responsive.css, i18n.js, backend/server.js |
 | Category results / category filters | index.html IDs marketplaceCategoryPage, view-category, categoryViewMount | app.js functions renderCategoryPage, openCategoryPage, leaveCategoryPage, renderProducts, loadProducts; category-page.css |
-| Any Marketplace category page | Same Marketplace Category Page entry points; find the category key/slug and taxonomy data in app.js | Do not create a separate Next.js route unless architecture is intentionally changed and approved |
+| Any Marketplace category page | Clean URL `/category/:category/:subcategory?` is rewritten to the Marketplace SPA; `app.js` parses pathname routes and retains legacy hash-link compatibility | Category content remains in the SPA; do not create separate React pages for each category |
 | Product cards / product detail | app.js functions productCard, renderProducts and product-detail helpers | index.html view mounts, style.css, product APIs in backend/server.js |
 | Marketplace language | i18n.js and app.js translation catalogs | scripts/check-i18n.mjs and scripts/scan-marketplace-translations.mjs |
 | Marketplace theme | theme.css | theme controls in index.html/app.js; layout styles in style.css |
@@ -444,7 +444,7 @@ Decision (2026-12-15, replaces the WEBP-pages decision of the same day): books a
 
 | File | Route / purpose |
 |---|---|
-| page.tsx | / — redirects to /marketplace/index.html |
+| page.tsx + next.config.mjs | / — serves the Marketplace SPA at the clean root URL via a beforeFiles rewrite |
 | layout.tsx | Root HTML/body layout and default metadata |
 | globals.css | Global Next.js styles |
 | dashboard/page.tsx | /dashboard/ — authenticated buyer/vendor/admin dashboard; embeds Product Studio for Admin |
