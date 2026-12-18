@@ -7224,8 +7224,8 @@ function renderProductDetail(options = {}) {
         <div class="k24-seller-actions"><button type="button" class="k24-soft k24-wide" data-product-action="store">មើលហាង</button></div>
       </section>`,
     barHtml: contactOnly
-      ? `${k24Phone ? `<a class="k24-bar-call" href="tel:${esc(k24Phone.replace(/[^\d+]/g, ''))}">${ic('phone', 18)} ហៅ</a>` : ''}<button type="button" class="k24-bar-chat" data-product-action="chat">${ic('chat', 18)} ឆាត</button>`
-      : `<button type="button" class="k24-bar-cart" data-product-action="cart" aria-label="បញ្ចូលកន្ត្រក">${ic('cart', 20)}</button><button type="button" class="k24-bar-call" data-product-action="chat">${ic('chat', 18)} ឆាត</button><button type="button" class="k24-bar-chat" data-product-action="buy">ទិញឥឡូវនេះ</button>`
+      ? `${k24Phone ? `<a class="k24-bar-call" href="tel:${esc(k24Phone.replace(/[^\d+]/g, ''))}">${ic('phone', 18)} ហៅ</a>` : ''}<button type="button" class="k24-bar-chat" hidden data-product-action="chat">${ic('chat', 18)} ឆាត</button>`
+      : `<button type="button" class="k24-bar-cart" data-product-action="cart" aria-label="បញ្ចូលកន្ត្រក">${ic('cart', 20)}</button><button type="button" class="k24-bar-call" hidden data-product-action="chat">${ic('chat', 18)} ឆាត</button><button type="button" class="k24-bar-chat" data-product-action="buy">ទិញឥឡូវនេះ</button>`
   });
   renderProductDetailMarkup($('productDetail'), `
   <div class="product-detail-page${contactOnly ? ' is-contact-only' : ''}">
@@ -7270,7 +7270,7 @@ function renderProductDetail(options = {}) {
             <div class="product-seller-logo">${v.store_logo_url ? `<img src="${esc(v.store_logo_url)}" alt="${esc(v.store_name)}" loading="lazy" decoding="async">` : `<span class="product-seller-logo-fallback">${ic('store', 22)}</span>`}</div>
             <div class="product-seller-identity">
               <b>${esc(v.store_name || 'ហាងអ្នកលក់')}${v.status === 'approved' ? verifiedStoreBadge('') : ''}</b>
-              <div class="product-seller-actions"><button type="button" class="product-chat-primary product-seller-chat" data-product-action="chat" aria-label="ឆាតជាមួយអ្នកលក់">${ic('chat', 18)} ឆាត</button><button type="button" class="product-store-button" data-product-action="store">${ic('store', 15)} មើលហាង</button></div>
+              <div class="product-seller-actions"><button type="button" class="product-chat-primary product-seller-chat" hidden data-product-action="chat" aria-label="ឆាតជាមួយអ្នកលក់">${ic('chat', 18)} ឆាត</button><button type="button" class="product-store-button" data-product-action="store">${ic('store', 15)} មើលហាង</button></div>
             </div>
           </div>
           <div class="product-seller-metrics" aria-label="ស្ថិតិហាង">
@@ -7318,7 +7318,7 @@ function renderProductDetail(options = {}) {
     ${related.length ? `<section class="product-related-section"><h2>ទំនិញស្រដៀងគ្នា</h2><div class="product-related-grid">${related.map(productCard).join('')}</div></section>` : ''}
 
     <div class="product-mobile-actions">
-      <button type="button" data-product-action="chat">${ic('chat', 16)}<span>ឆាត</span></button>
+      <button type="button" hidden data-product-action="chat">${ic('chat', 16)}<span>ឆាត</span></button>
       ${contactOnly ? `<button type="button" ${listingSaveButtonAttrs({...p,listing_type:'product'}).replace('class="', 'class="listing-mobile-save ')}>${ic('heart', 16)}<span>${isItemSaved('product', p.id) ? 'បានរក្សាទុក' : 'រក្សាទុក'}</span></button>` : `<button type="button" class="product-mobile-cart" data-product-action="cart">${ic('cart', 16)}<span>បញ្ចូលកន្ត្រក</span></button><button type="button" ${listingSaveButtonAttrs({...p,listing_type:'product'}).replace('class="', 'class="product-mobile-save ')} aria-label="${isItemSaved('product', p.id) ? 'ដកចេញពីបញ្ជីរក្សាទុក' : 'រក្សាទុក'}" title="${isItemSaved('product', p.id) ? 'បានរក្សាទុក' : 'រក្សាទុក'}">${ic('heart', 18)}</button><button type="button" class="brand-gradient product-mobile-buy" data-product-action="buy">${ic('bag', 16)}<span>ទិញឥឡូវនេះ</span></button>`}
     </div>
   </div>`, options);
@@ -7963,7 +7963,7 @@ function renderStorefront() {
             : avatarFallbackMarkup(data.store_name || 'ហាងអ្នកលក់')}
         </div></div>
         <div class="storefront-identity">
-          <div class="storefront-title-line"><h1>${esc(data.store_name || 'ហាងអ្នកលក់')}</h1>${data.verified ? verifiedStoreBadge(data.id, true) : ''}<span class="storefront-title-actions">${storeFollowButtonHtml(data)}<button type="button" class="storefront-chat-button" data-store-chat aria-label="ឆាតជាមួយហាង" title="ឆាតជាមួយហាង">${ic('chat', 18)}<span class="sr-only">ឆាត</span></button></span></div>
+          <div class="storefront-title-line"><h1>${esc(data.store_name || 'ហាងអ្នកលក់')}</h1>${data.verified ? verifiedStoreBadge(data.id, true) : ''}<span class="storefront-title-actions">${storeFollowButtonHtml(data)}<button hidden disabled type="button" class="storefront-chat-button" data-store-chat aria-label="ឆាតជាមួយហាង" title="ឆាតជាមួយហាង">${ic('chat', 18)}<span class="sr-only">ឆាត</span></button></span></div>
           <p class="storefront-meta"><span>${esc(normalizeKhLocation(data.store_location))}</span>
             <span>${Number(state.currentStoreTotal || 0).toLocaleString('km-KH')} មុខទំនិញ</span>
             ${rating ? `<span>★ ${esc(ratingLabel)} (${reviewCount} ពិនិត្យ)</span>` : ''}
@@ -12590,17 +12590,9 @@ async function setSellerChatArchived(idList, archived) {
 }
 
 async function loadUnifiedSellerChatInbox() {
-  if (!state.session) return;
-  try {
-    const res = await api('/api/seller-chat/inbox');
-    state.chatInbox = res.data || [];
-    state.chatInboxLoaded = true;
-    renderSellerChatInbox();
-    rememberChatInboxCount();
-  } catch (err) {
-    console.warn('Chat inbox load failed:', err.message);
-    if (!state.chatInboxLoaded) { state.chatInboxLoaded = true; renderSellerChatInbox(); }
-  }
+  // Buyer-to-seller messaging is retired on Houtly; Admin support chat remains separate.
+  state.chatInbox = [];
+  state.chatInboxLoaded = true;
 }
 
 // Fetch every conversation with the same person (one thread per person), oldest message first.
