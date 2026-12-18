@@ -170,7 +170,7 @@
       var navigationEntry = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
       if (navigationEntry && navigationEntry.type === 'reload') document.documentElement.classList.add('document-refresh');
       if (navigationEntry && navigationEntry.type === 'reload') window.setTimeout(function () { document.documentElement.classList.add('document-refresh-ready'); }, 12000);
-      var allowed = ['home', 'profile', 'seller', 'admin', 'product', 'store', 'category', 'stock'];
+      var allowed = ['home', 'profile', 'admin', 'product', 'category'];
       var rawHash = String(window.location.hash || '').replace(/^#/, '');
       if (rawHash === 'systems') { rawHash = 'category/systems'; window.history.replaceState(null, '', '#category/systems'); }
       var parts = rawHash.split('/');
@@ -352,10 +352,10 @@
       </div>
 
       <div class="hd-actions ml-auto flex shrink-0 items-center gap-2">
-        <button class="hidden items-center gap-2 brand-gradient px-4 py-2 text-[12px] font-bold text-white sm:flex" id="postAdBtn">
+        <button hidden disabled class="hidden items-center gap-2 brand-gradient px-4 py-2 text-[12px] font-bold text-white sm:flex" id="postAdBtn">
           <span id="postIcon"></span><span data-i18n="ប្រកាស">ប្រកាស</span>
         </button>
-        <button aria-label="ប្រកាស" data-i18n-attr="aria-label:ប្រកាស" class="grid h-10 w-10 place-items-center brand-gradient text-white sm:hidden" id="mobilePostBtn"></button>
+        <button hidden disabled aria-label="ប្រកាស" data-i18n-attr="aria-label:ប្រកាស" class="grid h-10 w-10 place-items-center brand-gradient text-white sm:hidden" id="mobilePostBtn"></button>
         <div class="header-shortcuts">
           <button type="button" data-home-side="saved" aria-label="ទំនិញដែលបានរក្សាទុក" data-i18n-attr="aria-label"><span data-icon="heart" data-icon-size="16"></span><span data-i18n="រក្សាទុក">រក្សាទុក</span><b class="saved-count-badge" data-saved-count hidden></b></button>
           <button type="button" data-home-side="viewed" class="hidden" aria-label="បានមើលថ្មីៗ" data-i18n-attr="aria-label:បានមើលថ្មីៗ"><span data-icon="clock" data-icon-size="16"></span><span data-i18n="បានមើល">បានមើល</span></button>
@@ -415,7 +415,7 @@
               <p class="text-[10px] text-slate-400" id="menuUserStatus" data-i18n="សូមស្វាគមន៍មកកាន់ Houtly">សូមស្វាគមន៍មកកាន់ Houtly</p>
             </div>
             <button class="menu-action" data-action="profile"><span id="menuUserIcon"></span><span data-i18n="គណនីរបស់ខ្ញុំ">គណនីរបស់ខ្ញុំ</span></button>
-            <button class="menu-action" data-action="seller-dashboard"><span id="menuStoreIcon"></span><span data-i18n="គ្រប់គ្រងហាង">គ្រប់គ្រងហាង</span></button>
+            <button hidden class="menu-action" data-action="seller-dashboard"><span id="menuStoreIcon"></span><span data-i18n="គ្រប់គ្រងហាង">គ្រប់គ្រងហាង</span></button>
             <button class="menu-action hidden" data-action="stock" data-menu-stock><span id="menuStockIcon"></span><span data-i18n="គ្រប់គ្រងស្តុក">គ្រប់គ្រងស្តុក</span></button>
             <button class="menu-action" data-action="admin"><span id="menuAdminIcon"></span><span data-i18n="អ្នកគ្រប់គ្រង">អ្នកគ្រប់គ្រង</span></button>
             <span hidden><span id="menuSaveIcon"></span></span>
@@ -653,7 +653,7 @@
               <button type="button" class="acc2-sc" data-profile-tab="addresses"><span data-icon="pin" data-icon-size="26"></span><span>អាសយដ្ឋាន</span></button>
               <button type="button" class="acc2-sc" data-action="open-chat"><span data-icon="chat" data-icon-size="26"></span><span>សារ</span><b class="acc2-badge" id="accChatBadge" hidden></b></button>
             </div>
-            <button type="button" class="acc2-strip" id="profileApplyTop"><span data-icon="store" data-icon-size="20"></span><span class="acc2-strip-text" id="profileApplyLabel">បើកហាងលក់នៅ Houtly</span><span data-icon="chevronRight" data-icon-size="16"></span></button>
+            <button type="button" class="acc2-strip" id="profileApplyTop" hidden><span data-icon="store" data-icon-size="20"></span><span class="acc2-strip-text" id="profileApplyLabel">បើកហាងលក់នៅ Houtly</span><span data-icon="chevronRight" data-icon-size="16"></span></button>
           </section>
 
           <div class="acc2-cols">
@@ -672,8 +672,8 @@
               <div class="acc2-card-head"><h3>សេវាកម្មរបស់ខ្ញុំ</h3></div>
               <div class="acc-tg" id="accOrderBot" hidden></div>
               <div class="acc2-services">
-                <button type="button" class="acc2-sc" data-profile-tab="my-posts" data-no-shop><span data-icon="layers" data-icon-size="24"></span><span>ប្រកាសរបស់ខ្ញុំ</span></button>
-                <button type="button" class="acc2-sc" data-profile-tab="seller" data-no-shop><span data-icon="store" data-icon-size="24"></span><span>ហាងរបស់ខ្ញុំ</span></button>
+                <button hidden type="button" class="acc2-sc" data-profile-tab="my-posts" data-no-shop><span data-icon="layers" data-icon-size="24"></span><span>ប្រកាសរបស់ខ្ញុំ</span></button>
+                <button hidden type="button" class="acc2-sc" data-profile-tab="seller" data-no-shop><span data-icon="store" data-icon-size="24"></span><span>ហាងរបស់ខ្ញុំ</span></button>
                 <button type="button" class="acc2-sc" data-action="seller-dashboard" data-shop-only hidden><span data-icon="store" data-icon-size="24"></span><span>គ្រប់គ្រងហាង</span></button>
                 <button type="button" class="acc2-sc" data-team-stock hidden><span data-icon="archive" data-icon-size="24"></span><span>គ្រប់គ្រងស្តុក</span></button>
                 <button type="button" class="acc2-sc" data-open-profile-modal="telegramSecurityModal"><span data-icon="shield" data-icon-size="24"></span><span>សុវត្ថិភាព</span></button>
@@ -1301,7 +1301,7 @@
       <div class="flex gap-4 text-[11px] font-semibold text-slate-500">
         <button data-view="home">ទំព័រដើម</button>
         <button data-view="profile">គណនី</button>
-        <button data-view="seller">ហាងខ្ញុំ</button>
+        <button hidden data-view="seller">ហាងខ្ញុំ</button>
         <button type="button" data-open-rules>ច្បាប់ការប្រើប្រាស់</button>
       </div>
     </div>
@@ -1318,7 +1318,7 @@
   <button type="button" id="backToTop" class="back-to-top" aria-label="ត្រឡប់ទៅខាងលើ" title="ត្រឡប់ទៅខាងលើ" tabindex="-1">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </button>
-  <button type="button" id="floatingPostBtn" class="floating-post-action" aria-label="ប្រកាស" title="ប្រកាស">
+  <button hidden disabled type="button" id="floatingPostBtn" class="floating-post-action" aria-label="ប្រកាស" title="ប្រកាស">
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
   </button>
 
@@ -1341,7 +1341,7 @@
         <button class="auth-tab" data-auth-mode="register">បង្កើតគណនី</button>
       </div>
 
-      <div class="auth-role-block hidden" id="authRoleWrap">
+      <div class="auth-role-block hidden" id="authRoleWrap" aria-hidden="true">
         <div class="auth-role-picker" role="group" aria-label="ប្រភេទគណនី">
           <button type="button" class="auth-role-option is-active" data-auth-role="buyer" aria-pressed="true"><span data-icon="bag" data-icon-size="16"></span><span>អ្នកទិញ</span></button>
           <button type="button" class="auth-role-option" data-auth-role="seller" aria-pressed="false"><span data-icon="store" data-icon-size="16"></span><span>អ្នកលក់</span></button>
