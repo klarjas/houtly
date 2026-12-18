@@ -3913,9 +3913,9 @@ function syncHeader() {
   $('navRole').textContent = admin ? 'Admin' : seller ? 'Seller' : logged ? 'Buyer' : 'Guest';
   setAvatar($('navAvatar'), accountAvatarUrl(), accountDisplayName());
 
-  $('postAdBtn').classList.toggle('hidden', !logged);
+  $('postAdBtn').classList.toggle('hidden', !logged || !admin);
   document.querySelectorAll('[data-home-side="viewed"]').forEach(button => button.classList.toggle('hidden', !logged));
-  $('mobilePostBtn').classList.toggle('hidden', !logged);
+  $('mobilePostBtn').classList.toggle('hidden', !logged || !admin);
 
   const menu = $('profileMenu');
   // Shop accounts: «គណនីរបស់ខ្ញុំ» is already the shop (with «គ្រប់គ្រងហាង» on the account page), so no second item.
@@ -9152,7 +9152,8 @@ function pickSellerDoc(input) {
   syncSellerDocCount();
 }
 function openSellerModal() {
-  if (!requireLogin()) return;
+  toast('Houtly ជាហាងអនឡាញតែមួយ មិនអនុញ្ញាតឱ្យបង្កើតហាង ឬចុះឈ្មោះអ្នកលក់ទេ។', 'error');
+  return;
   const vendor = state.me?.vendor;
   if (vendor?.status === 'approved') { toast('ហាងរបស់អ្នកបានផ្ទៀងផ្ទាត់រួចហើយ។'); return; }
   if (vendor?.status === 'blocked') { toast('ហាងនេះត្រូវបានបិទដោយអ្នកគ្រប់គ្រង។', 'error'); return; }
@@ -10758,7 +10759,8 @@ async function submitNewListing(form, endpoint, kind) {
 }
 
 async function renderProductForm(product = null) {
-  if (!isAdmin()) { openSellerModal(); return; }
+  if (!requireLogin()) return;
+  if (!isAdmin()) { toast('មានតែអ្នកគ្រប់គ្រង Houtly ប៉ុណ្ណោះដែលអាចបន្ថែម ឬកែប្រែផលិតផលបាន។', 'error'); return; }
   const form = $('productForm'), modal = $('productFormModal');
   const draftKey = postingDraftStorageKey('product', form, product?.id || 'new');
   if (modal.dataset.postingDraftKey === draftKey) { openModal('productFormModal'); return; }
@@ -14733,7 +14735,7 @@ function bindEvents() {
     closeModal('listingTypeModal');
     if (kind === 'product') {
       if (isAdmin()) renderProductForm();
-      else openSellerModal();
+      else toast('មានតែអ្នកគ្រប់គ្រង Houtly ប៉ុណ្ណោះដែលអាចបន្ថែម ឬកែប្រែផលិតផលបាន។', 'error');
     } else if (kind === 'real_estate') openPropertyListingForm();
     else if (kind === 'book' && isAdmin()) { void loadLibraryBooks().catch(() => {}); void openBookDrawer(null); }
   }));
