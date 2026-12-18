@@ -14753,7 +14753,15 @@ function bindEvents() {
 
   $('productDetailType').addEventListener('change', () => renderProductSpecFields($('productCategory').value));
   $('productSubcategory').addEventListener('change', () => renderProductTypeOptions($('productCategory').value, ''));
-  $('propertyCategory')?.addEventListener('change', () => { fillTaxonomySelect($('propertyCategory'), $('propertySubcategory'), $('propertyDetailType'), LISTING_TAXONOMY.properties); renderListingSpecFields('property', $('propertyCategory').value); });
+  const propertyCategory = $('propertyCategory');
+  const propertySubcategory = $('propertySubcategory');
+  const propertyDetailType = $('propertyDetailType');
+  if (propertyCategory && propertySubcategory && propertyDetailType) {
+    propertyCategory.addEventListener('change', () => {
+      fillTaxonomySelect(propertyCategory, propertySubcategory, propertyDetailType, LISTING_TAXONOMY.properties);
+      renderListingSpecFields('property', propertyCategory.value);
+    });
+  }
   // Rooms only make sense for homes / rooms / condos, not land or shops.
   const syncPropertyRooms = () => {
     const noRooms = ['land', 'land_rent', 'commercial_sale', 'commercial_rent', 'agent_services'].includes($('propertyCategory')?.value);
