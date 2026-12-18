@@ -3463,10 +3463,10 @@ async function apiUploadRequest(path, formData, onProgress, allowRefresh = true)
 }
 
 const isAdmin = () => state.me?.isAdmin === true || state.me?.profile?.role === 'admin';
-const isSellerAccount = () => Boolean(state.me?.vendor && state.me.vendor.status !== 'blocked');
+const isSellerAccount = () => false;
 // An account that opened a shop is shown as the shop (name, logo, cover), not as a person.
 // Admins are an admin account, not a shop account (their shop is in «ផ្ទាំងគ្រប់គ្រងហាង»).
-const shopAccount = () => (isSellerAccount() && !isAdmin() && state.me.vendor.store_name ? state.me.vendor : null);
+const shopAccount = () => null;
 const accountDisplayName = () => shopAccount()?.store_name || profileName();
 const accountAvatarUrl = () => { const shop = shopAccount(); return shop ? (shop.store_logo_url || '') : (state.me?.profile?.avatar_url || ''); };
 async function openShopSettings() {
@@ -3738,6 +3738,7 @@ document.addEventListener('click', event => {
   state.scrollSaveTimer = setTimeout(() => { state.scrollSaveTimer = null; saveRouteStateSnapshot(); }, 100);
 }, true);
 function showView(name, options = {}) {
+  if (name === 'seller') name = 'home';
   const previousView = document.querySelector('.view.active')?.id?.replace(/^view-/, '') || '';
   if (name !== 'product') closeProductSheet();
   const leavingCategoryPage = name === 'home' && document.querySelector('.view.active')?.id === 'view-category';
@@ -3771,13 +3772,9 @@ function showView(name, options = {}) {
       if (options.fromHistory) name = 'home';
       else { toast('មុខងារនេះសម្រាប់អ្នកគ្រប់គ្រងប៉ុណ្ណោះ។', 'error'); return Promise.resolve(false); }
     }
-    if (name === 'seller' && !isSellerAccount()) {
+    if (name === 'seller') {
       if (options.fromHistory) name = 'home';
-      else {
-        toast(state.me?.vendor?.status === 'blocked' ? 'ហាងនេះត្រូវបានបិទដោយអ្នកគ្រប់គ្រង។' : 'សូមចុះឈ្មោះបង្កើតហាងជាមុនសិន។', 'warning');
-        if (!state.me?.vendor) openSellerModal();
-        return Promise.resolve(false);
-      }
+      else { toast('Houtly ជាហាងផ្លូវការតែមួយ។ មិនមានគណនីអ្នកលក់ទេ។', 'warning'); return Promise.resolve(false); }
     }
   }
 
@@ -7227,8 +7224,8 @@ function renderProductDetail(options = {}) {
         <div class="k24-seller-actions"><button type="button" class="k24-soft k24-wide" data-product-action="store">មើលហាង</button></div>
       </section>`,
     barHtml: contactOnly
-      ? `${k24Phone ? `<a class="k24-bar-call" href="tel:${esc(k24Phone.replace(/[^\d+]/g, ''))}">${ic('phone', 18)} ហៅ</a>` : ''}<button type="button" class="k24-bar-chat" data-product-action="chat">${ic('chat', 18)} ឆាត</button>`
-      : `<button type="button" class="k24-bar-cart" data-product-action="cart" aria-label="បញ្ចូលកន្ត្រក">${ic('cart', 20)}</button><button type="button" class="k24-bar-call" data-product-action="chat">${ic('chat', 18)} ឆាត</button><button type="button" class="k24-bar-chat" data-product-action="buy">ទិញឥឡូវនេះ</button>`
+      ? `${k24Phone ? `<a class="k24-bar-call" href="tel:${esc(k24Phone.replace(/[^\d+]/g, ''))}">${ic('phone', 18)} ហៅ</a>` : ''}<button type="button" class="k24-bar-chat" hidden data-product-action="chat">${ic('chat', 18)} ឆាត</button>`
+      : `<button type="button" class="k24-bar-cart" data-product-action="cart" aria-label="បញ្ចូលកន្ត្រក">${ic('cart', 20)}</button><button type="button" class="k24-bar-call" hidden data-product-action="chat">${ic('chat', 18)} ឆាត</button><button type="button" class="k24-bar-chat" data-product-action="buy">ទិញឥឡូវនេះ</button>`
   });
   renderProductDetailMarkup($('productDetail'), `
   <div class="product-detail-page${contactOnly ? ' is-contact-only' : ''}">
@@ -7273,7 +7270,7 @@ function renderProductDetail(options = {}) {
             <div class="product-seller-logo">${v.store_logo_url ? `<img src="${esc(v.store_logo_url)}" alt="${esc(v.store_name)}" loading="lazy" decoding="async">` : `<span class="product-seller-logo-fallback">${ic('store', 22)}</span>`}</div>
             <div class="product-seller-identity">
               <b>${esc(v.store_name || 'ហាងអ្នកលក់')}${v.status === 'approved' ? verifiedStoreBadge('') : ''}</b>
-              <div class="product-seller-actions"><button type="button" class="product-chat-primary product-seller-chat" data-product-action="chat" aria-label="ឆាតជាមួយអ្នកលក់">${ic('chat', 18)} ឆាត</button><button type="button" class="product-store-button" data-product-action="store">${ic('store', 15)} មើលហាង</button></div>
+              <div class="product-seller-actions"><button type="button" class="product-chat-primary product-seller-chat" hidden data-product-action="chat" aria-label="ឆាតជាមួយអ្នកលក់">${ic('chat', 18)} ឆាត</button><button type="button" class="product-store-button" data-product-action="store">${ic('store', 15)} មើលហាង</button></div>
             </div>
           </div>
           <div class="product-seller-metrics" aria-label="ស្ថិតិហាង">
@@ -7321,7 +7318,7 @@ function renderProductDetail(options = {}) {
     ${related.length ? `<section class="product-related-section"><h2>ទំនិញស្រដៀងគ្នា</h2><div class="product-related-grid">${related.map(productCard).join('')}</div></section>` : ''}
 
     <div class="product-mobile-actions">
-      <button type="button" data-product-action="chat">${ic('chat', 16)}<span>ឆាត</span></button>
+      <button type="button" hidden data-product-action="chat">${ic('chat', 16)}<span>ឆាត</span></button>
       ${contactOnly ? `<button type="button" ${listingSaveButtonAttrs({...p,listing_type:'product'}).replace('class="', 'class="listing-mobile-save ')}>${ic('heart', 16)}<span>${isItemSaved('product', p.id) ? 'បានរក្សាទុក' : 'រក្សាទុក'}</span></button>` : `<button type="button" class="product-mobile-cart" data-product-action="cart">${ic('cart', 16)}<span>បញ្ចូលកន្ត្រក</span></button><button type="button" ${listingSaveButtonAttrs({...p,listing_type:'product'}).replace('class="', 'class="product-mobile-save ')} aria-label="${isItemSaved('product', p.id) ? 'ដកចេញពីបញ្ជីរក្សាទុក' : 'រក្សាទុក'}" title="${isItemSaved('product', p.id) ? 'បានរក្សាទុក' : 'រក្សាទុក'}">${ic('heart', 18)}</button><button type="button" class="brand-gradient product-mobile-buy" data-product-action="buy">${ic('bag', 16)}<span>ទិញឥឡូវនេះ</span></button>`}
     </div>
   </div>`, options);
@@ -7966,7 +7963,7 @@ function renderStorefront() {
             : avatarFallbackMarkup(data.store_name || 'ហាងអ្នកលក់')}
         </div></div>
         <div class="storefront-identity">
-          <div class="storefront-title-line"><h1>${esc(data.store_name || 'ហាងអ្នកលក់')}</h1>${data.verified ? verifiedStoreBadge(data.id, true) : ''}<span class="storefront-title-actions">${storeFollowButtonHtml(data)}<button type="button" class="storefront-chat-button" data-store-chat aria-label="ឆាតជាមួយហាង" title="ឆាតជាមួយហាង">${ic('chat', 18)}<span class="sr-only">ឆាត</span></button></span></div>
+          <div class="storefront-title-line"><h1>${esc(data.store_name || 'ហាងអ្នកលក់')}</h1>${data.verified ? verifiedStoreBadge(data.id, true) : ''}<span class="storefront-title-actions">${storeFollowButtonHtml(data)}<button hidden disabled type="button" class="storefront-chat-button" data-store-chat aria-label="ឆាតជាមួយហាង" title="ឆាតជាមួយហាង">${ic('chat', 18)}<span class="sr-only">ឆាត</span></button></span></div>
           <p class="storefront-meta"><span>${esc(normalizeKhLocation(data.store_location))}</span>
             <span>${Number(state.currentStoreTotal || 0).toLocaleString('km-KH')} មុខទំនិញ</span>
             ${rating ? `<span>★ ${esc(ratingLabel)} (${reviewCount} ពិនិត្យ)</span>` : ''}
@@ -12593,17 +12590,9 @@ async function setSellerChatArchived(idList, archived) {
 }
 
 async function loadUnifiedSellerChatInbox() {
-  if (!state.session) return;
-  try {
-    const res = await api('/api/seller-chat/inbox');
-    state.chatInbox = res.data || [];
-    state.chatInboxLoaded = true;
-    renderSellerChatInbox();
-    rememberChatInboxCount();
-  } catch (err) {
-    console.warn('Chat inbox load failed:', err.message);
-    if (!state.chatInboxLoaded) { state.chatInboxLoaded = true; renderSellerChatInbox(); }
-  }
+  // Buyer-to-seller messaging is retired on Houtly; Admin support chat remains separate.
+  state.chatInbox = [];
+  state.chatInboxLoaded = true;
 }
 
 // Fetch every conversation with the same person (one thread per person), oldest message first.
@@ -13450,39 +13439,9 @@ async function completeTelegramLink(identity) {
 window.onHoutlyTelegramLogin = identity => { void completeTelegramLogin(identity); };
 window.onHoutlyTelegramLink = identity => { void completeTelegramLink(identity); }
 
-// Sign-up: buyer or seller. A seller is sent straight to the open-shop form after the
-// account exists (password, Google or Telegram), so the account becomes a shop account.
-const PENDING_SELLER_SIGNUP_KEY = 'houtly.pendingSellerSignup';
-function setSignupRole(role) {
-  state.signupRole = role === 'seller' ? 'seller' : 'buyer';
-  document.querySelectorAll('[data-auth-role]').forEach(button => {
-    const active = button.dataset.authRole === state.signupRole;
-    button.classList.toggle('is-active', active);
-    button.setAttribute('aria-pressed', String(active));
-  });
-  // Reminder under the switch, so nobody picks without reading: what this type does + that it can change.
-  if ($('authRoleHint')) $('authRoleHint').innerHTML = state.signupRole === 'seller'
-    ? `${ic('store', 15)}<span><b>បើកហាង និងលក់ទំនិញ</b><small>ក្រោយបង្កើតគណនី អ្នកនឹងបំពេញព័ត៌មានហាង។</small></span>`
-    : `${ic('bag', 15)}<span><b>ទិញ និងឆាតជាមួយហាង</b><small>ចង់លក់? អាចបើកហាងពេលក្រោយបាន។</small></span>`;
-  try {
-    if (state.signupRole === 'seller') localStorage.setItem(PENDING_SELLER_SIGNUP_KEY, String(Date.now()));
-    else localStorage.removeItem(PENDING_SELLER_SIGNUP_KEY);
-  } catch {}
-}
-function continueSellerSignup() {
-  if (!state.session || !state.me?.user) return;
-  let startedAt = 0;
-  try { startedAt = Number(localStorage.getItem(PENDING_SELLER_SIGNUP_KEY) || 0); } catch {}
-  if (!startedAt) return;
-  try { localStorage.removeItem(PENDING_SELLER_SIGNUP_KEY); } catch {}
-  state.signupRole = 'buyer';
-  if (Date.now() - startedAt > 24 * 60 * 60 * 1000 || state.me.vendor) return;
-  setTimeout(() => {
-    if (state.me?.vendor) return;
-    openSellerModal();
-    $('sellerSignupNote')?.classList.remove('hidden');
-  }, 350);
-}
+// Houtly is a single-store shop: every public sign-up is a customer account.
+function setSignupRole() { state.signupRole = 'buyer'; }
+function continueSellerSignup() {}
 
 // Creating an account needs «ខ្ញុំយល់ព្រមលើច្បាប់ការប្រើប្រាស់».
 function syncAuthAgree() {
@@ -14930,7 +14889,7 @@ function bindEvents() {
 
       syncHeader();
       closeModal('authModal');
-      if (profileLoaded) toast(isRegister && state.signupRole !== 'seller' ? 'បានបង្កើតគណនីអ្នកទិញ។ ចង់លក់? អាចបើកហាងបាននៅក្នុងគណនី។' : 'បានចូលគណនីជោគជ័យ!');
+      if (profileLoaded) toast(isRegister ? 'បានបង្កើតគណនីអតិថិជនជោគជ័យ!' : 'បានចូលគណនីជោគជ័យ!');
       else toast('បានចូលគណនី ប៉ុន្តែព័ត៌មានប្រវត្តិរូបមិនទាន់អាចទាញបានទេ។', 'warning');
       void syncVendorPresence();
     } catch (err) {

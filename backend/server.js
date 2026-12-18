@@ -10,9 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { createClient } from '@supabase/supabase-js';
 import { registerSupportChat } from './support-chat.js';
 import { registerProductStudioRoutes } from './product-studio.js';
-import { registerSellerChat } from './seller-chat.js';
 import { registerShoppingAssistant } from './shopping-assistant.js';
-import { registerMyPostsRoutes } from './my-posts.js';
 import { registerOrderBotRoutes } from './order-bot.js';
 import { registerAccountHomeRoutes } from './account-home.js';
 import { registerModerationRoutes, postingBlocked } from './moderation.js';
@@ -588,7 +586,7 @@ function publicProduct(product) {
     })).sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0))
   };
 }
-registerSellerChat(app, { supabase, authenticate, requireVendor, upload, telegram, telegramStorageChatId, clean, fail, productPublicMaxAgeMs: PRODUCT_PUBLIC_MAX_AGE_MS, mediaProxyUrl, isUserOnline: userId => isUserOnline(userId) });
+// Buyer-to-seller chat is retired for Houtly single-store commerce; customer support chat remains active.
 registerLibraryRoutes(app, { supabase, authenticate, requireAdmin, upload, telegram, telegramStorageChatId, assertTelegramStorageConfig, uploadToTelegram, downloadTelegramDocumentBuffer, mediaProxyUrl, clean, fail });
 registerShoppingAssistant(app, { supabase, clean, fail, ratingsFor, publicProduct, productPublicMaxAgeMs: PRODUCT_PUBLIC_MAX_AGE_MS });
 
@@ -2040,7 +2038,7 @@ app.get('/api/marketplace/listings', async (req, res) => {
   const limit = Math.min(50, Math.max(1, Number.parseInt(req.query.limit, 10) || 30));
   const offset = Math.min(4950, Math.max(0, Number.parseInt(req.query.offset, 10) || 0));
   const q = clean(req.query.q, 100).replace(/[%_,()]/g, '').trim();
-  const type = clean(req.query.type || 'all', 20).toLowerCase();
+  const type = 'product'; // Houtly exposes products only; legacy non-commerce listings are retired.
   const category = clean(req.query.category, 80);
   const propertyType = clean(req.query.property_type || 'all', 30).toLowerCase();
   const allowedPropertyTypes = ['all','house_sale','house_rent','condo_sale','apartment_rent','land','land_rent','commercial_sale','commercial_rent','room_rent','properties_wanted','agent_services','others_properties'];
@@ -2175,70 +2173,20 @@ const PROPERTY_CATEGORIES = new Set(['house_sale','house_rent','condo_sale','apa
 const listingText = (value, max = 5000) => clean(value, max);
 const listingObject = value => { if (value && typeof value === 'object' && !Array.isArray(value)) return value; if (typeof value === 'string') { try { const parsed = JSON.parse(value); return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {}; } catch {} } return {}; };
 const listingArray = value => { if (Array.isArray(value)) return value; if (typeof value === 'string') { try { const parsed = JSON.parse(value); return Array.isArray(parsed) ? parsed : []; } catch {} } return []; };
-registerMyPostsRoutes(app, { supabase, authenticate, mediaProxyUrl, deleteTelegramMessage, vendorFor, upload, uploadToTelegram, imageUploadError });
+// Owner My Posts APIs are retired; customer orders and Admin product management remain active.
 const orderBot = registerOrderBotRoutes(app, { supabase, authenticate });
 registerAccountHomeRoutes(app, { supabase, authenticate, productMaxAgeMs: PRODUCT_PUBLIC_MAX_AGE_MS, mediaProxyUrl });
 registerModerationRoutes(app, { supabase, authenticate, requireAdmin, mediaProxyUrl, deleteTelegramMessage, notifyUser: orderBot.notifyUser });
 registerInventoryRoutes(app, { supabase, authenticate, upload, uploadToTelegram, imageUploadError, deleteTelegramMessage, mediaProxyUrl, clean, fail });
 const POSTING_BLOCKED_MESSAGE = 'គណនីរបស់អ្នកត្រូវបានបិទមិនឲ្យផុស ព្រោះបំពានច្បាប់ការផុស។ សូមទាក់ទង Admin។';
-app.post('/api/real-estate', authenticate, upload.fields([{name:'images',maxCount:10},{name:'image',maxCount:1}]), async (req, res) => {
-  if (await postingBlocked(supabase, req.user.id)) return fail(res, 403, POSTING_BLOCKED_MESSAGE);
-  if(!db(res))return;
-  const body=req.body||{};
-  const title=listingText(body.title,160);
-  const category=listingText(body.category,40).toLowerCase();
-  const youtubeVideoUrl=normalizeYoutubeVideoUrl(body.youtube_video_url);
-  if(youtubeVideoUrl===false)return fail(res,400,'YouTube Video Link មិនត្រឹមត្រូវទេ។');
-  const price=body.price===''||body.price==null?null:Number(body.price);
-  const area=body.area_sqm===''||body.area_sqm==null?null:Number(body.area_sqm);
-  if(title.length<2||!/^[a-z0-9_]{2,40}$/.test(category))return fail(res,400,'សូមបំពេញចំណងជើង និងប្រភេទអចលនទ្រព្យត្រឹមត្រូវ។');
-  if(price!=null&&(!Number.isFinite(price)||price<0))return fail(res,400,'តម្លៃមិនត្រឹមត្រូវ។');
-  if(area!=null&&(!Number.isFinite(area)||area<0))return fail(res,400,'ទំហំផ្ទៃដីមិនត្រឹមត្រូវ។');
-  if(['house_sale','house_rent','condo_sale','apartment_rent','land','land_rent','commercial_sale','commercial_rent','room_rent'].includes(category)&&price==null)return fail(res,400,'សូមបញ្ចូលតម្លៃលក់ ឬជួល។');
-  const images=[...(req.files?.images||[]),...(req.files?.image||[])].slice(0,10);
-  for(const image of images){const problem=imageUploadError(image, 20 * 1024 * 1024);if(problem)return fail(res,400,problem);}
-  const uploaded=[];
-  let failureStage='telegram_upload';
-  try{
-    for(const image of images)uploaded.push(await uploadToTelegram(image));
-    const primary=uploaded[0]||null;
-    failureStage='database_insert';
-    const row={
-      user_id:req.user.id,title,description:listingText(body.description,5000),short_description:listingText(body.short_description,300),
-      category,subcategory:listingText(body.subcategory,120),detail_type:listingText(body.detail_type,120),
-      location:listingText(body.location,120),address:listingText(body.address,300),
-      province_code:listingText(body.province_code,2),district_code:listingText(body.district_code,4),
-      commune_code:listingText(body.commune_code,6),village_code:listingText(body.village_code,8),price,
-      price_period:['daily','monthly','yearly','total','negotiable'].includes(body.price_period)?body.price_period:'total',
-      area_sqm:area,bedrooms:body.bedrooms===''||body.bedrooms==null?null:Math.max(0,Number(body.bedrooms)),
-      bathrooms:body.bathrooms===''||body.bathrooms==null?null:Math.max(0,Number(body.bathrooms)),
-      specifications:listingObject(body.specifications),youtube_video_url:youtubeVideoUrl,
-      image_file_id:primary?.fileId||null,image_message_id:primary?.messageId||null,image_mime_type:primary?.mimeType||null,
-      image_gallery:uploaded.map(item=>({file_id:item.fileId,message_id:item.messageId,mime_type:item.mimeType})),status:'active',expires_at:new Date(Date.now()+7*86400000).toISOString()
-    };
-    const {data,error}=await supabase.from('property_listings').insert(row).select().single();
-    if(error)throw error;
-    return res.status(201).json({data:{...data,image_url:primary?mediaProxyUrl(primary.fileId,primary.mimeType):null,image_urls:uploaded.map(item=>mediaProxyUrl(item.fileId,item.mimeType))}});
-  }catch(error){
-    for(const item of uploaded)if(item?.messageId)await deleteTelegramMessage(item.messageId);
-    console.error('Real-estate listing create failed:', {
-      stage:failureStage,message:error.message,code:error.code||null,
-      details:error.details||null,hint:error.hint||null
-    });
-    return fail(res,400,'មិនអាចបង្ហោះអចលនទ្រព្យបានទេ។ សូមពិនិត្យ Database migration និងព័ត៌មានដែលបានបំពេញ។');
-  }
-});
+app.post('/api/real-estate', authenticate, (_req, res) => fail(res, 410, 'Real-estate listings are not supported on Houtly.'));
 
 // Store hierarchical product taxonomy outside the legacy product record and image workflow.
 app.put('/api/products/:id/listing-details', authenticate, async (req, res) => {
   if (!db(res)) return;
-  const { data: vendor } = await vendorFor(req.user.id);
   const admin = await isAdmin(req.user.id);
+  if (!admin) return fail(res, 403, 'Only Houtly administrators can edit product details.');
   let productQuery = supabase.from('products').select('id,vendor_id').eq('id', req.params.id);
-  if (!admin) {
-    if (!vendor || vendor.status === 'blocked') return fail(res,403,'Active seller account required');
-    productQuery = productQuery.eq('vendor_id',vendor.id);
-  }
   const { data: product, error: productError } = await productQuery.maybeSingle();
   if (productError) return fail(res,500,'Could not verify product ownership');
   if (!product) return fail(res,404,'Product not found');
@@ -3498,54 +3446,8 @@ function verificationDocsStatus(vendor) {
   return Object.fromEntries(VERIFICATION_DOC_KINDS.map(kind => [kind, Boolean(docs[kind]?.file_id)]));
 }
 
-app.post('/api/vendors/register', authenticate, upload.fields(VERIFICATION_DOC_KINDS.map(name => ({ name, maxCount: 1 }))), async (req, res) => {
-  const uploaded = [];
-  try {
-    const store_name = clean(req.body.store_name, 80), description = clean(req.body.description, 1000);
-    const contact_phone = clean(req.body.contact_phone, 60), address = clean(req.body.address, 300);
-    if (store_name.length < 2 || contact_phone.length < 6 || address.length < 5) return fail(res, 400, 'Complete store name, contact and address.');
-    const files = Object.fromEntries(VERIFICATION_DOC_KINDS.map(kind => [kind, req.files?.[kind]?.[0]]).filter(([, file]) => file));
-    for (const [kind, file] of Object.entries(files)) {
-      const invalid = VERIFICATION_DOC_ALLOW_PDF[kind] ? documentUploadError(file) : imageUploadError(file);
-      if (invalid) return fail(res, 400, invalid);
-    }
-    const { data: existing, error: lookupError } = await vendorFor(req.user.id);
-    if (lookupError) return fail(res, 500, 'Could not check existing seller account.');
-    if (existing?.status === 'blocked') return fail(res, 403, 'This seller account is blocked.');
-    if (existing?.status === 'approved') return fail(res, 409, 'This store is already verified.');
-    if (existing?.status === 'pending' && verificationReady(existing)) return fail(res, 409, 'Verification documents are already awaiting review.');
-    const hasFiles = Object.keys(files).length > 0;
-    if (existing && !hasFiles && !verificationReady(existing)) return fail(res, 400, 'Upload the verification documents to request verification.');
-    // A new shop may be created without documents; once documents are sent, all three must be there.
-    const priorDocs = verificationDocs(existing);
-    const missing = VERIFICATION_DOC_KINDS.filter(kind => !files[kind] && !priorDocs[kind]?.file_id);
-    if ((hasFiles || existing) && missing.length && !existing?.document_file_id) return fail(res, 400, 'Upload all three documents: owner holding ID card at the shop, ID card, and shop front.');
-
-    const nextDocs = { ...priorDocs };
-    for (const [kind, file] of Object.entries(files)) {
-      const media = await uploadToTelegram(file, undefined, { allowPdf: VERIFICATION_DOC_ALLOW_PDF[kind] });
-      uploaded.push(media);
-      nextDocs[kind] = { file_id: media.fileId, message_id: media.messageId, mime_type: media.mimeType, uploaded_at: new Date().toISOString() };
-    }
-    const values = { user_id: req.user.id, store_name, description, contact_phone, address, status: 'pending', reviewed_at: null, review_note: null };
-    if (hasFiles) values.verification_telegram_files = nextDocs;
-    const result = existing ? await supabase.from('vendors').update(values).eq('id', existing.id).select().single() : await supabase.from('vendors').insert(values).select().single();
-    if (result.error) {
-      for (const media of uploaded) await deleteTelegramMessage(media.messageId);
-      console.error('Seller registration save failed:', result.error.message);
-      return fail(res, 500, 'Could not save seller registration.');
-    }
-    for (const kind of Object.keys(files)) {
-      const old = priorDocs[kind]?.message_id;
-      if (old && old !== nextDocs[kind]?.message_id) await deleteTelegramMessage(old);
-    }
-    return res.status(existing ? 200 : 201).json({ data: { ...publicVendor(result.data), verification_docs: verificationDocsStatus(result.data) } });
-  } catch (error) {
-    for (const media of uploaded) await deleteTelegramMessage(media.messageId);
-    console.error('Seller registration failed:', error.message);
-    return fail(res, 502, 'Could not submit seller registration. Please try again.');
-  }
-});
+// Houtly is a single-store E-commerce site. Customer accounts cannot register seller shops.
+app.post('/api/vendors/register', authenticate, (_req, res) => fail(res, 403, 'Houtly is an official single-store shop. Seller registration is disabled.'));
 app.get('/api/vendor/name-history', authenticate, requireVendor, async (req, res) => {
   const { data, error } = await supabase.from('vendor_shop_name_history')
     .select('id,previous_store_name,new_store_name,changed_at')
@@ -3612,6 +3514,7 @@ app.post('/api/products', authenticate, async (req, res) => {
   if (title.length < 2 || !Number.isFinite(price) || price < 0) return fail(res, 400, 'Invalid title or price');
 
   const admin = await isAdmin(req.user.id);
+  if (!admin) return fail(res, 403, 'Only Houtly administrators can publish products.');
   let vendor = null;
   if (admin) {
     const { data: existingVendor, error: vendorLookupError } = await vendorFor(req.user.id);
@@ -3660,7 +3563,7 @@ app.patch('/api/products/:id', authenticate, async (req, res) => {
   const admin = await isAdmin(req.user.id);
   const { data: existing } = await supabase.from('products').select('id,vendor_id,status,price,renewed_at,updated_at,created_at').eq('id', req.params.id).maybeSingle();
   if (!existing) return fail(res, 404, 'Product not found');
-  if (!admin && (!vendor || vendor.status === 'blocked' || vendor.id !== existing.vendor_id)) return fail(res, 403, 'Active store ownership required');
+  if (!admin) return fail(res, 403, 'Only Houtly administrators can manage products.');
   const patch = {};
   const isRenewal=req.body.renew===true;
   if(isRenewal){const renewedAt=Date.parse(existing.renewed_at||existing.updated_at||existing.created_at||'');const age=Number.isFinite(renewedAt)?Date.now()-renewedAt:0;if(existing.status!=='active'||age>PRODUCT_AUTO_DELETE_AGE_MS)return fail(res,410,'This product is no longer eligible for renewal.');patch.renewed_at=new Date().toISOString();patch.status='active';}
@@ -3755,7 +3658,7 @@ app.delete('/api/products/:id', authenticate, async (req, res) => {
   const [{ data: vendor }, admin] = await Promise.all([vendorFor(req.user.id), isAdmin(req.user.id)]);
   const { data: product } = await supabase.from('products').select('id,vendor_id,product_images(id,telegram_message_id),product_gift_images(telegram_message_id)').eq('id', req.params.id).maybeSingle();
   if (!product) return fail(res, 404, 'Product not found');
-  if (!admin && (!vendor || vendor.status === 'blocked' || product.vendor_id !== vendor.id)) return fail(res, 403, 'Active store ownership required');
+  if (!admin) return fail(res, 403, 'Only Houtly administrators can manage products.');
   const { count: soldCount } = await supabase.from('order_items').select('id', { count: 'exact', head: true }).eq('product_id', product.id);
   if ((soldCount || 0) > 0) {
     const { error } = await supabase.from('products').update({ status: 'archived', updated_at: new Date().toISOString() }).eq('id', product.id);
@@ -3771,11 +3674,11 @@ app.delete('/api/products/:id', authenticate, async (req, res) => {
 app.post('/api/products/:id/images', authenticate, upload.array('images', 10), async (req, res) => {
   const admin = await isAdmin(req.user.id);
   const { data: vendor } = await vendorFor(req.user.id);
-  if (!admin && (!vendor || vendor.status === 'blocked')) return fail(res, 403, 'Active vendor account required');
+  if (!admin) return fail(res, 403, 'Only Houtly administrators can manage product images.');
   let productQuery = supabase.from('products').select('id').eq('id', req.params.id);
   // Admins may manage official-store products without owning a separate vendor account.
   // Non-admin sellers remain strictly scoped to their own vendor ID.
-  if (!admin) productQuery = productQuery.eq('vendor_id', vendor.id);
+  if (!admin) return fail(res, 403, 'Only Houtly administrators can manage product images.');
   const { data: product } = await productQuery.maybeSingle();
   if (!product) return fail(res, 404, 'Product not found');
   const files = req.files || [];
@@ -3817,7 +3720,7 @@ app.patch('/api/products/:id/images/order', authenticate, async (req, res) => {
   if (admin) {
     if (vendor) productQuery = productQuery.eq('vendor_id', vendor.id);
     else return fail(res, 404, 'Admin store not found');
-  } else productQuery = productQuery.eq('vendor_id', vendor.id);
+  } else return fail(res, 403, 'Only Houtly administrators can manage product images.');
   const { data: product } = await productQuery.maybeSingle();
   if (!product) return fail(res, 404, 'Product not found');
   const imageIds = Array.isArray(req.body?.image_ids) ? req.body.image_ids.map(id => clean(id, 80)) : [];
@@ -3883,7 +3786,7 @@ app.delete('/api/saved/:productId', authenticate, async (req, res) => {
 });
 
 
-const allowedSavedListingTypes = new Set(['product','real_estate']);
+const allowedSavedListingTypes = new Set(['product']);
 async function verifyPublicListing(type, id) {
   const table = type === 'product' ? 'products' : 'property_listings';
   let query = supabase.from(table).select('id').eq('id', id).eq('status','active');
