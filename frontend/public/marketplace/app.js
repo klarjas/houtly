@@ -3607,18 +3607,46 @@ function restoreCategoryLayoutToHome() {
 }
 
 const ROUTE_STATE_SNAPSHOT_KEY = 'houtly.routeStateSnapshot';
-function readRouteStateSnapshot(routeHash = window.location.hash) {
+
+function appRouteFromLocation() {
+  const pathname = String(window.location.pathname || '/').replace(/\/+$/, '') || '/';
+  const hashRoute = String(window.location.hash || '').replace(/^#/, '');
+  const legacyPath = pathname === '/marketplace/index.html' || pathname === '/marketplace';
+  if ((pathname === '/' || legacyPath) && hashRoute) return hashRoute;
+  const parts = pathname.split('/').filter(Boolean);
+  if (!parts.length) return 'home';
+  if (parts[0] === 'shop') return ['store', ...parts.slice(1)].join('/');
+  if (parts[0] === 'account') return 'profile';
+  if (['category', 'product', 'join', 'seller', 'admin', 'stock'].includes(parts[0])) return parts.join('/');
+  if (legacyPath) return 'home';
+  return hashRoute || 'home';
+}
+function appPathForRoute(route) {
+  const value = String(route || 'home').replace(/^#/, '').replace(/^\/+|\/+$/g, '');
+  if (!value || value === 'home') return '/';
+  const parts = value.split('/').filter(Boolean);
+  if (parts[0] === 'store') parts[0] = 'shop';
+  if (parts[0] === 'profile') return '/account';
+  return '/' + parts.map(part => encodeURIComponent(decodeURIComponent(part))).join('/');
+}
+function syncAppRoute(route, options = {}) {
+  const path = appPathForRoute(route) + String(window.location.search || '');
+  const method = options.replace ? 'replaceState' : 'pushState';
+  try { history[method]({ ...(history.state || {}) }, '', path); } catch {}
+}
+
+function readRouteStateSnapshot(routeHash = appRouteFromLocation()) {
   try {
     const navigation = performance.getEntriesByType?.('navigation')?.[0];
     if (navigation && navigation.type !== 'reload') return null;
     const snapshot = JSON.parse(sessionStorage.getItem(ROUTE_STATE_SNAPSHOT_KEY) || 'null');
-    const route = String(routeHash || '#home').replace(/^#/, '');
+    const route = String(routeHash || 'home').replace(/^#/, '');
     return snapshot && snapshot.version === 1 && snapshot.route === route ? snapshot : null;
   } catch { return null; }
 }
 function saveRouteStateSnapshot() {
   try {
-    const route = String(window.location.hash || '#home').replace(/^#/, '');
+    const route = appRouteFromLocation();
     const view = document.querySelector('.view.active')?.id?.replace(/^view-/, '') || 'home';
     const snapshot = {
       version: 1, route, view, scrollY: Math.max(0, Math.round(window.scrollY || 0)),
@@ -3789,9 +3817,7 @@ function showView(name, options = {}) {
     if (name === 'category' && state.activeCategory) sessionStorage.setItem('houtly.currentCategory', String(state.activeCategory));
   } catch {}
 
-  if (!options.fromHistory && window.location.hash !== '#' + routeHash) {
-    try { window.location.hash = '#' + routeHash; } catch {}
-  }
+  if (!options.fromHistory && appRouteFromLocation() !== routeHash) syncAppRoute(routeHash);
 
   closeDropdowns();
   if (!options.preserveScroll) window.scrollTo({ top: 0, behavior: (name === 'store' || name === 'product') ? 'instant' : 'smooth' });
@@ -5783,7 +5809,7 @@ function openCategoryPage(category, subcategory='all', options={}) {
  } else state.restoreCategoryVisibleCount = false;
 }
 function leaveCategoryPage(options={}) {
- if(!options.fromHistory) window.location.hash='home';
+ if(!options.fromHistory) syncAppRoute('home');
  void showView('home',{fromHistory:true,preserveScroll:options.preserveScroll===true});
 }
 function updateMarketplaceCategoryHeading() {
@@ -5842,7 +5868,7 @@ function setPropertyType(type) {
   state.activeSubcategory=selected.value;
   document.querySelectorAll('[data-property-type]').forEach((b) => b.classList.toggle('active', b.dataset.propertyType === state.activeSubcategory));
   if (document.querySelector('.view.active')?.id === 'view-category' && state.activeCategory === 'property') {
-    window.location.hash=categoryRoute('property',state.activeSubcategory);
+    syncAppRoute(categoryRoute('property',state.activeSubcategory));
     renderCategoryPage('property');
   }
   void loadProducts();
@@ -6949,8 +6975,8 @@ function bindListingDetailActions(root, item) {
       return;
     }
     if (action === 'share') {
-      const route = item.listing_type === 'product' ? '#product/' + encodeURIComponent(item.id) : '#product/' + encodeURIComponent(item.listing_type) + '/' + encodeURIComponent(item.id);
-      openShareSheet({ url: location.origin + location.pathname + route, title: item.title || 'Houtly' });
+      const route = item.listing_type === 'product' ? 'product/' + encodeURIComponent(item.id) : 'product/' + encodeURIComponent(item.listing_type) + '/' + encodeURIComponent(item.id);
+      openShareSheet({ url: location.origin + appPathForRoute(route), title: item.title || 'Houtly' });
       return;
     }
     if (!requireLogin()) return;
@@ -12263,7 +12289,7 @@ async function renderAdmin() {
     $('adminManagedShopEdit')?.addEventListener('click', openShopModal);
     $('adminManagedShopOpen')?.addEventListener('click', () => {
       const vendorId = managedPanel.dataset.vendorId;
-      if (vendorId) { location.hash = 'store/' + encodeURIComponent(vendorId); }
+      if (vendorId) { syncAppRoute('store/' + encodeURIComponent(vendorId)); }
       else toast('មិនទាន់រកឃើញហាង AURORA Computer។', 'warning');
     });
     shopModal?.querySelectorAll('[data-admin-shop-close]').forEach(button => button.addEventListener('click', closeShopModal));
@@ -14653,11 +14679,8 @@ function bindEvents() {
   });
 
   // Keep the visible view in sync with browser Back / Forward navigation.
-  window.addEventListener('hashchange', () => {
-    const routeParts = String(window.location.hash || '#home')
-      .replace(/^#/, '')
-      .split('/')
-      .filter(Boolean);
+  const handleAppRouteChange = () => {
+    const routeParts = appRouteFromLocation().split('/').filter(Boolean);
     const routeName = routeParts[0] || 'home';
     let routeId = '';
     try { routeId = routeParts[1] ? decodeURIComponent(routeParts[1]) : ''; } catch {}
@@ -14666,7 +14689,7 @@ function bindEvents() {
     if (activeView === 'product' && productDetailTransition?.canReturn &&
         routeName === productDetailTransition.sourceViewName &&
         beginProductDetailBack(routeName, true)) return;
-    if (routeName === 'systems') { history.replaceState(null, '', '#category/systems'); openCategoryPage('systems', 'all', { fromHistory: true, preserveScroll: true }); return; }
+    if (routeName === 'systems') { syncAppRoute('category/systems',{replace:true}); openCategoryPage('systems', 'all', { fromHistory: true, preserveScroll: true }); return; }
     if (routeName === 'library' || (routeName === 'category' && routeId === 'books')) {
       if (!(activeView === 'category' && state.booksPage)) openBooksPage({ fromHistory: true, preserveScroll: true });
       return;
@@ -14676,7 +14699,7 @@ function bindEvents() {
       const resolved=resolveMarketplaceSubcategory(routeId,categorySubroute);
       if(!MARKETPLACE_TAXONOMY[routeId] || !resolved){ renderCategoryNotFound(routeId,categorySubroute); return; }
       const canonical=categoryRoute(routeId,resolved.value);
-      if(window.location.hash.replace(/^#/,'')!==canonical) history.replaceState(null,'','#'+canonical);
+      if(appRouteFromLocation()!==canonical) syncAppRoute(canonical,{replace:true});
       const currentCategorySelection=state.activeSubcategory;
       if(activeView==='category' && state.activeCategory===routeId && (currentCategorySelection||'all')===resolved.value) return;
       // Back from a product to the same category: show the page as it was (filters, loaded cards, scroll) —
@@ -14695,7 +14718,7 @@ function bindEvents() {
       return;
     }
     if (routeName === 'product' && routeParts[1] === 'job') {
-      history.replaceState(null, '', '#home');
+      syncAppRoute('home',{replace:true});
       void showView('home', { fromHistory: true, preserveScroll: true });
       return;
     }
@@ -14726,7 +14749,9 @@ function bindEvents() {
     if (activeView === nextView) return;
     ++state.routeSyncNavigationId;
     void showView(nextView, { fromHistory: true, preserveScroll: true });
-  });
+  };
+  window.addEventListener('popstate', handleAppRouteChange);
+  window.addEventListener('hashchange', handleAppRouteChange);
 
   // Header & Navigation
 
@@ -15162,7 +15187,7 @@ function bindEvents() {
     const go = e.target.closest('[data-sd-go]');
     if (go) { const [tab, filter] = go.dataset.sdGo.split(':'); switchSellerTab(tab, filter || null); return; }
     if (e.target.closest('[data-sd-verify]')) { openSellerModal(); return; }
-    if (e.target.closest('#sellerShareShop, [data-sd-share-shop]')) { const v = state.me?.vendor; if (v?.id) openShareSheet({ url: location.origin + location.pathname + '#store/' + encodeURIComponent(v.id), title: v.store_name || 'Houtly' }); return; }
+    if (e.target.closest('#sellerShareShop, [data-sd-share-shop]')) { const v = state.me?.vendor; if (v?.id) openShareSheet({ url: location.origin + appPathForRoute('store/' + encodeURIComponent(v.id)), title: v.store_name || 'Houtly' }); return; }
     if (e.target.closest('#sellerViewShop, [data-sd-view-shop]')) { const id = state.me?.vendor?.id; if (id) void openStorefront(id); return; }
     const tab = e.target.closest('[data-seller-tab]');
     if (tab) { switchSellerTab(tab.dataset.sellerTab); return; }
@@ -16180,7 +16205,7 @@ const INV_ROLE_PRESETS = {
   seller: ['stock_view']
 };
 const invTeam = { owner: null, members: [], sel: null, draft: null };
-const invInviteUrl = code => location.origin + location.pathname + '#join/' + encodeURIComponent(code);
+const invInviteUrl = code => location.origin + '/join/' + encodeURIComponent(code);
 function invInitials(name) { return esc(Array.from(String(name || '?').trim()).slice(0, 2).join('').toUpperCase() || '?'); }
 function invTeamListHtml() {
   const row = (key, name, sub, extra = '') => `<button type="button" class="inv-tm-row${invTeam.sel === key ? ' is-active' : ''}" data-inv-tm="${esc(key)}"><span class="inv-av">${invInitials(name)}</span><span class="inv-tm-text"><b>${esc(name)}</b><small>${sub}</small></span>${extra}</button>`;
@@ -16491,9 +16516,9 @@ document.addEventListener('click', async event => {
 });
 // After sign-in: finish a pending invite, and show «ស្តុកហាង» in the account menu for team members.
 // Read at load time: the app rewrites the address to #home while it starts.
-const INV_BOOT_JOIN_CODE = (location.hash.match(/^#join\/([^/?]+)/) || [])[1] || '';
+const INV_BOOT_JOIN_CODE = (appRouteFromLocation().match(/^join\/([^/?]+)/) || [])[1] || '';
 function invAfterSession() {
-  const hashCode = (location.hash.match(/^#join\/([^/?]+)/) || [])[1] || INV_BOOT_JOIN_CODE;
+  const hashCode = (appRouteFromLocation().match(/^join\/([^/?]+)/) || [])[1] || INV_BOOT_JOIN_CODE;
   const fromHash = hashCode && state.joinSeenCode !== hashCode;  // open an invite link once, not on every session refresh
   if (fromHash) state.joinSeenCode = hashCode;
   if (!state.session) {
@@ -17198,8 +17223,8 @@ function openBooksPage(options = {}) {
   // the PDF reader (pdf.js + its worker) loads while the reader looks at the covers
   (window.requestIdleCallback || (f => setTimeout(f, 300)))(() => { void loadPdfJs().catch(() => {}); });
   void showView('category', { fromHistory: true, preserveScroll: options.preserveScroll === true });
-  if (!options.fromHistory) window.location.hash = 'category/books';
-  else if (String(window.location.hash || '').replace(/^#/, '') !== 'category/books') history.replaceState(null, '', '#category/books');
+  if (!options.fromHistory) syncAppRoute('category/books');
+  else if (appRouteFromLocation() !== 'category/books') syncAppRoute('category/books',{replace:true});
   if (!library.loaded || library.admin !== isAdmin() || !options.fromHistory) {
     loadLibraryBooks(true).then(renderBooksGrid).catch(renderBooksGrid);
   }
@@ -19001,8 +19026,10 @@ async function boot() {
   bindEvents();
   startSitePresence();
 
-  const bootRouteParts = String(window.location.hash || '#home').replace(/^#/, '').split('/').filter(Boolean);
-  const initialRouteSnapshot = readRouteStateSnapshot(window.location.hash);
+  const bootRoute = appRouteFromLocation();
+  const bootRouteParts = bootRoute.split('/').filter(Boolean);
+  const initialRouteSnapshot = readRouteStateSnapshot(bootRoute);
+  if (window.location.hash && (window.location.pathname === '/' || window.location.pathname === '/marketplace' || window.location.pathname === '/marketplace/index.html')) syncAppRoute(bootRoute,{replace:true});
   let initialCategory = '';
   let initialCategorySubroute = 'all';
   try {
@@ -19012,11 +19039,17 @@ async function boot() {
     console.warn('Invalid category route encoding:', routeError);
   }
   const isLibraryRoute = bootRouteParts[0] === 'library' || (bootRouteParts[0] === 'category' && bootRouteParts[1] === 'books');
-  const initialView = isLibraryRoute ? 'category' : ['category', 'systems'].includes(bootRouteParts[0]) ? 'category' : (document.documentElement.dataset.initialView || 'home');
-  const initialProductId = document.documentElement.dataset.initialProductId || '';
-  const initialListingType = document.documentElement.dataset.initialListingType || '';
-  const initialListingId = document.documentElement.dataset.initialListingId || '';
-  const initialStoreId = document.documentElement.dataset.initialStoreId || '';
+  const initialView = isLibraryRoute ? 'category'
+    : ['category', 'systems'].includes(bootRouteParts[0]) ? 'category'
+    : bootRouteParts[0] === 'product' ? 'product'
+    : bootRouteParts[0] === 'store' ? 'store'
+    : bootRouteParts[0] === 'profile' ? 'profile'
+    : ['seller', 'admin', 'stock'].includes(bootRouteParts[0]) ? bootRouteParts[0]
+    : (document.documentElement.dataset.initialView || 'home');
+  const initialProductId = document.documentElement.dataset.initialProductId || (bootRouteParts[0] === 'product' && !['job', 'real_estate'].includes(bootRouteParts[1]) ? bootRouteParts[1] || '' : '');
+  const initialListingType = document.documentElement.dataset.initialListingType || (bootRouteParts[0] === 'product' && ['job', 'real_estate'].includes(bootRouteParts[1]) ? bootRouteParts[1] : '');
+  const initialListingId = document.documentElement.dataset.initialListingId || (initialListingType ? bootRouteParts[2] || '' : '');
+  const initialStoreId = document.documentElement.dataset.initialStoreId || (bootRouteParts[0] === 'store' ? bootRouteParts[1] || '' : '');
 
   // Activate the requested route immediately; data and auth restoration continue in the background.
   void showView(initialView, { optimistic: true, deferLoad: true, preserveScroll: true, fromHistory: true });
