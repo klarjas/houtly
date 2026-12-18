@@ -10089,6 +10089,7 @@ const LISTING_SPEC_FIELDS = {
 };
 function renderListingSpecFields(kind, category) {
   const target = $('propertySpecificationFields');
+  if (!target) return;
   const fields = LISTING_SPEC_FIELDS.properties[category] || [];
   target.innerHTML = fields.length
     ? '<h3 class="sm:col-span-2 text-xs font-bold text-slate-300">លក្ខណៈសម្បត្តិលម្អិត</h3>' + fields.map((label, index) =>
@@ -10658,13 +10659,20 @@ function openListingTypeChooser() {
 }
 async function openPropertyListingForm() {
   const form = $('propertyListingForm'), modal = $('propertyFormModal');
+  if (!form || !modal) return;
+  const categorySelect = $('propertyCategory');
+  const subcategorySelect = $('propertySubcategory');
+  const detailTypeSelect = $('propertyDetailType');
+  const specificationFields = $('propertySpecificationFields');
   const key = postingDraftStorageKey('property', form);
   if (modal.dataset.postingDraftKey === key) { openModal('propertyFormModal'); return; }
   if (modal.dataset.postingDraftKey && modal.dataset.postingDraftKey !== key) revokeListingAlbum('property');
   modal.dataset.postingDraftKey = key;
   form.reset();
-  fillTaxonomySelect($('propertyCategory'), $('propertySubcategory'), $('propertyDetailType'), LISTING_TAXONOMY.properties);
-  $('propertySpecificationFields').innerHTML = '';
+  if (categorySelect && subcategorySelect && detailTypeSelect) {
+    fillTaxonomySelect(categorySelect, subcategorySelect, detailTypeSelect, LISTING_TAXONOMY.properties);
+  }
+  if (specificationFields) specificationFields.innerHTML = '';
   const draft = readPostingDraft('property', form);
   if (draft) {
     await restorePostingDraft(form, 'property', draft, { skipLocation: true });
@@ -10731,7 +10739,8 @@ async function submitNewListing(form, endpoint, kind) {
     revokeListingAlbum(kind);
     clearPostingDraft(kind, form);
     form.reset();
-    $('propertySpecificationFields').innerHTML = '';
+    const specificationFields = $('propertySpecificationFields');
+    if (specificationFields) specificationFields.innerHTML = '';
     const successModalId = 'propertyFormModal';
     $(successModalId).dataset.postingDraftKey = '';
     closeModal(successModalId);
