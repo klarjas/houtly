@@ -3738,6 +3738,7 @@ document.addEventListener('click', event => {
   state.scrollSaveTimer = setTimeout(() => { state.scrollSaveTimer = null; saveRouteStateSnapshot(); }, 100);
 }, true);
 function showView(name, options = {}) {
+  if (name === 'seller' || name === 'stock') name = 'home';
   const previousView = document.querySelector('.view.active')?.id?.replace(/^view-/, '') || '';
   if (name !== 'product') closeProductSheet();
   const leavingCategoryPage = name === 'home' && document.querySelector('.view.active')?.id === 'view-category';
@@ -3771,13 +3772,9 @@ function showView(name, options = {}) {
       if (options.fromHistory) name = 'home';
       else { toast('មុខងារនេះសម្រាប់អ្នកគ្រប់គ្រងប៉ុណ្ណោះ។', 'error'); return Promise.resolve(false); }
     }
-    if (name === 'seller' && !isSellerAccount()) {
+    if (name === 'seller') {
       if (options.fromHistory) name = 'home';
-      else {
-        toast(state.me?.vendor?.status === 'blocked' ? 'ហាងនេះត្រូវបានបិទដោយអ្នកគ្រប់គ្រង។' : 'សូមចុះឈ្មោះបង្កើតហាងជាមុនសិន។', 'warning');
-        if (!state.me?.vendor) openSellerModal();
-        return Promise.resolve(false);
-      }
+      else { toast('Houtly ជាហាងផ្លូវការតែមួយ។ មិនមានគណនីអ្នកលក់ទេ។', 'warning'); return Promise.resolve(false); }
     }
   }
 
@@ -13450,39 +13447,9 @@ async function completeTelegramLink(identity) {
 window.onHoutlyTelegramLogin = identity => { void completeTelegramLogin(identity); };
 window.onHoutlyTelegramLink = identity => { void completeTelegramLink(identity); }
 
-// Sign-up: buyer or seller. A seller is sent straight to the open-shop form after the
-// account exists (password, Google or Telegram), so the account becomes a shop account.
-const PENDING_SELLER_SIGNUP_KEY = 'houtly.pendingSellerSignup';
-function setSignupRole(role) {
-  state.signupRole = role === 'seller' ? 'seller' : 'buyer';
-  document.querySelectorAll('[data-auth-role]').forEach(button => {
-    const active = button.dataset.authRole === state.signupRole;
-    button.classList.toggle('is-active', active);
-    button.setAttribute('aria-pressed', String(active));
-  });
-  // Reminder under the switch, so nobody picks without reading: what this type does + that it can change.
-  if ($('authRoleHint')) $('authRoleHint').innerHTML = state.signupRole === 'seller'
-    ? `${ic('store', 15)}<span><b>បើកហាង និងលក់ទំនិញ</b><small>ក្រោយបង្កើតគណនី អ្នកនឹងបំពេញព័ត៌មានហាង។</small></span>`
-    : `${ic('bag', 15)}<span><b>ទិញ និងឆាតជាមួយហាង</b><small>ចង់លក់? អាចបើកហាងពេលក្រោយបាន។</small></span>`;
-  try {
-    if (state.signupRole === 'seller') localStorage.setItem(PENDING_SELLER_SIGNUP_KEY, String(Date.now()));
-    else localStorage.removeItem(PENDING_SELLER_SIGNUP_KEY);
-  } catch {}
-}
-function continueSellerSignup() {
-  if (!state.session || !state.me?.user) return;
-  let startedAt = 0;
-  try { startedAt = Number(localStorage.getItem(PENDING_SELLER_SIGNUP_KEY) || 0); } catch {}
-  if (!startedAt) return;
-  try { localStorage.removeItem(PENDING_SELLER_SIGNUP_KEY); } catch {}
-  state.signupRole = 'buyer';
-  if (Date.now() - startedAt > 24 * 60 * 60 * 1000 || state.me.vendor) return;
-  setTimeout(() => {
-    if (state.me?.vendor) return;
-    openSellerModal();
-    $('sellerSignupNote')?.classList.remove('hidden');
-  }, 350);
-}
+// Houtly is a single-store shop: every public sign-up is a customer account.
+function setSignupRole() { state.signupRole = 'buyer'; }
+function continueSellerSignup() {}
 
 // Creating an account needs «ខ្ញុំយល់ព្រមលើច្បាប់ការប្រើប្រាស់».
 function syncAuthAgree() {
@@ -14930,7 +14897,7 @@ function bindEvents() {
 
       syncHeader();
       closeModal('authModal');
-      if (profileLoaded) toast(isRegister && state.signupRole !== 'seller' ? 'បានបង្កើតគណនីអ្នកទិញ។ ចង់លក់? អាចបើកហាងបាននៅក្នុងគណនី។' : 'បានចូលគណនីជោគជ័យ!');
+      if (profileLoaded) toast(isRegister ? 'បានបង្កើតគណនីអតិថិជនជោគជ័យ!' : 'បានចូលគណនីជោគជ័យ!');
       else toast('បានចូលគណនី ប៉ុន្តែព័ត៌មានប្រវត្តិរូបមិនទាន់អាចទាញបានទេ។', 'warning');
       void syncVendorPresence();
     } catch (err) {
