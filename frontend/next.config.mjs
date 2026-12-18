@@ -24,6 +24,13 @@ const revalidateHeaders = [
 const nextConfig = {
   poweredByHeader: false,
   deploymentId,
+  async redirects() {
+    return [
+      { source: '/marketplace', destination: '/', permanent: true },
+      { source: '/marketplace/index.html', destination: '/', permanent: true },
+      { source: '/marketplace.html', destination: '/', permanent: true },
+    ];
+  },
   async rewrites() {
     return {
       beforeFiles: [
