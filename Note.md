@@ -280,7 +280,7 @@ Marketplace is a static HTML/CSS/JavaScript application served from the Next.js 
 | pwa-install.js | PWA installation behavior |
 | manifest.webmanifest | Static Marketplace web app manifest |
 | icons/houtly-192.svg, icons/houtly-512.svg | Houtly PWA/app icon assets |
-| frontend/public/marketplace.html | Redirect document that forwards to /marketplace/index.html |
+| frontend/public/marketplace.html | Legacy entry document; Next.js redirects `/marketplace.html` to `/` |
 
 ### Actual Marketplace HTML anchors
 
