@@ -3740,7 +3740,7 @@ document.addEventListener('click', event => {
 function showView(name, options = {}) {
   if (name === 'seller') name = 'home';
   const previousView = document.querySelector('.view.active')?.id?.replace(/^view-/, '') || '';
-  if (name !== 'product') closeProductSheet();
+  if (name !== 'product' && typeof closeProductSheet === 'function') closeProductSheet();
   const leavingCategoryPage = name === 'home' && document.querySelector('.view.active')?.id === 'view-category';
   if (name === 'home') {
     // A job-category page can be left open underneath a detail route.
@@ -3800,9 +3800,7 @@ function showView(name, options = {}) {
   const routeHash = name === 'category'
     ? (state.booksPage ? 'category/books' : categoryRoute(state.activeCategory, state.activeSubcategory))
     : name === 'product'
-    ? (state.currentProduct?.listing_type && ['job', 'real_estate'].includes(state.currentProduct.listing_type)
-      ? 'product/' + encodeURIComponent(state.currentProduct.listing_type) + '/' + encodeURIComponent(state.currentProduct.id)
-      : (state.currentProduct?.id ? 'product/' + encodeURIComponent(state.currentProduct.id) : (options.optimistic ? appRouteFromLocation() : 'product')))
+    ? (state.currentProduct?.id ? 'product/' + encodeURIComponent(state.currentProduct.id) : (options.optimistic ? appRouteFromLocation() : 'product'))
     : name === 'store'
       ? (state.currentStoreId ? 'store/' + encodeURIComponent(state.currentStoreId) : (options.optimistic ? appRouteFromLocation() : 'store'))
       : name;
@@ -7091,7 +7089,7 @@ function bindK24Detail(root, urls) {
   main?.querySelector('img')?.addEventListener('load', () => main.classList.add('is-loaded'));
   main?.addEventListener('click', () => { if (urls.length) openReviewPhotoViewer(urls, Number(main.dataset.k24Photo) || 0); });
   root.querySelectorAll('[data-k24-back]').forEach(btn => btn.addEventListener('click', () => { if (history.length > 1) history.back(); else void showView('home'); }));
-  root.querySelectorAll('[data-k24-home]').forEach(btn => btn.addEventListener('click', () => { closeProductSheet?.(); void showView('home'); window.scrollTo({ top: 0, behavior: 'instant' }); }));
+  root.querySelectorAll('[data-k24-home]').forEach(btn => btn.addEventListener('click', () => { if (typeof closeProductSheet === 'function') closeProductSheet(); void showView('home'); window.scrollTo({ top: 0, behavior: 'instant' }); }));
   bindK24StickyHeader();
 }
 // Phone product page: the compact header (back · photo · title · price) appears once the big photo scrolls away.
@@ -7111,10 +7109,7 @@ function renderProductDetail(options = {}) {
   const p = state.currentProduct;
   const vendorRecord = state.currentVendor || p?.vendors || p?.vendor || {};
   if (!p) return;
-  if (p.listing_type === 'real_estate') {
-    renderMarketplaceListingInProductDetail(p, options);
-    return;
-  }
+  if (p.listing_type === 'real_estate') return;
   const v = {
     id: vendorRecord.id || p.vendor_id || null,
     store_name: vendorRecord.store_name || p.store_name || 'ហាងអ្នកលក់',
@@ -7324,7 +7319,7 @@ function renderProductDetail(options = {}) {
   </div>`, options);
 
   // Populate the adjacent details popup for product listings as well as jobs/properties.
-  closeProductSheet();
+  if (typeof closeProductSheet === 'function') closeProductSheet();
   $('productDetail').querySelectorAll('[data-product-sheet]').forEach(row => row.addEventListener('click', () => openProductSheet(row.dataset.productSheet, row.querySelector('b')?.textContent || '')));
 
   const copyProductIdButton = $('productDetail').querySelector('[data-copy-product-code]');
@@ -7536,7 +7531,7 @@ function renderProductDetail(options = {}) {
     const store = e.target.closest('[data-action="store"]');
     if (store) void openStorefront(store.dataset.vendorId);
   });
-  void refreshProductStoreCount(v.id);
+  if (typeof refreshProductStoreCount === 'function') void refreshProductStoreCount(v.id);
 }
 
 let productDetailZoomController = null;
@@ -8755,7 +8750,7 @@ async function renderProfileTab() {
   syncAccountSection(state.profileTab);
   // Each tab sets its own count; clear the previous tab's ("4 ប្រកាស" showed on «ហាងរបស់ខ្ញុំ»).
   if ($('profileActivityCount')) $('profileActivityCount').textContent = '';
-  const cancelSkeleton = scheduleSkeleton(renderProfileTabSkeleton);
+  const cancelSkeleton = typeof scheduleSkeleton === 'function' ? scheduleSkeleton(renderProfileTabSkeleton) : null;
   try {
     if (state.profileTab === 'overview') {
       await renderAccountOverview();
@@ -8794,7 +8789,7 @@ async function renderProfileTab() {
   } catch (e) {
     $('profileTabContent').innerHTML = `<p class="text-xs text-rose-600">${esc(e.message)}</p>`;
   } finally {
-    cancelSkeleton();
+    cancelSkeleton?.();
   }
 }
 
@@ -8899,9 +8894,9 @@ function renderMyPostFullEditForm(post) {
   const isJob = post.type === 'job';
   const categories = Object.entries(isJob ? LISTING_TAXONOMY.jobs : LISTING_TAXONOMY.properties);
   const hasCurrentCategory = categories.some(([key]) => key === String(post.category || ''));
-  const currentCategoryLabel = isJob ? jobCategoryLabel(post.category) : (MARKETPLACE_TAXONOMY.property?.types?.[post.category] || post.category);
+  const currentCategoryLabel = isJob ? String(post.category || '') : (MARKETPLACE_TAXONOMY.property?.types?.[post.category] || post.category);
   const currentCategoryOption = post.category && !hasCurrentCategory ? `<option value="${esc(post.category)}" selected>${esc(currentCategoryLabel)}</option>` : '';
-  const categoryOptions = currentCategoryOption + categories.map(([key, item]) => `<option value="${esc(key)}" ${post.category === key ? 'selected' : ''}>${esc(isJob ? jobCategoryLabel(key) : (MARKETPLACE_TAXONOMY.property?.types?.[key] || item.label || item.name || key))}</option>`).join('');
+  const categoryOptions = currentCategoryOption + categories.map(([key, item]) => `<option value="${esc(key)}" ${post.category === key ? 'selected' : ''}>${esc(isJob ? key : (MARKETPLACE_TAXONOMY.property?.types?.[key] || item.label || item.name || key))}</option>`).join('');
   const images = Array.isArray(post.image_items) ? post.image_items : [];
   const specs = post.specifications && typeof post.specifications === 'object' ? { ...post.specifications } : {};
   const googleMapUrl = specs.google_map_url || '';
@@ -14753,23 +14748,7 @@ function bindEvents() {
 
   $('productDetailType').addEventListener('change', () => renderProductSpecFields($('productCategory').value));
   $('productSubcategory').addEventListener('change', () => renderProductTypeOptions($('productCategory').value, ''));
-  const propertyCategory = $('propertyCategory');
-  const propertySubcategory = $('propertySubcategory');
-  const propertyDetailType = $('propertyDetailType');
-  if (propertyCategory && propertySubcategory && propertyDetailType) {
-    propertyCategory.addEventListener('change', () => {
-      fillTaxonomySelect(propertyCategory, propertySubcategory, propertyDetailType, LISTING_TAXONOMY.properties);
-      renderListingSpecFields('property', propertyCategory.value);
-    });
-  }
-  // Rooms only make sense for homes / rooms / condos, not land or shops.
-  const syncPropertyRooms = () => {
-    const noRooms = ['land', 'land_rent', 'commercial_sale', 'commercial_rent', 'agent_services'].includes($('propertyCategory')?.value);
-    document.querySelectorAll('#propertyListingForm [data-property-rooms]').forEach(label => { label.classList.toggle('hidden', noRooms); const input = label.querySelector('input'); if (input && noRooms) input.value = ''; });
-  };
-  $('propertyCategory')?.addEventListener('change', syncPropertyRooms);
   bindListingImageAlbums();
-  $('propertyListingForm')?.addEventListener('submit', (event) => { event.preventDefault(); void submitNewListing(event.currentTarget, '/api/real-estate', 'property'); });
   bindPostingDraftPersistence();
   applySiteTheme(document.documentElement.dataset.theme, false);
   $('themeToggleBtn')?.addEventListener('click', () => {
@@ -19171,7 +19150,7 @@ async function boot() {
 
 void boot();
 initCart();
-initProductImageSaveContextMenu();
+if (typeof initProductImageSaveContextMenu === 'function') initProductImageSaveContextMenu();
 
 // Modern dropdown for sort and filter selects. The native <select> stays (hidden) as the source of
 // truth, so existing "change" handlers keep working. PC: a small list under the button.
