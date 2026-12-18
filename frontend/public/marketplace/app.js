@@ -19053,7 +19053,7 @@ async function boot() {
 
   // Activate the requested route immediately; data and auth restoration continue in the background.
   void showView(initialView, { optimistic: true, deferLoad: true, preserveScroll: true, fromHistory: true });
-  if (bootRouteParts[0] === 'systems') { history.replaceState(null, '', '#category/systems'); openCategoryPage('systems', 'all', { fromHistory: true, preserveScroll: true }); }
+  if (bootRouteParts[0] === 'systems') { syncAppRoute('category/systems',{replace:true}); openCategoryPage('systems', 'all', { fromHistory: true, preserveScroll: true }); }
   document.documentElement.classList.remove('route-restoring');
   if (window.__houtlyRouteRestoreSafetyTimer) {
     window.clearTimeout(window.__houtlyRouteRestoreSafetyTimer);
