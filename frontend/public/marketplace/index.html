@@ -170,7 +170,7 @@
       var navigationEntry = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
       if (navigationEntry && navigationEntry.type === 'reload') document.documentElement.classList.add('document-refresh');
       if (navigationEntry && navigationEntry.type === 'reload') window.setTimeout(function () { document.documentElement.classList.add('document-refresh-ready'); }, 12000);
-      var allowed = ['home', 'profile', 'admin', 'product', 'category'];
+      var allowed = ['home', 'profile', 'admin', 'product', 'category', 'stock'];
       var rawHash = String(window.location.hash || '').replace(/^#/, '');
       if (rawHash === 'systems') { rawHash = 'category/systems'; window.history.replaceState(null, '', '#category/systems'); }
       var parts = rawHash.split('/');
