@@ -651,7 +651,7 @@
               <button type="button" class="acc2-sc" data-profile-tab="follows"><span data-icon="store" data-icon-size="26"></span><span>ហាងតាមដាន</span></button>
               <button type="button" class="acc2-sc" data-open-viewed><span data-icon="clock" data-icon-size="26"></span><span>បានមើល</span></button>
               <button type="button" class="acc2-sc" data-profile-tab="addresses"><span data-icon="pin" data-icon-size="26"></span><span>អាសយដ្ឋាន</span></button>
-              <button type="button" class="acc2-sc" data-action="open-chat"><span data-icon="chat" data-icon-size="26"></span><span>សារ</span><b class="acc2-badge" id="accChatBadge" hidden></b></button>
+              <button hidden disabled type="button" class="acc2-sc" data-action="open-chat"><span data-icon="chat" data-icon-size="26"></span><span>សារ</span><b class="acc2-badge" id="accChatBadge" hidden></b></button>
             </div>
             <button type="button" class="acc2-strip" id="profileApplyTop" hidden><span data-icon="store" data-icon-size="20"></span><span class="acc2-strip-text" id="profileApplyLabel">បើកហាងលក់នៅ Houtly</span><span data-icon="chevronRight" data-icon-size="16"></span></button>
           </section>
@@ -1309,7 +1309,7 @@
 
   <nav class="mobile-market-nav" id="mobileMarketNav" aria-label="ម៉ឺនុយ">
     <button type="button" data-view="home" class="mobile-market-item active"><span data-nav-icon="store"></span><small>ទំព័រដើម</small></button>
-    <button type="button" data-action="open-chat" class="mobile-market-item"><span data-nav-icon="chat"></span><small>សារ</small></button>
+    <button hidden disabled type="button" data-action="open-chat" class="mobile-market-item"><span data-nav-icon="chat"></span><small>សារ</small></button>
     <button type="button" data-action="post-ad" class="mobile-market-item mobile-nav-post" aria-label="ប្រកាស"><span class="mobile-nav-post-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><small>ប្រកាស</small></button>
     <button type="button" data-action="cart" class="mobile-market-item"><span data-nav-icon="cart"></span><small>កន្ត្រក</small><b class="saved-count-badge" data-cart-count hidden></b></button>
     <button type="button" data-view="profile" class="mobile-market-item"><span data-nav-icon="user"></span><small>គណនី</small></button>
@@ -1571,7 +1571,7 @@
   </div>
 
   <!-- 5. Unified Buyer / Seller Chat — Telegram-style side drawer: chat list + conversation -->
-  <div aria-hidden="true" class="modal tg-chat is-empty" id="sellerChatModal">
+  <div hidden aria-hidden="true" class="modal tg-chat is-empty" id="sellerChatModal">
     <section class="modal-box tg-shell" aria-label="ឆាតអ្នកទិញ និងអ្នកលក់">
 
       <!-- Chat list (left column on PC, first screen on phone) -->
