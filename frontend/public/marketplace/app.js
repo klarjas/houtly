@@ -14744,15 +14744,15 @@ function bindEvents() {
 
   $('productDetailType').addEventListener('change', () => renderProductSpecFields($('productCategory').value));
   $('productSubcategory').addEventListener('change', () => renderProductTypeOptions($('productCategory').value, ''));
-  $('propertyCategory').addEventListener('change', () => { fillTaxonomySelect($('propertyCategory'), $('propertySubcategory'), $('propertyDetailType'), LISTING_TAXONOMY.properties); renderListingSpecFields('property', $('propertyCategory').value); });
+  $('propertyCategory')?.addEventListener('change', () => { fillTaxonomySelect($('propertyCategory'), $('propertySubcategory'), $('propertyDetailType'), LISTING_TAXONOMY.properties); renderListingSpecFields('property', $('propertyCategory').value); });
   // Rooms only make sense for homes / rooms / condos, not land or shops.
   const syncPropertyRooms = () => {
     const noRooms = ['land', 'land_rent', 'commercial_sale', 'commercial_rent', 'agent_services'].includes($('propertyCategory')?.value);
     document.querySelectorAll('#propertyListingForm [data-property-rooms]').forEach(label => { label.classList.toggle('hidden', noRooms); const input = label.querySelector('input'); if (input && noRooms) input.value = ''; });
   };
-  $('propertyCategory').addEventListener('change', syncPropertyRooms);
+  $('propertyCategory')?.addEventListener('change', syncPropertyRooms);
   bindListingImageAlbums();
-  $('propertyListingForm').addEventListener('submit', (event) => { event.preventDefault(); void submitNewListing(event.currentTarget, '/api/real-estate', 'property'); });
+  $('propertyListingForm')?.addEventListener('submit', (event) => { event.preventDefault(); void submitNewListing(event.currentTarget, '/api/real-estate', 'property'); });
   bindPostingDraftPersistence();
   applySiteTheme(document.documentElement.dataset.theme, false);
   $('themeToggleBtn')?.addEventListener('click', () => {
