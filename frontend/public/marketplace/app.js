@@ -10758,7 +10758,7 @@ async function submitNewListing(form, endpoint, kind) {
 }
 
 async function renderProductForm(product = null) {
-  if (!isSellerAccount()) { openSellerModal(); return; }
+  if (!isAdmin()) { openSellerModal(); return; }
   const form = $('productForm'), modal = $('productFormModal');
   const draftKey = postingDraftStorageKey('product', form, product?.id || 'new');
   if (modal.dataset.postingDraftKey === draftKey) { openModal('productFormModal'); return; }
@@ -14732,7 +14732,7 @@ function bindEvents() {
     const kind = button.dataset.createKind;
     closeModal('listingTypeModal');
     if (kind === 'product') {
-      if (isSellerAccount()) renderProductForm();
+      if (isAdmin()) renderProductForm();
       else openSellerModal();
     } else if (kind === 'real_estate') openPropertyListingForm();
     else if (kind === 'book' && isAdmin()) { void loadLibraryBooks().catch(() => {}); void openBookDrawer(null); }
