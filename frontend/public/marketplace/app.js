@@ -3463,10 +3463,10 @@ async function apiUploadRequest(path, formData, onProgress, allowRefresh = true)
 }
 
 const isAdmin = () => state.me?.isAdmin === true || state.me?.profile?.role === 'admin';
-const isSellerAccount = () => Boolean(state.me?.vendor && state.me.vendor.status !== 'blocked');
+const isSellerAccount = () => false;
 // An account that opened a shop is shown as the shop (name, logo, cover), not as a person.
 // Admins are an admin account, not a shop account (their shop is in «ផ្ទាំងគ្រប់គ្រងហាង»).
-const shopAccount = () => (isSellerAccount() && !isAdmin() && state.me.vendor.store_name ? state.me.vendor : null);
+const shopAccount = () => null;
 const accountDisplayName = () => shopAccount()?.store_name || profileName();
 const accountAvatarUrl = () => { const shop = shopAccount(); return shop ? (shop.store_logo_url || '') : (state.me?.profile?.avatar_url || ''); };
 async function openShopSettings() {
@@ -3738,7 +3738,7 @@ document.addEventListener('click', event => {
   state.scrollSaveTimer = setTimeout(() => { state.scrollSaveTimer = null; saveRouteStateSnapshot(); }, 100);
 }, true);
 function showView(name, options = {}) {
-  if (name === 'seller' || name === 'stock') name = 'home';
+  if (name === 'seller') name = 'home';
   const previousView = document.querySelector('.view.active')?.id?.replace(/^view-/, '') || '';
   if (name !== 'product') closeProductSheet();
   const leavingCategoryPage = name === 'home' && document.querySelector('.view.active')?.id === 'view-category';
