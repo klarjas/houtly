@@ -18361,10 +18361,10 @@ function loadPdfJs() {
   if (!pdfjsScript) {
     pdfjsScript = new Promise((resolve, reject) => {
       const s = document.createElement('script');
-      s.src = './vendor/pdfjs/pdf.min.js';
+      s.src = '/marketplace/vendor/pdfjs/pdf.min.js';
       s.onload = () => {
         if (!window.pdfjsLib) { reject(new Error('pdf.js')); return; }
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdfjs/pdf.worker.min.js';
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/marketplace/vendor/pdfjs/pdf.worker.min.js';
         // start the worker now (its script is the big part), and reuse it for every book
         try { window.houtlyPdfWorker = window.houtlyPdfWorker || new window.pdfjsLib.PDFWorker({ name: 'houtly-books' }); } catch {}
         resolve(window.pdfjsLib);
