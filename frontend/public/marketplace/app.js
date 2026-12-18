@@ -3800,7 +3800,9 @@ function showView(name, options = {}) {
   const routeHash = name === 'category'
     ? (state.booksPage ? 'category/books' : categoryRoute(state.activeCategory, state.activeSubcategory))
     : name === 'product'
-    ? (state.currentProduct?.id ? 'product/' + encodeURIComponent(state.currentProduct.id) : (options.optimistic ? appRouteFromLocation() : 'product'))
+    ? (state.currentProduct?.listing_type && ['job', 'real_estate'].includes(state.currentProduct.listing_type)
+      ? 'product/' + encodeURIComponent(state.currentProduct.listing_type) + '/' + encodeURIComponent(state.currentProduct.id)
+      : (state.currentProduct?.id ? 'product/' + encodeURIComponent(state.currentProduct.id) : (options.optimistic ? appRouteFromLocation() : 'product')))
     : name === 'store'
       ? (state.currentStoreId ? 'store/' + encodeURIComponent(state.currentStoreId) : (options.optimistic ? appRouteFromLocation() : 'store'))
       : name;
