@@ -512,10 +512,10 @@ server.js is the Express + Next.js integration point. It initializes middleware,
 | account-home.js | Buyer account home, saved delivery addresses and followed shops; /api/me/addresses, /api/me/follows, /api/me/account-home |
 | inventory.js | Private shop stock locations/items/levels/movements/history/transfers/team/invites; /api/inventory/* |
 | moderation.js | Admin moderation search/reports/delete/unblock and user notices; /api/admin/moderation/* and /api/me/notices* |
-| my-posts.js | Owner-scoped list/update/delete across supported post types; /api/my-posts |
+| my-posts.js | Retained legacy source; route registration is retired for single-store Houtly (no active /api/my-posts endpoints) |
 | order-bot.js | Separate Telegram order-notification bot linking/preferences/webhook; /api/me/order-bot* and /api/order-bot/webhook |
 | product-studio.js | Product Studio list/upload/rollback API; /api/admin/product-studio* |
-| seller-chat.js | Buyer/seller conversations, preferences, archive and text/voice/image/location messages; /api/seller-chat/* |
+| seller-chat.js | Retained legacy source; route registration is retired for single-store Houtly (no active /api/seller-chat endpoints) |
 | shopping-assistant.js | Rate-limited assistant chat endpoint; /api/assistant/chat; model endpoint/config is environment-driven |
 | support-chat.js | User/Admin support conversations, messages and archives; /api/chat* and /api/admin/chats* |
 
@@ -524,11 +524,11 @@ server.js is the Express + Next.js integration point. It initializes middleware,
 | Module | Endpoint family |
 |---|---|
 | Inventory | /api/inventory/* — locations, items, movements, levels, history, transfers, lookup, team and invitations |
-| Seller chat | /api/seller-chat/* — inbox, conversations, preferences, messages, voice, image and location |
+| Seller chat | Retired from Houtly runtime; legacy tables/migrations/source retained without active API registration |
 | Support chat | /api/chat* and /api/admin/chats* — support messages, archives and Admin conversations |
 | Product Studio | /api/admin/product-studio, /api/admin/product-studio/upload, /api/admin/product-studio/:id/rollback |
 | Moderation | /api/admin/moderation/* and /api/me/notices* |
-| Owner posts | /api/my-posts and /api/my-posts/:type/:id |
+| Owner posts | Retired from Houtly runtime; legacy source/data retained without active API registration |
 | Buyer account | /api/me/addresses*, /api/me/follows and /api/me/account-home |
 | Order bot | /api/me/order-bot* and /api/order-bot/webhook |
 | Shopping assistant | /api/assistant/chat |
@@ -784,4 +784,6 @@ Do not change a similarly named file until the actual route and call chain prove
 - Retire public non-commerce posting/listing surfaces such as property, jobs, community posts and stories. Public discovery, saved items and recently viewed should be product-only.
 - Preserve customer authentication, customer profile, Accessories product discovery, cart, checkout, orders, Admin product management, Telegram product media, and the independent Inventory implementation unless the owner separately changes scope.
 - This is a feature-scope retirement, **not permission to erase historical data**. Keep legacy seller/vendor records, old listing rows, reports, Telegram media, tables and migrations unless the owner gives separate explicit authorization after a data-impact review. Do not drop database tables as part of this frontend/backend change.
+- Buyer-to-seller messaging (`/api/seller-chat/*`) and owner My Posts (`/api/my-posts*`) are not registered in the Houtly runtime; their legacy source files, database tables, migrations, conversations, reports and media are retained. The separate customer-to-Admin Support Chat (`/api/chat*`, `/api/admin/chats*`) remains active.
+- Hide buyer-to-seller chat entry points on customer profile, mobile navigation, product details and legacy storefront headers. Customer checkout, order support and Admin support chat remain separate.
 - For the approved implementation, see PR #10 (branch refactor/houtly-single-store-ecommerce). No merge or deployment is implied by this decision.
