@@ -2182,56 +2182,7 @@ registerModerationRoutes(app, { supabase, authenticate, requireAdmin, mediaProxy
 registerInventoryRoutes(app, { supabase, authenticate, upload, uploadToTelegram, imageUploadError, deleteTelegramMessage, mediaProxyUrl, clean, fail });
 const POSTING_BLOCKED_MESSAGE = 'គណនីរបស់អ្នកត្រូវបានបិទមិនឲ្យផុស ព្រោះបំពានច្បាប់ការផុស។ សូមទាក់ទង Admin។';
 app.post('/api/real-estate', authenticate, (_req, res) => fail(res, 410, 'Real-estate listings are not supported on Houtly.'));
-/* Retired real-estate publishing implementation retained temporarily for compatibility review.
-app.post('/api/real-estate', authenticate, upload.fields([{name:'images',maxCount:10},{name:'image',maxCount:1}]), async (req, res) => {
-  if (await postingBlocked(supabase, req.user.id)) return fail(res, 403, POSTING_BLOCKED_MESSAGE);
-  if(!db(res))return;
-  const body=req.body||{};
-  const title=listingText(body.title,160);
-  const category=listingText(body.category,40).toLowerCase();
-  const youtubeVideoUrl=normalizeYoutubeVideoUrl(body.youtube_video_url);
-  if(youtubeVideoUrl===false)return fail(res,400,'YouTube Video Link មិនត្រឹមត្រូវទេ។');
-  const price=body.price===''||body.price==null?null:Number(body.price);
-  const area=body.area_sqm===''||body.area_sqm==null?null:Number(body.area_sqm);
-  if(title.length<2||!/^[a-z0-9_]{2,40}$/.test(category))return fail(res,400,'សូមបំពេញចំណងជើង និងប្រភេទអចលនទ្រព្យត្រឹមត្រូវ។');
-  if(price!=null&&(!Number.isFinite(price)||price<0))return fail(res,400,'តម្លៃមិនត្រឹមត្រូវ។');
-  if(area!=null&&(!Number.isFinite(area)||area<0))return fail(res,400,'ទំហំផ្ទៃដីមិនត្រឹមត្រូវ។');
-  if(['house_sale','house_rent','condo_sale','apartment_rent','land','land_rent','commercial_sale','commercial_rent','room_rent'].includes(category)&&price==null)return fail(res,400,'សូមបញ្ចូលតម្លៃលក់ ឬជួល។');
-  const images=[...(req.files?.images||[]),...(req.files?.image||[])].slice(0,10);
-  for(const image of images){const problem=imageUploadError(image, 20 * 1024 * 1024);if(problem)return fail(res,400,problem);}
-  const uploaded=[];
-  let failureStage='telegram_upload';
-  try{
-    for(const image of images)uploaded.push(await uploadToTelegram(image));
-    const primary=uploaded[0]||null;
-    failureStage='database_insert';
-    const row={
-      user_id:req.user.id,title,description:listingText(body.description,5000),short_description:listingText(body.short_description,300),
-      category,subcategory:listingText(body.subcategory,120),detail_type:listingText(body.detail_type,120),
-      location:listingText(body.location,120),address:listingText(body.address,300),
-      province_code:listingText(body.province_code,2),district_code:listingText(body.district_code,4),
-      commune_code:listingText(body.commune_code,6),village_code:listingText(body.village_code,8),price,
-      price_period:['daily','monthly','yearly','total','negotiable'].includes(body.price_period)?body.price_period:'total',
-      area_sqm:area,bedrooms:body.bedrooms===''||body.bedrooms==null?null:Math.max(0,Number(body.bedrooms)),
-      bathrooms:body.bathrooms===''||body.bathrooms==null?null:Math.max(0,Number(body.bathrooms)),
-      specifications:listingObject(body.specifications),youtube_video_url:youtubeVideoUrl,
-      image_file_id:primary?.fileId||null,image_message_id:primary?.messageId||null,image_mime_type:primary?.mimeType||null,
-      image_gallery:uploaded.map(item=>({file_id:item.fileId,message_id:item.messageId,mime_type:item.mimeType})),status:'active',expires_at:new Date(Date.now()+7*86400000).toISOString()
-    };
-    const {data,error}=await supabase.from('property_listings').insert(row).select().single();
-    if(error)throw error;
-    return res.status(201).json({data:{...data,image_url:primary?mediaProxyUrl(primary.fileId,primary.mimeType):null,image_urls:uploaded.map(item=>mediaProxyUrl(item.fileId,item.mimeType))}});
-  }catch(error){
-    for(const item of uploaded)if(item?.messageId)await deleteTelegramMessage(item.messageId);
-    console.error('Real-estate listing create failed:', {
-      stage:failureStage,message:error.message,code:error.code||null,
-      details:error.details||null,hint:error.hint||null
-    });
-    return fail(res,400,'មិនអាចបង្ហោះអចលនទ្រព្យបានទេ។ សូមពិនិត្យ Database migration និងព័ត៌មានដែលបានបំពេញ។');
-  }
-});
 
-*/
 // Store hierarchical product taxonomy outside the legacy product record and image workflow.
 app.put('/api/products/:id/listing-details', authenticate, async (req, res) => {
   if (!db(res)) return;
