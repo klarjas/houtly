@@ -3795,7 +3795,7 @@ function showView(name, options = {}) {
   document.documentElement.dataset.initialView = name;
   syncHomeHeader(true);
   if (name === 'home' && previousView !== 'home') {
-    void Promise.all([loadHomeProperties(), loadHomeHighlights()]);
+    void loadHomeHighlights();
   }
   const routeHash = name === 'category'
     ? (state.booksPage ? 'category/books' : categoryRoute(state.activeCategory, state.activeSubcategory))
@@ -7111,7 +7111,7 @@ function renderProductDetail(options = {}) {
   const p = state.currentProduct;
   const vendorRecord = state.currentVendor || p?.vendors || p?.vendor || {};
   if (!p) return;
-  if (p.listing_type === 'real_estate') return;
+  if (p.listing_type === 'real_estate') { void showView('home'); return; }
   const v = {
     id: vendorRecord.id || p.vendor_id || null,
     store_name: vendorRecord.store_name || p.store_name || 'ហាងអ្នកលក់',
@@ -10748,7 +10748,6 @@ async function submitNewListing(form, endpoint, kind) {
     document.querySelectorAll('[data-listing-type]').forEach((button) => button.classList.toggle('active', button.dataset.listingType === state.activeListingType));
     document.querySelectorAll('[data-property-type]').forEach((button) => button.classList.toggle('active', button.dataset.propertyType === 'all'));
     await loadProducts({ force: true });
-    await loadHomeProperties();
     toast('បានបង្ហោះអចលនទ្រព្យជោគជ័យ!');
   } catch (error) {
     toast(error.message || 'មិនអាចបង្ហោះប្រកាសបានទេ។', 'error');
@@ -18978,7 +18977,7 @@ async function boot() {
   // The whole top of the home page stays one skeleton (banner, titles, categories, lists) until its
   // data is in, so real and placeholder content never show mixed. Never longer than 10 s.
   const homeReady = () => $('view-home')?.classList.remove('home-loading');
-  void Promise.allSettled([loadHomeProperties(), loadHomeHighlights()]).then(homeReady);
+  void loadHomeHighlights().then(homeReady);
   setTimeout(homeReady, 10000);
   bindEvents();
   startSitePresence();
