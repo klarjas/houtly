@@ -3498,54 +3498,8 @@ function verificationDocsStatus(vendor) {
   return Object.fromEntries(VERIFICATION_DOC_KINDS.map(kind => [kind, Boolean(docs[kind]?.file_id)]));
 }
 
-app.post('/api/vendors/register', authenticate, upload.fields(VERIFICATION_DOC_KINDS.map(name => ({ name, maxCount: 1 }))), async (req, res) => {
-  const uploaded = [];
-  try {
-    const store_name = clean(req.body.store_name, 80), description = clean(req.body.description, 1000);
-    const contact_phone = clean(req.body.contact_phone, 60), address = clean(req.body.address, 300);
-    if (store_name.length < 2 || contact_phone.length < 6 || address.length < 5) return fail(res, 400, 'Complete store name, contact and address.');
-    const files = Object.fromEntries(VERIFICATION_DOC_KINDS.map(kind => [kind, req.files?.[kind]?.[0]]).filter(([, file]) => file));
-    for (const [kind, file] of Object.entries(files)) {
-      const invalid = VERIFICATION_DOC_ALLOW_PDF[kind] ? documentUploadError(file) : imageUploadError(file);
-      if (invalid) return fail(res, 400, invalid);
-    }
-    const { data: existing, error: lookupError } = await vendorFor(req.user.id);
-    if (lookupError) return fail(res, 500, 'Could not check existing seller account.');
-    if (existing?.status === 'blocked') return fail(res, 403, 'This seller account is blocked.');
-    if (existing?.status === 'approved') return fail(res, 409, 'This store is already verified.');
-    if (existing?.status === 'pending' && verificationReady(existing)) return fail(res, 409, 'Verification documents are already awaiting review.');
-    const hasFiles = Object.keys(files).length > 0;
-    if (existing && !hasFiles && !verificationReady(existing)) return fail(res, 400, 'Upload the verification documents to request verification.');
-    // A new shop may be created without documents; once documents are sent, all three must be there.
-    const priorDocs = verificationDocs(existing);
-    const missing = VERIFICATION_DOC_KINDS.filter(kind => !files[kind] && !priorDocs[kind]?.file_id);
-    if ((hasFiles || existing) && missing.length && !existing?.document_file_id) return fail(res, 400, 'Upload all three documents: owner holding ID card at the shop, ID card, and shop front.');
-
-    const nextDocs = { ...priorDocs };
-    for (const [kind, file] of Object.entries(files)) {
-      const media = await uploadToTelegram(file, undefined, { allowPdf: VERIFICATION_DOC_ALLOW_PDF[kind] });
-      uploaded.push(media);
-      nextDocs[kind] = { file_id: media.fileId, message_id: media.messageId, mime_type: media.mimeType, uploaded_at: new Date().toISOString() };
-    }
-    const values = { user_id: req.user.id, store_name, description, contact_phone, address, status: 'pending', reviewed_at: null, review_note: null };
-    if (hasFiles) values.verification_telegram_files = nextDocs;
-    const result = existing ? await supabase.from('vendors').update(values).eq('id', existing.id).select().single() : await supabase.from('vendors').insert(values).select().single();
-    if (result.error) {
-      for (const media of uploaded) await deleteTelegramMessage(media.messageId);
-      console.error('Seller registration save failed:', result.error.message);
-      return fail(res, 500, 'Could not save seller registration.');
-    }
-    for (const kind of Object.keys(files)) {
-      const old = priorDocs[kind]?.message_id;
-      if (old && old !== nextDocs[kind]?.message_id) await deleteTelegramMessage(old);
-    }
-    return res.status(existing ? 200 : 201).json({ data: { ...publicVendor(result.data), verification_docs: verificationDocsStatus(result.data) } });
-  } catch (error) {
-    for (const media of uploaded) await deleteTelegramMessage(media.messageId);
-    console.error('Seller registration failed:', error.message);
-    return fail(res, 502, 'Could not submit seller registration. Please try again.');
-  }
-});
+// Houtly is a single-store E-commerce site. Customer accounts cannot register seller shops.
+app.post('/api/vendors/register', authenticate, (_req, res) => fail(res, 403, 'Houtly is an official single-store shop. Seller registration is disabled.'));
 app.get('/api/vendor/name-history', authenticate, requireVendor, async (req, res) => {
   const { data, error } = await supabase.from('vendor_shop_name_history')
     .select('id,previous_store_name,new_store_name,changed_at')
@@ -3612,6 +3566,7 @@ app.post('/api/products', authenticate, async (req, res) => {
   if (title.length < 2 || !Number.isFinite(price) || price < 0) return fail(res, 400, 'Invalid title or price');
 
   const admin = await isAdmin(req.user.id);
+  if (!admin) return fail(res, 403, 'Only Houtly administrators can publish products.');
   let vendor = null;
   if (admin) {
     const { data: existingVendor, error: vendorLookupError } = await vendorFor(req.user.id);
