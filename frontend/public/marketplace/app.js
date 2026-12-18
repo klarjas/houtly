@@ -9153,17 +9153,6 @@ function pickSellerDoc(input) {
 }
 function openSellerModal() {
   toast('Houtly ជាហាងអនឡាញតែមួយ មិនអនុញ្ញាតឱ្យបង្កើតហាង ឬចុះឈ្មោះអ្នកលក់ទេ។', 'error');
-  return;
-  const vendor = state.me?.vendor;
-  if (vendor?.status === 'approved') { toast('ហាងរបស់អ្នកបានផ្ទៀងផ្ទាត់រួចហើយ។'); return; }
-  if (vendor?.status === 'blocked') { toast('ហាងនេះត្រូវបានបិទដោយអ្នកគ្រប់គ្រង។', 'error'); return; }
-  $('sellerApplyForm').reset();
-  $('shopName').value = vendor?.store_name || '';
-  $('shopContact').value = vendor?.contact_phone || '';
-  $('shopAddress').value = vendor?.address || '';
-  resetSellerDocPickers(vendor?.verification_docs || {}, vendor);
-  $('sellerSignupNote')?.classList.add('hidden');
-  openModal('sellerModal');
 }
 
 function revokeProductImagePreviews() {
