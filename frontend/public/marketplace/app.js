@@ -5797,8 +5797,8 @@ function openCategoryPage(category, subcategory='all', options={}) {
  renderCategoryPage(category);
  void showView('category',{fromHistory:true,preserveScroll:options.preserveScroll===true});
  const canonicalRoute=categoryRoute(category,selected.value);
- if(!options.fromHistory) window.location.hash=canonicalRoute;
- else if(String(window.location.hash||'').replace(/^#/,'')!==canonicalRoute) history.replaceState(null,'','#'+canonicalRoute);
+ if(!options.fromHistory) syncAppRoute(canonicalRoute);
+ else if(appRouteFromLocation()!==canonicalRoute) syncAppRoute(canonicalRoute,{replace:true});
  const categoryLoad = loadProducts();
  if (restoredCategoryState && options.restoreSnapshot) {
    Promise.resolve(categoryLoad).then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
