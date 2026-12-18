@@ -10,9 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { createClient } from '@supabase/supabase-js';
 import { registerSupportChat } from './support-chat.js';
 import { registerProductStudioRoutes } from './product-studio.js';
-import { registerSellerChat } from './seller-chat.js';
 import { registerShoppingAssistant } from './shopping-assistant.js';
-import { registerMyPostsRoutes } from './my-posts.js';
 import { registerOrderBotRoutes } from './order-bot.js';
 import { registerAccountHomeRoutes } from './account-home.js';
 import { registerModerationRoutes, postingBlocked } from './moderation.js';
@@ -588,7 +586,7 @@ function publicProduct(product) {
     })).sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0))
   };
 }
-registerSellerChat(app, { supabase, authenticate, requireVendor, upload, telegram, telegramStorageChatId, clean, fail, productPublicMaxAgeMs: PRODUCT_PUBLIC_MAX_AGE_MS, mediaProxyUrl, isUserOnline: userId => isUserOnline(userId) });
+// Buyer-to-seller chat is retired for Houtly single-store commerce; customer support chat remains active.
 registerLibraryRoutes(app, { supabase, authenticate, requireAdmin, upload, telegram, telegramStorageChatId, assertTelegramStorageConfig, uploadToTelegram, downloadTelegramDocumentBuffer, mediaProxyUrl, clean, fail });
 registerShoppingAssistant(app, { supabase, clean, fail, ratingsFor, publicProduct, productPublicMaxAgeMs: PRODUCT_PUBLIC_MAX_AGE_MS });
 
@@ -2175,7 +2173,7 @@ const PROPERTY_CATEGORIES = new Set(['house_sale','house_rent','condo_sale','apa
 const listingText = (value, max = 5000) => clean(value, max);
 const listingObject = value => { if (value && typeof value === 'object' && !Array.isArray(value)) return value; if (typeof value === 'string') { try { const parsed = JSON.parse(value); return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {}; } catch {} } return {}; };
 const listingArray = value => { if (Array.isArray(value)) return value; if (typeof value === 'string') { try { const parsed = JSON.parse(value); return Array.isArray(parsed) ? parsed : []; } catch {} } return []; };
-registerMyPostsRoutes(app, { supabase, authenticate, mediaProxyUrl, deleteTelegramMessage, vendorFor, upload, uploadToTelegram, imageUploadError });
+// Owner My Posts APIs are retired; customer orders and Admin product management remain active.
 const orderBot = registerOrderBotRoutes(app, { supabase, authenticate });
 registerAccountHomeRoutes(app, { supabase, authenticate, productMaxAgeMs: PRODUCT_PUBLIC_MAX_AGE_MS, mediaProxyUrl });
 registerModerationRoutes(app, { supabase, authenticate, requireAdmin, mediaProxyUrl, deleteTelegramMessage, notifyUser: orderBot.notifyUser });
