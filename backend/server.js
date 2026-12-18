@@ -2040,7 +2040,7 @@ app.get('/api/marketplace/listings', async (req, res) => {
   const limit = Math.min(50, Math.max(1, Number.parseInt(req.query.limit, 10) || 30));
   const offset = Math.min(4950, Math.max(0, Number.parseInt(req.query.offset, 10) || 0));
   const q = clean(req.query.q, 100).replace(/[%_,()]/g, '').trim();
-  const type = clean(req.query.type || 'all', 20).toLowerCase();
+  const type = 'product'; // Houtly exposes products only; legacy non-commerce listings are retired.
   const category = clean(req.query.category, 80);
   const propertyType = clean(req.query.property_type || 'all', 30).toLowerCase();
   const allowedPropertyTypes = ['all','house_sale','house_rent','condo_sale','apartment_rent','land','land_rent','commercial_sale','commercial_rent','room_rent','properties_wanted','agent_services','others_properties'];
@@ -2181,6 +2181,8 @@ registerAccountHomeRoutes(app, { supabase, authenticate, productMaxAgeMs: PRODUC
 registerModerationRoutes(app, { supabase, authenticate, requireAdmin, mediaProxyUrl, deleteTelegramMessage, notifyUser: orderBot.notifyUser });
 registerInventoryRoutes(app, { supabase, authenticate, upload, uploadToTelegram, imageUploadError, deleteTelegramMessage, mediaProxyUrl, clean, fail });
 const POSTING_BLOCKED_MESSAGE = 'គណនីរបស់អ្នកត្រូវបានបិទមិនឲ្យផុស ព្រោះបំពានច្បាប់ការផុស។ សូមទាក់ទង Admin។';
+app.post('/api/real-estate', authenticate, (_req, res) => fail(res, 410, 'Real-estate listings are not supported on Houtly.'));
+/* Retired real-estate publishing implementation retained temporarily for compatibility review.
 app.post('/api/real-estate', authenticate, upload.fields([{name:'images',maxCount:10},{name:'image',maxCount:1}]), async (req, res) => {
   if (await postingBlocked(supabase, req.user.id)) return fail(res, 403, POSTING_BLOCKED_MESSAGE);
   if(!db(res))return;
@@ -2229,6 +2231,7 @@ app.post('/api/real-estate', authenticate, upload.fields([{name:'images',maxCoun
   }
 });
 
+*/
 // Store hierarchical product taxonomy outside the legacy product record and image workflow.
 app.put('/api/products/:id/listing-details', authenticate, async (req, res) => {
   if (!db(res)) return;
@@ -3838,7 +3841,7 @@ app.delete('/api/saved/:productId', authenticate, async (req, res) => {
 });
 
 
-const allowedSavedListingTypes = new Set(['product','real_estate']);
+const allowedSavedListingTypes = new Set(['product']);
 async function verifyPublicListing(type, id) {
   const table = type === 'product' ? 'products' : 'property_listings';
   let query = supabase.from(table).select('id').eq('id', id).eq('status','active');
