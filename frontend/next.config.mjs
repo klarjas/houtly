@@ -24,6 +24,28 @@ const revalidateHeaders = [
 const nextConfig = {
   poweredByHeader: false,
   deploymentId,
+  async redirects() {
+    return [
+      { source: '/marketplace', destination: '/', permanent: true },
+      { source: '/marketplace/index.html', destination: '/', permanent: true },
+      { source: '/marketplace.html', destination: '/', permanent: true },
+    ];
+  },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: '/', destination: '/marketplace/index.html' },
+        { source: '/category/:path*', destination: '/marketplace/index.html' },
+        { source: '/product/:path*', destination: '/marketplace/index.html' },
+        { source: '/shop/:path*', destination: '/marketplace/index.html' },
+        { source: '/join/:path*', destination: '/marketplace/index.html' },
+        { source: '/account', destination: '/marketplace/index.html' },
+        { source: '/seller', destination: '/marketplace/index.html' },
+        { source: '/admin', destination: '/marketplace/index.html' },
+        { source: '/stock', destination: '/marketplace/index.html' },
+      ],
+    };
+  },
   async headers() {
     return [
       {
