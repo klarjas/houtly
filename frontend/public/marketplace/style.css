@@ -17803,3 +17803,12 @@ html body #floatingPostBtn.hidden { display: none; }
   html[data-theme] body #productFormModal #productSaveButton,
   html[data-theme] body #listingTypeModal .listing-type-option { transition: none; }
 }
+
+
+/* Keep desktop and phone Admin posting actions mutually exclusive by breakpoint. */
+@media (max-width: 639px) {
+  html body.is-site-admin > header.hd #postAdBtn { display: none; }
+}
+@media (min-width: 640px) {
+  html body.is-site-admin > header.hd #mobilePostBtn { display: none; }
+}
