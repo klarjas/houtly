@@ -151,6 +151,14 @@ function composeProductDescription(short, full) {
   return head ? head + PRODUCT_DESC_SEPARATOR + body : body;
 }
 const MARKETPLACE_UI_MESSAGES = Object.freeze({
+  "មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។": { km: "មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។", 'zh-CN': "只有 Houtly 管理员可以发布商品。", en: "Only Houtly Admin can publish products." },
+  "HOUTLY ADMIN": { km: "អ្នកគ្រប់គ្រង HOUTLY", 'zh-CN': "HOUTLY 管理员", en: "HOUTLY ADMIN" },
+  "HOUTLY STORE": { km: "ហាង HOUTLY", 'zh-CN': "HOUTLY 商店", en: "HOUTLY STORE" },
+  "ព័ត៌មានមូលដ្ឋាន": { km: "ព័ត៌មានមូលដ្ឋាន", 'zh-CN': "基本信息", en: "Basic information" },
+  "តម្លៃ និងស្តុក": { km: "តម្លៃ និងស្តុក", 'zh-CN': "价格与库存", en: "Pricing & stock" },
+  "ការពិពណ៌នា": { km: "ការពិពណ៌នា", 'zh-CN': "商品描述", en: "Description" },
+  "រូបភាពផលិតផល": { km: "រូបភាពផលិតផល", 'zh-CN': "商品图片", en: "Product images" },
+  "ឧ. ខ្សែសាក USB-C 65W / កាបូបដាក់ Laptop": { km: "ឧ. ខ្សែសាក USB-C 65W / កាបូបដាក់ Laptop", 'zh-CN': "例如：USB-C 65W 充电线 / 笔记本电脑包", en: "e.g. USB-C 65W charging cable / laptop bag" },
   "ត្រឡប់ទៅខាងលើ": { 'zh-CN': "返回顶部", en: "Back to top" },
   "ដំឡើងកម្មវិធី": { km: "ដំឡើងកម្មវិធី", 'zh-CN': "安装应用", en: "Install app" },
   "សូមចុច Share រួចជ្រើស Add to Home Screen ដើម្បីដំឡើងកម្មវិធី។": { km: "សូមចុច Share រួចជ្រើស Add to Home Screen ដើម្បីដំឡើងកម្មវិធី។", 'zh-CN': "点击分享按钮，然后选择“添加到主屏幕”以安装应用。", en: "Tap Share, then choose Add to Home Screen to install the app." },
@@ -3463,6 +3471,7 @@ async function apiUploadRequest(path, formData, onProgress, allowRefresh = true)
 }
 
 const isAdmin = () => state.me?.isAdmin === true || state.me?.profile?.role === 'admin';
+const canManageProducts = () => isAdmin();
 const isSellerAccount = () => false;
 // An account that opened a shop is shown as the shop (name, logo, cover), not as a person.
 // Admins are an admin account, not a shop account (their shop is in «ផ្ទាំងគ្រប់គ្រងហាង»).
@@ -3913,9 +3922,19 @@ function syncHeader() {
   $('navRole').textContent = admin ? 'Admin' : seller ? 'Seller' : logged ? 'Buyer' : 'Guest';
   setAvatar($('navAvatar'), accountAvatarUrl(), accountDisplayName());
 
-  $('postAdBtn').classList.toggle('hidden', !logged || !admin);
+  const postTriggers = [
+    $('postAdBtn'),
+    $('mobilePostBtn'),
+    $('floatingPostBtn'),
+    document.querySelector('#mobileMarketNav [data-action="post-ad"]')
+  ];
+  postTriggers.forEach(element => {
+    if (!element) return;
+    element.hidden = !admin;
+    if ('disabled' in element) element.disabled = !admin;
+    element.classList.toggle('hidden', !admin);
+  });
   document.querySelectorAll('[data-home-side="viewed"]').forEach(button => button.classList.toggle('hidden', !logged));
-  $('mobilePostBtn').classList.toggle('hidden', !logged || !admin);
 
   const menu = $('profileMenu');
   // Shop accounts: «គណនីរបស់ខ្ញុំ» is already the shop (with «គ្រប់គ្រងហាង» on the account page), so no second item.
@@ -10639,6 +10658,8 @@ function showPostingDraftRestoreNotice(draft, kind) {
 }
 
 function openListingTypeChooser() {
+  if (!requireLogin()) return;
+  if (!canManageProducts()) { toast('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។', 'error'); return; }
   prefetchCambodiaGeo();
   // «សៀវភៅ»: only Admin accounts post books (moved here from the books page)
   const book = document.querySelector('#listingTypeModal [data-create-kind="book"]'); if (book) book.hidden = !isAdmin();
@@ -10749,7 +10770,7 @@ async function submitNewListing(form, endpoint, kind) {
 
 async function renderProductForm(product = null) {
   if (!requireLogin()) return;
-  if (!isAdmin()) { toast('មានតែអ្នកគ្រប់គ្រង Houtly ប៉ុណ្ណោះដែលអាចបន្ថែម ឬកែប្រែផលិតផលបាន។', 'error'); return; }
+  if (!canManageProducts()) { toast('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។', 'error'); return; }
   const form = $('productForm'), modal = $('productFormModal');
   const draftKey = postingDraftStorageKey('product', form, product?.id || 'new');
   if (modal.dataset.postingDraftKey === draftKey) { openModal('productFormModal'); return; }
@@ -10757,7 +10778,7 @@ async function renderProductForm(product = null) {
   revokeProductImagePreviews();
   state.selectedProductImages = [];
   $('productForm').reset();
-  $('productLocation').value = '';
+  $('productLocation').value = product ? normalizeKhLocation(product.location) : 'ភ្នំពេញ';
   ['Province','District','Commune','Village'].forEach(level => { const field = $('product' + level + 'Code'); if (field) field.value = ''; });
   $('productSubcategory').innerHTML = '<option value="">ជ្រើសរើសផ្នែករង</option>';
   $('productDetailType').innerHTML = '<option value="">ជ្រើសរើសប្រភេទលម្អិត</option>';
@@ -14710,7 +14731,11 @@ function bindEvents() {
 
   // Header & Navigation
 
-  $('postAdBtn').addEventListener('click', () => { if (requireLogin()) openListingTypeChooser(); });
+  $('postAdBtn').addEventListener('click', () => {
+    if (!requireLogin()) return;
+    if (!canManageProducts()) { toast('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។', 'error'); return; }
+    openListingTypeChooser();
+  });
   $('mobilePostBtn').addEventListener('click', () => $('postAdBtn').click());
   $('floatingPostBtn')?.addEventListener('click', () => $('postAdBtn').click());
   // Touching / hovering a post button starts the location download before the form is needed.
@@ -14723,10 +14748,10 @@ function bindEvents() {
     const kind = button.dataset.createKind;
     closeModal('listingTypeModal');
     if (kind === 'product') {
-      if (isAdmin()) renderProductForm();
-      else toast('មានតែអ្នកគ្រប់គ្រង Houtly ប៉ុណ្ណោះដែលអាចបន្ថែម ឬកែប្រែផលិតផលបាន។', 'error');
+      if (!canManageProducts()) { toast('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។', 'error'); return; }
+      void renderProductForm();
     } else if (kind === 'real_estate') openPropertyListingForm();
-    else if (kind === 'book' && isAdmin()) { void loadLibraryBooks().catch(() => {}); void openBookDrawer(null); }
+    else if (kind === 'book' && canManageProducts()) { void loadLibraryBooks().catch(() => {}); void openBookDrawer(null); }
   }));
   $('productCategory').addEventListener('change', () => { renderProductTaxonomy($('productCategory').value); renderProductTagPicker(); });
   $('productTagSuggest')?.addEventListener('click', e => { const b = e.target.closest('[data-tag-add]'); if (b) addProductFormTag(b.dataset.tagAdd); });
@@ -14775,7 +14800,11 @@ function bindEvents() {
     if (a === 'stock') showView('stock');
     if (a === 'saved') void openSavedDrawer();
     if (a === 'open-chat') void openSellerChatInbox();
-    if (a === 'post-ad') $('postAdBtn')?.click();
+    if (a === 'post-ad') {
+      if (!requireLogin()) return;
+      if (!canManageProducts()) { toast('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។', 'error'); return; }
+      openListingTypeChooser();
+    }
     if (a === 'cart' && b.closest('#mobileMarketNav')) openCart();
     if (a === 'login') openAuth();
     if (a === 'logout') void (async () => {
@@ -14948,13 +14977,13 @@ function bindEvents() {
     }
     const shortDesc = $('productShortDesc').value.trim();
     const fullDesc = $('productDescription').value.trim();
-    if (!$('productLocation').value.trim()) { toast('សូមជ្រើសរើសទីតាំងយ៉ាងហោចណាស់ដល់ស្រុក/ខណ្ឌ។', 'error'); return; }
+    const productLocation = $('productLocation').value.trim() || 'ភ្នំពេញ';
     { const op = $('productOriginalPrice')?.value, sell = Number($('productPrice').value);
       if (op !== undefined && op !== '' && Number(op) > 0 && !(Number(op) > sell)) { toast('តម្លៃដើម មុនបញ្ចុះ ត្រូវតែធំជាងតម្លៃលក់។', 'error'); $('productOriginalPrice')?.focus(); return; } }
     const payload = {
       title: $('productTitle').value.trim(), price: Number($('productPrice').value),
       original_price: $('productOriginalPrice')?.value === '' ? null : Number($('productOriginalPrice')?.value),
-      category: $('productCategory').value, location: $('productLocation').value,
+      category: $('productCategory').value, location: productLocation,
       condition: $('productCondition').value, short_description: stripProductDescMarkers(shortDesc),
       description: composeProductDescription(shortDesc, fullDesc),
       stock: Number($('productStock')?.value ?? 1), stock_quantity: stockQuantityPayload($('productStockQuantity')?.value),
@@ -15045,7 +15074,9 @@ function bindEvents() {
       $('productFormModal').dataset.postingDraftKey = '';
       closeModal('productFormModal');
       state.productsCacheByKey?.clear();
-      await Promise.all([renderSeller(), loadProducts({ force: true }), loadHomeHighlights()]);
+      const refreshTasks = [loadProducts({ force: true }), loadHomeHighlights()];
+      if (document.querySelector('#view-seller.active') && isSellerAccount()) refreshTasks.push(renderSeller());
+      await Promise.all(refreshTasks);
       saveSucceeded = true;
       toast('បានរក្សាទុកទំនិញជោគជ័យ!');
     } catch (err) {

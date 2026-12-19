@@ -1308,7 +1308,7 @@
   <nav class="mobile-market-nav" id="mobileMarketNav" aria-label="ម៉ឺនុយ">
     <button type="button" data-view="home" class="mobile-market-item active"><span data-nav-icon="store"></span><small>ទំព័រដើម</small></button>
     <button hidden disabled type="button" data-action="open-chat" class="mobile-market-item"><span data-nav-icon="chat"></span><small>សារ</small></button>
-    <button type="button" data-action="post-ad" class="mobile-market-item mobile-nav-post" aria-label="ប្រកាស"><span class="mobile-nav-post-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><small>ប្រកាស</small></button>
+    <button hidden disabled type="button" data-action="post-ad" class="mobile-market-item mobile-nav-post" aria-label="ប្រកាស"><span class="mobile-nav-post-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><small>ប្រកាស</small></button>
     <button type="button" data-action="cart" class="mobile-market-item"><span data-nav-icon="cart"></span><small>កន្ត្រក</small><b class="saved-count-badge" data-cart-count hidden></b></button>
     <button type="button" data-view="profile" class="mobile-market-item"><span data-nav-icon="user"></span><small>គណនី</small></button>
   </nav>
@@ -1316,7 +1316,7 @@
   <button type="button" id="backToTop" class="back-to-top" aria-label="ត្រឡប់ទៅខាងលើ" title="ត្រឡប់ទៅខាងលើ" tabindex="-1">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </button>
-  <button hidden disabled type="button" id="floatingPostBtn" class="floating-post-action" aria-label="ប្រកាស" title="ប្រកាស">
+  <button hidden disabled type="button" id="floatingPostBtn" class="floating-post-action hidden" aria-label="ប្រកាស" title="ប្រកាស">
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
   </button>
 
@@ -1442,92 +1442,91 @@
   </div>
 
   <!-- 3. Add/Edit Product Modal -->
-  <div aria-hidden="true" class="modal" id="productFormModal">
-    <section class="modal-box max-w-[600px] p-6 sm:p-7">
-      <div class="mb-5 flex items-start justify-between">
+  <div aria-hidden="true" class="modal product-form-modal" id="productFormModal">
+    <section class="modal-box product-form-box" role="dialog" aria-modal="true" aria-labelledby="productFormTitle">
+      <header class="product-form-header">
         <div>
-          <p class="text-[10px] font-bold theme-accent-text">SELLER STUDIO</p>
-          <h2 class="mt-1 text-xl font-bold" id="productFormTitle">បន្ថែមទំនិញថ្មី</h2>
+          <p class="product-form-eyebrow">HOUTLY ADMIN</p>
+          <h2 id="productFormTitle">បន្ថែមទំនិញថ្មី</h2>
         </div>
-        <button class="close-btn" data-close="productFormModal"></button>
-      </div>
-      <form class="space-y-3" id="productForm">
+        <button class="close-btn" data-close="productFormModal" type="button" aria-label="បិទ"></button>
+      </header>
+      <form class="product-form-layout" id="productForm">
         <input id="editProductId" type="hidden" />
-        <div class="grid gap-3 sm:grid-cols-2">
-          <label class="sm:col-span-2"><span class="label">ឈ្មោះទំនិញ *</span><input class="field" id="productTitle" maxlength="90" placeholder="ឧ. iPhone 14 Pro Max 256GB" required /></label>
-          <label><span class="label">តម្លៃ (USD) *</span><input class="field" id="productPrice" min="0.01" placeholder="0.00" required step="0.01" type="number" /></label>
-          <label><span class="label">តម្លៃដើម មុនបញ្ចុះ (USD)</span><input class="field" id="productOriginalPrice" min="0" placeholder="មិនចាំបាច់" step="0.01" type="number" aria-label="តម្លៃដើម មុនបញ្ចុះ (USD)" /></label>
-          <label><span class="label">ប្រភេទ *</span>
-            <select class="field" id="productCategory" required><option value="">ជ្រើសរើសប្រភេទ</option></select>
-          </label>
-
-          <label><span class="label">ផ្នែករង / Subcategory</span><select class="field" id="productSubcategory"><option value="">ជ្រើសរើសផ្នែករង</option></select></label>
-          <label><span class="label">ប្រភេទលម្អិត / Detailed Type</span><select class="field" id="productDetailType"><option value="">ជ្រើសរើសប្រភេទលម្អិត</option></select></label>
-          <div class="sm:col-span-2 listing-spec-fields" id="productSpecificationFields"></div>
-          <div class="sm:col-span-2 cambodia-location-picker" data-location-picker="product">
-            <span class="label">ទីតាំងផលិតផល *</span>
-            <div class="grid gap-2 sm:grid-cols-2">
-              <select class="field" data-location-level="province" aria-label="ជ្រើសរើសរាជធានី ឬខេត្ត"><option value="">ជ្រើសរើសរាជធានី/ខេត្ត</option></select>
-              <select class="field" data-location-level="district" aria-label="ជ្រើសរើសស្រុក ឬខណ្ឌ" disabled><option value="">ជ្រើសរើសស្រុក/ខណ្ឌ</option></select>
-              <select class="field" data-location-level="commune" aria-label="ជ្រើសរើសឃុំ ឬសង្កាត់" disabled><option value="">ជ្រើសរើសឃុំ/សង្កាត់</option></select>
-              <select class="field" data-location-level="village" aria-label="ជ្រើសរើសភូមិ" disabled><option value="">ជ្រើសរើសភូមិ</option></select>
+        <div class="product-form-content">
+          <section class="product-form-section">
+            <h3>ព័ត៌មានមូលដ្ឋាន</h3>
+            <div class="product-form-grid">
+              <label class="product-field-wide"><span class="label">ឈ្មោះទំនិញ *</span><input class="field" id="productTitle" maxlength="90" placeholder="ឧ. ខ្សែសាក USB-C 65W / កាបូបដាក់ Laptop" required /></label>
+              <label><span class="label">ប្រភេទ *</span><select class="field" id="productCategory" required><option value="">ជ្រើសរើសប្រភេទ</option></select></label>
+              <label><span class="label">ផ្នែករង / Subcategory</span><select class="field" id="productSubcategory"><option value="">ជ្រើសរើសផ្នែករង</option></select></label>
+              <label class="product-field-wide"><span class="label">ប្រភេទលម្អិត / Detailed Type</span><select class="field" id="productDetailType"><option value="">ជ្រើសរើសប្រភេទលម្អិត</option></select></label>
+              <div class="product-field-wide listing-spec-fields" id="productSpecificationFields"></div>
+              <div class="product-field-wide cambodia-location-picker" data-location-picker="product">
+                <span class="label">ទីតាំងផលិតផល *</span>
+                <div class="grid gap-2 sm:grid-cols-2">
+                  <select class="field" data-location-level="province" aria-label="ជ្រើសរើសរាជធានី ឬខេត្ត"><option value="">ជ្រើសរើសរាជធានី/ខេត្ត</option></select>
+                  <select class="field" data-location-level="district" aria-label="ជ្រើសរើសស្រុក ឬខណ្ឌ" disabled><option value="">ជ្រើសរើសស្រុក/ខណ្ឌ</option></select>
+                  <select class="field" data-location-level="commune" aria-label="ជ្រើសរើសឃុំ ឬសង្កាត់" disabled><option value="">ជ្រើសរើសឃុំ/សង្កាត់</option></select>
+                  <select class="field" data-location-level="village" aria-label="ជ្រើសរើសភូមិ" disabled><option value="">ជ្រើសរើសភូមិ</option></select>
+                </div>
+                <input type="hidden" id="productLocation" value="" />
+                <input type="hidden" id="productProvinceCode" />
+                <input type="hidden" id="productDistrictCode" />
+                <input type="hidden" id="productCommuneCode" />
+                <input type="hidden" id="productVillageCode" />
+                <label class="location-default-option"><input type="checkbox" data-location-default><span>កំណត់ទីតាំងនេះជាលំនាំដើម</span></label>
+                <small data-location-summary>ប្រភព៖ DataEF / MLMUPC · Cambodia Geographical List 2025 · មិនត្រូវការលេខផ្ទះ/ផ្លូវ</small>
+              </div>
+              <label><span class="label">ស្ថានភាព</span><select class="field" id="productCondition"><option>ប្រើរួចស្អាត</option><option>ថ្មី ១០០%</option><option>ល្អដូចថ្មី</option></select></label>
+              <div class="product-field-wide product-tag-field">
+                <div class="product-tag-head"><span class="label">ស្លាក (Tag) — ជួយអតិថិជនស្វែងរកឃើញ</span><small id="productTagCount">0/10</small></div>
+                <div class="product-tag-box"><div id="productTagChosen" class="tag-list" hidden></div><input id="productTagInput" class="product-tag-input" maxlength="30" autocomplete="off" placeholder="វាយស្លាក ហើយចុច Enter" aria-label="បន្ថែមស្លាក"></div>
+                <small class="product-tag-hint">ជ្រើសពីស្លាកដែលគេតែងស្វែងរក៖</small>
+                <div id="productTagSuggest" class="tag-list"></div>
+              </div>
             </div>
-            <input type="hidden" id="productLocation" value="">
-            <input type="hidden" id="productProvinceCode">
-            <input type="hidden" id="productDistrictCode">
-            <input type="hidden" id="productCommuneCode">
-            <input type="hidden" id="productVillageCode">
-            <label class="location-default-option"><input type="checkbox" data-location-default><span>កំណត់ទីតាំងនេះជាលំនាំដើម</span></label>
-            <small class="block text-[10px] text-slate-400" data-location-summary>ប្រភព៖ DataEF / MLMUPC · Cambodia Geographical List 2025 · មិនត្រូវការលេខផ្ទះ/ផ្លូវ</small>
-          </div>
-          <label><span class="label">ស្ថានភាព</span>
-            <select class="field" id="productCondition">
-              <option>ប្រើរួចស្អាត</option><option>ថ្មី ១០០%</option><option>ល្អដូចថ្មី</option>
-            </select>
-          </label>
-          <label><span class="label">ស្តុក</span>
-            <select class="field" id="productStock"><option value="1" selected>មានស្តុក</option><option value="0">អស់ស្តុក</option></select>
-          </label>
-          <label><span class="label">ចំនួនស្តុក (មិនបាច់បំពេញក៏បាន)</span><input class="field" id="productStockQuantity" type="number" min="0" step="1" inputmode="numeric" placeholder="មិនកំណត់" /></label>
-          <div class="sm:col-span-2 product-tag-field">
-            <div class="product-tag-head"><span class="label">ស្លាក (Tag) — ជួយអតិថិជនស្វែងរកឃើញ</span><small id="productTagCount">0/10</small></div>
-            <div class="product-tag-box"><div id="productTagChosen" class="tag-list" hidden></div><input id="productTagInput" class="product-tag-input" maxlength="30" autocomplete="off" placeholder="វាយស្លាក ហើយចុច Enter" aria-label="បន្ថែមស្លាក"></div>
-            <small class="product-tag-hint">ជ្រើសពីស្លាកដែលគេតែងស្វែងរក៖</small>
-            <div id="productTagSuggest" class="tag-list"></div>
-          </div>
-          <label class="sm:col-span-2">
-            <span class="label">ការពិពណ៌នាសង្ខេប (បង្ហាញលើកាតទំនិញ) *</span>
-            <textarea class="field min-h-[72px] product-short-desc-field" id="productShortDesc" rows="3" wrap="off" placeholder="សរសេរមួយបន្ទាត់ម្តងៗ (អតិបរមា ៣ បន្ទាត់)..." required></textarea>
-            <small class="mt-1 block text-right text-[10px] text-slate-400" id="productShortDescCount">0/140 · 1/3 ជួរ</small>
-          </label>
-          <label class="sm:col-span-2">
-            <span class="label">ការពិពណ៌នាលម្អិត</span>
-            <textarea class="field min-h-[110px]" id="productDescription" rows="5" maxlength="2000" placeholder="សរសេរព័ត៌មានលម្អិតពេញលេញអំពីទំនិញ..."></textarea>
-          </label>
-          <details class="post-more sm:col-span-2"><summary>វីដេអូ និងផែនទី <small>មិនចាំបាច់</small></summary><div class="post-more-body grid gap-3 sm:grid-cols-2">
-          <label class="sm:col-span-2"><span class="label">YouTube Video តំណ</span><input class="field" id="productYoutubeVideoUrl" type="url" maxlength="1000" placeholder="https://www.youtube.com/watch?v=VIDEO_ID"><small class="text-[10px] text-slate-500">ភ្ជាប់វីដេអូ ១ ក្នុងវិចិត្រសាលរូបភាព · គាំទ្រ YouTube Video និង Shorts</small></label>
-          <div id="productYoutubePreview" class="product-youtube-preview hidden sm:col-span-2" aria-live="polite"></div>
-          <label class="sm:col-span-2"><span class="label">Google Maps តំណ</span><input class="field" type="url" name="google_map_url" maxlength="1000" placeholder="https://maps.app.goo.gl/... ឬ https://www.google.com/maps/..."></label>
-          </div></details>
+          </section>
+          <section class="product-form-section">
+            <h3>តម្លៃ និងស្តុក</h3>
+            <div class="product-form-grid">
+              <label><span class="label">តម្លៃ (USD) *</span><input class="field" id="productPrice" min="0.01" placeholder="0.00" required step="0.01" type="number" /></label>
+              <label><span class="label">តម្លៃដើម មុនបញ្ចុះ (USD)</span><input class="field" id="productOriginalPrice" min="0" placeholder="មិនចាំបាច់" step="0.01" type="number" aria-label="តម្លៃដើម មុនបញ្ចុះ (USD)" /></label>
+              <label><span class="label">ស្តុក</span><select class="field" id="productStock"><option value="1" selected>មានស្តុក</option><option value="0">អស់ស្តុក</option></select></label>
+              <label><span class="label">ចំនួនស្តុក (មិនបាច់បំពេញក៏បាន)</span><input class="field" id="productStockQuantity" type="number" min="0" step="1" inputmode="numeric" placeholder="មិនកំណត់" /></label>
+            </div>
+          </section>
+          <section class="product-form-section">
+            <h3>ការពិពណ៌នា</h3>
+            <div class="product-form-grid">
+              <label class="product-field-wide"><span class="label">ការពិពណ៌នាសង្ខេប (បង្ហាញលើកាតទំនិញ) *</span><textarea class="field product-short-desc-field" id="productShortDesc" rows="3" wrap="off" placeholder="សរសេរមួយបន្ទាត់ម្តងៗ (អតិបរមា ៣ បន្ទាត់)..." required></textarea><small id="productShortDescCount">0/140 · 1/3 ជួរ</small></label>
+              <label class="product-field-wide"><span class="label">ការពិពណ៌នាលម្អិត</span><textarea class="field" id="productDescription" rows="5" maxlength="2000" placeholder="សរសេរព័ត៌មានលម្អិតពេញលេញអំពីទំនិញ..."></textarea></label>
+            </div>
+          </section>
+          <details class="post-more product-form-optional">
+            <summary>វីដេអូ និងផែនទី <small>មិនចាំបាច់</small></summary>
+            <div class="post-more-body product-form-grid">
+              <label class="product-field-wide"><span class="label">YouTube Video តំណ</span><input class="field" id="productYoutubeVideoUrl" type="url" maxlength="1000" placeholder="https://www.youtube.com/watch?v=VIDEO_ID"><small>ភ្ជាប់វីដេអូ ១ ក្នុងវិចិត្រសាលរូបភាព · គាំទ្រ YouTube Video និង Shorts</small></label>
+              <div id="productYoutubePreview" class="product-youtube-preview hidden product-field-wide" aria-live="polite"></div>
+              <label class="product-field-wide"><span class="label">Google Maps តំណ</span><input class="field" type="url" name="google_map_url" maxlength="1000" placeholder="https://maps.app.goo.gl/... ឬ https://www.google.com/maps/..."></label>
+            </div>
+          </details>
+          <section class="product-form-section product-form-image-section">
+            <h3>រូបភាពផលិតផល</h3>
+            <label class="product-album-picker" for="productImage">
+              <span class="product-album-picker-icon" id="productImageThumb"></span>
+              <span class="min-w-0 flex-1"><b id="productImageName">ជ្រើសរើសរូបភាពផលិតផល</b><small>JPG / PNG / WEBP · រូបនីមួយៗមិនលើស ២០MB</small></span>
+              <span class="product-album-add"><span data-icon="plus" data-icon-size="13"></span> បន្ថែមរូប</span>
+            </label>
+            <input accept="image/jpeg,image/png,image/webp" class="hidden" id="productImage" multiple type="file" />
+            <div id="productImageAlbum" class="product-image-album" aria-live="polite"></div>
+            <div id="productUploadStatus" class="product-upload-status" role="status" aria-live="polite" hidden><span id="productUploadLabel">កំពុងបង្ហោះរូបភាព...</span><div class="product-upload-progress"><span id="productUploadProgressBar"></span></div></div>
+            <p class="product-album-hint">ចុច «កំណត់ជារូបមេ» លើរូបដែលអ្នកចង់ឲ្យបង្ហាញមុនគេ។ អាចដាក់បានអតិបរមា ១០ រូប។</p>
+          </section>
         </div>
-        <div>
-          <span class="label">រូបភាពទំនិញ (អតិបរមា ១០ រូប)</span>
-          <label class="product-album-picker" for="productImage">
-            <span class="product-album-picker-icon" id="productImageThumb"></span>
-            <span class="min-w-0 flex-1"><b id="productImageName">ជ្រើសរើសរូបភាពផលិតផល</b><small>JPG / PNG / WEBP · រូបនីមួយៗមិនលើស ២០MB</small></span>
-            <span class="product-album-add"><span data-icon="plus" data-icon-size="13"></span> បន្ថែមរូប</span>
-          </label>
-          <input accept="image/jpeg,image/png,image/webp" class="hidden" id="productImage" multiple type="file" />
-          <div id="productImageAlbum" class="product-image-album" aria-live="polite"></div>
-          <div id="productUploadStatus" class="product-upload-status" role="status" aria-live="polite" hidden>
-            <span id="productUploadLabel">កំពុងបង្ហោះរូបភាព...</span>
-            <div class="product-upload-progress"><span id="productUploadProgressBar"></span></div>
-          </div>
-          <p class="product-album-hint">ចុច «កំណត់ជារូបមេ» លើរូបដែលអ្នកចង់ឲ្យបង្ហាញមុនគេ។ អាចដាក់បានអតិបរមា ១០ រូប។</p>
-        </div>
-        <div class="flex justify-end gap-2 pt-3">
-          <button class="rounded-full border border-slate-200 px-5 py-2.5 text-[11px] font-bold text-slate-600" data-close="productFormModal" type="button">បោះបង់</button>
-          <button id="productSaveButton" class="product-save-button brand-gradient rounded-full px-6 py-2.5 text-[11px] font-bold text-white" type="submit"><span>រក្សាទុកទំនិញ</span></button>
+        <div class="product-form-actions">
+          <button class="product-form-cancel" data-close="productFormModal" type="button">បោះបង់</button>
+          <button id="productSaveButton" class="product-save-button" type="submit"><span>រក្សាទុកទំនិញ</span></button>
         </div>
       </form>
     </section>
@@ -1538,7 +1537,7 @@
   <div aria-hidden="true" class="modal" id="listingTypeModal">
     <section class="modal-box listing-type-box p-6 sm:p-7">
       <div class="mb-5 flex items-start justify-between">
-        <div><p class="text-[10px] font-bold text-sky-400">HOUTLY MARKETPLACE</p><h2 class="mt-1 text-xl font-bold">តើអ្នកចង់បង្ហោះអ្វី?</h2><p class="mt-1 text-xs text-slate-400">ជ្រើសរើសប្រភេទប្រកាស ដើម្បីបន្ត</p></div>
+        <div><p class="listing-type-eyebrow">HOUTLY STORE</p><h2 class="mt-1 text-xl font-bold">តើអ្នកចង់បង្ហោះអ្វី?</h2><p class="mt-1 text-xs text-slate-400">ជ្រើសរើសប្រភេទប្រកាស ដើម្បីបន្ត</p></div>
         <button class="close-btn" data-close="listingTypeModal" type="button" aria-label="បិទ"></button>
       </div>
       <div class="listing-type-grid">

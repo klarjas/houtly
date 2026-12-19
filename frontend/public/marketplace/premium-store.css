@@ -20,8 +20,8 @@ html[data-theme] body > header.hd .header-shortcuts button { min-height: 38px; p
 html[data-theme] body > header.hd .header-shortcuts button:hover { background: var(--theme-accent-soft); }
 
 /* This is a product store, not a public listing/posting marketplace. */
-html body > header.hd #postAdBtn,
-html body > header.hd #mobilePostBtn,
+html body:not(.is-site-admin) > header.hd #postAdBtn,
+html body:not(.is-site-admin) > header.hd #mobilePostBtn,
 html body > header.hd .delivery-location,
 html body > header.hd .site-online-counter,
 html #view-home .home-jobs-panel,
