@@ -153,6 +153,7 @@ function composeProductDescription(short, full) {
 const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។": { km: "មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។", 'zh-CN': "只有 Houtly 管理员可以发布商品。", en: "Only Houtly Admin can publish products." },
   "មិនអាចបង្កើតសៀវភៅថ្មីនៅលើ Houtly បានទេ។ Houtly ទទួលតែផលិតផល Accessories ប៉ុណ្ណោះ។": { km: "មិនអាចបង្កើតសៀវភៅថ្មីនៅលើ Houtly បានទេ។ Houtly ទទួលតែផលិតផល Accessories ប៉ុណ្ណោះ។", 'zh-CN': "Houtly 已停止新增图书发布，只接受配件商品。", en: "New book publishing is disabled on Houtly. Houtly accepts Accessories products only." },
+  "ផលិតផលត្រូវបានឆ្លើយតបដោយគ្មានលេខសម្គាល់។ សូមពិនិត្យទំព័រ Accessories ម្ដងទៀត។": { km: "ផលិតផលត្រូវបានឆ្លើយតបដោយគ្មានលេខសម្គាល់។ សូមពិនិត្យទំព័រ Accessories ម្ដងទៀត។", 'zh-CN': "保存响应未包含商品编号。请再次检查配件页面。", en: "The save response did not include a product ID. Please check the Accessories page again." },
   "ផលិតផលបានរក្សាទុករួច ប៉ុន្តែមិនបង្ហាញនៅទំព័រ Accessories ទេ ព្រោះស្ថានភាពអស់ស្តុក។ សូមប្ដូរទៅ «មានស្តុក» ដើម្បីបង្ហាញ។": { km: "ផលិតផលបានរក្សាទុករួច ប៉ុន្តែមិនបង្ហាញនៅទំព័រ Accessories ទេ ព្រោះស្ថានភាពអស់ស្តុក។ សូមប្ដូរទៅ «មានស្តុក» ដើម្បីបង្ហាញ។", 'zh-CN': "商品已保存，但因库存状态为缺货，不会显示在配件页面。请改为“有货”后再显示。", en: "The product was saved but is hidden from Accessories because it is out of stock. Set it to In stock to display it." },
   "ផលិតផលបានរក្សាទុកហើយ ប៉ុន្តែមានបញ្ហាពេលបង្ហោះ ឬរៀបចំរូបភាព។ សូមពិនិត្យផលិតផលនៅទំព័រ Accessories។": { km: "ផលិតផលបានរក្សាទុកហើយ ប៉ុន្តែមានបញ្ហាពេលបង្ហោះ ឬរៀបចំរូបភាព។ សូមពិនិត្យផលិតផលនៅទំព័រ Accessories។", 'zh-CN': "商品已保存，但上传或整理图片时发生问题。请先到配件页面检查商品。", en: "The product was saved, but there was a problem uploading or arranging its images. Check it on the Accessories page." },
   "HOUTLY ADMIN": { km: "អ្នកគ្រប់គ្រង HOUTLY", 'zh-CN': "HOUTLY 管理员", en: "HOUTLY ADMIN" },
@@ -15101,6 +15102,7 @@ function bindEvents() {
       } catch (detailsError) {
         console.warn('Product taxonomy details were not saved:', detailsError.message);
       }
+      if (state.profileTab === 'my-posts' && $('view-profile')?.classList.contains('active')) void renderMyPosts();
       resetProductFormAfterSave();
       await refreshAccessoriesAfterProductSave();
       saveSucceeded = true;
