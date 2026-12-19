@@ -152,6 +152,10 @@ function composeProductDescription(short, full) {
 }
 const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។": { km: "មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។", 'zh-CN': "只有 Houtly 管理员可以发布商品。", en: "Only Houtly Admin can publish products." },
+  "មិនអាចបង្កើតសៀវភៅថ្មីនៅលើ Houtly បានទេ។ Houtly ទទួលតែផលិតផល Accessories ប៉ុណ្ណោះ។": { km: "មិនអាចបង្កើតសៀវភៅថ្មីនៅលើ Houtly បានទេ។ Houtly ទទួលតែផលិតផល Accessories ប៉ុណ្ណោះ។", 'zh-CN': "Houtly 已停止新增图书发布，只接受配件商品。", en: "New book publishing is disabled on Houtly. Houtly accepts Accessories products only." },
+  "ផលិតផលត្រូវបានឆ្លើយតបដោយគ្មានលេខសម្គាល់។ សូមពិនិត្យទំព័រ Accessories ម្ដងទៀត។": { km: "ផលិតផលត្រូវបានឆ្លើយតបដោយគ្មានលេខសម្គាល់។ សូមពិនិត្យទំព័រ Accessories ម្ដងទៀត។", 'zh-CN': "保存响应未包含商品编号。请再次检查配件页面。", en: "The save response did not include a product ID. Please check the Accessories page again." },
+  "ផលិតផលបានរក្សាទុករួច ប៉ុន្តែមិនបង្ហាញនៅទំព័រ Accessories ទេ ព្រោះស្ថានភាពអស់ស្តុក។ សូមប្ដូរទៅ «មានស្តុក» ដើម្បីបង្ហាញ។": { km: "ផលិតផលបានរក្សាទុករួច ប៉ុន្តែមិនបង្ហាញនៅទំព័រ Accessories ទេ ព្រោះស្ថានភាពអស់ស្តុក។ សូមប្ដូរទៅ «មានស្តុក» ដើម្បីបង្ហាញ។", 'zh-CN': "商品已保存，但因库存状态为缺货，不会显示在配件页面。请改为“有货”后再显示。", en: "The product was saved but is hidden from Accessories because it is out of stock. Set it to In stock to display it." },
+  "ផលិតផលបានរក្សាទុកហើយ ប៉ុន្តែមានបញ្ហាពេលបង្ហោះ ឬរៀបចំរូបភាព។ សូមពិនិត្យផលិតផលនៅទំព័រ Accessories។": { km: "ផលិតផលបានរក្សាទុកហើយ ប៉ុន្តែមានបញ្ហាពេលបង្ហោះ ឬរៀបចំរូបភាព។ សូមពិនិត្យផលិតផលនៅទំព័រ Accessories។", 'zh-CN': "商品已保存，但上传或整理图片时发生问题。请先到配件页面检查商品。", en: "The product was saved, but there was a problem uploading or arranging its images. Check it on the Accessories page." },
   "HOUTLY ADMIN": { km: "អ្នកគ្រប់គ្រង HOUTLY", 'zh-CN': "HOUTLY 管理员", en: "HOUTLY ADMIN" },
   "HOUTLY STORE": { km: "ហាង HOUTLY", 'zh-CN': "HOUTLY 商店", en: "HOUTLY STORE" },
   "ព័ត៌មានមូលដ្ឋាន": { km: "ព័ត៌មានមូលដ្ឋាន", 'zh-CN': "基本信息", en: "Basic information" },
@@ -5823,6 +5827,7 @@ function openCategoryPage(category, subcategory='all', options={}) {
      restoreRouteScroll(options.restoreSnapshot);
    })));
  } else state.restoreCategoryVisibleCount = false;
+ return categoryLoad;
 }
 function leaveCategoryPage(options={}) {
  if(!options.fromHistory) syncAppRoute('home');
@@ -10661,8 +10666,6 @@ function openListingTypeChooser() {
   if (!requireLogin()) return;
   if (!canManageProducts()) { toast('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។', 'error'); return; }
   prefetchCambodiaGeo();
-  // «សៀវភៅ»: only Admin accounts post books (moved here from the books page)
-  const book = document.querySelector('#listingTypeModal [data-create-kind="book"]'); if (book) book.hidden = !isAdmin();
   openModal('listingTypeModal');
 }
 async function openPropertyListingForm() {
@@ -14751,7 +14754,6 @@ function bindEvents() {
       if (!canManageProducts()) { toast('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។', 'error'); return; }
       void renderProductForm();
     } else if (kind === 'real_estate') openPropertyListingForm();
-    else if (kind === 'book' && canManageProducts()) { void loadLibraryBooks().catch(() => {}); void openBookDrawer(null); }
   }));
   $('productCategory').addEventListener('change', () => { renderProductTaxonomy($('productCategory').value); renderProductTagPicker(); });
   $('productTagSuggest')?.addEventListener('click', e => { const b = e.target.closest('[data-tag-add]'); if (b) addProductFormTag(b.dataset.tagAdd); });
@@ -14962,6 +14964,42 @@ function bindEvents() {
     if (v === '' || !$('productStock')) return;
     $('productStock').value = Number(v) > 0 ? '1' : '0';
   });
+  const resetProductFormAfterSave = () => {
+    const form = $('productForm');
+    revokeProductImagePreviews();
+    clearPostingDraft('product', form);
+    form.reset();
+    state.selectedProductImages = [];
+    state.productFormTags = [];
+    renderProductTagPicker();
+    renderProductImageAlbum();
+    updateShortDescriptionCounter();
+    updateProductYoutubePreview();
+    $('productFormModal').dataset.postingDraftKey = '';
+    closeModal('productFormModal');
+  };
+  const refreshAccessoriesAfterProductSave = async () => {
+    state.productsCacheByKey?.clear();
+    state.products = [];
+    state.lastRenderedProductsKey = '';
+    state.lastProductGridHtml = '';
+    state.productFilterSignature = '';
+    state.marketplaceSort = 'newest';
+    state.categoryVisibleCount = PRODUCT_PAGE_SIZE;
+    document.querySelectorAll('[data-sort-value]').forEach(button => {
+      const active = button.dataset.sortValue === 'newest';
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    const sortSelect = $('categorySortSelect');
+    if (sortSelect) sortSelect.value = 'newest';
+    document.querySelectorAll('[data-condition-filter]').forEach(input => { input.checked = input.value === 'all'; });
+    document.querySelectorAll('[data-price-type-filter]').forEach(input => { input.checked = input.value === 'all'; });
+    document.querySelectorAll('[data-price-filter]').forEach(input => { input.value = ''; });
+    document.querySelectorAll('[data-location-filter]').forEach(input => { input.value = ''; });
+    await openCategoryPage('computer_accessories', 'all');
+    await loadHomeHighlights();
+  };
   $('productForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const saveButton = $('productSaveButton');
@@ -14992,6 +15030,7 @@ function bindEvents() {
     };
     const originalSaveButtonHTML = saveButton?.innerHTML || '';
     let saveSucceeded = false;
+    let productSaved = false;
     let uploadingPhotoItems = [];
     if (saveButton) {
       saveButton.disabled = true;
@@ -15003,7 +15042,9 @@ function bindEvents() {
       const r = id
         ? await api('/api/products/' + encodeURIComponent(id), { method: 'PATCH', body: JSON.stringify(payload) })
         : await api('/api/products', { method: 'POST', body: JSON.stringify(payload) });
-      const productId = r.data.id;
+      const productId = r.data?.id;
+      if (!productId) throw new Error('ផលិតផលត្រូវបានឆ្លើយតបដោយគ្មានលេខសម្គាល់។ សូមពិនិត្យទំព័រ Accessories ម្ដងទៀត។');
+      productSaved = true;
       // The server keeps original_price only when it saved it; say so instead of failing silently.
       if (payload.original_price && r.data && Object.prototype.hasOwnProperty.call(r.data, 'original_price') && Number(r.data.original_price) !== payload.original_price) toast('មិនអាចរក្សាទុកតម្លៃដើម មុនបញ្ចុះ បានទេ។', 'error');
       const existingProduct = id ? state.sellerProductCache.find((item) => String(item.id) === String(id)) : null;
@@ -15061,26 +15102,28 @@ function bindEvents() {
       } catch (detailsError) {
         console.warn('Product taxonomy details were not saved:', detailsError.message);
       }
-      revokeProductImagePreviews();
-      clearPostingDraft('product', $('productForm'));
       if (state.profileTab === 'my-posts' && $('view-profile')?.classList.contains('active')) void renderMyPosts();
-      $('productForm').reset();
-      state.selectedProductImages = [];
-      state.productFormTags = [];
-      renderProductTagPicker();
-      renderProductImageAlbum();
-      updateShortDescriptionCounter();
-      updateProductYoutubePreview();
-      $('productFormModal').dataset.postingDraftKey = '';
-      closeModal('productFormModal');
-      state.productsCacheByKey?.clear();
-      const refreshTasks = [loadProducts({ force: true }), loadHomeHighlights()];
-      if (document.querySelector('#view-seller.active') && isSellerAccount()) refreshTasks.push(renderSeller());
-      await Promise.all(refreshTasks);
+      resetProductFormAfterSave();
+      await refreshAccessoriesAfterProductSave();
       saveSucceeded = true;
-      toast('បានរក្សាទុកទំនិញជោគជ័យ!');
+      if (Number(payload.stock) === 0 || payload.stock_quantity === 0) {
+        toast('ផលិតផលបានរក្សាទុករួច ប៉ុន្តែមិនបង្ហាញនៅទំព័រ Accessories ទេ ព្រោះស្ថានភាពអស់ស្តុក។ សូមប្ដូរទៅ «មានស្តុក» ដើម្បីបង្ហាញ។', 'warning');
+      } else {
+        toast('បានរក្សាទុកទំនិញជោគជ័យ!');
+      }
     } catch (err) {
-      toast(err.message || 'មិនអាចរក្សាទុកទំនិញបានទេ។', 'error');
+      if (productSaved) {
+        resetProductFormAfterSave();
+        try { await refreshAccessoriesAfterProductSave(); }
+        catch (refreshError) { console.warn('Saved product refresh failed:', refreshError.message); }
+        saveSucceeded = true;
+        toast('ផលិតផលបានរក្សាទុកហើយ ប៉ុន្តែមានបញ្ហាពេលបង្ហោះ ឬរៀបចំរូបភាព។ សូមពិនិត្យផលិតផលនៅទំព័រ Accessories។', 'warning');
+        if (Number(payload.stock) === 0 || payload.stock_quantity === 0) {
+          toast('ផលិតផលបានរក្សាទុករួច ប៉ុន្តែមិនបង្ហាញនៅទំព័រ Accessories ទេ ព្រោះស្ថានភាពអស់ស្តុក។ សូមប្ដូរទៅ «មានស្តុក» ដើម្បីបង្ហាញ។', 'warning');
+        }
+      } else {
+        toast(err.message || 'មិនអាចរក្សាទុកទំនិញបានទេ។', 'error');
+      }
     } finally {
       if ($('productUploadStatus')) $('productUploadStatus').hidden = true;
       uploadingPhotoItems.forEach(item => item.classList.remove('ux-uploading'));
@@ -18533,7 +18576,12 @@ function bookDrawerRestore() {
 async function openBookDrawer(id) {
   if (bookDraft?.busy) { bookDrawerRestore(); if (!bookDraft.minimized) toast('សូមរង់ចាំ ការផុសមុននៅមិនទាន់ចប់។', 'warning'); return; }
   if (!isAdmin()) return;
-  const book = id ? library.list.find(b => b.id === id) : null;
+  if (!id) {
+    toast('មិនអាចបង្កើតសៀវភៅថ្មីនៅលើ Houtly បានទេ។ Houtly ទទួលតែផលិតផល Accessories ប៉ុណ្ណោះ។', 'error');
+    return;
+  }
+  const book = library.list.find(b => String(b.id) === String(id));
+  if (!book) { toast('សៀវភៅមិនត្រឹមត្រូវ។', 'error'); return; }
   bookDraft = {
     id: book?.id || null, accessType: book?.access_type || 'free', origAccessType: book?.access_type || 'free', originalPrice: book?.original_price == null ? '' : String(book.original_price), origOriginalPrice: book?.original_price == null ? '' : String(book.original_price), salePrice: book?.sale_price == null ? '' : String(book.sale_price), origSalePrice: book?.sale_price == null ? '' : String(book.sale_price), author: book?.author || '', origAuthor: book?.author || '', authorId: book?.author_id || '', origAuthorId: book?.author_id || '',
     authorPhoto: book?.author_photo_url || '', category: book?.category || 'other', origCategory: book?.category || 'other',
