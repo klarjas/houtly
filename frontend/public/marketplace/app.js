@@ -152,6 +152,24 @@ function composeProductDescription(short, full) {
 }
 const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ចូលគណនីមិនបានសម្រេចទេ។ សូមសាកល្បងម្ដងទៀត។": { km: "ចូលគណនីមិនបានសម្រេចទេ។ សូមសាកល្បងម្ដងទៀត។", 'zh-CN': "登录未完成，请重试。", en: "Sign-in was not completed. Please try again." },
+  // Account page (Note.md 13.21)
+  "ម៉ឺនុយគណនី": { km: "ម៉ឺនុយគណនី", 'zh-CN': "账户菜单", en: "Account menu" },
+  "ផុសស្កុត": { km: "ផុសស្កុត", 'zh-CN': "发布贴皮", en: "Post a skin" },
+  "ផុសផលិតផល": { km: "ផុសផលិតផល", 'zh-CN': "发布商品", en: "Post a product" },
+  "ដឹកទៅ": { km: "ដឹកទៅ", 'zh-CN': "送货地址", en: "Deliver to" },
+  "បានបញ្ជាទិញ": { km: "បានបញ្ជាទិញ", 'zh-CN': "已下单", en: "Ordered" },
+  "សួរ Admin": { km: "សួរ Admin", 'zh-CN': "咨询管理员", en: "Ask Admin" },
+  "មើលទំនិញ": { km: "មើលទំនិញ", 'zh-CN': "浏览商品", en: "Browse products" },
+  "មិនទាន់មានការបញ្ជាទិញ": { km: "មិនទាន់មានការបញ្ជាទិញ", 'zh-CN': "还没有订单", en: "No orders yet" },
+  "ពេលអ្នកបញ្ជាទិញ ជំហានដឹកជញ្ជូននឹងបង្ហាញនៅទីនេះ។": { km: "ពេលអ្នកបញ្ជាទិញ ជំហានដឹកជញ្ជូននឹងបង្ហាញនៅទីនេះ។", 'zh-CN': "下单后，配送进度会显示在这里。", en: "When you order, the delivery steps appear here." },
+  "មិនអាចផ្ទុកការបញ្ជាទិញបានទេ": { km: "មិនអាចផ្ទុកការបញ្ជាទិញបានទេ", 'zh-CN': "无法加载订单", en: "Orders could not be loaded" },
+  "សូមពិនិត្យអ៊ីនធឺណិត រួចបើកទំព័រនេះម្ដងទៀត។": { km: "សូមពិនិត្យអ៊ីនធឺណិត រួចបើកទំព័រនេះម្ដងទៀត។", 'zh-CN': "请检查网络，然后重新打开此页面。", en: "Check your connection, then open this page again." },
+  "មិនទាន់មានអាសយដ្ឋាន": { km: "មិនទាន់មានអាសយដ្ឋាន", 'zh-CN': "还没有地址", en: "No address yet" },
+  "បន្ថែម ដើម្បីបញ្ជាទិញលឿន": { km: "បន្ថែម ដើម្បីបញ្ជាទិញលឿន", 'zh-CN': "添加后下单更快", en: "Add one to order faster" },
+  "មិនមានការបញ្ជាទិញក្នុងស្ថានភាពនេះទេ": { km: "មិនមានការបញ្ជាទិញក្នុងស្ថានភាពនេះទេ", 'zh-CN': "此状态下没有订单", en: "No orders with this status" },
+  "មិនទាន់រក្សាទុកទំនិញ": { km: "មិនទាន់រក្សាទុកទំនិញ", 'zh-CN': "还没有收藏商品", en: "Nothing saved yet" },
+  "ចុចបេះដូងលើទំនិញ ដើម្បីទុកមើលពេលក្រោយ។": { km: "ចុចបេះដូងលើទំនិញ ដើម្បីទុកមើលពេលក្រោយ។", 'zh-CN': "点击商品上的爱心，稍后查看。", en: "Tap the heart on a product to keep it here." },
+  "ទំនិញដែលបានទទួលរួច នឹងបង្ហាញនៅទីនេះ។": { km: "ទំនិញដែលបានទទួលរួច នឹងបង្ហាញនៅទីនេះ។", 'zh-CN': "已收到的商品会显示在这里。", en: "Items you have received appear here." },
   // Signboard storefront (houtly-signboard.js)
   "សូមភ្ជាប់ Telegram ជាមួយគណនីនេះជាមុនសិន។": { km: "សូមភ្ជាប់ Telegram ជាមួយគណនីនេះជាមុនសិន។", 'zh-CN': "请先将 Telegram 绑定到此账户。", en: "Link Telegram to this account first." },
   "ស្កុត": { km: "ស្កុត", 'zh-CN': "贴皮", en: "Skin" },
@@ -3916,7 +3934,9 @@ function showView(name, options = {}) {
    -------------------------------------------------------------------------- */
 function avatarFallbackMarkup(name = '') {
   const initial = Array.from(String(name || '').trim())[0] || '7';
-  return `<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="themeAvatarGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--theme-accent-strong)"/><stop offset="1" stop-color="var(--theme-accent)"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#themeAvatarGradient)"/><circle cx="50" cy="36" r="17" fill="var(--theme-surface-raised)"/><path d="M16 94c3-21 16-32 34-32s31 11 34 32" fill="var(--theme-surface-soft)"/><text x="50" y="91" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="800" fill="var(--theme-on-accent)">${esc(initial)}</text></svg>`;
+  // One id per drawing: a gradient inside a hidden copy (the phone header) does not paint.
+  const gradient = 'themeAvatar' + (state.avatarGradients = (state.avatarGradients || 0) + 1);
+  return `<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${gradient}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--theme-accent-strong)"/><stop offset="1" stop-color="var(--theme-accent)"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#${gradient})"/><circle cx="50" cy="36" r="17" fill="var(--theme-surface-raised)"/><path d="M16 94c3-21 16-32 34-32s31 11 34 32" fill="var(--theme-surface-soft)"/><text x="50" y="91" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="800" fill="var(--theme-on-accent)">${esc(initial)}</text></svg>`;
 }
 
 function setAvatar(target, url, name = '') {
@@ -8458,28 +8478,17 @@ async function renderProfile() {
 
   const badges = [];
   if (isAdmin()) badges.push(`<span class="account-role-chip bg-violet-50 text-violet-700">${ic('shield', 12)} អ្នកគ្រប់គ្រង</span>`);
-  if (isVerifiedSeller()) badges.push(`<span class="account-role-chip bg-sky-50 text-sky-700">${ic('checkcircle', 12)} អ្នកលក់បានផ្ទៀងផ្ទាត់</span>`);
-  else if (isSellerAccount()) badges.push(`<span class="account-role-chip bg-amber-50 text-amber-700">${ic('store', 12)} អ្នកលក់ទូទៅ</span>`);
   $('profileSellerBadge').innerHTML = badges.join('');
 
   const cover = $('view-profile').querySelector('.cover');
   setProfileCover(cover, shop ? (shop.store_cover_url || '') : (p.cover_url || ''));
-  $('profileApplyLabel').textContent = isAdmin() ? 'ផ្ទាំងអ្នកគ្រប់គ្រង' : shop ? 'គ្រប់គ្រងហាង' : state.me.vendor ? 'មើលស្ថានភាពហាង' : 'បើកហាងលក់នៅ Houtly';
-  // Posts and the shop live in «ផ្ទាំងគ្រប់គ្រងហាង» for anyone who has a shop.
-  document.querySelectorAll('#view-profile [data-no-shop]').forEach(node => { node.hidden = Boolean(state.me.vendor); });
-  document.querySelectorAll('#view-profile [data-shop-only]').forEach(node => { node.hidden = !state.me.vendor; });
   state.accountSnapshot = loadAccountSnapshot();
   void renderAccountStats();
   await renderProfileTab();
 }
 
-const ACCOUNT_SECTION_TITLES = { reviews: 'ត្រូវវាយតម្លៃ', addresses: 'អាសយដ្ឋានដឹកជញ្ជូន', follows: 'ហាងដែលខ្ញុំតាមដាន', overview: 'ទិដ្ឋភាពទូទៅ', history: 'ការបញ្ជាទិញ និងសំណើតថ្លៃ', saved: 'ទំនិញដែលបានរក្សាទុក', 'my-posts': 'ប្រកាសរបស់ខ្ញុំ', seller: 'ហាងរបស់ខ្ញុំ' };
+const ACCOUNT_SECTION_TITLES = { reviews: 'ត្រូវវាយតម្លៃ', addresses: 'អាសយដ្ឋានដឹកជញ្ជូន', follows: 'ហាងដែលខ្ញុំតាមដាន', overview: 'ទិដ្ឋភាពទូទៅ', history: 'ការបញ្ជាទិញ', saved: 'ទំនិញដែលបានរក្សាទុក', 'my-posts': 'ប្រកាសរបស់ខ្ញុំ', seller: 'ហាងរបស់ខ្ញុំ' };
 const ORDER_STATUS_LABELS = { pending: ['រង់ចាំ', 'is-pending'], paid: ['បានបង់ប្រាក់', 'is-active'], processing: ['កំពុងរៀបចំ', 'is-active'], shipped: ['កំពុងដឹក', 'is-active'], completed: ['បានទទួល', 'is-done'], cancelled: ['បានលុបចោល', 'is-cancelled'] };
-
-function orderStatusPill(status) {
-  const [label, tone] = ORDER_STATUS_LABELS[status] || [status || '—', 'is-pending'];
-  return `<span class="acc-status ${tone}">${esc(label)}</span>`;
-}
 
 async function loadAccountSnapshot() {
   const [orders, offers, saved] = await Promise.all([
@@ -8503,21 +8512,15 @@ async function renderAccountStats() {
   set('offers', offers?.length);
 }
 
+const ORDER_STATUS_ICONS = { pending: 'clock', paid: 'clock', processing: 'package', shipped: 'truck', completed: 'checkcircle', cancelled: 'xcircle' };
 function accountOrderRow(o) {
-  const items = o.order_items || [];
-  const first = items[0];
-  const title = first?.products?.title || `ការបញ្ជាទិញ #${String(o.id || '').slice(0, 8)}`;
-  const more = items.length > 1 ? ` និង ${items.length - 1} មុខទៀត` : '';
-  const store = first?.vendors?.store_name || '';
-  return `<div class="acc-order-row">
-    <span class="acc-order-icon">${ic('package', 18)}</span>
-    <div class="acc-order-text"><b>${esc(title)}${esc(more)}</b><small>${store ? esc(store) + ' · ' : ''}${money(o.total)} · ${fmtDate(o.created_at)}</small></div>
-    ${orderStatusPill(o.status)}
-  </div>`;
+  const items = o.order_items || [], first = items[0] || {};
+  const label = (ORDER_STATUS_LABELS[o.status] || [o.status || '—'])[0];
+  return `<div class="hs-order">${buyerItemThumb(first)}<span class="hs-order-main"><b data-user-content>${esc(first.products?.title || 'ទំនិញ')}${items.length > 1 ? ' +' + (items.length - 1) : ''}</b><small>#${esc(String(o.id || '').slice(0, 8).toUpperCase())} · ${esc(fmtDate(o.created_at))}</small></span><span class="hs-order-side"><strong>${money(o.total)}</strong><span class="hs-order-st${o.status === 'cancelled' ? ' is-off' : ''}">${ic(ORDER_STATUS_ICONS[o.status] || 'clock', 16)}<span>${esc(label)}</span></span></span></div>`;
 }
 
 // ===== Account home (buyer): in progress · to review · buy again · new from followed shops =====
-const BUYER_STEPS = [['pending', 'ថ្មី'], ['processing', 'រៀបចំ'], ['shipped', 'កំពុងដឹក'], ['completed', 'បានទទួល']];
+const BUYER_STEPS = [['pending', 'បានបញ្ជាទិញ', 'clipboard'], ['processing', 'កំពុងរៀបចំ', 'package'], ['shipped', 'កំពុងដឹក', 'truck'], ['completed', 'បានទទួល', 'check']];
 const buyerStepIndex = status => ({ pending: 0, paid: 0, processing: 1, shipped: 2, completed: 3 })[status] ?? 0;
 async function loadAccountHome() {
   try { state.accountHome = (await api('/api/me/account-home')).data || {}; } catch { state.accountHome = state.accountHome || {}; }
@@ -8542,21 +8545,15 @@ function buyerItemThumb(item, size = '') {
   const img = productImage(p);
   return `<span class="acc-thumb${size}">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ic('package', 18)}</span>`;
 }
-function buyerTrackHtml(o) {
-  const items = o.order_items || [];
-  const first = items[0] || {};
-  const at = buyerStepIndex(o.status);
-  const store = first.vendors?.store_name || '';
-  const stColor = { 0: 'is-new', 1: 'is-prep', 2: 'is-ship' }[at] || '';
-  return `<div class="acc-track" data-acc-order="${esc(o.id)}">
-    ${buyerItemThumb(first)}
-    <div class="acc-track-main">
-      <div class="acc-track-top"><b>${esc(first.products?.title || 'ទំនិញ')}</b><small>${items.length > 1 ? '+' + (items.length - 1) + ' មុខទៀត · ' : ''}${money(o.total)} · #${esc(String(o.id).slice(0, 8).toUpperCase())}</small></div>
-      <div class="acc-steps">${BUYER_STEPS.map(([, label], i) => `<span class="acc-step${i < at ? ' is-done' : i === at ? ' is-cur' : ''}"><i>${i < at ? ic('check', 12) : i + 1}</i>${esc(label)}${i === 0 ? `<small>${esc(fmtDate(o.created_at))}</small>` : ''}</span>`).join('')}</div>
-    </div>
-    <span class="acc-track-side"><b class="${stColor}">${esc(BUYER_STEPS[at][1])}</b>${store ? `<small>${esc(store)}</small>` : ''}</span>
-  </div>`;
+// The order on its way: photo, price and the four steps.
+function accountLiveHtml(o) {
+  const items = o.order_items || [], first = items[0] || {}, at = buyerStepIndex(o.status), title = first.products?.title || '';
+  const code = '#' + String(o.id).slice(0, 8).toUpperCase();
+  return `<h3>កំពុងដំណើរការ</h3><div class="hs-live">${buyerItemThumb(first)}<div class="hs-live-main"><span class="hs-order-st">${ic(BUYER_STEPS[at][2], 16)}<span>${esc(ORDER_STATUS_LABELS[o.status][0])}</span></span><b data-user-content>${esc(title || 'ទំនិញ')}${items.length > 1 ? ' +' + (items.length - 1) : ''}</b><small>${esc(code)} · ${money(o.total)}</small></div>
+    <button type="button" class="hs-acc-btn" data-support-chat data-about="${esc((code + ' ' + title).trim())}">${ic('chat', 18)}<span>សួរ Admin</span></button>
+    <ol class="hs-steps">${BUYER_STEPS.map(([, label, icon], i) => `<li class="${i <= at ? 'is-on' : ''}"${i === at ? ' aria-current="step"' : ''}><i>${ic(icon, 20)}</i><span>${label}</span></li>`).join('')}</ol></div>`;
 }
+const accountNoneHtml = (title, text) => `<div class="hs-none"><b>${title}</b><p>${text}</p><button type="button" class="hs-acc-btn" data-home-category data-category="computer_accessories" data-home-subcategory="all">មើលទំនិញ</button></div>`;
 function buyerReviewRowHtml({ order, item }) {
   return `<div class="acc-rv">${buyerItemThumb(item)}<span class="acc-rv-main"><b>${esc(item.products?.title || 'ទំនិញ')}</b><small>ទទួលបាន ${esc(fmtDate(order.updated_at || order.created_at))}${item.vendors?.store_name ? ' · ' + esc(item.vendors.store_name) : ''}</small><span class="acc-rv-stars" aria-hidden="true">${'★'.repeat(5)}</span></span><button type="button" class="acc-btn-line" data-acc-review="${esc(item.product_id || item.products?.id || '')}">វាយតម្លៃ</button></div>`;
 }
@@ -8573,22 +8570,29 @@ async function renderAccountOverview() {
   const [{ orders }, home] = await Promise.all([state.accountSnapshot || loadAccountSnapshot(), loadAccountHome()]);
   const list = orders || [];
   syncReviewBadge(buyerReviewTodo(list, home).length);
-  Object.keys(ACCOUNT_ORDER_GROUPS).forEach(key => {
-    const badge = document.querySelector(`#view-profile [data-order-count="${key}"]`); if (!badge) return;
-    const n = list.filter(o => ACCOUNT_ORDER_GROUPS[key].includes(o.status)).length;
-    // finished/cancelled orders are history, not a to-do: no red count for them
-    badge.textContent = n > 99 ? '99+' : String(n || ''); badge.hidden = !n || key === 'cancelled';
-  });
-  // the newest order still on its way, one line under the status icons
+  const put = (node, html) => { if (node && node.dataset.html !== html) { node.innerHTML = html; node.dataset.html = html; } };
   const active = list.find(o => ['pending', 'paid', 'processing', 'shipped'].includes(o.status));
-  const track = $('accOrderTrack');
-  if (track) {
-    const first = active?.order_items?.[0] || {};
-    const html = active ? `<button type="button" class="acc2-track" data-order-filter="${orderGroupOf(active.status)}">${buyerItemThumb(first)}<span class="acc2-track-text"><b>${esc(first.products?.title || 'ទំនិញ')}${active.order_items.length > 1 ? ' +' + (active.order_items.length - 1) : ''}</b><small>${esc([first.vendors?.store_name, money(active.total), '#' + String(active.id).slice(0, 8).toUpperCase()].filter(Boolean).join(' · '))}</small></span><span class="acc2-track-st">${esc(BUYER_STEPS[buyerStepIndex(active.status)][1])}${ic('chevronRight', 14)}</span></button>` : '';
-    if (track.dataset.html !== html) { track.innerHTML = html; track.dataset.html = html; }
-  }
+  const recent = list.filter(o => o !== active).slice(0, 3);
+  // An order list that could not be loaded is not the same as «no orders yet».
+  put($('accLive'), active ? accountLiveHtml(active) : list.length ? '' : orders ? accountNoneHtml('មិនទាន់មានការបញ្ជាទិញ', 'ពេលអ្នកបញ្ជាទិញ ជំហានដឹកជញ្ជូននឹងបង្ហាញនៅទីនេះ។') : '<div class="hs-none"><b>មិនអាចផ្ទុកការបញ្ជាទិញបានទេ</b><p>សូមពិនិត្យអ៊ីនធឺណិត រួចបើកទំព័រនេះម្ដងទៀត។</p></div>');
+  $('accLive').hidden = !$('accLive').innerHTML;
+  put($('accRecent'), recent.length ? `<div class="hs-acc-head"><h3>ការបញ្ជាទិញថ្មីៗ</h3><button type="button" class="hs-link" data-order-filter="all">មើលទាំងអស់</button></div>${recent.map(accountOrderRow).join('')}` : '');
+  $('accRecent').hidden = !recent.length;
+  void renderAccountAddress();
   void renderOrderBotCard();
   void renderAccountFeed(home);
+}
+async function renderAccountAddress() {
+  const root = $('accAddress'); if (!root) return;
+  const list = await loadAddresses(), a = list.find(item => item.is_default) || list[0];
+  root.innerHTML = `<div class="hs-acc-row">${ic('pin', 21)}<span>${a ? `<b>${esc(a.label)}</b><small data-user-content>${esc(a.address)}</small>` : '<b>មិនទាន់មានអាសយដ្ឋាន</b><small>បន្ថែម ដើម្បីបញ្ជាទិញលឿន</small>'}</span><button type="button" class="hs-link" data-acc-go="addresses">${a ? 'កែ' : 'បន្ថែម'}</button></div>`;
+}
+// Numbers in the account menu: orders on their way and saved items.
+async function syncAccountBadges() {
+  const { orders, saved } = await (state.accountSnapshot || loadAccountSnapshot());
+  const set = (id, n) => { const node = $(id); if (node) { node.textContent = n > 99 ? '99+' : String(n || ''); node.hidden = !n; } };
+  set('accOrdersBadge', (orders || []).filter(o => ['pending', 'paid', 'processing', 'shipped'].includes(o.status)).length);
+  set('accSavedBadge', (saved || []).length);
 }
 // «សម្រាប់អ្នក»: new items from followed shops first, then the newest products (standard product cards).
 async function renderAccountFeed(home) {
@@ -8600,7 +8604,7 @@ async function renderAccountFeed(home) {
     state.accountFeed = [...(home?.new_from_follows || []), ...rows].filter(p => p && p.id && !seen.has(p.id) && seen.add(p.id)).slice(0, 20);
   }
   const html = state.accountFeed.map(p => productCard(p)).join('');
-  root.closest('.acc2-feed-wrap').hidden = !html;
+  root.closest('.hs-acc-feed-wrap').hidden = !html;
   if (root.dataset.html !== html) { root.innerHTML = html; root.dataset.html = html; }
 }
 function syncReviewBadge(n) {
@@ -8613,7 +8617,7 @@ async function renderAccountReviewsTab() {
   syncReviewBadge(todo.length);
   $('profileActivityCount').textContent = todo.length ? String(todo.length) : '';
   $('profileTabContent').innerHTML = todo.length ? `<div class="acc-list">${todo.map(buyerReviewRowHtml).join('')}</div>`
-    : `<div class="acc-empty"><b>គ្មានអ្វីត្រូវវាយតម្លៃទេ</b><p>ទំនិញដែលបានទទួលរួច នឹងបង្ហាញនៅទីនេះ ដើម្បីវាយតម្លៃហាង។</p></div>`;
+    : accountNoneHtml('គ្មានអ្វីត្រូវវាយតម្លៃទេ', 'ទំនិញដែលបានទទួលរួច នឹងបង្ហាញនៅទីនេះ។');
 }
 // ---- «អាសយដ្ឋាន» ----
 async function loadAddresses(force = false) {
@@ -8721,15 +8725,14 @@ document.addEventListener('click', event => {
     state.orderFilter = filter.dataset.orderFilter;
     state.profileTab = 'history';
     void renderProfileTab();
-    if (!filter.closest('.acc2-filter') && window.matchMedia('(max-width: 860px)').matches) window.scrollTo({ top: 0 });
+    if (!filter.closest('.hs-order-filter') && window.matchMedia('(max-width: 860px)').matches) window.scrollTo({ top: 0 });
     return;
   }
-  if (t.closest?.('#accBellBtn')) {
-    event.stopPropagation();
-    const btn = window.matchMedia('(max-width: 1023px)').matches ? $('mobileNotifBtn') : $('notificationBtn');
-    btn?.click();
-    return;
-  }
+  const go = t.closest?.('#view-profile [data-acc-go]');
+  if (go) { state.profileTab = go.dataset.accGo; void renderProfileTab(); window.scrollTo({ top: 0 }); return; }
+  const post = t.closest?.('#view-profile [data-acc-post]');
+  if (post) { void renderProductForm(null, post.dataset.accPost); return; }
+  if (t.closest?.('#view-profile [data-acc-admin]')) { void showView('admin'); return; }
   // «សម្រាប់អ្នក» feed cards: same actions as the home grid.
   if (t.closest?.('#accFeed')) {
     const save = t.closest('[data-action="save"]');
@@ -8826,7 +8829,7 @@ function syncAccountSection(tab) {
   const view = $('view-profile');
   if (!view) return;
   view.classList.toggle('is-section-open', tab !== 'overview');
-  view.querySelectorAll('.acc-nav [data-profile-tab]').forEach((b) => {
+  view.querySelectorAll('.hs-acc-nav [data-profile-tab]').forEach((b) => {
     const active = b.dataset.profileTab === tab;
     b.classList.toggle('is-active', active);
     b.setAttribute('aria-current', active ? 'page' : 'false');
@@ -8845,6 +8848,7 @@ function renderProfileTabSkeleton() {
 }
 async function renderProfileTab() {
   if (!state.session) return;
+  void syncAccountBadges();
   if (state.uxLastProfileTab !== state.profileTab) { state.uxLastProfileTab = state.profileTab; requestAnimationFrame(() => uxIn($('profileTabContent'))); }
   syncAccountSection(state.profileTab);
   // Each tab sets its own count; clear the previous tab's ("4 ប្រកាស" showed on «ហាងរបស់ខ្ញុំ»).
@@ -8855,19 +8859,20 @@ async function renderProfileTab() {
       await renderAccountOverview();
     } else if (state.profileTab === 'saved') {
       const saved = await loadAllSaved();
-      $('profileActivityCount').textContent = `${saved.length} មុខ`;
+      $('profileActivityCount').textContent = saved.length ? String(saved.length) : '';
       $('profileTabContent').innerHTML = saved.length
         ? `<div class="acc-saved-grid">${saved.map(savedEntryCard).join('')}</div>`
-        : '<div class="py-10 text-center text-xs text-slate-400">អ្នកមិនទាន់រក្សាទុកទំនិញណាមួយទេ។</div>';
+        : accountNoneHtml('មិនទាន់រក្សាទុកទំនិញ', 'ចុចបេះដូងលើទំនិញ ដើម្បីទុកមើលពេលក្រោយ។');
     } else if (state.profileTab === 'history') {
       const [allOrders, offers] = await Promise.all([loadOrders(), loadOffers()]);
       const filter = ACCOUNT_ORDER_GROUPS[state.orderFilter] ? state.orderFilter : 'all';
       const orders = filter === 'all' ? allOrders : allOrders.filter(o => ACCOUNT_ORDER_GROUPS[filter].includes(o.status));
-      $('profileActivityCount').textContent = `${orders.length} ការបញ្ជាទិញ · ${offers.length} សំណើ`;
-      const chips = `<div class="acc-seg acc2-filter" role="group" aria-label="ស្ថានភាពការបញ្ជាទិញ">${Object.keys(ACCOUNT_ORDER_FILTER_LABELS).map(k => `<button type="button" data-order-filter="${k}" aria-pressed="${k === filter}">${esc(ACCOUNT_ORDER_FILTER_LABELS[k])}</button>`).join('')}</div>`;
-      const orderHtml = orders.map(accountOrderRow).join('');
-      const offerHtml = offers.map((o) => `<div class="rounded-2xl border border-slate-100 p-3"><div class="flex justify-between"><b class="text-xs">${esc(o.products?.title || 'ទំនិញ')}</b><span class="text-[10px] font-bold text-amber-600">${esc(o.status)}</span></div><p class="mt-1 text-[10px] text-slate-500">ស្នើ ${money(o.offer_price)} · ${fmtDate(o.created_at)}</p></div>`).join('');
-      $('profileTabContent').innerHTML = `${chips}<div class="space-y-3"><h4 class="text-xs font-bold">ប្រវត្តិការបញ្ជាទិញ</h4>${orderHtml || '<p class="text-[10px] text-slate-400">មិនទាន់មានការបញ្ជាទិញ។</p>'}<h4 class="pt-2 text-xs font-bold">ប្រវត្តិសំណើតថ្លៃ</h4>${offerHtml || '<p class="text-[10px] text-slate-400">មិនទាន់មានសំណើតម្លៃ។</p>'}</div>`;
+      const chips = `<div class="hs-seg hs-order-filter" role="group" aria-label="ស្ថានភាពការបញ្ជាទិញ">${Object.keys(ACCOUNT_ORDER_FILTER_LABELS).map(k => `<button type="button" data-order-filter="${k}" aria-pressed="${k === filter}">${esc(ACCOUNT_ORDER_FILTER_LABELS[k])}</button>`).join('')}</div>`;
+      $('profileActivityCount').textContent = orders.length ? String(orders.length) : '';
+      const offerHtml = offers.map(o => `<div class="hs-order is-plain"><span class="hs-order-main"><b data-user-content>${esc(o.products?.title || 'ទំនិញ')}</b><small>${esc(fmtDate(o.created_at))}</small></span><span class="hs-order-side"><strong>${money(o.offer_price)}</strong><span class="hs-order-st">${esc(o.status)}</span></span></div>`).join('');
+      $('profileTabContent').innerHTML = allOrders.length || offers.length
+        ? `${chips}${orders.map(accountOrderRow).join('') || '<p class="hs-acc-none">មិនមានការបញ្ជាទិញក្នុងស្ថានភាពនេះទេ</p>'}${offerHtml ? `<h4 class="hs-acc-sub">សំណើតថ្លៃ</h4>${offerHtml}` : ''}`
+        : accountNoneHtml('មិនទាន់មានការបញ្ជាទិញ', 'ពេលអ្នកបញ្ជាទិញ ជំហានដឹកជញ្ជូននឹងបង្ហាញនៅទីនេះ។');
     } else if (state.profileTab === 'reviews') {
       await renderAccountReviewsTab();
     } else if (state.profileTab === 'addresses') {
@@ -14884,10 +14889,11 @@ function bindEvents() {
     notifMenu.classList.toggle('is-sheet', asSheet);
   };
   $('notificationBtn').addEventListener('click', () => placeNotifMenu(false), true);
-  $('mobileNotifBtn')?.addEventListener('click', (e) => { e.stopPropagation(); placeNotifMenu(true); toggleDrop('notificationMenu'); void markNoticesRead(); });
+  // Account menu on phones: no bell in the header or the bottom bar there, so the notices open as a sheet.
+  ['mobileNotifBtn', 'accBellBtn'].forEach(id => $(id)?.addEventListener('click', (e) => { e.stopPropagation(); placeNotifMenu(true); toggleDrop('notificationMenu'); void markNoticesRead(); }));
   $('profileMenuBtn').addEventListener('click', (e) => { e.stopPropagation(); toggleDrop('profileMenu'); });
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('#profileMenu,#profileMenuBtn,#notificationMenu,#notificationBtn,#mobileNotifBtn')) closeDropdowns();
+    if (!e.target.closest('#profileMenu,#profileMenuBtn,#notificationMenu,#notificationBtn,#mobileNotifBtn,#accBellBtn')) closeDropdowns();
   });
 
   document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => showView(b.dataset.view)));
@@ -15583,7 +15589,6 @@ function bindEvents() {
   const selectProfileTab = (tab) => { if (!['overview', 'saved', 'history', 'my-posts', 'seller', 'reviews', 'addresses', 'follows'].includes(tab) || !requireLogin()) return; state.profileTab = tab; state.orderFilter = 'all'; document.querySelectorAll('[data-profile-tab]').forEach((b) => { const active = b.dataset.profileTab === tab; b.classList.toggle('is-active', active); b.classList.toggle('active', active); }); void renderProfileTab(); };
   document.querySelectorAll('[data-profile-tab]').forEach((b) => b.addEventListener('click', () => { selectProfileTab(b.dataset.profileTab); if (window.matchMedia('(max-width: 860px)').matches) window.scrollTo({ top: 0 }); }));
   document.querySelectorAll('[data-profile-jump]').forEach((b) => b.addEventListener('click', () => selectProfileTab(b.dataset.profileJump)));
-  $('profileApplyTop')?.addEventListener('click', () => isAdmin() ? showView('admin') : state.me?.vendor ? showView('seller') : openSellerModal());
   $('profileForm')?.addEventListener('submit', async (e) => {
     e.preventDefault(); if (!requireLogin()) return;
     try { await api('/api/me', { method: 'PATCH', body: JSON.stringify({ display_name: $('profileName')?.value.trim() || '', phone: $('profilePhone')?.value.trim() || '', province: $('profileLocation')?.value || '', bio: $('profileBio')?.value.trim() || '' }) }); await refreshSession(); toast('បានរក្សាទុកព័ត៌មានប្រវត្តិរូបជោគជ័យ!'); await renderProfileTab(); }

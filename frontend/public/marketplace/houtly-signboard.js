@@ -267,7 +267,8 @@
   /* ---------- 8. Wiring ---------- */
   document.addEventListener('click', event => {
     const target = event.target;
-    if (target.closest('[data-support-chat]')) { void window.openHoutlySupportChat?.(); return; }
+    const chat = target.closest('[data-support-chat]');
+    if (chat) { void window.openHoutlySupportChat?.({ about: chat.dataset.about || '' }); return; }
     if (target.closest('[data-hs-logo]')) { setLogo(); return; }
     const shelf = target.closest('[data-hs-shelf]');
     if (shelf) { state.activeSubcategory = shelf.dataset.hsShelf; renderShelfTabs(); renderProducts(); return; }

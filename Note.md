@@ -297,7 +297,7 @@ Search these IDs in index.html, then find their references in app.js.
 | Category results | marketplaceCategoryPage, view-category, categoryViewMount, categoryPageBreadcrumb, categoryResultsTitle, marketplaceTaxonomySidebar, marketplaceSubcategoryFilters, categoryResultsBar, productGrid, productLoadMore, productGridSentinel |
 | Product detail | view-product, productDetail |
 | Storefront | view-store, storefrontContent |
-| Profile/account | view-profile (`.acc2` home: `.acc2-band`, `.acc2-sheet`, `.acc2-cols`, `#accOrderTrack`, `#accOrderBot`, `#accFeed`; `.acc-panel` section page), profileTabContent, profileForm, telegramSecurityModal |
+| Profile/account | view-profile (`.hs-acc`: `.hs-acc-nav`, `#accLive`, `#accRecent`, `#accOrderBot`, `#accAddress`, `#accFeed`; `.acc-panel` section page), profileTabContent, profileForm, telegramSecurityModal |
 | Seller | view-seller, sellerDashboardContent, sellerTabProducts, (retired Jobs panel), sellerTabProperty, sellerTabOrders, sellerTabOffers, sellerTabShop |
 | Stock | view-stock, stockApp |
 | Admin | view-admin, adminPageTitle, adminVendorApplicationsPanel, adminSupplierProductsPanel, adminSmartGalleryPanel, adminModSearch |
@@ -413,16 +413,19 @@ Decision (2026-12-15, replaces the WEBP-pages decision of the same day): books a
 | Tests (page turn) | Playwright with the owner's 165-page PDF served by a mocked Range route: PC 1366 Colorful / phone 390 Dark — stand-in cover same size as the real cover, magic reveal, cover opens / closes, flip forward and back, rapid clicks (one spread left, right page), zoom 250% max and «100%», EN / 中文 («One moment…» / «请稍候…», «Original size» / «原始大小») |
 | Tests (PDF) | Real `library.js` on a local Express server with in-memory Supabase / Telegram: Admin posts the owner's 165-page 1.9 MB PDF in 0.8 s (1 part) and a 55 MB PDF in 19 s (4 parts); reader on simulated 4G: tap «អាន» → first page 0.61 s (PC) / 1.04 s (phone, CPU ×4), Range requests only, ‹ › / swipe, wheel zoom + left-drag move, slider jump, Back, progress; a page in the last part of the 55 MB book; old WEBP version hidden |
 
-### Account home («គណនី», app style) — function and feature records
+### Account page («គណនី», `/account`) — function and feature records
+
+Design rules: Section 13.21.
 
 | Location | Purpose; caller / route; related files and tests |
 |---|---|
-| `frontend/public/marketplace/index.html` — `#view-profile .acc2` (`.acc2-band` with `#accBellBtn`, help `[data-open-rules]`, settings; `.acc2-who` with `#profileAvatar`, `#profileHeadingName`, `#profileEditBtn`; `.acc2-sheet` shortcuts + `#profileApplyTop` strip; `.acc2-cols` «ការបញ្ជាទិញរបស់ខ្ញុំ» / «សេវាកម្មរបស់ខ្ញុំ»; `.acc-panel` with `#profileTabContent`; `.acc2-feed-wrap` `#accFeed`) | App-style account home (blue band, white sheet, order status row, services, «សម្រាប់អ្នក» feed). Section pages still open in `.acc-panel` via `[data-profile-tab]` (`#view-profile.is-section-open` hides the home) |
-| `frontend/public/marketplace/app.js` — `renderAccountOverview()`, `renderAccountFeed()`, `ACCOUNT_ORDER_GROUPS`, `ACCOUNT_ORDER_FILTER_LABELS`, `orderGroupOf()` | Called from `renderProfileTab()` (overview): order badges `[data-order-count]`, latest active order row `#accOrderTrack`, `renderOrderBotCard()` into `#accOrderBot`, feed from `home.new_from_follows` + loaded listings with `productCard()` (`state.accountFeed`) |
-| `app.js` — delegated click handler «ការបញ្ជាទិញរបស់ខ្ញុំ» (before the address-form submit handler) | `[data-order-filter]` → `state.orderFilter` + history tab with `.acc2-filter` chips; `#accBellBtn` → `#mobileNotifBtn` (≤1023px) or `#notificationBtn`; `#accFeed` card view/save/store. `selectProfileTab` and header «ការបញ្ជាទិញ» reset the filter. Chat unread also updates `#accChatBadge` in the inbox renderer |
-| `frontend/public/marketplace/style.css` — block «Account home (app style)» at the end; `#view-profile.is-section-open .acc-back` (global); legacy `#profileApplyTop` pill narrowed to `.acc-identity-actions` | Band gradient `--acc2-band` (Colorful / Dark), glass buttons, sheet overlap, 5-column grids, feed 5/3/2 columns, phone ≤640px full width. No `!important`; band text uses ID selectors because a legacy `:is(... #listingTitle)` heading rule has ID weight |
-| Translations | `MARKETPLACE_UI_MESSAGES` block «account home (app style)» in app.js (en / zh-CN) |
-| Tests | `npm run check`, `npm run translation:scan`; Playwright (mocked `/api/**`): phone 390, PC 1366; Colorful / Dark; buyer and shop account; status → filtered history → back; bell; feed card → product → back keeps scroll; EN / 中文 switch |
+| `frontend/public/marketplace/index.html` — `#view-profile .hs-acc` | Profile and `.hs-acc-nav` menu on the left; on the right the overview blocks `.hs-acc-home` (`#accLive`, `#accRecent`, `#accOrderBot`, `#accAddress`, `#accFeed`) or one section in `.acc-panel` (`#profileTabContent`). Dialogs `#profileInfoModal` and `#telegramSecurityModal` are unchanged |
+| `frontend/public/marketplace/app.js` — `renderProfile()`, `renderProfileTab()`, `syncAccountSection()` | Fill the page and switch sections through `[data-profile-tab]`; `#view-profile.is-section-open` |
+| `frontend/public/marketplace/app.js` — `renderAccountOverview()`, `accountLiveHtml()`, `accountOrderRow()`, `accountNoneHtml()`, `renderAccountAddress()`, `syncAccountBadges()`, `renderAccountFeed()` | Newest order on its way with four steps (`BUYER_STEPS`), recent orders, empty states, default address, menu numbers, «សម្រាប់អ្នក» |
+| `frontend/public/marketplace/app.js` — delegated click handler «ការបញ្ជាទិញរបស់ខ្ញុំ» | `[data-order-filter]`, `[data-acc-go]`, Admin shortcuts `[data-acc-post]` and `[data-acc-admin]`; `#accBellBtn` (phones) opens the notices sheet in `bindEvents()` |
+| `frontend/public/marketplace/houtly-signboard.js` — `[data-support-chat]` | `data-about` prefills the order in the Admin chat |
+| `frontend/public/marketplace/houtly-signboard.css` — block «Account page» | All styles; the old `.acc2` blue account home was removed from `style.css` |
+| Tests | `npm run check`, `npm run translation:scan`; Playwright with mocked `/api/**`: customer / Admin, with and without orders, 320–1600px, both themes, three languages |
 
 ### Shop dashboard «ហាង» tab (phone app style) — function and feature records
 
@@ -841,3 +844,12 @@ The owner approved the signboard storefront prototype for **frontend only** (pos
 | `backend/post-bot.js` — `registerPostBotRoutes()`, `createTelegramPosting()` (`onMessage()`, `onCallback()`), `parsePrice()`, `parseCaption()` | Bot setup, webhook and conversation; its product type list must match `MARKETPLACE_TAXONOMY.computer_accessories.subs` |
 | `backend/server.js` — `publishBotProduct()`, `adminStore()` | Publishes the bot post; `adminStore()` is shared with `POST /api/products` |
 | Tests | `npm run check`; real server with fake Telegram and Supabase responses: album, caption, wrong price, double tap, failure and retry, customer refused |
+
+## 13.21 Owner decision — account page (2026-12-21)
+
+- The owner approved the account page prototype: no blue band; the shop's white, pink and navy like the rest of the storefront.
+- PC: profile and menu on the left, content on the right. Phone: profile, newest order, a three-column icon menu, then the rest; each section opens as its own page with «←».
+- The newest order on its way comes first, with the steps បានបញ្ជាទិញ → កំពុងរៀបចំ → កំពុងដឹក → បានទទួល and «សួរ Admin».
+- Single store: do not show «បើកហាងលក់», «ហាងតាមដាន», «ប្រកាសរបស់ខ្ញុំ» or «ហាងរបស់ខ្ញុំ» on this page. Their data and code stay.
+- Admin sees shortcuts: post a skin, post a product, stock (when available) and the Admin panel.
+- Frontend only; it uses the existing account, order, address, saved and Order Bot APIs.
