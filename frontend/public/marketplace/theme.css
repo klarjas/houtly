@@ -18,6 +18,7 @@ html[data-theme="dark"] {
   --theme-accent: #66C0F4;
   --theme-accent-strong: #2B74B8;
   --theme-line: #2A475E;
+  --theme-track: #0E1620;
   --theme-icon: #A6B4C5;
   --theme-price: #16A34A;
   --theme-brand-mid: #316282;
@@ -48,6 +49,7 @@ html[data-theme="colorful"] {
   --theme-accent: #E94B91;
   --theme-accent-strong: #D9367C;
   --theme-line: #E9EAF2;
+  --theme-track: #EEEFF5;
   --theme-icon: #64748B;
   --theme-price: #D93616;
   --theme-brand-mid: #252C8E;
