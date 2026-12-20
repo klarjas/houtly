@@ -1,6 +1,10 @@
-// Houtly «ផុសតាម Telegram»: the shop Admin sends photos to the Order Bot and publishes a product or a skin.
-// Called by the webhook in order-bot.js; publishing itself is publishBotProduct() in server.js.
-// Drafts stay in memory for 30 minutes (no table): after a server restart the Admin sends the photos again.
+// Houtly «Post Bot»: a Telegram bot used only for posting. The shop Admin sends photos and publishes a product or a skin.
+// Separate from the upload/login bot (TELEGRAM_BOT_TOKEN) and the Order Bot (ORDER_BOT_TOKEN).
+// Env (Render): POST_BOT_TOKEN; PUBLIC_APP_URL is recommended. The webhook secret is derived from the token.
+// Who may post: the Telegram account already linked to an Admin's Houtly account (profiles.telegram_id). No table of its own.
+// Publishing is publishBotProduct() in server.js. Drafts stay in memory for 30 minutes: after a restart the Admin sends the photos again.
+import { createHash, timingSafeEqual } from 'node:crypto';
+
 const CATEGORY = 'computer_accessories';
 // Same values as MARKETPLACE_TAXONOMY.computer_accessories.subs in frontend/public/marketplace/app.js.
 const SKIN = 'អ៊ុតស្កុតកុំព្យូទ័រ (Computer Skins)';
@@ -25,7 +29,7 @@ export function parseCaption(caption) {
   return { title: title.slice(0, 90), price, description: lines.join('\n').slice(0, 2000) };
 }
 
-export function createTelegramPosting({ bot, send, download, isAdmin, publish, appUrl, albumWaitMs = 1500 }) {
+function createTelegramPosting({ bot, send, download, publish, appUrl, albumWaitMs = 1500 }) {
   const drafts = new Map();   // Telegram chat id -> draft
   let serial = 0;
   const current = chatId => {
@@ -55,13 +59,12 @@ export function createTelegramPosting({ bot, send, download, isAdmin, publish, a
     return /^image\/(jpeg|png|webp)$/.test(message.document?.mime_type || '') ? { id: message.document.file_id, size: message.document.file_size || 0 } : null;
   };
 
-  // Returns true when the message belonged to posting; otherwise the Order Bot answers as before.
-  async function onMessage(link, message) {
+  // Returns true when the message was handled; otherwise the webhook sends the instructions.
+  async function onMessage(message) {
     const chatId = message.chat.id, photo = photoOf(message), text = String(message.text || '').trim();
     const command = /^\/(post|cancel)\b/.exec(text)?.[1];
     if (!photo && !command && (!current(chatId) || !text || text.startsWith('/'))) return false;
-    if (!await isAdmin(link.user_id)) return false;
-    if (command === 'post') { drop(chatId); await send(chatId, HOW); return true; }
+    if (command === 'post') { if (!current(chatId)?.publishing) drop(chatId); await send(chatId, HOW); return true; }
     if (command === 'cancel') { const had = current(chatId); if (had?.publishing) return true; drop(chatId); await send(chatId, had ? 'បានបោះបង់ការផុស។' : 'មិនមានការផុសកំពុងរង់ចាំទេ។'); return true; }
     if (photo) {
       let draft = current(chatId);
@@ -103,12 +106,11 @@ export function createTelegramPosting({ bot, send, download, isAdmin, publish, a
   }
 
   // Returns true when the pressed button belongs to posting.
-  async function onCallback(link, callback) {
+  async function onCallback(userId, callback) {
     const match = /^post:([a-z0-9]+):([a-z0-9]+)$/.exec(String(callback.data || ''));
     if (!match) return false;
     const chatId = callback.from?.id, [, id, action] = match, draft = current(chatId);
     const answer = text => bot('answerCallbackQuery', { callback_query_id: callback.id, ...(text ? { text } : {}) }).catch(() => {});
-    if (!link || !await isAdmin(link.user_id)) { await answer('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចផុសបាន។'); return true; }
     if (!draft || draft.id !== id) { await answer('ការផុសនេះផុតកំណត់ហើយ។ សូមផ្ញើរូបម្ដងទៀត។'); return true; }
     if (draft.publishing) { await answer('កំពុងផុស…'); return true; }
     draft.touched = Date.now();
@@ -124,7 +126,7 @@ export function createTelegramPosting({ bot, send, download, isAdmin, publish, a
       try {
         const files = [];
         for (const photo of draft.photos.sort((a, b) => a.order - b.order)) files.push(await download(photo.id));
-        const product = await publish(link.user_id, { title: draft.title, price: draft.price, description: draft.description, category: CATEGORY, subcategory: draft.subcategory, files });
+        const product = await publish(userId, { title: draft.title, price: draft.price, description: draft.description, category: CATEGORY, subcategory: draft.subcategory, files });
         drop(chatId);
         const url = appUrl();
         await send(chatId, `✅ <b>បានផុសរួច</b>\n${esc(draft.title)} · $${draft.price}`, url ? [[{ text: 'មើលក្នុង Houtly', url: `${url}/product/${product.id}` }]] : undefined);
@@ -139,5 +141,97 @@ export function createTelegramPosting({ bot, send, download, isAdmin, publish, a
     await next(chatId, draft);
     return true;
   }
-  return { onMessage, onCallback };
+  return { onMessage, onCallback, HOW };
+}
+
+export function registerPostBotRoutes(app, { supabase, authenticate, requireAdmin, isAdmin, publishProduct }) {
+  const token = () => process.env.POST_BOT_TOKEN || '';
+  // One bot can have only one webhook, so this must not be the token of another Houtly bot.
+  const shared = () => [process.env.TELEGRAM_BOT_TOKEN, process.env.ORDER_BOT_TOKEN].includes(token());
+  const configured = () => Boolean(token()) && !shared();
+  if (token() && shared()) console.error('Post bot is off: POST_BOT_TOKEN must belong to its own bot, not the upload/login bot or the Order Bot.');
+  const secret = () => createHash('sha256').update('houtly-post-bot:' + token()).digest('hex');
+  let seenBase = '', webhookReadyFor = '', botUsername = '';
+  const appUrl = () => String(process.env.PUBLIC_APP_URL || seenBase).trim().replace(/\/$/, '');
+
+  async function bot(method, body) {
+    const response = await fetch(`https://api.telegram.org/bot${token()}/${method}`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}), signal: AbortSignal.timeout(30_000)
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!payload.ok) throw new Error(payload.description || `Telegram ${method} failed`);
+    return payload.result;
+  }
+  const send = (chatId, text, buttons) => bot('sendMessage', {
+    chat_id: chatId, text, parse_mode: 'HTML', disable_web_page_preview: true,
+    ...(buttons ? { reply_markup: { inline_keyboard: buttons } } : {})
+  });
+  // Fetched with this bot's token, then stored through the normal upload pipeline.
+  async function download(fileId) {
+    const info = await bot('getFile', { file_id: fileId });
+    const response = await fetch(`https://api.telegram.org/file/bot${token()}/${info.file_path}`, { signal: AbortSignal.timeout(60_000) });
+    if (!response.ok) throw new Error('Telegram photo download failed: HTTP ' + response.status);
+    const buffer = Buffer.from(await response.arrayBuffer());
+    return { buffer, size: buffer.length, mimetype: 'image/jpeg', originalname: 'telegram-photo.jpg' };
+  }
+  async function ensureWebhook() {
+    const base = appUrl();
+    if (!/^https:\/\//i.test(base)) throw new Error('The post bot webhook needs an HTTPS PUBLIC_APP_URL.');
+    const url = base + '/api/post-bot/webhook';
+    if (webhookReadyFor === url) return;
+    await bot('setWebhook', { url, secret_token: secret(), allowed_updates: ['message', 'callback_query'], drop_pending_updates: false });
+    webhookReadyFor = url;
+    await bot('setMyCommands', { commands: [{ command: 'post', description: 'ផុសផលិតផល ឬស្កុត' }, { command: 'cancel', description: 'បោះបង់ការផុស' }] }).catch(() => {});
+  }
+  async function setupOnBoot(attempt = 1) {
+    if (!configured()) return;
+    try { await ensureWebhook(); console.log('Post bot webhook ready:', webhookReadyFor); }
+    catch (error) {
+      console.error('Post bot webhook setup failed (try ' + attempt + '):', error.message);
+      if (attempt < 5) setTimeout(() => setupOnBoot(attempt + 1), attempt * 15000);
+    }
+  }
+  if (process.env.PUBLIC_APP_URL) setTimeout(() => setupOnBoot(), 3000);
+
+  const posting = createTelegramPosting({ bot, send, download, publish: publishProduct, appUrl });
+  // The same person has the same Telegram ID in every bot, so the existing account link is enough.
+  async function adminByTelegram(telegramId) {
+    if (!telegramId) return null;
+    const { data, error } = await supabase.from('profiles').select('id').eq('telegram_id', String(telegramId)).maybeSingle();
+    if (error) throw new Error('Post bot account lookup failed: ' + error.message);
+    return data && await isAdmin(data.id) ? data.id : null;
+  }
+
+  // Website: is the bot ready, and is this Admin's Telegram linked?
+  app.get('/api/admin/post-bot', authenticate, requireAdmin, async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    if (!configured()) return res.json({ data: { configured: false } });
+    if (!process.env.PUBLIC_APP_URL && !/localhost|127\.0\.0\.1/.test(req.get('host') || '')) seenBase = `https://${req.get('host')}`;
+    ensureWebhook().catch(error => console.error('Post bot webhook setup failed:', error.message));
+    if (!botUsername) botUsername = (await bot('getMe').catch(() => null))?.username || '';
+    const { data } = await supabase.from('profiles').select('telegram_id').eq('id', req.user.id).maybeSingle();
+    res.json({ data: { configured: Boolean(botUsername), bot_username: botUsername, linked: Boolean(data?.telegram_id) } });
+  });
+
+  app.post('/api/post-bot/webhook', async (req, res) => {
+    const supplied = Buffer.from(req.get('x-telegram-bot-api-secret-token') || ''), expected = Buffer.from(secret());
+    if (!configured() || supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) return res.status(401).json({ error: 'Unauthorized webhook' });
+    res.sendStatus(200);
+    try {
+      const callback = req.body?.callback_query, message = req.body?.message;
+      if (!callback && message?.chat?.type !== 'private') return;
+      const userId = await adminByTelegram((callback || message).from?.id);
+      if (callback) {
+        if (!userId) await bot('answerCallbackQuery', { callback_query_id: callback.id, text: 'មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចផុសបាន។' }).catch(() => {});
+        else await posting.onCallback(userId, callback);
+        return;
+      }
+      if (!userId) {
+        // Answer commands only, so a customer's album does not get ten replies.
+        if (String(message.text || '').startsWith('/')) await send(message.chat.id, `Bot នេះសម្រាប់ Admin Houtly ផុសទំនិញ។\nបើអ្នកជា Admin សូមភ្ជាប់ Telegram ក្នុង Houtly › គណនី ជាមុនសិន រួចចុច /start ម្ដងទៀត។\nTelegram ID៖ <code>${Number(message.from?.id)}</code>`);
+        return;
+      }
+      if (!await posting.onMessage(message)) await send(message.chat.id, posting.HOW);
+    } catch (error) { console.error('Post bot webhook failed:', error.message); }
+  });
 }

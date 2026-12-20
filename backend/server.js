@@ -12,6 +12,7 @@ import { registerSupportChat } from './support-chat.js';
 import { registerProductStudioRoutes } from './product-studio.js';
 import { registerShoppingAssistant } from './shopping-assistant.js';
 import { registerOrderBotRoutes } from './order-bot.js';
+import { registerPostBotRoutes } from './post-bot.js';
 import { registerAccountHomeRoutes } from './account-home.js';
 import { registerModerationRoutes, postingBlocked } from './moderation.js';
 import { registerInventoryRoutes } from './inventory.js';
@@ -2174,7 +2175,8 @@ const listingText = (value, max = 5000) => clean(value, max);
 const listingObject = value => { if (value && typeof value === 'object' && !Array.isArray(value)) return value; if (typeof value === 'string') { try { const parsed = JSON.parse(value); return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {}; } catch {} } return {}; };
 const listingArray = value => { if (Array.isArray(value)) return value; if (typeof value === 'string') { try { const parsed = JSON.parse(value); return Array.isArray(parsed) ? parsed : []; } catch {} } return []; };
 // Owner My Posts APIs are retired; customer orders and Admin product management remain active.
-const orderBot = registerOrderBotRoutes(app, { supabase, authenticate, isAdmin, publishProduct: publishBotProduct });
+const orderBot = registerOrderBotRoutes(app, { supabase, authenticate });
+registerPostBotRoutes(app, { supabase, authenticate, requireAdmin, isAdmin, publishProduct: publishBotProduct });
 registerAccountHomeRoutes(app, { supabase, authenticate, productMaxAgeMs: PRODUCT_PUBLIC_MAX_AGE_MS, mediaProxyUrl });
 registerModerationRoutes(app, { supabase, authenticate, requireAdmin, mediaProxyUrl, deleteTelegramMessage, notifyUser: orderBot.notifyUser });
 registerInventoryRoutes(app, { supabase, authenticate, upload, uploadToTelegram, imageUploadError, deleteTelegramMessage, mediaProxyUrl, clean, fail });
@@ -3519,7 +3521,7 @@ async function adminStore(userId) {
   if (error) throw new Error(existing ? 'Could not enable admin store' : 'Could not create admin store');
   return data;
 }
-// A product or skin sent to the Order Bot (telegram-post.js). Photos are stored first, so a failed post never shows on the website.
+// A product or skin sent to the Post Bot (post-bot.js). Photos are stored first, so a failed post never shows on the website.
 async function publishBotProduct(userId, { title, price, description, category, subcategory, files }) {
   const refuse = message => { throw Object.assign(new Error(message), { userMessage: message }); };
   if (!await isAdmin(userId)) refuse('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចផុសបាន។');

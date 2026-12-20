@@ -152,6 +152,7 @@ function composeProductDescription(short, full) {
 }
 const MARKETPLACE_UI_MESSAGES = Object.freeze({
   // Signboard storefront (houtly-signboard.js)
+  "សូមភ្ជាប់ Telegram ជាមួយគណនីនេះជាមុនសិន។": { km: "សូមភ្ជាប់ Telegram ជាមួយគណនីនេះជាមុនសិន។", 'zh-CN': "请先将 Telegram 绑定到此账户。", en: "Link Telegram to this account first." },
   "ស្កុត": { km: "ស្កុត", 'zh-CN': "贴皮", en: "Skin" },
   "បិតស្គ្រីន ស្រោមទូរស័ព្ទ ឆ្នាំងសាក និងគ្រឿងផ្សេងៗ": { km: "បិតស្គ្រីន ស្រោមទូរស័ព្ទ ឆ្នាំងសាក និងគ្រឿងផ្សេងៗ", 'zh-CN': "贴膜、手机壳、充电器和其他配件", en: "Screen films, phone cases, chargers and more" },
   "អ៊ុតស្កុតកុំព្យូទ័រ ជាមួយរូបពិត": { km: "អ៊ុតស្កុតកុំព្យូទ័រ ជាមួយរូបពិត", 'zh-CN': "电脑贴皮，附实拍照片", en: "Laptop skins with real photos" },
@@ -10735,8 +10736,8 @@ function openListingTypeChooser() {
   if (!canManageProducts()) { toast('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។', 'error'); return; }
   prefetchCambodiaGeo();
   openModal('listingTypeModal');
-  // «ផុសតាម Telegram Bot»: shown only when the Order Bot is set up on the server.
-  void api('/api/me/order-bot', { silent: true }).then(({ data }) => { state.orderBot = data; $('postViaTelegram').hidden = !data?.configured; }).catch(() => { $('postViaTelegram').hidden = true; });
+  // «ផុសតាម Telegram Bot»: shown only when the Post Bot is set up on the server.
+  void api('/api/admin/post-bot', { silent: true }).then(({ data }) => { state.postBot = data; $('postViaTelegram').hidden = !data?.configured; }).catch(() => { $('postViaTelegram').hidden = true; });
 }
 async function openPropertyListingForm() {
   const form = $('propertyListingForm'), modal = $('propertyFormModal');
@@ -14830,9 +14831,12 @@ function bindEvents() {
   });
   $('postViaTelegram').addEventListener('click', () => {
     closeModal('listingTypeModal');
-    const bot = state.orderBot;
-    if (bot?.linked && bot.bot_username) window.open('https://t.me/' + encodeURIComponent(bot.bot_username), '_blank', 'noopener');
-    else void connectOrderBot();
+    const bot = state.postBot;
+    if (bot?.linked) { window.open('https://t.me/' + encodeURIComponent(bot.bot_username), '_blank', 'noopener'); return; }
+    // The bot recognises the Admin by the Telegram linked to this account.
+    toast('សូមភ្ជាប់ Telegram ជាមួយគណនីនេះជាមុនសិន។', 'warning');
+    showView('profile');
+    setTimeout(() => document.querySelector('[data-open-profile-modal="telegramSecurityModal"]')?.click(), 300);
   });
   document.querySelectorAll('[data-create-kind]').forEach((button) => button.addEventListener('click', () => {
     const kind = button.dataset.createKind;

@@ -238,7 +238,7 @@
 | Buyer/seller chat | Marketplace chat UI in app.js | backend/seller-chat.js |
 | Support chat (customer ↔ Admin) | `library-payment.js` — `openSupportChat()` / `window.openHoutlySupportChat()`; every entry point uses `data-support-chat` | backend/support-chat.js |
 | Storefront home, signboard header, skin try-on | `houtly-signboard.js` and `houtly-signboard.css` (Section 13.19) | index.html `.hs-home`, `.hs-cat` |
-| Posting a product or a skin (website and Telegram) | `app.js` — `openListingTypeChooser()`, `renderProductForm(product, kind)`; `backend/telegram-post.js` | `backend/order-bot.js` webhook, `backend/server.js` `publishBotProduct()` (Section 13.20) |
+| Posting a product or a skin (website and Telegram) | `app.js` — `openListingTypeChooser()`, `renderProductForm(product, kind)`; `backend/post-bot.js` | `backend/server.js` `publishBotProduct()` (Section 13.20) |
 | Telegram order notifications | Marketplace account/order UI | backend/order-bot.js |
 | Database changes | Exact feature migration first | supabase/migrations/, schema.sql and owning backend module |
 | Android wrapper / APK | capacitor.config.json and capacitor-web/ | .github/workflows/build-android-apk.yml |
@@ -518,6 +518,7 @@ server.js is the Express + Next.js integration point. It initializes middleware,
 | inventory.js | Private shop stock locations/items/levels/movements/history/transfers/team/invites; /api/inventory/* |
 | moderation.js | Admin moderation search/reports/delete/unblock and user notices; /api/admin/moderation/* and /api/me/notices* |
 | my-posts.js | Removed from backend source; `/api/my-posts*` is not registered. Historical tables/data/migrations are retained |
+| post-bot.js | Separate Telegram bot for Admin posting only; `GET /api/admin/post-bot`, `POST /api/post-bot/webhook` (Section 13.20) |
 | order-bot.js | Separate Telegram order-notification bot linking/preferences/webhook; /api/me/order-bot* and /api/order-bot/webhook |
 | product-studio.js | Product Studio list/upload/rollback API; /api/admin/product-studio* |
 | seller-chat.js | Removed from backend source; `/api/seller-chat/*` is not registered. Historical conversations/data/migrations/media are retained |
@@ -825,16 +826,17 @@ The owner approved the signboard storefront prototype for **frontend only** (pos
 ## 13.20 Owner decision — two post kinds and posting through Telegram (2026-12-21)
 
 - Admin posts are either **ផលិតផល** (product) or **ស្កុត** (computer skin). A skin has a fixed category and subcategory, so its form hides category, location, condition and tags. Both kinds are ordinary `products` rows; no new table or column.
-- The owner asked for posting through the Telegram bot. It uses the existing **Order Bot** and its account link («គណនី» › «ភ្ជាប់ Telegram»); only a linked Admin (`isAdmin()`) can post, checked again on publish. Customers see no change.
+- The owner asked for posting through Telegram with its **own new bot** (the Post Bot), not the Order Bot and not the upload/login bot. Never reuse another bot's token: one bot has one webhook, and the server turns the Post Bot off if the token is shared.
+- The bot recognises the Admin by the Telegram ID already linked to the Houtly account (`profiles.telegram_id`); only `isAdmin()` can post, checked on every message and again on publish. The upload bot still stores the photos.
 - Bot flow: photos (1–10) → kind → product type → name → price in USD → description or skip → summary → «ផុស». A caption may hold name, price and description on separate lines. Commands: `/post`, `/cancel`.
 - Nothing is published before the Admin presses «ផុស». Photos go through `uploadToTelegram()` like website photos. If a step fails, the new product row and stored photos are removed.
 - Drafts live in server memory for 30 minutes; a restart loses them. This assumes one backend instance.
-- No migration and no new environment variable. It needs the Order Bot setup: `ORDER_BOT_TOKEN`, `ORDER_BOT_WEBHOOK_SECRET`, `PUBLIC_APP_URL` and `20261207120000_order_bot.sql`.
+- No migration. One new environment variable: `POST_BOT_TOKEN`. The webhook secret is derived from the token. `PUBLIC_APP_URL` sets the webhook at start; without it, the first Admin who opens the post chooser sets it.
 
 | Location | Purpose; caller / route; related files and tests |
 |---|---|
 | `frontend/public/marketplace/app.js` — `renderProductForm(product, kind)` | Product form; `kind` is `product` or `skin`, stored in `#productFormModal[data-kind]`; each kind has its own draft; fields hidden for skins carry `data-not-skin` |
-| `frontend/public/marketplace/app.js` — `openListingTypeChooser()`, `#postViaTelegram` | Chooser with both kinds; the Telegram row shows only when the Order Bot is configured, and opens the bot or starts linking |
-| `backend/telegram-post.js` — `createTelegramPosting()` (`onMessage()`, `onCallback()`), `parsePrice()`, `parseCaption()` | Bot conversation; called by `POST /api/order-bot/webhook` in `backend/order-bot.js`; its product type list must match `MARKETPLACE_TAXONOMY.computer_accessories.subs` |
+| `frontend/public/marketplace/app.js` — `openListingTypeChooser()`, `#postViaTelegram` | Chooser with both kinds; the Telegram row shows only when the Post Bot is configured; it opens the bot, or the account's Telegram linking when not linked yet |
+| `backend/post-bot.js` — `registerPostBotRoutes()`, `createTelegramPosting()` (`onMessage()`, `onCallback()`), `parsePrice()`, `parseCaption()` | Bot setup, webhook and conversation; its product type list must match `MARKETPLACE_TAXONOMY.computer_accessories.subs` |
 | `backend/server.js` — `publishBotProduct()`, `adminStore()` | Publishes the bot post; `adminStore()` is shared with `POST /api/products` |
 | Tests | `npm run check`; real server with fake Telegram and Supabase responses: album, caption, wrong price, double tap, failure and retry, customer refused |
