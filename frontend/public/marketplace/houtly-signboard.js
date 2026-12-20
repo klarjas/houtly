@@ -1,5 +1,5 @@
 /* Houtly signboard storefront (2026-12-21): header category menu, «ស្កុតទើបមកដល់ថ្មី», «សាកបិត»,
-   category tiles, shop map and the product «សាកមើល Demo» drawer.
+   category tiles and shop map.
    Loaded after app.js and reuses its session, state, api, icons and translations. No backend calls of its own. */
 (() => {
   const $id = id => document.getElementById(id);
@@ -33,20 +33,9 @@
   const roundRect = (w, h, r) => [[w - r, r, -90], [w - r, h - r, 0], [r, h - r, 90], [r, r, 180]].flatMap(([x, y, start]) =>
     [0, 22.5, 45, 67.5, 90].map(step => { const t = (start + step) * Math.PI / 180; return [x + r * Math.cos(t), y + r * Math.sin(t)]; }));
 
-  // The four directions: corners of the lid, corners of the keyboard base, and where the lid's thin edge shows.
-  const VIEWS = {
-    left: { lid: [[124, 20], [401, 20], [430, 210], [171, 300]], deck: [[171, 300], [430, 210], [280, 155], [90, 216]], x: -.8, y: -.1, label: 'បញ្ឆិតឆ្វេង' },
-    back: { lid: [[96, 24], [424, 24], [440, 272], [80, 272]], deck: [[80, 272], [440, 272], [420, 262], [100, 262]], x: 0, y: -.45, label: 'ពីក្រោយត្រង់' },
-    right: { lid: [[119, 20], [396, 20], [349, 300], [90, 210]], deck: [[90, 210], [349, 300], [430, 216], [240, 155]], x: .8, y: -.1, label: 'បញ្ឆិតស្តាំ' },
-    top: { lid: [[112, 44], [408, 44], [456, 284], [64, 284]], x: 0, y: 0, shut: true, label: 'បិទ មើលពីលើ' }
-  };
-  Object.values(VIEWS).forEach(view => {
-    const lid = view.lid;
-    view.lid = lensOf(380, 250, lid);
-    view.deck = lensOf(380, 250, view.deck || lid);
-    view.plate = path(roundRect(380, 250, 17), view.lid);
-    view.floor = path(roundRect(380, 250, 17), view.deck);
-  });
+  // Corners of the lid and of the keyboard base, seen from behind.
+  const LID = lensOf(380, 250, [[119, 20], [396, 20], [349, 300], [90, 210]]), DECK = lensOf(380, 250, [[90, 210], [349, 300], [430, 216], [240, 155]]);
+  const PLATE = path(roundRect(380, 250, 17), LID), FLOOR = path(roundRect(380, 250, 17), DECK);
 
   // Houtly badge (joined H and L, crown, laurel) redrawn from the shop sign. Units: -50..50 around the centre.
   // The same artwork is in icons/houtly-badge.svg; here it is drawn through a lens so it lies on the lid.
@@ -62,7 +51,7 @@
     return `<path d="${path(disc.map(([x, y]) => [x + 2.4 * k, y + 2.6 * k]), lens)}" fill="#252c8e"/><path d="${path(disc, lens)}" fill="#f6f5fc"/><path d="${WREATH.map(p).join('')}" fill="url(#hsBronze)" stroke="#f6f5fc" stroke-width="${(.9 * k).toFixed(2)}"/><path d="${p(HL)}${p(CROWN)}" fill="url(#hsBronze)"/>`;
   };
 
-  // Sample patterns for «សាកបិត». Real skins join the list when a product carries a flat pattern image (skin_pattern_url).
+  // Sample patterns for «សាកបិត».
   const run = (length, step, draw) => Array.from({ length: Math.ceil(length / step) + 1 }, (_, i) => draw(i * step)).join('');
   const wavy = (lens, y, amp, period) => path(Array.from({ length: 96 }, (_, i) => [i * 4, y + amp * Math.sin(i * 4 / period * 2 * Math.PI)]), lens, true);
   const SAMPLE = {
@@ -72,59 +61,23 @@
     wave: { label: 'រលក', draw: (l, plate) => `<path d="${plate}" fill="#e94b91"/><path d="${run(250, 22, y => wavy(l, y + 8, 6, 44))}" fill="none" stroke="#ffd6e6" stroke-width="4.5"/>` },
     wood: { label: 'ឈើ', draw: (l, plate) => `<path d="${plate}" fill="#b98156"/><path d="${run(250, 24, y => wavy(l, y + 4, 3, 120) + wavy(l, y + 14, -4, 95))}" fill="none" stroke="#95603a" stroke-width="1.8"/>` }
   };
-  const drawn = {};      // pattern + direction -> finished artwork
-  const patterns = {};   // product id -> { name, flat, left, back, right, top }
-  const skinArt = (key, name) => drawn[key + ':' + name] ??= patterns[key]
-    ? `<g clip-path="url(#hsCut-${name})"><image href="${patterns[key][name]}" width="520" height="340"/></g>`
-    : `<g clip-path="url(#hsCut-${name})">${SAMPLE[key].draw(VIEWS[name].lid, VIEWS[name].plate)}</g>`;
+  const drawn = {};      // pattern -> finished artwork
+  const skinArt = key => drawn[key] ??= `<g clip-path="url(#hsCut)">${SAMPLE[key].draw(LID, PLATE)}</g>`;
 
   const layer = (d, fill, x, y, extra = '') => `<path d="${d}" transform="translate(${x} ${y})" fill="${fill}" ${extra}/>`;
   const down = n => Array.from({ length: n }, (_, i) => n - i);
-  const laptop = (cover, name = 'right') => {
-    const { lid, deck, plate, floor, x, y, shut } = VIEWS[name], thick = shut ? 15 : 11;
-    return layer(floor, '#1d2140', x < 0 ? 2 : x > 0 ? -2 : 0, 24, 'opacity=".36" filter="url(#hsSoft)"')
-      + down(thick).map(d => layer(floor, shut && d === 6 ? '#3a3f50' : d > thick - 2 ? '#747a8d' : 'url(#hsSide)', 0, d)).join('')
-      + (shut ? '' : `<path d="${floor}" fill="url(#hsMetal)"/><path d="${path(quad(17, 28, 350, 128), deck)}" fill="#1e2230"/><path d="${[0, 1, 2, 3, 4, 5].map(a => Array.from({ length: 14 }, (_, b) => path(quad(20 + b * 24.8, 31 + a * 21, 21, 17.5), deck)).join('')).join('')}" fill="#3f4558"/>`
-        + down(7).map(d => layer(plate, d > 5 ? '#23283a' : '#bfc4d2', d * x, d * y)).join('') + `<path d="${path(quad(70, 246, 240, 10), lid)}" fill="#23283a"/>`)
-      + `<path d="${plate}" fill="url(#hsMetal)"/>${cover}<path d="${plate}" fill="url(#hsSheen)" pointer-events="none"/><path d="${plate}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/>`;
-  };
+  const laptop = cover => layer(FLOOR, '#1d2140', -2, 24, 'opacity=".36" filter="url(#hsSoft)"')
+    + down(11).map(d => layer(FLOOR, d > 9 ? '#747a8d' : 'url(#hsSide)', 0, d)).join('')
+    + `<path d="${FLOOR}" fill="url(#hsMetal)"/><path d="${path(quad(17, 28, 350, 128), DECK)}" fill="#1e2230"/><path d="${[0, 1, 2, 3, 4, 5].map(a => Array.from({ length: 14 }, (_, b) => path(quad(20 + b * 24.8, 31 + a * 21, 21, 17.5), DECK)).join('')).join('')}" fill="#3f4558"/>`
+    + down(7).map(d => layer(PLATE, d > 5 ? '#23283a' : '#bfc4d2', d * .8, d * -.1)).join('') + `<path d="${path(quad(70, 246, 240, 10), LID)}" fill="#23283a"/>`
+    + `<path d="${PLATE}" fill="url(#hsMetal)"/>${cover}<path d="${PLATE}" fill="url(#hsSheen)" pointer-events="none"/><path d="${PLATE}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/>`;
   const defsSvg = () => `<svg width="0" height="0" class="hs-defs" aria-hidden="true"><defs>
     <linearGradient id="hsMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f4f8"/><stop offset=".5" stop-color="#cfd3de"/><stop offset="1" stop-color="#e3e6ee"/></linearGradient>
     <linearGradient id="hsSide" x1="0" x2="1"><stop offset="0" stop-color="#8d93a5"/><stop offset=".12" stop-color="#d5d9e3"/><stop offset=".6" stop-color="#b3b8c7"/><stop offset="1" stop-color="#8a90a2"/></linearGradient>
     <linearGradient id="hsSheen" x1="0" y1="0" x2="1" y2=".8"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".34" stop-color="#fff" stop-opacity=".05"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset=".56" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
     <linearGradient id="hsBronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c4350"/><stop offset=".5" stop-color="#8d6656"/><stop offset="1" stop-color="#514350"/></linearGradient>
     <filter id="hsSoft" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="9"/></filter>
-    ${Object.keys(VIEWS).map(name => `<clipPath id="hsCut-${name}"><path d="${VIEWS[name].plate}"/></clipPath>`).join('')}</defs></svg>`;
-
-  // One flat pattern image -> the skin seen from all four directions. The photo proxy is same-origin, so the canvas stays readable.
-  async function loadPattern(product) {
-    const key = String(product.id);
-    if (patterns[key]) return key;
-    const img = new Image();
-    img.decoding = 'async';
-    img.src = product.skin_pattern_url;
-    await img.decode();
-    const flat = document.createElement('canvas');
-    flat.width = 760; flat.height = 500;
-    const scale = Math.max(760 / img.naturalWidth, 500 / img.naturalHeight), c = flat.getContext('2d', { willReadFrequently: true });
-    c.imageSmoothingQuality = 'high';
-    c.drawImage(img, (760 - img.naturalWidth * scale) / 2, (500 - img.naturalHeight * scale) / 2, img.naturalWidth * scale, img.naturalHeight * scale);
-    const source = new Uint32Array(c.getImageData(0, 0, 760, 500).data.buffer), result = { name: product.title || '', flat: flat.toDataURL('image/jpeg', .88) };
-    for (const name of Object.keys(VIEWS)) {
-      const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
-      canvas.width = 1040; canvas.height = 680;
-      const data = ctx.createImageData(1040, 680), out = new Uint32Array(data.data.buffer), { from } = VIEWS[name].lid;
-      for (let y = 0, i = 0; y < 680; y++) for (let x = 0; x < 1040; x++, i++) {
-        const [u, v] = from(x / 2, y / 2);
-        if (u > -.02 && u < 1.02 && v > -.02 && v < 1.02) out[i] = source[Math.max(0, Math.min(499, v * 500 | 0)) * 760 + Math.max(0, Math.min(759, u * 760 | 0))];
-      }
-      ctx.putImageData(data, 0, 0);
-      result[name] = canvas.toDataURL('image/webp', .9);
-    }
-    patterns[key] = result;
-    return key;
-  }
-  const hasPattern = product => Boolean(product?.skin_pattern_url);
+    <clipPath id="hsCut"><path d="${PLATE}"/></clipPath></defs></svg>`;
 
   /* ---------- 2. Small drawings for the category tiles ---------- */
   const screen = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f7a8c8"/><circle cx="${x + w * .72}" cy="${y + h * .34}" r="${w * .17}" fill="#fff1d6"/><path fill="#e94b91" d="M${x} ${y + h * .62}q${w * .25}-${h * .16} ${w * .5} 0t${w * .5}-${h * .04}V${y + h}H${x}z"/><path fill="#252c8e" d="M${x} ${y + h * .8}q${w * .3}-${h * .12} ${w * .6} 0t${w * .4}-${h * .02}V${y + h}H${x}z"/>`;
@@ -133,7 +86,7 @@
     : `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${key === 'matte' ? '#fff' : '#12152e'}" fill-opacity="${key === 'matte' ? .4 : .72}"/>`;
   const TILE_ART = {
     [FILMS]: () => `<rect x="54" y="14" width="92" height="172" rx="14" fill="#2b2f45"/>${screen(60, 22, 80, 156)}<g transform="translate(16 -8)">${film('clear', 60, 22, 80, 156)}<rect x="60" y="22" width="80" height="156" rx="4" fill="none" stroke="#e94b91" stroke-width="2"/></g>`,
-    [SKINS]: () => `<g transform="translate(-31 18) scale(.5)">${laptop(skinArt('krama', 'right'))}</g>`,
+    [SKINS]: () => `<g transform="translate(-31 18) scale(.5)">${laptop(skinArt('krama'))}</g>`,
     'phone-accessories': () => '<rect x="56" y="16" width="88" height="168" rx="20" fill="#e94b91"/><rect x="66" y="28" width="38" height="42" rx="11" fill="#2b2f45"/><circle cx="78" cy="41" r="6" fill="#d9dbe8"/><circle cx="92" cy="56" r="6" fill="#d9dbe8"/>',
     'laptop-bags': () => '<path d="M74 62V46q0-12 12-12h28q12 0 12 12v16" fill="none" stroke="var(--theme-heading)" stroke-width="7"/><rect x="24" y="60" width="152" height="108" rx="14" fill="#252c8e"/><path d="M24 92h152" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><rect x="86" y="84" width="28" height="18" rx="4" fill="#f7a8c8"/>',
     keyboards: () => `<rect x="12" y="62" width="176" height="78" rx="10" fill="var(--hs-device)"/>${[0, 1, 2].map(r => Array.from({ length: 9 }, (_, i) => `<rect x="${21 + i * 17.8}" y="${71 + r * 16}" width="14" height="12" rx="3" fill="${i === 8 && r === 1 ? '#d93616' : '#fff'}"/>`).join('')).join('')}<rect x="57" y="119" width="86" height="12" rx="3" fill="#fff"/>`,
@@ -180,7 +133,7 @@
   function newTile(product, index) {
     const price = product.display_price ?? product.price, off = discountPercent(product.original_price, price), photo = firstPhoto(product);
     return `<article class="hs-new-item"><button type="button" class="hs-new-open" data-home-product="${esc(product.id)}"><span class="hs-photo">${photo ? `<img src="${esc(photo)}" alt="" loading="${index ? 'lazy' : 'eager'}" decoding="async">` : ic('image', 30)}</span><b data-user-content>${esc(product.title)}</b></button>
-      <small>${timeAgoKm(product.created_at)}</small><div class="hs-new-foot"><span class="hs-price${off ? ' is-off' : ''}">${money(price)}${off ? `<s>${money(product.original_price)}</s>` : ''}</span>${hasPattern(product) ? `<button type="button" class="hs-link" data-hs-try="${esc(product.id)}">${esc(T('សាកបិត'))}</button>` : ''}</div></article>`;
+      <small>${timeAgoKm(product.created_at)}</small><div class="hs-new-foot"><span class="hs-price${off ? ' is-off' : ''}">${money(price)}${off ? `<s>${money(product.original_price)}</s>` : ''}</span></div></article>`;
   }
   function renderNewest() {
     const list = $id('hsNewList');
@@ -208,15 +161,14 @@
   const tryOn = { device: 'laptop', skin: 'krama', film: 'clear', amount: 66, logo: true };
   try { tryOn.logo = localStorage.getItem(LOGO_KEY) !== '0'; } catch {}
   const area = () => ({ laptop: [0, 0, 380, 250], phone: [177, 30, 166, 360], tablet: [136, 30, 248, 360] })[tryOn.device];
-  const lens = () => tryOn.device === 'laptop' ? VIEWS.right.lid : FLAT;
-  const logoOn = name => tryOn.logo ? badge(VIEWS[name].lid, 190, 125, .6) : '';
+  const lens = () => tryOn.device === 'laptop' ? LID : FLAT;
+  const logo = () => tryOn.logo ? badge(LID, 190, 125, .6) : '';
   const logoSwitch = () => `<button type="button" class="hs-switch" role="switch" aria-checked="${tryOn.logo}" data-hs-logo><i aria-hidden="true"></i><span>${esc(T('ឡូហ្គោ Houtly'))}</span></button>`;
   const choices = () => tryOn.device === 'laptop'
-    ? [...Object.keys(patterns).map(key => [key, patterns[key].name]), ...Object.entries(SAMPLE).map(([key, item]) => [key, T(item.label)])]
+    ? Object.entries(SAMPLE).map(([key, item]) => [key, T(item.label)])
     : Object.entries(FILM_LABELS).map(([key, label]) => [key, T(label)]);
   function swatch(key) {
     if (tryOn.device !== 'laptop') return screen(0, 0, 60, 60) + film(key, 0, 0, 60, 60);
-    if (patterns[key]) return `<image href="${patterns[key].flat}" width="60" height="60" preserveAspectRatio="xMidYMid slice"/>`;
     return `<g transform="translate(-6 -6)">${SAMPLE[key].draw(FLAT, 'M0 0H380V250H0z')}</g>`;
   }
   function drawStage() {
@@ -225,7 +177,7 @@
     const [x, y, w, h] = area(), phone = tryOn.device === 'phone', on = art => `<g clip-path="url(#hsLaid)">${art}</g>`;
     stage.setAttribute('viewBox', tryOn.device === 'laptop' ? '0 10 520 330' : '0 0 520 420');
     stage.innerHTML = `<defs><clipPath id="hsScreen"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${phone ? 22 : 12}"/></clipPath><clipPath id="hsLaid"><path id="hsLaidPath" d=""/></clipPath></defs>`
-      + (tryOn.device === 'laptop' ? laptop(on(skinArt(tryOn.skin, 'right') + logoOn('right')))
+      + (tryOn.device === 'laptop' ? laptop(on(skinArt(tryOn.skin) + logo()))
         : `<rect x="${x - 10}" y="${y - 12}" width="${w + 20}" height="${h + 24}" rx="${phone ? 32 : 22}" fill="#2b2f45" stroke="var(--hs-device)" stroke-width="2"/><g clip-path="url(#hsScreen)">${screen(x, y, w, h)}</g>` + on(`<g clip-path="url(#hsScreen)">${film(tryOn.film, x, y, w, h)}</g>`))
       + '<g id="hsTool"></g>';
     layTo(tryOn.amount);
@@ -258,21 +210,11 @@
     $id('hsSwatches').innerHTML = choices().map(([key, label]) => `<button type="button" data-hs-pick="${esc(key)}" aria-pressed="${key === current}"><svg viewBox="0 0 60 60" aria-hidden="true">${swatch(key)}</svg><span>${esc(label)}</span></button>`).join('');
     $id('hsLogo').innerHTML = tryOn.device === 'laptop' ? logoSwitch() : '';
   }
-  async function tryProduct(id) {
-    const product = state.products.find(item => String(item.id) === String(id));
-    if (!hasPattern(product)) return;
-    try { tryOn.skin = await loadPattern(product); } catch { toast(T('មិនអាចផ្ទុករូបលាយស្កុតបានទេ។'), 'error'); return; }
-    tryOn.device = 'laptop';
-    drawTryControls(); drawStage(); layAgain();
-    const box = $id('hsTry').getBoundingClientRect();
-    if (box.bottom > innerHeight || box.top < 80) window.scrollBy({ top: box.top - 140, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-  }
   function setLogo() {
     tryOn.logo = !tryOn.logo;
     try { localStorage.setItem(LOGO_KEY, tryOn.logo ? '1' : '0'); } catch {}
     document.querySelectorAll('[data-hs-logo]').forEach(button => button.setAttribute('aria-checked', String(tryOn.logo)));
     drawStage();
-    if ($id('hsDemoDrawer')?.classList.contains('open')) drawDemo();
   }
   function bindTryOn() {
     const root = $id('hsTry'), stage = $id('hsStage');
@@ -322,58 +264,17 @@
     root.innerHTML = `<svg viewBox="0 0 640 330" role="img" aria-label="${esc(T('គំនូសសង្ខេប មិនតាមមាត្រដ្ឋាន'))}"><path d="M0 165h640v64H0zM490 0h64v330h-64z" fill="var(--hs-tint-2)"/><path d="M0 197h482M562 197h78" stroke="var(--theme-surface)" stroke-width="3" stroke-dasharray="16 12"/><rect x="84" y="84" width="104" height="74" rx="8" fill="#e94b91"/><path d="M84 92q0-8 8-8h88q8 0 8 8v14H84z" fill="#d93616"/><path d="M122 158v-34h28v34z" fill="#fff"/><rect x="198" y="64" width="84" height="94" rx="8" fill="var(--hs-device)"/><text x="136" y="68" text-anchor="middle" class="is-name">Houtly</text><text x="240" y="50" text-anchor="middle">BRED BANK</text><rect x="508" y="92" width="28" height="66" rx="10" fill="#2b2f45"/><circle cx="522" cy="106" r="7" fill="#d93616"/><circle cx="522" cy="125" r="7" fill="#ffc36b"/><circle cx="522" cy="144" r="7" fill="#58b98a"/><text x="478" y="82" text-anchor="end">${esc(T('ស្តុប D.N. (iBC)'))}</text><path d="M136 252h386M136 244v16M522 244v16" stroke="var(--hs-accent)" stroke-width="2"/><text x="312" y="280" text-anchor="middle">${esc(T('ប្រហែល 250 ម៉ែត្រ'))}</text><text x="14" y="221">${esc(T('ផ្លូវកម្ពុជាក្រោម (St.128)'))}</text><text x="14" y="318" class="is-note">${esc(T('គំនូសសង្ខេប មិនតាមមាត្រដ្ឋាន'))}</text></svg>`;
   }
 
-  /* ---------- 8. Product page: «សាកមើល Demo» drawer ---------- */
-  let demoSide = 'right', demoKey = '', releaseDemo = null;
-  function drawDemo() {
-    const body = $id('hsDemoBody');
-    if (!body || !demoKey) return;
-    $id('hsDemoTitle').textContent = T('មើល 4 ទិស');
-    body.innerHTML = `<div class="hs-demo-main"><svg viewBox="0 0 520 340" role="img" aria-label="${esc(T(VIEWS[demoSide].label))}">${laptop(skinArt(demoKey, demoSide) + logoOn(demoSide), demoSide)}</svg></div><div class="hs-demo-logo">${logoSwitch()}</div><div class="hs-demo-sides">${Object.entries(VIEWS).map(([name, view]) => `<button type="button" data-hs-side="${name}" aria-pressed="${name === demoSide}"><svg viewBox="40 0 440 340" aria-hidden="true">${laptop(skinArt(demoKey, name), name)}</svg><span>${esc(T(view.label))}</span></button>`).join('')}</div>`;
-  }
-  async function openDemo() {
-    const product = state.currentProduct;
-    if (!hasPattern(product)) return;
-    try { demoKey = await loadPattern(product); } catch { toast(T('មិនអាចផ្ទុករូបលាយស្កុតបានទេ។'), 'error'); return; }
-    drawDemo();
-    openModal('hsDemoDrawer');
-    releaseDemo = overlayBackGuard(closeDemo);   // phone Back closes the drawer
-  }
-  function closeDemo() {
-    closeModal('hsDemoDrawer');
-    const release = releaseDemo; releaseDemo = null; release?.();
-  }
-  const demoButton = product => hasPattern(product) ? `<button type="button" class="hs-demo-open" data-hs-demo>${ic('laptop', 18)} ${esc(T('សាកមើល Demo'))}</button>` : '';
-
-  /* ---------- 9. Wiring ---------- */
+  /* ---------- 8. Wiring ---------- */
   document.addEventListener('click', event => {
     const target = event.target;
     if (target.closest('[data-support-chat]')) { void window.openHoutlySupportChat?.(); return; }
     if (target.closest('[data-hs-logo]')) { setLogo(); return; }
-    if (target.closest('[data-hs-demo]')) { void openDemo(); return; }
-    if (target.id === 'hsDemoDrawer' || target.closest('[data-hs-demo-close]')) { closeDemo(); return; }
-    const side = target.closest('[data-hs-side]');
-    if (side) { demoSide = side.dataset.hsSide; drawDemo(); document.querySelector(`[data-hs-side="${demoSide}"]`)?.focus({ preventScroll: true }); return; }
-    const tryButton = target.closest('[data-hs-try]');
-    if (tryButton) { void tryProduct(tryButton.dataset.hsTry); return; }
     const shelf = target.closest('[data-hs-shelf]');
     if (shelf) { state.activeSubcategory = shelf.dataset.hsShelf; renderShelfTabs(); renderProducts(); return; }
-    if (target.closest('[data-hs-post]')) void postSkin();
+    if (target.closest('[data-hs-post]')) void renderProductForm(null, 'skin');
   });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && $id('hsDemoDrawer')?.classList.contains('open')) closeDemo(); });
-  // «+ ផុសស្កុតថ្មី» (Admin only): the normal product form, with the skin sub-category already chosen.
-  async function postSkin() {
-    if (!canManageProducts()) return;
-    await renderProductForm();
-    const category = $id('productCategory'), sub = $id('productSubcategory');
-    if (!category || category.value || $id('editProductId')?.value) return;
-    category.value = CATEGORY;
-    category.dispatchEvent(new Event('change', { bubbles: true }));
-    sub.value = subValue(SKINS);
-    sub.dispatchEvent(new Event('change', { bubbles: true }));
-  }
   function renderAll() {
     renderCategoryMenu(); renderNewest(); drawTryControls(); drawStage(); renderTiles(); renderShelfTabs(); renderMap();
-    if ($id('hsDemoDrawer')?.classList.contains('open')) drawDemo();
   }
   document.body.insertAdjacentHTML('beforeend', defsSvg());
   bindCategoryMenu();
@@ -381,5 +282,5 @@
   renderAll();
   if (state.products.length) syncProducts();
   window.addEventListener('houtly:locale-change', renderAll);
-  window.HoutlySignboard = { syncProducts, renderShelfTabs, demoButton };
+  window.HoutlySignboard = { syncProducts, renderShelfTabs };
 })();

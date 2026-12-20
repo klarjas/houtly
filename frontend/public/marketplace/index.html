@@ -1491,11 +1491,11 @@
             <h3>ព័ត៌មានមូលដ្ឋាន</h3>
             <div class="product-form-grid">
               <label class="product-field-wide"><span class="label">ឈ្មោះទំនិញ *</span><input class="field" id="productTitle" maxlength="90" placeholder="ឧ. ខ្សែសាក USB-C 65W / កាបូបដាក់ Laptop" required /></label>
-              <label><span class="label">ប្រភេទ *</span><select class="field" id="productCategory" required><option value="">ជ្រើសរើសប្រភេទ</option></select></label>
-              <label><span class="label">ផ្នែករង / Subcategory</span><select class="field" id="productSubcategory"><option value="">ជ្រើសរើសផ្នែករង</option></select></label>
-              <label class="product-field-wide"><span class="label">ប្រភេទលម្អិត / Detailed Type</span><select class="field" id="productDetailType"><option value="">ជ្រើសរើសប្រភេទលម្អិត</option></select></label>
+              <label data-not-skin><span class="label">ប្រភេទ *</span><select class="field" id="productCategory" required><option value="">ជ្រើសរើសប្រភេទ</option></select></label>
+              <label data-not-skin><span class="label">ផ្នែករង / Subcategory</span><select class="field" id="productSubcategory"><option value="">ជ្រើសរើសផ្នែករង</option></select></label>
+              <label data-not-skin class="product-field-wide"><span class="label">ប្រភេទលម្អិត / Detailed Type</span><select class="field" id="productDetailType"><option value="">ជ្រើសរើសប្រភេទលម្អិត</option></select></label>
               <div class="product-field-wide listing-spec-fields" id="productSpecificationFields"></div>
-              <div class="product-field-wide cambodia-location-picker" data-location-picker="product">
+              <div data-not-skin class="product-field-wide cambodia-location-picker" data-location-picker="product">
                 <span class="label">ទីតាំងផលិតផល *</span>
                 <div class="grid gap-2 sm:grid-cols-2">
                   <select class="field" data-location-level="province" aria-label="ជ្រើសរើសរាជធានី ឬខេត្ត"><option value="">ជ្រើសរើសរាជធានី/ខេត្ត</option></select>
@@ -1511,8 +1511,8 @@
                 <label class="location-default-option"><input type="checkbox" data-location-default><span>កំណត់ទីតាំងនេះជាលំនាំដើម</span></label>
                 <small data-location-summary>ប្រភព៖ DataEF / MLMUPC · Cambodia Geographical List 2025 · មិនត្រូវការលេខផ្ទះ/ផ្លូវ</small>
               </div>
-              <label><span class="label">ស្ថានភាព</span><select class="field" id="productCondition"><option>ប្រើរួចស្អាត</option><option>ថ្មី ១០០%</option><option>ល្អដូចថ្មី</option></select></label>
-              <div class="product-field-wide product-tag-field">
+              <label data-not-skin><span class="label">ស្ថានភាព</span><select class="field" id="productCondition"><option>ប្រើរួចស្អាត</option><option>ថ្មី ១០០%</option><option>ល្អដូចថ្មី</option></select></label>
+              <div data-not-skin class="product-field-wide product-tag-field">
                 <div class="product-tag-head"><span class="label">ស្លាក (Tag) — ជួយអតិថិជនស្វែងរកឃើញ</span><small id="productTagCount">0/10</small></div>
                 <div class="product-tag-box"><div id="productTagChosen" class="tag-list" hidden></div><input id="productTagInput" class="product-tag-input" maxlength="30" autocomplete="off" placeholder="វាយស្លាក ហើយចុច Enter" aria-label="បន្ថែមស្លាក"></div>
                 <small class="product-tag-hint">ជ្រើសពីស្លាកដែលគេតែងស្វែងរក៖</small>
@@ -1574,9 +1574,10 @@
         <button class="close-btn" data-close="listingTypeModal" type="button" aria-label="បិទ"></button>
       </div>
       <div class="listing-type-grid">
-        <button type="button" class="listing-type-option" data-create-kind="product"><span data-icon="package"></span><b>ផលិតផល</b><small>ទំនិញថ្មី និងមួយទឹក</small></button>
-
+        <button type="button" class="listing-type-option" data-create-kind="product"><span data-icon="package"></span><b>ផលិតផល</b><small>បិតស្គ្រីន ស្រោមទូរស័ព្ទ ឆ្នាំងសាក និងគ្រឿងផ្សេងៗ</small></button>
+        <button type="button" class="listing-type-option" data-create-kind="skin"><span data-icon="laptop"></span><b>ស្កុត</b><small>អ៊ុតស្កុតកុំព្យូទ័រ ជាមួយរូបពិត</small></button>
       </div>
+      <button type="button" class="hs-post-telegram" id="postViaTelegram" hidden><span data-icon="send"></span><span><b>ផុសតាម Telegram Bot</b><small>ផ្ញើរូបទៅ Bot រួចឆ្លើយឈ្មោះ និងតម្លៃ</small></span></button>
     </section>
   </div>
 
@@ -1897,13 +1898,6 @@
     <section class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="savedTitle">
       <header class="cart-head"><h2 id="savedTitle"><span>បានរក្សាទុក</span> <span id="savedHeadCount"></span></h2><button type="button" class="cart-close" data-close-saved aria-label="បិទ"><span data-icon="x" data-icon-size="18"></span></button></header>
       <div class="saved-drawer-list" id="savedDrawerList"></div>
-    </section>
-  </div>
-  <!-- «សាកមើល Demo»: a skin on the laptop from four directions (only products with a flat pattern image) -->
-  <div class="modal cart-drawer hs-demo-drawer" id="hsDemoDrawer" aria-hidden="true">
-    <section class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="hsDemoTitle">
-      <header class="cart-head"><h2 id="hsDemoTitle">មើល 4 ទិស</h2><button type="button" class="cart-close" data-hs-demo-close aria-label="បិទ"><span data-icon="x" data-icon-size="18"></span></button></header>
-      <div class="hs-demo" id="hsDemoBody"></div>
     </section>
   </div>
   <div class="toast-area" id="toastArea" role="status" aria-live="polite"></div>

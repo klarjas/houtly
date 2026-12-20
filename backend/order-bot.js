@@ -3,8 +3,9 @@
 // Env (Render): ORDER_BOT_TOKEN, ORDER_BOT_WEBHOOK_SECRET (32–256 chars [A-Za-z0-9_-]), PUBLIC_APP_URL.
 // Tables: supabase/migrations/20261207120000_order_bot.sql (order_bot_links, order_bot_link_tokens).
 import { randomBytes, createHash, timingSafeEqual } from 'node:crypto';
+import { createTelegramPosting } from './telegram-post.js';
 
-export function registerOrderBotRoutes(app, { supabase, authenticate }) {
+export function registerOrderBotRoutes(app, { supabase, authenticate, isAdmin, publishProduct }) {
   const fail = (res, status, message) => res.status(status).json({ error: message });
   const clean = (value, max = 500) => String(value ?? '').trim().slice(0, max);
   const sha256 = value => createHash('sha256').update(String(value)).digest('hex');
@@ -33,6 +34,15 @@ export function registerOrderBotRoutes(app, { supabase, authenticate }) {
     chat_id: chatId, text, parse_mode: 'HTML', disable_web_page_preview: true,
     ...(buttons ? { reply_markup: { inline_keyboard: buttons } } : {})
   });
+  // Photos the Admin sends to this bot: fetched with this bot's token, then stored through the normal upload pipeline.
+  async function downloadPhoto(fileId) {
+    const info = await bot('getFile', { file_id: fileId });
+    const response = await fetch(`https://api.telegram.org/file/bot${token()}/${info.file_path}`, { signal: AbortSignal.timeout(60_000) });
+    if (!response.ok) throw new Error('Telegram photo download failed: HTTP ' + response.status);
+    const buffer = Buffer.from(await response.arrayBuffer());
+    return { buffer, size: buffer.length, mimetype: 'image/jpeg', originalname: 'telegram-photo.jpg' };
+  }
+  const posting = createTelegramPosting({ bot, send, download: downloadPhoto, isAdmin, publish: publishProduct, appUrl: () => appUrl() });
   let botUsername = clean(process.env.ORDER_BOT_USERNAME || '', 80).replace(/^@/, '');
   async function username() {
     if (!botUsername) botUsername = (await bot('getMe')).username || '';
@@ -241,6 +251,7 @@ export function registerOrderBotRoutes(app, { supabase, authenticate }) {
       const callback = req.body?.callback_query;
       if (callback) {
         const answer = text => bot('answerCallbackQuery', { callback_query_id: callback.id, text, show_alert: false }).catch(() => {});
+        if (String(callback.data || '').startsWith('post:')) { await posting.onCallback(await linkByChat(callback.from?.id), callback); return; }
         const match = /^st:(processing|shipped|completed|cancelled):([0-9a-f-]{36})$/.exec(String(callback.data || ''));
         const link = match && await linkByChat(callback.from?.id);
         if (!match || !link) return answer('សូមភ្ជាប់គណនីជាមុនសិន។');
@@ -293,9 +304,10 @@ export function registerOrderBotRoutes(app, { supabase, authenticate }) {
       }
       const link = await linkByChat(chatId);
       if (!link) { await send(chatId, 'Telegram នេះមិនទាន់ភ្ជាប់ជាមួយគណនី Houtly ទេ។ សូមចូល Houtly › គណនី › «ភ្ជាប់ Telegram»។'); return; }
+      if (await posting.onMessage(link, message)) return;
       if (/^\/orders\b/.test(textValue)) { await send(chatId, await ordersText(link.user_id)); return; }
       if (/^\/today\b/.test(textValue)) { await send(chatId, await todayText(link.user_id)); return; }
-      await send(chatId, HELP);
+      await send(chatId, await isAdmin(link.user_id) ? HELP + '\n/post — ផុសផលិតផល ឬស្កុត (Admin)' : HELP);
     } catch (error) { console.error('Order bot webhook failed:', error.message); }
   });
 

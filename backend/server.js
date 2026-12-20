@@ -2174,7 +2174,7 @@ const listingText = (value, max = 5000) => clean(value, max);
 const listingObject = value => { if (value && typeof value === 'object' && !Array.isArray(value)) return value; if (typeof value === 'string') { try { const parsed = JSON.parse(value); return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {}; } catch {} } return {}; };
 const listingArray = value => { if (Array.isArray(value)) return value; if (typeof value === 'string') { try { const parsed = JSON.parse(value); return Array.isArray(parsed) ? parsed : []; } catch {} } return []; };
 // Owner My Posts APIs are retired; customer orders and Admin product management remain active.
-const orderBot = registerOrderBotRoutes(app, { supabase, authenticate });
+const orderBot = registerOrderBotRoutes(app, { supabase, authenticate, isAdmin, publishProduct: publishBotProduct });
 registerAccountHomeRoutes(app, { supabase, authenticate, productMaxAgeMs: PRODUCT_PUBLIC_MAX_AGE_MS, mediaProxyUrl });
 registerModerationRoutes(app, { supabase, authenticate, requireAdmin, mediaProxyUrl, deleteTelegramMessage, notifyUser: orderBot.notifyUser });
 registerInventoryRoutes(app, { supabase, authenticate, upload, uploadToTelegram, imageUploadError, deleteTelegramMessage, mediaProxyUrl, clean, fail });
@@ -3503,6 +3503,54 @@ app.get('/api/vendor/products', authenticate, async (req, res) => {
   if (error) return fail(res, 500, 'Could not load vendor products');
   res.json({ data: (data || []).map(publicProduct), vendor: publicVendor(vendor) });
 });
+// The official store record of an Admin account (created or approved on first use).
+async function adminStore(userId) {
+  const { data: existing, error: lookupError } = await vendorFor(userId);
+  if (lookupError) throw Object.assign(new Error('Could not load admin store'), { status: 500 });
+  if (existing?.status === 'approved') return existing;
+  const { data, error } = existing
+    ? await supabase.from('vendors').update({ status: 'approved' }).eq('id', existing.id).select().single()
+    : await supabase.from('vendors').insert({
+      user_id: userId,
+      store_name: 'Houtly Admin',
+      description: 'Official products managed by the marketplace administrator.',
+      status: 'approved'
+    }).select().single();
+  if (error) throw new Error(existing ? 'Could not enable admin store' : 'Could not create admin store');
+  return data;
+}
+// A product or skin sent to the Order Bot (telegram-post.js). Photos are stored first, so a failed post never shows on the website.
+async function publishBotProduct(userId, { title, price, description, category, subcategory, files }) {
+  const refuse = message => { throw Object.assign(new Error(message), { userMessage: message }); };
+  if (!await isAdmin(userId)) refuse('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចផុសបាន។');
+  if (await postingBlocked(supabase, userId)) refuse(POSTING_BLOCKED_MESSAGE);
+  if (!files.length || files.some(file => imageUploadError(file))) refuse('រូបមិនត្រឹមត្រូវទេ។ សូមផ្ញើរូប JPG, PNG ឬ WEBP ថ្មី។');
+  const vendor = await adminStore(userId), uploaded = [];
+  let productId = null;
+  try {
+    for (const file of files) uploaded.push(await uploadToTelegram(file));
+    const { data: product, error } = await supabase.from('products').insert({
+      vendor_id: vendor.id, title: clean(title, 160), description: description ? clean(description, 4900) + '\n<!--HOUTLY:MORE-->\n' : '',
+      category, price, stock: 1, location: 'ភ្នំពេញ', condition: 'ថ្មី ១០០%', status: 'active', renewed_at: new Date().toISOString()
+    }).select('id').single();
+    if (error) throw error;
+    productId = product.id;
+    const { error: detailsError } = await supabase.from('product_listing_details').upsert({
+      product_id: productId, category, subcategory, detail_type: '', specifications: {}, updated_at: new Date().toISOString()
+    }, { onConflict: 'product_id' });
+    if (detailsError) throw detailsError;
+    const { error: imagesError } = await supabase.from('product_images').insert(uploaded.map((item, index) => ({
+      product_id: productId, telegram_message_id: item.messageId, file_id: item.fileId, image_url: mediaProxyUrl(item.fileId), sort_order: index
+    })));
+    if (imagesError) throw imagesError;
+    return product;
+  } catch (error) {
+    // Undo only what this post created.
+    if (productId) await supabase.from('products').delete().eq('id', productId);
+    for (const item of uploaded) await deleteTelegramMessage(item.messageId);
+    throw error;
+  }
+}
 app.post('/api/products', authenticate, async (req, res) => {
   if (await postingBlocked(supabase, req.user.id)) return fail(res, 403, POSTING_BLOCKED_MESSAGE);
   const title = clean(req.body.title, 160);
@@ -3515,33 +3563,9 @@ app.post('/api/products', authenticate, async (req, res) => {
 
   const admin = await isAdmin(req.user.id);
   if (!admin) return fail(res, 403, 'Only Houtly administrators can publish products.');
-  let vendor = null;
-  if (admin) {
-    const { data: existingVendor, error: vendorLookupError } = await vendorFor(req.user.id);
-    if (vendorLookupError) return fail(res, 500, 'Could not load admin store');
-    if (existingVendor) {
-      vendor = existingVendor;
-      if (vendor.status !== 'approved') {
-        const { data: approvedVendor, error } = await supabase.from('vendors')
-          .update({ status: 'approved' }).eq('id', vendor.id).select().single();
-        if (error) return fail(res, 400, 'Could not enable admin store');
-        vendor = approvedVendor;
-      }
-    } else {
-      const { data: createdVendor, error } = await supabase.from('vendors').insert({
-        user_id: req.user.id,
-        store_name: 'Houtly Admin',
-        description: 'Official products managed by the marketplace administrator.',
-        status: 'approved'
-      }).select().single();
-      if (error) return fail(res, 400, 'Could not create admin store');
-      vendor = createdVendor;
-    }
-  } else {
-    const { data: seller, error } = await vendorFor(req.user.id);
-    if (error || !seller || seller.status === 'blocked') return fail(res, 403, 'Active seller account required');
-    vendor = seller;
-  }
+  let vendor;
+  try { vendor = await adminStore(req.user.id); }
+  catch (error) { return fail(res, error.status || 400, error.message); }
 
   const status = 'active'; // Active sellers may publish, whether verified or not.
   const location = clean(req.body.location, 100);

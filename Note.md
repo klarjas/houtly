@@ -237,7 +237,8 @@
 | Shared stock management | Marketplace stock view | backend/inventory.js and inventory migrations |
 | Buyer/seller chat | Marketplace chat UI in app.js | backend/seller-chat.js |
 | Support chat (customer ↔ Admin) | `library-payment.js` — `openSupportChat()` / `window.openHoutlySupportChat()`; every entry point uses `data-support-chat` | backend/support-chat.js |
-| Storefront home, signboard header, skin try-on, skin demo | `houtly-signboard.js` and `houtly-signboard.css` (Section 13.19) | index.html `.hs-home`, `.hs-cat`, `#hsDemoDrawer` |
+| Storefront home, signboard header, skin try-on | `houtly-signboard.js` and `houtly-signboard.css` (Section 13.19) | index.html `.hs-home`, `.hs-cat` |
+| Posting a product or a skin (website and Telegram) | `app.js` — `openListingTypeChooser()`, `renderProductForm(product, kind)`; `backend/telegram-post.js` | `backend/order-bot.js` webhook, `backend/server.js` `publishBotProduct()` (Section 13.20) |
 | Telegram order notifications | Marketplace account/order UI | backend/order-bot.js |
 | Database changes | Exact feature migration first | supabase/migrations/, schema.sql and owning backend module |
 | Android wrapper / APK | capacitor.config.json and capacitor-web/ | .github/workflows/build-android-apk.yml |
@@ -277,7 +278,7 @@ Marketplace is a static HTML/CSS/JavaScript application served from the Next.js 
 | theme.css | Shared theme tokens and Dark / Colorful theme values |
 | category-page.css | Category results layout, filters, sort controls and results bar |
 | mobile-responsive.css | Small-screen presentation layer |
-| houtly-signboard.js | Storefront home blocks, category menu, skin try-on, skin demo drawer and sketch map (Section 13.19) |
+| houtly-signboard.js | Storefront home blocks, category menu, skin try-on and sketch map (Section 13.19) |
 | houtly-signboard.css | Signboard header, app frame, home, product page and chat look; loaded last |
 | icons/houtly-badge.svg, icons/houtly-sign.svg | HL badge and «ហ៊ួត លី / HOUT LY / 發利» lettering, redrawn from the owner's shop sign photo |
 | tailwind.css | Generated/compiled utility CSS asset; inspect build script before editing generated output |
@@ -327,7 +328,7 @@ For cart/checkout, search the current app.js for cart state, cart view and check
 
 | Location | Purpose; caller / route; related files and tests |
 |---|---|
-| `frontend/public/marketplace/app.js` — `openListingTypeChooser()` | Opens «តើអ្នកចង់បង្ហោះអ្វី?» (`#listingTypeModal`); called by Admin-only desktop, mobile and floating post triggers; the only active choice is `[data-create-kind="product"]`. Book creation is disabled; the existing reader and book data remain untouched. |
+| `frontend/public/marketplace/app.js` — `openListingTypeChooser()` | Opens «តើអ្នកចង់បង្ហោះអ្វី?» (`#listingTypeModal`); called by Admin-only desktop, mobile and floating post triggers; the active choices are `[data-create-kind="product"]` and `[data-create-kind="skin"]` (Section 13.20). Book creation is disabled; the existing reader and book data remain untouched. |
 | `frontend/public/marketplace/app.js` — `canManageProducts()`, `renderProductForm()`, `openListingTypeChooser()`, `syncHeader()` | Admin-only product create/edit permission (`isAdmin()`); customers are blocked without seller-modal routing; `syncHeader()` exposes header, floating and mobile post triggers only to Admin. After save, the form clears search/filters and opens Accessories sorted newest-first. If the product record saved but a later image step fails, the UI still refreshes Accessories and reports the partial save; an out-of-stock product is explicitly reported as hidden by the public listing API. Related markup/styles: `index.html` `#productFormModal` / `#listingTypeModal`, end of `style.css`, and non-admin header visibility scope in `premium-store.css`; create/edit still use the existing `/api/products*`, listing-details and Telegram image endpoints. Tests: `npm run check`, `npm run translation:scan`, Playwright mocked `/api/**` on PC/phone and both themes |
 | `frontend/public/marketplace/app.js` — `submitNewListing()` | Legacy property form → `POST /api/real-estate`; Jobs submission was removed |
 | `frontend/public/marketplace/app.js` — `initCambodiaLocationPicker()` | Fills the hidden province/district/commune/village selects from `loadCambodiaGeo()` (`GET /api/locations/cambodia`), writes `location` + `*_code` inputs and `[data-location-summary]`; used by all posting forms and the post edit form (`[data-location-picker="edit"]`) |
@@ -795,7 +796,7 @@ Do not change a similarly named file until the actual route and call chain prove
 
 ## 13.19 Owner decision — signboard storefront (2026-12-21)
 
-The owner approved the signboard storefront prototype for **frontend only**. Where this section differs from 13.14 or 13.15 about the header, hero or home layout, this section applies. No backend, database, API, Telegram, Supabase or deployment change is part of it.
+The owner approved the signboard storefront prototype for **frontend only** (posting through Telegram was requested later, see 13.20). Where this section differs from 13.14 or 13.15 about the header, hero or home layout, this section applies. No backend, database, API, Telegram, Supabase or deployment change is part of it.
 
 ### Design rules
 
@@ -805,13 +806,9 @@ The owner approved the signboard storefront prototype for **frontend only**. Whe
 - Home order: newest skins + «សាកបិត» try-on, category tiles, product shelf with tabs, contact with sketch map. The banner carousel stays in the markup with `hidden`; Admin banner records are untouched.
 - Corners are rounded but restrained; large panels have a bigger bottom-left curve, like the sign. Main buttons are soft and borderless.
 - Dark keeps its existing palette.
-- The HL logo appears on a laptop lid only in «សាកបិត» and the demo, small, with a switch to hide it. Normal product cards show no logo. Never draw another company's logo.
-- Product photos are always real photos of finished work. The demo is an option: «សាកមើល Demo» sits under «លក្ខណៈ» and opens a drawer with four views; it never replaces the photos.
+- The HL logo appears on a laptop lid only in «សាកបិត», small, with a switch to hide it. Normal product cards show no logo. Never draw another company's logo.
+- Product photos are always real photos of finished work. The product-page demo («សាកមើល Demo») was cancelled by the owner on 2026-12-21: do not add it back, and no pattern image is stored. «សាកបិត» on the home page stays, with five built-in sample patterns.
 - Customers must always be able to reach Admin chat: header, phone bar, product page and contact entry points.
-
-### Waiting for separate backend approval
-
-- The demo needs one flat pattern image per skin. The frontend reads `product.skin_pattern_url`, which the API **does not return yet**, so the demo button stays hidden and the try-on uses five built-in sample patterns. Uploading and storing the pattern in the posting form is not implemented.
 
 ### Function and feature records
 
@@ -819,10 +816,25 @@ The owner approved the signboard storefront prototype for **frontend only**. Whe
 |---|---|
 | `frontend/public/marketplace/houtly-signboard.js` — `window.HoutlySignboard.syncProducts()` | Redraws newest skins from `state.products`; called by `renderProducts()` in `app.js`; markup `#hsNewList` |
 | `frontend/public/marketplace/houtly-signboard.js` — `window.HoutlySignboard.renderShelfTabs()` | Tabs above the home product shelf; called by `renderProducts()` |
-| `frontend/public/marketplace/houtly-signboard.js` — `window.HoutlySignboard.demoButton()` | Returns the demo button for a skin with a pattern image, otherwise an empty string; used by the PC and phone product page in `app.js`; opens `#hsDemoDrawer`, phone Back through `overlayBackGuard()` |
-| `frontend/public/marketplace/houtly-signboard.js` — `laptop()`, `lensOf()` | Code-drawn laptop in perspective, used by the try-on and demo; the logo switch is stored in localStorage `houtly.skinLogo` |
-| `frontend/public/marketplace/houtly-signboard.js` — `postSkin()` | Admin-only «ផុសស្កុតថ្មី»; opens the normal product form with Accessories and Computer Skins selected |
+| `frontend/public/marketplace/houtly-signboard.js` — `laptop()`, `lensOf()` | Code-drawn laptop in perspective, used by the try-on; the logo switch is stored in localStorage `houtly.skinLogo` |
 | `frontend/public/marketplace/library-payment.js` — `window.openHoutlySupportChat({ about })`, `closeSupportChat()` | Admin support chat; phone Back closes it (`overlayBackGuard()`); asks a guest to sign in; `about` prefills the product name; uses the existing `/api/chat*` |
 | `frontend/public/marketplace/app.js` — `inferMarketplaceSubcategory()` | Accessories subcategory indexes corrected to match the current subcategory list |
 | `frontend/public/marketplace/app.js` — `supportChatLauncher` | Retired buyer-to-seller floating button; now always hidden |
 | Tests | `npm run check`, `npm run translation:scan`; Playwright with mocked `/api/**`: PC/phone/tablet, three languages, both themes |
+
+## 13.20 Owner decision — two post kinds and posting through Telegram (2026-12-21)
+
+- Admin posts are either **ផលិតផល** (product) or **ស្កុត** (computer skin). A skin has a fixed category and subcategory, so its form hides category, location, condition and tags. Both kinds are ordinary `products` rows; no new table or column.
+- The owner asked for posting through the Telegram bot. It uses the existing **Order Bot** and its account link («គណនី» › «ភ្ជាប់ Telegram»); only a linked Admin (`isAdmin()`) can post, checked again on publish. Customers see no change.
+- Bot flow: photos (1–10) → kind → product type → name → price in USD → description or skip → summary → «ផុស». A caption may hold name, price and description on separate lines. Commands: `/post`, `/cancel`.
+- Nothing is published before the Admin presses «ផុស». Photos go through `uploadToTelegram()` like website photos. If a step fails, the new product row and stored photos are removed.
+- Drafts live in server memory for 30 minutes; a restart loses them. This assumes one backend instance.
+- No migration and no new environment variable. It needs the Order Bot setup: `ORDER_BOT_TOKEN`, `ORDER_BOT_WEBHOOK_SECRET`, `PUBLIC_APP_URL` and `20261207120000_order_bot.sql`.
+
+| Location | Purpose; caller / route; related files and tests |
+|---|---|
+| `frontend/public/marketplace/app.js` — `renderProductForm(product, kind)` | Product form; `kind` is `product` or `skin`, stored in `#productFormModal[data-kind]`; each kind has its own draft; fields hidden for skins carry `data-not-skin` |
+| `frontend/public/marketplace/app.js` — `openListingTypeChooser()`, `#postViaTelegram` | Chooser with both kinds; the Telegram row shows only when the Order Bot is configured, and opens the bot or starts linking |
+| `backend/telegram-post.js` — `createTelegramPosting()` (`onMessage()`, `onCallback()`), `parsePrice()`, `parseCaption()` | Bot conversation; called by `POST /api/order-bot/webhook` in `backend/order-bot.js`; its product type list must match `MARKETPLACE_TAXONOMY.computer_accessories.subs` |
+| `backend/server.js` — `publishBotProduct()`, `adminStore()` | Publishes the bot post; `adminStore()` is shared with `POST /api/products` |
+| Tests | `npm run check`; real server with fake Telegram and Supabase responses: album, caption, wrong price, double tap, failure and retry, customer refused |

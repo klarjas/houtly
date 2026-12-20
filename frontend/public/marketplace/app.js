@@ -152,6 +152,14 @@ function composeProductDescription(short, full) {
 }
 const MARKETPLACE_UI_MESSAGES = Object.freeze({
   // Signboard storefront (houtly-signboard.js)
+  "ស្កុត": { km: "ស្កុត", 'zh-CN': "贴皮", en: "Skin" },
+  "បិតស្គ្រីន ស្រោមទូរស័ព្ទ ឆ្នាំងសាក និងគ្រឿងផ្សេងៗ": { km: "បិតស្គ្រីន ស្រោមទូរស័ព្ទ ឆ្នាំងសាក និងគ្រឿងផ្សេងៗ", 'zh-CN': "贴膜、手机壳、充电器和其他配件", en: "Screen films, phone cases, chargers and more" },
+  "អ៊ុតស្កុតកុំព្យូទ័រ ជាមួយរូបពិត": { km: "អ៊ុតស្កុតកុំព្យូទ័រ ជាមួយរូបពិត", 'zh-CN': "电脑贴皮，附实拍照片", en: "Laptop skins with real photos" },
+  "ផុសតាម Telegram Bot": { km: "ផុសតាម Telegram Bot", 'zh-CN': "通过 Telegram 机器人发布", en: "Post with the Telegram bot" },
+  "ផ្ញើរូបទៅ Bot រួចឆ្លើយឈ្មោះ និងតម្លៃ": { km: "ផ្ញើរូបទៅ Bot រួចឆ្លើយឈ្មោះ និងតម្លៃ", 'zh-CN': "把照片发给机器人，再回复名称和价格", en: "Send photos to the bot, then reply with a name and price" },
+  "ផុសផលិតផលថ្មី": { km: "ផុសផលិតផលថ្មី", 'zh-CN': "发布新商品", en: "Post a new product" },
+  "ឧ. ស្កុតក្រមា MacBook Air 13\"": { km: "ឧ. ស្កុតក្រមា MacBook Air 13\"", 'zh-CN': "例如：格罗麻贴皮 MacBook Air 13\"", en: "e.g. Krama skin MacBook Air 13\"" },
+  "ឧ. ខ្សែសាក USB-C 65W": { km: "ឧ. ខ្សែសាក USB-C 65W", 'zh-CN': "例如：USB-C 充电线 65W", en: "e.g. USB-C cable 65W" },
   "ទូរស័ព្ទ": { km: "ទូរស័ព្ទ", 'zh-CN': "手机", en: "Phone" },
   "ថេប្លេត": { km: "ថេប្លេត", 'zh-CN': "平板电脑", en: "Tablet" },
   "កុំព្យូទ័រ": { km: "កុំព្យូទ័រ", 'zh-CN': "电脑", en: "Computer" },
@@ -167,8 +175,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ផុសស្កុតថ្មី": { km: "ផុសស្កុតថ្មី", 'zh-CN': "发布新贴皮", en: "Post a new skin" },
   "សាកបិត": { km: "សាកបិត", 'zh-CN': "试贴", en: "Try on" },
   "អូសដើម្បីសាកបិត": { km: "អូសដើម្បីសាកបិត", 'zh-CN': "拖动试贴", en: "Drag to try it on" },
-  "សាកមើល Demo": { km: "សាកមើល Demo", 'zh-CN': "查看演示", en: "Try the demo" },
-  "មើល 4 ទិស": { km: "មើល 4 ទិស", 'zh-CN': "四个角度查看", en: "See it from 4 sides" },
   "ឡូហ្គោ Houtly": { km: "ឡូហ្គោ Houtly", 'zh-CN': "Houtly 标志", en: "Houtly logo" },
   "ក្រមា": { km: "ក្រមា", 'zh-CN': "格罗麻格纹", en: "Krama" },
   "កាបូន": { km: "កាបូន", 'zh-CN': "碳纤维", en: "Carbon" },
@@ -177,11 +183,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ថ្លា": { km: "ថ្លា", 'zh-CN': "高清", en: "Clear" },
   "ម៉ាត់": { km: "ម៉ាត់", 'zh-CN': "磨砂", en: "Matte" },
   "ការពារការលួចមើល": { km: "ការពារការលួចមើល", 'zh-CN': "防窥", en: "Privacy" },
-  "បញ្ឆិតឆ្វេង": { km: "បញ្ឆិតឆ្វេង", 'zh-CN': "左斜", en: "Angled left" },
-  "ពីក្រោយត្រង់": { km: "ពីក្រោយត្រង់", 'zh-CN': "正后方", en: "Straight on" },
-  "បញ្ឆិតស្តាំ": { km: "បញ្ឆិតស្តាំ", 'zh-CN': "右斜", en: "Angled right" },
-  "បិទ មើលពីលើ": { km: "បិទ មើលពីលើ", 'zh-CN': "合盖俯视", en: "Closed, from above" },
-  "មិនអាចផ្ទុករូបលាយស្កុតបានទេ។": { km: "មិនអាចផ្ទុករូបលាយស្កុតបានទេ។", 'zh-CN': "无法加载贴皮图案。", en: "The skin pattern could not be loaded." },
   "គំនូសសង្ខេប មិនតាមមាត្រដ្ឋាន": { km: "គំនូសសង្ខេប មិនតាមមាត្រដ្ឋាន", 'zh-CN': "示意图，非按比例", en: "Sketch, not to scale" },
   "ស្តុប D.N. (iBC)": { km: "ស្តុប D.N. (iBC)", 'zh-CN': "D.N. 红绿灯 (iBC)", en: "D.N. lights (iBC)" },
   "ប្រហែល 250 ម៉ែត្រ": { km: "ប្រហែល 250 ម៉ែត្រ", 'zh-CN': "约250米", en: "About 250 m" },
@@ -7140,7 +7141,6 @@ function k24DetailHtml(o) {
         ${(o.lines || []).length ? `<dl>${o.lines.map(([key, value]) => `<div><dt>${key}៖</dt><dd>${value}</dd></div>`).join('')}</dl>` : ''}
         <div class="k24-desc-text">${o.descHtml || ''}</div>
       </section>
-      ${o.demoHtml || ''}
       ${o.locationHtml ? `<div class="k24-map">${o.locationHtml}</div>` : ''}
       ${o.sellerHtml || ''}
       ${o.extraHtml || ''}
@@ -7301,7 +7301,6 @@ function renderProductDetail(options = {}) {
     stickyPrice: money(effectivePrice),
     lines: k24Lines,
     descHtml: renderProductDescriptionHtml(detailContent.narrative || ''),
-    demoHtml: window.HoutlySignboard?.demoButton(p) || '',
     locationHtml: renderProductDetailLocation(p),
     sellerHtml: `<section class="k24-seller">
         <div class="k24-seller-row">
@@ -7346,7 +7345,6 @@ function renderProductDetail(options = {}) {
             <button type="button" ${listingSaveButtonAttrs({...p,listing_type:'product'}).replace('class="', 'class="product-save-icon ')} aria-label="${isItemSaved('product', p.id) ? 'ដកចេញពីបញ្ជីរក្សាទុក' : 'រក្សាទុក'}" title="${isItemSaved('product', p.id) ? 'បានរក្សាទុក' : 'រក្សាទុក'}">${ic('heart', 20)}</button>
             `}
           </div>
-          ${window.HoutlySignboard?.demoButton(p) || ''}
           ${detailContent.promotions.length ? `<div class="product-short-caption-offers" aria-label="ប្រូម៉ូសិន">
             ${detailContent.promotions.map(offer => `<div class="product-short-offer"><span class="product-short-offer-label">${ic('tag', 13)} ប្រូម៉ូសិន</span><span>${esc(offer)}</span></div>`).join('')}
           </div>` : ''}
@@ -9764,12 +9762,13 @@ function productTypeOf(item, subcategory = inferMarketplaceSubcategory(item)) {
   return saved;
 }
 
+const PRODUCT_SKIN_SUBCATEGORY = 'អ៊ុតស្កុតកុំព្យូទ័រ (Computer Skins)';
 function renderProductTaxonomy(category) {
   const entry = LISTING_TAXONOMY.marketplace[category];
   const setOptions = (select, placeholder, values) => {
     select.innerHTML = '<option value="">' + placeholder + '</option>' + (values || []).map(value => '<option value="' + esc(value) + '">' + esc(value) + '</option>').join('');
   };
-  setOptions($('productSubcategory'), 'ជ្រើសរើសផ្នែករង', entry?.subs || []);
+  setOptions($('productSubcategory'), 'ជ្រើសរើសផ្នែករង', (entry?.subs || []).filter(value => $('productFormModal').dataset.kind !== 'product' || value !== PRODUCT_SKIN_SUBCATEGORY));
   renderProductTypeOptions(category);
 }
 // Types follow the chosen sub-category; without one, the category's general list is used.
@@ -10090,7 +10089,8 @@ function bindSpecMenus(container) {
 }
 function renderProductSpecFields(category) {
   const detail = $('productDetailType')?.value || '';
-  const fields = PRODUCT_DETAIL_SPEC_FIELDS[detail] || PRODUCT_SPEC_FIELDS[category] || [];
+  let fields = PRODUCT_DETAIL_SPEC_FIELDS[detail] || PRODUCT_SPEC_FIELDS[category] || [];
+  if ($('productFormModal').dataset.kind === 'skin') fields = fields.filter(label => !/Connection|Compatibility|Warranty/i.test(label));
   const stableKeys = PRODUCT_SPEC_KEYS;
   $('productSpecificationFields').innerHTML = fields.length
     ? '<h3 class="sm:col-span-2 text-xs font-bold text-slate-300">លក្ខណៈសម្បត្តិផលិតផល</h3>' + fields.map((label,index) => {
@@ -10488,7 +10488,7 @@ function postingDraftOwnerId() {
   return String(state.session?.user?.id || state.me?.id || 'guest');
 }
 function postingDraftEntityId(kind, form) {
-  return kind === 'product' ? String(form?.querySelector('#editProductId')?.value || 'new') : 'new';
+  return kind === 'product' ? String(form?.querySelector('#editProductId')?.value || ($('productFormModal').dataset.kind === 'skin' ? 'new-skin' : 'new')) : 'new';
 }
 function postingDraftStorageKey(kind, form, entityIdOverride = null) {
   const entityId = entityIdOverride == null ? postingDraftEntityId(kind, form) : String(entityIdOverride || 'new');
@@ -10551,7 +10551,7 @@ function savePostingDraftNow(form, kind) {
   const meaningful = fields.some(item => {
     if (typeof item.value === 'boolean') return item.value;
     return String(item.value ?? '').trim() !== '' &&
-      !['id:productCondition#0','id:productStock#0','name:price_period#0'].includes(item.key);
+      !['id:productCategory#0','id:productSubcategory#0','id:productCondition#0','id:productStock#0','name:price_period#0'].includes(item.key);
   }) || tags.length > 0 || imageCount > 0;
   try {
     if (!meaningful) localStorage.removeItem(key);
@@ -10735,6 +10735,8 @@ function openListingTypeChooser() {
   if (!canManageProducts()) { toast('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។', 'error'); return; }
   prefetchCambodiaGeo();
   openModal('listingTypeModal');
+  // «ផុសតាម Telegram Bot»: shown only when the Order Bot is set up on the server.
+  void api('/api/me/order-bot', { silent: true }).then(({ data }) => { state.orderBot = data; $('postViaTelegram').hidden = !data?.configured; }).catch(() => { $('postViaTelegram').hidden = true; });
 }
 async function openPropertyListingForm() {
   const form = $('propertyListingForm'), modal = $('propertyFormModal');
@@ -10839,13 +10841,15 @@ async function submitNewListing(form, endpoint, kind) {
   }
 }
 
-async function renderProductForm(product = null) {
+// New posts have two kinds: 'product' and 'skin' (skins have a fixed category, so the form asks less).
+async function renderProductForm(product = null, kind = 'product') {
   if (!requireLogin()) return;
   if (!canManageProducts()) { toast('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។', 'error'); return; }
   const form = $('productForm'), modal = $('productFormModal');
-  const draftKey = postingDraftStorageKey('product', form, product?.id || 'new');
+  const draftKey = postingDraftStorageKey('product', form, product?.id || (kind === 'skin' ? 'new-skin' : 'new'));
   if (modal.dataset.postingDraftKey === draftKey) { openModal('productFormModal'); return; }
   modal.dataset.postingDraftKey = draftKey;
+  modal.dataset.kind = product ? 'edit' : kind;
   revokeProductImagePreviews();
   state.selectedProductImages = [];
   $('productForm').reset();
@@ -10856,7 +10860,8 @@ async function renderProductForm(product = null) {
   $('productSpecificationFields').innerHTML = '';
   $('editProductId').value = product?.id || '';
   if ($('productOriginalPrice')) $('productOriginalPrice').value = '';
-  $('productFormTitle').textContent = product ? 'កែប្រែព័ត៌មានទំនិញ' : 'បន្ថែមទំនិញថ្មី';
+  $('productFormTitle').textContent = product ? 'កែប្រែព័ត៌មានទំនិញ' : kind === 'skin' ? 'ផុសស្កុតថ្មី' : 'ផុសផលិតផលថ្មី';
+  $('productTitle').placeholder = marketplaceUiText(kind === 'skin' && !product ? 'ឧ. ស្កុតក្រមា MacBook Air 13"' : 'ឧ. ខ្សែសាក USB-C 65W');
   $('productImageThumb').innerHTML = ic('image', 21);
   if (product) {
     $('productTitle').value = product.title;
@@ -10878,9 +10883,14 @@ async function renderProductForm(product = null) {
       .slice().sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0))
       .map((item) => ({ kind: 'existing', id: item.id, image_url: item.image_url }));
   }
-  if (!product) state.productFormTags = [];
+  if (!product) {
+    state.productFormTags = [];
+    $('productCategory').value = 'computer_accessories';
+    if (kind === 'skin') $('productCondition').value = 'ថ្មី ១០០%';
+  }
   renderProductTagPicker();
   renderProductTaxonomy($('productCategory').value);
+  if (!product && kind === 'skin') { $('productSubcategory').value = PRODUCT_SKIN_SUBCATEGORY; renderProductTypeOptions($('productCategory').value, ''); }
   if (product) {
     // Restore the saved sub-category and type when editing.
     const sub = product.subcategory || product.listing_details?.subcategory || inferMarketplaceSubcategory(product);
@@ -14818,12 +14828,18 @@ function bindEvents() {
     if (!button) return;
     ['pointerenter', 'pointerdown', 'focus'].forEach(type => button.addEventListener(type, () => { if (state.session) prefetchCambodiaGeo(); }, { once: true, passive: true }));
   });
+  $('postViaTelegram').addEventListener('click', () => {
+    closeModal('listingTypeModal');
+    const bot = state.orderBot;
+    if (bot?.linked && bot.bot_username) window.open('https://t.me/' + encodeURIComponent(bot.bot_username), '_blank', 'noopener');
+    else void connectOrderBot();
+  });
   document.querySelectorAll('[data-create-kind]').forEach((button) => button.addEventListener('click', () => {
     const kind = button.dataset.createKind;
     closeModal('listingTypeModal');
-    if (kind === 'product') {
+    if (kind === 'product' || kind === 'skin') {
       if (!canManageProducts()) { toast('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។', 'error'); return; }
-      void renderProductForm();
+      void renderProductForm(null, kind);
     } else if (kind === 'real_estate') openPropertyListingForm();
   }));
   $('productCategory').addEventListener('change', () => { renderProductTaxonomy($('productCategory').value); renderProductTagPicker(); });
