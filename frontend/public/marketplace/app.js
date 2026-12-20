@@ -151,6 +151,7 @@ function composeProductDescription(short, full) {
   return head ? head + PRODUCT_DESC_SEPARATOR + body : body;
 }
 const MARKETPLACE_UI_MESSAGES = Object.freeze({
+  "DEVICE MATCH": { km: "ការផ្គូផ្គងឧបករណ៍", 'zh-CN': "设备匹配", en: "DEVICE MATCH" },
   "DEVICE ACCESSORIES": { km: "គ្រឿងបន្លាស់ឧបករណ៍", 'zh-CN': "设备配件", en: "DEVICE ACCESSORIES" },
   "Find accessories for your device": { km: "ស្វែងរកគ្រឿងបន្លាស់សម្រាប់ឧបករណ៍របស់អ្នក", 'zh-CN': "为您的设备寻找配件", en: "Find accessories for your device" },
   "Choose a device type and enter its model.": { km: "ជ្រើសរើសប្រភេទឧបករណ៍ រួចវាយឈ្មោះម៉ូដែល។", 'zh-CN': "选择设备类型并输入型号。", en: "Choose a device type and enter its model." },
@@ -14086,7 +14087,7 @@ async function loadHomeHighlights() {
     const res = await api('/api/products/highlights');
     if (requestId !== homeHighlightsRequestId) return;
     const accessoryItems = rows => (rows || []).filter(item => String(item?.category || '') === 'computer_accessories');
-    const bestItems = accessoryItems(res.data?.best_sellers).slice(0, 4), dealItems = accessoryItems(res.data?.deals).slice(0, 4);
+    const bestItems = accessoryItems(res.data?.best_sellers).slice(0, 4), dealItems = accessoryItems(res.data?.deals).slice(0, 5);
     homeSetHtml(best, bestItems.length ? bestItems.map(tile).join('') : empty('មិនទាន់មានទំនិញទេ'));
     homeSetHtml(deals, dealItems.length ? dealItems.map(tile).join('') : empty('មិនទាន់មានទំនិញបញ្ចុះតម្លៃទេ'));
   } catch (error) {
