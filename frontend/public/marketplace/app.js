@@ -14058,11 +14058,11 @@ document.querySelectorAll('[data-drag-scroll]').forEach(enableDragScroll);
 async function loadHomeHighlights() {
   const requestId = ++homeHighlightsRequestId;
   const deals = $('homeDeals');
-  if (!deals) return;
-  const best = $('homeBestSellers') || document.createElement('div'); // «លក់ដាច់» block removed from home
-  const skeleton = Array.from({ length: 4 }, () => '<div class="home-hl-item is-loading"><span class="skeleton home-hl-img"></span><span class="skeleton" style="width:60%;height:9px"></span></div>').join('');
-  if (!best.children.length) best.innerHTML = skeleton;
-  if (!deals.children.length) deals.innerHTML = skeleton;
+  const section = deals?.closest('.home-highlights');
+  if (!deals || !section) return;
+
+  // Keep the homepage compact while loading and when no discounted items exist.
+  section.hidden = true;
   const shortText = (value, max = 72) => {
     const clean = String(value || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
     return clean.length > max ? clean.slice(0, max).trimEnd() + '…' : clean;
@@ -14082,19 +14082,20 @@ async function loadHomeHighlights() {
       '<span class="home-hl-prices"><b class="home-hl-price">' + esc(money(item.price)) + '</b>' + (off ? '<s>' + esc(money(item.original_price)) + '</s>' : '') + '</span>' +
       '</button>';
   };
-  const empty = text => '<p class="home-hl-empty">' + text + '</p>';
   try {
     const res = await api('/api/products/highlights');
     if (requestId !== homeHighlightsRequestId) return;
-    const accessoryItems = rows => (rows || []).filter(item => String(item?.category || '') === 'computer_accessories');
-    const bestItems = accessoryItems(res.data?.best_sellers).slice(0, 4), dealItems = accessoryItems(res.data?.deals).slice(0, 5);
-    homeSetHtml(best, bestItems.length ? bestItems.map(tile).join('') : empty('មិនទាន់មានទំនិញទេ'));
-    homeSetHtml(deals, dealItems.length ? dealItems.map(tile).join('') : empty('មិនទាន់មានទំនិញបញ្ចុះតម្លៃទេ'));
+    const dealItems = (res.data?.deals || [])
+      .filter(item => String(item?.category || '') === 'computer_accessories')
+      .filter(item => discountPercent(item.original_price, item.price) > 0)
+      .slice(0, 5);
+    homeSetHtml(deals, dealItems.map(tile).join(''));
+    section.hidden = dealItems.length === 0;
   } catch (error) {
     if (requestId !== homeHighlightsRequestId) return;
     console.warn('Could not load home highlights:', error.message);
-    best.innerHTML = empty('មិនទាន់មានទំនិញទេ');
-    deals.innerHTML = empty('មិនទាន់មានទំនិញបញ្ចុះតម្លៃទេ');
+    deals.replaceChildren();
+    section.hidden = true;
   }
 }
 
