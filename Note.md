@@ -82,7 +82,7 @@
 - The owner prefers clean, restrained interfaces: subtle surfaces, thin dividers, limited borders, moderate font weights, and no unnecessary heavy/solid color blocks.
 - Avoid heavy/bold/solid styles («ដិត»): no solid blue or dark buttons, thick or messy borders, or bold everywhere.
 - Prefer light tints (`--theme-accent-soft` background + `--theme-accent` text), plain text, thin dividers, few borders, and font-weight 500–600.
-- Main buttons (submit/create/save) follow the outline style of «បង្កើតគណនី» (`#authSubmit`): transparent background, `1px solid var(--theme-accent)`, accent text, 12px radius, 44px height, weight 600; use `--theme-accent-soft` only on `:active`. Never use solid or gradient fills for these buttons.
+- Main buttons (submit/create/save) are soft and borderless: `--theme-accent-soft` background, no border, accent text, 12px radius, 44px height, weight 600 (owner decision, Section 13.19; replaces the older outline rule). Never use solid or gradient fills. Inputs keep a thin border. Admin panel buttons keep their existing outline until the owner asks otherwise.
 - Hover changes colour only (text/icon to `--theme-accent`): do not add background, border, outline, or shadow on `:hover`. Keep `:focus-visible` outlines for keyboard users.
 - States and small labels (e.g. «✓ មានក្នុងកន្ត្រក», «អស់ស្តុក», badges) have no background; use plain accent/muted text with an icon, not tinted fills.
 - Do not wrap elements in bordered boxes/cards by default. Prefer real-app patterns: segmented controls (grey track + white pill), plain list rows with thin dividers, spacing, and soft background tints to group content.
@@ -236,7 +236,8 @@
 | Website product page / demo scaffold | frontend/src/app/website/page.tsx and website/demo/page.tsx | product-landing.tsx, product-landing.module.css, platform-config.ts |
 | Shared stock management | Marketplace stock view | backend/inventory.js and inventory migrations |
 | Buyer/seller chat | Marketplace chat UI in app.js | backend/seller-chat.js |
-| Support chat | Marketplace support chat UI in app.js | backend/support-chat.js |
+| Support chat (customer ↔ Admin) | `library-payment.js` — `openSupportChat()` / `window.openHoutlySupportChat()`; every entry point uses `data-support-chat` | backend/support-chat.js |
+| Storefront home, signboard header, skin try-on, skin demo | `houtly-signboard.js` and `houtly-signboard.css` (Section 13.19) | index.html `.hs-home`, `.hs-cat`, `#hsDemoDrawer` |
 | Telegram order notifications | Marketplace account/order UI | backend/order-bot.js |
 | Database changes | Exact feature migration first | supabase/migrations/, schema.sql and owning backend module |
 | Android wrapper / APK | capacitor.config.json and capacitor-web/ | .github/workflows/build-android-apk.yml |
@@ -276,6 +277,9 @@ Marketplace is a static HTML/CSS/JavaScript application served from the Next.js 
 | theme.css | Shared theme tokens and Dark / Colorful theme values |
 | category-page.css | Category results layout, filters, sort controls and results bar |
 | mobile-responsive.css | Small-screen presentation layer |
+| houtly-signboard.js | Storefront home blocks, category menu, skin try-on, skin demo drawer and sketch map (Section 13.19) |
+| houtly-signboard.css | Signboard header, app frame, home, product page and chat look; loaded last |
+| icons/houtly-badge.svg, icons/houtly-sign.svg | HL badge and «ហ៊ួត លី / HOUT LY / 發利» lettering, redrawn from the owner's shop sign photo |
 | tailwind.css | Generated/compiled utility CSS asset; inspect build script before editing generated output |
 | pwa-install.js | PWA installation behavior |
 | manifest.webmanifest | Static Marketplace web app manifest |
@@ -288,7 +292,7 @@ Search these IDs in index.html, then find their references in app.js.
 
 | View | IDs / anchors |
 |---|---|
-| Home | view-home, homeTopCarousel, homeDeals, homeCategoriesTitle, homePromoRail, homePropertyList |
+| Home | view-home, `.hs-home` (hsNewList, hsTry, hsTiles), `.hs-shelf`, hsMap, homeTopCarousel (hidden), homeDeals, homeCategoriesTitle (hidden), homePromoRail, homePropertyList |
 | Category results | marketplaceCategoryPage, view-category, categoryViewMount, categoryPageBreadcrumb, categoryResultsTitle, marketplaceTaxonomySidebar, marketplaceSubcategoryFilters, categoryResultsBar, productGrid, productLoadMore, productGridSentinel |
 | Product detail | view-product, productDetail |
 | Storefront | view-store, storefrontContent |
@@ -788,3 +792,37 @@ Do not change a similarly named file until the actual route and call chain prove
 - Buyer-to-seller messaging (`/api/seller-chat/*`) and owner My Posts (`/api/my-posts*`) are removed from the active Houtly codebase, including their backend source modules. Their database tables, migrations, conversations, reports and media remain retained; no historical data is deleted. Dormant legacy frontend helpers/hidden markup are retained temporarily where removing them without a full DOM/event dependency audit could break startup. The separate customer-to-Admin Support Chat (`/api/chat*`, `/api/admin/chats*`) remains active.
 - Hide buyer-to-seller chat entry points on customer profile, mobile navigation, product details and legacy storefront headers. Customer checkout, order support and Admin support chat remain separate.
 - For the approved implementation, see PR #10 (branch refactor/houtly-single-store-ecommerce). No merge or deployment is implied by this decision.
+
+## 13.19 Owner decision — signboard storefront (2026-12-21)
+
+The owner approved the signboard storefront prototype for **frontend only**. Where this section differs from 13.14 or 13.15 about the header, hero or home layout, this section applies. No backend, database, API, Telegram, Supabase or deployment change is part of it.
+
+### Design rules
+
+- Header follows the physical shop sign: white board, pink block on the left that curves into a pink band below, HL badge and the sign lettering. Do not put the address or telephone number in the header.
+- The site sits in one centred column (max 1240px) with quiet gutters; the header is not wider than the column.
+- The header has one «ប្រភេទ» dropdown instead of a category row. The model finder is removed from the home page.
+- Home order: newest skins + «សាកបិត» try-on, category tiles, product shelf with tabs, contact with sketch map. The banner carousel stays in the markup with `hidden`; Admin banner records are untouched.
+- Corners are rounded but restrained; large panels have a bigger bottom-left curve, like the sign. Main buttons are soft and borderless.
+- Dark keeps its existing palette.
+- The HL logo appears on a laptop lid only in «សាកបិត» and the demo, small, with a switch to hide it. Normal product cards show no logo. Never draw another company's logo.
+- Product photos are always real photos of finished work. The demo is an option: «សាកមើល Demo» sits under «លក្ខណៈ» and opens a drawer with four views; it never replaces the photos.
+- Customers must always be able to reach Admin chat: header, phone bar, product page and contact entry points.
+
+### Waiting for separate backend approval
+
+- The demo needs one flat pattern image per skin. The frontend reads `product.skin_pattern_url`, which the API **does not return yet**, so the demo button stays hidden and the try-on uses five built-in sample patterns. Uploading and storing the pattern in the posting form is not implemented.
+
+### Function and feature records
+
+| Location | Purpose; caller / route; related files and tests |
+|---|---|
+| `frontend/public/marketplace/houtly-signboard.js` — `window.HoutlySignboard.syncProducts()` | Redraws newest skins from `state.products`; called by `renderProducts()` in `app.js`; markup `#hsNewList` |
+| `frontend/public/marketplace/houtly-signboard.js` — `window.HoutlySignboard.renderShelfTabs()` | Tabs above the home product shelf; called by `renderProducts()` |
+| `frontend/public/marketplace/houtly-signboard.js` — `window.HoutlySignboard.demoButton()` | Returns the demo button for a skin with a pattern image, otherwise an empty string; used by the PC and phone product page in `app.js`; opens `#hsDemoDrawer`, phone Back through `overlayBackGuard()` |
+| `frontend/public/marketplace/houtly-signboard.js` — `laptop()`, `lensOf()` | Code-drawn laptop in perspective, used by the try-on and demo; the logo switch is stored in localStorage `houtly.skinLogo` |
+| `frontend/public/marketplace/houtly-signboard.js` — `postSkin()` | Admin-only «ផុសស្កុតថ្មី»; opens the normal product form with Accessories and Computer Skins selected |
+| `frontend/public/marketplace/library-payment.js` — `window.openHoutlySupportChat({ about })`, `closeSupportChat()` | Admin support chat; phone Back closes it (`overlayBackGuard()`); asks a guest to sign in; `about` prefills the product name; uses the existing `/api/chat*` |
+| `frontend/public/marketplace/app.js` — `inferMarketplaceSubcategory()` | Accessories subcategory indexes corrected to match the current subcategory list |
+| `frontend/public/marketplace/app.js` — `supportChatLauncher` | Retired buyer-to-seller floating button; now always hidden |
+| Tests | `npm run check`, `npm run translation:scan`; Playwright with mocked `/api/**`: PC/phone/tablet, three languages, both themes |
