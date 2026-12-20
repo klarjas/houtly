@@ -151,6 +151,16 @@ function composeProductDescription(short, full) {
   return head ? head + PRODUCT_DESC_SEPARATOR + body : body;
 }
 const MARKETPLACE_UI_MESSAGES = Object.freeze({
+  "DEVICE ACCESSORIES": { km: "គ្រឿងបន្លាស់ឧបករណ៍", 'zh-CN': "设备配件", en: "DEVICE ACCESSORIES" },
+  "Find accessories for your device": { km: "ស្វែងរកគ្រឿងបន្លាស់សម្រាប់ឧបករណ៍របស់អ្នក", 'zh-CN': "为您的设备寻找配件", en: "Find accessories for your device" },
+  "Choose a device type and enter its model.": { km: "ជ្រើសរើសប្រភេទឧបករណ៍ រួចវាយឈ្មោះម៉ូដែល។", 'zh-CN': "选择设备类型并输入型号。", en: "Choose a device type and enter its model." },
+  "Device type": { km: "ប្រភេទឧបករណ៍", 'zh-CN': "设备类型", en: "Device type" },
+  "Phone": { km: "ទូរស័ព្ទ", 'zh-CN': "手机", en: "Phone" },
+  "Tablet": { km: "ថេប្លេត", 'zh-CN': "平板电脑", en: "Tablet" },
+  "Computer": { km: "កុំព្យូទ័រ", 'zh-CN': "电脑", en: "Computer" },
+  "Search a device model...": { km: "ស្វែងរកម៉ូដែលឧបករណ៍...", 'zh-CN': "搜索设备型号...", en: "Search a device model..." },
+  "Find accessories": { km: "ស្វែងរកគ្រឿងបន្លាស់", 'zh-CN': "查找配件", en: "Find accessories" },
+  "សម្រាប់ {model}": { km: "គ្រឿងបន្លាស់សម្រាប់ {model}", 'zh-CN': "{model} 适用配件", en: "Accessories for {model}" },
   "មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។": { km: "មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។", 'zh-CN': "只有 Houtly 管理员可以发布商品。", en: "Only Houtly Admin can publish products." },
   "មិនអាចបង្កើតសៀវភៅថ្មីនៅលើ Houtly បានទេ។ Houtly ទទួលតែផលិតផល Accessories ប៉ុណ្ណោះ។": { km: "មិនអាចបង្កើតសៀវភៅថ្មីនៅលើ Houtly បានទេ។ Houtly ទទួលតែផលិតផល Accessories ប៉ុណ្ណោះ។", 'zh-CN': "Houtly 已停止新增图书发布，只接受配件商品。", en: "New book publishing is disabled on Houtly. Houtly accepts Accessories products only." },
   "ផលិតផលត្រូវបានឆ្លើយតបដោយគ្មានលេខសម្គាល់។ សូមពិនិត្យទំព័រ Accessories ម្ដងទៀត។": { km: "ផលិតផលត្រូវបានឆ្លើយតបដោយគ្មានលេខសម្គាល់។ សូមពិនិត្យទំព័រ Accessories ម្ដងទៀត។", 'zh-CN': "保存响应未包含商品编号。请再次检查配件页面。", en: "The save response did not include a product ID. Please check the Accessories page again." },
@@ -14421,7 +14431,7 @@ function bindEvents() {
       heading.hidden = false;
     }
     void loadProducts();
-    $('home-layout-shell')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelector('#view-home .home-layout-shell')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   $('searchForm').addEventListener('submit', (e) => {
     e.preventDefault();
