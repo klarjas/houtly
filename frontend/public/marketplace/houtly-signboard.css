@@ -2,7 +2,7 @@
    Follows the shop sign: white board, pink edge on the left curving into a pink band, red / navy lettering.
    Corners: panels repeat the sign's curve at the bottom left, buttons are soft and borderless, full-width bands stay straight. */
 html[data-theme] {
-  --hs-frame: 1240px;
+  --hs-frame: 1440px;
   --hs-motion: 200ms;
 }
 html[data-theme="colorful"] {
@@ -24,7 +24,7 @@ html[data-theme] body { background: transparent; }
 html[data-theme] body::before { content: ""; position: fixed; inset: 0; z-index: -1; width: min(100%, var(--hs-frame)); margin: auto; background: var(--theme-page); }
 html[data-theme] body:has(:is(#view-admin, #view-stock, #view-seller).active) { --hs-frame: 100%; }
 html[data-theme] body > :is(header.hd, main, footer) { width: 100%; max-width: var(--hs-frame); margin-inline: auto; }
-@media (min-width: 1241px) { html[data-theme] body::before { box-shadow: -1px 0 var(--hs-line), 1px 0 var(--hs-line); } }
+@media (min-width: 1441px) { :is(html[data-theme] body, html[data-theme] #refreshSkeleton)::before { box-shadow: -1px 0 var(--hs-line), 1px 0 var(--hs-line); } }
 
 /* ---- Header drawn like the sign ---- */
 html[data-theme] body > header.hd.glass {
@@ -274,4 +274,40 @@ html[data-theme] body:not(#hs) #productFormModal #productSaveButton { border: 0;
   html[data-theme] body:not(#hs) #listingTypeModal .listing-type-grid { padding-inline: 12px; }
   html[data-theme] body:not(#hs) #listingTypeModal .listing-type-option small { margin: 0; max-width: none; text-align: left; }
   .hs-post-telegram { margin-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); padding-inline: 24px; }
+}
+
+/* ===== Few new items: fill the row instead of leaving empty cells ===== */
+@media (min-width: 768px) {
+  .hs-new-list:not(:has(> :nth-child(5))) { grid-template-columns: 1fr 1fr; }
+  .hs-new-list:has(> :nth-child(4)):not(:has(> :nth-child(5))) > :first-child { grid-row: auto; }
+  .hs-new-list:not(:has(> :nth-child(3))) { grid-template-rows: 1fr; }
+  .hs-new-list:not(:has(> :nth-child(3))) > :first-child { grid-row: auto; }
+  .hs-new-list:is(:not(:has(> :nth-child(3))), :has(> :nth-child(4)):not(:has(> :nth-child(5)))) > :first-child .hs-new-open b { min-height: 3em; font-size: 14px; }
+}
+
+/* ===== Reload skeleton (#refreshSkeleton in index.html): same column, header and home layout as the real page ===== */
+html[data-theme] #refreshSkeleton { background: var(--hs-gutter); }
+html[data-theme] #refreshSkeleton::before { content: ""; position: absolute; inset: 0; width: min(100%, var(--hs-frame)); margin: auto; background: var(--theme-page); }
+html[data-theme] #refreshSkeleton .refresh-skeleton-header {
+  position: relative; box-sizing: border-box; width: 100%; max-width: var(--hs-frame); height: 88px; margin: auto; gap: 18px; padding: 0 20px 12px 78px; border: 0;
+  background:
+    linear-gradient(var(--hs-pink) 0 0) 0 100% / 100% 12px no-repeat,
+    radial-gradient(circle at 100% 0, transparent 43.5px, var(--hs-pink) 44px) 58px calc(100% - 11px) / 44px 44px no-repeat,
+    linear-gradient(var(--hs-pink) 0 0) 0 0 / 58px 100% no-repeat, var(--hs-board);
+}
+html[data-theme] #refreshSkeleton .skeleton { background: var(--hs-tint); }
+html[data-theme] #refreshSkeleton .refresh-skeleton-logo { width: 52px; height: 52px; flex-basis: 52px; border-radius: 50%; }
+html[data-theme] #refreshSkeleton .refresh-skeleton-search { height: 46px; border-radius: 12px; }
+html[data-theme] #refreshSkeleton .refresh-skeleton-content { position: relative; box-sizing: border-box; width: 100%; max-width: var(--hs-frame); margin: 0 auto; padding: 24px 16px; }
+#refreshSkeleton .hs-new .refresh-skeleton-section { margin: 12px 0 20px; }
+#refreshSkeleton .hs-new-item > i { height: 13px; margin-top: 8px; }
+#refreshSkeleton .hs-new-item > i:last-child { width: 45%; margin-bottom: 22px; }
+html[data-theme] #refreshSkeleton .hs-try { min-height: 575px; border-radius: 18px 18px 18px 48px; }
+html[data-theme] #refreshSkeleton .hs-tiles > i { height: 330px; border-radius: 18px 18px 18px 48px; }
+@media (max-width: 767px) {
+  html[data-theme] #refreshSkeleton .refresh-skeleton-header { height: 138px; align-items: start; padding: 14px 14px 12px 34px;
+    background: linear-gradient(var(--hs-pink) 0 0) 0 100% / 100% 8px no-repeat, linear-gradient(var(--hs-pink) 0 0) 0 0 / 20px 100% no-repeat, var(--hs-board); }
+  #refreshSkeleton .refresh-skeleton-header .refresh-skeleton-search { position: absolute; right: 14px; bottom: 20px; left: 34px; }
+  html[data-theme] #refreshSkeleton .refresh-skeleton-content { padding: 16px 11px; }
+  #refreshSkeleton .hs-try { min-height: 420px; }
 }
