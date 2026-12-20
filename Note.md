@@ -803,7 +803,7 @@ The owner approved the signboard storefront prototype for **frontend only** (pos
 ### Design rules
 
 - Header follows the physical shop sign: white board, pink block on the left that curves into a pink band below, HL badge and the sign lettering. Do not put the address or telephone number in the header.
-- The site sits in one centred column (max 1240px) with quiet gutters; the header is not wider than the column.
+- The site sits in one centred column (max 1440px, `--hs-frame`; owner decision 2026-12-21, same width as the reload skeleton `#refreshSkeleton`, which must follow the real layout) with quiet gutters; the header is not wider than the column.
 - The header has one «ប្រភេទ» dropdown instead of a category row. The model finder is removed from the home page.
 - Home order: newest skins + «សាកបិត» try-on, category tiles, product shelf with tabs, contact with sketch map. The banner carousel stays in the markup with `hidden`; Admin banner records are untouched.
 - Corners are rounded but restrained; large panels have a bigger bottom-left curve, like the sign. Main buttons are soft and borderless.
