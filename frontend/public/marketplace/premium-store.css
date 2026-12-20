@@ -427,6 +427,7 @@ html[data-theme] #view-home .houtly-contact-card h2 {
 
 html[data-theme] #view-home .home-categories-grid {
   display: grid;
+  border-top: 1px solid var(--houtly-store-divider);
   grid-template-columns: repeat(11, minmax(0, 1fr));
   gap: 0;
 }
@@ -908,6 +909,15 @@ html[data-theme] #view-home .market-listing-header h2 {
 
   html[data-theme] #view-home .home-category-name {
     font-size: 10px;
+  }
+  html[data-theme] #view-home .home-category-cell {
+    min-height: 88px;
+    padding: 8px 4px;
+    border-bottom: 0;
+    border-right: 1px solid var(--houtly-store-divider);
+  }
+  html[data-theme] #view-home .home-category-cell:nth-child(3n) {
+    border-right: 1px solid var(--houtly-store-divider);
   }
 
   html[data-theme] #view-home .houtly-contact-card {
