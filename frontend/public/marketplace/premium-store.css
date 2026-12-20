@@ -469,6 +469,91 @@ html[data-theme] #view-home .home-category-name {
   overflow-wrap: anywhere;
 }
 
+/* Deals: five compact product picks with fine vertical separators. */
+html[data-theme] #view-home .home-highlights {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--houtly-store-divider);
+  border-radius: var(--houtly-store-radius);
+  background: var(--theme-surface);
+  box-shadow: var(--houtly-store-shadow);
+}
+html[data-theme] #view-home .home-hl-head {
+  padding: 13px 17px 11px;
+  border-bottom: 1px solid var(--houtly-store-divider);
+}
+html[data-theme] #view-home .home-hl-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--theme-heading);
+  font-size: 14px;
+  font-weight: 650;
+}
+html[data-theme] #view-home .home-hl-head h2 [data-icon] { color: var(--theme-accent); }
+html[data-theme] #view-home .home-hl-items {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+}
+html[data-theme] #view-home .home-hl-item {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 7px;
+  padding: 12px;
+  border: 0;
+  border-right: 1px solid var(--houtly-store-divider);
+  border-radius: 0;
+  background: transparent;
+  color: var(--theme-text);
+  text-align: left;
+  scroll-snap-align: start;
+}
+html[data-theme] #view-home .home-hl-item:last-child { border-right: 0; }
+html[data-theme] #view-home .home-hl-item:hover { background: var(--theme-accent-soft); }
+html[data-theme] #view-home .home-hl-img {
+  position: relative;
+  display: grid;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--theme-surface-raised);
+}
+html[data-theme] #view-home .home-hl-img img { width: 100%; height: 100%; object-fit: cover; }
+html[data-theme] #view-home .home-hl-name {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--theme-heading);
+  font-size: 11px;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+html[data-theme] #view-home .home-hl-summary,
+html[data-theme] #view-home .home-hl-store {
+  overflow: hidden;
+  color: var(--theme-muted);
+  font-size: 9px;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html[data-theme] #view-home .home-hl-prices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px;
+}
+html[data-theme] #view-home .home-hl-price { color: var(--theme-price); font-size: 12px; font-weight: 700; }
+html[data-theme] #view-home .home-hl-prices s { color: var(--theme-muted); font-size: 9px; }
+html[data-theme] #view-home .home-hl-store { display: flex; align-items: center; gap: 5px; }
+html[data-theme] #view-home .home-hl-store-img { display: grid; width: 18px; height: 18px; flex: 0 0 18px; overflow: hidden; place-items: center; border-radius: 50%; background: var(--theme-surface-raised); }
+html[data-theme] #view-home .home-hl-store-img img { width: 100%; height: 100%; object-fit: cover; }
 /* Contact details sit in one shared surface, not three nested cards. */
 html[data-theme] #view-home .houtly-contact-card {
   padding-bottom: 8px;
@@ -696,6 +781,20 @@ html[data-theme] #view-home .market-listing-header h2 {
     gap: 16px;
     padding: 17px;
   }
+  html[data-theme] #view-home .home-hl-items {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-color: var(--theme-accent) var(--theme-track);
+    scrollbar-width: thin;
+  }
+  html[data-theme] #view-home .home-hl-item {
+    flex: 0 0 174px;
+    padding: 10px;
+    border-right: 1px solid var(--houtly-store-divider);
+  }
+  html[data-theme] #view-home .home-hl-item:last-child { border-right: 0; }
   html[data-theme] #view-home .home-model-finder-visual { display: none; }
   html[data-theme] #view-home .home-categories-grid {
     display: flex;
