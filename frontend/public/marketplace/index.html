@@ -53,6 +53,7 @@
   <link rel="stylesheet" href="/marketplace/theme.css" />
   <link rel="stylesheet" href="/marketplace/category-page.css" />
   <link rel="stylesheet" href="/marketplace/premium-store.css" />
+  <link rel="stylesheet" href="/marketplace/houtly-signboard.css" />
   <style>
     #appSplashScreen{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;box-sizing:border-box;padding:28px;background:var(--theme-page,#F5F8FF);color:var(--theme-text,#2C3852);opacity:1;visibility:visible;transform:translate3d(0,0,0);backface-visibility:hidden;contain:paint;will-change:opacity;transition:opacity .38s cubic-bezier(.22,.61,.36,1),visibility 0s linear .38s}
     #appSplashScreen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
@@ -300,6 +301,8 @@
   <header class="hd glass sticky top-0 z-50">
     <div class="shell flex flex-wrap items-center gap-3">
       <button class="site-brand-lockup flex shrink-0 items-center gap-3 text-left" data-view="home" aria-label="ទំព័រដើម Houtly">
+        <!-- Logo redrawn from the shop sign. -->
+          <img class="hs-badge" src="/marketplace/icons/houtly-badge.svg" alt="" width="52" height="52"><img class="hs-sign" src="/marketplace/icons/houtly-sign.svg" alt="" width="152" height="62">
         <span class="site-logo-mark grid place-items-center" id="siteLogoMark">
           <span id="logoIcon"></span>
         </span>
@@ -338,6 +341,10 @@
         <span class="site-online-copy"><span class="site-online-icon" aria-hidden="true"></span><span class="site-online-value"><b id="siteOnlineCount">—</b><small data-i18n="នាក់អនឡាញ">នាក់អនឡាញ</small></span></span>
       </div>
 
+      <div class="hs-cat">
+        <button type="button" class="hs-cat-btn" id="hsCategoryBtn" aria-expanded="false" aria-controls="hsCategoryMenu"><span data-icon="grid" data-icon-size="19" aria-hidden="true"></span><span>ប្រភេទ</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+        <nav class="hs-cat-menu" id="hsCategoryMenu" aria-label="ប្រភេទ"></nav>
+      </div>
       <div class="header-search-group order-3 flex w-full items-center gap-2 md:order-none md:ml-5 md:flex-1">
         <select class="hidden h-9 max-w-[145px] cursor-pointer bg-transparent px-3 text-[11px] font-semibold text-slate-600 outline-none sm:block" id="searchCategory" aria-label="ជ្រើសរើសប្រភេទសម្រាប់ស្វែងរក">
           <option value="all">ប្រភេទទាំងអស់</option></select>
@@ -357,6 +364,7 @@
         <div class="header-shortcuts">
           <button type="button" data-home-side="saved" aria-label="ទំនិញដែលបានរក្សាទុក" data-i18n-attr="aria-label"><span data-icon="heart" data-icon-size="16"></span><span data-i18n="រក្សាទុក">រក្សាទុក</span><b class="saved-count-badge" data-saved-count hidden></b></button>
           <button type="button" data-home-side="viewed" class="hidden" aria-label="បានមើលថ្មីៗ" data-i18n-attr="aria-label:បានមើលថ្មីៗ"><span data-icon="clock" data-icon-size="16"></span><span data-i18n="បានមើល">បានមើល</span></button>
+          <button type="button" data-support-chat aria-label="ឆាតជាមួយ Admin" title="ឆាតជាមួយ Admin"><span data-icon="chat" data-icon-size="16"></span><span>ឆាត</span></button>
           <button type="button" data-home-side="cart" aria-label="កន្ត្រកទំនិញ"><span data-icon="cart" data-icon-size="16"></span><span data-i18n="កន្ត្រក">កន្ត្រក</span><b class="saved-count-badge cart-count-badge" data-cart-count hidden></b></button>
           <button type="button" data-home-side="orders" aria-label="ការបញ្ជាទិញ"><span data-icon="package" data-icon-size="16"></span><span data-i18n="ការបញ្ជាទិញ">ការបញ្ជាទិញ</span></button>
         </div>
@@ -431,57 +439,31 @@
     <!-- 1. HOME VIEW -->
     <section class="view home-loading" id="view-home">
 
+      <!-- Signboard home: newest skins and «សាកបិត» side by side, then the category tiles (houtly-signboard.js / .css). -->
+      <section class="hs-home shell" aria-label="Houtly">
+        <div class="hs-top">
+          <section class="hs-new" aria-labelledby="hsNewTitle">
+            <header class="hs-new-head"><h1 id="hsNewTitle">ស្កុតទើបមកដល់ថ្មី</h1>
+              <button type="button" class="hs-link hs-admin-only" data-hs-post><span data-icon="plus" data-icon-size="16" aria-hidden="true"></span><span>ផុសស្កុតថ្មី</span></button>
+              <button type="button" class="hs-link" id="hsNewAll" data-home-category data-category="computer_accessories" data-home-subcategory="all">មើលទាំងអស់</button></header>
+            <div class="hs-new-list" id="hsNewList" aria-busy="true"></div>
+          </section>
+          <section class="hs-try" id="hsTry" aria-label="សាកបិត">
+            <div class="hs-seg" role="group" aria-label="Device type" data-i18n-attr="aria-label:Device type"><button type="button" data-hs-device="phone" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><span data-i18n="Phone">ទូរស័ព្ទ</span></button><button type="button" data-hs-device="tablet" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M11 18h2"/></svg><span data-i18n="Tablet">ថេប្លេត</span></button><button type="button" data-hs-device="laptop" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M3 19h18"/></svg><span data-i18n="Computer">កុំព្យូទ័រ</span></button></div>
+            <svg class="hs-stage" id="hsStage" viewBox="0 10 520 330" role="img" aria-label="អូសដើម្បីសាកបិត"></svg>
+            <label class="hs-hint" for="hsRange">អូសដើម្បីសាកបិត</label>
+            <input type="range" class="hs-range" id="hsRange" min="0" max="100" value="66">
+            <div class="hs-swatches" id="hsSwatches"></div>
+            <div class="hs-logo" id="hsLogo"></div>
+          </section>
+        </div>
+        <section class="hs-cats" aria-labelledby="hsCatsTitle"><h2 id="hsCatsTitle">ប្រភេទ</h2><div class="hs-tiles" id="hsTiles"></div></section>
+      </section>
+
       <section class="home-top-sections shell" aria-label="Houtly accessories store">
         <section class="home-hero-grid" aria-label="Featured banners" data-i18n-attr="aria-label:Featured banners">
-          <section class="home-model-finder" aria-labelledby="homeModelFinderTitle" data-selected-device="phone">
-            <div class="home-model-finder-copy">
-              <span class="home-model-eyebrow" data-i18n="DEVICE ACCESSORIES">DEVICE ACCESSORIES</span>
-              <h2 id="homeModelFinderTitle" data-i18n="Find accessories for your device">ស្វែងរកគ្រឿងបន្លាស់សម្រាប់ឧបករណ៍របស់អ្នក</h2>
-              <p data-i18n="Choose a device type and enter its model.">ជ្រើសរើសប្រភេទឧបករណ៍ រួចវាយឈ្មោះម៉ូដែល។</p>
-            </div>
-            <div class="home-model-finder-visual" aria-hidden="true">
-              <svg viewBox="0 0 240 170" role="presentation">
-                <path class="device-corner" d="M18 34V18h16M206 18h16v16M18 136v16h16M206 152h16v-16"/>
-                <g data-device-illustration="phone" class="is-active">
-                  <rect x="91" y="18" width="58" height="112" rx="10"/>
-                  <path d="M111 27h18M113 119h14"/>
-                  <rect x="97" y="38" width="46" height="67" rx="3" class="device-screen"/>
-                </g>
-                <g data-device-illustration="tablet">
-                  <rect x="67" y="18" width="106" height="112" rx="10"/>
-                  <circle cx="120" cy="121" r="2"/>
-                  <rect x="74" y="28" width="92" height="84" rx="3" class="device-screen"/>
-                </g>
-                <g data-device-illustration="computer">
-                  <rect x="48" y="24" width="144" height="91" rx="7"/>
-                  <path d="M58 34h124v70H58z" class="device-screen"/>
-                  <path d="m105 115-5 18h40l-5-18M87 134h66"/>
-                </g>
-                <path class="device-scan" d="M55 78h130"/>
-              </svg>
-              <span data-i18n="DEVICE MATCH">DEVICE MATCH</span>
-            </div>
-            <div class="home-model-finder-controls">
-              <div class="home-device-switch" role="group" aria-label="Device type" data-i18n-attr="aria-label:Device type">
-                <button type="button" class="home-device-option is-active" data-home-device="phone" aria-pressed="true">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10 5h4M11 18.5h2"/></svg><span data-i18n="Phone">ទូរស័ព្ទ</span>
-                </button>
-                <button type="button" class="home-device-option" data-home-device="tablet" aria-pressed="false">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.2"/><path d="M10.5 5h3M11 18.5h2"/></svg><span data-i18n="Tablet">ថេប្លេត</span>
-                </button>
-                <button type="button" class="home-device-option" data-home-device="computer" aria-pressed="false">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="13" rx="1.8"/><path d="M8 20.5h8M12 16.5v4"/></svg><span data-i18n="Computer">កុំព្យូទ័រ</span>
-                </button>
-              </div>
-              <form class="home-model-search" id="homeModelFinderForm" role="search">
-                <label class="sr-only" for="homeModelFinderInput" data-i18n="Search a device model...">ស្វែងរកម៉ូដែលឧបករណ៍...</label>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-                <input id="homeModelFinderInput" type="search" autocomplete="off" placeholder="ឧ. iPhone 16 Pro, iPad Air, MacBook..." data-i18n-attr="placeholder:Search a device model..." />
-                <button type="submit" class="home-model-submit"><span data-i18n="Find accessories">ស្វែងរកគ្រឿងបន្លាស់</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-              </form>
-            </div>
-          </section>
-          <div class="home-hero-carousel" id="homeTopCarousel">
+          <!-- Not shown in the signboard design; kept so saved Admin banners and their tools stay intact. -->
+          <div class="home-hero-carousel" id="homeTopCarousel" hidden>
             <div class="home-hero-slide is-active"><img src="/marketplace/banner-placeholder-1.svg" alt="Featured promotion placeholder" data-i18n-attr="alt:Featured promotion placeholder"><div class="home-hero-copy"><span>HOUTLY ACCESSORIES STORE</span><h1>Upgrade your everyday tech.</h1><p>Discover screen protection, computer skins and everyday accessories selected for your devices.</p></div></div>
             <div class="home-hero-slide"><img alt=""><div class="home-hero-copy"><span data-i18n="NEW ARRIVALS">NEW ARRIVALS</span><h2 data-i18n="Find your next favorite thing.">Find your next favorite thing.</h2><p data-i18n="Browse new products from local sellers.">Browse new products from local sellers.</p></div></div>
             <div class="home-hero-slide"><img alt=""><div class="home-hero-copy"><span data-i18n="HOUTLY PICKS">HOUTLY PICKS</span><h2 data-i18n="Accessories for your devices.">Accessories for your devices.</h2><p data-i18n="Screen protectors and computer skins for all types.">Screen protectors and computer skins for all types.</p></div></div>
@@ -492,7 +474,7 @@
             <div class="home-hl-block"><div class="home-hl-head"><h2><span data-icon="percent" data-icon-size="15"></span>បញ្ចុះតម្លៃ</h2></div><div class="home-hl-items" id="homeDeals"></div></div>
 
           </section>
-          <section class="home-categories-card" aria-labelledby="homeCategoriesTitle"><h2 id="homeCategoriesTitle">CATEGORIES</h2><div class="home-categories-grid" data-drag-scroll></div></section>
+          <section class="home-categories-card" aria-labelledby="homeCategoriesTitle" hidden><h2 id="homeCategoriesTitle">CATEGORIES</h2><div class="home-categories-grid" data-drag-scroll></div></section>
         </section>
 
       </section>
@@ -590,7 +572,7 @@
           <div class="category-active-filters" id="categoryActiveFilters" hidden></div>
           <!-- Listing Header -->
                     <!-- Skeleton & Product Grid -->
-          <h2 class="home-model-results-title" id="homeModelResultsTitle" hidden></h2>
+          <header class="hs-shelf"><h2>ទំនិញក្នុងហាង</h2><div class="hs-seg" id="hsShelfTabs" role="group" aria-label="ប្រភេទ"></div></header>
           <div id="skeletonGrid" class="sk-grid" role="status" aria-live="polite">
             <span class="sr-only" data-i18n="កំពុងផ្ទុកទំនិញ...">កំពុងផ្ទុកទំនិញ...</span>
             <div class="sk-card" aria-hidden="true"><span class="skeleton sk-img"></span><span class="sk-body"><span class="skeleton sk-line"></span><span class="skeleton sk-line is-short"></span><span class="skeleton sk-price"></span><span class="sk-shop"><span class="skeleton sk-avatar"></span><span class="skeleton sk-line is-shop"></span></span></span></div>
@@ -632,6 +614,7 @@
                         <section class="home-categories-card houtly-contact-card" aria-labelledby="houtlyContactTitle">
             <h2 id="houtlyContactTitle" data-i18n="Contact Houtly">ទំនាក់ទំនង Houtly</h2>
             <p class="houtly-contact-intro" data-i18n="Screen protectors and computer skins for all types.">មានបិតស្គ្រីន និង អ៊ុតស្កុតកុំព្យូទ័រគ្រប់ប្រភេទ</p>
+            <div class="hs-map" id="hsMap"></div>
             <div class="houtly-contact-grid">
               <div class="houtly-contact-item"><b data-i18n="Call us">ទូរស័ព្ទមកយើង</b><a href="tel:010333338">010 33 33 38</a><a href="tel:099333338">099 33 33 38</a></div>
               <div class="houtly-contact-item"><b data-i18n="Visit our shop">មកហាងយើង</b><p data-i18n="ផ្លូវកម្ពុជាក្រោម (St.128), ផ្ទះលេខ 431Eo, ខាងលិចស្តុប D.N. (ស្តុប iBC) ប្រហែល 250 ម៉ែត្រ ជាប់ BRED BANK, ភ្នំពេញ។">ផ្លូវកម្ពុជាក្រោម (St.128), ផ្ទះលេខ 431Eo, ខាងលិចស្តុប D.N. (ស្តុប iBC) ប្រហែល 250 ម៉ែត្រ ជាប់ BRED BANK, ភ្នំពេញ។</p><a href="https://goo.gl/maps/JA7Sb58dUmDYzYg6A" target="_blank" rel="noopener noreferrer" data-i18n="Open map">បើកផែនទី</a></div>
@@ -1339,13 +1322,13 @@
   <footer class="border-t">
     <div class="shell flex flex-col gap-3 py-7 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex items-center gap-2.5">
-        <span class="brand-gradient grid h-8 w-8 place-items-center rounded-xl text-[11px] font-bold text-white" id="footerLogoMark">7</span>
+        <img class="hs-footer-badge" src="/marketplace/icons/houtly-badge.svg" alt="" width="36" height="36">
         <div>
           <b class="block text-[12px]" id="footerSiteTitle">Houtly</b>
           <p class="text-[9.5px] text-slate-400" id="footerSiteSubtitle">ហាងលក់ Accessories</p>
         </div>
       </div>
-      <p class="text-[10px] text-slate-400">© <span id="year"></span> Houtly · ទីផ្សារទិញលក់អនឡាញទំនុកចិត្តខ្ពស់នៅកម្ពុជា</p>
+      <p class="text-[10px] text-slate-400">© <span id="year"></span> Houtly</p>
       <div class="flex gap-4 text-[11px] font-semibold text-slate-500">
         <button data-view="home">ទំព័រដើម</button>
         <button data-view="profile">គណនី</button>
@@ -1357,7 +1340,8 @@
 
   <nav class="mobile-market-nav" id="mobileMarketNav" aria-label="ម៉ឺនុយ">
     <button type="button" data-view="home" class="mobile-market-item active"><span data-nav-icon="store"></span><small>ទំព័រដើម</small></button>
-    <button hidden disabled type="button" data-action="open-chat" class="mobile-market-item"><span data-nav-icon="chat"></span><small>សារ</small></button>
+    <button type="button" data-home-category data-category="computer_accessories" class="mobile-market-item"><span data-nav-icon="grid"></span><small>ប្រភេទ</small></button>
+    <button type="button" data-support-chat class="mobile-market-item" aria-label="ឆាតជាមួយ Admin"><span data-nav-icon="chat"></span><small>ឆាត</small></button>
     <button type="button" data-action="cart" class="mobile-market-item"><span data-nav-icon="cart"></span><small>កន្ត្រក</small><b class="saved-count-badge" data-cart-count hidden></b></button>
     <button type="button" data-view="profile" class="mobile-market-item"><span data-nav-icon="user"></span><small>គណនី</small></button>
   </nav>
@@ -1507,11 +1491,11 @@
             <h3>ព័ត៌មានមូលដ្ឋាន</h3>
             <div class="product-form-grid">
               <label class="product-field-wide"><span class="label">ឈ្មោះទំនិញ *</span><input class="field" id="productTitle" maxlength="90" placeholder="ឧ. ខ្សែសាក USB-C 65W / កាបូបដាក់ Laptop" required /></label>
-              <label><span class="label">ប្រភេទ *</span><select class="field" id="productCategory" required><option value="">ជ្រើសរើសប្រភេទ</option></select></label>
-              <label><span class="label">ផ្នែករង / Subcategory</span><select class="field" id="productSubcategory"><option value="">ជ្រើសរើសផ្នែករង</option></select></label>
-              <label class="product-field-wide"><span class="label">ប្រភេទលម្អិត / Detailed Type</span><select class="field" id="productDetailType"><option value="">ជ្រើសរើសប្រភេទលម្អិត</option></select></label>
+              <label data-not-skin><span class="label">ប្រភេទ *</span><select class="field" id="productCategory" required><option value="">ជ្រើសរើសប្រភេទ</option></select></label>
+              <label data-not-skin><span class="label">ផ្នែករង / Subcategory</span><select class="field" id="productSubcategory"><option value="">ជ្រើសរើសផ្នែករង</option></select></label>
+              <label data-not-skin class="product-field-wide"><span class="label">ប្រភេទលម្អិត / Detailed Type</span><select class="field" id="productDetailType"><option value="">ជ្រើសរើសប្រភេទលម្អិត</option></select></label>
               <div class="product-field-wide listing-spec-fields" id="productSpecificationFields"></div>
-              <div class="product-field-wide cambodia-location-picker" data-location-picker="product">
+              <div data-not-skin class="product-field-wide cambodia-location-picker" data-location-picker="product">
                 <span class="label">ទីតាំងផលិតផល *</span>
                 <div class="grid gap-2 sm:grid-cols-2">
                   <select class="field" data-location-level="province" aria-label="ជ្រើសរើសរាជធានី ឬខេត្ត"><option value="">ជ្រើសរើសរាជធានី/ខេត្ត</option></select>
@@ -1527,8 +1511,8 @@
                 <label class="location-default-option"><input type="checkbox" data-location-default><span>កំណត់ទីតាំងនេះជាលំនាំដើម</span></label>
                 <small data-location-summary>ប្រភព៖ DataEF / MLMUPC · Cambodia Geographical List 2025 · មិនត្រូវការលេខផ្ទះ/ផ្លូវ</small>
               </div>
-              <label><span class="label">ស្ថានភាព</span><select class="field" id="productCondition"><option>ប្រើរួចស្អាត</option><option>ថ្មី ១០០%</option><option>ល្អដូចថ្មី</option></select></label>
-              <div class="product-field-wide product-tag-field">
+              <label data-not-skin><span class="label">ស្ថានភាព</span><select class="field" id="productCondition"><option>ប្រើរួចស្អាត</option><option>ថ្មី ១០០%</option><option>ល្អដូចថ្មី</option></select></label>
+              <div data-not-skin class="product-field-wide product-tag-field">
                 <div class="product-tag-head"><span class="label">ស្លាក (Tag) — ជួយអតិថិជនស្វែងរកឃើញ</span><small id="productTagCount">0/10</small></div>
                 <div class="product-tag-box"><div id="productTagChosen" class="tag-list" hidden></div><input id="productTagInput" class="product-tag-input" maxlength="30" autocomplete="off" placeholder="វាយស្លាក ហើយចុច Enter" aria-label="បន្ថែមស្លាក"></div>
                 <small class="product-tag-hint">ជ្រើសពីស្លាកដែលគេតែងស្វែងរក៖</small>
@@ -1590,9 +1574,10 @@
         <button class="close-btn" data-close="listingTypeModal" type="button" aria-label="បិទ"></button>
       </div>
       <div class="listing-type-grid">
-        <button type="button" class="listing-type-option" data-create-kind="product"><span data-icon="package"></span><b>ផលិតផល</b><small>ទំនិញថ្មី និងមួយទឹក</small></button>
-
+        <button type="button" class="listing-type-option" data-create-kind="product"><span data-icon="package"></span><b>ផលិតផល</b><small>បិតស្គ្រីន ស្រោមទូរស័ព្ទ ឆ្នាំងសាក និងគ្រឿងផ្សេងៗ</small></button>
+        <button type="button" class="listing-type-option" data-create-kind="skin"><span data-icon="laptop"></span><b>ស្កុត</b><small>អ៊ុតស្កុតកុំព្យូទ័រ ជាមួយរូបពិត</small></button>
       </div>
+      <button type="button" class="hs-post-telegram" id="postViaTelegram" hidden><span data-icon="send"></span><span><b>ផុសតាម Telegram Bot</b><small>ផ្ញើរូបទៅ Bot រួចឆ្លើយឈ្មោះ និងតម្លៃ</small></span></button>
     </section>
   </div>
 
@@ -1818,7 +1803,7 @@
       <div class="library-support-chat-body">
         <div id="libraryPaymentChatMessages" class="library-support-chat-messages" aria-live="polite"></div>
         <form id="libraryPaymentChatForm" class="library-support-chat-form">
-          <textarea id="libraryPaymentChatInput" rows="2" maxlength="4000" placeholder="សរសេរសារអំពីការទូទាត់ KHQR…"></textarea>
+          <textarea id="libraryPaymentChatInput" rows="2" maxlength="4000" placeholder="សរសេរសារ…"></textarea>
           <button type="submit" id="libraryPaymentChatSend">ផ្ញើសារ</button>
         </form>
       </div>
@@ -1922,6 +1907,7 @@
   <script src="/marketplace/i18n.js" defer></script>
   <script src="/marketplace/app.js" defer></script>
   <script src="/marketplace/library-payment.js" defer></script>
+  <script src="/marketplace/houtly-signboard.js" defer></script>
   <script src="/marketplace/pwa-install.js" defer></script>
   </body>
 </html>
