@@ -280,7 +280,7 @@ Marketplace is a static HTML/CSS/JavaScript application served from the Next.js 
 | mobile-responsive.css | Small-screen presentation layer |
 | houtly-signboard.js | Storefront home blocks, category menu, skin try-on and sketch map (Section 13.19) |
 | houtly-signboard.css | Signboard header, app frame, home, product page and chat look; loaded last |
-| icons/houtly-badge.svg, icons/houtly-sign.svg | HL badge and «ហ៊ួត លី / HOUT LY / 發利» lettering, redrawn from the owner's shop sign photo |
+| icons/houtly-badge.svg, icons/houtly-sign.svg, icons/houtly-sign-dark.svg (Dark theme, no white box) | HL badge and «ហ៊ួត លី / HOUT LY / 發利» lettering, redrawn from the owner's shop sign photo |
 | tailwind.css | Generated/compiled utility CSS asset; inspect build script before editing generated output |
 | pwa-install.js | PWA installation behavior |
 | manifest.webmanifest | Static Marketplace web app manifest |
