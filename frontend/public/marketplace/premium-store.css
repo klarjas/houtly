@@ -830,7 +830,7 @@ html[data-theme] #view-home .market-listing-header h2 {
   html[data-theme] #view-home .home-model-submit { width: 100%; }
 
   html[data-theme] body #view-home .home-top-sections.home-top-sections {
-    width: calc(100% - 24px);
+    width: calc(100% - 26px);
     gap: 12px;
     padding: 12px 0 16px;
   }
@@ -987,7 +987,7 @@ html[data-theme] #view-home .market-listing-header h2 {
 
 /* Homepage refresh: keep the first screen purposeful and remove empty panels. */
 html[data-theme] body #view-home .home-top-sections.home-top-sections {
-  width: min(1320px, calc(100% - 48px));
+  width: min(1440px, calc(100% - 32px));
   gap: 14px;
   padding-block: 18px 12px;
 }
@@ -1040,11 +1040,11 @@ html[data-theme] #view-home .home-hero-copy h2 { font-size: clamp(27px, 3vw, 40p
 html[data-theme] #view-home .home-categories-card { margin: 0; }
 html[data-theme] #view-home .home-categories-card h2 { padding: 14px 16px 11px; }
 html[data-theme] body #view-home .home-layout-shell {
-  width: min(1320px, calc(100% - 48px));
+  width: min(1440px, calc(100% - 32px));
   margin-inline: auto;
 }
 html[data-theme] #view-home .houtly-contact-card {
-  width: min(1320px, calc(100% - 48px));
+  width: min(1440px, calc(100% - 32px));
   margin: 22px auto 28px;
   box-shadow: none;
 }
@@ -1060,7 +1060,7 @@ html[data-theme] #view-home #productGrid:not(.hidden) { align-items: start; }
 @media (max-width: 700px) {
   html[data-theme] body #view-home .home-top-sections.home-top-sections,
   html[data-theme] body #view-home .home-layout-shell,
-  html[data-theme] #view-home .houtly-contact-card { width: calc(100% - 24px); }
+  html[data-theme] #view-home .houtly-contact-card { width: calc(100% - 26px); }
   html[data-theme] body #view-home .home-top-sections.home-top-sections { gap: 12px; padding-block: 12px 8px; }
   html[data-theme] #view-home .home-model-finder { grid-template-columns: minmax(0, 1fr); gap: 13px; padding: 17px; }
   html[data-theme] #view-home .home-model-finder-copy { grid-column: auto; }
@@ -1076,22 +1076,47 @@ html[data-theme] #view-home #productGrid:not(.hidden) { align-items: start; }
   html[data-theme] #view-home .houtly-contact-card { margin-block: 18px 24px; }
 }
 
-/* Align the header, hero and homepage product container to one shared width. */
-html[data-theme] body > header.hd .shell {
-  width: min(1320px, calc(100% - 48px));
-  max-width: 1320px;
+/* Shared homepage content frame — follows the original Phsar storefront grid.
+   Header, hero/categories, product listing and contact section share one centered
+   1440px frame; the outer product shell contributes no extra horizontal gutters. */
+html[data-theme] body > header.hd .shell,
+html[data-theme] body #view-home .home-top-sections.home-top-sections,
+html[data-theme] body #view-home .home-layout-shell,
+html[data-theme] #view-home .houtly-contact-card {
+  width: min(1440px, calc(100% - 32px));
+  max-width: 1440px;
   margin-inline: auto;
-  padding-inline: 0;
   box-sizing: border-box;
+}
+
+html[data-theme] body > header.hd .shell {
+  padding-inline: 0;
+}
+
+html[data-theme] body #view-home .home-top-sections.home-top-sections {
+  padding-inline: 0;
+}
+
+html[data-theme] body #view-home .home-layout-shell {
+  padding-inline: 0;
+}
+
+html[data-theme] #view-home .home-main-content {
+  width: 100%;
+  min-width: 0;
+  margin-inline: 0;
 }
 
 @media (max-width: 700px) {
   html[data-theme] body > header.hd .shell,
-  html[data-theme] body #view-home .home-layout-shell {
-    width: calc(100% - 24px);
+  html[data-theme] body #view-home .home-top-sections.home-top-sections,
+  html[data-theme] body #view-home .home-layout-shell,
+  html[data-theme] #view-home .houtly-contact-card {
+    width: calc(100% - 26px);
     max-width: none;
-    margin-inline: auto;
+  }
+
+  html[data-theme] body #view-home .home-layout-shell {
     padding-inline: 0;
-    box-sizing: border-box;
   }
 }
