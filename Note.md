@@ -310,6 +310,7 @@ Search exact function names in frontend/public/marketplace/app.js.
 | Feature | Main symbols |
 |---|---|
 | API/session | api, apiRequest, apiUploadWithProgress, apiUploadRequest, loadIdentity, refreshSession, requireLogin |
+| Sign-in return (Google, e-mail and Telegram links) | isAuthReturnHash, appRouteFromLocation, boot, refreshSession. `#access_token=…` / `#error=…` is not a route: never rewrite the address before the Supabase client has read it |
 | Navigation/scroll | showView, overlayBackGuard, syncBodyScrollLock |
 | Branding/startup | applySiteBranding, applyFavicon, renderAppSplashScreen, syncHeader, applyMaintenanceUI |
 | Products/cards | productCard, renderProducts, loadProducts, productImage, productDetailContentParts, renderProductDescriptionHtml |

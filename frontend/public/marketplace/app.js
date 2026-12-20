@@ -151,6 +151,7 @@ function composeProductDescription(short, full) {
   return head ? head + PRODUCT_DESC_SEPARATOR + body : body;
 }
 const MARKETPLACE_UI_MESSAGES = Object.freeze({
+  "ចូលគណនីមិនបានសម្រេចទេ។ សូមសាកល្បងម្ដងទៀត។": { km: "ចូលគណនីមិនបានសម្រេចទេ។ សូមសាកល្បងម្ដងទៀត។", 'zh-CN': "登录未完成，请重试。", en: "Sign-in was not completed. Please try again." },
   // Signboard storefront (houtly-signboard.js)
   "សូមភ្ជាប់ Telegram ជាមួយគណនីនេះជាមុនសិន។": { km: "សូមភ្ជាប់ Telegram ជាមួយគណនីនេះជាមុនសិន។", 'zh-CN': "请先将 Telegram 绑定到此账户。", en: "Link Telegram to this account first." },
   "ស្កុត": { km: "ស្កុត", 'zh-CN': "贴皮", en: "Skin" },
@@ -3682,9 +3683,14 @@ function restoreCategoryLayoutToHome() {
 
 const ROUTE_STATE_SNAPSHOT_KEY = 'houtly.routeStateSnapshot';
 
+// Supabase returns from Google (and from e-mailed or Telegram sign-in links) with the session or an error
+// after «#». That is not a page route: it must stay in the address until the Supabase client has read it.
+function isAuthReturnHash(hash = window.location.hash) {
+  return /^#(?:.*&)?(?:access_token|refresh_token|error|error_code|error_description)=/.test(String(hash || ''));
+}
 function appRouteFromLocation() {
   const pathname = String(window.location.pathname || '/').replace(/\/+$/, '') || '/';
-  const hashRoute = String(window.location.hash || '').replace(/^#/, '');
+  const hashRoute = isAuthReturnHash() ? '' : String(window.location.hash || '').replace(/^#/, '');
   const legacyPath = pathname === '/marketplace/index.html' || pathname === '/marketplace';
   if ((pathname === '/' || legacyPath) && hashRoute) return hashRoute;
   const parts = pathname.split('/').filter(Boolean);
@@ -19146,7 +19152,8 @@ async function boot() {
   const bootRoute = appRouteFromLocation();
   const bootRouteParts = bootRoute.split('/').filter(Boolean);
   const initialRouteSnapshot = readRouteStateSnapshot(bootRoute);
-  if (window.location.hash && (window.location.pathname === '/' || window.location.pathname === '/marketplace' || window.location.pathname === '/marketplace/index.html')) syncAppRoute(bootRoute,{replace:true});
+  const authReturn = isAuthReturnHash();
+  if (window.location.hash && !authReturn && (window.location.pathname === '/' || window.location.pathname === '/marketplace' || window.location.pathname === '/marketplace/index.html')) syncAppRoute(bootRoute,{replace:true});
   let initialCategory = '';
   let initialCategorySubroute = 'all';
   try {
@@ -19269,6 +19276,17 @@ async function boot() {
     }
 
     await refreshSession();
+    if (authReturn) {
+      // The client has read the address by now: take the sign-in data out of it.
+      const params = new URLSearchParams(window.location.search);
+      ['error', 'error_code', 'error_description'].forEach(key => params.delete(key));
+      const query = params.toString();
+      try { history.replaceState({ ...(history.state || {}) }, '', window.location.pathname + (query ? '?' + query : '')); } catch {}
+      if (!state.session) {
+        try { sessionStorage.removeItem('houtly.googleOAuthPending'); } catch {}
+        toast('ចូលគណនីមិនបានសម្រេចទេ។ សូមសាកល្បងម្ដងទៀត។', 'error');
+      }
+    }
     await bookProgressLoad();
     state.routeAccessReady = true;
 
