@@ -433,6 +433,54 @@
 
       <section class="home-top-sections shell" aria-label="Houtly accessories store">
         <section class="home-hero-grid" aria-label="Featured banners" data-i18n-attr="aria-label:Featured banners">
+          <section class="home-model-finder" aria-labelledby="homeModelFinderTitle" data-selected-device="phone">
+            <div class="home-model-finder-copy">
+              <span class="home-model-eyebrow" data-i18n="DEVICE ACCESSORIES">DEVICE ACCESSORIES</span>
+              <h2 id="homeModelFinderTitle" data-i18n="Find accessories for your device">ស្វែងរកគ្រឿងបន្លាស់សម្រាប់ឧបករណ៍របស់អ្នក</h2>
+              <p data-i18n="Choose a device type and enter its model.">ជ្រើសរើសប្រភេទឧបករណ៍ រួចវាយឈ្មោះម៉ូដែល។</p>
+            </div>
+            <div class="home-model-finder-visual" aria-hidden="true">
+              <svg viewBox="0 0 240 170" role="presentation">
+                <path class="device-corner" d="M18 34V18h16M206 18h16v16M18 136v16h16M206 152h16v-16"/>
+                <g data-device-illustration="phone" class="is-active">
+                  <rect x="91" y="18" width="58" height="112" rx="10"/>
+                  <path d="M111 27h18M113 119h14"/>
+                  <rect x="97" y="38" width="46" height="67" rx="3" class="device-screen"/>
+                </g>
+                <g data-device-illustration="tablet">
+                  <rect x="67" y="18" width="106" height="112" rx="10"/>
+                  <circle cx="120" cy="121" r="2"/>
+                  <rect x="74" y="28" width="92" height="84" rx="3" class="device-screen"/>
+                </g>
+                <g data-device-illustration="computer">
+                  <rect x="48" y="24" width="144" height="91" rx="7"/>
+                  <path d="M58 34h124v70H58z" class="device-screen"/>
+                  <path d="m105 115-5 18h40l-5-18M87 134h66"/>
+                </g>
+                <path class="device-scan" d="M55 78h130"/>
+              </svg>
+              <span data-i18n="DEVICE MATCH">DEVICE MATCH</span>
+            </div>
+            <div class="home-model-finder-controls">
+              <div class="home-device-switch" role="group" aria-label="Device type" data-i18n-attr="aria-label:Device type">
+                <button type="button" class="home-device-option is-active" data-home-device="phone" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10 5h4M11 18.5h2"/></svg><span data-i18n="Phone">ទូរស័ព្ទ</span>
+                </button>
+                <button type="button" class="home-device-option" data-home-device="tablet" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.2"/><path d="M10.5 5h3M11 18.5h2"/></svg><span data-i18n="Tablet">ថេប្លេត</span>
+                </button>
+                <button type="button" class="home-device-option" data-home-device="computer" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="13" rx="1.8"/><path d="M8 20.5h8M12 16.5v4"/></svg><span data-i18n="Computer">កុំព្យូទ័រ</span>
+                </button>
+              </div>
+              <form class="home-model-search" id="homeModelFinderForm" role="search">
+                <label class="sr-only" for="homeModelFinderInput" data-i18n="Search a device model...">ស្វែងរកម៉ូដែលឧបករណ៍...</label>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+                <input id="homeModelFinderInput" type="search" autocomplete="off" placeholder="ឧ. iPhone 16 Pro, iPad Air, MacBook..." data-i18n-attr="placeholder:Search a device model..." />
+                <button type="submit" class="home-model-submit"><span data-i18n="Find accessories">ស្វែងរកគ្រឿងបន្លាស់</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </form>
+            </div>
+          </section>
           <div class="home-hero-carousel" id="homeTopCarousel">
             <div class="home-hero-slide is-active"><img src="/marketplace/banner-placeholder-1.svg" alt="Featured promotion placeholder" data-i18n-attr="alt:Featured promotion placeholder"><div class="home-hero-copy"><span>HOUTLY ACCESSORIES STORE</span><h1>Upgrade your everyday tech.</h1><p>Discover screen protection, computer skins and everyday accessories selected for your devices.</p></div></div>
             <div class="home-hero-slide"><img alt=""><div class="home-hero-copy"><span data-i18n="NEW ARRIVALS">NEW ARRIVALS</span><h2 data-i18n="Find your next favorite thing.">Find your next favorite thing.</h2><p data-i18n="Browse new products from local sellers.">Browse new products from local sellers.</p></div></div>
@@ -452,7 +500,7 @@
             <div class="houtly-contact-grid">
               <div class="houtly-contact-item"><b data-i18n="Call us">ទូរស័ព្ទមកយើង</b><a href="tel:010333338">010 33 33 38</a><a href="tel:099333338">099 33 33 38</a></div>
               <div class="houtly-contact-item"><b data-i18n="Visit our shop">មកហាងយើង</b><p data-i18n="ផ្លូវកម្ពុជាក្រោម (St.128), ផ្ទះលេខ 431Eo, ខាងលិចស្តុប D.N. (ស្តុប iBC) ប្រហែល 250 ម៉ែត្រ ជាប់ BRED BANK, ភ្នំពេញ។">ផ្លូវកម្ពុជាក្រោម (St.128), ផ្ទះលេខ 431Eo, ខាងលិចស្តុប D.N. (ស្តុប iBC) ប្រហែល 250 ម៉ែត្រ ជាប់ BRED BANK, ភ្នំពេញ។</p><a href="https://goo.gl/maps/JA7Sb58dUmDYzYg6A" target="_blank" rel="noopener noreferrer" data-i18n="Open map">បើកផែនទី</a></div>
-              <div class="houtly-contact-item"><b data-i18n="Facebook page">ទំព័រ Facebook</b><a href="https://web.facebook.com/houtlyshop" target="_blank" rel="noopener noreferrer">Houtly</a></div>
+              <div class="houtly-contact-item"><b data-i18n="Facebook page">ទំព័រ Facebook</b><a class="houtly-facebook-link" href="https://web.facebook.com/houtlyshop" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.2h2.42l.36-2.82H13.5V9.18c0-.82.23-1.38 1.4-1.38h1.5V5.28c-.26-.04-1.16-.11-2.2-.11-2.18 0-3.67 1.33-3.67 3.77v2.04H8.07v2.82h2.46V21h2.97Z"/></svg><span>Houtly</span></a></div>
             </div>
           </section>
       </section>
@@ -550,6 +598,7 @@
           <div class="category-active-filters" id="categoryActiveFilters" hidden></div>
           <!-- Listing Header -->
                     <!-- Skeleton & Product Grid -->
+          <h2 class="home-model-results-title" id="homeModelResultsTitle" hidden></h2>
           <div id="skeletonGrid" class="sk-grid" role="status" aria-live="polite">
             <span class="sr-only" data-i18n="កំពុងផ្ទុកទំនិញ...">កំពុងផ្ទុកទំនិញ...</span>
             <div class="sk-card" aria-hidden="true"><span class="skeleton sk-img"></span><span class="sk-body"><span class="skeleton sk-line"></span><span class="skeleton sk-line is-short"></span><span class="skeleton sk-price"></span><span class="sk-shop"><span class="skeleton sk-avatar"></span><span class="skeleton sk-line is-shop"></span></span></span></div>
