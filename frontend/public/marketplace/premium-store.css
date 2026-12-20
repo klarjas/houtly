@@ -1098,10 +1098,12 @@ html[data-theme] body #view-home .home-top-sections.home-top-sections {
 }
 
 html[data-theme] body #view-home .home-layout-shell {
+  display: block;
   padding-inline: 0;
 }
 
 html[data-theme] #view-home .home-main-content {
+  display: block;
   width: 100%;
   min-width: 0;
   margin-inline: 0;
