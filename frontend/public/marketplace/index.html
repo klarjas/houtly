@@ -651,80 +651,67 @@
     <!-- 4. PROFILE VIEW -->
     <section class="view" id="view-profile">
       <div class="shell account-shell py-6 sm:py-8">
-        <!-- Account home (app style): coloured header, shortcuts, my orders, my services, «សម្រាប់អ្នក». Sections open in .acc-panel. -->
-        <div class="acc2">
-          <section class="acc2-band">
-            <div class="acc2-band-top">
-              <button type="button" class="acc2-glass" id="accBellBtn" aria-label="ការជូនដំណឹង" title="ការជូនដំណឹង"><span data-icon="bell" data-icon-size="21"></span><i class="acc2-glass-dot" aria-hidden="true"></i></button>
-              <button type="button" class="acc2-glass" data-open-rules aria-label="ច្បាប់ការប្រើប្រាស់" title="ច្បាប់ការប្រើប្រាស់"><span data-icon="help" data-icon-size="21"></span></button>
-              <button type="button" class="acc2-glass" data-open-profile-modal="telegramSecurityModal" aria-label="សុវត្ថិភាព" title="សុវត្ថិភាព"><span data-icon="settings" data-icon-size="21"></span></button>
-            </div>
-            <div class="acc2-who">
+        <!-- Account (Note.md 13.21): profile and menu on the left, the open section on the right; phones stack them. -->
+        <div class="hs-acc">
+          <aside class="hs-acc-side">
+            <section class="hs-acc-who">
               <div class="acc-avatar-wrap">
                 <div aria-label="រូបប្រវត្តិរូប" class="account-avatar acc-avatar" id="profileAvatar" role="img"></div>
                 <label class="acc-avatar-cam" id="avatarCam" aria-label="ប្ដូររូបប្រវត្តិរូប">
                   <input accept="image/jpeg,image/png,image/webp" class="hidden" id="avatarUpload" type="file" />
                 </label>
               </div>
-              <div class="acc2-who-text">
+              <div class="hs-acc-name">
                 <h2 id="profileHeadingName">គណនីអ្នកប្រើប្រាស់</h2>
                 <p id="profileHeadingMeta">សមាជិក Houtly</p>
                 <div class="acc-badges" id="profileSellerBadge"></div>
-                <button type="button" class="acc2-edit" id="profileEditBtn" data-open-profile-modal="profileInfoModal"><span data-icon="pencil" data-icon-size="14"></span><span id="profileEditLabel">កែប្រវត្តិរូប</span></button>
               </div>
-            </div>
-          </section>
-
-          <section class="acc2-sheet">
-            <div class="acc2-shortcuts">
-              <button type="button" class="acc2-sc" data-profile-tab="saved"><span data-icon="heart" data-icon-size="26"></span><span>រក្សាទុក</span></button>
-              <button type="button" class="acc2-sc" data-profile-tab="follows"><span data-icon="store" data-icon-size="26"></span><span>ហាងតាមដាន</span></button>
-              <button type="button" class="acc2-sc" data-open-viewed><span data-icon="clock" data-icon-size="26"></span><span>បានមើល</span></button>
-              <button type="button" class="acc2-sc" data-profile-tab="addresses"><span data-icon="pin" data-icon-size="26"></span><span>អាសយដ្ឋាន</span></button>
-              <button hidden disabled type="button" class="acc2-sc" data-action="open-chat"><span data-icon="chat" data-icon-size="26"></span><span>សារ</span><b class="acc2-badge" id="accChatBadge" hidden></b></button>
-            </div>
-            <button type="button" class="acc2-strip" id="profileApplyTop" hidden><span data-icon="store" data-icon-size="20"></span><span class="acc2-strip-text" id="profileApplyLabel">បើកហាងលក់នៅ Houtly</span><span data-icon="chevronRight" data-icon-size="16"></span></button>
-          </section>
-
-          <div class="acc2-cols">
-            <section class="acc2-card">
-              <div class="acc2-card-head"><h3>ការបញ្ជាទិញរបស់ខ្ញុំ</h3><button type="button" class="acc2-more" data-order-filter="all">មើលទាំងអស់<span data-icon="chevronRight" data-icon-size="15"></span></button></div>
-              <div class="acc2-orders">
-                <button type="button" class="acc2-sc" data-order-filter="pending"><span data-icon="clipboard" data-icon-size="26"></span><span>រង់ចាំ</span><b class="acc2-badge" data-order-count="pending" hidden></b></button>
-                <button type="button" class="acc2-sc" data-order-filter="preparing"><span data-icon="package" data-icon-size="26"></span><span>កំពុងរៀបចំ</span><b class="acc2-badge" data-order-count="preparing" hidden></b></button>
-                <button type="button" class="acc2-sc" data-order-filter="shipped"><span data-icon="truck" data-icon-size="26"></span><span>កំពុងដឹក</span><b class="acc2-badge" data-order-count="shipped" hidden></b></button>
-                <button type="button" class="acc2-sc" data-profile-tab="reviews"><span data-icon="star" data-icon-size="26"></span><span>ត្រូវវាយតម្លៃ</span><b class="acc2-badge" id="accReviewBadge" hidden></b></button>
-                <button type="button" class="acc2-sc" data-order-filter="cancelled"><span data-icon="xcircle" data-icon-size="26"></span><span>បានលុបចោល</span><b class="acc2-badge" data-order-count="cancelled" hidden></b></button>
-              </div>
-              <div id="accOrderTrack"></div>
+              <button type="button" class="hs-acc-edit" id="profileEditBtn" data-open-profile-modal="profileInfoModal"><span data-icon="pencil" data-icon-size="16"></span><span id="profileEditLabel">កែប្រវត្តិរូប</span></button>
             </section>
-            <section class="acc2-card">
-              <div class="acc2-card-head"><h3>សេវាកម្មរបស់ខ្ញុំ</h3></div>
-              <div class="acc-tg" id="accOrderBot" hidden></div>
-              <div class="acc2-services">
-                <button hidden type="button" class="acc2-sc" data-profile-tab="my-posts" data-no-shop><span data-icon="layers" data-icon-size="24"></span><span>ប្រកាសរបស់ខ្ញុំ</span></button>
-                <button hidden type="button" class="acc2-sc" data-profile-tab="seller" data-no-shop><span data-icon="store" data-icon-size="24"></span><span>ហាងរបស់ខ្ញុំ</span></button>
-                <button type="button" class="acc2-sc" data-action="seller-dashboard" data-shop-only hidden><span data-icon="store" data-icon-size="24"></span><span>គ្រប់គ្រងហាង</span></button>
-                <button type="button" class="acc2-sc" data-team-stock hidden><span data-icon="archive" data-icon-size="24"></span><span>គ្រប់គ្រងស្តុក</span></button>
-                <button type="button" class="acc2-sc" data-open-profile-modal="telegramSecurityModal"><span data-icon="shield" data-icon-size="24"></span><span>សុវត្ថិភាព</span></button>
-                <button type="button" class="acc2-sc acc2-logout" data-action="logout"><span data-icon="logout" data-icon-size="24"></span><span>ចាកចេញ</span></button>
+            <nav class="hs-acc-nav" aria-label="ម៉ឺនុយគណនី">
+              <button type="button" class="hs-acc-first" data-profile-tab="overview"><span data-icon="home" data-icon-size="21"></span><span>ទិដ្ឋភាពទូទៅ</span></button>
+              <button type="button" data-profile-tab="history"><span data-icon="package" data-icon-size="21"></span><span>ការបញ្ជាទិញ</span><b class="hs-acc-n" id="accOrdersBadge" hidden></b></button>
+              <button type="button" data-profile-tab="saved"><span data-icon="heart" data-icon-size="21"></span><span>រក្សាទុក</span><b class="hs-acc-n" id="accSavedBadge" hidden></b></button>
+              <button type="button" data-open-viewed><span data-icon="clock" data-icon-size="21"></span><span>បានមើល</span></button>
+              <button type="button" data-profile-tab="addresses"><span data-icon="pin" data-icon-size="21"></span><span>អាសយដ្ឋាន</span></button>
+              <button type="button" data-profile-tab="reviews"><span data-icon="star" data-icon-size="21"></span><span>ត្រូវវាយតម្លៃ</span><b class="hs-acc-n" id="accReviewBadge" hidden></b></button>
+              <button type="button" class="hs-acc-phone" id="accBellBtn"><span data-icon="bell" data-icon-size="21"></span><span>ការជូនដំណឹង</span><i class="hs-acc-dot" aria-hidden="true"></i></button>
+              <hr>
+              <button type="button" data-open-profile-modal="telegramSecurityModal"><span data-icon="shield" data-icon-size="21"></span><span>សុវត្ថិភាព</span></button>
+              <button type="button" data-support-chat><span data-icon="chat" data-icon-size="21"></span><span>ឆាតជាមួយ Admin</span></button>
+              <button type="button" class="hs-acc-pc" data-open-rules><span data-icon="help" data-icon-size="21"></span><span>ច្បាប់ការប្រើប្រាស់</span></button>
+              <button type="button" class="hs-acc-out" data-action="logout"><span data-icon="logout" data-icon-size="21"></span><span>ចាកចេញ</span></button>
+            </nav>
+          </aside>
+          <div class="hs-acc-main">
+            <section class="hs-acc-home hs-acc-admin hs-admin-only" aria-labelledby="accAdminTitle">
+              <h3 id="accAdminTitle">គ្រប់គ្រងហាង</h3>
+              <div class="hs-acc-tools">
+                <button type="button" data-acc-post="skin"><span data-icon="laptop" data-icon-size="25"></span><span>ផុសស្កុត</span></button>
+                <button type="button" data-acc-post="product"><span data-icon="package" data-icon-size="25"></span><span>ផុសផលិតផល</span></button>
+                <button type="button" data-team-stock hidden><span data-icon="archive" data-icon-size="25"></span><span>គ្រប់គ្រងស្តុក</span></button>
+                <button type="button" data-acc-admin><span data-icon="settings" data-icon-size="25"></span><span>ផ្ទាំងអ្នកគ្រប់គ្រង</span></button>
               </div>
+            </section>
+            <section class="hs-acc-home" id="accLive" aria-live="polite"><div class="skeleton hs-acc-live-sk" aria-hidden="true"></div></section>
+            <section class="hs-acc-home" id="accRecent" hidden></section>
+            <div class="hs-acc-home hs-acc-two">
+              <section class="hs-acc-tgbox"><h3>Telegram</h3><div class="acc-tg" id="accOrderBot" hidden></div></section>
+              <section><h3>ដឹកទៅ</h3><div id="accAddress"><div class="skeleton hs-acc-row-sk" aria-hidden="true"></div></div></section>
+            </div>
+            <section class="hs-acc-home hs-acc-feed-wrap" aria-labelledby="accFeedTitle">
+              <h3 id="accFeedTitle">សម្រាប់អ្នក</h3>
+              <div class="hs-acc-feed" id="accFeed"></div>
+            </section>
+            <section class="acc-panel">
+              <div class="acc-panel-head">
+                <button type="button" class="acc-back" data-profile-tab="overview" aria-label="ត្រឡប់ក្រោយ"><span data-icon="arrow" data-icon-size="18"></span></button>
+                <h3 id="accountSectionTitle">ទិដ្ឋភាពទូទៅ</h3>
+                <span class="acc-panel-count" id="profileActivityCount"></span>
+              </div>
+              <div class="acc-panel-body" id="profileTabContent"></div>
             </section>
           </div>
-
-          <section class="acc-card acc-panel">
-            <div class="acc-panel-head">
-              <button type="button" class="acc-back" data-profile-tab="overview" aria-label="ត្រឡប់ក្រោយ"><span data-icon="arrow" data-icon-size="16"></span></button>
-              <h3 id="accountSectionTitle">ទិដ្ឋភាពទូទៅ</h3>
-              <span class="acc-panel-count" id="profileActivityCount"></span>
-            </div>
-            <div class="acc-panel-body" id="profileTabContent"></div>
-          </section>
-
-          <section class="acc2-feed-wrap" aria-labelledby="accFeedTitle">
-            <h3 class="acc2-feed-head" id="accFeedTitle">សម្រាប់អ្នក</h3>
-            <div class="acc2-feed" id="accFeed"></div>
-          </section>
         </div>
 
           <dialog id="profileInfoModal" class="m-auto max-h-[88vh] w-[min(560px,calc(100vw-24px))] max-w-none overflow-y-auto rounded-3xl border-0 bg-white p-0 shadow-2xl backdrop:bg-slate-950/60">
