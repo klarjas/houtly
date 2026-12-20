@@ -204,7 +204,7 @@
     "Computer": "កុំព្យូទ័រ",
     "Search a device model...": "ស្វែងរកម៉ូដែលឧបករណ៍...",
     "Find accessories": "ស្វែងរកគ្រឿងបន្លាស់",
-    "សម្រាប់ {model}": "គ្រឿងបន្លាស់សម្រាប់ {model}"
+    "សម្រាប់ {model}": "គ្រឿងបន្លាស់សម្រាប់ {model}",
     "Featured banners": "បដាពិសេស",
     "Featured promotion placeholder": "រូបភាពជំនួសសម្រាប់ប្រូម៉ូសិន",
     "New arrivals placeholder": "រូបភាពជំនួសសម្រាប់ទំនិញថ្មី",
@@ -315,7 +315,7 @@
     "Computer": "电脑",
     "Search a device model...": "搜索设备型号...",
     "Find accessories": "查找配件",
-    "សម្រាប់ {model}": "{model} 适用配件"
+    "សម្រាប់ {model}": "{model} 适用配件",
     "Featured banners": "精选横幅",
     "Featured promotion placeholder": "促销占位图",
     "New arrivals placeholder": "新品占位图",
@@ -426,7 +426,7 @@
     "Computer": "Computer",
     "Search a device model...": "Search a device model...",
     "Find accessories": "Find accessories",
-    "សម្រាប់ {model}": "Accessories for {model}"
+    "សម្រាប់ {model}": "Accessories for {model}",
     "Featured banners": "Featured banners",
     "Featured promotion placeholder": "Featured promotion placeholder",
     "New arrivals placeholder": "New arrivals placeholder",
