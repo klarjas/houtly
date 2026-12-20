@@ -14399,9 +14399,34 @@ function bindEvents() {
       productImage: videoButton.dataset.videoProductImage || ''
     });
   });
+  document.querySelectorAll('[data-home-device]').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('[data-home-device]').forEach((option) => {
+        const active = option === button;
+        option.classList.toggle('is-active', active);
+        option.setAttribute('aria-pressed', String(active));
+      });
+      $('view-home')?.querySelector('.home-model-finder')?.setAttribute('data-selected-device', button.dataset.homeDevice || 'phone');
+    });
+  });
+  $('homeModelFinderForm')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const query = $('homeModelFinderInput')?.value.trim() || '';
+    if (!query) { $('homeModelFinderInput')?.focus(); return; }
+    state.searchTerm = query;
+    $('searchInput').value = query;
+    const heading = $('homeModelResultsTitle');
+    if (heading) {
+      heading.textContent = window.SiteI18n?.t('សម្រាប់ {model}', { model: query }) || ('សម្រាប់ ' + query);
+      heading.hidden = false;
+    }
+    void loadProducts();
+    $('home-layout-shell')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   $('searchForm').addEventListener('submit', (e) => {
     e.preventDefault();
     state.searchTerm = $('searchInput').value.trim();
+    $('homeModelResultsTitle')?.setAttribute('hidden', '');
     state.activeCategory = $('searchCategory').value;
     if (state.activeCategory !== 'all') state.activeListingType = 'product';
     updateMarketplaceCategoryHeading();
@@ -14500,6 +14525,8 @@ function bindEvents() {
   });
   $('clearFilters').addEventListener('click', () => {
     state.searchTerm = '';
+    $('homeModelFinderInput') && ($('homeModelFinderInput').value = '');
+    $('homeModelResultsTitle')?.setAttribute('hidden', '');
     state.activeCondition = 'all';
     state.categoryStatus = 'all';
     state.activePriceType = 'all';
