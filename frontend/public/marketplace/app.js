@@ -3569,7 +3569,9 @@ async function refreshSession() {
     }
   }
 
-  const revision = ++state.authRevision;
+  // Keep the current revision so an auth event's deferred identity/progress work
+  // is not invalidated by this follow-up session refresh.
+  const revision = state.authRevision;
   const sessionSnapshot = state.session;
 
   if (sessionSnapshot) {
