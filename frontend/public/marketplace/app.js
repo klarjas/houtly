@@ -3547,6 +3547,9 @@ async function refreshSession() {
     return false;
   }
 
+  // Do not let a slower getSession() result overwrite a newer auth event
+  // (notably the OAuth callback's SIGNED_IN session).
+  const authRevisionBeforeRestore = state.authRevision;
   try {
     const { data, error } = await withTimeout(
       state.supabase.auth.getSession(),
@@ -3554,13 +3557,21 @@ async function refreshSession() {
       'Session restoration timed out after 8 seconds'
     );
     if (error) throw error;
-    state.session = data.session || null;
+    if (authRevisionBeforeRestore === state.authRevision) {
+      state.session = data.session || null;
+    }
   } catch (error) {
-    console.warn('Could not restore Supabase session:', error.message);
-    state.session = null; state.chatInboxLoaded = false;
+    if (authRevisionBeforeRestore === state.authRevision) {
+      console.warn('Could not restore Supabase session:', error.message);
+      state.session = null; state.chatInboxLoaded = false;
+    } else {
+      console.warn('Supabase auth changed while session restoration was pending; keeping the latest auth state.');
+    }
   }
 
-  const revision = ++state.authRevision;
+  // Keep the current revision so an auth event's deferred identity/progress work
+  // is not invalidated by this follow-up session refresh.
+  const revision = state.authRevision;
   const sessionSnapshot = state.session;
 
   if (sessionSnapshot) {
