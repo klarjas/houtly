@@ -14888,7 +14888,7 @@ function bindEvents() {
     button.disabled = true;
     try {
       sessionStorage.setItem('houtly.googleOAuthPending', '1');
-      const redirectTo = window.location.origin + window.location.pathname + window.location.search;
+      const redirectTo = new URL('/', window.location.origin).toString();
       const { error } = await state.supabase.auth.signInWithOAuth({
         provider: 'google',
         options: { redirectTo }
