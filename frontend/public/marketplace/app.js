@@ -88,6 +88,7 @@ const ICON_PATHS = {
   chevronLeft: '<path d="m15 18-6-6 6-6"/>',
   chevronRight: '<path d="m9 18 6-6-6-6"/>',
   chevronDown: '<path d="m6 9 6 6 6-6"/>',
+  chevronUp: '<path d="m18 15-6-6-6 6"/>',
   wrench: '<path d="m14.7 6.3 3 3M4 20l6.5-6.5m-1.2-1.2 4.8-4.8a4 4 0 0 0 5.3-5.3l-2.2 2.2-2.8-.7-.7-2.8L16 0.7a4 4 0 0 0-5.3 5.3L5.9 10.8a2.8 2.8 0 0 0 0 4L9.2 18a2.8 2.8 0 0 0 4 0l1.1-1.1"/>',
   flag: '<path d="M4 21V5"/><path d="M4 5c5-4 8 4 16 0v10c-8 4-11-4-16 0"/>',
   info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
@@ -182,6 +183,26 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "មិនអាចធ្វើបានទេ។": { km: "មិនអាចធ្វើបានទេ។", 'zh-CN': "无法完成。", en: "Could not do that." },
   "ទំនិញដែលធ្លាប់មានការបញ្ជាទិញ នឹងត្រូវដកចេញពីហាង ជំនួសការលុប។": { km: "ទំនិញដែលធ្លាប់មានការបញ្ជាទិញ នឹងត្រូវដកចេញពីហាង ជំនួសការលុប។", 'zh-CN': "有过订单的商品将被下架，而不是删除。", en: "A product with orders is taken off the shop instead of deleted." },
   "គ្រប់គ្រងទំនិញ": { km: "គ្រប់គ្រងទំនិញ", 'zh-CN': "管理商品", en: "Manage product" },
+  "ចំណងជើង": { km: "ចំណងជើង", 'zh-CN': "标题", en: "Title" },
+  "អក្សរតូច": { km: "អក្សរតូច", 'zh-CN': "副标题", en: "Subtitle" },
+  "ទំហំអក្សរ": { km: "ទំហំអក្សរ", 'zh-CN': "字号", en: "Text size" },
+  "ទុកទទេ ដើម្បីមិនបង្ហាញអក្សរលើបដា": { km: "ទុកទទេ ដើម្បីមិនបង្ហាញអក្សរលើបដា", 'zh-CN': "留空则横幅上不显示文字", en: "Leave empty to show no text on the banner" },
+  "កម្ពស់បដា": { km: "កម្ពស់បដា", 'zh-CN': "横幅高度", en: "Banner height" },
+  "ទាប": { km: "ទាប", 'zh-CN': "矮", en: "Short" },
+  "មធ្យម": { km: "មធ្យម", 'zh-CN': "中", en: "Medium" },
+  "ខ្ពស់": { km: "ខ្ពស់", 'zh-CN': "高", en: "Tall" },
+  "ប្តូររូបភាពបដា": { km: "ប្តូររូបភាពបដា", 'zh-CN': "更换横幅图片", en: "Change banner images" },
+  "ចំណងជើងផ្នែក": { km: "ចំណងជើងផ្នែក", 'zh-CN': "栏目标题", en: "Section titles" },
+  "ទុកទទេ ដើម្បីប្រើឈ្មោះដើម ដែលបកប្រែតាមភាសា។ ឈ្មោះដែលអ្នកវាយ បង្ហាញដូចដែលបានសរសេរ គ្រប់ភាសា។": { km: "ទុកទទេ ដើម្បីប្រើឈ្មោះដើម ដែលបកប្រែតាមភាសា។ ឈ្មោះដែលអ្នកវាយ បង្ហាញដូចដែលបានសរសេរ គ្រប់ភាសា។", 'zh-CN': "留空则使用原名称并按语言翻译。您输入的名称在所有语言中按原样显示。", en: "Leave empty to use the original name, translated per language. A name you type shows as written in every language." },
+  "ឈ្មោះប្រភេទ": { km: "ឈ្មោះប្រភេទ", 'zh-CN': "分类名称", en: "Category name" },
+  "ឡើងលើ": { km: "ឡើងលើ", 'zh-CN': "上移", en: "Move up" },
+  "ចុះក្រោម": { km: "ចុះក្រោម", 'zh-CN': "下移", en: "Move down" },
+  "បង្ហាញ": { km: "បង្ហាញ", 'zh-CN': "显示", en: "Show" },
+  "ត្រឡប់ទៅលំនាំដើម": { km: "ត្រឡប់ទៅលំនាំដើម", 'zh-CN': "恢复默认", en: "Reset to default" },
+  "ត្រឡប់ទៅលំនាំដើមហើយ។ ចុច «រក្សាទុក» ដើម្បីប្រើ។": { km: "ត្រឡប់ទៅលំនាំដើមហើយ។ ចុច «រក្សាទុក» ដើម្បីប្រើ។", 'zh-CN': "已恢复默认。点击“保存”以应用。", en: "Reset to default. Press “Save” to apply." },
+  "បានរក្សាទុកទំព័រដើម។": { km: "បានរក្សាទុកទំព័រដើម។", 'zh-CN': "首页已保存。", en: "Home page saved." },
+  "មិនអាចរក្សាទុកការកំណត់ទំព័រដើមបានទេ។": { km: "មិនអាចរក្សាទុកការកំណត់ទំព័រដើមបានទេ។", 'zh-CN': "无法保存首页设置。", en: "Could not save the home page settings." },
+  "កែទំព័រដើម": { km: "កែទំព័រដើម", 'zh-CN': "编辑首页", en: "Edit home page" },
   "ផលិតផលទើបមកដល់": { km: "ផលិតផលទើបមកដល់", 'zh-CN': "新到商品", en: "New products" },
   "ស្កុតទើបមកដល់": { km: "ស្កុតទើបមកដល់", 'zh-CN': "新到贴皮", en: "New skins" },
   "សូមភ្ជាប់ Telegram ជាមួយគណនីនេះជាមុនសិន។": { km: "សូមភ្ជាប់ Telegram ជាមួយគណនីនេះជាមុនសិន។", 'zh-CN': "请先将 Telegram 绑定到此账户。", en: "Link Telegram to this account first." },
@@ -12028,7 +12049,7 @@ function bindImageWatermarkControls() {
 }
 
 // ===== Admin page: one section at a time (sidebar on PC, icon tabs on phone) =====
-const ADMIN_PANEL_TITLES = { products: 'គ្រប់គ្រងទំនិញ', system: 'ស្ថានភាពប្រព័ន្ធ', moderation: 'ពិនិត្យការផុស', applications: 'ពាក្យស្នើសុំអ្នកលក់', shop: 'ហាងផ្លូវការ', brand: 'Brand & បដា', safety: 'ការណែនាំសុវត្ថិភាព', watermark: 'Watermark រូបភាព', 'library-payments': 'KHQR និងការទូទាត់សៀវភៅ' };
+const ADMIN_PANEL_TITLES = { products: 'គ្រប់គ្រងទំនិញ', home: 'ទំព័រដើម', system: 'ស្ថានភាពប្រព័ន្ធ', moderation: 'ពិនិត្យការផុស', applications: 'ពាក្យស្នើសុំអ្នកលក់', shop: 'ហាងផ្លូវការ', brand: 'Brand & បដា', safety: 'ការណែនាំសុវត្ថិភាព', watermark: 'Watermark រូបភាព', 'library-payments': 'KHQR និងការទូទាត់សៀវភៅ' };
 function switchAdminPanel(key) {
   if (!ADMIN_PANEL_TITLES[key]) key = 'system';
   state.adminPanel = key;
@@ -12044,6 +12065,7 @@ function switchAdminPanel(key) {
   document.querySelector('#view-admin .ad-tabs [data-admin-go="' + key + '"]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
   if (key === 'library-payments' && state.adminLoadedFor === state.session?.user?.id) window.loadLibraryPaymentAdminPanel?.();
   if (key === 'products') void loadAdminProducts();
+  if (key === 'home') window.HoutlySignboard?.renderHomeEditor?.();
   if (key === 'moderation' && !state.modLoaded) void renderModeration();
   if (key === 'applications' && state.adminVendors && !$('adminApplications')?.children.length) renderAdminApplications();
 }
@@ -19300,6 +19322,7 @@ async function boot() {
       state.maintenanceMessage = String(cfg.maintenanceMessage || DEFAULT_MAINTENANCE_MSG);
       state.telegramBotUsername = String(cfg.telegramBotUsername || '').replace(/^@/, '').trim();
       applySiteBranding(cfg);
+      window.HoutlySignboard?.setHomeLayout?.(cfg.homeLayout);
       // Not awaited: waiting for the splash/logo images only kept the splash up longer,
       // since it is hidden right below. The images still load (warm cache for next visit).
       void renderAppSplashScreen();
