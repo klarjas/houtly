@@ -171,10 +171,13 @@
   const firstPhoto = product => (product.product_images || []).filter(item => item.image_url).sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0))[0]?.image_url || '';
   function newTile(product, index) {
     const price = product.display_price ?? product.price, off = discountPercent(product.original_price, price), photo = firstPhoto(product);
+    // Store card: photo, heart, name, price and «បញ្ចូលកន្ត្រក» (owner's reference design, 2026-12-21).
     return `<article class="hs-new-item"><button type="button" class="hs-new-open" data-home-product="${esc(product.id)}"><span class="hs-photo">${photo ? `<img src="${esc(photo)}" alt="" loading="${index ? 'lazy' : 'eager'}" decoding="async">` : ic('image', 30)}</span><b data-user-content>${esc(product.title)}</b></button>
-      <small>${timeAgoKm(product.created_at)}</small><div class="hs-new-foot"><span class="hs-price${off ? ' is-off' : ''}">${money(price)}${off ? `<s>${money(product.original_price)}</s>` : ''}</span></div></article>`;
+      <span class="hs-card-save">${typeof saveHeartButton === 'function' ? saveHeartButton(product.listing_type || 'product', product.id) : ''}</span>
+      <div class="hs-new-foot"><span class="hs-price${off ? ' is-off' : ''}">${money(price)}${off ? `<s>${money(product.original_price)}</s>` : ''}</span></div>
+      <button type="button" class="hs-cart-btn" data-hs-cart="${esc(product.id)}">${ic('cart', 16)}<span>${esc(T('បញ្ចូលកន្ត្រក'))}</span></button></article>`;
   }
-  // Two rows of three: newest products (not skins) and newest skins. An empty row is hidden from customers.
+  // Two rows of up to six: newest products (not skins) and newest skins. An empty row is hidden from customers.
   function renderNewest() {
     const rows = [['hsNewProductList', 'hsNewProducts', 'hsNewProductAll', newest?.products, 'all'], ['hsNewList', 'hsNewSkins', 'hsNewSkinAll', newest?.skins, subValue(SKINS)]];
     rows.forEach(([listId, sectionId, allId, items, sub]) => {
@@ -184,7 +187,7 @@
       list.setAttribute('aria-busy', String(newest === null));
       $id(sectionId).hidden = newest !== null && !items.length && !document.body.classList.contains('is-site-admin');
       homeSetHtml(list, newest === null
-        ? Array.from({ length: 3 }, () => '<div class="hs-new-item" aria-hidden="true"><span class="hs-photo skeleton"></span><span class="skeleton hs-sk"></span><span class="skeleton hs-sk is-short"></span></div>').join('')
+        ? Array.from({ length: 6 }, () => '<div class="hs-new-item" aria-hidden="true"><span class="hs-photo skeleton"></span><span class="skeleton hs-sk"></span><span class="skeleton hs-sk is-short"></span></div>').join('')
         : items.length ? items.map(newTile).join('') : `<p class="hs-empty">${esc(T('មិនទាន់មានទំនិញទេ'))}</p>`);
     });
   }
@@ -193,7 +196,7 @@
     if (state.searchTerm || state.activeCategory !== CATEGORY) return;
     const items = state.products.filter(item => item.listing_type === 'product').sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
     const isSkin = item => inferMarketplaceSubcategory(item) === subValue(SKINS);
-    newest = { products: items.filter(item => !isSkin(item)).slice(0, 3), skins: items.filter(isSkin).slice(0, 3) };
+    newest = { products: items.filter(item => !isSkin(item)).slice(0, 6), skins: items.filter(isSkin).slice(0, 6) };
     renderNewest();
   }
 
@@ -222,7 +225,7 @@
 
   /* ---------- 8. Admin › «ទំព័រដើម» editor ---------- */
   const SIZE_DEFAULTS = { titleSize: 36, subtitleSize: 16, section: 27 };
-  const SECTION_LABELS = { products: 'ផលិតផលទើបមកដល់', skins: 'ស្កុតទើបមកដល់', categories: 'ប្រភេទ', shelf: 'ទំនិញក្នុងហាង' };
+  const SECTION_LABELS = { products: 'ផលិតផលទើបមកដល់', skins: 'ស្កុតទើបមកដល់', categories: 'ប្រភេទផលិតផល', shelf: 'ទំនិញក្នុងហាង' };
   let draft = null;
   const freshDraft = source => ({
     banner: { title: '', subtitle: '', titleSize: null, subtitleSize: null, height: 'medium', ...(source?.banner || {}) },
@@ -340,6 +343,15 @@
     const shelf = target.closest('[data-hs-shelf]');
     if (shelf) { state.activeSubcategory = shelf.dataset.hsShelf; renderShelfTabs(); renderProducts(); return; }
     if (target.closest('[data-hs-edit-home]')) { void openHomeEditor(); return; }
+    const cartBtn = target.closest('[data-hs-cart]');
+    if (cartBtn) {
+      const product = state.products.find(item => String(item.id) === cartBtn.dataset.hsCart);
+      if (!product) return;
+      // A product with options needs its option chosen on the product page first.
+      if ((product.product_variants || product.variants || []).length) { void openProduct(product.id); return; }
+      addToCart(product);
+      return;
+    }
     const post = target.closest('[data-hs-post]');
     if (post) void renderProductForm(null, post.dataset.hsPost || 'skin');
   });
