@@ -645,3 +645,6 @@ html[data-theme] body #view-home #hsShelfTitle.has-size { font-size: var(--hs-si
 @media (min-width: 1537px) {
   html[data-theme] body #view-home :is(#productGrid, #skeletonGrid):not(.hidden) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
+
+/* Avatar menu: the Admin has no «គណនីរបស់ខ្ញុំ» (they use «អ្នកគ្រប់គ្រង»); buyers keep it (owner 2026-12-21). */
+body.is-site-admin #profileMenu .menu-action.hs-buyer-only { display: none; }
