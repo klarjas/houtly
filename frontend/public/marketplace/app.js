@@ -172,6 +172,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ចុចបេះដូងលើទំនិញ ដើម្បីទុកមើលពេលក្រោយ។": { km: "ចុចបេះដូងលើទំនិញ ដើម្បីទុកមើលពេលក្រោយ។", 'zh-CN': "点击商品上的爱心，稍后查看。", en: "Tap the heart on a product to keep it here." },
   "ទំនិញដែលបានទទួលរួច នឹងបង្ហាញនៅទីនេះ។": { km: "ទំនិញដែលបានទទួលរួច នឹងបង្ហាញនៅទីនេះ។", 'zh-CN': "已收到的商品会显示在这里。", en: "Items you have received appear here." },
   // Signboard storefront (houtly-signboard.js)
+  "រូបមូលនៅខាងឆ្វេង header (រូបការ៉េ ល្អបំផុត)": { km: "រូបមូលនៅខាងឆ្វេង header (រូបការ៉េ ល្អបំផុត)", 'zh-CN': "页眉左侧的圆形标志（最好用方形图片）", en: "Round logo on the left of the header (a square picture works best)" },
   "ស្វែងរកឈ្មោះ ឬកូដទំនិញ...": { km: "ស្វែងរកឈ្មោះ ឬកូដទំនិញ...", 'zh-CN': "搜索名称或商品编号...", en: "Search name or product code..." },
   "លក់អស់": { km: "លក់អស់", 'zh-CN': "已售完", en: "Sold out" },
   "ដាក់លក់វិញ": { km: "ដាក់លក់វិញ", 'zh-CN': "重新上架", en: "Put back on sale" },
@@ -4141,13 +4142,16 @@ function applySiteBranding(data = {}) {
   // Remember the brand so the next visit paints it at once (see index.html).
   try { localStorage.setItem('houtly:brand', JSON.stringify({ title, subtitle, logo: b.siteLogoUrl || '', favicon: b.faviconUrl || '', splashScreenUrl: b.splashScreenUrl || '', splashTitle: b.splashTitle || '', splashSubtitle: b.splashSubtitle || '', splashBackgroundColor: b.splashBackgroundColor && b.splashBackgroundColor.toLowerCase() !== '#171a21' ? b.splashBackgroundColor : '', splashTextColor: b.splashTextColor && b.splashTextColor.toLowerCase() !== '#ffffff' ? b.splashTextColor : '' })); } catch {}
   const mark = $('siteLogoMark');
+  // The round badge in the header is the Admin's «Header Logo» when one is uploaded; otherwise the drawn badge.
+  const lockup = document.querySelector('.site-brand-lockup');
+  lockup?.classList.toggle('has-custom-logo', Boolean(b.siteLogoUrl));
   const shown = mark?.querySelector('img');
   if (mark && b.siteLogoUrl && shown && shown.src === new URL(b.siteLogoUrl, location.href).href) {
     // the saved logo is already on screen
   } else if (mark) {
     if (b.siteLogoUrl) {
       mark.innerHTML = `<img src="${esc(b.siteLogoUrl)}" alt="" class="h-full w-full object-contain">`;
-      mark.querySelector('img')?.addEventListener('error', () => { mark.innerHTML = ic('bag', 20); }, { once: true });
+      mark.querySelector('img')?.addEventListener('error', () => { mark.innerHTML = ic('bag', 20); lockup?.classList.remove('has-custom-logo'); }, { once: true });
     } else {
       mark.innerHTML = ic('bag', 20);
     }
