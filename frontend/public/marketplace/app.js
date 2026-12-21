@@ -172,6 +172,14 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ចុចបេះដូងលើទំនិញ ដើម្បីទុកមើលពេលក្រោយ។": { km: "ចុចបេះដូងលើទំនិញ ដើម្បីទុកមើលពេលក្រោយ។", 'zh-CN': "点击商品上的爱心，稍后查看。", en: "Tap the heart on a product to keep it here." },
   "ទំនិញដែលបានទទួលរួច នឹងបង្ហាញនៅទីនេះ។": { km: "ទំនិញដែលបានទទួលរួច នឹងបង្ហាញនៅទីនេះ។", 'zh-CN': "已收到的商品会显示在这里。", en: "Items you have received appear here." },
   // Signboard storefront (houtly-signboard.js)
+  "ចំនួន:": { km: "ចំនួន:", 'zh-CN': "数量：", en: "Quantity:" },
+  "ការទិញ": { km: "ការទិញ", 'zh-CN': "购物", en: "shopping" },
+  "ដឹកជញ្ជូនលឿន": { km: "ដឹកជញ្ជូនលឿន", 'zh-CN': "快速配送", en: "Fast delivery" },
+  "ទូទាំងប្រទេស": { km: "ទូទាំងប្រទេស", 'zh-CN': "全国", en: "Nationwide" },
+  "ជំនួយអតិថិជន": { km: "ជំនួយអតិថិជន", 'zh-CN': "客户支持", en: "Customer support" },
+  "ព័ត៌មានទំនិញ": { km: "ព័ត៌មានទំនិញ", 'zh-CN': "商品信息", en: "Product info" },
+  "គ្រឿងបន្លាស់កុំព្យូទ័រ": { km: "គ្រឿងបន្លាស់កុំព្យូទ័រ", 'zh-CN': "电脑配件", en: "Computer accessories" },
+  "គុណភាពល្អ • តម្លៃសមរម្យ": { km: "គុណភាពល្អ • តម្លៃសមរម្យ", 'zh-CN': "品质好 • 价格实惠", en: "Good quality • Fair price" },
   "ភ្លឺ": { km: "ភ្លឺ", 'zh-CN': "浅色", en: "Light" },
   "ប្ដូរទៅភ្លឺ": { km: "ប្ដូរទៅភ្លឺ", 'zh-CN': "切换到浅色主题", en: "Switch to light theme" },
   "ដាក់កន្ត្រក": { km: "ដាក់កន្ត្រក", 'zh-CN': "加入购物车", en: "Add to cart" },
@@ -7160,6 +7168,36 @@ function detailBottomActions(item, { save = true } = {}) {
 // title · place/time · price, buyer tips, one description list, location, poster, extra
 // content and a bottom bar. Shown only ≤640px.
 // Admin: «កែ» and «លុប» on the product page (the old shop dashboard with these buttons is retired).
+// PC product page: quantity stepper and the «ព័ត៌មានទំនិញ / ការវាយតម្លៃ» tabs.
+document.addEventListener('click', event => {
+  const step = event.target.closest?.('[data-product-qty]');
+  if (step) {
+    const out = $('productQtyValue'); if (!out) return;
+    const p = state.currentProduct || {};
+    const variant = (p.variants || []).find(item => String(item.id) === String(state.currentVariantId)) || null;
+    const left = stockQuantityOf(variant || p);
+    const cap = left === null ? 99 : Math.max(1, Math.min(99, left));
+    out.textContent = String(Math.min(cap, Math.max(1, (Number(out.textContent) || 1) + Number(step.dataset.productQty))));
+    return;
+  }
+  const tab = event.target.closest?.('[data-product-tab]');
+  if (!tab) return;
+  const card = tab.closest('.product-tabs-card');
+  card?.querySelectorAll('[data-product-tab]').forEach(button => {
+    const on = button === tab;
+    button.setAttribute('aria-selected', String(on));
+    button.tabIndex = on ? 0 : -1;
+    const panel = $(button.getAttribute('aria-controls'));
+    if (panel) panel.hidden = !on;
+  });
+});
+document.addEventListener('keydown', event => {
+  const tab = event.target.closest?.('[data-product-tab]');
+  if (!tab || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  const tabs = [...tab.parentElement.querySelectorAll('[data-product-tab]')];
+  const next = tabs[(tabs.indexOf(tab) + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+  next.focus(); next.click();
+});
 function productAdminBarHtml(p) {
   if (!isAdmin() || !p?.id || (p.listing_type && p.listing_type !== 'product')) return '';
   return `<div class="hs-admin-bar" role="group" aria-label="${esc(marketplaceUiText('គ្រប់គ្រងទំនិញ'))}"><button type="button" data-product-admin="edit">${ic('pencil', 16)}<span>${esc(marketplaceUiText('កែ'))}</span></button><button type="button" class="is-danger" data-product-admin="delete">${ic('trash', 16)}<span>${esc(marketplaceUiText('លុប'))}</span></button></div>`;
@@ -7464,7 +7502,7 @@ function renderProductDetail(options = {}) {
       <div class="product-detail-info">
 
         <div class="product-heading-block">
-          <nav class="product-crumbs" aria-label="ទីតាំងទំព័រ"><button type="button" data-product-crumb="home">ទំព័រដើម</button><span aria-hidden="true">›</span>${p.category ? `<button type="button" data-product-crumb="category">${esc(CATEGORIES[p.category] || p.category)}</button>` : ''}</nav>
+          <nav class="product-crumbs" aria-label="ទីតាំងទំព័រ"><button type="button" data-product-crumb="home" aria-label="ទំព័រដើម">${ic('home', 16)}</button><span aria-hidden="true">›</span>${p.category ? `<button type="button" data-product-crumb="category">${esc(CATEGORIES[p.category] || p.category)}</button>` : ''}</nav>
           <h1 class="product-detail-title">${esc(p.title)}</h1>
           <div class="product-posted-date">
             <time datetime="${esc(p.created_at || '')}">${fmtDate(p.created_at)}</time>
@@ -7481,15 +7519,21 @@ function renderProductDetail(options = {}) {
             <span class="product-stock-badge ${inStock ? '' : 'is-out'}">${ic(inStock ? 'checkcircle' : 'xcircle', 14)} ${stockLabel}</span>
           </div>
           ${p.variants?.length ? `<section class="product-variant-picker"><b>ជ្រើសរើសជម្រើស</b><div class="product-variant-options">${p.variants.map(variant => `<button type="button" data-product-variant="${esc(variant.id)}" class="${String(selectedVariant?.id) === String(variant.id) ? 'is-selected' : ''}" aria-pressed="${String(selectedVariant?.id) === String(variant.id)}" ${Number(variant.stock) <= 0 ? 'disabled' : ''}><span>${esc(variant.option_value)}</span>${Number(variant.stock) <= 0 ? '<small class="product-variant-stock">អស់ស្តុក</small>' : ''}</button>`).join('')}</div></section>` : ''}
+          ${!contactOnly && inStock ? `<div class="product-qty-row"><b>ចំនួន:</b><div class="product-qty" role="group" aria-label="ចំនួន"><button type="button" data-product-qty="-1" aria-label="បន្ថយ">−</button><output id="productQtyValue" aria-live="polite">1</output><button type="button" data-product-qty="1" aria-label="បន្ថែម">+</button></div></div>` : ''}
           <div class="product-primary-actions">
             ${contactOnly ? `
-            <button type="button" ${listingSaveButtonAttrs({...p,listing_type:'product'}).replace('class="', 'class="product-chat-primary ')}>${ic('heart', 18)} ${isItemSaved('product', p.id) ? 'បានរក្សាទុក' : 'រក្សាទុក'}</button>` : `<button type="button" class="product-buy-primary" data-product-action="buy">${ic('bag', 18)} ទិញឥឡូវនេះ</button>
-            <button type="button" class="product-chat-primary product-cart-primary" data-product-action="cart">${ic('cart', 18)} បញ្ចូលកន្ត្រក</button>
+            <button type="button" ${listingSaveButtonAttrs({...p,listing_type:'product'}).replace('class="', 'class="product-chat-primary ')}>${ic('heart', 18)} ${isItemSaved('product', p.id) ? 'បានរក្សាទុក' : 'រក្សាទុក'}</button>` : `<button type="button" class="product-chat-primary product-cart-primary" data-product-action="cart">${ic('cart', 19)} បញ្ចូលកន្ត្រក</button>
+            <button type="button" class="product-buy-primary" data-product-action="buy">${ic('zap', 18)} ទិញឥឡូវនេះ</button>
             <button type="button" ${listingSaveButtonAttrs({...p,listing_type:'product'}).replace('class="', 'class="product-save-icon ')} aria-label="${isItemSaved('product', p.id) ? 'ដកចេញពីបញ្ជីរក្សាទុក' : 'រក្សាទុក'}" title="${isItemSaved('product', p.id) ? 'បានរក្សាទុក' : 'រក្សាទុក'}">${ic('heart', 20)}</button>
             `}
             <button type="button" class="product-save-icon product-chat-icon" data-product-action="chat" aria-label="${esc(marketplaceUiText('ឆាតជាមួយ Admin'))}" title="${esc(marketplaceUiText('ឆាតជាមួយ Admin'))}">${ic('chat', 20)}</button>
           </div>
           ${productAdminBarHtml(p)}
+          ${contactOnly ? '' : `<ul class="product-trust-row" aria-label="Houtly">
+            <li>${ic('shield-check', 26)}<span><b>សុវត្ថិភាព</b><small>ការទិញ</small></span></li>
+            <li>${ic('truck', 26)}<span><b>ដឹកជញ្ជូនលឿន</b><small>ទូទាំងប្រទេស</small></span></li>
+            <li>${ic('headphones', 26)}<span><b>ជំនួយអតិថិជន</b><small>010 33 33 38</small></span></li>
+          </ul>`}
           ${detailContent.promotions.length ? `<div class="product-short-caption-offers" aria-label="ប្រូម៉ូសិន">
             ${detailContent.promotions.map(offer => `<div class="product-short-offer"><span class="product-short-offer-label">${ic('tag', 13)} ប្រូម៉ូសិន</span><span>${esc(offer)}</span></div>`).join('')}
           </div>` : ''}
@@ -7499,35 +7543,57 @@ function renderProductDetail(options = {}) {
 
         ${sheetMenuHtml}
 
+
+      </div>
+    </section>
+    <!-- PC: details and reviews in tabs under the photos, with a promo card (owner's reference, 2026-12-21). -->
+    <section class="product-lower-grid">
+      <div class="product-tabs-card">
+        <div class="product-tabs" role="tablist" aria-label="ព័ត៌មានទំនិញ">
+          <button type="button" role="tab" id="productTabInfo" aria-controls="productPanelInfo" aria-selected="true" data-product-tab="info">${ic('sliders', 18)} ព័ត៌មានទំនិញ</button>
+          <button type="button" role="tab" id="productTabDesc" aria-controls="productPanelDesc" aria-selected="false" tabindex="-1" data-product-tab="desc">${ic('file', 18)} ការពិពណ៌នា</button>
+          <button type="button" role="tab" id="productTabReviews" aria-controls="productPanelReviews" aria-selected="false" tabindex="-1" data-product-tab="reviews">${ic('star', 18)} ការវាយតម្លៃ</button>
+        </div>
+        <div class="product-tab-panel" role="tabpanel" id="productPanelInfo" aria-labelledby="productTabInfo">
         <article class="product-detail-description">
-          <section class="product-spec-section">
-            <h2>${ic('sliders', 18)} លក្ខណៈបច្ចេកទេស</h2>
-            <div class="product-spec-layout">
-              <div class="product-spec-primary">
-                <h3>ព័ត៌មានបច្ចេកទេសសំខាន់ៗ</h3>
-                <div class="product-spec-list is-two-col">
-                  ${productDetailSpecEntries(p).map(([key,value])=>`<p class="product-spec-item"><strong>${esc(key)}</strong><span>${esc(value)}</span></p>`).join('') || '<p class="product-spec-empty">មិនទាន់មានទិន្នន័យបច្ចេកទេសដែលបានបញ្ជាក់ទេ។</p>'}
+            <section class="product-spec-section">
+              <h2>${ic('sliders', 18)} លក្ខណៈបច្ចេកទេស</h2>
+              <div class="product-spec-layout">
+                <div class="product-spec-primary">
+                  <h3>ព័ត៌មានបច្ចេកទេសសំខាន់ៗ</h3>
+                  <div class="product-spec-list is-two-col">
+                    ${productDetailSpecEntries(p).map(([key,value])=>`<p class="product-spec-item"><strong>${esc(key)}</strong><span>${esc(value)}</span></p>`).join('') || '<p class="product-spec-empty">មិនទាន់មានទិន្នន័យបច្ចេកទេសដែលបានបញ្ជាក់ទេ។</p>'}
+                  </div>
                 </div>
+                ${renderProductSpecSidePanel(p, detailContent.freeGifts)}
               </div>
-              ${renderProductSpecSidePanel(p, detailContent.freeGifts)}
-            </div>
-          </section>
-          <section class="product-description-copy">
-            <h2>${ic('file', 18)} ការពិពណ៌នា</h2>
-            <div class="product-full-description product-narrative-description">${renderProductDescriptionHtml(detailContent.narrative || 'មិនទាន់មានការពិពណ៌នាលម្អិតទេ។')}</div>
-          </section>
+            </section>
+          </article>
+        </div>
+        <div class="product-tab-panel" role="tabpanel" id="productPanelDesc" aria-labelledby="productTabDesc" hidden>
+          <article class="product-detail-description">
+            <section class="product-description-copy">
+              <h2>${ic('file', 18)} ការពិពណ៌នា</h2>
+              <div class="product-full-description product-narrative-description">${renderProductDescriptionHtml(detailContent.narrative || 'មិនទាន់មានការពិពណ៌នាលម្អិតទេ។')}</div>
+            </section>
 
-          ${detailContent.warranty.length ? `<section class="product-warranty-section">
-            <h2>${ic('shield-check', 18)} ការធានា</h2>
-            <p>${detailContent.warranty.map(esc).join(' · ')}</p>
-          </section>` : ''}
-          ${contactOnly ? `<div class="detail-bottom-actions job-bottom-actions"><button type="button" data-detail-action="report">${ic('flag',16)} <span>រាយការណ៍</span></button><button type="button" data-detail-action="share">${ic('share',16)} <span>ចែករំលែក</span></button>${postCodeChip(p.id)}</div>` : detailBottomActions({...p,listing_type:'product'}, { save: false })}
-        </article>
-
+            ${detailContent.warranty.length ? `<section class="product-warranty-section">
+              <h2>${ic('shield-check', 18)} ការធានា</h2>
+              <p>${detailContent.warranty.map(esc).join(' · ')}</p>
+            </section>` : ''}
+            <!-- No «រាយការណ៍ / ចែករំលែក / កូដ» row on the PC product page (owner 2026-12-21). -->
+          </article>
+        </div>
+        <div class="product-tab-panel" role="tabpanel" id="productPanelReviews" aria-labelledby="productTabReviews" hidden>
         <div class="product-trust-reviews-grid">
-          ${renderProductReviewsSection(v, reviewFormHtml)}
+            ${renderProductReviewsSection(v, reviewFormHtml)}
+          </div>
         </div>
       </div>
+      <button type="button" class="product-promo-card" data-home-category data-category="computer_accessories" data-home-subcategory="all">
+        <span class="product-promo-copy"><b>គ្រឿងបន្លាស់កុំព្យូទ័រ</b><em>គុណភាពល្អ • តម្លៃសមរម្យ</em></span>
+        <span class="product-promo-art" aria-hidden="true">${window.HoutlySignboard?.tileArt?.('computer-skins-wraps') || ''}</span>
+      </button>
     </section>
 
 
@@ -7730,8 +7796,17 @@ function renderProductDetail(options = {}) {
     btn.addEventListener('click', () => {
       const kind = btn.dataset.productAction;
       if (kind === 'store' && v.id) void openStorefront(v.id);
-      if (kind === 'buy') openCheckout(p);
-      if (kind === 'cart') addToCart(p, { variant: selectedVariant, price: effectivePrice });
+      const qty = Math.max(1, Number($('productQtyValue')?.textContent) || 1);
+      if (kind === 'buy') {
+        if (qty === 1) openCheckout(p);
+        else {
+          // Buy several at once: checkout as one line with that quantity.
+          if (!requireLogin()) return;
+          if (!isInStock((selectedVariant || p).stock, stockQuantityOf(selectedVariant || p))) { toast('ទំនិញនេះអស់ស្តុកហើយ។', 'warning'); return; }
+          openCheckoutForItems([{ product_id: p.id, variant_id: selectedVariant?.id || null, quantity: qty, title: p.title || '', variant_label: selectedVariant?.label || selectedVariant?.name || '', price: Number(effectivePrice) || 0, image: productImage(p) || '', store: (p.vendors || p.vendor || {}).store_name || '' }]);
+        }
+      }
+      if (kind === 'cart') addToCart(p, { variant: selectedVariant, price: effectivePrice, quantity: qty });
       if (kind === 'save') Promise.resolve(saveAction(p.id, btn));
       if (kind === 'offer') {
         if (!requireLogin()) return;
@@ -13242,7 +13317,7 @@ function updateCartCount() {
   document.querySelectorAll('[data-cart-count]').forEach(badge => { badge.hidden = count < 1; badge.textContent = count > 99 ? '99+' : String(count); if (grew) { badge.classList.remove('ux-pop'); void badge.offsetWidth; badge.classList.add('ux-pop'); const host = badge.parentElement; host?.classList.remove('ux-bump'); void host?.offsetWidth; host?.classList.add('ux-bump'); } });
   document.querySelectorAll('[data-home-side="cart"]').forEach(button => button.setAttribute('aria-label', marketplaceUiText('កន្ត្រកទំនិញ') + (count ? ' (' + count + ')' : '')));
 }
-function addToCart(p, { variant = null, price = null } = {}) {
+function addToCart(p, { variant = null, price = null, quantity = 1 } = {}) {
   if (!p?.id) return;
   if (!requireLogin()) return;
   const stockItem = variant || p;
@@ -13255,11 +13330,11 @@ function addToCart(p, { variant = null, price = null } = {}) {
   const cap = left === null ? 99 : Math.min(99, left);
   if (existing) {
     if (existing.quantity >= cap) { toast('នៅសល់ត្រឹម ' + cap + ' ប៉ុណ្ណោះ។', 'warning'); return; }
-    existing.quantity += 1;
+    existing.quantity = Math.min(cap, existing.quantity + Math.max(1, Math.floor(quantity) || 1));
   } else {
     if (rows.length >= 50) { toast('កន្ត្រកអាចមានយ៉ាងច្រើន 50 មុខ។', 'warning'); return; }
     const v = p.vendors || p.vendor || {};
-    rows.push({ product_id: p.id, variant_id: variant?.id || null, quantity: 1, max: cap,
+    rows.push({ product_id: p.id, variant_id: variant?.id || null, quantity: Math.min(cap, Math.max(1, Math.floor(quantity) || 1)), max: cap,
       title: p.title || '', variant_label: variant?.label || variant?.name || variant?.title || '',
       price: Number(price ?? (variant ? variant.price : p.price)) || 0, image: productImage(p) || '', store: v.store_name || '' });
   }
