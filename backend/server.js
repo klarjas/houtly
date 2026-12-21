@@ -1235,7 +1235,7 @@ function cleanHomeLayout(raw) {
     sections: {},
     categories: []
   };
-  for (const key of ['products', 'skins', 'categories']) {
+  for (const key of ['products', 'skins', 'categories', 'shelf']) {
     const section = value.sections?.[key] && typeof value.sections[key] === 'object' ? value.sections[key] : {};
     out.sections[key] = { title: clean(section.title, 60), size: homeSize(section.size, 14, 40) };
   }
