@@ -862,3 +862,4 @@ The owner approved the signboard storefront prototype for **frontend only** (pos
 - «សាកបិត» (the try-on) is removed from the home page by the owner. Do not add it back. This replaces the home order in 13.19.
 - Code: `renderNewest()` / `syncProducts()` in `houtly-signboard.js`; markup `.hs-left`, `#hsNewProducts`, `#hsNewSkins`, `.hs-cats` in `index.html`; reload skeleton follows the same layout.
 - 2026-12-21: the round «+» post button is hidden; on PC Admin posts from «ប្រកាស» in the header (all widths) or the «+» beside each home row.
+- 2026-12-21: Admin edits and deletes a product from its product page (`productAdminBarHtml()` in app.js, «កែ» opens `renderProductForm(product)`, «លុប» calls `DELETE /api/products/:id`, which archives a product that has orders). The retired shop dashboard is no longer the way to do this.

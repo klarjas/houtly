@@ -171,6 +171,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ចុចបេះដូងលើទំនិញ ដើម្បីទុកមើលពេលក្រោយ។": { km: "ចុចបេះដូងលើទំនិញ ដើម្បីទុកមើលពេលក្រោយ។", 'zh-CN': "点击商品上的爱心，稍后查看。", en: "Tap the heart on a product to keep it here." },
   "ទំនិញដែលបានទទួលរួច នឹងបង្ហាញនៅទីនេះ។": { km: "ទំនិញដែលបានទទួលរួច នឹងបង្ហាញនៅទីនេះ។", 'zh-CN': "已收到的商品会显示在这里。", en: "Items you have received appear here." },
   // Signboard storefront (houtly-signboard.js)
+  "គ្រប់គ្រងទំនិញ": { km: "គ្រប់គ្រងទំនិញ", 'zh-CN': "管理商品", en: "Manage product" },
   "ផលិតផលទើបមកដល់": { km: "ផលិតផលទើបមកដល់", 'zh-CN': "新到商品", en: "New products" },
   "ស្កុតទើបមកដល់": { km: "ស្កុតទើបមកដល់", 'zh-CN': "新到贴皮", en: "New skins" },
   "សូមភ្ជាប់ Telegram ជាមួយគណនីនេះជាមុនសិន។": { km: "សូមភ្ជាប់ Telegram ជាមួយគណនីនេះជាមុនសិន។", 'zh-CN': "请先将 Telegram 绑定到此账户。", en: "Link Telegram to this account first." },
@@ -7135,6 +7136,27 @@ function detailBottomActions(item, { save = true } = {}) {
 // Photo edge to edge with back / report / save / home / share on it, 3 small photos (+N),
 // title · place/time · price, buyer tips, one description list, location, poster, extra
 // content and a bottom bar. Shown only ≤640px.
+// Admin: «កែ» and «លុប» on the product page (the old shop dashboard with these buttons is retired).
+function productAdminBarHtml(p) {
+  if (!isAdmin() || !p?.id || (p.listing_type && p.listing_type !== 'product')) return '';
+  return `<div class="hs-admin-bar" role="group" aria-label="${esc(marketplaceUiText('គ្រប់គ្រងទំនិញ'))}"><button type="button" data-product-admin="edit">${ic('pencil', 16)}<span>${esc(marketplaceUiText('កែ'))}</span></button><button type="button" class="is-danger" data-product-admin="delete">${ic('trash', 16)}<span>${esc(marketplaceUiText('លុប'))}</span></button></div>`;
+}
+document.addEventListener('click', async event => {
+  const button = event.target.closest?.('[data-product-admin]');
+  if (!button || !isAdmin()) return;
+  const product = state.currentProduct;
+  if (!product?.id) return;
+  if (button.dataset.productAdmin === 'edit') { void renderProductForm(product); return; }
+  if (!(await appDialog({ mode: 'confirm', title: 'លុបទំនិញ', message: 'តើអ្នកពិតជាចង់លុប "' + (product.title || '') + '" មែនទេ? ទំនិញដែលធ្លាប់មានការបញ្ជាទិញ នឹងត្រូវដកចេញពីហាង ជំនួសឱ្យការលុប។', confirmLabel: 'លុប' }))) return;
+  button.disabled = true;
+  try {
+    await api('/api/products/' + encodeURIComponent(product.id), { method: 'DELETE' });
+    toast('បានលុបទំនិញរួចរាល់។');
+    state.productsCacheByKey?.clear?.();
+    await showView('home');
+    await loadProducts({ force: true });
+  } catch (error) { toast(error.message || 'មិនអាចលុបទំនិញបានទេ។', 'error'); button.disabled = false; }
+});
 function k24DetailHtml(o) {
   const images = (o.images || []).filter(Boolean);
   const thumbs = images;
@@ -7160,6 +7182,7 @@ function k24DetailHtml(o) {
         ${o.subMeta ? `<p class="k24-meta">${esc(o.subMeta)}</p>` : ''}
         ${o.saveItem?.id ? `<p class="k24-code">${postCodeChip(o.saveItem.id)}</p>` : ''}
         <p class="k24-price">${o.priceHtml || ''}</p>
+        ${o.adminHtml || ''}
       </section>
       <details class="k24-safety">
         <summary><span class="k24-safety-icon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M10.3 3.9 1.8 18.4A2 2 0 0 0 3.5 21.4h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path stroke="#fff" stroke-width="2.2" stroke-linecap="round" d="M12 9v5M12 17.4v.1"/></svg></span><span class="k24-safety-text"><b>${esc(o.safetyTitle || 'ព័ត៌មានសុវត្ថិភាពសម្រាប់អ្នកទិញ')}</b><small>${safetyTips.length} ការណែនាំ · ${esc(o.safetyHint || 'ចុចអានមុនទិញ')}</small></span>${ic('chevronDown', 18)}</summary>
@@ -7322,6 +7345,7 @@ function renderProductDetail(options = {}) {
     !contactOnly ? ['ស្តុក', esc(stockLabel)] : null
   ].filter(Boolean);
   const k24Html = k24DetailHtml({
+    adminHtml: productAdminBarHtml(p),
     saveItem: { ...p, listing_type: 'product' },
     images: images.map(im => im.image_url),
     title: p.title,
@@ -7374,6 +7398,7 @@ function renderProductDetail(options = {}) {
             <button type="button" ${listingSaveButtonAttrs({...p,listing_type:'product'}).replace('class="', 'class="product-save-icon ')} aria-label="${isItemSaved('product', p.id) ? 'ដកចេញពីបញ្ជីរក្សាទុក' : 'រក្សាទុក'}" title="${isItemSaved('product', p.id) ? 'បានរក្សាទុក' : 'រក្សាទុក'}">${ic('heart', 20)}</button>
             `}
           </div>
+          ${productAdminBarHtml(p)}
           ${detailContent.promotions.length ? `<div class="product-short-caption-offers" aria-label="ប្រូម៉ូសិន">
             ${detailContent.promotions.map(offer => `<div class="product-short-offer"><span class="product-short-offer-label">${ic('tag', 13)} ប្រូម៉ូសិន</span><span>${esc(offer)}</span></div>`).join('')}
           </div>` : ''}
