@@ -172,6 +172,9 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ចុចបេះដូងលើទំនិញ ដើម្បីទុកមើលពេលក្រោយ។": { km: "ចុចបេះដូងលើទំនិញ ដើម្បីទុកមើលពេលក្រោយ។", 'zh-CN': "点击商品上的爱心，稍后查看。", en: "Tap the heart on a product to keep it here." },
   "ទំនិញដែលបានទទួលរួច នឹងបង្ហាញនៅទីនេះ។": { km: "ទំនិញដែលបានទទួលរួច នឹងបង្ហាញនៅទីនេះ។", 'zh-CN': "已收到的商品会显示在这里。", en: "Items you have received appear here." },
   // Signboard storefront (houtly-signboard.js)
+  "បិទការកែប្រែ": { km: "បិទការកែប្រែ", 'zh-CN': "关闭编辑", en: "Stop editing" },
+  "បើកការកែប្រែ": { km: "បើកការកែប្រែ", 'zh-CN': "已开启编辑", en: "Editing on" },
+  "បិទការកែប្រែ — មើលដូចអ្នកទិញ": { km: "បិទការកែប្រែ — មើលដូចអ្នកទិញ", 'zh-CN': "已关闭编辑 — 以买家视角查看", en: "Editing off — you see what buyers see" },
   "ចំនួន:": { km: "ចំនួន:", 'zh-CN': "数量：", en: "Quantity:" },
   "ការទិញ": { km: "ការទិញ", 'zh-CN': "购物", en: "shopping" },
   "ដឹកជញ្ជូនលឿន": { km: "ដឹកជញ្ជូនលឿន", 'zh-CN': "快速配送", en: "Fast delivery" },

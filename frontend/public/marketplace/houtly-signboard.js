@@ -334,6 +334,24 @@
   // A search that is in use stays visible.
   if ($id('searchInput')?.value) setSearchOpen(true, false);
 
+  /* ---------- 10. Admin edit mode ---------- */
+  // Off by default: the Admin sees the shop as a buyer does. On: pencils, «ផុស», banner and product «កែ / លុប» appear.
+  const EDIT_KEY = 'houtly.editMode';
+  function setEditMode(on) {
+    document.body.classList.toggle('hs-edit-on', on);
+    document.querySelectorAll('[data-hs-edit-toggle]').forEach(toggle => toggle.setAttribute('aria-checked', String(on)));
+    try { localStorage.setItem(EDIT_KEY, on ? '1' : '0'); } catch {}
+  }
+  let editOn = false;
+  try { editOn = localStorage.getItem(EDIT_KEY) === '1'; } catch {}
+  setEditMode(editOn);
+  document.addEventListener('click', event => {
+    if (!event.target.closest?.('[data-hs-edit-toggle]')) return;
+    const on = !document.body.classList.contains('hs-edit-on');
+    setEditMode(on);
+    toast(T(on ? 'បើកការកែប្រែ' : 'បិទការកែប្រែ — មើលដូចអ្នកទិញ'));
+  });
+
   /* ---------- 7. Wiring ---------- */
   document.addEventListener('click', event => {
     const target = event.target;
