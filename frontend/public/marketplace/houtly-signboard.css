@@ -443,3 +443,12 @@ html[data-theme] #refreshSkeleton .refresh-account-layout { grid-template-column
 html[data-theme] #refreshSkeleton .refresh-account-nav { padding: 20px 18px; border-radius: 18px 18px 18px 48px; background: var(--hs-tint); }
 html[data-theme] #refreshSkeleton .refresh-account-nav i { background: var(--theme-page); }
 @media (max-width: 767px) { html[data-theme] #refreshSkeleton .refresh-account-layout { grid-template-columns: 1fr; } }
+
+/* ===== Dark theme: plain header, no sign edge or band (owner decision 2026-12-21) ===== */
+html[data-theme="dark"] body > header.hd.glass, html[data-theme="dark"] body > header.hd.glass:is(*) { --hs-edge: 0px; --hs-band: 0px; border-bottom: 1px solid var(--hs-line); }
+html[data-theme="dark"] body > header.hd::before, html[data-theme="dark"] body > header.hd::after { display: none; }
+html[data-theme="dark"] #refreshSkeleton .refresh-skeleton-header, html[data-theme="dark"] #refreshSkeleton .refresh-skeleton-header:is(*) { padding-left: 20px; border-bottom: 1px solid var(--hs-line); background: var(--hs-board); }
+/* Language button: an icon like the other header buttons (its name stays for screen readers) */
+@media (min-width: 768px) {
+  html[data-theme] body:not(#hs) > header.hd .lang-switch-btn #siteLanguageShort { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
