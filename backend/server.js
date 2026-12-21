@@ -1138,13 +1138,15 @@ async function getSiteBranding({ includeStorage = false } = {}){
 }
 // Home category pictures chosen by Admin (stored on Telegram; only file ids are saved).
 const CATEGORY_IMAGE_KEYS = ['computers','computer_accessories','phones','systems','jobs','books','vehicles','property','fashion','furniture'];
+// Sub-categories too (Admin › ទំព័រដើម, owner-approved 2026-12-21): key «sub:<slug>».
+const isCategoryImageKey = key => CATEGORY_IMAGE_KEYS.includes(key) || /^sub:[a-z0-9-]{1,60}$/.test(key);
 async function getCategoryImages({ includeStorage = false } = {}) {
   if (!supabase) return {};
   const { data, error } = await supabase.from('site_settings').select('value').eq('key', 'category_images').maybeSingle();
   if (error) { console.error('Could not read category images:', error.message); return {}; }
   const value = data?.value && typeof data.value === 'object' ? data.value : {};
   const out = {};
-  for (const key of CATEGORY_IMAGE_KEYS) {
+  for (const key of Object.keys(value).filter(isCategoryImageKey)) {
     const item = value[key];
     const fileId = clean(item?.fileId, 2048);
     if (fileId) out[key] = includeStorage ? { ...item, url: mediaProxyUrl(fileId, item.mimeType) } : mediaProxyUrl(fileId, item.mimeType);
@@ -1152,8 +1154,8 @@ async function getCategoryImages({ includeStorage = false } = {}) {
   return out;
 }
 app.post('/api/admin/category-image', authenticate, requireAdmin, upload.single('file'), async (req, res) => {
-  const category = clean(req.body?.category, 40);
-  if (!CATEGORY_IMAGE_KEYS.includes(category)) return fail(res, 400, 'Unknown category.');
+  const category = clean(req.body?.category, 70);
+  if (!isCategoryImageKey(category)) return fail(res, 400, 'Unknown category.');
   const invalid = imageUploadError(req.file, 20 * 1024 * 1024);
   if (invalid) return fail(res, 400, invalid);
   let uploaded = null;
@@ -1176,8 +1178,8 @@ app.post('/api/admin/category-image', authenticate, requireAdmin, upload.single(
   }
 });
 app.delete('/api/admin/category-image/:category', authenticate, requireAdmin, async (req, res) => {
-  const category = clean(req.params.category, 40);
-  if (!CATEGORY_IMAGE_KEYS.includes(category)) return fail(res, 400, 'Unknown category.');
+  const category = clean(req.params.category, 70);
+  if (!isCategoryImageKey(category)) return fail(res, 400, 'Unknown category.');
   try {
     const { data: prior, error: readError } = await supabase.from('site_settings').select('value').eq('key', 'category_images').maybeSingle();
     if (readError) throw readError;
