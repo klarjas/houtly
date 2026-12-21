@@ -237,7 +237,7 @@
 | Shared stock management | Marketplace stock view | backend/inventory.js and inventory migrations |
 | Buyer/seller chat | Marketplace chat UI in app.js | backend/seller-chat.js |
 | Support chat (customer ↔ Admin) | `library-payment.js` — `openSupportChat()` / `window.openHoutlySupportChat()`; every entry point uses `data-support-chat` | backend/support-chat.js |
-| Storefront home, signboard header, skin try-on | `houtly-signboard.js` and `houtly-signboard.css` (Section 13.19) | index.html `.hs-home`, `.hs-cat` |
+| Storefront home (banner, newest rows, categories), signboard header | `houtly-signboard.js` and `houtly-signboard.css` (Section 13.19) | index.html `.hs-home`, `.hs-cat` |
 | Posting a product or a skin (website and Telegram) | `app.js` — `openListingTypeChooser()`, `renderProductForm(product, kind)`; `backend/post-bot.js` | `backend/server.js` `publishBotProduct()` (Section 13.20) |
 | Telegram order notifications | Marketplace account/order UI | backend/order-bot.js |
 | Database changes | Exact feature migration first | supabase/migrations/, schema.sql and owning backend module |
@@ -278,7 +278,7 @@ Marketplace is a static HTML/CSS/JavaScript application served from the Next.js 
 | theme.css | Shared theme tokens and Dark / Colorful theme values |
 | category-page.css | Category results layout, filters, sort controls and results bar |
 | mobile-responsive.css | Small-screen presentation layer |
-| houtly-signboard.js | Storefront home blocks, category menu, skin try-on and sketch map (Section 13.19) |
+| houtly-signboard.js | Storefront home blocks, category menu and sketch map (Sections 13.19, 13.22) |
 | houtly-signboard.css | Signboard header, app frame, home, product page and chat look; loaded last |
 | icons/houtly-badge.svg, icons/houtly-sign.svg, icons/houtly-sign-dark.svg (Dark theme, no white box) | HL badge and «ហ៊ួត លី / HOUT LY / 發利» lettering, redrawn from the owner's shop sign photo |
 | tailwind.css | Generated/compiled utility CSS asset; inspect build script before editing generated output |
@@ -293,7 +293,7 @@ Search these IDs in index.html, then find their references in app.js.
 
 | View | IDs / anchors |
 |---|---|
-| Home | view-home, `.hs-home` (hsNewList, hsTry, hsTiles), `.hs-shelf`, hsMap, homeTopCarousel (hidden), homeDeals, homeCategoriesTitle (hidden), homePromoRail, homePropertyList |
+| Home | view-home, `.hs-home` (`.hs-left`: homeTopCarousel, hsNewProductList, hsNewList; hsTiles), `.hs-shelf`, hsMap, homeDeals, homeCategoriesTitle (hidden), homePromoRail, homePropertyList |
 | Category results | marketplaceCategoryPage, view-category, categoryViewMount, categoryPageBreadcrumb, categoryResultsTitle, marketplaceTaxonomySidebar, marketplaceSubcategoryFilters, categoryResultsBar, productGrid, productLoadMore, productGridSentinel |
 | Product detail | view-product, productDetail |
 | Storefront | view-store, storefrontContent |
@@ -808,10 +808,10 @@ The owner approved the signboard storefront prototype for **frontend only** (pos
 - Header follows the physical shop sign: white board, pink block on the left that curves into a pink band below, HL badge and the sign lettering. Do not put the address or telephone number in the header.
 - The site sits in one centred column (max 1440px, `--hs-frame`; owner decision 2026-12-21, same width as the reload skeleton `#refreshSkeleton`, which must follow the real layout) with quiet gutters; the header is not wider than the column.
 - The header has one «ប្រភេទ» dropdown instead of a category row. The model finder is removed from the home page.
-- Home order: newest skins + «សាកបិត» try-on, category tiles, product shelf with tabs, contact with sketch map. The banner carousel stays in the markup with `hidden`; Admin banner records are untouched.
+- Home order (replaced by 13.22): newest skins + «សាកបិត» try-on, category tiles, product shelf with tabs, contact with sketch map. The banner carousel stays in the markup with `hidden`; Admin banner records are untouched.
 - Corners are rounded but restrained; large panels have a bigger bottom-left curve, like the sign. Main buttons are soft and borderless.
 - Dark keeps its existing palette.
-- The HL logo appears on a laptop lid only in «សាកបិត», small, with a switch to hide it. Normal product cards show no logo. Never draw another company's logo.
+- (Removed with «សាកបិត» in 13.22.) The HL logo appeared on a laptop lid only in «សាកបិត». Normal product cards show no logo. Never draw another company's logo.
 - Product photos are always real photos of finished work. The product-page demo («សាកមើល Demo») was cancelled by the owner on 2026-12-21: do not add it back, and no pattern image is stored. «សាកបិត» on the home page stays, with five built-in sample patterns.
 - Customers must always be able to reach Admin chat: header, phone bar, product page and contact entry points.
 
@@ -821,7 +821,7 @@ The owner approved the signboard storefront prototype for **frontend only** (pos
 |---|---|
 | `frontend/public/marketplace/houtly-signboard.js` — `window.HoutlySignboard.syncProducts()` | Redraws newest skins from `state.products`; called by `renderProducts()` in `app.js`; markup `#hsNewList` |
 | `frontend/public/marketplace/houtly-signboard.js` — `window.HoutlySignboard.renderShelfTabs()` | Tabs above the home product shelf; called by `renderProducts()` |
-| `frontend/public/marketplace/houtly-signboard.js` — `laptop()`, `lensOf()` | Code-drawn laptop in perspective, used by the try-on; the logo switch is stored in localStorage `houtly.skinLogo` |
+| `frontend/public/marketplace/houtly-signboard.js` — `laptop()`, `lensOf()` | Code-drawn laptop in perspective, used only by the skin category tile |
 | `frontend/public/marketplace/library-payment.js` — `window.openHoutlySupportChat({ about })`, `closeSupportChat()` | Admin support chat; phone Back closes it (`overlayBackGuard()`); asks a guest to sign in; `about` prefills the product name; uses the existing `/api/chat*` |
 | `frontend/public/marketplace/app.js` — `inferMarketplaceSubcategory()` | Accessories subcategory indexes corrected to match the current subcategory list |
 | `frontend/public/marketplace/app.js` — `supportChatLauncher` | Retired buyer-to-seller floating button; now always hidden |
@@ -854,3 +854,10 @@ The owner approved the signboard storefront prototype for **frontend only** (pos
 - Admin sees shortcuts: post a skin, post a product, stock (when available) and the Admin panel.
 - Frontend only; it uses the existing account, order, address, saved and Order Bot APIs.
 - 2026-12-21: in the Dark theme the header is plain (no sign edge or pink/blue band, one thin bottom line); the light theme keeps the sign. On PC the language button is an icon like the other header buttons.
+
+## 13.22 Owner decision — home layout with banner (2026-12-21)
+
+- Left column: the Admin banner (`#homeTopCarousel`, images from «Brand & បដា»; the old text overlay is hidden), then «ផលិតផលទើបមកដល់» (3 newest products that are not skins) and «ស្កុតទើបមកដល់» (3 newest skins). A row with nothing in it is hidden from customers.
+- Right column: «ប្រភេទ» (all categories). Phones and tablets stack the columns.
+- «សាកបិត» (the try-on) is removed from the home page by the owner. Do not add it back. This replaces the home order in 13.19.
+- Code: `renderNewest()` / `syncProducts()` in `houtly-signboard.js`; markup `.hs-left`, `#hsNewProducts`, `#hsNewSkins`, `.hs-cats` in `index.html`; reload skeleton follows the same layout.

@@ -171,6 +171,8 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ចុចបេះដូងលើទំនិញ ដើម្បីទុកមើលពេលក្រោយ។": { km: "ចុចបេះដូងលើទំនិញ ដើម្បីទុកមើលពេលក្រោយ។", 'zh-CN': "点击商品上的爱心，稍后查看。", en: "Tap the heart on a product to keep it here." },
   "ទំនិញដែលបានទទួលរួច នឹងបង្ហាញនៅទីនេះ។": { km: "ទំនិញដែលបានទទួលរួច នឹងបង្ហាញនៅទីនេះ។", 'zh-CN': "已收到的商品会显示在这里。", en: "Items you have received appear here." },
   // Signboard storefront (houtly-signboard.js)
+  "ផលិតផលទើបមកដល់": { km: "ផលិតផលទើបមកដល់", 'zh-CN': "新到商品", en: "New products" },
+  "ស្កុតទើបមកដល់": { km: "ស្កុតទើបមកដល់", 'zh-CN': "新到贴皮", en: "New skins" },
   "សូមភ្ជាប់ Telegram ជាមួយគណនីនេះជាមុនសិន។": { km: "សូមភ្ជាប់ Telegram ជាមួយគណនីនេះជាមុនសិន។", 'zh-CN': "请先将 Telegram 绑定到此账户。", en: "Link Telegram to this account first." },
   "ស្កុត": { km: "ស្កុត", 'zh-CN': "贴皮", en: "Skin" },
   "បិតស្គ្រីន ស្រោមទូរស័ព្ទ ឆ្នាំងសាក និងគ្រឿងផ្សេងៗ": { km: "បិតស្គ្រីន ស្រោមទូរស័ព្ទ ឆ្នាំងសាក និងគ្រឿងផ្សេងៗ", 'zh-CN': "贴膜、手机壳、充电器和其他配件", en: "Screen films, phone cases, chargers and more" },

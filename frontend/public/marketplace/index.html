@@ -230,9 +230,7 @@
     <div class="refresh-skeleton-header"><span class="refresh-skeleton-logo skeleton"></span><span class="refresh-skeleton-brand"><i class="skeleton"></i><i class="skeleton"></i></span><span class="refresh-skeleton-search skeleton"></span><span class="refresh-skeleton-action skeleton"></span></div>
     <div class="refresh-skeleton-content">
       <section class="refresh-page-skeleton" data-refresh-page="home">
-        <div class="hs-top"><div class="hs-new"><div class="refresh-skeleton-section"><i class="skeleton"></i><i class="skeleton"></i></div><div class="hs-new-list"><div class="hs-new-item"><span class="hs-photo skeleton"></span><i class="skeleton"></i><i class="skeleton"></i></div><div class="hs-new-item"><span class="hs-photo skeleton"></span><i class="skeleton"></i><i class="skeleton"></i></div><div class="hs-new-item"><span class="hs-photo skeleton"></span><i class="skeleton"></i><i class="skeleton"></i></div><div class="hs-new-item"><span class="hs-photo skeleton"></span><i class="skeleton"></i><i class="skeleton"></i></div><div class="hs-new-item"><span class="hs-photo skeleton"></span><i class="skeleton"></i><i class="skeleton"></i></div></div></div><div class="hs-try skeleton"></div></div>
-        <div class="refresh-skeleton-section"><i class="skeleton"></i><i class="skeleton"></i></div>
-        <div class="hs-tiles"><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></div>
+        <div class="hs-top"><div class="hs-left"><div class="hs-banner-sk skeleton"></div><div class="hs-new"><div class="refresh-skeleton-section"><i class="skeleton"></i><i class="skeleton"></i></div><div class="hs-new-list"><div class="hs-new-item"><span class="hs-photo skeleton"></span><i class="skeleton"></i><i class="skeleton"></i></div><div class="hs-new-item"><span class="hs-photo skeleton"></span><i class="skeleton"></i><i class="skeleton"></i></div><div class="hs-new-item"><span class="hs-photo skeleton"></span><i class="skeleton"></i><i class="skeleton"></i></div></div></div><div class="hs-new"><div class="refresh-skeleton-section"><i class="skeleton"></i><i class="skeleton"></i></div><div class="hs-new-list"><div class="hs-new-item"><span class="hs-photo skeleton"></span><i class="skeleton"></i><i class="skeleton"></i></div><div class="hs-new-item"><span class="hs-photo skeleton"></span><i class="skeleton"></i><i class="skeleton"></i></div><div class="hs-new-item"><span class="hs-photo skeleton"></span><i class="skeleton"></i><i class="skeleton"></i></div></div></div></div><div class="hs-cats skeleton"></div></div>
       </section>
       <section class="refresh-page-skeleton" data-refresh-page="category">
         <div class="refresh-crumb"><i class="skeleton"></i><i class="skeleton"></i></div>
@@ -441,34 +439,33 @@
       <!-- Signboard home: newest skins and «សាកបិត» side by side, then the category tiles (houtly-signboard.js / .css). -->
       <section class="hs-home shell" aria-label="Houtly">
         <div class="hs-top">
-          <section class="hs-new" aria-labelledby="hsNewTitle">
-            <header class="hs-new-head"><h1 id="hsNewTitle">ស្កុតទើបមកដល់ថ្មី</h1>
-              <button type="button" class="hs-link hs-admin-only" data-hs-post><span data-icon="plus" data-icon-size="16" aria-hidden="true"></span><span>ផុសស្កុតថ្មី</span></button>
-              <button type="button" class="hs-link" id="hsNewAll" data-home-category data-category="computer_accessories" data-home-subcategory="all">មើលទាំងអស់</button></header>
-            <div class="hs-new-list" id="hsNewList" aria-busy="true"></div>
-          </section>
-          <section class="hs-try" id="hsTry" aria-label="សាកបិត">
-            <div class="hs-seg" role="group" aria-label="Device type" data-i18n-attr="aria-label:Device type"><button type="button" data-hs-device="phone" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><span data-i18n="Phone">ទូរស័ព្ទ</span></button><button type="button" data-hs-device="tablet" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M11 18h2"/></svg><span data-i18n="Tablet">ថេប្លេត</span></button><button type="button" data-hs-device="laptop" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M3 19h18"/></svg><span data-i18n="Computer">កុំព្យូទ័រ</span></button></div>
-            <svg class="hs-stage" id="hsStage" viewBox="0 10 520 330" role="img" aria-label="អូសដើម្បីសាកបិត"></svg>
-            <label class="hs-hint" for="hsRange">អូសដើម្បីសាកបិត</label>
-            <input type="range" class="hs-range" id="hsRange" min="0" max="100" value="66">
-            <div class="hs-swatches" id="hsSwatches"></div>
-            <div class="hs-logo" id="hsLogo"></div>
-          </section>
+          <div class="hs-left">
+            <div class="home-hero-carousel" id="homeTopCarousel" role="region" aria-label="Banner">
+              <div class="home-hero-slide is-active"><img src="/marketplace/banner-placeholder-1.svg" alt="Featured promotion placeholder" data-i18n-attr="alt:Featured promotion placeholder"><div class="home-hero-copy"><span>HOUTLY ACCESSORIES STORE</span><h1>Upgrade your everyday tech.</h1><p>Discover screen protection, computer skins and everyday accessories selected for your devices.</p></div></div>
+              <div class="home-hero-slide"><img alt=""><div class="home-hero-copy"><span data-i18n="NEW ARRIVALS">NEW ARRIVALS</span><h2 data-i18n="Find your next favorite thing.">Find your next favorite thing.</h2><p data-i18n="Browse new products from local sellers.">Browse new products from local sellers.</p></div></div>
+              <div class="home-hero-slide"><img alt=""><div class="home-hero-copy"><span data-i18n="HOUTLY PICKS">HOUTLY PICKS</span><h2 data-i18n="Accessories for your devices.">Accessories for your devices.</h2><p data-i18n="Screen protectors and computer skins for all types.">Screen protectors and computer skins for all types.</p></div></div>
+              <div class="home-hero-admin"><button type="button" data-hero-image-edit aria-label="ប្តូររូប banner" title="ប្តូររូប banner"><span data-icon="camera" data-icon-size="14"></span><span>ប្តូររូប</span></button><button type="button" data-hero-image-remove aria-label="ដករូបចេញ" title="ដករូបចេញ"><span data-icon="x" data-icon-size="14"></span></button></div>
+              <div class="home-hero-dots"><button type="button" data-hero-go="0" class="is-active" aria-label="Banner 1" data-i18n-attr="aria-label:Banner 1"></button><button type="button" data-hero-go="1" aria-label="Banner 2" data-i18n-attr="aria-label:Banner 2"></button><button type="button" data-hero-go="2" aria-label="Banner 3" data-i18n-attr="aria-label:Banner 3"></button></div>
+            </div>
+            <section class="hs-new" id="hsNewProducts" aria-labelledby="hsNewProductTitle">
+              <header class="hs-new-head"><h2 id="hsNewProductTitle">ផលិតផលទើបមកដល់</h2>
+                <button type="button" class="hs-link hs-admin-only" data-hs-post="product"><span data-icon="plus" data-icon-size="16" aria-hidden="true"></span><span>ផុសផលិតផល</span></button>
+                <button type="button" class="hs-link" id="hsNewProductAll" data-home-category data-category="computer_accessories" data-home-subcategory="all">មើលទាំងអស់</button></header>
+              <div class="hs-new-list" id="hsNewProductList" aria-busy="true"></div>
+            </section>
+            <section class="hs-new" id="hsNewSkins" aria-labelledby="hsNewSkinTitle">
+              <header class="hs-new-head"><h2 id="hsNewSkinTitle">ស្កុតទើបមកដល់</h2>
+                <button type="button" class="hs-link hs-admin-only" data-hs-post="skin"><span data-icon="plus" data-icon-size="16" aria-hidden="true"></span><span>ផុសស្កុតថ្មី</span></button>
+                <button type="button" class="hs-link" id="hsNewSkinAll" data-home-category data-category="computer_accessories" data-home-subcategory="all">មើលទាំងអស់</button></header>
+              <div class="hs-new-list" id="hsNewList" aria-busy="true"></div>
+            </section>
+          </div>
+          <section class="hs-cats" aria-labelledby="hsCatsTitle"><h2 id="hsCatsTitle">ប្រភេទ</h2><div class="hs-tiles" id="hsTiles"></div></section>
         </div>
-        <section class="hs-cats" aria-labelledby="hsCatsTitle"><h2 id="hsCatsTitle">ប្រភេទ</h2><div class="hs-tiles" id="hsTiles"></div></section>
       </section>
 
       <section class="home-top-sections shell" aria-label="Houtly accessories store">
         <section class="home-hero-grid" aria-label="Featured banners" data-i18n-attr="aria-label:Featured banners">
-          <!-- Not shown in the signboard design; kept so saved Admin banners and their tools stay intact. -->
-          <div class="home-hero-carousel" id="homeTopCarousel" hidden>
-            <div class="home-hero-slide is-active"><img src="/marketplace/banner-placeholder-1.svg" alt="Featured promotion placeholder" data-i18n-attr="alt:Featured promotion placeholder"><div class="home-hero-copy"><span>HOUTLY ACCESSORIES STORE</span><h1>Upgrade your everyday tech.</h1><p>Discover screen protection, computer skins and everyday accessories selected for your devices.</p></div></div>
-            <div class="home-hero-slide"><img alt=""><div class="home-hero-copy"><span data-i18n="NEW ARRIVALS">NEW ARRIVALS</span><h2 data-i18n="Find your next favorite thing.">Find your next favorite thing.</h2><p data-i18n="Browse new products from local sellers.">Browse new products from local sellers.</p></div></div>
-            <div class="home-hero-slide"><img alt=""><div class="home-hero-copy"><span data-i18n="HOUTLY PICKS">HOUTLY PICKS</span><h2 data-i18n="Accessories for your devices.">Accessories for your devices.</h2><p data-i18n="Screen protectors and computer skins for all types.">Screen protectors and computer skins for all types.</p></div></div>
-            <div class="home-hero-admin"><button type="button" data-hero-image-edit aria-label="ប្តូររូប banner" title="ប្តូររូប banner"><span data-icon="camera" data-icon-size="14"></span><span>ប្តូររូប</span></button><button type="button" data-hero-image-remove aria-label="ដករូបចេញ" title="ដករូបចេញ"><span data-icon="x" data-icon-size="14"></span></button></div>
-            <div class="home-hero-dots"><button type="button" data-hero-go="0" class="is-active" aria-label="Banner 1" data-i18n-attr="aria-label:Banner 1"></button><button type="button" data-hero-go="1" aria-label="Banner 2" data-i18n-attr="aria-label:Banner 2"></button><button type="button" data-hero-go="2" aria-label="Banner 3" data-i18n-attr="aria-label:Banner 3"></button></div>
-          </div>
           <section class="home-highlights" aria-label="បញ្ចុះតម្លៃ" hidden>
             <div class="home-hl-block"><div class="home-hl-head"><h2><span data-icon="percent" data-icon-size="15"></span>បញ្ចុះតម្លៃ</h2></div><div class="home-hl-items" id="homeDeals"></div></div>
 

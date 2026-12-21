@@ -1,5 +1,5 @@
-/* Houtly signboard storefront (2026-12-21): header category menu, «ស្កុតទើបមកដល់ថ្មី», «សាកបិត»,
-   category tiles and shop map.
+/* Houtly signboard storefront (2026-12-21): header category menu, home banner rows
+   «ផលិតផលទើបមកដល់» and «ស្កុតទើបមកដល់», category tiles and shop map.
    Loaded after app.js and reuses its session, state, api, icons and translations. No backend calls of its own. */
 (() => {
   const $id = id => document.getElementById(id);
@@ -37,21 +37,7 @@
   const LID = lensOf(380, 250, [[119, 20], [396, 20], [349, 300], [90, 210]]), DECK = lensOf(380, 250, [[90, 210], [349, 300], [430, 216], [240, 155]]);
   const PLATE = path(roundRect(380, 250, 17), LID), FLOOR = path(roundRect(380, 250, 17), DECK);
 
-  // Houtly badge (joined H and L, crown, laurel) redrawn from the shop sign. Units: -50..50 around the centre.
-  // The same artwork is in icons/houtly-badge.svg; here it is drawn through a lens so it lies on the lid.
-  const HL = [[-23.3, -18.7], [-6.6, -18.7], [-6.6, -15.5], [-11.5, -15.5], [-11.5, -3.5], [2.4, -3.5], [2.4, -15.5], [-.7, -15.5], [-.7, -18.7], [15.8, -18.7], [15.8, -15.5], [10.9, -15.5], [10.9, 14], [19.5, 14], [23.2, 7.9], [25.4, 7.9], [25.4, 17.7], [-2, 17.7], [-2, 14.5], [2.4, 14.5], [2.4, .9], [-11.5, .9], [-11.5, 14.5], [-6.9, 14.5], [-6.9, 17.7], [-23.6, 17.7], [-23.6, 14.5], [-19.5, 14.5], [-19.5, -15.5], [-23.3, -15.5]];
-  const CROWN = [[1.2, -20.4], [-.2, -26.6], [4.4, -23.6], [7.9, -28.8], [11.4, -23.6], [16, -26.6], [14.6, -20.4]];
-  const leaf = (angle, side, tilt) => {
-    const b = angle * Math.PI / 180, x = 40 * Math.cos(b), y = 40 * Math.sin(b), q = b - side * Math.PI / 2 + side * tilt, c = Math.cos(q), n = Math.sin(q);
-    return Array.from({ length: 16 }, (_, i) => { const t = i < 8 ? i / 7 : (15 - i) / 7, w = (i < 8 ? 1 : -1) * 3.7 * Math.sin(Math.PI * t ** .75), l = 20.5 * t; return [x + l * c - w * n, y + l * n + w * c]; });
-  };
-  const WREATH = [1, -1].flatMap(d => Array.from({ length: 8 }, (_, i) => 64 - i * 18.7).flatMap(a => { const g = d > 0 ? a : 180 - a; return [leaf(g, d, .2), leaf(g, d, -.42)]; }));
-  const badge = (lens, cx, cy, k) => {
-    const p = list => path(list.map(([x, y]) => [cx + x * k, cy + y * k]), lens), disc = ring(cx, cy, 48.5 * k, 96);
-    return `<path d="${path(disc.map(([x, y]) => [x + 2.4 * k, y + 2.6 * k]), lens)}" fill="#252c8e"/><path d="${path(disc, lens)}" fill="#f6f5fc"/><path d="${WREATH.map(p).join('')}" fill="url(#hsBronze)" stroke="#f6f5fc" stroke-width="${(.9 * k).toFixed(2)}"/><path d="${p(HL)}${p(CROWN)}" fill="url(#hsBronze)"/>`;
-  };
-
-  // Sample patterns for «សាកបិត».
+  // Pattern drawn on the skin category tile.
   const run = (length, step, draw) => Array.from({ length: Math.ceil(length / step) + 1 }, (_, i) => draw(i * step)).join('');
   const wavy = (lens, y, amp, period) => path(Array.from({ length: 96 }, (_, i) => [i * 4, y + amp * Math.sin(i * 4 / period * 2 * Math.PI)]), lens, true);
   const SAMPLE = {
@@ -75,7 +61,6 @@
     <linearGradient id="hsMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f4f8"/><stop offset=".5" stop-color="#cfd3de"/><stop offset="1" stop-color="#e3e6ee"/></linearGradient>
     <linearGradient id="hsSide" x1="0" x2="1"><stop offset="0" stop-color="#8d93a5"/><stop offset=".12" stop-color="#d5d9e3"/><stop offset=".6" stop-color="#b3b8c7"/><stop offset="1" stop-color="#8a90a2"/></linearGradient>
     <linearGradient id="hsSheen" x1="0" y1="0" x2="1" y2=".8"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".34" stop-color="#fff" stop-opacity=".05"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset=".56" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
-    <linearGradient id="hsBronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c4350"/><stop offset=".5" stop-color="#8d6656"/><stop offset="1" stop-color="#514350"/></linearGradient>
     <filter id="hsSoft" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="9"/></filter>
     <clipPath id="hsCut"><path d="${PLATE}"/></clipPath></defs></svg>`;
 
@@ -127,7 +112,7 @@
     });
   }
 
-  /* ---------- 4. Home: «ស្កុតទើបមកដល់ថ្មី» ---------- */
+  /* ---------- 4. Home: newest products and skins ---------- */
   let newest = null;     // null = still loading
   const firstPhoto = product => (product.product_images || []).filter(item => item.image_url).sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0))[0]?.image_url || '';
   function newTile(product, index) {
@@ -135,113 +120,30 @@
     return `<article class="hs-new-item"><button type="button" class="hs-new-open" data-home-product="${esc(product.id)}"><span class="hs-photo">${photo ? `<img src="${esc(photo)}" alt="" loading="${index ? 'lazy' : 'eager'}" decoding="async">` : ic('image', 30)}</span><b data-user-content>${esc(product.title)}</b></button>
       <small>${timeAgoKm(product.created_at)}</small><div class="hs-new-foot"><span class="hs-price${off ? ' is-off' : ''}">${money(price)}${off ? `<s>${money(product.original_price)}</s>` : ''}</span></div></article>`;
   }
+  // Two rows of three: newest products (not skins) and newest skins. An empty row is hidden from customers.
   function renderNewest() {
-    const list = $id('hsNewList');
-    if (!list) return;
-    const onlySkins = newest === null || newest.skins;
-    $id('hsNewTitle').textContent = T(onlySkins ? 'ស្កុតទើបមកដល់ថ្មី' : 'ទំនិញទើបមកដល់ថ្មី');
-    $id('hsNewAll').dataset.homeSubcategory = onlySkins ? subValue(SKINS) : 'all';
-    list.setAttribute('aria-busy', String(newest === null));
-    homeSetHtml(list, newest === null
-      ? Array.from({ length: 5 }, () => '<div class="hs-new-item" aria-hidden="true"><span class="hs-photo skeleton"></span><span class="skeleton hs-sk"></span><span class="skeleton hs-sk is-short"></span></div>').join('')
-      : newest.items.length ? newest.items.map(newTile).join('') : `<p class="hs-empty">${esc(T('មិនទាន់មានទំនិញទេ'))}</p>`);
+    const rows = [['hsNewProductList', 'hsNewProducts', 'hsNewProductAll', newest?.products, 'all'], ['hsNewList', 'hsNewSkins', 'hsNewSkinAll', newest?.skins, subValue(SKINS)]];
+    rows.forEach(([listId, sectionId, allId, items, sub]) => {
+      const list = $id(listId);
+      if (!list) return;
+      $id(allId).dataset.homeSubcategory = sub;
+      list.setAttribute('aria-busy', String(newest === null));
+      $id(sectionId).hidden = newest !== null && !items.length && !document.body.classList.contains('is-site-admin');
+      homeSetHtml(list, newest === null
+        ? Array.from({ length: 3 }, () => '<div class="hs-new-item" aria-hidden="true"><span class="hs-photo skeleton"></span><span class="skeleton hs-sk"></span><span class="skeleton hs-sk is-short"></span></div>').join('')
+        : items.length ? items.map(newTile).join('') : `<p class="hs-empty">${esc(T('មិនទាន់មានទំនិញទេ'))}</p>`);
+    });
   }
   // Called by renderProducts() in app.js each time the full, unsearched product list is on hand.
   function syncProducts() {
     if (state.searchTerm || state.activeCategory !== CATEGORY) return;
     const items = state.products.filter(item => item.listing_type === 'product').sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
-    const skins = items.filter(item => inferMarketplaceSubcategory(item) === subValue(SKINS));
-    newest = { skins: skins.length > 0, items: (skins.length ? skins : items).slice(0, 5) };
+    const isSkin = item => inferMarketplaceSubcategory(item) === subValue(SKINS);
+    newest = { products: items.filter(item => !isSkin(item)).slice(0, 3), skins: items.filter(isSkin).slice(0, 3) };
     renderNewest();
   }
 
-  /* ---------- 5. Home: «សាកបិត» ---------- */
-  const FILM_LABELS = { clear: 'ថ្លា', matte: 'ម៉ាត់', privacy: 'ការពារការលួចមើល' };
-  const LOGO_KEY = 'houtly.skinLogo';
-  const tryOn = { device: 'laptop', skin: 'krama', film: 'clear', amount: 66, logo: true };
-  try { tryOn.logo = localStorage.getItem(LOGO_KEY) !== '0'; } catch {}
-  const area = () => ({ laptop: [0, 0, 380, 250], phone: [177, 30, 166, 360], tablet: [136, 30, 248, 360] })[tryOn.device];
-  const lens = () => tryOn.device === 'laptop' ? LID : FLAT;
-  const logo = () => tryOn.logo ? badge(LID, 190, 125, .6) : '';
-  const logoSwitch = () => `<button type="button" class="hs-switch" role="switch" aria-checked="${tryOn.logo}" data-hs-logo><i aria-hidden="true"></i><span>${esc(T('ឡូហ្គោ Houtly'))}</span></button>`;
-  const choices = () => tryOn.device === 'laptop'
-    ? Object.entries(SAMPLE).map(([key, item]) => [key, T(item.label)])
-    : Object.entries(FILM_LABELS).map(([key, label]) => [key, T(label)]);
-  function swatch(key) {
-    if (tryOn.device !== 'laptop') return screen(0, 0, 60, 60) + film(key, 0, 0, 60, 60);
-    return `<g transform="translate(-6 -6)">${SAMPLE[key].draw(FLAT, 'M0 0H380V250H0z')}</g>`;
-  }
-  function drawStage() {
-    const stage = $id('hsStage');
-    if (!stage) return;
-    const [x, y, w, h] = area(), phone = tryOn.device === 'phone', on = art => `<g clip-path="url(#hsLaid)">${art}</g>`;
-    stage.setAttribute('viewBox', tryOn.device === 'laptop' ? '0 10 520 330' : '0 0 520 420');
-    stage.innerHTML = `<defs><clipPath id="hsScreen"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${phone ? 22 : 12}"/></clipPath><clipPath id="hsLaid"><path id="hsLaidPath" d=""/></clipPath></defs>`
-      + (tryOn.device === 'laptop' ? laptop(on(skinArt(tryOn.skin) + logo()))
-        : `<rect x="${x - 10}" y="${y - 12}" width="${w + 20}" height="${h + 24}" rx="${phone ? 32 : 22}" fill="#2b2f45" stroke="var(--hs-device)" stroke-width="2"/><g clip-path="url(#hsScreen)">${screen(x, y, w, h)}</g>` + on(`<g clip-path="url(#hsScreen)">${film(tryOn.film, x, y, w, h)}</g>`))
-      + '<g id="hsTool"></g>';
-    layTo(tryOn.amount);
-  }
-  function layTo(amount) {
-    tryOn.amount = Math.max(0, Math.min(100, amount));
-    const laid = $id('hsLaidPath');
-    if (!laid) return;
-    const [x, y, w, h] = area(), edge = x + w * tryOn.amount / 100, middle = y + h / 2, shape = (a, b, c, d) => path(quad(a, b, c, d), lens());
-    laid.setAttribute('d', shape(x, y, Math.max(.1, w * tryOn.amount / 100), h));
-    $id('hsTool').innerHTML = `<path d="${path([[edge, y - 8], [edge, y + h + 8]], lens(), true)}" stroke="#fff" stroke-width="3"/><path d="${shape(edge, middle - 52, 42, 104)}" fill="#ff7a52"/><path d="${shape(edge, middle - 52, 8, 104)}" fill="#d93616"/><path d="${shape(edge + 19, middle - 18, 3, 36) + shape(edge + 27, middle - 18, 3, 36)}" fill="#fff" fill-opacity=".75"/>`;
-    $id('hsRange').value = tryOn.amount;
-  }
-  let frame = 0;
-  function layAgain() {
-    cancelAnimationFrame(frame);
-    if (prefersReducedMotion()) { layTo(100); return; }
-    const start = performance.now(), step = now => {
-      const q = Math.max(0, Math.min(1, (now - start) / 900));
-      layTo(100 * (1 - (1 - q) ** 3));
-      if (q < 1) frame = requestAnimationFrame(step);
-    };
-    frame = requestAnimationFrame(step);
-  }
-  function drawTryControls() {
-    const root = $id('hsTry');
-    if (!root) return;
-    root.querySelectorAll('[data-hs-device]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.hsDevice === tryOn.device)));
-    const current = tryOn.device === 'laptop' ? tryOn.skin : tryOn.film;
-    $id('hsSwatches').innerHTML = choices().map(([key, label]) => `<button type="button" data-hs-pick="${esc(key)}" aria-pressed="${key === current}"><svg viewBox="0 0 60 60" aria-hidden="true">${swatch(key)}</svg><span>${esc(label)}</span></button>`).join('');
-    $id('hsLogo').innerHTML = tryOn.device === 'laptop' ? logoSwitch() : '';
-  }
-  function setLogo() {
-    tryOn.logo = !tryOn.logo;
-    try { localStorage.setItem(LOGO_KEY, tryOn.logo ? '1' : '0'); } catch {}
-    document.querySelectorAll('[data-hs-logo]').forEach(button => button.setAttribute('aria-checked', String(tryOn.logo)));
-    drawStage();
-  }
-  function bindTryOn() {
-    const root = $id('hsTry'), stage = $id('hsStage');
-    if (!root || !stage) return;
-    root.addEventListener('click', event => {
-      const device = event.target.closest('[data-hs-device]'), pick = event.target.closest('[data-hs-pick]');
-      if (device) { tryOn.device = device.dataset.hsDevice; drawTryControls(); drawStage(); layAgain(); }
-      if (pick) {
-        tryOn[tryOn.device === 'laptop' ? 'skin' : 'film'] = pick.dataset.hsPick;
-        root.querySelectorAll('[data-hs-pick]').forEach(button => button.setAttribute('aria-pressed', String(button === pick)));
-        drawStage(); layAgain();
-      }
-    });
-    $id('hsRange').addEventListener('input', event => { cancelAnimationFrame(frame); layTo(Number(event.target.value)); });
-    let dragging = false;
-    const move = event => {
-      if (!dragging) return;
-      const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(stage.getScreenCTM().inverse()), [x, , w] = area();
-      cancelAnimationFrame(frame);
-      layTo((tryOn.device === 'laptop' ? lens().from(point.x, point.y)[0] : (point.x - x) / w) * 100);
-    };
-    stage.addEventListener('pointerdown', event => { dragging = true; move(event); });
-    window.addEventListener('pointermove', move);
-    ['pointerup', 'pointercancel'].forEach(type => window.addEventListener(type, () => { dragging = false; }));
-  }
-
-  /* ---------- 6. Home: category tiles and shelf tabs ---------- */
+  /* ---------- 5. Home: category tiles and shelf tabs ---------- */
   function renderTiles() {
     const root = $id('hsTiles');
     if (!root) return;
@@ -257,29 +159,28 @@
       .map(([value, label]) => `<button type="button" data-hs-shelf="${esc(value)}" aria-pressed="${value === current}">${esc(T(label))}</button>`).join('');
   }
 
-  /* ---------- 7. Shop map ---------- */
+  /* ---------- 6. Shop map ---------- */
   function renderMap() {
     const root = $id('hsMap');
     if (!root) return;
     root.innerHTML = `<svg viewBox="0 0 640 330" role="img" aria-label="${esc(T('គំនូសសង្ខេប មិនតាមមាត្រដ្ឋាន'))}"><path d="M0 165h640v64H0zM490 0h64v330h-64z" fill="var(--hs-tint-2)"/><path d="M0 197h482M562 197h78" stroke="var(--theme-surface)" stroke-width="3" stroke-dasharray="16 12"/><rect x="84" y="84" width="104" height="74" rx="8" fill="#e94b91"/><path d="M84 92q0-8 8-8h88q8 0 8 8v14H84z" fill="#d93616"/><path d="M122 158v-34h28v34z" fill="#fff"/><rect x="198" y="64" width="84" height="94" rx="8" fill="var(--hs-device)"/><text x="136" y="68" text-anchor="middle" class="is-name">Houtly</text><text x="240" y="50" text-anchor="middle">BRED BANK</text><rect x="508" y="92" width="28" height="66" rx="10" fill="#2b2f45"/><circle cx="522" cy="106" r="7" fill="#d93616"/><circle cx="522" cy="125" r="7" fill="#ffc36b"/><circle cx="522" cy="144" r="7" fill="#58b98a"/><text x="478" y="82" text-anchor="end">${esc(T('ស្តុប D.N. (iBC)'))}</text><path d="M136 252h386M136 244v16M522 244v16" stroke="var(--hs-accent)" stroke-width="2"/><text x="312" y="280" text-anchor="middle">${esc(T('ប្រហែល 250 ម៉ែត្រ'))}</text><text x="14" y="221">${esc(T('ផ្លូវកម្ពុជាក្រោម (St.128)'))}</text><text x="14" y="318" class="is-note">${esc(T('គំនូសសង្ខេប មិនតាមមាត្រដ្ឋាន'))}</text></svg>`;
   }
 
-  /* ---------- 8. Wiring ---------- */
+  /* ---------- 7. Wiring ---------- */
   document.addEventListener('click', event => {
     const target = event.target;
     const chat = target.closest('[data-support-chat]');
     if (chat) { void window.openHoutlySupportChat?.({ about: chat.dataset.about || '' }); return; }
-    if (target.closest('[data-hs-logo]')) { setLogo(); return; }
     const shelf = target.closest('[data-hs-shelf]');
     if (shelf) { state.activeSubcategory = shelf.dataset.hsShelf; renderShelfTabs(); renderProducts(); return; }
-    if (target.closest('[data-hs-post]')) void renderProductForm(null, 'skin');
+    const post = target.closest('[data-hs-post]');
+    if (post) void renderProductForm(null, post.dataset.hsPost || 'skin');
   });
   function renderAll() {
-    renderCategoryMenu(); renderNewest(); drawTryControls(); drawStage(); renderTiles(); renderShelfTabs(); renderMap();
+    renderCategoryMenu(); renderNewest(); renderTiles(); renderShelfTabs(); renderMap();
   }
   document.body.insertAdjacentHTML('beforeend', defsSvg());
   bindCategoryMenu();
-  bindTryOn();
   renderAll();
   if (state.products.length) syncProducts();
   window.addEventListener('houtly:locale-change', renderAll);
