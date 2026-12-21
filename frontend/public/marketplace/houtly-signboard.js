@@ -213,7 +213,47 @@
   function renderMap() {
     const root = $id('hsMap');
     if (!root) return;
-    root.innerHTML = `<svg viewBox="0 0 640 330" role="img" aria-label="${esc(T('គំនូសសង្ខេប មិនតាមមាត្រដ្ឋាន'))}"><path d="M0 165h640v64H0zM490 0h64v330h-64z" fill="var(--hs-tint-2)"/><path d="M0 197h482M562 197h78" stroke="var(--theme-surface)" stroke-width="3" stroke-dasharray="16 12"/><rect x="84" y="84" width="104" height="74" rx="8" fill="#e94b91"/><path d="M84 92q0-8 8-8h88q8 0 8 8v14H84z" fill="#d93616"/><path d="M122 158v-34h28v34z" fill="#fff"/><rect x="198" y="64" width="84" height="94" rx="8" fill="var(--hs-device)"/><text x="136" y="68" text-anchor="middle" class="is-name">Houtly</text><text x="240" y="50" text-anchor="middle">BRED BANK</text><rect x="508" y="92" width="28" height="66" rx="10" fill="#2b2f45"/><circle cx="522" cy="106" r="7" fill="#d93616"/><circle cx="522" cy="125" r="7" fill="#ffc36b"/><circle cx="522" cy="144" r="7" fill="#58b98a"/><text x="478" y="82" text-anchor="end">${esc(T('ស្តុប D.N. (iBC)'))}</text><path d="M136 252h386M136 244v16M522 244v16" stroke="var(--hs-accent)" stroke-width="2"/><text x="312" y="280" text-anchor="middle">${esc(T('ប្រហែល 250 ម៉ែត្រ'))}</text><text x="14" y="221">${esc(T('ផ្លូវកម្ពុជាក្រោម (St.128)'))}</text><text x="14" y="318" class="is-note">${esc(T('គំនូសសង្ខេប មិនតាមមាត្រដ្ឋាន'))}</text></svg>`;
+    // A small animated street plan: the light turns green, a rider in a helmet rides from the D.N. stop to the shop.
+    const dash = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="var(--hs-map-dash)" stroke-width="3" stroke-dasharray="14 12"/>`;
+    const awning = Array.from({ length: 6 }, (_, i) => `<path d="M${108 + i * 18} 78h18v10a9 9 0 0 1-18 0z" fill="${i % 2 ? '#fff' : '#e8413a'}"/>`).join('');
+    root.innerHTML = `<svg viewBox="0 0 640 330" role="img" aria-label="${esc(T('គំនូសសង្ខេប មិនតាមមាត្រដ្ឋាន'))}">
+      <rect width="640" height="330" rx="22" fill="var(--hs-map-bg)"/>
+      <path d="M0 150h640v58H0z" fill="var(--hs-map-road)"/><path d="M420 0h58v330h-58z" fill="var(--hs-map-road)"/>
+      ${dash(0, 179, 412, 179)}${dash(486, 179, 640, 179)}${dash(449, 0, 449, 142)}${dash(449, 216, 449, 330)}
+      <rect x="96" y="132" width="146" height="18" rx="4" fill="var(--hs-map-walk)"/>
+      <text x="162" y="44" text-anchor="middle" class="is-name">Houtly</text>
+      <rect x="128" y="52" width="68" height="20" rx="10" fill="#fff" stroke="#e94b91" stroke-width="2"/>
+      <text x="162" y="66" text-anchor="middle" class="is-sign">ហ៊ួត លី</text>
+      <rect x="110" y="86" width="104" height="46" fill="#f06a9f"/>${awning}
+      <rect x="120" y="98" width="46" height="26" rx="3" fill="#cfe8fb"/><path d="M120 111h46M143 98v26" stroke="#9cc7e8" stroke-width="2"/>
+      <rect x="176" y="98" width="28" height="34" rx="2" fill="#fff"/><circle cx="198" cy="116" r="2" fill="#e94b91"/>
+      <text x="290" y="58" text-anchor="middle" class="is-bank">BRED BANK</text>
+      <rect x="248" y="70" width="84" height="62" rx="8" fill="var(--hs-map-bank)"/>
+      <path d="M268 80v44M290 80v44M312 80v44" stroke="var(--hs-map-bg)" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/>
+      <text x="449" y="26" text-anchor="middle" class="is-stop">${esc(T('ស្តុប D.N. (iBC)'))}</text>
+      <path d="M512 118v32" stroke="#5b616c" stroke-width="4"/>
+      <rect x="497" y="50" width="30" height="74" rx="10" fill="#1e2028"/>
+      <circle cx="512" cy="66" r="8" class="hs-lamp is-red"/><circle cx="512" cy="87" r="8" class="hs-lamp is-amber"/><circle cx="512" cy="108" r="8" class="hs-lamp is-green"/>
+      <g class="hs-rider" aria-hidden="true">
+        <ellipse cx="27" cy="40" rx="25" ry="3.5" fill="#000" opacity=".2"/>
+        <circle cx="9" cy="31" r="8.5" fill="#1c1d24"/><circle cx="9" cy="31" r="3.4" fill="#a3a9b8"/>
+        <circle cx="45" cy="31" r="8.5" fill="#1c1d24"/><circle cx="45" cy="31" r="3.4" fill="#a3a9b8"/>
+        <path d="M9 31 16 12" stroke="#6b7280" stroke-width="3" stroke-linecap="round"/>
+        <path d="M5 23q2-8 11-9l5 9h17l6-6q8 0 10 9l-3 4H17z" fill="#e94b91"/>
+        <circle cx="6.5" cy="20.5" r="2.6" fill="#ffe08a"/>
+        <path d="M27 18h17q4 0 4 4H26z" fill="#2b2f45"/>
+        <path d="M33 19l-7 6-4 4" stroke="#3b3f55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M34 19 27 2" stroke="#3b3f55" stroke-width="9" stroke-linecap="round"/>
+        <path d="M27 6l-9 6" stroke="#3b3f55" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M14 12h7" stroke="#1c1d24" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="25" cy="-5" r="8" fill="#fff" stroke="#c9cdd8" stroke-width="1.2"/>
+        <rect x="15.8" y="-8.6" width="10.5" height="6" rx="3" fill="#2b2f45"/><path d="M18 -7.4h4" stroke="#fff" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M24 -13a8 8 0 0 1 8.5 6" stroke="#e94b91" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      </g>
+      <text x="20" y="238" class="is-street">${esc(T('ផ្លូវកម្ពុជាក្រោម (St.128)'))}</text>
+      <path d="M162 262v16M162 270h287M449 262v16" stroke="#f06a9f" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <text x="305" y="302" text-anchor="middle" class="is-note">${esc(T('ប្រហែល 250 ម៉ែត្រ'))}</text>
+    </svg>`;
   }
 
   /* ---------- 8. Admin › «ទំព័រដើម» editor ---------- */
