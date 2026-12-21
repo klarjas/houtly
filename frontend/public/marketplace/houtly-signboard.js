@@ -171,11 +171,10 @@
   const firstPhoto = product => (product.product_images || []).filter(item => item.image_url).sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0))[0]?.image_url || '';
   function newTile(product, index) {
     const price = product.display_price ?? product.price, off = discountPercent(product.original_price, price), photo = firstPhoto(product);
-    // Store card: photo, heart, name, price and «បញ្ចូលកន្ត្រក» (owner's reference design, 2026-12-21).
+    // Store card: photo, heart, name, and the price with a cart icon beside it (owner 2026-12-21).
     return `<article class="hs-new-item"><button type="button" class="hs-new-open" data-home-product="${esc(product.id)}"><span class="hs-photo">${photo ? `<img src="${esc(photo)}" alt="" loading="${index ? 'lazy' : 'eager'}" decoding="async">` : ic('image', 30)}</span><b data-user-content>${esc(product.title)}</b></button>
       <span class="hs-card-save">${typeof saveHeartButton === 'function' ? saveHeartButton(product.listing_type || 'product', product.id) : ''}</span>
-      <div class="hs-new-foot"><span class="hs-price${off ? ' is-off' : ''}">${money(price)}${off ? `<s>${money(product.original_price)}</s>` : ''}</span></div>
-      <button type="button" class="hs-cart-btn" data-hs-cart="${esc(product.id)}">${ic('cart', 16)}<span>${esc(T('បញ្ចូលកន្ត្រក'))}</span></button></article>`;
+      <div class="hs-new-foot"><span class="hs-price${off ? ' is-off' : ''}">${money(price)}${off ? `<s>${money(product.original_price)}</s>` : ''}</span><button type="button" class="hs-cart-icon" data-hs-cart="${esc(product.id)}" aria-label="${esc(T('បញ្ចូលកន្ត្រក'))}" title="${esc(T('បញ្ចូលកន្ត្រក'))}">${ic('cart', 18)}</button></div></article>`;
   }
   // Two rows of up to six: newest products (not skins) and newest skins. An empty row is hidden from customers.
   function renderNewest() {
@@ -364,5 +363,5 @@
   renderAll();
   if (state.products.length) syncProducts();
   window.addEventListener('houtly:locale-change', renderAll);
-  window.HoutlySignboard = { syncProducts, renderShelfTabs, setHomeLayout, renderCats, renderHomeEditor: () => { draft = null; renderHomeEditor(); } };
+  window.HoutlySignboard = { syncProducts, renderShelfTabs, setHomeLayout, renderCats, tileArt, renderHomeEditor: () => { draft = null; renderHomeEditor(); } };
 })();

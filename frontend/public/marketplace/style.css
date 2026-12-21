@@ -11015,7 +11015,7 @@ html body :is(#productGrid.job-card-grid,.job-cards) .jcb-place{gap:2px}
 :root[data-theme="dark"] body :is(.jcb-title,.cd .cb h3,.home-hl-name,.home-prop-title,.listing-card-title){color:var(--theme-heading)!important}
 :root[data-theme="dark"] body .job-card-b:hover .jcb-title{color:var(--theme-accent)!important}
 /* prices / salaries: green */
-:root[data-theme="dark"] body :is(.cd .pr,.cd .pr > span,.cd .pr > b,.cd .pr > strong,.cd .pr-off,.jcb-sal,.job-salary,.job-similar-salary,.home-job-salary,.home-hl-price,.home-prop-price,.product-facts-price,.seller-product-price,.product-price-card strong,.cart-row-bottom b){color:var(--theme-product-price)!important}
+:root[data-theme="dark"] body :is(.cd .pr,.cd .pr > span,.cd .pr > b,.cd .pr > strong,.cd .pr-off,.jcb-sal,.job-salary,.job-similar-salary,.home-job-salary,.home-hl-price,.home-prop-price,.seller-product-price,.product-price-card strong,.cart-row-bottom b){color:var(--theme-product-price)!important}
 :root[data-theme="dark"] body .cd .pr-off{background:transparent!important;padding-left:0;padding-right:0}
 :root[data-theme="dark"] body :is(.cd .sn,.cd .sn *){color:var(--theme-muted)!important}
 
