@@ -106,13 +106,13 @@
   }
   // A name the Admin typed is shown as written (not translated); otherwise the translated default.
   const catName = item => item.custom ? `<span data-user-content>${esc(item.custom)}</span>` : esc(T(item.label));
-  const SECTION_TITLES = { products: 'hsNewProductTitle', skins: 'hsNewSkinTitle', categories: 'hsCatsTitle' };
+  const SECTION_TITLES = { products: 'hsNewProductTitle', skins: 'hsNewSkinTitle', categories: 'hsCatsTitle', shelf: 'hsShelfTitle' };
   function applyLayout() {
     const home = $id('view-home');
     if (!home) return;
     const banner = layout?.banner || {}, sections = layout?.sections || {};
     home.dataset.hsBanner = banner.height || 'medium';
-    const sizes = { '--hs-banner-title': banner.titleSize, '--hs-banner-sub': banner.subtitleSize, '--hs-size-products': sections.products?.size, '--hs-size-skins': sections.skins?.size, '--hs-size-categories': sections.categories?.size };
+    const sizes = { '--hs-banner-title': banner.titleSize, '--hs-banner-sub': banner.subtitleSize, '--hs-size-products': sections.products?.size, '--hs-size-skins': sections.skins?.size, '--hs-size-categories': sections.categories?.size, '--hs-size-shelf': sections.shelf?.size };
     Object.entries(sizes).forEach(([name, px]) => px ? home.style.setProperty(name, px + 'px') : home.style.removeProperty(name));
     Object.entries(SECTION_TITLES).forEach(([key, id]) => {
       const h2 = $id(id);
@@ -222,7 +222,7 @@
 
   /* ---------- 8. Admin › «ទំព័រដើម» editor ---------- */
   const SIZE_DEFAULTS = { titleSize: 36, subtitleSize: 16, section: 27 };
-  const SECTION_LABELS = { products: 'ផលិតផលទើបមកដល់', skins: 'ស្កុតទើបមកដល់', categories: 'ប្រភេទ' };
+  const SECTION_LABELS = { products: 'ផលិតផលទើបមកដល់', skins: 'ស្កុតទើបមកដល់', categories: 'ប្រភេទ', shelf: 'ទំនិញក្នុងហាង' };
   let draft = null;
   const freshDraft = source => ({
     banner: { title: '', subtitle: '', titleSize: null, subtitleSize: null, height: 'medium', ...(source?.banner || {}) },

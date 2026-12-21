@@ -2903,7 +2903,7 @@ function marketplaceUiText(value) {
    -------------------------------------------------------------------------- */
 const CATEGORY_PAGE_SIZE = 20;
 // Products appear 20 at a time; scrolling near the end shows the next 20.
-const PRODUCT_PAGE_SIZE = 20;
+const PRODUCT_PAGE_SIZE = 30;  // fills whole rows of 5 or 6 (owner 2026-12-21)
 const state = {
   activeLocation: '',
   activeLocationDistrict: '',
