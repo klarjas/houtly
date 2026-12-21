@@ -350,11 +350,13 @@
   
           <span class="ml-2 text-slate-400" id="searchIcon"></span>
           <input class="min-w-0 flex-1 bg-transparent px-2.5 outline-none" id="searchInput" aria-label="ស្វែងរកទំនិញ" placeholder="ស្វែងរកទំនិញដែលអ្នកចង់បាន..." data-i18n-attr="placeholder:ស្វែងរកទំនិញដែលអ្នកចង់បាន..." type="search" />
-          <button type="submit" aria-label="ស្វែងរក" data-i18n-attr="aria-label:ស្វែងរក" class="brand-gradient grid shrink-0 place-items-center text-white" id="searchBtn"></button>
+          <button type="submit" aria-label="ស្វែងរក" data-i18n-attr="aria-label:ស្វែងរក" class="hs-search-go grid shrink-0 place-items-center" id="searchBtn"></button>
         </form>
       </div>
 
       <div class="hd-actions ml-auto flex shrink-0 items-center gap-2">
+        <!-- Phone: search opens from this icon (owner decision 2026-12-21) -->
+        <button type="button" class="hs-search-toggle" id="hsSearchToggle" aria-label="ស្វែងរក" aria-expanded="false" aria-controls="searchForm"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="hs-search-toggle-label">ស្វែងរក</span></button>
         <button hidden disabled class="hidden items-center gap-2 brand-gradient px-4 py-2 text-[12px] font-bold text-white sm:flex" id="postAdBtn">
           <span id="postIcon"></span><span data-i18n="ប្រកាស">ប្រកាស</span>
         </button>

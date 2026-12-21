@@ -303,6 +303,22 @@
     switchAdminPanel('home');
   }
 
+  /* ---------- 9. Phone: search box opens from an icon ---------- */
+  function setSearchOpen(open, focus = true) {
+    const header = document.querySelector('body > header.hd'), toggle = $id('hsSearchToggle');
+    if (!header || !toggle) return;
+    header.classList.toggle('is-search-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open && focus) requestAnimationFrame(() => $id('searchInput')?.focus());
+  }
+  $id('hsSearchToggle')?.addEventListener('click', () => setSearchOpen(!document.querySelector('body > header.hd')?.classList.contains('is-search-open')));
+  $id('searchForm')?.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !matchMedia('(max-width: 767px)').matches) return;
+    setSearchOpen(false); $id('hsSearchToggle')?.focus();
+  });
+  // A search that is in use stays visible.
+  if ($id('searchInput')?.value) setSearchOpen(true, false);
+
   /* ---------- 7. Wiring ---------- */
   document.addEventListener('click', event => {
     const target = event.target;
