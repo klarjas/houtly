@@ -259,11 +259,8 @@ html[data-theme] body:not(#hs) #productFormModal #productSaveButton { border: 0;
 html[data-theme] #refreshSkeleton { background: var(--hs-gutter); }
 html[data-theme] #refreshSkeleton::before { content: ""; position: absolute; inset: 0; width: min(100%, var(--hs-frame)); margin: auto; background: var(--theme-page); }
 html[data-theme] #refreshSkeleton .refresh-skeleton-header {
-  position: relative; box-sizing: border-box; width: 100%; max-width: var(--hs-frame); height: 88px; margin: auto; gap: 18px; padding: 0 20px 12px 78px; border: 0;
-  background:
-    linear-gradient(var(--hs-pink) 0 0) 0 100% / 100% 12px no-repeat,
-    radial-gradient(circle at 100% 0, transparent 43.5px, var(--hs-pink) 44px) 58px calc(100% - 11px) / 44px 44px no-repeat,
-    linear-gradient(var(--hs-pink) 0 0) 0 0 / 58px 100% no-repeat, var(--hs-board);
+  /* Plain while loading: no pink sign edge or band (owner decision 2026-12-21). */
+  position: relative; box-sizing: border-box; width: 100%; max-width: var(--hs-frame); height: 88px; margin: auto; gap: 18px; padding: 0 20px; border: 0; border-bottom: 1px solid var(--hs-line); background: var(--hs-board);
 }
 html[data-theme] #refreshSkeleton .skeleton { background: var(--hs-tint); }
 html[data-theme] #refreshSkeleton .refresh-skeleton-logo { width: 52px; height: 52px; flex-basis: 52px; border-radius: 50%; }
@@ -273,9 +270,9 @@ html[data-theme] #refreshSkeleton .refresh-skeleton-content { position: relative
 #refreshSkeleton .hs-new-item > i { height: 13px; margin-top: 8px; }
 #refreshSkeleton .hs-new-item > i:last-child { width: 45%; margin-bottom: 22px; }
 @media (max-width: 767px) {
-  html[data-theme] #refreshSkeleton .refresh-skeleton-header { height: 138px; align-items: start; padding: 14px 14px 12px 34px;
-    background: linear-gradient(var(--hs-pink) 0 0) 0 100% / 100% 8px no-repeat, linear-gradient(var(--hs-pink) 0 0) 0 0 / 20px 100% no-repeat, var(--hs-board); }
-  #refreshSkeleton .refresh-skeleton-header .refresh-skeleton-search { position: absolute; right: 14px; bottom: 20px; left: 34px; }
+  html[data-theme] #refreshSkeleton .refresh-skeleton-header { height: 130px; align-items: start; padding: 14px; }
+  #refreshSkeleton .refresh-skeleton-header .refresh-skeleton-search { position: absolute; right: 14px; bottom: 16px; left: 14px; }
+  #refreshSkeleton .refresh-skeleton-header .refresh-skeleton-action { display: none; }
   html[data-theme] #refreshSkeleton .refresh-skeleton-content { padding: 16px 11px; }
 }
 
