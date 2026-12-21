@@ -191,7 +191,8 @@ html[data-theme] body > footer :is(b, p, button) { font-size: 13px; }
   .hs-small { grid-column: 1 / -1; }
   .hs-cat-menu { left: -150px; }
 }
-@media (min-width: 640px) and (max-width: 1239px) { html[data-theme] body:not(#hs) > header.hd #postAdBtn { display: none; } }  /* the round «+» button covers it */
+/* One place to post on PC: «ប្រកាស» in the header. The round «+» covered the page, so it is gone (owner, 2026-12-21). */
+html[data-theme] body:not(#hs) #floatingPostBtn, html[data-theme] body:not(#hs) #floatingPostBtn:is(*) { display: none; }
 @media (min-width: 768px) and (max-width: 899px) {
   html[data-theme] body > header.hd.glass { --hs-edge: 28px; --hs-turn: 34px; }
   html[data-theme] body:not(#hs) > header.hd > .shell { gap: 6px 10px; padding-inline: 14px; }
@@ -434,3 +435,11 @@ html[data-theme] body #view-home .hs-left .home-hero-slide > img { width: 100%; 
 html[data-theme] #refreshSkeleton .hs-banner-sk { aspect-ratio: 3 / 1; border-radius: 18px 18px 18px 48px; }
 html[data-theme] #refreshSkeleton .hs-top > .hs-cats { min-height: 640px; padding: 0; }
 @media (max-width: 767px) { html[data-theme] #refreshSkeleton .hs-banner-sk { aspect-ratio: 2 / 1; } html[data-theme] #refreshSkeleton .hs-top > .hs-cats { min-height: 360px; } }
+/* Row heads on phones: title, «+» and «មើលទាំងអស់» stay on one line */
+@media (max-width: 767px) {
+  .hs-new-head { flex-wrap: nowrap; gap: 0 12px; }
+  html[data-theme] .hs-new-head h2 { flex: 1; min-width: 0; font-size: 19px; }
+  .hs-new-head .hs-link { flex: none; }
+  .hs-new-head .hs-admin-only > span:not([data-icon]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hs-new-head .hs-admin-only { min-width: 44px; justify-content: center; }
+}
