@@ -22,7 +22,6 @@ html[data-theme="colorful"] { --theme-page: #fff; }
 html[data-theme] { background: var(--hs-gutter); }
 html[data-theme] body { background: transparent; }
 html[data-theme] body::before { content: ""; position: fixed; inset: 0; z-index: -1; width: min(100%, var(--hs-frame)); margin: auto; background: var(--theme-page); }
-html[data-theme] body:has(:is(#view-admin, #view-stock, #view-seller).active) { --hs-frame: 100%; }
 html[data-theme] body > :is(header.hd, main, footer) { width: 100%; max-width: var(--hs-frame); margin-inline: auto; }
 @media (min-width: 1441px) { :is(html[data-theme] body, html[data-theme] #refreshSkeleton)::before { box-shadow: -1px 0 var(--hs-line), 1px 0 var(--hs-line); } }
 
