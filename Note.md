@@ -861,3 +861,4 @@ The owner approved the signboard storefront prototype for **frontend only** (pos
 - Right column: «ប្រភេទ» (all categories). Phones and tablets stack the columns.
 - «សាកបិត» (the try-on) is removed from the home page by the owner. Do not add it back. This replaces the home order in 13.19.
 - Code: `renderNewest()` / `syncProducts()` in `houtly-signboard.js`; markup `.hs-left`, `#hsNewProducts`, `#hsNewSkins`, `.hs-cats` in `index.html`; reload skeleton follows the same layout.
+- 2026-12-21: the round «+» post button is hidden; on PC Admin posts from «ប្រកាស» in the header (all widths) or the «+» beside each home row.
