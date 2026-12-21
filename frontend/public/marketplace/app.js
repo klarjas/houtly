@@ -7550,7 +7550,8 @@ function renderProductDetail(options = {}) {
     <section class="product-lower-grid">
       <div class="product-tabs-card">
         <div class="product-tabs" role="tablist" aria-label="ព័ត៌មានទំនិញ">
-          <button type="button" role="tab" id="productTabInfo" aria-controls="productPanelInfo" aria-selected="true" data-product-tab="info">${ic('file', 18)} ព័ត៌មានទំនិញ</button>
+          <button type="button" role="tab" id="productTabInfo" aria-controls="productPanelInfo" aria-selected="true" data-product-tab="info">${ic('sliders', 18)} ព័ត៌មានទំនិញ</button>
+          <button type="button" role="tab" id="productTabDesc" aria-controls="productPanelDesc" aria-selected="false" tabindex="-1" data-product-tab="desc">${ic('file', 18)} ការពិពណ៌នា</button>
           <button type="button" role="tab" id="productTabReviews" aria-controls="productPanelReviews" aria-selected="false" tabindex="-1" data-product-tab="reviews">${ic('star', 18)} ការវាយតម្លៃ</button>
         </div>
         <div class="product-tab-panel" role="tabpanel" id="productPanelInfo" aria-labelledby="productTabInfo">
@@ -7567,6 +7568,10 @@ function renderProductDetail(options = {}) {
                 ${renderProductSpecSidePanel(p, detailContent.freeGifts)}
               </div>
             </section>
+          </article>
+        </div>
+        <div class="product-tab-panel" role="tabpanel" id="productPanelDesc" aria-labelledby="productTabDesc" hidden>
+          <article class="product-detail-description">
             <section class="product-description-copy">
               <h2>${ic('file', 18)} ការពិពណ៌នា</h2>
               <div class="product-full-description product-narrative-description">${renderProductDescriptionHtml(detailContent.narrative || 'មិនទាន់មានការពិពណ៌នាលម្អិតទេ។')}</div>
