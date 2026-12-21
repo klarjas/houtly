@@ -443,3 +443,31 @@ html[data-theme] #refreshSkeleton .hs-top > .hs-cats { min-height: 640px; paddin
   .hs-new-head .hs-admin-only > span:not([data-icon]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .hs-new-head .hs-admin-only { min-width: 44px; justify-content: center; }
 }
+
+/* ===== Admin «កែ» / «លុប» on the product page ===== */
+.hs-admin-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.hs-admin-bar button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 12px; background: var(--hs-tint-2); color: var(--hs-accent); font-size: 15px; font-weight: 600; }
+.hs-admin-bar button.is-danger { background: color-mix(in srgb, var(--theme-danger) 12%, transparent); color: var(--theme-danger); }
+.hs-admin-bar button:disabled { opacity: .6; }
+.hs-admin-bar button:focus-visible { outline: 2px solid var(--hs-accent); outline-offset: 2px; }
+
+/* Admin › គ្រប់គ្រងទំនិញ */
+html body #view-admin .ad-prod-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+html body #view-admin .ad-prod-tools .ad-search { flex: 1 1 260px; margin: 0; }
+html body #view-admin .ad-prod-open { display: flex; flex: 1; min-width: 0; align-items: center; gap: 12px; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+html body #view-admin .ad-prod-open:disabled { cursor: default; }
+html body #view-admin .ad-prod-open:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 3px; border-radius: 10px; }
+html body #view-admin .ad-prod-row .ad-state { font-size: 12.5px; }
+html body #view-admin .ad-prod-row .ad-state.is-active { color: var(--theme-success, #16a34a); }
+html body #view-admin .ad-prod-row .ad-state.is-archived { color: var(--theme-muted); }
+html body #view-admin .ad-prod-row .ad-danger-line { border-color: var(--theme-danger); color: var(--theme-danger); }
+html body #view-admin .ad-empty { padding: 32px 0; color: var(--theme-muted); text-align: center; font-size: 13.5px; }
+@media (max-width: 640px) {
+  html body #view-admin .ad-prod-row .ad-row-acts .ad-line, html body #view-admin .ad-prod-row .ad-danger-line { height: 36px; padding: 0 10px; }
+  html body #view-admin .ad-prod-del-label { display: none; }
+}
+
+/* Product page: the shop block is gone (Houtly is one shop), so chat sits as an icon after the heart. */
+html body #view-product .product-detail-page:not(.job-detail-page):not(.property-detail-page):not(.is-contact-only) .product-primary-actions:has(> .product-chat-icon) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px 44px; }
+html body #view-product .product-detail-page:not(.job-detail-page):not(.property-detail-page):not(.is-contact-only) .product-primary-actions > button.product-save-icon.product-chat-icon:hover { color: var(--theme-accent); }
+html body #view-product .product-detail-page .product-primary-actions > button.product-chat-icon svg { fill: none; stroke: currentColor; }
