@@ -1218,9 +1218,50 @@ app.put('/api/admin/buyer-safety-tips', authenticate, requireAdmin, async (req, 
   if (error) { console.error('Could not save buyer safety tips:', error.message); return fail(res, 500, 'មិនអាចរក្សាទុកការណែនាំសុវត្ថិភាពបានទេ។'); }
   return res.json({ data: await getBuyerSafetyTips() });
 });
+// Home page words and sizes chosen by Admin: banner text and height, section titles, category names/order/visibility.
+// Stored in site_settings (key home_layout); no extra table.
+const homeSize = (value, min, max) => { const n = Math.round(Number(value)); return Number.isFinite(n) && n >= min && n <= max ? n : null; };
+function cleanHomeLayout(raw) {
+  const value = raw && typeof raw === 'object' ? raw : {};
+  const banner = value.banner && typeof value.banner === 'object' ? value.banner : {};
+  const out = {
+    banner: {
+      title: clean(banner.title, 80), subtitle: clean(banner.subtitle, 160),
+      titleSize: homeSize(banner.titleSize, 16, 64), subtitleSize: homeSize(banner.subtitleSize, 11, 28),
+      height: ['short', 'medium', 'tall'].includes(banner.height) ? banner.height : 'medium'
+    },
+    sections: {},
+    categories: []
+  };
+  for (const key of ['products', 'skins', 'categories']) {
+    const section = value.sections?.[key] && typeof value.sections[key] === 'object' ? value.sections[key] : {};
+    out.sections[key] = { title: clean(section.title, 60), size: homeSize(section.size, 14, 40) };
+  }
+  const seen = new Set();
+  for (const item of (Array.isArray(value.categories) ? value.categories : []).slice(0, 40)) {
+    const slug = clean(item?.slug, 60);
+    if (!/^[a-z0-9-]+$/.test(slug) || seen.has(slug)) continue;
+    seen.add(slug);
+    out.categories.push({ slug, label: clean(item.label, 40), hidden: item.hidden === true });
+  }
+  return out;
+}
+async function getHomeLayout() {
+  if (!supabase) return cleanHomeLayout({});
+  const { data, error } = await supabase.from('site_settings').select('value').eq('key', 'home_layout').maybeSingle();
+  if (error) { console.error('Could not read home layout:', error.message); return cleanHomeLayout({}); }
+  return cleanHomeLayout(data?.value);
+}
+app.put('/api/admin/home-layout', authenticate, requireAdmin, async (req, res) => {
+  if (!db(res)) return;
+  const value = cleanHomeLayout(req.body);
+  const { error } = await supabase.from('site_settings').upsert({ key: 'home_layout', value, updated_at: new Date().toISOString() }, { onConflict: 'key' });
+  if (error) { console.error('Could not save home layout:', error.message); return fail(res, 500, 'មិនអាចរក្សាទុកការកំណត់ទំព័រដើមបានទេ។'); }
+  return res.json({ data: value });
+});
 app.get('/api/config', async (_req, res) => {
-  const [maintenance,branding,telegramBotUsername,categoryImages,buyerSafety] = await Promise.all([
-    getMaintenanceSettings(), getSiteBranding(), getTelegramBotUsername(), getCategoryImages(), getBuyerSafetyTips()
+  const [maintenance,branding,telegramBotUsername,categoryImages,buyerSafety,homeLayout] = await Promise.all([
+    getMaintenanceSettings(), getSiteBranding(), getTelegramBotUsername(), getCategoryImages(), getBuyerSafetyTips(), getHomeLayout()
   ]);
   res.set('Cache-Control', 'no-store');
   res.json({
@@ -1230,6 +1271,7 @@ app.get('/api/config', async (_req, res) => {
     categoryImages,
     buyerSafetyTips: buyerSafety.tips,
     buyerSafetyTipsCustom: buyerSafety.custom,
+    homeLayout,
     ...maintenance,
     ...branding
   });
