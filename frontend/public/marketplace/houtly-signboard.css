@@ -427,7 +427,7 @@ html[data-theme] body #view-home .hs-left .home-hero-slide > img { width: 100%; 
   .hs-photo { aspect-ratio: auto; }
 }
 html[data-theme] #refreshSkeleton .hs-banner-sk { aspect-ratio: 3 / 1; border-radius: 18px 18px 18px 48px; }
-html[data-theme] #refreshSkeleton .hs-top > .hs-cats { min-height: 640px; padding: 0; }
+html[data-theme] #refreshSkeleton .hs-top > .hs-cats { min-height: 760px; padding: 0; }
 @media (max-width: 767px) { html[data-theme] #refreshSkeleton .hs-banner-sk { aspect-ratio: 2 / 1; } html[data-theme] #refreshSkeleton .hs-top > .hs-cats { min-height: 360px; } }
 /* Row heads on phones: title, «+» and «មើលទាំងអស់» stay on one line */
 @media (max-width: 767px) {
@@ -601,4 +601,12 @@ html[data-theme] body > header.hd #searchForm #searchBtn { border: 0; background
   html[data-theme] body > header.hd .site-brand-lockup { margin-left: var(--hs-edge); }
   html[data-theme] #refreshSkeleton .refresh-skeleton-header { height: 75px; padding: 12px 14px 8px 34px; }
   #refreshSkeleton .refresh-skeleton-header .refresh-skeleton-search { display: none; }
+}
+
+/* ===== Home on PC: no side gaps inside the 1440px frame; bigger category tiles with names on up to two lines (owner decision 2026-12-21) ===== */
+@media (min-width: 768px) {
+  html[data-theme] body #view-home .hs-home.shell { width: 100%; max-width: none; }
+  .hs-small button { gap: 10px; padding: 20px 8px 18px; }
+  .hs-small svg { width: 92px; height: 92px; }
+  .hs-small button > span { display: -webkit-box; overflow: hidden; min-height: calc(2 * 1.5em); -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 15px; font-weight: 500; line-height: 1.5; }
 }
