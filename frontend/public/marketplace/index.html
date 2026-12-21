@@ -1022,6 +1022,8 @@
         <div class="ad-app">
           <aside class="ad-side" aria-label="ម៉ឺនុយអ្នកគ្រប់គ្រង">
             <div class="ad-me"><span class="ad-me-icon"><span data-icon="shield" data-icon-size="17"></span></span><div><b>អ្នកគ្រប់គ្រង</b><small id="adminMeName"></small></div></div>
+            <p class="ad-grp">ហាង</p>
+            <button type="button" class="ad-nav" data-admin-go="products"><span data-icon="package" data-icon-size="17"></span><span>គ្រប់គ្រងទំនិញ</span></button>
             <p class="ad-grp">ប្រព័ន្ធ</p>
             <button type="button" class="ad-nav" data-admin-go="system"><span data-icon="activity" data-icon-size="17"></span><span>ស្ថានភាពប្រព័ន្ធ</span><i class="ad-dot" id="adminSystemDot" hidden></i></button>
             <p class="ad-grp">ការផុស</p>
@@ -1035,11 +1037,11 @@
             <button type="button" class="ad-nav" data-admin-go="watermark"><span data-icon="download" data-icon-size="17"></span><span>Watermark រូបភាព</span></button>
             <p class="ad-grp">បណ្ណាល័យ</p>
             <button type="button" class="ad-nav" data-admin-go="library-payments"><span data-icon="credit-card" data-icon-size="17"></span><span class="admin-library-payment-label">គ្រប់គ្រង KHQR និងការទូទាត់</span></button>
-            <p class="ad-grp">ផលិតផល</p>
           </aside>
           <div class="ad-main">
             <div class="ad-phead"><span class="ad-me-icon"><span data-icon="shield" data-icon-size="17"></span></span><div><b>ផ្ទាំងអ្នកគ្រប់គ្រង</b><small data-admin-me-name></small></div></div>
             <nav class="ad-tabs" aria-label="ផ្នែក">
+              <button type="button" class="ad-tab" data-admin-go="products"><span data-icon="package" data-icon-size="17"></span><span>ទំនិញ</span></button>
               <button type="button" class="ad-tab" data-admin-go="system"><span data-icon="activity" data-icon-size="17"></span><span>ប្រព័ន្ធ</span></button>
               <button type="button" class="ad-tab" data-admin-go="moderation"><span data-icon="search" data-icon-size="17"></span><span>ការផុស</span><em id="adminReportsBadgeTab" hidden></em></button>
               <button type="button" class="ad-tab" data-admin-go="applications"><span data-icon="user-check" data-icon-size="17"></span><span>ពាក្យស្នើសុំ</span><em data-admin-pending-badge hidden></em></button>
@@ -1049,7 +1051,15 @@
               <button type="button" class="ad-tab" data-admin-go="watermark"><span data-icon="download" data-icon-size="17"></span><span>Watermark</span></button>
               <button type="button" class="ad-tab" data-admin-go="library-payments"><span data-icon="credit-card" data-icon-size="17"></span><span class="admin-library-payment-label">គ្រប់គ្រង KHQR និងការទូទាត់</span></button>
             </nav>
-            <header class="ad-bar"><h1 id="adminPageTitle">ស្ថានភាពប្រព័ន្ធ</h1></header>
+            <header class="ad-bar"><h1 id="adminPageTitle">គ្រប់គ្រងទំនិញ</h1></header>
+            <section class="admin-section-panel" data-admin-panel="products" hidden>
+              <div class="ad-prod-tools">
+                <label class="ad-search"><span data-icon="search" data-icon-size="18"></span><input id="adminProdSearch" type="search" autocomplete="off" placeholder="ស្វែងរកឈ្មោះ ឬកូដទំនិញ..." aria-label="ស្វែងរកទំនិញ"></label>
+                <button type="button" class="ad-line" data-admin-prod-new="product"><span data-icon="plus" data-icon-size="15"></span><span>ផលិតផល</span></button>
+                <button type="button" class="ad-line" data-admin-prod-new="skin"><span data-icon="plus" data-icon-size="15"></span><span>ស្កុត</span></button>
+              </div>
+              <div id="adminProdList"></div>
+            </section>
             <section class="admin-section-panel" data-admin-panel="system" hidden>
         <div class="mb-6 rounded-3xl bg-white p-5 soft-shadow sm:p-6">
           <h2 class="text-lg font-bold">ស្ថានភាពប្រព័ន្ធ (របៀបថែទាំ)</h2>

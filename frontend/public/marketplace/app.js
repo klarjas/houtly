@@ -171,6 +171,16 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ចុចបេះដូងលើទំនិញ ដើម្បីទុកមើលពេលក្រោយ។": { km: "ចុចបេះដូងលើទំនិញ ដើម្បីទុកមើលពេលក្រោយ។", 'zh-CN': "点击商品上的爱心，稍后查看。", en: "Tap the heart on a product to keep it here." },
   "ទំនិញដែលបានទទួលរួច នឹងបង្ហាញនៅទីនេះ។": { km: "ទំនិញដែលបានទទួលរួច នឹងបង្ហាញនៅទីនេះ។", 'zh-CN': "已收到的商品会显示在这里。", en: "Items you have received appear here." },
   // Signboard storefront (houtly-signboard.js)
+  "ស្វែងរកឈ្មោះ ឬកូដទំនិញ...": { km: "ស្វែងរកឈ្មោះ ឬកូដទំនិញ...", 'zh-CN': "搜索名称或商品编号...", en: "Search name or product code..." },
+  "លក់អស់": { km: "លក់អស់", 'zh-CN': "已售完", en: "Sold out" },
+  "ដាក់លក់វិញ": { km: "ដាក់លក់វិញ", 'zh-CN': "重新上架", en: "Put back on sale" },
+  "មិនអាចផ្ទុកទំនិញបានទេ។": { km: "មិនអាចផ្ទុកទំនិញបានទេ។", 'zh-CN': "无法加载商品。", en: "Could not load products." },
+  "រកមិនឃើញទំនិញទេ។": { km: "រកមិនឃើញទំនិញទេ។", 'zh-CN': "未找到商品。", en: "No products found." },
+  "មិនទាន់មានទំនិញនៅទីនេះទេ។": { km: "មិនទាន់មានទំនិញនៅទីនេះទេ។", 'zh-CN': "这里还没有商品。", en: "No products here yet." },
+  "ទំនិញនេះមិនកំពុងលក់ទេ។ សូមដាក់លក់វិញជាមុនសិន ទើបកែបាន។": { km: "ទំនិញនេះមិនកំពុងលក់ទេ។ សូមដាក់លក់វិញជាមុនសិន ទើបកែបាន។", 'zh-CN': "该商品未在售。请先重新上架再编辑。", en: "This product is not on sale. Put it back on sale first, then edit it." },
+  "បានដាក់លក់វិញ។": { km: "បានដាក់លក់វិញ។", 'zh-CN': "已重新上架。", en: "Back on sale." },
+  "មិនអាចធ្វើបានទេ។": { km: "មិនអាចធ្វើបានទេ។", 'zh-CN': "无法完成。", en: "Could not do that." },
+  "ទំនិញដែលធ្លាប់មានការបញ្ជាទិញ នឹងត្រូវដកចេញពីហាង ជំនួសការលុប។": { km: "ទំនិញដែលធ្លាប់មានការបញ្ជាទិញ នឹងត្រូវដកចេញពីហាង ជំនួសការលុប។", 'zh-CN': "有过订单的商品将被下架，而不是删除。", en: "A product with orders is taken off the shop instead of deleted." },
   "គ្រប់គ្រងទំនិញ": { km: "គ្រប់គ្រងទំនិញ", 'zh-CN': "管理商品", en: "Manage product" },
   "ផលិតផលទើបមកដល់": { km: "ផលិតផលទើបមកដល់", 'zh-CN': "新到商品", en: "New products" },
   "ស្កុតទើបមកដល់": { km: "ស្កុតទើបមកដល់", 'zh-CN': "新到贴皮", en: "New skins" },
@@ -7141,21 +7151,92 @@ function productAdminBarHtml(p) {
   if (!isAdmin() || !p?.id || (p.listing_type && p.listing_type !== 'product')) return '';
   return `<div class="hs-admin-bar" role="group" aria-label="${esc(marketplaceUiText('គ្រប់គ្រងទំនិញ'))}"><button type="button" data-product-admin="edit">${ic('pencil', 16)}<span>${esc(marketplaceUiText('កែ'))}</span></button><button type="button" class="is-danger" data-product-admin="delete">${ic('trash', 16)}<span>${esc(marketplaceUiText('លុប'))}</span></button></div>`;
 }
+// Edit always starts from the full product (with its specifications), so saving never blanks them.
+async function adminEditProduct(id, known = null) {
+  let product = known?.listing_details ? known : null;
+  if (!product) {
+    try { product = { ...(await api('/api/products/' + encodeURIComponent(id)))?.data, listing_type: 'product' }; }
+    catch { toast('ទំនិញនេះមិនកំពុងលក់ទេ។ សូមដាក់លក់វិញជាមុនសិន ទើបកែបាន។', 'error'); return; }
+  }
+  // The save step compares photos with this cache to remove the ones taken out of the form.
+  state.sellerProductCache = [product, ...(state.sellerProductCache || []).filter(item => String(item.id) !== String(product.id))];
+  void renderProductForm(product);
+}
+async function adminDeleteProduct(product) {
+  const ok = await appDialog({ mode: 'confirm', title: 'លុបទំនិញ', message: 'តើអ្នកពិតជាចង់លុប "' + (product.title || '') + '" មែនទេ? ទំនិញដែលធ្លាប់មានការបញ្ជាទិញ នឹងត្រូវដកចេញពីហាង ជំនួសការលុប។', confirmLabel: 'លុប' });
+  if (!ok) return false;
+  await api('/api/products/' + encodeURIComponent(product.id), { method: 'DELETE' });
+  toast('បានលុបទំនិញរួចរាល់។');
+  state.productsCacheByKey?.clear?.();
+  return true;
+}
 document.addEventListener('click', async event => {
   const button = event.target.closest?.('[data-product-admin]');
   if (!button || !isAdmin()) return;
   const product = state.currentProduct;
   if (!product?.id) return;
-  if (button.dataset.productAdmin === 'edit') { void renderProductForm(product); return; }
-  if (!(await appDialog({ mode: 'confirm', title: 'លុបទំនិញ', message: 'តើអ្នកពិតជាចង់លុប "' + (product.title || '') + '" មែនទេ? ទំនិញដែលធ្លាប់មានការបញ្ជាទិញ នឹងត្រូវដកចេញពីហាង ជំនួសឱ្យការលុប។', confirmLabel: 'លុប' }))) return;
+  if (button.dataset.productAdmin === 'edit') { void adminEditProduct(product.id, product); return; }
   button.disabled = true;
   try {
-    await api('/api/products/' + encodeURIComponent(product.id), { method: 'DELETE' });
-    toast('បានលុបទំនិញរួចរាល់។');
-    state.productsCacheByKey?.clear?.();
-    await showView('home');
-    await loadProducts({ force: true });
-  } catch (error) { toast(error.message || 'មិនអាចលុបទំនិញបានទេ។', 'error'); button.disabled = false; }
+    if (await adminDeleteProduct(product)) { await showView('home'); await loadProducts({ force: true }); }
+  } catch (error) { toast(error.message || 'មិនអាចលុបទំនិញបានទេ។', 'error'); }
+  button.disabled = false;
+});
+
+// Admin › គ្រប់គ្រងទំនិញ: every product and skin in one list, with edit, delete and put-back-on-sale.
+const ADMIN_PRODUCT_STATUS = { active: 'កំពុងលក់', pending: 'រង់ចាំ', archived: 'បានដកចេញ', sold: 'លក់អស់', rejected: 'បានបដិសេធ' };
+const isSkinProduct = item => /skin|wrap|ស្កុត/i.test(String(inferMarketplaceSubcategory(item) || item.subcategory || ''));
+async function loadAdminProducts() {
+  const box = $('adminProdList'); if (!box || !isAdmin()) return;
+  if (!state.adminProducts) box.innerHTML = '<div class="ad-loading" role="status">' + '<span class="skeleton"></span>'.repeat(4) + '</div>';
+  try { state.adminProducts = (await api('/api/admin/products')).data || []; }
+  catch (error) { box.innerHTML = `<p class="ad-empty">${esc(marketplaceUiText('មិនអាចផ្ទុកទំនិញបានទេ។'))}</p>`; return; }
+  renderAdminProducts();
+}
+function renderAdminProducts() {
+  const box = $('adminProdList'); if (!box) return;
+  const all = (state.adminProducts || []).filter(p => String(p.category || '') === 'computer_accessories');
+  const q = String($('adminProdSearch')?.value || '').trim().toLowerCase();
+  const live = all.filter(p => p.status !== 'archived');
+  const groups = { all: live, product: live.filter(p => !isSkinProduct(p)), skin: live.filter(isSkinProduct), archived: all.filter(p => p.status === 'archived') };
+  const tab = groups[state.adminProdTab] ? state.adminProdTab : 'all';
+  const labels = { all: 'ទាំងអស់', product: 'ផលិតផល', skin: 'ស្កុត', archived: 'បានដកចេញ' };
+  const rows = groups[tab].filter(p => !q || [p.title, displayProductCode(p), p.subcategory].join(' ').toLowerCase().includes(q));
+  const thumb = p => (p.product_images || []).filter(i => i.image_url).sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0))[0]?.image_url || '';
+  const t = marketplaceUiText;
+  box.innerHTML = `<div class="ad-seg" role="tablist">${Object.keys(groups).map(k => `<button type="button" role="tab" aria-selected="${k === tab}" class="${k === tab ? 'is-active' : ''}" data-admin-prod-tab="${k}">${esc(t(labels[k]))} <small>${groups[k].length}</small></button>`).join('')}</div>
+    ${rows.length ? rows.map(p => `<div class="ad-row ad-prod-row" data-admin-prod="${esc(p.id)}">
+      <button type="button" class="ad-prod-open" data-admin-prod-act="view" ${p.status === 'active' ? '' : 'disabled'}><span class="ad-thumb">${thumb(p) ? `<img src="${esc(thumb(p))}" alt="" loading="lazy" decoding="async">` : ic('package', 18)}</span>
+      <span class="ad-row-main"><b>${esc(p.title || '')}</b><small>${esc(money(p.price))} · ${esc(t(isSkinProduct(p) ? 'ស្កុត' : 'ផលិតផល'))} · <span class="ad-state is-${esc(p.status)}">${esc(t(ADMIN_PRODUCT_STATUS[p.status] || p.status))}</span></small></span></button>
+      <span class="ad-row-acts">${p.status === 'archived'
+        ? `<button type="button" class="ad-line" data-admin-prod-act="restore">${ic('refresh', 14)} ${esc(t('ដាក់លក់វិញ'))}</button>`
+        : `<button type="button" class="ad-line" data-admin-prod-act="edit">${ic('pencil', 14)} ${esc(t('កែ'))}</button><button type="button" class="ad-danger-line" data-admin-prod-act="delete" aria-label="${esc(t('លុប'))}">${ic('trash', 14)}<span class="ad-prod-del-label">${esc(t('លុប'))}</span></button>`}</span>
+    </div>`).join('') : `<p class="ad-empty">${esc(t(q ? 'រកមិនឃើញទំនិញទេ។' : 'មិនទាន់មានទំនិញនៅទីនេះទេ។'))}</p>`}`;
+}
+document.addEventListener('input', event => { if (event.target?.id === 'adminProdSearch') renderAdminProducts(); });
+document.addEventListener('click', async event => {
+  const tabBtn = event.target.closest?.('[data-admin-prod-tab]');
+  if (tabBtn) { state.adminProdTab = tabBtn.dataset.adminProdTab; renderAdminProducts(); return; }
+  const post = event.target.closest?.('[data-admin-prod-new]');
+  if (post && isAdmin()) { void renderProductForm(null, post.dataset.adminProdNew); return; }
+  const act = event.target.closest?.('[data-admin-prod-act]');
+  if (!act || !isAdmin()) return;
+  const id = act.closest('[data-admin-prod]')?.dataset.adminProd;
+  const product = (state.adminProducts || []).find(p => String(p.id) === String(id));
+  if (!product) return;
+  const kind = act.dataset.adminProdAct;
+  if (kind === 'view') { void openProduct(product.id); return; }
+  if (kind === 'edit') { act.disabled = true; await adminEditProduct(product.id); act.disabled = false; return; }
+  act.disabled = true;
+  try {
+    if (kind === 'delete' && !(await adminDeleteProduct(product))) { act.disabled = false; return; }
+    if (kind === 'restore') {
+      await api('/api/admin/products/' + encodeURIComponent(product.id), { method: 'PATCH', body: JSON.stringify({ status: 'active' }) });
+      toast('បានដាក់លក់វិញ។');
+      state.productsCacheByKey?.clear?.();
+    }
+    await loadAdminProducts();
+  } catch (error) { toast(error.message || 'មិនអាចធ្វើបានទេ។', 'error'); act.disabled = false; }
 });
 function k24DetailHtml(o) {
   const images = (o.images || []).filter(Boolean);
@@ -7355,13 +7436,7 @@ function renderProductDetail(options = {}) {
     lines: k24Lines,
     descHtml: renderProductDescriptionHtml(detailContent.narrative || ''),
     locationHtml: renderProductDetailLocation(p),
-    sellerHtml: `<section class="k24-seller">
-        <div class="k24-seller-row">
-          <span class="k24-seller-logo">${v.store_logo_url ? `<img src="${esc(v.store_logo_url)}" alt="">` : esc(Array.from(v.store_name || '7')[0])}</span>
-          <div class="k24-seller-copy"><b>${esc(v.store_name)}${v.status === 'approved' ? verifiedStoreBadge('') : ''}</b>${vendorRecord.public_shop_id ? `<small>@${esc(vendorRecord.public_shop_id)}</small>` : ''}<small>${ic('package', 13)} <span data-store-product-count="${esc(v.id || '')}">${Number(v.active_listings || 0).toLocaleString('en-US')}</span> ទំនិញ${reviewTotal ? ` · ★ ${average.toFixed(1)}` : ''}</small></div>
-        </div>
-        <div class="k24-seller-actions"><button type="button" class="k24-soft k24-wide" data-product-action="store">មើលហាង</button></div>
-      </section>`,
+    sellerHtml: '', // Houtly is one shop: no shop block on the product page.
     barHtml: contactOnly
       ? `${k24Phone ? `<a class="k24-bar-call" href="tel:${esc(k24Phone.replace(/[^\d+]/g, ''))}">${ic('phone', 18)} ហៅ</a>` : ''}<button type="button" class="k24-bar-chat" data-product-action="chat">${ic('chat', 18)} ឆាត</button>`
       : `<button type="button" class="k24-bar-cart" data-product-action="cart" aria-label="បញ្ចូលកន្ត្រក">${ic('cart', 20)}</button><button type="button" class="k24-bar-call" data-product-action="chat">${ic('chat', 18)} ឆាត</button><button type="button" class="k24-bar-chat" data-product-action="buy">ទិញឥឡូវនេះ</button>`
@@ -7397,6 +7472,7 @@ function renderProductDetail(options = {}) {
             <button type="button" class="product-chat-primary product-cart-primary" data-product-action="cart">${ic('cart', 18)} បញ្ចូលកន្ត្រក</button>
             <button type="button" ${listingSaveButtonAttrs({...p,listing_type:'product'}).replace('class="', 'class="product-save-icon ')} aria-label="${isItemSaved('product', p.id) ? 'ដកចេញពីបញ្ជីរក្សាទុក' : 'រក្សាទុក'}" title="${isItemSaved('product', p.id) ? 'បានរក្សាទុក' : 'រក្សាទុក'}">${ic('heart', 20)}</button>
             `}
+            <button type="button" class="product-save-icon product-chat-icon" data-product-action="chat" aria-label="${esc(marketplaceUiText('ឆាតជាមួយ Admin'))}" title="${esc(marketplaceUiText('ឆាតជាមួយ Admin'))}">${ic('chat', 20)}</button>
           </div>
           ${productAdminBarHtml(p)}
           ${detailContent.promotions.length ? `<div class="product-short-caption-offers" aria-label="ប្រូម៉ូសិន">
@@ -7405,20 +7481,6 @@ function renderProductDetail(options = {}) {
         </div>
 
 
-        <section class="product-seller-card">
-          <div class="product-seller-heading">
-            <div class="product-seller-logo">${v.store_logo_url ? `<img src="${esc(v.store_logo_url)}" alt="${esc(v.store_name)}" loading="lazy" decoding="async">` : `<span class="product-seller-logo-fallback">${ic('store', 22)}</span>`}</div>
-            <div class="product-seller-identity">
-              <b>${esc(v.store_name || 'ហាងអ្នកលក់')}${v.status === 'approved' ? verifiedStoreBadge('') : ''}</b>
-              <div class="product-seller-actions"><button type="button" class="product-chat-primary product-seller-chat" data-product-action="chat" aria-label="ឆាតជាមួយ Admin">${ic('chat', 18)} ឆាត</button><button type="button" class="product-store-button" data-product-action="store">${ic('store', 15)} មើលហាង</button></div>
-            </div>
-          </div>
-          <div class="product-seller-metrics" aria-label="ស្ថិតិហាង">
-            <div class="product-seller-metric"><span class="product-seller-metric-icon" aria-hidden="true">${ic('package', 12)}</span><b data-store-product-count="${esc(v.id || '')}">${Number(v.active_listings || 0).toLocaleString('km-KH')}</b><small>ទំនិញ</small></div>
-            <div class="product-seller-metric"><span class="product-seller-metric-icon" aria-hidden="true">${ic('eye', 12)}</span><b>${Number(v.total_views || 0).toLocaleString()}</b><small>អ្នកមើល</small></div>
-            <div class="product-seller-metric"><span class="product-seller-metric-icon" aria-hidden="true">${ic('star', 12)}</span><b>${reviewTotal}</b><small>វាយតម្លៃ</small></div>
-          </div>
-        </section>
 
         ${sheetMenuHtml}
 
@@ -11966,7 +12028,7 @@ function bindImageWatermarkControls() {
 }
 
 // ===== Admin page: one section at a time (sidebar on PC, icon tabs on phone) =====
-const ADMIN_PANEL_TITLES = { system: 'ស្ថានភាពប្រព័ន្ធ', moderation: 'ពិនិត្យការផុស', applications: 'ពាក្យស្នើសុំអ្នកលក់', shop: 'ហាងផ្លូវការ', brand: 'Brand & បដា', safety: 'ការណែនាំសុវត្ថិភាព', watermark: 'Watermark រូបភាព', 'library-payments': 'KHQR និងការទូទាត់សៀវភៅ' };
+const ADMIN_PANEL_TITLES = { products: 'គ្រប់គ្រងទំនិញ', system: 'ស្ថានភាពប្រព័ន្ធ', moderation: 'ពិនិត្យការផុស', applications: 'ពាក្យស្នើសុំអ្នកលក់', shop: 'ហាងផ្លូវការ', brand: 'Brand & បដា', safety: 'ការណែនាំសុវត្ថិភាព', watermark: 'Watermark រូបភាព', 'library-payments': 'KHQR និងការទូទាត់សៀវភៅ' };
 function switchAdminPanel(key) {
   if (!ADMIN_PANEL_TITLES[key]) key = 'system';
   state.adminPanel = key;
@@ -11981,6 +12043,7 @@ function switchAdminPanel(key) {
   const title = $('adminPageTitle'); if (title) title.textContent = key === 'library-payments' ? marketplaceUiText('KHQR និងការទូទាត់សៀវភៅ') : ADMIN_PANEL_TITLES[key];
   document.querySelector('#view-admin .ad-tabs [data-admin-go="' + key + '"]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
   if (key === 'library-payments' && state.adminLoadedFor === state.session?.user?.id) window.loadLibraryPaymentAdminPanel?.();
+  if (key === 'products') void loadAdminProducts();
   if (key === 'moderation' && !state.modLoaded) void renderModeration();
   if (key === 'applications' && state.adminVendors && !$('adminApplications')?.children.length) renderAdminApplications();
 }
@@ -12379,7 +12442,7 @@ async function renderAdmin() {
   const meName = profileName();
   if ($('adminMeName')) $('adminMeName').textContent = meName;
   document.querySelectorAll('[data-admin-me-name]').forEach(n => { n.textContent = meName; });
-  switchAdminPanel(state.adminPanel || 'system');
+  switchAdminPanel(state.adminPanel || 'products');
   api('/api/admin/moderation/reports').then(res => syncReportsBadge(res.total || 0)).catch(() => {});
   const b = state.siteBranding;
   $('brandTitleInput').value = b.siteTitle || 'Houtly';
@@ -15110,6 +15173,7 @@ function bindEvents() {
   };
   const refreshAccessoriesAfterProductSave = async () => {
     state.productsCacheByKey?.clear();
+    if ($('adminProdList')?.offsetParent) void loadAdminProducts();
     state.products = [];
     state.lastRenderedProductsKey = '';
     state.lastProductGridHtml = '';
