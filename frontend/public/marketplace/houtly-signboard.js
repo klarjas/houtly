@@ -339,18 +339,14 @@
   const EDIT_KEY = 'houtly.editMode';
   function setEditMode(on) {
     document.body.classList.toggle('hs-edit-on', on);
-    const toggle = $id('hsEditToggle');
-    if (toggle) {
-      toggle.setAttribute('aria-pressed', String(on));
-      const label = T(on ? 'បិទការកែប្រែ' : 'កែប្រែ');
-      toggle.title = label; toggle.setAttribute('aria-label', label);
-    }
+    document.querySelectorAll('[data-hs-edit-toggle]').forEach(toggle => toggle.setAttribute('aria-checked', String(on)));
     try { localStorage.setItem(EDIT_KEY, on ? '1' : '0'); } catch {}
   }
   let editOn = false;
   try { editOn = localStorage.getItem(EDIT_KEY) === '1'; } catch {}
   setEditMode(editOn);
-  $id('hsEditToggle')?.addEventListener('click', () => {
+  document.addEventListener('click', event => {
+    if (!event.target.closest?.('[data-hs-edit-toggle]')) return;
     const on = !document.body.classList.contains('hs-edit-on');
     setEditMode(on);
     toast(T(on ? 'បើកការកែប្រែ' : 'បិទការកែប្រែ — មើលដូចអ្នកទិញ'));
