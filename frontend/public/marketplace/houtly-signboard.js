@@ -197,9 +197,9 @@
   function renderTiles() {
     const root = $id('hsTiles');
     if (!root) return;
-    const items = homeCats(), big = items.filter(item => [FILMS, SKINS].includes(item.slug)), small = items.filter(item => ![FILMS, SKINS].includes(item.slug));
-    root.innerHTML = big.map(item => `<button type="button" class="hs-big" ${goTo(item.value)}>${tileArt(item.slug)}<b>${catName(item)}</b></button>`).join('')
-      + (small.length ? `<div class="hs-small">${small.map(item => `<button type="button" ${goTo(item.value)}>${tileArt(item.slug)}<span>${catName(item)}</span></button>`).join('')}</div>` : '');
+    // Every category is the same small tile (the two big tiles were removed by the owner, 2026-12-21).
+    const items = homeCats();
+    root.innerHTML = items.length ? `<div class="hs-small">${items.map(item => `<button type="button" ${goTo(item.value)}>${tileArt(item.slug)}<span>${catName(item)}</span></button>`).join('')}</div>` : '';
   }
   function renderShelfTabs() {
     const root = $id('hsShelfTabs');
