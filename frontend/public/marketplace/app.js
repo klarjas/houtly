@@ -7576,7 +7576,7 @@ function renderProductDetail(options = {}) {
               <h2>${ic('shield-check', 18)} ការធានា</h2>
               <p>${detailContent.warranty.map(esc).join(' · ')}</p>
             </section>` : ''}
-            ${contactOnly ? `<div class="detail-bottom-actions job-bottom-actions"><button type="button" data-detail-action="report">${ic('flag',16)} <span>រាយការណ៍</span></button><button type="button" data-detail-action="share">${ic('share',16)} <span>ចែករំលែក</span></button>${postCodeChip(p.id)}</div>` : detailBottomActions({...p,listing_type:'product'}, { save: false })}
+            <!-- No «រាយការណ៍ / ចែករំលែក / កូដ» row on the PC product page (owner 2026-12-21). -->
           </article>
         </div>
         <div class="product-tab-panel" role="tabpanel" id="productPanelReviews" aria-labelledby="productTabReviews" hidden>
