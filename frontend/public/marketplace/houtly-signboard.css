@@ -754,3 +754,20 @@ html[data-theme] body #view-home .hs-cart-icon:focus-visible { outline: 2px soli
   .product-promo-art svg { display: block; width: 140px; height: 140px; }
   .product-promo-card:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 3px; }
 }
+
+/* ===== Admin edit mode (owner 2026-12-21) =====
+   The toggle shows only for the Admin. With edit mode off, the Admin sees the shop pages as a buyer does;
+   the account page and the Admin panel keep their tools. */
+.hs-edit-toggle { display: none; }
+html body.is-site-admin > header.hd .hs-edit-toggle { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 40px; min-height: 44px; padding: 0 6px; border: 0; border-radius: 12px; background: none; color: var(--theme-heading); }
+html body.is-site-admin > header.hd .hs-edit-toggle[aria-pressed="true"] { background: var(--theme-accent-soft); color: var(--theme-accent); }
+html body.is-site-admin > header.hd .hs-edit-toggle:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 2px; }
+@media (min-width: 768px) { html body.is-site-admin > header.hd .hs-edit-toggle .hs-search-toggle-label { display: none; } }
+@media (max-width: 767px) { html body.is-site-admin > header.hd .hs-edit-toggle .hs-search-toggle-label { font-size: 10.5px; font-weight: 500; line-height: 1.2; } }
+html[data-theme] body.is-site-admin:not(.hs-edit-on) :is(#view-home, #view-product, #view-category) :is(.hs-admin-only, .hs-admin-bar, .home-hero-admin, .home-category-admin, .aurora-edit-button),
+html[data-theme] body.is-site-admin:not(.hs-edit-on) > header.hd :is(#postAdBtn, #mobilePostBtn) { display: none; }
+@media (max-width: 767px) {
+  /* room for the extra «កែប្រែ» button on the Admin's phone header */
+  html[data-theme] body.is-site-admin > header.hd .hd-actions { gap: 0; }
+  html[data-theme] body.is-site-admin > header.hd .hd-actions > :is(.hs-edit-toggle, .hs-search-toggle) { min-width: 38px; width: auto; padding: 0 3px; }
+}
