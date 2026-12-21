@@ -12052,6 +12052,8 @@ function bindImageWatermarkControls() {
 // ===== Admin page: one section at a time (sidebar on PC, icon tabs on phone) =====
 const ADMIN_PANEL_TITLES = { products: 'គ្រប់គ្រងទំនិញ', home: 'ទំព័រដើម', system: 'ស្ថានភាពប្រព័ន្ធ', moderation: 'ពិនិត្យការផុស', applications: 'ពាក្យស្នើសុំអ្នកលក់', shop: 'ហាងផ្លូវការ', brand: 'Brand & បដា', safety: 'ការណែនាំសុវត្ថិភាព', watermark: 'Watermark រូបភាព', 'library-payments': 'KHQR និងការទូទាត់សៀវភៅ' };
 function switchAdminPanel(key) {
+  // Panels taken out of the menu (owner 2026-12-21): posts review, seller requests, official shop, safety tips, library payments.
+  if (['moderation', 'applications', 'shop', 'safety', 'library-payments'].includes(key)) key = 'products';
   if (!ADMIN_PANEL_TITLES[key]) key = 'system';
   state.adminPanel = key;
   document.querySelectorAll('#view-admin [data-admin-panel]').forEach(panel => {
