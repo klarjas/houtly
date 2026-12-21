@@ -648,3 +648,48 @@ html[data-theme] body #view-home #hsShelfTitle.has-size { font-size: var(--hs-si
 
 /* Avatar menu: the Admin has no «គណនីរបស់ខ្ញុំ» (they use «អ្នកគ្រប់គ្រង»); buyers keep it (owner 2026-12-21). */
 body.is-site-admin #profileMenu .menu-action.hs-buyer-only { display: none; }
+
+/* ===== Home in the owner's reference look (2026-12-21) =====
+   PC: banner and a compact category panel side by side, then full-width rows of store cards;
+   section titles with a pink bar; «មើលទាំងអស់ →» as a soft pill. */
+:is(.hs-new-head, .hs-cats-head, .hs-shelf-title) h2::before { content: ""; display: inline-block; width: 5px; height: .95em; margin-right: 10px; border-radius: 4px; background: var(--theme-accent); vertical-align: -.08em; }
+html[data-theme] body #view-home .hs-see-all { gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--theme-accent-soft); color: var(--theme-accent); font-weight: 600; }
+.hs-cats-head .hs-see-all { margin-left: auto; }
+/* store cards */
+html[data-theme] body #view-home .hs-new-item { position: relative; gap: 6px; padding: 10px 10px 12px; border: 1px solid var(--hs-line); border-radius: 16px; background: var(--theme-surface); }
+html[data-theme] body #view-home .hs-new-item .hs-photo { margin-bottom: 4px; border-radius: 12px; }
+html[data-theme] body #view-home .hs-new-item .hs-new-open > b { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: var(--theme-heading); font-size: 14px; font-weight: 500; line-height: 1.5; }
+.hs-card-save { position: absolute; top: 16px; right: 16px; z-index: 1; }
+html[data-theme] body #view-home .hs-card-save > button { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: color-mix(in srgb, var(--theme-page) 88%, transparent); box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
+html[data-theme] body #view-home .hs-new-item .hs-price { color: #e11d48; font-size: 18px; font-weight: 700; }
+html[data-theme="dark"] body #view-home .hs-new-item .hs-price { color: #fb7185; }
+html[data-theme] body #view-home .hs-cart-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; align-self: center; min-height: 38px; margin-top: auto; padding: 0 16px; border-radius: 999px; background: var(--theme-accent-soft); color: var(--theme-accent); font-size: 13px; font-weight: 600; white-space: nowrap; }
+html[data-theme] body #view-home .hs-cart-btn:active { background: var(--theme-accent); color: #fff; }
+@media (hover: hover) { html[data-theme] body #view-home .hs-cart-btn:hover { background: var(--theme-accent); color: #fff; } }
+html[data-theme] body #view-home .hs-cart-btn:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 2px; }
+@media (min-width: 768px) {
+  html[data-theme] body #view-home .hs-top { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 28px 20px; align-items: stretch; }
+  html[data-theme] body #view-home .hs-top > .hs-left { display: contents; }
+  html[data-theme] body #view-home .hs-top .home-hero-carousel { grid-column: 1; grid-row: 1; order: 0; margin: 0; }
+  html[data-theme] body #view-home .hs-top > .hs-cats { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 16px; border: 1px solid var(--hs-line); border-radius: 18px; background: var(--theme-surface); }
+  html[data-theme] body #view-home .hs-top .hs-new { grid-column: 1 / -1; margin: 0; }
+  html[data-theme] body #view-home .hs-cats h2 { font-size: 20px; }
+  /* six category cards, 3 × 2; the rest are under «មើលទាំងអស់» and the header menu */
+  html[data-theme] body #view-home .hs-cats #hsTiles { flex: 1; }
+  html[data-theme] body #view-home .hs-cats .hs-small { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; height: 100%; }
+  html[data-theme] body #view-home .hs-cats .hs-small > button { justify-content: center; gap: 6px; padding: 10px 6px; border: 0; border-radius: 14px; background: var(--hs-tint); }
+  html[data-theme="dark"] body #view-home .hs-cats .hs-small > button { background: var(--theme-surface-raised); }
+  html[data-theme] body #view-home .hs-cats .hs-small > button:nth-child(n + 7) { display: none; }
+  html[data-theme] body #view-home .hs-cats .hs-small :is(svg, .hs-cat-img) { width: 56px; height: 56px; }
+  html[data-theme] body #view-home .hs-cats .hs-small button > span { min-height: calc(2 * 1.45em); font-size: 13px; line-height: 1.45; }
+  /* rows: 6 cards; 5 on screens up to 1536px (14" laptops) */
+  html[data-theme] body #view-home .hs-new-list { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+}
+@media (min-width: 768px) and (max-width: 1536px) {
+  html[data-theme] body #view-home .hs-new-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  html[data-theme] body #view-home .hs-new-list > :nth-child(n + 6) { display: none; }
+}
+@media (max-width: 767px) {
+  html[data-theme] body #view-home .hs-new-item { flex-basis: 168px; }
+  .hs-card-save { top: 14px; right: 14px; }
+}
