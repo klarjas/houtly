@@ -853,3 +853,4 @@ The owner approved the signboard storefront prototype for **frontend only** (pos
 - Single store: do not show «បើកហាងលក់», «ហាងតាមដាន», «ប្រកាសរបស់ខ្ញុំ» or «ហាងរបស់ខ្ញុំ» on this page. Their data and code stay.
 - Admin sees shortcuts: post a skin, post a product, stock (when available) and the Admin panel.
 - Frontend only; it uses the existing account, order, address, saved and Order Bot APIs.
+- 2026-12-21: in the Dark theme the header is plain (no sign edge or pink/blue band, one thin bottom line); the light theme keeps the sign. On PC the language button is an icon like the other header buttons.
