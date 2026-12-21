@@ -542,3 +542,14 @@ html[data-theme] body > header.hd .site-brand-lockup.has-custom-logo > .site-log
 /* Account page of the Admin (the shop itself): no buyer sections; shop tools and Admin links instead (owner decision 2026-12-21). */
 body.is-site-admin #view-profile .hs-buyer-only { display: none; }
 body.is-site-admin #view-profile .hs-acc-two { grid-template-columns: 1fr; }
+
+/* ===== Dark theme: pink and grey (owner decision 2026-12-21) =====
+   Neutral grey surfaces stay (style.css); the blue accent becomes pink. Stock pages follow the same pink. */
+:root[data-theme="dark"], html[data-theme="dark"] body:has(#view-stock.active), html[data-theme="dark"] body #view-stock {
+  --theme-accent: #ec5f9a;
+  --theme-accent-strong: #e94b91;
+  --theme-accent-soft: rgba(236, 95, 154, .14);
+  --theme-brand-mid: #b8396f;
+  --product-detail-accent-text: #f59ac0;
+}
+html[data-theme="dark"] body :is(.field:focus, #searchForm:focus-within) { box-shadow: 0 0 0 3px var(--theme-accent-soft); }
