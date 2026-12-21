@@ -5852,25 +5852,10 @@ document.addEventListener('click', event => {
   setTimeout(() => { if (id === 'books') openBooksPage(); else openCategoryPage(id); }, 60);
 });
 
-// Phone home: scrolling down hides the logo / language / theme row (only the search box stays);
-// it comes back only at the very top. Hysteresis (hide past 60px, show at ≤2px) stops flicker.
-// The header slides up with a transform, so nothing below it moves.
-function syncHomeHeader(instant = false) {
-  const hd = document.querySelector('body > header.hd'); if (!hd) return;
-  const onHome = $('view-home')?.classList.contains('active') && window.matchMedia('(max-width: 640px)').matches;
-  const y = window.scrollY;
-  let compact = hd.classList.contains('is-compact');
-  if (!onHome) compact = false;
-  else if (y > 60) compact = true;
-  else if (y <= 2) compact = false;
-  if (compact === hd.classList.contains('is-compact')) return;
-  if (compact) {
-    const search = hd.querySelector('.header-search-group');
-    const shift = search ? Math.max(0, search.getBoundingClientRect().top - hd.getBoundingClientRect().top - 8) : 0;
-    hd.style.setProperty('--hd-hide', shift + 'px');
-  }
-  if (instant) { hd.classList.add('hd-instant'); requestAnimationFrame(() => requestAnimationFrame(() => hd.classList.remove('hd-instant'))); }
-  hd.classList.toggle('is-compact', compact);
+// Phone header is one short row since the search box opens from an icon (2026-12-21), so it no longer
+// hides while scrolling (hiding it left an empty pink sign). Kept as a function: older callers still call it.
+function syncHomeHeader() {
+  document.querySelector('body > header.hd')?.classList.remove('is-compact');
 }
 (() => {
   let ticking = false;
