@@ -8846,7 +8846,13 @@ document.addEventListener('click', event => {
   if (go) { state.profileTab = go.dataset.accGo; void renderProfileTab(); window.scrollTo({ top: 0 }); return; }
   const post = t.closest?.('#view-profile [data-acc-post]');
   if (post) { void renderProductForm(null, post.dataset.accPost); return; }
-  if (t.closest?.('#view-profile [data-acc-admin]')) { void showView('admin'); return; }
+  const adminLink = t.closest?.('#view-profile [data-acc-admin]');
+  if (adminLink) {
+    const panel = adminLink.dataset.accAdmin || '';
+    if (panel) state.adminPanel = panel;
+    void Promise.resolve(showView('admin')).then(() => { if (panel && isAdmin()) switchAdminPanel(panel); });
+    return;
+  }
   // «សម្រាប់អ្នក» feed cards: same actions as the home grid.
   if (t.closest?.('#accFeed')) {
     const save = t.closest('[data-action="save"]');
@@ -8962,6 +8968,8 @@ function renderProfileTabSkeleton() {
 }
 async function renderProfileTab() {
   if (!state.session) return;
+  // The Admin is the shop, not a buyer: buyer sections are hidden for them (owner decision 2026-12-21).
+  if (isAdmin() && ['history', 'saved', 'addresses', 'reviews'].includes(state.profileTab)) state.profileTab = 'overview';
   void syncAccountBadges();
   if (state.uxLastProfileTab !== state.profileTab) { state.uxLastProfileTab = state.profileTab; requestAnimationFrame(() => uxIn($('profileTabContent'))); }
   syncAccountSection(state.profileTab);

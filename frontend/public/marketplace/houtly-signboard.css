@@ -540,3 +540,7 @@ html[data-theme] body > header.hd .site-brand-lockup.has-custom-logo > .site-log
 @media (max-width: 767px) {
   html[data-theme] body > header.hd .site-brand-lockup.has-custom-logo > .site-logo-mark { width: 44px; height: 44px; flex-basis: 44px; }
 }
+
+/* Account page of the Admin (the shop itself): no buyer sections; shop tools and Admin links instead (owner decision 2026-12-21). */
+body.is-site-admin #view-profile .hs-buyer-only { display: none; }
+body.is-site-admin #view-profile .hs-acc-two { grid-template-columns: 1fr; }
