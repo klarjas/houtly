@@ -172,6 +172,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ចុចបេះដូងលើទំនិញ ដើម្បីទុកមើលពេលក្រោយ។": { km: "ចុចបេះដូងលើទំនិញ ដើម្បីទុកមើលពេលក្រោយ។", 'zh-CN': "点击商品上的爱心，稍后查看。", en: "Tap the heart on a product to keep it here." },
   "ទំនិញដែលបានទទួលរួច នឹងបង្ហាញនៅទីនេះ។": { km: "ទំនិញដែលបានទទួលរួច នឹងបង្ហាញនៅទីនេះ។", 'zh-CN': "已收到的商品会显示在这里。", en: "Items you have received appear here." },
   // Signboard storefront (houtly-signboard.js)
+  "ដាក់កន្ត្រក": { km: "ដាក់កន្ត្រក", 'zh-CN': "加入购物车", en: "Add to cart" },
   "រូបមូលនៅខាងឆ្វេង header (រូបការ៉េ ល្អបំផុត)": { km: "រូបមូលនៅខាងឆ្វេង header (រូបការ៉េ ល្អបំផុត)", 'zh-CN': "页眉左侧的圆形标志（最好用方形图片）", en: "Round logo on the left of the header (a square picture works best)" },
   "ស្វែងរកឈ្មោះ ឬកូដទំនិញ...": { km: "ស្វែងរកឈ្មោះ ឬកូដទំនិញ...", 'zh-CN': "搜索名称或商品编号...", en: "Search name or product code..." },
   "លក់អស់": { km: "លក់អស់", 'zh-CN': "已售完", en: "Sold out" },
@@ -7290,10 +7291,10 @@ function k24DetailHtml(o) {
         <p class="k24-price">${o.priceHtml || ''}</p>
         ${o.adminHtml || ''}
       </section>
-      <details class="k24-safety">
+      ${o.noSafety ? '' : `      <details class="k24-safety">
         <summary><span class="k24-safety-icon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M10.3 3.9 1.8 18.4A2 2 0 0 0 3.5 21.4h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path stroke="#fff" stroke-width="2.2" stroke-linecap="round" d="M12 9v5M12 17.4v.1"/></svg></span><span class="k24-safety-text"><b>${esc(o.safetyTitle || 'ព័ត៌មានសុវត្ថិភាពសម្រាប់អ្នកទិញ')}</b><small>${safetyTips.length} ការណែនាំ · ${esc(o.safetyHint || 'ចុចអានមុនទិញ')}</small></span>${ic('chevronDown', 18)}</summary>
         <ul>${safetyTips.map(tip => `<li>${ic('checkcircle', 15)}<span>${esc(tip)}</span></li>`).join('')}</ul>
-      </details>
+      </details>`}
       <section class="k24-desc">
         <h2>${esc(o.descTitle || 'ការពិពណ៌នា')}</h2>
         ${(o.lines || []).length ? `<dl>${o.lines.map(([key, value]) => `<div><dt>${key}៖</dt><dd>${value}</dd></div>`).join('')}</dl>` : ''}
@@ -7303,7 +7304,7 @@ function k24DetailHtml(o) {
       ${o.sellerHtml || ''}
       ${o.extraHtml || ''}
       <div class="k24-bar">
-        <button type="button" class="k24-bar-save k24-bar-home" data-k24-home aria-label="ទំព័រដើម">${ic('store', 22)}</button>
+        <button type="button" class="k24-tab k24-bar-home" data-k24-home>${ic('store', 24)}<small>ទំព័រដើម</small></button>
         ${o.barHtml || ''}
       </div>
     </div>`;
@@ -7460,11 +7461,13 @@ function renderProductDetail(options = {}) {
     stickyPrice: money(effectivePrice),
     lines: k24Lines,
     descHtml: renderProductDescriptionHtml(detailContent.narrative || ''),
-    locationHtml: renderProductDetailLocation(p),
+    // No safety tips and no map on a product (owner decision 2026-12-21): Houtly is one shop.
+    noSafety: true,
+    locationHtml: '',
     sellerHtml: '', // Houtly is one shop: no shop block on the product page.
     barHtml: contactOnly
-      ? `${k24Phone ? `<a class="k24-bar-call" href="tel:${esc(k24Phone.replace(/[^\d+]/g, ''))}">${ic('phone', 18)} ហៅ</a>` : ''}<button type="button" class="k24-bar-chat" data-product-action="chat">${ic('chat', 18)} ឆាត</button>`
-      : `<button type="button" class="k24-bar-cart" data-product-action="cart" aria-label="បញ្ចូលកន្ត្រក">${ic('cart', 20)}</button><button type="button" class="k24-bar-call" data-product-action="chat">${ic('chat', 18)} ឆាត</button><button type="button" class="k24-bar-chat" data-product-action="buy">ទិញឥឡូវនេះ</button>`
+      ? `${k24Phone ? `<a class="k24-tab" href="tel:${esc(k24Phone.replace(/[^\d+]/g, ''))}">${ic('phone', 24)}<small>ហៅ</small></a>` : ''}<button type="button" class="k24-tab" data-product-action="chat">${ic('chat', 24)}<small>ឆាត</small></button>`
+      : `<button type="button" class="k24-tab" data-product-action="cart">${ic('cart', 24)}<small>ដាក់កន្ត្រក</small></button><button type="button" class="k24-tab" data-product-action="chat">${ic('chat', 24)}<small>ឆាត</small></button><button type="button" class="k24-bar-buy" data-product-action="buy">ទិញឥឡូវនេះ</button>`
   });
   renderProductDetailMarkup($('productDetail'), `
   <div class="product-detail-page${contactOnly ? ' is-contact-only' : ''}">
@@ -7531,7 +7534,6 @@ function renderProductDetail(options = {}) {
             <h2>${ic('shield-check', 18)} ការធានា</h2>
             <p>${detailContent.warranty.map(esc).join(' · ')}</p>
           </section>` : ''}
-          ${renderProductDetailLocation(p, { productSafety: true })}
           ${contactOnly ? `<div class="detail-bottom-actions job-bottom-actions"><button type="button" data-detail-action="report">${ic('flag',16)} <span>រាយការណ៍</span></button><button type="button" data-detail-action="share">${ic('share',16)} <span>ចែករំលែក</span></button>${postCodeChip(p.id)}</div>` : detailBottomActions({...p,listing_type:'product'}, { save: false })}
         </article>
 
