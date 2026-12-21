@@ -605,7 +605,7 @@ html[data-theme] body > header.hd #searchForm #searchBtn { border: 0; background
 
 /* ===== Home on PC: no side gaps inside the 1440px frame; bigger category tiles with names on up to two lines (owner decision 2026-12-21) ===== */
 @media (min-width: 768px) {
-  html[data-theme] body #view-home .hs-home.shell { width: 100%; max-width: none; }
+  html[data-theme] body #view-home .hs-home.shell { box-sizing: border-box; width: 100%; max-width: none; padding-inline: 24px; }  /* even breathing room, not flush (owner 2026-12-21) */
   .hs-small button { gap: 10px; padding: 20px 8px 18px; }
   .hs-small svg { width: 92px; height: 92px; }
   .hs-small button > span { display: -webkit-box; overflow: hidden; min-height: calc(2 * 1.5em); -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 15px; font-weight: 500; line-height: 1.5; }

@@ -879,3 +879,4 @@ The owner approved the signboard storefront prototype for **frontend only** (pos
 - 2026-12-21: Theme button labels are «ងងឹត» (in the light theme) and «ភ្លឺ» (in the dark theme); aria-label «ប្ដូរទៅងងឹត» / «ប្ដូរទៅភ្លឺ».
 - 2026-12-21: Home on PC (≥768px) has no side gaps inside the 1440px frame (`#view-home .hs-home.shell` full width). Category tiles are bigger: 92px drawings, 15px names on up to two lines (two-line height kept so rows line up).
 - 2026-12-21: Banner has four equal corners (18px PC, 14px phone). The home «ប្រភេទ» panel is light and see-through (`color-mix(var(--hs-tint) 45%, transparent)`). The phone header no longer hides while scrolling (`syncHomeHeader()` only removes `is-compact`): with the search behind an icon, hiding left an empty pink sign.
+- 2026-12-21 (replaces «no side gaps»): the home content on PC keeps 24px space on each side inside the 1440px frame; flush to the edge looked too tight (owner).
