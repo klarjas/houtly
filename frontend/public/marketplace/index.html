@@ -57,7 +57,7 @@
   <style>
     #appSplashScreen{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;box-sizing:border-box;padding:28px;background:var(--theme-page,#F5F8FF);color:var(--theme-text,#2C3852);opacity:1;visibility:visible;transform:translate3d(0,0,0);backface-visibility:hidden;contain:paint;will-change:opacity;transition:opacity .38s cubic-bezier(.22,.61,.36,1),visibility 0s linear .38s}
     #appSplashScreen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-    html.document-refresh #appSplashScreen{display:none}
+    html.document-refresh.is-reload #appSplashScreen{display:none}
     #refreshSkeleton{display:none;position:fixed;inset:0;z-index:99998;overflow:hidden;background:var(--theme-page);color:var(--theme-text);opacity:1;visibility:visible;transition:opacity .2s ease,visibility .2s ease}
     html.document-refresh #refreshSkeleton{display:block}
     html.document-refresh.document-refresh-ready #refreshSkeleton{opacity:0;visibility:hidden;pointer-events:none}
@@ -167,8 +167,11 @@
   <script>
     (function () {
       var navigationEntry = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
-      if (navigationEntry && navigationEntry.type === 'reload') document.documentElement.classList.add('document-refresh');
-      if (navigationEntry && navigationEntry.type === 'reload') window.setTimeout(function () { document.documentElement.classList.add('document-refresh-ready'); }, 12000);
+      // Every load shows the page skeleton until the page is ready (first visits too, behind the splash),
+      // so the splash fades into the skeleton instead of a blank white page (owner 2026-12-21). Reloads skip the splash.
+      document.documentElement.classList.add('document-refresh');
+      if (navigationEntry && navigationEntry.type === 'reload') document.documentElement.classList.add('is-reload');
+      window.setTimeout(function () { document.documentElement.classList.add('document-refresh-ready'); }, 12000);
       var allowed = ['home', 'profile', 'admin', 'product', 'category', 'stock'];
       var rawHash = String(window.location.hash || '').replace(/^#/, '');
       if (rawHash === 'systems') { rawHash = 'category/systems'; window.history.replaceState(null, '', '#category/systems'); }
