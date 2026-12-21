@@ -15348,7 +15348,9 @@ function bindEvents() {
         try { await refreshAccessoriesAfterProductSave(id); }
         catch (refreshError) { console.warn('Saved product refresh failed:', refreshError.message); }
         saveSucceeded = true;
-        toast('ផលិតផលបានរក្សាទុកហើយ ប៉ុន្តែមានបញ្ហាពេលបង្ហោះ ឬរៀបចំរូបភាព។ សូមពិនិត្យផលិតផលនៅទំព័រ Accessories។', 'warning');
+        // Say what failed, so the cause can be fixed (the server's own reason).
+        console.warn('Product saved, but a photo step failed:', err.message);
+        toast(marketplaceUiText('ផលិតផលបានរក្សាទុកហើយ ប៉ុន្តែមានបញ្ហាពេលបង្ហោះ ឬរៀបចំរូបភាព។ សូមពិនិត្យផលិតផលនៅទំព័រ Accessories។') + (err.message ? ' (' + err.message + ')' : ''), 'warning');
         if (Number(payload.stock) === 0 || payload.stock_quantity === 0) {
           toast('ផលិតផលបានរក្សាទុករួច ប៉ុន្តែមិនបង្ហាញនៅទំព័រ Accessories ទេ ព្រោះស្ថានភាពអស់ស្តុក។ សូមប្ដូរទៅ «មានស្តុក» ដើម្បីបង្ហាញ។', 'warning');
         }
