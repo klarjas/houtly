@@ -15193,9 +15193,23 @@ function bindEvents() {
     $('productFormModal').dataset.postingDraftKey = '';
     closeModal('productFormModal');
   };
-  const refreshAccessoriesAfterProductSave = async () => {
+  const refreshAccessoriesAfterProductSave = async (editedId = '') => {
     state.productsCacheByKey?.clear();
     if ($('adminProdList')?.offsetParent) void loadAdminProducts();
+    // After an edit, or any save from the Admin panel, stay on the same page: the product page shows
+    // the new details, other pages just refresh their lists. Only a new post made elsewhere opens the category list.
+    const onAdmin = Boolean($('view-admin')?.classList.contains('active'));
+    if (editedId || onAdmin) {
+      if (editedId) productDetailMemory.delete(String(editedId));
+      state.products = [];
+      state.lastRenderedProductsKey = '';
+      state.lastProductGridHtml = '';
+      const onThisProduct = editedId && $('view-product')?.classList.contains('active') && String(state.currentProduct?.id || '') === String(editedId);
+      if (onThisProduct) await openProduct(editedId, { fromHistory: true });
+      else if (!onAdmin) await loadProducts({ force: true });
+      void loadHomeHighlights();
+      return;
+    }
     state.products = [];
     state.lastRenderedProductsKey = '';
     state.lastProductGridHtml = '';
@@ -15320,7 +15334,7 @@ function bindEvents() {
       }
       if (state.profileTab === 'my-posts' && $('view-profile')?.classList.contains('active')) void renderMyPosts();
       resetProductFormAfterSave();
-      await refreshAccessoriesAfterProductSave();
+      await refreshAccessoriesAfterProductSave(id);
       saveSucceeded = true;
       if (Number(payload.stock) === 0 || payload.stock_quantity === 0) {
         toast('ផលិតផលបានរក្សាទុករួច ប៉ុន្តែមិនបង្ហាញនៅទំព័រ Accessories ទេ ព្រោះស្ថានភាពអស់ស្តុក។ សូមប្ដូរទៅ «មានស្តុក» ដើម្បីបង្ហាញ។', 'warning');
@@ -15330,7 +15344,7 @@ function bindEvents() {
     } catch (err) {
       if (productSaved) {
         resetProductFormAfterSave();
-        try { await refreshAccessoriesAfterProductSave(); }
+        try { await refreshAccessoriesAfterProductSave(id); }
         catch (refreshError) { console.warn('Saved product refresh failed:', refreshError.message); }
         saveSucceeded = true;
         toast('ផលិតផលបានរក្សាទុកហើយ ប៉ុន្តែមានបញ្ហាពេលបង្ហោះ ឬរៀបចំរូបភាព។ សូមពិនិត្យផលិតផលនៅទំព័រ Accessories។', 'warning');
