@@ -320,6 +320,7 @@
               var img = document.createElement('img');
               img.src = b.logo; img.alt = ''; img.className = 'h-full w-full object-contain';
               var mark = document.getElementById('siteLogoMark'); mark.textContent = ''; mark.appendChild(img);
+              mark.parentElement.classList.add('has-custom-logo');
             }
           } catch (e) {}
         })();
@@ -1159,7 +1160,7 @@
                           <div class="brand-logo-preview" id="brandLogoPreview"><span>7</span></div>
                           <div><b class="block text-sm" id="brandPreviewTitle">Houtly</b><small class="text-[10px] text-slate-500" id="brandPreviewSubtitle">ហាងលក់ Accessories</small></div>
                         </div>
-                        <label class="mb-3 block"><span class="label">Header Logo</span><input id="brandingLogoUpload" class="field bg-white" type="file" accept="image/jpeg,image/png,image/webp" /></label>
+                        <label class="mb-3 block"><span class="label">Header Logo</span><small class="mb-1 block text-[11px] text-slate-500">រូបមូលនៅខាងឆ្វេង header (រូបការ៉េ ល្អបំផុត)</small><input id="brandingLogoUpload" class="field bg-white" type="file" accept="image/jpeg,image/png,image/webp" /></label>
                         <div class="mb-3 flex items-center gap-4 rounded-2xl bg-white p-3">
                           <div class="brand-logo-preview" id="brandFaviconPreview"><span>7</span></div>
                           <div><b class="block text-xs">Browser Favicon</b></div>
