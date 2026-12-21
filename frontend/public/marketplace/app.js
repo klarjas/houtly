@@ -172,6 +172,8 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ចុចបេះដូងលើទំនិញ ដើម្បីទុកមើលពេលក្រោយ។": { km: "ចុចបេះដូងលើទំនិញ ដើម្បីទុកមើលពេលក្រោយ។", 'zh-CN': "点击商品上的爱心，稍后查看。", en: "Tap the heart on a product to keep it here." },
   "ទំនិញដែលបានទទួលរួច នឹងបង្ហាញនៅទីនេះ។": { km: "ទំនិញដែលបានទទួលរួច នឹងបង្ហាញនៅទីនេះ។", 'zh-CN': "已收到的商品会显示在这里。", en: "Items you have received appear here." },
   // Signboard storefront (houtly-signboard.js)
+  "ភ្លឺ": { km: "ភ្លឺ", 'zh-CN': "浅色", en: "Light" },
+  "ប្ដូរទៅភ្លឺ": { km: "ប្ដូរទៅភ្លឺ", 'zh-CN': "切换到浅色主题", en: "Switch to light theme" },
   "ដាក់កន្ត្រក": { km: "ដាក់កន្ត្រក", 'zh-CN': "加入购物车", en: "Add to cart" },
   "រូបមូលនៅខាងឆ្វេង header (រូបការ៉េ ល្អបំផុត)": { km: "រូបមូលនៅខាងឆ្វេង header (រូបការ៉េ ល្អបំផុត)", 'zh-CN': "页眉左侧的圆形标志（最好用方形图片）", en: "Round logo on the left of the header (a square picture works best)" },
   "ស្វែងរកឈ្មោះ ឬកូដទំនិញ...": { km: "ស្វែងរកឈ្មោះ ឬកូដទំនិញ...", 'zh-CN': "搜索名称或商品编号...", en: "Search name or product code..." },
@@ -14446,14 +14448,14 @@ function applySiteTheme(theme, persist = true) {
   if (button) {
     const isColorful = selected === 'colorful';
     button.setAttribute('aria-pressed', String(isColorful));
-    button.setAttribute('aria-label', isColorful ? 'ប្ដូរទៅងងឹត' : 'ប្ដូរទៅពណ៌ស្រស់');
-    button.title = isColorful ? 'ប្ដូរទៅងងឹត' : 'ប្ដូរទៅពណ៌ស្រស់';
+    button.setAttribute('aria-label', isColorful ? 'ប្ដូរទៅងងឹត' : 'ប្ដូរទៅភ្លឺ');
+    button.title = isColorful ? 'ប្ដូរទៅងងឹត' : 'ប្ដូរទៅភ្លឺ';
     const icon = button.querySelector('.theme-toggle-icon');
     const label = button.querySelector('.theme-toggle-label');
     if (icon) icon.innerHTML = isColorful
       ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/></svg>'
       : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>';
-    if (label) label.textContent = isColorful ? 'ងងឹត' : 'ពណ៌ស្រស់';
+    if (label) label.textContent = isColorful ? 'ងងឹត' : 'ភ្លឺ';
   }
   const themeColor = document.querySelector('meta[name="theme-color"]');
   if (themeColor) themeColor.setAttribute('content', selected === 'colorful' ? '#F5F7FF' : '#1B2838');

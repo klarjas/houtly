@@ -10238,7 +10238,7 @@ html body #view-home .home-hl-img{aspect-ratio:auto;height:74px}
 html body #view-home .home-hl-off{background:rgba(15,23,42,.42)}
 html body #view-home .home-hl-block{gap:6px;padding:10px 14px}
 /* Search button: light, no solid fill */
-html body > header.hd #searchBtn{background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;color:var(--theme-accent)!important}
+html body > header.hd #searchBtn:not(.hs-search-go){background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;color:var(--theme-accent)!important}
 
 html body > header.hd #searchBtn svg{color:var(--theme-accent);stroke:currentColor}
 html body > header.hd .header-shortcuts button > b[hidden]{display:none!important}
