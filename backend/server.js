@@ -3786,11 +3786,9 @@ app.patch('/api/products/:id/images/order', authenticate, async (req, res) => {
   const admin = await isAdmin(req.user.id);
   const { data: vendor } = await vendorFor(req.user.id);
   if (!admin && (!vendor || vendor.status === 'blocked')) return fail(res, 403, 'Active vendor account required');
-  let productQuery = supabase.from('products').select('id').eq('id', req.params.id);
-  if (admin) {
-    if (vendor) productQuery = productQuery.eq('vendor_id', vendor.id);
-    else return fail(res, 404, 'Admin store not found');
-  } else return fail(res, 403, 'Only Houtly administrators can manage product images.');
+  // Houtly is one shop: an Admin may order the photos of any product, as with uploads (owner-approved 2026-12-21).
+  if (!admin) return fail(res, 403, 'Only Houtly administrators can manage product images.');
+  const productQuery = supabase.from('products').select('id').eq('id', req.params.id);
   const { data: product } = await productQuery.maybeSingle();
   if (!product) return fail(res, 404, 'Product not found');
   const imageIds = Array.isArray(req.body?.image_ids) ? req.body.image_ids.map(id => clean(id, 80)) : [];
@@ -3811,10 +3809,8 @@ app.delete('/api/products/:id/images/:imageId', authenticate, async (req, res) =
   const { data: vendor } = await vendorFor(req.user.id);
   if (!admin && (!vendor || vendor.status === 'blocked')) return fail(res, 403, 'Active vendor account required');
   let productQuery = supabase.from('products').select('id').eq('id', req.params.id);
-  if (admin) {
-    if (vendor) productQuery = productQuery.eq('vendor_id', vendor.id);
-    else return fail(res, 404, 'Admin store not found');
-  } else productQuery = productQuery.eq('vendor_id', vendor.id);
+  // An Admin may remove photos from any product (one shop, owner-approved 2026-12-21); sellers only their own.
+  if (!admin) productQuery = productQuery.eq('vendor_id', vendor.id);
   const { data: product } = await productQuery.maybeSingle();
   if (!product) return fail(res, 404, 'Product not found');
   const { data: row } = await supabase.from('product_images').select('*').eq('id', req.params.imageId).eq('product_id', product.id).maybeSingle();
