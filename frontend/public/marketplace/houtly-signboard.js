@@ -195,7 +195,7 @@
   // Tile names drop the bracket («អ៊ុតស្កុតកុំព្យូទ័រ (Computer Skins)» -> «អ៊ុតស្កុតកុំព្យូទ័រ») to stay on two lines.
   const shortName = item => item.custom ? catName(item) : esc(T(item.label).replace(/\s*[(（][^)）]*[)）]\s*$/, ''));
   const tile = item => `<button type="button" ${goTo(item.value)} title="${esc(item.custom || T(item.label))}">${tileArt(item.slug)}<span>${shortName(item)}</span></button>`;
-  const categoryTiles = () => `<span class="hc-cat-all" aria-current="page"><span aria-hidden="true">${ic('grid', 26)}</span><span>${esc(T('ទាំងអស់'))}</span></span>` + homeCats().map(tile).join('');
+  const categoryTiles = () => `<button type="button" class="hc-cat-all" ${goTo('all')}><span aria-hidden="true">${ic('grid', 26)}</span><span>${esc(T('ទាំងអស់'))}</span></button>` + homeCats().map(tile).join('');
   const categories = () => homeCats().map(item => ({ value: item.value, art: tileArt(item.slug), name: shortName(item) }));
   function renderTiles() {
     const root = $id('hsTiles');
