@@ -4792,7 +4792,7 @@ function renderCategorySpecFilters() {
   const subcategoryProducts = state.activeSubcategory === 'all' ? products : products.filter(item => inferMarketplaceSubcategory(item) === state.activeSubcategory);
   // Sub-categories with their own type list show it in the sidebar tree instead of this select.
   const hasTypeTree = subcategoryTypes(state.activeCategory, state.activeSubcategory).length > 0;
-  const detailTypes = hasTypeTree ? [] : [...new Set(subcategoryProducts.map(item => productTypeOf(item)).filter(Boolean))].sort((a,b) => a.localeCompare(b));
+  const detailTypes = hasTypeTree || state.activeSubcategory === 'all' ? [] : [...new Set(subcategoryProducts.map(item => productTypeOf(item)).filter(Boolean))].sort((a,b) => a.localeCompare(b));
   const scopedProducts = state.activeDetailType === 'all' ? subcategoryProducts : subcategoryProducts.filter(item => productTypeOf(item) === state.activeDetailType);
   const sections = definitions.map(([key,label,aliases]) => {
     const counts = new Map();
@@ -4839,6 +4839,7 @@ function renderCategorySpecFilters() {
     if (key) root.querySelector(key)?.focus({ preventScroll: true });
   }
   group.hidden = !html;
+  syncCategorySidebar();
 }
 function verifiedStoreBadge(vendorId, showKhmerLabel = false) {
   const id = String(vendorId || '');
@@ -5256,24 +5257,64 @@ function inferMarketplaceSubcategory(item) {
 }
 // Products without a listed type (kept for saved page state).
 const CATEGORY_OTHER = '__other';
-// Category page head: every category as an icon grid on «ទំនិញទាំងអស់»; inside a category only its own types (owner 2026-12-22).
+// One category page (owner 2026-12-23, like 7inOne): the category row always stays on top and only filters the list
+// under it. The types of the chosen category (Cable, Bluetooth…) are a filter, not a page of their own.
 function renderCategoryNav() {
   const root = $('hcCategoryNav');
   if (!root) return;
-  const sub = state.activeSubcategory || 'all', all = sub === 'all';
-  const types = all ? [] : subcategoryTypes(state.activeCategory, sub);
-  const html = all
-    ? `<div class="hc-cat-grid">${window.HoutlySignboard?.categoryTiles?.() || ''}</div>`
-    : types.length ? `<div class="hc-types" role="group" aria-label="ប្រភេទរង">${['all', ...types].map(type => `<button type="button" data-category-type="${esc(type)}">${type === 'all' ? 'ទាំងអស់' : esc(type)}</button>`).join('')}</div>` : '';
+  const sub = state.activeSubcategory || 'all';
+  const html = `<div class="hc-cat-row" role="group">${window.HoutlySignboard?.categoryTiles?.() || ''}</div>`;
+  if (root.dataset.html !== html) { root.innerHTML = html; root.dataset.html = html; root.dataset.shown = ''; }
+  root.hidden = false;
+  root.querySelectorAll('[data-home-subcategory]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.homeSubcategory === sub)));
+  // Bring the chosen one into sight inside the row (phones swipe it).
+  if (root.dataset.shown !== sub) {
+    const row = root.firstElementChild, chosen = row.querySelector('[aria-pressed="true"]');
+    if (chosen && row.clientWidth) { row.scrollTo({ left: chosen.offsetLeft - (row.clientWidth - chosen.offsetWidth) / 2, behavior: root.dataset.shown && !prefersReducedMotion() ? 'smooth' : 'instant' }); root.dataset.shown = sub; }
+  }
+  const back = $('hcCategoryBack');
+  if (back) back.textContent = '← ទំព័រដើម';
+}
+// «ប្រភេទរង» in the filters: the types of the chosen category that have goods.
+function renderCategoryTypeFilter() {
+  const root = $('hcTypeFilter');
+  if (!root) return;
+  const sub = state.activeSubcategory || 'all', counts = new Map();
+  const types = sub === 'all' ? [] : subcategoryTypes(state.activeCategory, sub);
+  const goods = types.length ? state.products.filter(item => item.listing_type === 'product' && inferMarketplaceSubcategory(item) === sub) : [];
+  goods.forEach(item => counts.set(productTypeOf(item), (counts.get(productTypeOf(item)) || 0) + 1));
+  const shown = types.filter(type => counts.get(type) || type === state.activeDetailType);
+  const html = shown.length ? `<h3>ប្រភេទរង</h3><div class="hc-type-list">${['all', ...shown].map(type => `<button type="button" data-category-type="${esc(type)}"><span>${type === 'all' ? 'ទាំងអស់' : esc(type)}</span><small>${type === 'all' ? goods.length : counts.get(type) || 0}</small></button>`).join('')}</div>` : '';
   if (root.dataset.html !== html) { root.innerHTML = html; root.dataset.html = html; }
   root.hidden = !html;
   root.querySelectorAll('[data-category-type]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.categoryType === state.activeDetailType)));
-  const back = $('hcCategoryBack');
-  if (back) back.textContent = all ? '← ទំព័រដើម' : '← ទំនិញទាំងអស់';
+}
+// Titled filter blocks fold, as in 7inOne.
+const sideClosed = new Set();
+function syncCategorySidebar() {
+  document.querySelectorAll('#view-category aside.amazon-filter-sidebar :is(#hcTypeFilter > h3, .condition-filter-group > h3, .spec-filter-field > b)').forEach(head => {
+    let toggle = head.querySelector(':scope > .side-toggle');
+    if (!toggle) {
+      toggle = document.createElement('button');
+      toggle.type = 'button'; toggle.className = 'side-toggle'; toggle.dataset.sideKey = head.textContent.trim();
+      toggle.append(...head.childNodes);
+      toggle.insertAdjacentHTML('beforeend', ic('chevronDown', 16));
+      head.append(toggle);
+    }
+    const closed = sideClosed.has(toggle.dataset.sideKey);
+    toggle.setAttribute('aria-expanded', String(!closed));
+    head.parentElement.classList.toggle('is-closed', closed);
+  });
 }
 document.addEventListener('click', event => {
+  const key = event.target.closest?.('.amazon-filter-sidebar .side-toggle')?.dataset.sideKey;
+  if (!key) return;
+  if (!sideClosed.delete(key)) sideClosed.add(key);
+  syncCategorySidebar();
+});
+document.addEventListener('click', event => {
   if (!event.target.closest?.('#hcCategoryBack')) return;
-  if ((state.activeSubcategory || 'all') === 'all') leaveCategoryPage(); else openCategoryPage(state.activeCategory, 'all');
+  leaveCategoryPage();
 });
 
 function isRetiredPosSystemListing(item) {
@@ -5293,6 +5334,7 @@ function updateMarketplaceSubcategoryCounts() {
   
   const chipRoot = $('categorySubFilter');
   renderCategoryNav();
+  renderCategoryTypeFilter();
   if (chipRoot) {
     chipRoot.querySelector('[data-category-unsorted]')?.remove();
     const unsorted = state.products.filter(item => !isRetiredPosSystemListing(item) && item.listing_type === 'product' && item.category === state.activeCategory && !inferMarketplaceSubcategory(item)).length;
@@ -5365,6 +5407,7 @@ function renderCategoryActiveFilters(resultCount) {
   }
   if (!root) return;
   const tags = [];
+  if ((state.activeDetailType || 'all') !== 'all') tags.push({ type: 'detail', label: state.activeDetailType });
   Object.entries(state.activeSpecFilters || {}).forEach(([key, values]) => (values || []).forEach(value => tags.push({ type: 'spec', key, value, label: key === 'discount' ? 'មានបញ្ចុះតម្លៃ' : value })));
   if (state.activeCondition && state.activeCondition !== 'all') tags.push({ type: 'condition', label: state.activeCondition === 'new' ? 'ថ្មី' : 'ចាស់' });
   if (state.activePriceType && state.activePriceType !== 'all') tags.push({ type: 'price-type', label: state.activePriceType === 'free' ? 'Free' : 'Pay' });
@@ -5378,6 +5421,7 @@ function renderCategoryActiveFilters(resultCount) {
 }
 function removeCategoryFilter(button) {
   const type = button.dataset.removeFilter;
+  if (type === 'detail' || type === 'all') state.activeDetailType = 'all';
   if (type === 'spec' || type === 'all') {
     const selector = type === 'spec'
       ? '[data-spec-filter="' + CSS.escape(button.dataset.key || '') + '"]'
@@ -6030,6 +6074,8 @@ function openCategoryPage(category, subcategory='all', options={}) {
  leaveBooksPage();
  const selected=resolveMarketplaceSubcategory(category,subcategory);
  if(!MARKETPLACE_TAXONOMY[category] || !selected){ renderCategoryNotFound(category,subcategory); return; }
+ // Another category on the open page is the same page: Back leaves it instead of walking through every choice.
+ const samePage=document.querySelector('.view.active')?.id==='view-category';
  state.categoryUnsortedOnly=false; state.activeSpecFilters={}; state.activeDetailType='all'; state.specPriceMin=''; state.specPriceMax=''; state.activeLocation=''; state.activeLocationDistrict=''; state.categoryVisibleCount=CATEGORY_PAGE_SIZE;
  state.activeCategory=category; state.activeSubcategory=selected.value;
   state.activeCondition='all'; state.categoryStatus='all'; state.activePriceType='all'; state.activeListingType=category==='property'?'real_estate':'product'; state.searchTerm='';
@@ -6042,7 +6088,7 @@ function openCategoryPage(category, subcategory='all', options={}) {
  renderCategoryPage(category);
  void showView('category',{fromHistory:true,preserveScroll:options.preserveScroll===true});
  const canonicalRoute=categoryRoute(category,selected.value);
- if(!options.fromHistory) syncAppRoute(canonicalRoute);
+ if(!options.fromHistory) syncAppRoute(canonicalRoute,{replace:samePage});
  else if(appRouteFromLocation()!==canonicalRoute) syncAppRoute(canonicalRoute,{replace:true});
  const categoryLoad = loadProducts();
  if (restoredCategoryState && options.restoreSnapshot) {
@@ -14839,7 +14885,11 @@ function bindEvents() {
   const catImageRemove = e.target.closest('[data-category-image-remove]');
   if (catImageRemove) { void removeCategoryImage(catImageRemove.dataset.categoryImageRemove); return; }
   const homeCategory = e.target.closest('[data-home-category]');
-  if (homeCategory) { openCategoryPage(homeCategory.dataset.category, homeCategory.dataset.homeSubcategory || 'all'); return; }
+  if (homeCategory) {
+    const category = homeCategory.dataset.category, sub = homeCategory.dataset.homeSubcategory || 'all', inPage = Boolean(homeCategory.closest('#hcCategoryNav'));
+    if (!inPage || !isCurrentCategorySelection(category, sub)) openCategoryPage(category, sub, { preserveScroll: inPage });
+    return;
+  }
   const homeNav = e.target.closest('[data-category-page="true"]');
   if (homeNav) { openCategoryPage(homeNav.dataset.category); return; }
   const homeBack = e.target.closest('[data-category-home]');
