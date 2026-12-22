@@ -237,7 +237,7 @@
 | Shared stock management | Marketplace stock view | backend/inventory.js and inventory migrations |
 | Buyer/seller chat | Marketplace chat UI in app.js | backend/seller-chat.js |
 | Support chat (customer ↔ Admin) | `library-payment.js` — `openSupportChat()` / `window.openHoutlySupportChat()`; every entry point uses `data-support-chat` | backend/support-chat.js |
-| Storefront home (banner, newest rows, categories), signboard header | `houtly-signboard.js` and `houtly-signboard.css` (Section 13.19) | index.html `.hs-home`, `.hs-cat` |
+| Storefront home (banner, newest rows, categories), product card, category page and drawer, signboard header | `houtly-signboard.js` and `houtly-signboard.css` (Sections 13.19, 13.23) | index.html `.hs-home`, `.hs-cat` |
 | Posting a product or a skin (website and Telegram) | `app.js` — `openListingTypeChooser()`, `renderProductForm(product, kind)`; `backend/post-bot.js` | `backend/server.js` `publishBotProduct()` (Section 13.20) |
 | Telegram order notifications | Marketplace account/order UI | backend/order-bot.js |
 | Database changes | Exact feature migration first | supabase/migrations/, schema.sql and owning backend module |
@@ -897,3 +897,26 @@ The owner approved the signboard storefront prototype for **frontend only** (pos
 - 2026-12-21: Admin edit mode: a «កែប្រែ» switch in the avatar menu under «អ្នកគ្រប់គ្រង» (`#hsEditToggle`) and in the account page «គ្រប់គ្រងហាង» tools for phones (`.hs-acc-editmode`); both `[data-hs-edit-toggle]` role=switch, Admin only. Off by default (saved in localStorage `houtly.editMode`): on home, product and category pages the Admin sees what buyers see. On (`body.hs-edit-on`): `.hs-admin-only` pencils and «ផុស» links, banner photo tools, product «កែ / លុប» bar and the header «ប្រកាស» show. The account page and the Admin panel always keep their tools.
 - 2026-12-22: Action feedback v2 (owner «ការរចនាប្រតិកម្មមិនទាន់ទំនើប», demo approved «អនុញ្ញាត»; same in 7inOne and Houtly): busy = the label fades and a thin gradient arc spins in the button's own colour (width stays); done = a green disc pops in and its white ✓ draws itself with a soft green ring, and the table/list row the button sits in (`tr`, `[data-ux-row]`, `.inv-row`) glows green and fades (`uxDone` calls `uxFlash`); failed = short shake with a red tint. `toast()` stacks up to 3 (newest on top) instead of replacing, has a coloured icon disc, a 2.5px countdown bar (3.2s, errors 4.8s) that pauses on hover, a light spring in (from the right on PC) and slides out; reduced motion: no animation, timed close. Block «Action feedback v2» at the end of `style.css`.
 - 2026-12-22: Splash (owner's logo files): from the first frame, with no cache too, it shows the owner's HL logo (`icons/houtly-logo.webp`) with the shop lettering «ហ៊ួត លី / HOUT LY / 發利» below it (`icons/houtly-sign.svg`, dark theme `houtly-sign-dark.svg`); before, the letter «P» and plain «Houtly» showed. A logo uploaded in Brand & បដា still replaces the logo. Plain title text is used instead of the lettering when the Admin sets another splash title, colour or background picture (`houtlySplashUsesSign()` in `index.html`, used by `renderAppSplashScreen()` and the Admin preview; `DEFAULT_BRAND_LOGO` in app.js).
+
+## 13.23 Owner decision — one product card, category pages and filters (2026-12-22)
+
+Approved from a live demo («អនុញ្ញាត»). Frontend only. Where this section differs from 13.19 or 13.22, this section applies.
+
+- **Product card:** one card everywhere (home rows, «ទំនិញក្នុងហាង», category, search, «ទំនិញស្រដៀងគ្នា», account feed). No border; the photo fills the width; same corners and size within a grid. Name and category stay on one line each with «…». Price row: selling price, original price struck through beside it, time since posted, heart, cart. The cart and heart icons have no background. The time is hidden after 30 days. No «មានស្តុក» text; «អស់ស្តុក» shows only when sold out.
+- **No photo:** the drawing of the item's category with «រូបនឹងមកដល់», not an empty box.
+- **Home on phones:** banner → «ប្រភេទផលិតផល» as a 4 × 2 grid without a surface → newest rows → shelf. The shelf has no tabs: «មើលទាំងអស់ →» opens the category drawer, like the one beside «ប្រភេទផលិតផល» and «ប្រភេទ» in the phone bar. «មើលទាំងអស់ →» is plain text, no pill.
+- **Banner:** with no banner picture in Brand & បដា, a drawn shop banner shows (product photos no longer fill it). An Admin picture always wins.
+- **Category page:** «ទំនិញទាំងអស់» shows every category as an icon grid. Inside a category the other categories are not shown, only its own types (Mouse → Cable, Bluetooth, Wireless 2.4G). The sidebar holds filters only.
+- **Filters:** condition, sort, brand, price from–to, colour, «ត្រូវនឹងម៉ូដែល / ទំហំ» (inside a category only) and «មានបញ្ចុះតម្លៃ». Brand, colour and «fits» show only when there are two or more choices. One «fits» field may hold several models separated by commas.
+- **Product page on phones:** no report button, no view count, one code only, real category and type, quantity stepper. Contact: «មករកយើង» with Call, Map and Facebook in their own icons (Simple Icons, Font Awesome Free), numbers and address together, no surface. The Telegram button waits for the owner's link.
+- Footer shows the sign lettering and «ហាងលក់ Accessories».
+
+| Location | Purpose; caller / route; related files and tests |
+|---|---|
+| `frontend/public/marketplace/app.js` — `productCard()`, `cardAge()`, `productArt()` | The shared card, short age and the category drawing used without a photo; styles `.hc*` in `houtly-signboard.css` |
+| `frontend/public/marketplace/app.js` — `renderCategoryNav()` | Icon grid or type chips in `#hcCategoryNav`, back link `#hcCategoryBack`; called by `renderCategoryPage()` and `updateMarketplaceSubcategoryCounts()` |
+| `frontend/public/marketplace/app.js` — `SUBCATEGORY_TYPES.computer_accessories`, `PRODUCT_TYPE_GUESSES` | Types per category (keys = `MARKETPLACE_TAXONOMY` names), saved in `detail_type` by the posting form; guessed from the title when missing (e.g. Telegram posts) |
+| `frontend/public/marketplace/app.js` — `renderCategoryDrawer()` | Category drawer `#categoryDrawer`, opened by `[data-cat-drawer]` |
+| `frontend/public/marketplace/app.js` — `specFilterValues()`, `renderCategorySpecFilters()` | Filter values and blocks; «fits» = spec `compatibility`; discount is stored as `activeSpecFilters.discount` |
+| `frontend/public/marketplace/houtly-signboard.js` — `categoryTiles()`, `categories()`, `setShopBanner()` | Icon grid, drawer rows and the drawn banner |
+| Tests | `npm run check`, `npm run translation:scan`; Playwright with mocked `/api/**`: 360, 390, 820, 1280 and 1440px, both themes, three languages |

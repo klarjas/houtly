@@ -136,7 +136,7 @@
     layout = value && typeof value === 'object' ? value : null;
     try { layout ? localStorage.setItem(LAYOUT_CACHE, JSON.stringify(layout)) : localStorage.removeItem(LAYOUT_CACHE); } catch {}
     applyLayout();
-    renderCategoryMenu(); renderTiles(); renderShelfTabs();
+    renderCategoryMenu(); renderTiles();
   }
 
   /* ---------- 3. Header: «ប្រភេទ» menu ---------- */
@@ -168,14 +168,6 @@
 
   /* ---------- 4. Home: newest products and skins ---------- */
   let newest = null;     // null = still loading
-  const firstPhoto = product => (product.product_images || []).filter(item => item.image_url).sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0))[0]?.image_url || '';
-  function newTile(product, index) {
-    const price = product.display_price ?? product.price, off = discountPercent(product.original_price, price), photo = firstPhoto(product);
-    // Store card: photo, heart, name, and the price with a cart icon beside it (owner 2026-12-21).
-    return `<article class="hs-new-item"><button type="button" class="hs-new-open" data-home-product="${esc(product.id)}"><span class="hs-photo">${photo ? `<img src="${esc(photo)}" alt="" loading="${index ? 'lazy' : 'eager'}" decoding="async">` : ic('image', 30)}</span><b data-user-content>${esc(product.title)}</b></button>
-      <span class="hs-card-save">${typeof saveHeartButton === 'function' ? saveHeartButton(product.listing_type || 'product', product.id) : ''}</span>
-      <div class="hs-new-foot"><span class="hs-price${off ? ' is-off' : ''}">${money(price)}${off ? `<s>${money(product.original_price)}</s>` : ''}</span><button type="button" class="hs-cart-icon" data-hs-cart="${esc(product.id)}" aria-label="${esc(T('បញ្ចូលកន្ត្រក'))}" title="${esc(T('បញ្ចូលកន្ត្រក'))}">${ic('cart', 18)}</button></div></article>`;
-  }
   // Two rows of up to six: newest products (not skins) and newest skins. An empty row is hidden from customers.
   function renderNewest() {
     const rows = [['hsNewProductList', 'hsNewProducts', 'hsNewProductAll', newest?.products, 'all'], ['hsNewList', 'hsNewSkins', 'hsNewSkinAll', newest?.skins, subValue(SKINS)]];
@@ -186,8 +178,8 @@
       list.setAttribute('aria-busy', String(newest === null));
       $id(sectionId).hidden = newest !== null && !items.length && !document.body.classList.contains('is-site-admin');
       homeSetHtml(list, newest === null
-        ? Array.from({ length: 6 }, () => '<div class="hs-new-item" aria-hidden="true"><span class="hs-photo skeleton"></span><span class="skeleton hs-sk"></span><span class="skeleton hs-sk is-short"></span></div>').join('')
-        : items.length ? items.map(newTile).join('') : `<p class="hs-empty">${esc(T('មិនទាន់មានទំនិញទេ'))}</p>`);
+        ? Array.from({ length: 6 }, () => '<div class="hc" aria-hidden="true"><span class="hc-photo skeleton"></span><span class="skeleton hs-sk"></span><span class="skeleton hs-sk is-short"></span></div>').join('')
+        : items.length ? items.map(productCard).join('') : `<p class="hs-empty">${esc(T('មិនទាន់មានទំនិញទេ'))}</p>`);
     });
   }
   // Called by renderProducts() in app.js each time the full, unsearched product list is on hand.
@@ -200,19 +192,30 @@
   }
 
   /* ---------- 5. Home: category tiles and shelf tabs ---------- */
+  // Tile names drop the bracket («អ៊ុតស្កុតកុំព្យូទ័រ (Computer Skins)» -> «អ៊ុតស្កុតកុំព្យូទ័រ») to stay on two lines.
+  const shortName = item => item.custom ? catName(item) : esc(T(item.label).replace(/\s*[(（][^)）]*[)）]\s*$/, ''));
+  const tile = item => `<button type="button" ${goTo(item.value)} title="${esc(item.custom || T(item.label))}">${tileArt(item.slug)}<span>${shortName(item)}</span></button>`;
+  const categoryTiles = () => `<span class="hc-cat-all" aria-current="page"><span aria-hidden="true">${ic('grid', 26)}</span><span>${esc(T('ទាំងអស់'))}</span></span>` + homeCats().map(tile).join('');
+  const categories = () => homeCats().map(item => ({ value: item.value, art: tileArt(item.slug), name: catName(item) }));
   function renderTiles() {
     const root = $id('hsTiles');
     if (!root) return;
     // Every category is the same small tile (the two big tiles were removed by the owner, 2026-12-21).
     const items = homeCats();
-    root.innerHTML = items.length ? `<div class="hs-small">${items.map(item => `<button type="button" ${goTo(item.value)}>${tileArt(item.slug)}<span>${catName(item)}</span></button>`).join('')}</div>` : '';
+    root.innerHTML = items.length ? `<div class="hs-small">${items.map(tile).join('')}</div>` : '';
   }
-  function renderShelfTabs() {
-    const root = $id('hsShelfTabs');
-    if (!root) return;
-    const current = state.activeSubcategory || 'all';
-    root.innerHTML = [`<button type="button" data-hs-shelf="all" aria-pressed="${current === 'all'}">${esc(T('ទាំងអស់'))}</button>`, ...homeCats().filter(item => [FILMS, SKINS, 'phone-accessories'].includes(item.slug))
-      .map(item => `<button type="button" data-hs-shelf="${esc(item.value)}" aria-pressed="${item.value === current}">${catName(item)}</button>`)].join('');
+
+  /* ---------- 5b. Shop banner: shown while the Admin has no banner picture ---------- */
+  let shopBanner = false;
+  function setShopBanner(on) {
+    shopBanner = on;
+    const carousel = $id('homeTopCarousel');
+    if (!carousel) return;
+    carousel.classList.toggle('is-shop-banner', on);
+    let root = carousel.querySelector('.hc-shop-banner');
+    if (!on) { root?.remove(); return; }
+    if (!root) { root = document.createElement('div'); root.className = 'hc-shop-banner'; carousel.prepend(root); }
+    root.innerHTML = `<div><b>${esc(T('បិតស្គ្រីន និងអ៊ុតស្កុតកុំព្យូទ័រ គ្រប់ប្រភេទ'))}</b><button type="button" ${goTo(subValue(SKINS))}>${esc(T('មើលស្កុត'))}</button></div>${`<svg viewBox="0 0 200 200" aria-hidden="true">${TILE_ART[SKINS]()}</svg>`}`;
   }
 
   /* ---------- 6. Shop map ---------- */
@@ -357,29 +360,31 @@
     const target = event.target;
     const chat = target.closest('[data-support-chat]');
     if (chat) { void window.openHoutlySupportChat?.({ about: chat.dataset.about || '' }); return; }
-    const shelf = target.closest('[data-hs-shelf]');
-    if (shelf) { state.activeSubcategory = shelf.dataset.hsShelf; renderShelfTabs(); renderProducts(); return; }
     if (target.closest('[data-hs-edit-home]')) { void openHomeEditor(); return; }
     const cartBtn = target.closest('[data-hs-cart]');
     if (cartBtn) {
-      const product = state.products.find(item => String(item.id) === cartBtn.dataset.hsCart);
+      const product = [...state.products, ...(state.accountFeed || []), ...(state.currentStoreProducts || [])].find(item => String(item.id) === cartBtn.dataset.hsCart);
       if (!product) return;
       // A product with options needs its option chosen on the product page first.
       if ((product.product_variants || product.variants || []).length) { void openProduct(product.id); return; }
       addToCart(product);
       return;
     }
+    // Cards in the home rows (the grids have their own listeners in app.js).
+    const rowAction = target.closest('.hs-new-list [data-action]');
+    if (rowAction?.dataset.action === 'save') { Promise.resolve(saveAction(rowAction.dataset.id, rowAction)); return; }
+    if (rowAction?.dataset.action === 'view') { void openProduct(rowAction.dataset.id, { sourceElement: rowAction }); return; }
     const post = target.closest('[data-hs-post]');
     if (post) void renderProductForm(null, post.dataset.hsPost || 'skin');
   });
   function renderCats() { renderCategoryMenu(); renderTiles(); if ($id('adminHomeEditor')?.offsetParent) renderHomeEditor(); }
   function renderAll() {
-    renderCategoryMenu(); renderNewest(); renderTiles(); renderShelfTabs(); renderMap(); applyLayout();
+    renderCategoryMenu(); renderNewest(); renderTiles(); renderMap(); applyLayout(); if (shopBanner) setShopBanner(true);
   }
   document.body.insertAdjacentHTML('beforeend', defsSvg());
   bindCategoryMenu();
   renderAll();
   if (state.products.length) syncProducts();
   window.addEventListener('houtly:locale-change', renderAll);
-  window.HoutlySignboard = { syncProducts, renderShelfTabs, setHomeLayout, renderCats, tileArt, renderHomeEditor: () => { draft = null; renderHomeEditor(); } };
+  window.HoutlySignboard = { syncProducts, setHomeLayout, setShopBanner, renderCats, tileArt, categoryTiles, categories, renderHomeEditor: () => { draft = null; renderHomeEditor(); } };
 })();

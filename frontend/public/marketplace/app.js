@@ -152,6 +152,18 @@ function composeProductDescription(short, full) {
   return head ? head + PRODUCT_DESC_SEPARATOR + body : body;
 }
 const MARKETPLACE_UI_MESSAGES = Object.freeze({
+  // Storefront cards, categories and filters (2026-12-22)
+  "មានបញ្ចុះតម្លៃ": { en: "On sale", 'zh-CN': "有折扣" },
+  "ទំនិញទាំងអស់": { en: "All products", 'zh-CN': "全部商品" },
+  "មករកយើង": { en: "Find us", 'zh-CN': "联系我们" },
+  "ផែនទី": { en: "Map", 'zh-CN': "地图" },
+  "រូបនឹងមកដល់": { en: "Photo coming soon", 'zh-CN': "图片即将上传" },
+  "ត្រូវនឹងម៉ូដែល / ទំហំ": { en: "Fits model / size", 'zh-CN': "适用型号 / 尺寸" },
+  "មើលស្កុត": { en: "See skins", 'zh-CN': "查看贴膜" },
+  "← ទំព័រដើម": { en: "← Home", 'zh-CN': "← 首页" },
+  "← ទំនិញទាំងអស់": { en: "← All products", 'zh-CN': "← 全部商品" },
+  "ប្រភេទផលិតផល": { en: "Product categories", 'zh-CN': "商品分类" },
+  "បិតស្គ្រីន និងអ៊ុតស្កុតកុំព្យូទ័រ គ្រប់ប្រភេទ": { en: "Screen protectors and computer skins of every kind", 'zh-CN': "各类屏幕保护膜与电脑贴膜" },
   "ចូលគណនីមិនបានសម្រេចទេ។ សូមសាកល្បងម្ដងទៀត។": { km: "ចូលគណនីមិនបានសម្រេចទេ។ សូមសាកល្បងម្ដងទៀត។", 'zh-CN': "登录未完成，请重试。", en: "Sign-in was not completed. Please try again." },
   // Account page (Note.md 13.21)
   "ម៉ឺនុយគណនី": { km: "ម៉ឺនុយគណនី", 'zh-CN': "账户菜单", en: "Account menu" },
@@ -2898,6 +2910,8 @@ const MARKETPLACE_MESSAGE_PATTERNS = [
   [/^តើអ្នកចង់ Renew ផលិតផលចំនួន (\d+) មុខ រយៈពេល ៧ ថ្ងៃទៀតមែនទេ\?$/, (m, l) => l === 'en' ? `Renew ${m[1]} products for another 7 days?` : `要将 ${m[1]} 件商品再续期 7 天吗？`],
   [/^Renew (\d+) ផលិតផល$/, (m, l) => l === 'en' ? `Renew ${m[1]} products` : `续期 ${m[1]} 件商品`],
   [/^(\d+) ម៉ោងមុន$/, (m, l) => l === 'en' ? `${m[1]} h ago` : `${m[1]} 小时前`],
+  [/^(\d+) (នាទី|ម៉ោង|ថ្ងៃ)$/, (m, l) => l === 'en' ? m[1] + ({ 'នាទី': 'm', 'ម៉ោង': 'h', 'ថ្ងៃ': 'd' })[m[2]] : m[1] + ({ 'នាទី': '分钟', 'ម៉ោង': '小时', 'ថ្ងៃ': '天' })[m[2]]],
+  [/^មើល (\d+) មុខ$/, (m, l) => l === 'en' ? `Show ${m[1]} ${m[1] === '1' ? 'item' : 'items'}` : `查看 ${m[1]} 件`],
   [/^(\d+) ថ្ងៃមុន$/, (m, l) => l === 'en' ? `${m[1]} ${m[1] === '1' ? 'day' : 'days'} ago` : `${m[1]} 天前`],
   [/^(\d+) សប្តាហ៍មុន$/, (m, l) => l === 'en' ? `${m[1]} ${m[1] === '1' ? 'week' : 'weeks'} ago` : `${m[1]} 周前`],
   [/^(\d+) ស្តុក$/, (m, l) => l === 'en' ? `${m[1]} in stock` : `库存 ${m[1]}`],
@@ -4171,8 +4185,6 @@ function applySiteBranding(data = {}) {
   document.title = `${title} · ${subtitle}`;
   if ($('siteTitle')) $('siteTitle').textContent = title;
   if ($('siteSubtitle')) $('siteSubtitle').textContent = subtitle;
-  if ($('footerSiteTitle')) $('footerSiteTitle').textContent = title;
-  if ($('footerSiteSubtitle')) $('footerSiteSubtitle').textContent = subtitle;
 
   // Remember the brand so the next visit paints it at once (see index.html).
   try { localStorage.setItem('houtly:brand', JSON.stringify({ title, subtitle, logo: b.siteLogoUrl || '', favicon: b.faviconUrl || '', splashScreenUrl: b.splashScreenUrl || '', splashTitle: b.splashTitle || '', splashSubtitle: b.splashSubtitle || '', splashBackgroundColor: b.splashBackgroundColor && b.splashBackgroundColor.toLowerCase() !== '#171a21' ? b.splashBackgroundColor : '', splashTextColor: b.splashTextColor && b.splashTextColor.toLowerCase() !== '#ffffff' ? b.splashTextColor : '' })); } catch {}
@@ -4205,6 +4217,8 @@ function applySiteBranding(data = {}) {
     themeMeta.content = hasCustomPwaThemeColor ? b.pwaThemeColor : (selectedTheme === 'colorful' ? '#F5F7FF' : '#1B2838');
   }
 
+  // No banner picture from the Admin: the shop's own drawn banner says what the shop does.
+  if (Array.isArray(data.heroImages)) window.HoutlySignboard?.setShopBanner?.(!data.heroImages.some(item => typeof item === 'string' ? item : item?.url || item?.image_url));
   syncHomeHeroImagesFromProducts();
   renderHomeSidePosters();
   renderBrandingPreviews();
@@ -4699,6 +4713,13 @@ function specFilterValue(product, keys) {
   }
   return '';
 }
+// One field may list several values («iPhone 15, iPhone 14»): each one is a filter choice.
+const SPEC_FILTER_KEYS = { color: ['color', 'colour'], fit: ['compatibility'] };
+function specFilterValues(item, key, aliases) {
+  if (key === 'brand') return [productBrandOf(item)].filter(Boolean);
+  if (key === 'discount') return discountPercent(item.original_price, item.display_price ?? item.price) ? ['yes'] : [];
+  return specFilterValue(item, SPEC_FILTER_KEYS[key] || aliases || [key]).split(/[,;|\n]+/).map(value => value.trim()).filter(Boolean);
+}
 // Brands: seller-entered brand, or recognised from the product name.
 const KNOWN_BRANDS = {
   computers: ['ASUS', 'Acer', 'Apple', 'Dell', 'HP', 'Lenovo', 'MSI', 'Microsoft', 'Samsung', 'LG', 'Gigabyte', 'Huawei', 'Razer', 'Intel', 'AMD', 'NVIDIA', 'Kingston', 'Corsair', 'Western Digital', 'Seagate', 'Crucial', 'ADATA', 'ViewSonic', 'BenQ', 'AOC'],
@@ -4748,7 +4769,7 @@ function renderCategorySpecFilters() {
     ['brand','ម៉ាក',['brand','manufacturer']],['ram','RAM',['ram','memory','memory_ram','ram_type_capacity']],
     ['storage','Storage',['storage','ssd','hard_drive','capacity','storage_type_capacity']],['cpu','CPU',['cpu','processor','cpu_model','processor_model']],
     ['display','Display Size',['display','display_size','screen','screen_size']],['gpu','GPU',['gpu','graphics','graphics_card','graphics_processor','gpu_model_vram']],
-    ['color','Color',['color','colour']],['resolution','Resolution',['resolution','display_resolution']],['os','Operating System',['operating_system','os']]
+    ['color','ពណ៌',['color','colour']],['fit','ត្រូវនឹងម៉ូដែល / ទំហំ',['compatibility']],['resolution','Resolution',['resolution','display_resolution']],['os','Operating System',['operating_system','os']]
   ];
   const products = state.products.filter(item => item.listing_type === 'product');
   const subcategoryProducts = state.activeSubcategory === 'all' ? products : products.filter(item => inferMarketplaceSubcategory(item) === state.activeSubcategory);
@@ -4758,11 +4779,13 @@ function renderCategorySpecFilters() {
   const scopedProducts = state.activeDetailType === 'all' ? subcategoryProducts : subcategoryProducts.filter(item => productTypeOf(item) === state.activeDetailType);
   const sections = definitions.map(([key,label,aliases]) => {
     const counts = new Map();
-    scopedProducts.forEach(item => { const value = key === 'brand' ? productBrandOf(item) : specFilterValue(item,aliases); if (value) counts.set(value, (counts.get(value) || 0) + 1); });
-    const values = [...counts.keys()].sort((a,b) => a.localeCompare(b));
-    if (!values.length) return '';
+    // «Fits» only makes sense inside one category.
+    if (key !== 'fit' || state.activeSubcategory !== 'all') scopedProducts.forEach(item => specFilterValues(item, key, aliases).forEach(value => counts.set(value, (counts.get(value) || 0) + 1)));
+    const values = [...counts.keys()].sort((a,b) => a.localeCompare(b, undefined, { numeric: true }));
     const selected = new Set(state.activeSpecFilters[key] || []);
-    const option = value => `<label><input type="checkbox" data-spec-filter="${key}" value="${esc(value)}" ${selected.has(value) ? 'checked' : ''}><span>${esc(value)}</span><small>${counts.get(value).toLocaleString('km-KH')}</small></label>`;
+    // One choice is not a filter.
+    if (values.length < 2 && !selected.size) return '';
+    const option = value => `<label><input type="checkbox" data-spec-filter="${key}" value="${esc(value)}" ${selected.has(value) ? 'checked' : ''}><span${key === 'color' ? '' : ' data-user-content'}>${esc(value)}</span><small>${counts.get(value).toLocaleString('km-KH')}</small></label>`;
     const visible = values.slice(0, 6), hidden = values.slice(6);
     const more = hidden.length ? `<details class="spec-filter-more"${hidden.some(v => selected.has(v)) ? ' open' : ''}><summary>+ ${hidden.length.toLocaleString('km-KH')} ទៀត</summary>${hidden.map(option).join('')}</details>` : '';
     return `<div class="spec-filter-field"><b>${label}</b><div>${visible.map(option).join('')}${more}</div></div>`;
@@ -4788,8 +4811,17 @@ function renderCategorySpecFilters() {
     brandBlock = otherSections.slice(start, next < 0 ? undefined : next);
     otherSections = otherSections.slice(0, start) + (next < 0 ? '' : otherSections.slice(next));
   }
-  root.innerHTML = brandBlock + priceBlock + detailTypeSelect + otherSections + locationBlock;
-  group.hidden = !sections && !hasPrice && !detailTypeSelect && !locationBlock;
+  const onSale = scopedProducts.some(item => specFilterValues(item, 'discount').length) || state.activeSpecFilters.discount?.length;
+  const discountBlock = onSale ? '<label class="hc-switch"><span>មានបញ្ចុះតម្លៃ</span><input type="checkbox" role="switch" data-spec-filter="discount" value="yes"' + (state.activeSpecFilters.discount?.length ? ' checked' : '') + '></label>' : '';
+  const html = brandBlock + priceBlock + detailTypeSelect + otherSections + discountBlock + locationBlock;
+  // Rewriting the same markup would drop the focus of the field in use.
+  if (root.dataset.html !== html) {
+    const held = root.contains(document.activeElement) ? document.activeElement : null;
+    const key = held?.matches('[data-spec-filter]') ? `[data-spec-filter="${CSS.escape(held.dataset.specFilter)}"][value="${CSS.escape(held.value)}"]` : held?.matches('[data-price-filter]') ? `[data-price-filter="${held.dataset.priceFilter}"]` : '';
+    root.innerHTML = html; root.dataset.html = html;
+    if (key) root.querySelector(key)?.focus({ preventScroll: true });
+  }
+  group.hidden = !html;
 }
 function verifiedStoreBadge(vendorId, showKhmerLabel = false) {
   const id = String(vendorId || '');
@@ -4881,58 +4913,46 @@ function discountPercent(original, price) {
   const o = Number(original), p = Number(price);
   return Number.isFinite(o) && Number.isFinite(p) && o > p && p >= 0 ? Math.round((1 - p / o) * 100) : 0;
 }
-function productCard(p, index) {
-  const images = (p.product_images || []).filter((item) => item.image_url).sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0));
-  const image = images[0]?.image_url || '';
-  const secondImage = images[1]?.image_url || '';
-  const saved = state.savedIds.has(p.id);
-  const vendorName = p.vendors?.store_name || 'ហាងអ្នកលក់';
-  const vendorLogo = p.vendors?.store_logo_url || '';
-  const verified = p.vendors?.status === 'approved';
-  const cardSpecs = productCardSpecs(p);
-  const description = productCardShortCaption(p) || cardSpecs.map(([label, value]) => `${label}: ${value}`).join('\n');
-  const cardPrice = p.display_price ?? p.price;
-  // The category route is authoritative: its listing query already filters to
-  // Systems for Sale. Do not depend on an optional product category field or
-  // which view currently owns the shared product grid.
+// How long ago an item was posted, short («1 ថ្ងៃ»). Older than 30 days: nothing, so stock never looks stale.
+function cardAge(date) {
+  const at = new Date(date || '').getTime();
+  if (!Number.isFinite(at)) return '';
+  const minutes = Math.max(1, Math.floor((Date.now() - at) / 60000));
+  if (minutes < 60) return `${minutes} នាទី`;
+  if (minutes < 1440) return `${Math.floor(minutes / 60)} ម៉ោង`;
+  const days = Math.floor(minutes / 1440);
+  return days <= 30 ? `${days} ថ្ងៃ` : '';
+}
+// Drawing of the item's category, used where a product has no photo.
+function productArt(p) {
+  const value = inferMarketplaceSubcategory(p), sub = getMarketplaceSubcategories(p?.category).find(item => item.value === value);
+  return window.HoutlySignboard?.tileArt?.(sub?.slug || 'other-accessories') || ic('image', 36);
+}
+// The one product card of the shop: home rows, shelf, category, search, similar items and account feed (owner 2026-12-22).
+// No border; the photo fills the width; name and category stay on one line each. Styles: «Product card» in houtly-signboard.css.
+function productCard(p, index = 0) {
+  const image = (p.product_images || []).filter(item => item.image_url).sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0))[0]?.image_url || '';
+  const price = p.display_price ?? p.price;
+  const category = inferMarketplaceSubcategory(p) || CATEGORIES[p.category] || '';
+  const age = cardAge(p.created_at);
+  const soldOut = !isInStock(p.stock, stockQuantityOf(p));
+  const saved = isItemSaved('product', p.id);
   const canEditSystemSaleCard = isAdmin() && state.activeCategory === 'systems';
-
-  const location = normalizeKhLocation(p.location, normalizeKhLocation(p.vendors?.store_location));
-  const specLine = cardSpecs.slice(0, 3).map(([, value]) => String(value).trim()).filter(Boolean).join(' · ');
   return `
-  <article class="cd${state.activeCategory === 'systems' ? ' system-sale-category-card' : ''}" ${canEditSystemSaleCard ? `data-system-sale-card="${esc(p.id)}"` : ''} style="animation-delay:${Math.min(index, 12) * 30}ms">
-    <div class="ph im">
-      <button class="absolute inset-0 z-[1] h-full w-full" type="button" data-action="view" data-id="${esc(p.id)}" aria-label="មើល ${esc(p.title)}"></button>
-      ${canEditSystemSaleCard ? `<button type="button" class="system-sale-card-edit" data-system-sale-edit data-id="${esc(p.id)}" title="${esc(marketplaceUiText('កែប្រែព័ត៌មានកាត'))}" aria-label="${esc(marketplaceUiText('កែប្រែព័ត៌មានកាត'))}">${ic('pencil', 14)}</button>` : ''}
-      ${image
-        ? `<span class="img-scan-wrap shimmer-scan cd-image-wrap cd-main-wrap"><img src="${esc(image)}" alt="${esc(p.title)}" loading="lazy" decoding="async" class="cd-main"></span>${secondImage ? `<span class="img-scan-wrap shimmer-scan cd-image-wrap cd-secondary-wrap"><img src="${esc(secondImage)}" alt="" loading="lazy" decoding="async" class="cd-secondary"></span>` : ''}`
-        : ic('image', 36)}
-      ${images.length > 1 ? `<span class="cd-photo-count" aria-label="${images.length} រូប">${ic('camera', 12)}<b>${images.length}</b></span>` : ''}
-      ${discountPercent(p.original_price, cardPrice) ? `<span class="cd-off">-${discountPercent(p.original_price, cardPrice)}%</span>` : ''}
-    </div>
-    <div class="cb">
-      <h3 class="cursor-pointer theme-accent-hover" data-action="view" data-id="${esc(p.id)}">${esc(p.title)}</h3>
-      ${specLine ? `<p class="cd-spec-line">${esc(specLine)}</p>` : ''}
-      <div class="cd-price-save-row"><p class="pr"><span>${money(cardPrice)}</span>${discountPercent(p.original_price, cardPrice) ? `<s>${money(p.original_price)}</s>` : ''}</p>${saveHeartButton('product', p.id)}</div>
-      ${description ? `<p class="cd-description">${description.split(/\r?\n/).map(line => line.trim()).filter(Boolean).slice(0, 1).map(line => `<span class="cd-caption-line">${esc(line)}</span>`).join('')}</p>` : ''}
-      <div class="sh">
-        <span class="sp" role="img" aria-label="រូបសញ្ញាហាង">
-          <span class="sp-fallback">${ic('user', 15)}</span>
-          ${vendorLogo ? `<img src="${esc(vendorLogo)}" alt="${esc(vendorName)}" loading="lazy" decoding="async">` : ''}
-        </span>
-        <button type="button" class="sn text-left hover:underline" data-action="store" data-vendor-id="${esc(p.vendor_id)}">${esc(vendorName)}</button>
-        ${verified ? verifiedStoreBadge(p.vendor_id) : ''}
-      </div>
-      <p class="mt">
-        <span class="cd-clock" aria-hidden="true">${ic('clock', 11)}</span><span class="cd-time-meta">${timeAgoKm(p.created_at)}</span>
-        <span class="cd-location-meta">${ic('pin', 11)}<span>${esc(location)}</span></span>
-        <span class="vw" title="ចំនួនអ្នកមើល">${ic('eye', 13)}${formatViews(p.view_count)}</span>
-      </p>
+  <article class="hc"${canEditSystemSaleCard ? ` data-system-sale-card="${esc(p.id)}"` : ''} style="animation-delay:${Math.min(Number(index) || 0, 12) * 30}ms">
+    <button class="hc-photo" type="button" data-action="view" data-id="${esc(p.id)}" aria-label="មើល ${esc(p.title)}">
+      ${image ? `<span class="hc-img"><img class="cd-main" src="${esc(image)}" alt="" loading="lazy" decoding="async"></span>` : `<span class="hc-art">${productArt(p)}</span><span class="hc-soon">រូបនឹងមកដល់</span>`}
+      ${soldOut ? '<span class="hc-out">អស់ស្តុក</span>' : ''}
+    </button>
+    ${canEditSystemSaleCard ? `<button type="button" class="system-sale-card-edit" data-system-sale-edit data-id="${esc(p.id)}" aria-label="${esc(marketplaceUiText('កែប្រែព័ត៌មានកាត'))}">${ic('pencil', 14)}</button>` : ''}
+    <h3 class="hc-name" data-action="view" data-id="${esc(p.id)}" title="${esc(p.title)}" data-user-content>${esc(p.title)}</h3>
+    <p class="hc-cat">${esc(category) || '&nbsp;'}</p>
+    <div class="hc-foot">
+      <span class="hc-price"><b>${money(price)}</b>${discountPercent(p.original_price, price) ? `<s>${money(p.original_price)}</s>` : ''}</span>
+      <span class="hc-acts">${age ? `<time datetime="${esc(p.created_at)}">${age}</time>` : ''}<button type="button" class="hc-save${saved ? ' is-saved' : ''}" data-action="save" data-id="${esc(p.id)}" aria-pressed="${saved}" aria-label="${saved ? 'ដកចេញពីបញ្ជីរក្សាទុក' : 'រក្សាទុក'}" title="${saved ? 'បានរក្សាទុក' : 'រក្សាទុក'}">${ic('heart', 20)}</button><button type="button" class="hc-cart" data-hs-cart="${esc(p.id)}" aria-label="បញ្ចូលកន្ត្រក" title="បញ្ចូលកន្ត្រក"${soldOut ? ' disabled' : ''}>${ic('cart', 20)}</button></span>
     </div>
   </article>`;
 }
-
-
 
 let systemSaleEditorPreviewUrl = '';
 function closeSystemSaleCardEditor() {
@@ -5186,33 +5206,27 @@ function inferMarketplaceSubcategory(item) {
   }
   return '';
 }
-// Types (3rd level) listed under the chosen sub-category in the category sidebar.
+// Products without a listed type (kept for saved page state).
 const CATEGORY_OTHER = '__other';
-function renderCategoryTypeTree(root) {
+// Category page head: every category as an icon grid on «ទំនិញទាំងអស់»; inside a category only its own types (owner 2026-12-22).
+function renderCategoryNav() {
+  const root = $('hcCategoryNav');
   if (!root) return;
-  root.querySelector('.category-type-tree')?.remove();
-  const sub = state.activeSubcategory;
-  const types = sub && sub !== 'all' ? subcategoryTypes(state.activeCategory, sub) : [];
-  const anchor = [...root.querySelectorAll('[data-category-sub]')].find(el => el.dataset.categorySub === sub);
-  if (!types.length || !anchor) return;
-  const inSub = state.products.filter(item => !isRetiredPosSystemListing(item) && item.listing_type === 'product' && item.category === state.activeCategory && inferMarketplaceSubcategory(item) === sub);
-  const counts = new Map();
-  inSub.forEach(item => { const t = productTypeOf(item, sub); if (t) counts.set(t, (counts.get(t) || 0) + 1); });
-  // Products without a type go in "ផ្សេងៗ" so the numbers always add up to the sub-category total.
-  const untyped = inSub.filter(item => !types.includes(productTypeOf(item, sub))).length;
-  const tree = document.createElement('div');
-  tree.className = 'category-type-tree';
-  tree.setAttribute('role', 'group');
-  tree.setAttribute('aria-label', 'ជ្រើសរើសប្រភេទ');
-  tree.innerHTML = types.map(type => {
-    const count = counts.get(type) || 0;
-    const on = state.activeDetailType === type;
-    if (!count && !on) return '';
-    return '<button type="button" class="category-type-link' + (on ? ' active' : '') + '" data-category-type="' + esc(type) + '" aria-pressed="' + on + '"><span>' + esc(type) + '</span><small>' + count + '</small></button>';
-  }).join('') + (untyped ? '<button type="button" class="category-type-link is-other' + (state.activeDetailType === CATEGORY_OTHER ? ' active' : '') + '" data-category-type="' + CATEGORY_OTHER + '" aria-pressed="' + (state.activeDetailType === CATEGORY_OTHER) + '"><span>ផ្សេងៗ</span><small>' + untyped + '</small></button>' : '');
-  if (!tree.innerHTML) return;
-  anchor.after(tree);
+  const sub = state.activeSubcategory || 'all', all = sub === 'all';
+  const types = all ? [] : subcategoryTypes(state.activeCategory, sub);
+  const html = all
+    ? `<div class="hc-cat-grid">${window.HoutlySignboard?.categoryTiles?.() || ''}</div>`
+    : types.length ? `<div class="hc-types" role="group" aria-label="ប្រភេទរង">${['all', ...types].map(type => `<button type="button" data-category-type="${esc(type)}">${type === 'all' ? 'ទាំងអស់' : esc(type)}</button>`).join('')}</div>` : '';
+  if (root.dataset.html !== html) { root.innerHTML = html; root.dataset.html = html; }
+  root.hidden = !html;
+  root.querySelectorAll('[data-category-type]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.categoryType === state.activeDetailType)));
+  const back = $('hcCategoryBack');
+  if (back) back.textContent = all ? '← ទំព័រដើម' : '← ទំនិញទាំងអស់';
 }
+document.addEventListener('click', event => {
+  if (!event.target.closest?.('#hcCategoryBack')) return;
+  if ((state.activeSubcategory || 'all') === 'all') leaveCategoryPage(); else openCategoryPage(state.activeCategory, 'all');
+});
 
 function isRetiredPosSystemListing(item) {
   return String(item?.category || '').toLowerCase() === 'systems' && /\\bpos\\b/i.test([item?.subcategory, item?.detail_type, item?.title].filter(Boolean).join(' '));
@@ -5230,7 +5244,7 @@ function updateMarketplaceSubcategoryCounts() {
   });
   
   const chipRoot = $('categorySubFilter');
-  renderCategoryTypeTree(chipRoot);
+  renderCategoryNav();
   if (chipRoot) {
     chipRoot.querySelector('[data-category-unsorted]')?.remove();
     const unsorted = state.products.filter(item => !isRetiredPosSystemListing(item) && item.listing_type === 'product' && item.category === state.activeCategory && !inferMarketplaceSubcategory(item)).length;
@@ -5303,7 +5317,7 @@ function renderCategoryActiveFilters(resultCount) {
   }
   if (!root) return;
   const tags = [];
-  Object.entries(state.activeSpecFilters || {}).forEach(([key, values]) => (values || []).forEach(value => tags.push({ type: 'spec', key, value, label: value })));
+  Object.entries(state.activeSpecFilters || {}).forEach(([key, values]) => (values || []).forEach(value => tags.push({ type: 'spec', key, value, label: key === 'discount' ? 'មានបញ្ចុះតម្លៃ' : value })));
   if (state.activeCondition && state.activeCondition !== 'all') tags.push({ type: 'condition', label: state.activeCondition === 'new' ? 'ថ្មី' : 'ចាស់' });
   if (state.activePriceType && state.activePriceType !== 'all') tags.push({ type: 'price-type', label: state.activePriceType === 'free' ? 'Free' : 'Pay' });
   if (state.activeLocation) tags.push({ type: 'location', label: provinceLabel(state.activeLocation) + (state.activeLocationDistrict ? ' · ' + state.activeLocationDistrict : '') });
@@ -5386,7 +5400,7 @@ function renderProducts() {
           display:['display','display_size','screen','screen_size'],gpu:['gpu','graphics','graphics_card','graphics_processor'],
           color:['color','colour'],resolution:['resolution','display_resolution'],os:['operating_system','os']
         }[key] || [key];
-        if (!selected.includes(key === 'brand' ? productBrandOf(item) : specFilterValue(item,aliases))) return false;
+        if (!specFilterValues(item, key, aliases).some(value => selected.includes(value))) return false;
       }
       const price = Number(item.display_price ?? item.price);
       if (state.specPriceMin !== '' && price < Number(state.specPriceMin)) return false;
@@ -5443,7 +5457,6 @@ function renderProducts() {
   }
   updateProductGridFooter();
   window.HoutlySignboard?.syncProducts();
-  window.HoutlySignboard?.renderShelfTabs();
   const categoryCount=$('categoryResultCount');
   const visibleResultCount = list.length;
   if(categoryCount && document.querySelector('.view.active')?.id==='view-category') categoryCount.textContent=visibleResultCount.toLocaleString('km-KH')+(state.activeCategory==='property'?' ប្រកាស':' ផលិតផល');
@@ -5451,6 +5464,8 @@ function renderProducts() {
   renderMarketplaceSubcategoryFilters();
   renderCategorySpecFilters();
   renderCategoryActiveFilters(list.length);
+  const filterDone = document.querySelector('#view-category .filter-drawer-done');
+  if (filterDone) filterDone.textContent = `មើល ${list.length} មុខ`;
   $('emptyHome').classList.toggle('hidden', list.length > 0);
   $('productGrid').classList.toggle('hidden', list.length === 0);
 
@@ -5533,7 +5548,7 @@ function setSelectedMarketplaceCard(type, id) {
   if (!grid) return;
   const targetId = String(id ?? '');
   const targetType = String(type || 'product');
-  grid.querySelectorAll('.cd').forEach(card => {
+  grid.querySelectorAll('.cd, .hc').forEach(card => {
     const action = card.querySelector('[data-action="view"],[data-action="view-listing"]');
     const matches = action &&
       String(action.dataset.id || '') === targetId &&
@@ -5736,9 +5751,6 @@ function syncHomeHeroImagesFromProducts() {
   if (!root || root.hidden) return;
 
   const configured = Array.isArray(state.siteBranding.heroImages) ? state.siteBranding.heroImages : [];
-  const candidates = state.products.filter((product) =>
-    product.product_images?.some((image) => image.image_url)
-  ).slice(0, 3);
   const slides = Array.from(root.querySelectorAll('.home-hero-slide'));
   const resolved = [];
 
@@ -5748,9 +5760,8 @@ function syncHomeHeroImagesFromProducts() {
 
     const item = configured[index];
     const configuredUrl = typeof item === 'string' ? item : (item?.url || item?.image_url || '');
-    const productImage = candidates[index]?.product_images?.find((image) => image.image_url)?.image_url;
-    const imageUrl = configuredUrl || productImage;
-    if (!imageUrl) return;
+    if (!configuredUrl) return;
+    const imageUrl = configuredUrl;
 
     // Re-assigning the same URL restarts decoding and makes the banner blink.
     if (target.getAttribute('src') !== imageUrl) target.src = imageUrl;
@@ -5820,17 +5831,21 @@ function refreshMainCategoryChips() {
   const html = mainCategoryChipsHtml(active);
   if (tiles.innerHTML !== html) tiles.innerHTML = html;
 }
+// Category drawer («មើលទាំងអស់ →» on home and «ប្រភេទ» in the phone bar): every category with its drawing and item count.
 function renderCategoryDrawer() {
-  const grid = $('categoryDrawerGrid'); if (!grid) return;
-  const images = state.siteBranding?.categoryImages || {};
-  const active = state.booksPage ? 'books' : state.activeCategory;
-  const order = ['computer_accessories'];
-  grid.innerHTML = order.map(id => {
-    const meta = id === 'books' ? { label_km: 'សៀវភៅ', icon: ic('book', 24) } : MARKETPLACE_TAXONOMY[id];
-    if (!meta) return '';
-    const visual = images[id] ? '<img src="' + esc(images[id]) + '" alt="" loading="lazy">' : (meta.icon || '▦');
-    return '<button type="button" class="cat-drawer-cell' + (id === active ? ' is-active' : '') + '" data-cat-drawer-go="' + esc(id) + '"' + (id === active ? ' aria-current="page"' : '') + '><span class="cat-drawer-img">' + visual + '</span><span class="cat-drawer-name">' + esc(meta.label_km || meta.title || id) + '</span></button>';
-  }).join('');
+  const root = $('categoryDrawerGrid'); if (!root) return;
+  const onCategory = $('view-category')?.classList.contains('active');
+  const items = state.products.filter(item => item.listing_type === 'product' && item.category === 'computer_accessories');
+  // Counts only when the whole list is loaded, so a number is never too small.
+  const complete = items.length > 0 && !state.searchTerm && !state.listingsHasMore;
+  const counts = new Map();
+  items.forEach(item => { const sub = inferMarketplaceSubcategory(item); counts.set(sub, (counts.get(sub) || 0) + 1); });
+  const row = (sub, art, name, count) => {
+    const on = onCategory && (state.activeSubcategory || 'all') === sub;
+    return `<button type="button" class="hc-drawer-row" data-cat-drawer-go="computer_accessories" data-cat-drawer-sub="${esc(sub)}"${on ? ' aria-current="page"' : ''}><span class="hc-drawer-art" aria-hidden="true">${art}</span><span class="hc-drawer-name">${name}</span>${complete ? `<small>${count}</small>` : ''}</button>`;
+  };
+  root.innerHTML = row('all', ic('grid', 24), 'ទំនិញទាំងអស់', items.length)
+    + (window.HoutlySignboard?.categories?.() || []).map(item => row(item.value, item.art, item.name, counts.get(item.value) || 0)).join('');
 }
 // Phone «តម្រង»: the filter sidebar slides in as a side drawer (same look as the cart panel).
 let categoryFilterDrawerRelease = null;
@@ -5885,10 +5900,10 @@ document.addEventListener('click', event => {
   if (t === drawer || t.closest('[data-close-cat-drawer]')) { closeCategoryDrawer(); return; }
   const go = t.closest('[data-cat-drawer-go]');
   if (!go) return;
-  const id = go.dataset.catDrawerGo;
+  const id = go.dataset.catDrawerGo, sub = go.dataset.catDrawerSub || 'all';
   closeCategoryDrawer();
   // Navigate through the same category-page handler used by the home category tiles.
-  setTimeout(() => { if (id === 'books') openBooksPage(); else openCategoryPage(id); }, 60);
+  setTimeout(() => { if (id === 'books') openBooksPage(); else openCategoryPage(id, sub); }, 60);
 });
 
 // Phone header is one short row since the search box opens from an icon (2026-12-21), so it no longer
@@ -5932,7 +5947,8 @@ function renderCategoryPage(category) {
  const crumbSeparator=$('categoryPageBreadcrumbSeparator'); if(crumbSeparator) crumbSeparator.hidden=selected.value==='all';
  
  const tiles=$('categorySubcategoryTiles');
- if(tiles){ tiles.setAttribute('aria-label','ប្រភេទមេ'); tiles.innerHTML=mainCategoryChipsHtml(category); tiles.hidden=false; }
+ if(tiles) tiles.hidden=true;
+ renderCategoryNav();
  const subFilter=$('categorySubFilter');
  if(subFilter){
    const items=[{value:'all',label:'ទាំងអស់'},...getMarketplaceSubcategories(category)];
@@ -5942,7 +5958,7 @@ function renderCategoryPage(category) {
  const pageIcon=$('categoryPageIcon'); if(pageIcon) pageIcon.innerHTML=meta.icon||'';
  const pageDescription=$('categoryPageDescription'); if(pageDescription){ pageDescription.dataset.base=String(meta.description||''); pageDescription.textContent=pageDescription.dataset.base; }
  const resultsBar=$('categoryResultsBar'); if(resultsBar) resultsBar.hidden=false;
- const resultsTitle=$('categoryResultsTitle'); if(resultsTitle) resultsTitle.textContent=selected.value==='all'?(meta.label_km||meta.title):selected.label;
+ const resultsTitle=$('categoryResultsTitle'); if(resultsTitle) resultsTitle.textContent=selected.value==='all'?'ទំនិញទាំងអស់':selected.label;
  const sortSelect=$('categorySortSelect'); if(sortSelect) sortSelect.value=state.marketplaceSort||'newest';
  document.querySelectorAll('[data-price-type-filter]').forEach(input => { input.checked = input.value === (state.activePriceType || 'all'); });
  updateMarketplaceCategoryHeading();
@@ -6458,7 +6474,7 @@ let productDetailTransition = null;
 let productDetailTransitionTimer = null;
 
 function captureProductDetailTransitionSource(sourceElement) {
-  const card = sourceElement?.closest('.cd, .home-prop-row');
+  const card = sourceElement?.closest('.cd, .hc, .home-prop-row');
   const image = card?.querySelector('.cd-main, .home-prop-img') || card;
   const sourceView = card?.closest('.view') || sourceElement?.closest('.view');
   if (!card || !image || !sourceView || !sourceView.classList.contains('active')) return null;
@@ -6524,7 +6540,7 @@ function startProductDetailTransition(source) {
 
   if (window.innerWidth > 860) {
     // Keep the original desktop behavior: only product cards use the subtle enter effect.
-    if (source.sourceElement?.matches('.cd')) {
+    if (source.sourceElement?.matches('.cd, .hc')) {
       view.classList.add('is-product-transition-desktop-enter');
       productDetailTransitionTimer = setTimeout(finishProductDetailOpen, 450);
     } else {
@@ -7203,12 +7219,13 @@ function detailBottomActions(item, { save = true } = {}) {
 document.addEventListener('click', event => {
   const step = event.target.closest?.('[data-product-qty]');
   if (step) {
-    const out = $('productQtyValue'); if (!out) return;
+    const outs = document.querySelectorAll('#productDetail [data-product-qty-value]'), out = outs[0]; if (!out) return;
     const p = state.currentProduct || {};
     const variant = (p.variants || []).find(item => String(item.id) === String(state.currentVariantId)) || null;
     const left = stockQuantityOf(variant || p);
     const cap = left === null ? 99 : Math.max(1, Math.min(99, left));
-    out.textContent = String(Math.min(cap, Math.max(1, (Number(out.textContent) || 1) + Number(step.dataset.productQty))));
+    const next = String(Math.min(cap, Math.max(1, (Number(out.textContent) || 1) + Number(step.dataset.productQty))));
+    outs.forEach(node => { node.textContent = next; });  // phone and PC layouts share the number
     return;
   }
   const tab = event.target.closest?.('[data-product-tab]');
@@ -7324,7 +7341,8 @@ function k24DetailHtml(o) {
   const images = (o.images || []).filter(Boolean);
   const thumbs = images;
   // Top: ⚑ ♡ share. Bottom bar starts with ⌂ (back to home), since phones have no top header.
-  const icons = `<button type="button" data-detail-action="report" aria-label="រាយការណ៍">${ic('flag', 20)}</button><button type="button" ${listingSaveButtonAttrs(o.saveItem)} aria-label="រក្សាទុក">${ic('heart', 20)}</button><button type="button" data-detail-action="share" aria-label="ចែករំលែក">${ic('share', 20)}</button>`;
+  // One shop: no report button (owner 2026-12-22).
+  const icons = `<button type="button" ${listingSaveButtonAttrs(o.saveItem)} aria-label="រក្សាទុក">${ic('heart', 20)}</button><button type="button" data-detail-action="share" aria-label="ចែករំលែក">${ic('share', 20)}</button>`;
   const saved = isItemSaved(o.saveItem.listing_type, o.saveItem.id);
   const safetyTips = o.safetyTips || buyerSafetyTips();
   return `<div class="k24-detail${images.length ? '' : ' no-photo'}${o.photoFit === 'contain' ? ' is-photo-contain' : ''}">
@@ -7336,15 +7354,15 @@ function k24DetailHtml(o) {
       </div>
       <div class="k24-gallery">
         <div class="k24-overlay"><button type="button" class="k24-back" data-k24-back aria-label="ត្រឡប់ក្រោយ">${ic('chevronLeft', 22)}</button><div class="k24-icons">${icons}</div></div>
-        <button type="button" class="k24-main" data-k24-photo="0" aria-label="ពង្រីករូបភាព">${images[0] ? `<img src="${esc(images[0])}" alt="${esc(o.title)}">` : ic(o.placeholderIcon || 'image', 48)}</button>
+        <button type="button" class="k24-main" data-k24-photo="0" aria-label="ពង្រីករូបភាព">${images[0] ? `<img src="${esc(images[0])}" alt="${esc(o.title)}">` : o.placeholderHtml || ic(o.placeholderIcon || 'image', 48)}</button>
         ${thumbs.length > 1 ? `<div class="k24-thumbs">${thumbs.map((url, k) => `<button type="button" class="${k === 0 ? 'is-active' : ''}" data-k24-thumb="${k}" aria-label="រូបភាព ${k + 1}"><img src="${esc(url)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
       </div>
       <section class="k24-head">
         <h1>${esc(o.title)}</h1>
         ${o.meta ? `<p class="k24-meta">${esc(o.meta)}</p>` : ''}
         ${o.subMeta ? `<p class="k24-meta">${esc(o.subMeta)}</p>` : ''}
-        ${o.saveItem?.id ? `<p class="k24-code">${postCodeChip(o.saveItem.id)}</p>` : ''}
         <p class="k24-price">${o.priceHtml || ''}</p>
+        ${o.qtyHtml || ''}
         ${o.adminHtml || ''}
       </section>
       ${o.noSafety ? '' : `      <details class="k24-safety">
@@ -7353,7 +7371,7 @@ function k24DetailHtml(o) {
       </details>`}
       <section class="k24-desc">
         <h2>${esc(o.descTitle || 'ការពិពណ៌នា')}</h2>
-        ${(o.lines || []).length ? `<dl>${o.lines.map(([key, value]) => `<div><dt>${key}៖</dt><dd>${value}</dd></div>`).join('')}</dl>` : ''}
+        ${(o.lines || []).length ? `<dl>${o.lines.map(([key, value]) => `<div><dt>${key}</dt><dd>${value}</dd></div>`).join('')}</dl>` : ''}
         <div class="k24-desc-text">${o.descHtml || ''}</div>
       </section>
       ${o.locationHtml ? `<div class="k24-map">${o.locationHtml}</div>` : ''}
@@ -7446,12 +7464,14 @@ function renderProductDetail(options = {}) {
   const stockItem = selectedVariant || p;
   const stockLeft = stockQuantityOf(stockItem);
   const inStock = isInStock(stockItem.stock, stockLeft);
-  const stockLabel = !inStock ? 'អស់ស្តុក' : stockLeft !== null ? 'នៅសល់ ' + stockLeft : 'មានស្តុក';
+  const stockLabel = !inStock ? 'អស់ស្តុក' : stockLeft !== null ? 'នៅសល់ ' + stockLeft : '';  // in stock is the normal state: no label (owner 2026-12-22)
+  const categoryName = inferMarketplaceSubcategory(p) || CATEGORIES[p.category] || 'ទំនិញ';
+  const qtyHtml = p.category !== 'vehicles' && inStock ? `<b>ចំនួន</b><div class="product-qty" role="group" aria-label="ចំនួន"><button type="button" data-product-qty="-1" aria-label="បន្ថយ">−</button><output data-product-qty-value aria-live="polite">1</output><button type="button" data-product-qty="1" aria-label="បន្ថែម">+</button></div>` : '';
   const related = state.products.filter((item) => String(item.id) !== String(p.id) && (item.category === p.category || String(item.vendor_id) === String(p.vendor_id))).slice(0, 6);
 
   const galleryHtml = galleryCount
     ? `<div class="product-gallery-stage ${state.productGalleryVideoActive && hasVideo ? 'is-video' : ''}">${activeImage ? `<img id="productMainImage" src="${esc(activeImage.image_url)}" alt="${esc(p.title)}" data-gallery-zoom>` : ic('image', 48)}<span class="product-gallery-views" title="អ្នកចូលមើល" aria-label="អ្នកចូលមើល">${ic('eye', 14)} <b>${Number(p.view_count || 0).toLocaleString()}</b></span><button type="button" class="product-gallery-zoom" data-gallery-zoom-button aria-label="ពង្រីករូបភាព" title="ពង្រីករូបភាព">${ic('maximize', 17)}</button>${galleryCount > 1 ? `<button type="button" class="product-gallery-arrow prev" data-gallery-step="-1" aria-label="រូបភាពមុន">${ic('chevronLeft', 18)}</button><button type="button" class="product-gallery-arrow next" data-gallery-step="1" aria-label="រូបភាពបន្ទាប់">${ic('chevronRight', 18)}</button>` : ''}<span class="product-gallery-counter">${state.productGalleryVideoActive && hasVideo ? galleryCount : state.productGalleryIndex + 1} / ${galleryCount}</span></div><div class="product-gallery-thumbs" id="productGalleryThumbs">${images.map((im, i) => `<button type="button" class="product-gallery-thumb ${!state.productGalleryVideoActive && i === state.productGalleryIndex ? 'active' : ''}" data-image="${i}"><img src="${esc(im.image_url)}" alt=""></button>`).join('')}${hasVideo ? `<button type="button" class="product-gallery-thumb product-gallery-video-thumb ${state.productGalleryVideoActive ? 'active' : ''}" data-gallery-video aria-label="មើលវីដេអូ YouTube"><img src="https://img.youtube.com/vi/${videoId}/hqdefault.jpg" alt="YouTube video"><span>${ic('play',18)}</span></button>` : ''}</div>`
-    : `<div class="product-gallery-stage">${ic('image', 48)}</div>`;
+    : `<div class="product-gallery-stage"><span class="hc-art">${productArt(p)}</span></div>`;
 
   const reviewItems = (v.reviews || []).slice(0, 5);
   const reviewTotal = Number(v.review_count || reviewItems.length || 0);
@@ -7498,21 +7518,23 @@ function renderProductDetail(options = {}) {
   // one description list, map, seller, similar items, and a bottom bar. Shown only ≤640px.
   const k24Saved = isItemSaved('product', p.id);
   const k24Phone = String(vendorRecord.contact_phone || p.specifications?.contact_phone || '').trim();
-  const k24Place = cardLocation(p.location) || p.location || '';
   const k24Old = !selectedVariant && discountPercent(p.original_price, effectivePrice) ? money(p.original_price) : '';
   const k24Lines = [
-    ['ID', esc(selectedVariant?.sku || displayProductCode(p))],
-    ['អ្នកមើល', Number(p.view_count || 0).toLocaleString('en-US')],
-    ['ប្រភេទ', `<span class="k24-link">${esc(CATEGORIES[p.category] || p.category || 'ទំនិញ')}</span>`],
+    ['ប្រភេទ', esc(categoryName)],
+    productTypeOf(p) ? ['ប្រភេទរង', esc(productTypeOf(p))] : null,
     ...specEntries.map(([key, value]) => [esc(key), esc(value)]),
-    !contactOnly ? ['ស្តុក', esc(stockLabel)] : null
+    ['កូដ', postCodeChip(p.id)],
+    !contactOnly && stockLabel ? ['ស្តុក', esc(stockLabel)] : null
   ].filter(Boolean);
   const k24Html = k24DetailHtml({
     adminHtml: productAdminBarHtml(p),
     saveItem: { ...p, listing_type: 'product' },
     images: images.map(im => im.image_url),
     title: p.title,
-    meta: [k24Place, timeAgoKm(p.created_at)].filter(Boolean).join(' · '),
+    meta: categoryName,
+    descTitle: 'ព័ត៌មានទំនិញ',
+    placeholderHtml: `<span class="hc-art">${productArt(p)}</span>`,
+    qtyHtml: qtyHtml && `<div class="hc-qty">${qtyHtml}</div>`,
     priceHtml: `<b>${money(effectivePrice)}</b>${k24Old ? `<s>${k24Old}</s>` : ''}`,
     stickyPrice: money(effectivePrice),
     lines: k24Lines,
@@ -7538,7 +7560,7 @@ function renderProductDetail(options = {}) {
           <div class="product-posted-date">
             <time datetime="${esc(p.created_at || '')}">${fmtDate(p.created_at)}</time>
             <span class="product-meta-separator" aria-hidden="true">·</span>
-            <span class="product-category-badge">${esc(CATEGORIES[p.category] || p.category || 'ទំនិញ')}</span>
+            <span class="product-category-badge">${esc(categoryName)}</span>
             <span class="product-meta-separator" aria-hidden="true">·</span>
             <span class="product-detail-id" aria-label="លេខសម្គាល់ទំនិញ">
               <code>${esc(selectedVariant?.sku || displayProductCode(p))}</code>
@@ -7547,10 +7569,10 @@ function renderProductDetail(options = {}) {
           </div>
           <div class="product-price-stock-row">
             <strong class="product-facts-price">${money(effectivePrice)}</strong>${!selectedVariant && discountPercent(p.original_price, effectivePrice) ? `<s class="product-facts-old">${money(p.original_price)}</s><em class="pr-off">-${discountPercent(p.original_price, effectivePrice)}%</em>` : ''}
-            <span class="product-stock-badge ${inStock ? '' : 'is-out'}">${ic(inStock ? 'checkcircle' : 'xcircle', 14)} ${stockLabel}</span>
+            ${stockLabel ? `<span class="product-stock-badge ${inStock ? '' : 'is-out'}">${ic(inStock ? 'checkcircle' : 'xcircle', 14)} ${stockLabel}</span>` : ''}
           </div>
           ${p.variants?.length ? `<section class="product-variant-picker"><b>ជ្រើសរើសជម្រើស</b><div class="product-variant-options">${p.variants.map(variant => `<button type="button" data-product-variant="${esc(variant.id)}" class="${String(selectedVariant?.id) === String(variant.id) ? 'is-selected' : ''}" aria-pressed="${String(selectedVariant?.id) === String(variant.id)}" ${Number(variant.stock) <= 0 ? 'disabled' : ''}><span>${esc(variant.option_value)}</span>${Number(variant.stock) <= 0 ? '<small class="product-variant-stock">អស់ស្តុក</small>' : ''}</button>`).join('')}</div></section>` : ''}
-          ${!contactOnly && inStock ? `<div class="product-qty-row"><b>ចំនួន:</b><div class="product-qty" role="group" aria-label="ចំនួន"><button type="button" data-product-qty="-1" aria-label="បន្ថយ">−</button><output id="productQtyValue" aria-live="polite">1</output><button type="button" data-product-qty="1" aria-label="បន្ថែម">+</button></div></div>` : ''}
+          ${qtyHtml && `<div class="product-qty-row">${qtyHtml}</div>`}
           <div class="product-primary-actions">
             ${contactOnly ? `
             <button type="button" ${listingSaveButtonAttrs({...p,listing_type:'product'}).replace('class="', 'class="product-chat-primary ')}>${ic('heart', 18)} ${isItemSaved('product', p.id) ? 'បានរក្សាទុក' : 'រក្សាទុក'}</button>` : `<button type="button" class="product-chat-primary product-cart-primary" data-product-action="cart">${ic('cart', 19)} បញ្ចូលកន្ត្រក</button>
@@ -7827,7 +7849,7 @@ function renderProductDetail(options = {}) {
     btn.addEventListener('click', () => {
       const kind = btn.dataset.productAction;
       if (kind === 'store' && v.id) void openStorefront(v.id);
-      const qty = Math.max(1, Number($('productQtyValue')?.textContent) || 1);
+      const qty = Math.max(1, Number(document.querySelector('#productDetail [data-product-qty-value]')?.textContent) || 1);
       if (kind === 'buy') {
         if (qty === 1) openCheckout(p);
         else {
@@ -8177,16 +8199,10 @@ function renderStoreCategoryFilters() {
 function renderAuroraProductList(products) {
   if (!products.length) return '<div class="storefront-empty"><span>'+ic('package',30)+'</span><strong>មិនមានផលិតផលដែលត្រូវនឹងការស្វែងរកទេ</strong></div>';
   return '<div id="storeProductGrid">' + products.map((p, index) => {
-    const stock = isInStock(p.stock);
-    const stockMarkup = '<p class="aurora-product-stock ' + (stock ? 'is-in-stock' : 'is-out-stock') + '">' +
-      (stock ? 'មានស្តុក' : 'អស់ស្តុក') + '</p>';
     const editMarkup = isAdmin()
       ? '<button type="button" class="aurora-edit-button" data-aurora-edit="' + esc(p.id) + '">' + ic('pencil',12) + ' កែប្រែ</button>'
       : '';
-    return productCard(p, index).replace(
-      '      <div class="sh">',
-      '      ' + stockMarkup + editMarkup + '\n      <div class="sh">'
-    );
+    return productCard(p, index).replace('</article>', editMarkup + '</article>');
   }).join('') + '</div>';
 }
 function closeAuroraProductEditor(){const modal=$('auroraProductEditModal');if(modal)modal.remove();syncBodyScrollLock();}
@@ -9876,14 +9892,14 @@ const PRODUCT_SPEC_KEYS = {
   'ទំហំអេក្រង់':'screen_size','Screen Size':'screen_size','Resolution':'resolution','Operating System':'operating_system',
   'ពណ៌':'color','Color':'color','ទម្ងន់':'weight','Weight':'weight',
   'Battery (Wh)':'battery','Battery Health':'battery_health',
-  'ស្ថានភាពធានា':'warranty','Warranty':'warranty','ប្រភេទ Connection':'connectivity','Compatibility':'compatibility',
+  'ស្ថានភាពធានា':'warranty','Warranty':'warranty','ប្រភេទ Connection':'connectivity','Compatibility':'compatibility','ត្រូវនឹងម៉ូដែល / ទំហំ':'compatibility',
   'ឆ្នាំផលិត':'year','ចំណុះម៉ាស៊ីន (cc)':'engine','ប្រអប់លេខ':'transmission','ប្រភេទប្រេង':'fuel_type',
   'ចម្ងាយបើកបរ (km)':'mileage','ឯកសារពន្ធ':'tax_documents',
   'ទំហំ / Size':'size','សម្រាប់ភេទ / Gender':'gender','សម្ភារៈ':'material','ទំហំ (បណ្តោយ × ទទឹង × កម្ពស់)':'dimensions'
 };
 const PRODUCT_SPEC_FIELDS = {
   computers: ['ម៉ាក / Brand','ម៉ូដែល / Model','CPU','RAM','Storage','GPU','ទំហំអេក្រង់','Operating System','ពណ៌','ទម្ងន់','Battery (Wh)'],
-  computer_accessories: ['ម៉ាក / Brand','ម៉ូដែល / Model','ប្រភេទ Connection','ពណ៌','Compatibility','Warranty'],
+  computer_accessories: ['ម៉ាក / Brand','ម៉ូដែល / Model','ប្រភេទ Connection','ពណ៌','ត្រូវនឹងម៉ូដែល / ទំហំ','Warranty'],
   phones: ['ម៉ាក / Brand','ម៉ូដែល / Model','ទំហំ / Capacity','RAM','Storage','ពណ៌','ស្ថានភាពធានា'],
   vehicles: ['ម៉ាក / Brand','ម៉ូដែល / Model','ឆ្នាំផលិត','ចំណុះម៉ាស៊ីន (cc)','ប្រអប់លេខ','ប្រភេទប្រេង','ចម្ងាយបើកបរ (km)','ពណ៌','ឯកសារពន្ធ'],
   property: ['ទីតាំងលម្អិត','ទំហំដី (m²)','ទំហំសំណង់ (m²)','បន្ទប់គេង','បន្ទប់ទឹក','ប្រភេទប្លង់'],
@@ -9916,14 +9932,13 @@ const SUBCATEGORY_TYPES = {
     'Computer Hardware': HARDWARE_TYPES
   },
   computer_accessories: {
-    'Laptop Bags': ['Backpack', 'Sleeve', 'Messenger Bag'],
-    'Keyboards': ['Mechanical Keyboard', 'Wireless Keyboard', 'Gaming Keyboard', 'Office Keyboard'],
-    'Computer Mouse': ['Wireless Mouse', 'Gaming Mouse', 'Office Mouse', 'Trackpad'],
-    'Chargers': ['Laptop Charger', 'USB-C / PD Charger', 'Power Bank'],
-    'Cables & Adapters': ['HDMI / DisplayPort', 'USB-C Hub', 'Adapter', 'Network Cable'],
-    'Webcams': ['Webcam', 'Microphone'],
-    'Headphones & Speakers': ['Headphones', 'Earbuds', 'Gaming Headset', 'Speaker'],
-    'Other Computer Accessories': ['Laptop Stand', 'Mouse Pad', 'Cooling Pad', 'Other Accessories']
+    // Keys are the MARKETPLACE_TAXONOMY names. Shown as chips inside each category (owner 2026-12-22).
+    "បិតស្គ្រីនទូរស័ព្ទ និង Tablet": ['ទូរស័ព្ទ', 'Tablet'],
+    'Keyboard': ['Cable', 'Bluetooth', 'Wireless 2.4G'],
+    'Mouse': ['Cable', 'Bluetooth', 'Wireless 2.4G'],
+    'Chargers': ['Laptop', 'USB-C / PD', 'Power Bank'],
+    'Cables & Adapters': ['USB-C', 'Lightning', 'HDMI', 'Hub / Adapter'],
+    'Headphones & Speakers': ['Cable', 'Bluetooth', 'Speaker']
   },
   phones: {
     'ស្មាតហ្វូន': ['iPhone', 'Samsung Galaxy', 'Xiaomi / Redmi', 'OPPO', 'Vivo', 'Huawei', 'ទូរស័ព្ទផ្សេងៗ'],
@@ -9970,7 +9985,14 @@ function subcategoryTypes(category, subcategory) {
   return SUBCATEGORY_TYPES[category]?.[subcategory] || [];
 }
 // Saved type, or a careful guess from the title for products posted before types existed.
+const CONNECTION_GUESSES = [[/bluetooth|ប៊្លូធូស/, 'Bluetooth'], [/2\.4\s*g|wireless|ឥតខ្សែ/, 'Wireless 2.4G'], [/\b(usb|wired|cable)\b|មានខ្សែ/, 'Cable']];
 const PRODUCT_TYPE_GUESSES = {
+  "បិតស្គ្រីនទូរស័ព្ទ និង Tablet": [[/\b(ipad|tablet|tab)\b/, 'Tablet'], [/\b(iphone|galaxy|redmi|oppo|vivo|phone)\b|ទូរស័ព្ទ/, 'ទូរស័ព្ទ']],
+  'Keyboard': CONNECTION_GUESSES,
+  'Mouse': CONNECTION_GUESSES,
+  'Chargers': [[/power\s*bank/, 'Power Bank'], [/laptop/, 'Laptop'], [/usb-?c|type-?c|\bpd\b/, 'USB-C / PD']],
+  'Cables & Adapters': [[/\b(hub|adapter)\b/, 'Hub / Adapter'], [/hdmi/, 'HDMI'], [/lightning/, 'Lightning'], [/usb-?c|type-?c/, 'USB-C']],
+  'Headphones & Speakers': [[/speaker/, 'Speaker'], [/bluetooth|wireless/, 'Bluetooth'], [/\b(wired|cable)\b|3\.5/, 'Cable']],
   'Laptop / កុំព្យូទ័រយួរដៃ': [
     [/\b(rog|tuf|legion|predator|omen|nitro|katana|loq|alienware|victus|strix|gaming)\b/, 'Gaming Laptop'],
     [/\b(proart|studiobook|creator|macbook pro)\b/, 'Design & Creator'],
@@ -10081,7 +10103,8 @@ const SPEC_PRESETS = (() => {
     'Battery (Wh)': batteryWh, 'Battery Health': batteryHealth,
     'ទម្ងន់': weight, 'Weight': weight,
     'ប្រភេទ Connection': ['Wireless','Bluetooth','2.4GHz','USB','USB-C'],
-    'Compatibility': ['Windows','macOS','Android','iOS'],
+    // Several models: separate them with a comma. The category filter lists each one.
+    'ត្រូវនឹងម៉ូដែល / ទំហំ': ['Laptop 13"','Laptop 14"','Laptop 15.6"','Laptop 16"','iPhone 17','iPhone 16','iPhone 15','iPhone 14','iPhone 13','iPad 10','Windows','macOS','Android','iOS'],
     'Warranty': ['គ្មានធានា','៣ ខែ','៦ ខែ','១ ឆ្នាំ','២ ឆ្នាំ'],
     'ស្ថានភាពធានា': ['នៅធានា','អស់ធានា','ធានា ៦ ខែ','ធានា ១ ឆ្នាំ'],
     'ឆ្នាំផលិត': Array.from({ length: 20 }, (_, i) => String(year - i)),
@@ -10319,7 +10342,7 @@ function bindSpecMenus(container) {
 function renderProductSpecFields(category) {
   const detail = $('productDetailType')?.value || '';
   let fields = PRODUCT_DETAIL_SPEC_FIELDS[detail] || PRODUCT_SPEC_FIELDS[category] || [];
-  if ($('productFormModal').dataset.kind === 'skin') fields = fields.filter(label => !/Connection|Compatibility|Warranty/i.test(label));
+  if ($('productFormModal').dataset.kind === 'skin') fields = fields.filter(label => !/Connection|Warranty/i.test(label));
   const stableKeys = PRODUCT_SPEC_KEYS;
   $('productSpecificationFields').innerHTML = fields.length
     ? '<h3 class="sm:col-span-2 text-xs font-bold text-slate-300">លក្ខណៈសម្បត្តិផលិតផល</h3>' + fields.map((label,index) => {

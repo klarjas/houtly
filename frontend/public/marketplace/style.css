@@ -12542,7 +12542,7 @@ html body .job-card-b .jcb-thumb.is-letter svg{color:var(--theme-accent)}
   html body #view-home .home-hero-grid > .home-hero-side{order:3}
   html body #view-home .home-hero-grid > .home-highlights{order:4}
   html body #view-home .home-categories-card{margin:0!important;padding:14px 4px 6px}
-  html body #view-home .home-categories-card > h2{display:none!important}
+  html body #view-home .home-categories-card:not(.houtly-contact-card) > h2{display:none!important}
   html body #view-home .home-hero-grid .home-categories-grid.home-categories-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px 4px!important;overflow:visible!important;padding:0!important;scroll-snap-type:none!important}
   html body #view-home .home-hero-grid .home-categories-grid > *{flex:none!important;width:auto!important;min-width:0!important;max-width:none!important}
   html body #view-home .home-hero-grid .home-categories-grid .home-category-cell{display:flex!important;flex-direction:column;align-items:center;gap:6px;width:100%;min-height:0!important;padding:2px!important;border:0!important;background:transparent!important;box-shadow:none!important}
