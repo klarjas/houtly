@@ -9642,9 +9642,8 @@ html[data-theme] body #view-category .spec-price-range input[type=range]::-moz-r
 .amazon-filter-sidebar #categorySubFilter{display:none}
 html body #view-category .amazon-filter-sidebar #categorySubFilter:not([hidden]){display:flex;flex-direction:column;gap:2px;padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid var(--theme-border);background:none}
 html body #view-category #categorySubFilter h3{margin:0 0 8px}
-html body #view-category #categorySubFilter .category-sub-link{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:34px;padding:6px 10px;border:0!important;border-radius:9px;background:transparent!important;color:var(--theme-text)!important;font-size:13px;font-weight:500!important;text-align:left;box-shadow:none!important}
+/* (2026-12-22) old !important row style retired — see «Category sidebar: clean list» at the end */
 
-html body #view-category #categorySubFilter .category-sub-link.active{background:var(--theme-accent-soft)!important;color:var(--theme-accent)!important;font-weight:600!important}
 html body #view-category #categorySubFilter .category-sub-link .chip-count{color:var(--theme-muted);font-size:11px;font-weight:500}
 html body #view-category #categorySubFilter .category-sub-link.is-empty{opacity:.5}
 html body #view-category #categorySubcategoryTiles{flex-wrap:wrap}
@@ -10905,9 +10904,8 @@ html body #view-category #productGrid.job-std-list .job-std-row.job-std-row:nth-
 html[data-theme] body .category-subcategory-tile.active:not(#x):not(#view-category .category-subcategory-tile),
 html[data-theme] body .category-subcategory-tile[aria-pressed="true"]:not(#x):not(#view-category .category-subcategory-tile){background:transparent!important;border-color:var(--theme-accent)!important;color:var(--theme-accent)!important;box-shadow:none!important}
 html[data-theme] body .store-filter-link{position:relative}
-html[data-theme] body :is(.store-filter-link.active,.jobs-category-list button.is-active,.jobs-subcategory-list button.is-active):not(#x){background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:var(--theme-accent)!important;font-weight:600}
-html[data-theme] body :is(.store-filter-link.active,.jobs-category-list button.is-active,.jobs-subcategory-list button.is-active):not(#x)::before{content:"";position:absolute;left:0;top:50%;width:3px;height:60%;transform:translateY(-50%);border-radius:3px;background:var(--theme-accent)}
-html[data-theme] body #view-category #categorySubFilter .category-sub-link.active:not(#x){background:transparent!important;box-shadow:none!important;color:var(--theme-accent)!important;font-weight:600}
+html[data-theme] body :is(.store-filter-link.active,.jobs-category-list button.is-active,.jobs-subcategory-list button.is-active):not(#x):not(#categorySubFilter .category-sub-link){background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:var(--theme-accent)!important;font-weight:600}
+html[data-theme] body :is(.store-filter-link.active,.jobs-category-list button.is-active,.jobs-subcategory-list button.is-active):not(#x):not(#categorySubFilter .category-sub-link)::before{content:"";position:absolute;left:0;top:50%;width:3px;height:60%;transform:translateY(-50%);border-radius:3px;background:var(--theme-accent)}
 
 /* «បានមើល» is for signed-in accounts only (the header shortcut style was overriding .hidden) */
 html body > header.hd .header-shortcuts [data-home-side="viewed"].hidden{display:none!important}
@@ -17789,3 +17787,23 @@ html[data-theme] body #productFormModal .product-form-box .product-form-optional
   html[data-theme] body #productFormModal .product-form-box .product-form-section > .product-form-grid,
   html[data-theme] body #productFormModal .product-form-box .product-form-optional > .post-more-body{padding:0}
 }
+/* ===== Category sidebar: clean list (owner 2026-12-22 «មើលទៅរញ៉េរញ៉ៃណាស់») =====
+   No divider lines between groups (space instead); small muted headings; the chosen row is a soft accent pill
+   with no left bar; counts in small round chips. Houtly is one shop that sells: the «ប្រភេទតម្លៃ» (Free / Pay)
+   and «ទីតាំង» filters are hidden. */
+html body #view-category aside.amazon-filter-sidebar .store-filter-group{border-top:0;border-bottom:0}
+html body #view-category aside.amazon-filter-sidebar .store-filter-group:not([hidden]) + .store-filter-group:not([hidden]){margin-top:18px}
+html body #view-category aside.amazon-filter-sidebar .store-filter-group > h3,
+html body #view-category aside.amazon-filter-sidebar #specificationFilters .spec-filter-field > b{margin:0 0 6px;padding:0 10px;color:var(--theme-muted);font-size:12px;font-weight:600;letter-spacing:0}
+html body #view-category aside.amazon-filter-sidebar #categorySubFilter:not([hidden]){gap:2px;margin:0;padding:0;border:0}
+html body #view-category aside.amazon-filter-sidebar #specificationFilters .spec-filter-field{border-top:0;border-bottom:0}
+html body #view-category aside.amazon-filter-sidebar #specificationFilters .spec-filter-field + .spec-filter-field{margin-top:14px;padding-top:0}
+html body #view-category #categorySubFilter .category-sub-link{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:38px;padding:7px 10px;border:0;border-radius:10px;background:transparent;box-shadow:none;color:var(--theme-text);font-size:13.5px;font-weight:500;text-align:left;text-decoration:none;transition:background-color .15s,color .15s}
+html body #view-category #categorySubFilter .category-sub-link:hover{background:color-mix(in srgb,var(--theme-text) 5%,transparent);color:var(--theme-text);text-decoration:none}
+html body #view-category #categorySubFilter .category-sub-link.active{background:var(--theme-accent-soft);color:var(--theme-accent);font-weight:600}
+html body #view-category #categorySubFilter .category-sub-link > span{flex:1;min-width:0}
+html body #view-category #categorySubFilter .category-sub-link .chip-count{flex:0 0 auto;min-width:24px;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--theme-text) 7%,transparent);color:var(--theme-muted);font-size:11px;font-weight:500;text-align:center}
+html body #view-category #categorySubFilter .category-sub-link.active .chip-count{background:var(--theme-surface);color:var(--theme-accent)}
+html body #view-category #categorySubFilter .category-sub-link.is-empty{opacity:.55}
+html body #view-category aside.amazon-filter-sidebar #categoryPriceTypeFilterGroup,
+html body #view-category aside.amazon-filter-sidebar .spec-location-filter{display:none}
