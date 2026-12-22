@@ -835,8 +835,8 @@ html[data-theme] body #view-category .hc-title { margin: 0 0 10px; color: var(--
 html[data-theme] .hc-cat-all { color: var(--hs-accent); font-weight: 600; }
 .hc-cat-all > span:first-child { display: grid; width: 48px; height: 48px; place-items: center; }
 .hc-cat-grid .hc-cat-all svg { width: 28px; height: 28px; }
-.hc-cat-grid button:focus-visible, .hc-types button:focus-visible, .hc-back:focus-visible, .hc-drawer-row:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: -2px; border-radius: 12px; }
-@media (hover: hover) { .hc-cat-grid button:hover, .hc-drawer-row:hover, .hc-types button:hover { color: var(--theme-accent); } }
+.hc-cat-grid button:focus-visible, .hc-types button:focus-visible, .hc-back:focus-visible, .hc-drawer-cell:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: -2px; border-radius: 12px; }
+@media (hover: hover) { .hc-cat-grid button:hover, .hc-drawer-cell:hover, .hc-types button:hover { color: var(--theme-accent); } }
 .hc-types { display: flex; gap: 4px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
 .hc-types button { flex: none; min-height: 44px; padding: 0 15px; border-radius: 999px; color: var(--theme-text); font-size: 14px; }
 .hc-types button[aria-pressed="true"] { background: var(--hs-tint); color: var(--hs-accent); font-weight: 600; }
@@ -880,15 +880,16 @@ html body #view-category #libraryPaymentHistoryOpen[hidden] { display: none; }
 html[data-theme] body:not(#hs) #view-category #categoryViewMount #categorySubcategoryTiles[hidden] { display: none; }
 @media (max-width: 767px) { html body #view-category #marketplaceCategoryPage { padding-bottom: 6px; } }
 
-/* ---- Category drawer ---- */
-.hc-drawer-list { flex: 1; min-height: 0; padding: 6px 0 calc(18px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; }
-.hc-drawer-row { display: flex; width: 100%; min-height: 58px; align-items: center; gap: 12px; padding: 6px 18px; color: var(--theme-text); font-size: 15px; line-height: 1.5; text-align: left; }
-.hc-drawer-art { display: grid; flex: none; width: 42px; height: 42px; place-items: center; }
-.hc-drawer-art > :is(svg, .hs-cat-img) { width: 42px; height: 42px; border-radius: 9px; }
-.hc-drawer-row:first-child .hc-drawer-art svg { width: 24px; height: 24px; }
-.hc-drawer-name { flex: 1; min-width: 0; }
-.hc-drawer-row small { color: var(--theme-muted); font-size: 14px; }
-.hc-drawer-row[aria-current] { color: var(--hs-accent); font-weight: 600; }
+/* ---- Category drawer: a grid like the one on home (owner 2026-12-22) ---- */
+.hc-drawer-list { display: grid; flex: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; gap: 8px 6px; min-height: 0; padding: 14px 12px calc(20px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; }
+.hc-drawer-cell { display: grid; align-content: start; justify-items: center; gap: 3px; min-width: 0; padding: 10px 2px 8px; border-radius: 14px; color: var(--theme-text); font-size: 14px; text-align: center; }
+.hc-drawer-art { display: grid; width: 64px; height: 64px; place-items: center; }
+.hc-drawer-art > :is(svg, .hs-cat-img) { width: 64px; height: 64px; border-radius: 12px; }
+.hc-drawer-cell:first-child .hc-drawer-art svg { width: 34px; height: 34px; }
+.hc-drawer-name { display: -webkit-box; overflow: hidden; width: 100%; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.6; overflow-wrap: anywhere; }
+.hc-drawer-cell small { color: var(--theme-muted); font-size: 13px; font-weight: 400; }
+.hc-drawer-cell:active { opacity: .7; }
+.hc-drawer-cell[aria-current] { background: var(--hs-tint); color: var(--hs-accent); font-weight: 600; }
 
 /* ---- Find us: no surface; phone, map and Facebook with their own icons ---- */
 html[data-theme] body #view-home .houtly-contact-card { padding-block: 28px; background: none; }
