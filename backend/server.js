@@ -25,7 +25,6 @@ const app = express();
 const port = Number(process.env.PORT || 10000);
 const PRODUCT_RENEWAL_DAY_MS=24*60*60*1000;
 const PRODUCT_PUBLIC_MAX_AGE_MS=7*PRODUCT_RENEWAL_DAY_MS;
-const PRODUCT_AUTO_DELETE_AGE_MS=14*PRODUCT_RENEWAL_DAY_MS;
 
 const frontendDir = fileURLToPath(new URL('../frontend', import.meta.url));
 const nextApp = next({ dev: process.env.NODE_ENV !== 'production', dir: frontendDir });
@@ -1786,33 +1785,22 @@ app.get(['/api/media/image/:mediaId', '/api/media/telegram/:fileId'], telegramMe
 });
 
 
-let productCleanupPromise=null;
-async function cleanupExpiredProducts(){
-  if(!supabase)return {deleted:0,archived:0};
-  if(productCleanupPromise)return productCleanupPromise;
-  productCleanupPromise=(async()=>{
-    const cutoff=new Date(Date.now()-PRODUCT_AUTO_DELETE_AGE_MS).toISOString();
-    const {data:stale,error}=await supabase.from('products').select('id,status,product_images(id,telegram_message_id),product_gift_images(telegram_message_id)').lt('renewed_at',cutoff).neq('status','archived').limit(200);
-    if(error){console.error('Product lifecycle cleanup failed:',error.message);return {deleted:0,archived:0,error:error.message}}
-    let deleted=0,archived=0;
-    for(const product of stale||[]){
-      const {count:soldCount,error:countError}=await supabase.from('order_items').select('id',{count:'exact',head:true}).eq('product_id',product.id);
-      if(countError){console.warn('Could not verify order history for expired product:',product.id,countError.message);continue}
-      if((soldCount||0)>0){
-        const {error:archiveError}=await supabase.from('products').update({status:'archived',updated_at:new Date().toISOString()}).eq('id',product.id);
-        if(!archiveError)archived++;else console.warn('Could not archive expired product:',product.id,archiveError.message);
-        continue;
-      }
-      const {error:deleteError}=await supabase.from('products').delete().eq('id',product.id);
-      if(deleteError){console.warn('Could not delete expired product:',product.id,deleteError.message);continue}
-      deleted++;
-      for(const image of product.product_images||[])if(image.telegram_message_id)await deleteTelegramMessage(image.telegram_message_id);
-      for(const giftImage of product.product_gift_images||[])if(giftImage.telegram_message_id)await deleteTelegramMessage(giftImage.telegram_message_id);
-    }
-    if(deleted||archived)console.log('Product lifecycle cleanup:',{deleted,archived});
-    return {deleted,archived};
-  })().finally(()=>{productCleanupPromise=null});
-  return productCleanupPromise;
+// Houtly is one shop: products never expire and are never deleted by age (owner decision 2026-12-23).
+// Public lists, the read policies and the checkout functions in the database still ask for renewed_at within
+// 7 days, so the server keeps renewed_at fresh. Only an Admin removes a product.
+async function keepProductsListed(){
+  if(!supabase)return {renewed:0};
+  try{
+    const cutoff=new Date(Date.now()-PRODUCT_RENEWAL_DAY_MS).toISOString();
+    const {data,error}=await supabase.from('products').update({renewed_at:new Date().toISOString()})
+      .neq('status','archived').or(`renewed_at.is.null,renewed_at.lt.${cutoff}`).select('id');
+    if(error)throw error;
+    if(data?.length)console.log('Products kept listed:',data.length);
+    return {renewed:data?.length||0};
+  }catch(error){
+    console.error('Could not keep products listed:',error.message);
+    return {renewed:0,error:error.message};
+  }
 }
 
 // Seller Live / YouTube Shorts links. Only verified sellers can publish.
@@ -3636,7 +3624,7 @@ app.patch('/api/products/:id', authenticate, async (req, res) => {
   if (!admin) return fail(res, 403, 'Only Houtly administrators can manage products.');
   const patch = {};
   const isRenewal=req.body.renew===true;
-  if(isRenewal){const renewedAt=Date.parse(existing.renewed_at||existing.updated_at||existing.created_at||'');const age=Number.isFinite(renewedAt)?Date.now()-renewedAt:0;if(existing.status!=='active'||age>PRODUCT_AUTO_DELETE_AGE_MS)return fail(res,410,'This product is no longer eligible for renewal.');patch.renewed_at=new Date().toISOString();patch.status='active';}
+  if(isRenewal){if(existing.status!=='active')return fail(res,410,'This product is no longer eligible for renewal.');patch.renewed_at=new Date().toISOString();patch.status='active';}
   for (const key of ['title','description','category','location','condition']) if (req.body[key] !== undefined) patch[key] = clean(req.body[key], key === 'description' ? 5000 : key === 'title' ? 160 : 100);
   if (req.body.price !== undefined) patch.price = Number(req.body.price);
   if (req.body.stock !== undefined) patch.stock = stockFlag(req.body.stock);
@@ -4957,10 +4945,10 @@ process.on('SIGTERM', () => {
   setTimeout(() => process.exit(0), 10_000).unref();
 });
 
-const productLifecycleTimer=setInterval(()=>{void cleanupExpiredProducts()},60*60*1000);
+const productListingTimer=setInterval(()=>{void keepProductsListed()},60*60*1000);
 const vendorShortCleanupTimer=setInterval(()=>{void cleanupExpiredVendorShorts()},5*60*1000);
 vendorShortCleanupTimer.unref?.();
 void cleanupExpiredVendorShorts();
-productLifecycleTimer.unref?.();
-void cleanupExpiredProducts();
+productListingTimer.unref?.();
+void keepProductsListed();
 
