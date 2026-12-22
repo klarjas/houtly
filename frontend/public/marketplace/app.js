@@ -2460,6 +2460,7 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "ចែករំលែក": { en: "Share", 'zh-CN': "分享" },
   "ការពិពណ៌នា": { en: "Description", 'zh-CN': "描述" },
   "លុប": { en: "Delete", 'zh-CN': "删除" },
+  "ពណ៌វេបសាយ": { en: "Theme", 'zh-CN': "主题" },
   "ងងឹត": { en: "Dark", 'zh-CN': "深色" },
   "ពណ៌ស្រស់": { en: "Light", 'zh-CN': "浅色" },
   "ប្ដូរទៅងងឹត": { en: "Switch to dark theme", 'zh-CN': "切换到深色主题" },

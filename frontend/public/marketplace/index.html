@@ -397,9 +397,11 @@
           </select>
         </div>
 
-        <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="ប្ដូរទៅភ្លឺ" aria-pressed="false" title="ប្ដូរទៅភ្លឺ"><span class="theme-toggle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span><span class="theme-toggle-label hdr-label">ភ្លឺ</span></button>
-        <!-- Phone: search opens from this icon (owner decision 2026-12-21) -->
-        <button type="button" class="hs-search-toggle" id="hsSearchToggle" aria-label="ស្វែងរក" aria-expanded="false" aria-controls="searchForm"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="hs-search-toggle-label">ស្វែងរក</span></button>
+        <span class="hd-theme"><button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="ប្ដូរទៅភ្លឺ" aria-pressed="false" title="ប្ដូរទៅភ្លឺ"><span class="theme-toggle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span><span class="theme-toggle-label hdr-label">ភ្លឺ</span></button></span>
+        <!-- Phone: the account sits here; chat and search are in the bottom bar (owner decision 2026-12-22) -->
+        <button type="button" class="hs-search-toggle hs-saved-top" data-home-side="saved" aria-label="ទំនិញដែលបានរក្សាទុក"><span data-icon="heart" data-icon-size="22"></span><span class="hs-search-toggle-label">រក្សាទុក</span><b class="saved-count-badge" data-saved-count hidden></b></button>
+        <button type="button" class="hs-search-toggle hs-bell-top" id="mobileNotifBtn" aria-label="ការជូនដំណឹង"><span data-icon="bell" data-icon-size="22"></span><span class="hs-search-toggle-label">ដំណឹង</span><i class="hs-acc-dot" aria-hidden="true"></i></button>
+        <button type="button" class="hs-search-toggle hs-account-top" data-view="profile"><span data-icon="user" data-icon-size="22"></span><span class="hs-search-toggle-label">គណនី</span></button>
 
         <!-- Notifications -->
         <div class="relative">
@@ -696,6 +698,10 @@
               <button type="button" class="hs-acc-pc" data-open-rules><span data-icon="help" data-icon-size="21"></span><span>ច្បាប់ការប្រើប្រាស់</span></button>
               <button type="button" class="hs-acc-out" data-action="logout"><span data-icon="logout" data-icon-size="21"></span><span>ចាកចេញ</span></button>
             </nav>
+            <div class="hs-prefs">
+              <div class="hs-pref" role="group" aria-label="ភាសា"><span>ភាសា</span><div><button type="button" data-pref-lang="km" data-user-content>ខ្មែរ</button><button type="button" data-pref-lang="en" data-user-content>English</button><button type="button" data-pref-lang="zh-CN" data-user-content>中文</button></div></div>
+              <div class="hs-pref" role="group" aria-label="ពណ៌វេបសាយ"><span>ពណ៌វេបសាយ</span><div><button type="button" data-pref-theme="colorful"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>ភ្លឺ</span></button><button type="button" data-pref-theme="dark"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/></svg><span>ងងឹត</span></button></div></div>
+            </div>
           </aside>
           <div class="hs-acc-main">
             <section class="hs-acc-home hs-acc-admin hs-admin-only" aria-labelledby="accAdminTitle">
@@ -1335,7 +1341,7 @@
     <button type="button" data-cat-drawer aria-haspopup="dialog" class="mobile-market-item"><span data-nav-icon="grid"></span><small>ប្រភេទ</small></button>
     <button type="button" data-support-chat class="mobile-market-item" aria-label="ឆាតជាមួយ Admin"><span data-nav-icon="chat"></span><small>ឆាត</small></button>
     <button type="button" data-action="cart" class="mobile-market-item"><span data-nav-icon="cart"></span><small>កន្ត្រក</small><b class="saved-count-badge" data-cart-count hidden></b></button>
-    <button type="button" data-view="profile" class="mobile-market-item"><span data-nav-icon="user"></span><small>គណនី</small></button>
+    <button type="button" data-search-toggle class="mobile-market-item" aria-expanded="false" aria-controls="searchForm"><span data-nav-icon="search"></span><small>ស្វែងរក</small></button>
   </nav>
 
   <button type="button" id="backToTop" class="back-to-top" aria-label="ត្រឡប់ទៅខាងលើ" title="ត្រឡប់ទៅខាងលើ" tabindex="-1">
@@ -1396,6 +1402,10 @@
         <button type="submit" class="auth-submit" id="authSubmit">ចូលគណនី</button>
         <p class="auth-hint" id="authHint">ប្រើលេខទូរស័ព្ទ ឬអ៊ីមែលដែលភ្ជាប់ជាមួយគណនី Houtly របស់អ្នក។</p>
       </form>
+      <div class="hs-prefs">
+        <div class="hs-pref" role="group" aria-label="ភាសា"><span>ភាសា</span><div><button type="button" data-pref-lang="km" data-user-content>ខ្មែរ</button><button type="button" data-pref-lang="en" data-user-content>English</button><button type="button" data-pref-lang="zh-CN" data-user-content>中文</button></div></div>
+        <div class="hs-pref" role="group" aria-label="ពណ៌វេបសាយ"><span>ពណ៌វេបសាយ</span><div><button type="button" data-pref-theme="colorful"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>ភ្លឺ</span></button><button type="button" data-pref-theme="dark"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/></svg><span>ងងឹត</span></button></div></div>
+      </div>
 
       <!-- Telegram Password Recovery -->
       <form class="hidden mt-4 space-y-3" id="telegramRecoveryForm">
