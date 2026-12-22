@@ -323,19 +323,42 @@
 
   /* ---------- 9. Phone: search box opens from an icon ---------- */
   function setSearchOpen(open, focus = true) {
-    const header = document.querySelector('body > header.hd'), toggle = $id('hsSearchToggle');
-    if (!header || !toggle) return;
+    const header = document.querySelector('body > header.hd');
+    if (!header) return;
     header.classList.toggle('is-search-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    if (open && focus) requestAnimationFrame(() => $id('searchInput')?.focus());
+    document.querySelectorAll('[data-search-toggle]').forEach(toggle => toggle.setAttribute('aria-expanded', String(open)));
+    // Focus inside the tap itself, or phones do not raise the keyboard.
+    if (open && focus) $id('searchInput')?.focus();
   }
-  $id('hsSearchToggle')?.addEventListener('click', () => setSearchOpen(!document.querySelector('body > header.hd')?.classList.contains('is-search-open')));
+  document.querySelectorAll('[data-search-toggle]').forEach(toggle => toggle.addEventListener('click', () => {
+    const header = document.querySelector('body > header.hd');
+    // Pages without the header on phones (account): go to the home page and search there.
+    if (!header?.getClientRects().length) { void showView('home'); setSearchOpen(true); return; }
+    setSearchOpen(!header.classList.contains('is-search-open'));
+  }));
   $id('searchForm')?.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !matchMedia('(max-width: 767px)').matches) return;
-    setSearchOpen(false); $id('hsSearchToggle')?.focus();
+    setSearchOpen(false); [...document.querySelectorAll('[data-search-toggle]')].find(toggle => toggle.offsetParent)?.focus();
   });
   // A search that is in use stays visible.
   if ($id('searchInput')?.value) setSearchOpen(true, false);
+
+  // Phone: language and light / dark are chosen on the account page (guests: in the sign-in box).
+  function syncPrefs() {
+    const lang = window.SiteI18n?.locale || 'km', theme = document.documentElement.dataset.theme;
+    document.querySelectorAll('[data-pref-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.prefLang === lang)));
+    document.querySelectorAll('[data-pref-theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.prefTheme === theme)));
+  }
+  document.addEventListener('click', event => {
+    const pick = event.target.closest?.('[data-pref-lang], [data-pref-theme]');
+    if (!pick) return;
+    if (pick.dataset.prefTheme) applySiteTheme(pick.dataset.prefTheme);
+    else { const select = $id('siteLanguageSelect'); select.value = pick.dataset.prefLang; select.dispatchEvent(new Event('change')); }
+    syncPrefs();
+  });
+  window.addEventListener('houtly:locale-change', syncPrefs);
+  new MutationObserver(syncPrefs).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  syncPrefs();
 
   /* ---------- 10. Admin edit mode ---------- */
   // Off by default: the Admin sees the shop as a buyer does. On: pencils, «ផុស», banner and product «កែ / លុប» appear.
