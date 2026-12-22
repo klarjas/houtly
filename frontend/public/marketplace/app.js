@@ -2460,6 +2460,9 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "ចែករំលែក": { en: "Share", 'zh-CN': "分享" },
   "ការពិពណ៌នា": { en: "Description", 'zh-CN': "描述" },
   "លុប": { en: "Delete", 'zh-CN': "删除" },
+  "មើលលទ្ធផលទាំងអស់": { en: "See all results", 'zh-CN': "查看全部结果" },
+  "សាកឈ្មោះ លេខ ID ឬប្រភេទផ្សេង ឬសួរ Admin។": { en: "Try another name, ID or category, or ask Admin.", 'zh-CN': "请尝试其他名称、编号或类别，或咨询管理员。" },
+  "លទ្ធផលស្វែងរក": { en: "Search results", 'zh-CN': "搜索结果" },
   "ពណ៌វេបសាយ": { en: "Theme", 'zh-CN': "主题" },
   "ងងឹត": { en: "Dark", 'zh-CN': "深色" },
   "ពណ៌ស្រស់": { en: "Light", 'zh-CN': "浅色" },
@@ -4942,6 +4945,37 @@ function productArt(p) {
   const value = inferMarketplaceSubcategory(p), sub = getMarketplaceSubcategories(p?.category).find(item => item.value === value);
   return window.HoutlySignboard?.tileArt?.(sub?.slug || 'other-accessories') || ic('image', 36);
 }
+// Search (owner 2026-12-23): by name, by product ID and by category, in any word order. Seller tags count too.
+// Other words buyers type for a category, in Khmer and English (its own name in the three languages always counts).
+const SEARCH_CATEGORY_WORDS = {
+  'បិតស្គ្រីនទូរស័ព្ទ និង Tablet': 'screen protector film tempered glass ហ្វីល កញ្ចក់ការពារ បិទស្គ្រីន',
+  'អ៊ុតស្កុតកុំព្យូទ័រ (Computer Skins)': 'laptop skin wrap sticker ស្កុត ស្ទីកឃ័រ',
+  'គ្រឿងបន្លាស់ទូរស័ព្ទ': 'phone case accessories ស្រោមទូរស័ព្ទ',
+  'កាបូប Laptop': 'laptop bag backpack sleeve កាបូបកុំព្យូទ័រ',
+  'Keyboard': 'ក្តារចុច ឃីបត',
+  'Mouse': 'mice កណ្តុរ ម៉ៅស៍',
+  'Chargers': 'power adapter ឆ្នាំងសាក ដុំសាក',
+  'Cables & Adapters': 'cord hub usb hdmi ខ្សែ ខ្សែសាក',
+  'Webcams': 'camera កាមេរ៉ា',
+  'Headphones & Speakers': 'earphone headset audio កាស ឧបករណ៍បំពងសំឡេង'
+};
+// ្ដ and ្ត look the same, and pasted Khmer often carries zero-width spaces.
+const searchText = value => String(value ?? '').normalize('NFC').toLowerCase().replace(/[\u200b-\u200d\ufeff]/g, '').replace(/\u17d2\u178a/g, '\u17d2\u178f').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+const searchCategoryText = value => value ? searchText([value, marketplaceUiTextForLocale(value, 'en'), marketplaceUiTextForLocale(value, 'zh-CN'), SEARCH_CATEGORY_WORDS[value]].join(' ')) : '';
+// 0 = this very ID, 1 = name starts with it, 2 = in the name, 3 = every word is in the name, 4 = category (or tag) helps, -1 = no match.
+function productSearchRank(item, term) {
+  const query = searchText(term);
+  if (!query) return 4;
+  const id = String(term).toLowerCase().replace(/[^0-9a-z]/g, ''), code = displayProductCode(item).toLowerCase().replace(/[^0-9a-z]/g, '');
+  if (/^p[0-9a-f]{3,}$/.test(id) ? code.startsWith(id) : /^(?=.*\d)[0-9a-f]{4,}$/.test(id) && code.startsWith('p' + id.slice(0, 12))) return 0;
+  const title = searchText(item.title);
+  if (title.startsWith(query)) return 1;
+  if (title.includes(query)) return 2;
+  const words = query.split(' ');
+  if (words.every(word => title.includes(word))) return 3;
+  const all = [title, searchCategoryText(inferMarketplaceSubcategory(item)), searchText((item.tags || []).join(' '))].join(' ');
+  return words.every(word => all.includes(word)) ? 4 : -1;
+}
 // The one product card of the shop: home rows, shelf, category, search, similar items and account feed (owner 2026-12-22).
 // No border; the photo fills the width; name and category stay on one line each. Styles: «Product card» in houtly-signboard.css.
 function productCard(p, index = 0) {
@@ -5381,7 +5415,7 @@ function renderProducts() {
   if (booksPageOn()) { renderBooksGrid(); return; }
   const list = state.products.filter((item) => {
     if (isRetiredPosSystemListing(item)) return false;
-    
+    if (state.searchTerm && productSearchRank(item, state.searchTerm) < 0) return false;
     if (item.listing_type === 'product' && state.activeCondition !== 'all') {
       const condition = String(item.condition || '').toLowerCase();
       const isNew = condition.includes('new') || condition.includes('ថ្មី');
@@ -5437,6 +5471,10 @@ function renderProducts() {
       if (!hasPriceA) return 0;
       return state.marketplaceSort === 'low' ? priceA - priceB : priceB - priceA;
     }
+    if (state.searchTerm) {
+      const closer = productSearchRank(a, state.searchTerm) - productSearchRank(b, state.searchTerm);
+      if (closer) return closer;
+    }
     return new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime();
   });
   // Refresh renders cached listings first, then fresh ones. Only touch the DOM when
@@ -5444,7 +5482,7 @@ function renderProducts() {
   // Category pages show the results in pages of CATEGORY_PAGE_SIZE with a "show more" button.
   const inCategoryView = document.querySelector('.view.active')?.id === 'view-category';
   // New filters/sort/route start again at the first 20.
-  const filterSignature = [state.productsWantedKey, inCategoryView, Boolean(state.categoryUnsortedOnly), state.activeCondition, state.activePriceType, state.activeSubcategory, state.activeDetailType, JSON.stringify(state.activeSpecFilters || {}), state.activeLocation, state.activeLocationDistrict, state.specPriceMin, state.specPriceMax, state.marketplaceSort].join('|');
+  const filterSignature = [state.productsWantedKey, state.searchTerm, inCategoryView, Boolean(state.categoryUnsortedOnly), state.activeCondition, state.activePriceType, state.activeSubcategory, state.activeDetailType, JSON.stringify(state.activeSpecFilters || {}), state.activeLocation, state.activeLocationDistrict, state.specPriceMin, state.specPriceMax, state.marketplaceSort].join('|');
   if (filterSignature !== state.productFilterSignature) {
     state.productFilterSignature = filterSignature;
     if (!state.restoreCategoryVisibleCount) state.categoryVisibleCount = PRODUCT_PAGE_SIZE;
@@ -5580,7 +5618,7 @@ async function loadProducts(options = {}) {
 
   const params = new URLSearchParams({ limit: '50', type: 'product' });
   const pageSize = 50;
-  if (state.searchTerm) params.set('q', state.searchTerm);
+  // A search filters this same full list on the page (productSearchRank), so it needs no request of its own.
   params.set('category', state.activeCategory !== 'all' ? state.activeCategory : 'computer_accessories');
   if (state.activeListingType === 'real_estate') params.set('property_type', state.activeSubcategory || 'all');
 
@@ -14755,7 +14793,11 @@ function bindEvents() {
   });
   $('searchForm').addEventListener('submit', (e) => {
     e.preventDefault();
-    state.searchTerm = $('searchInput').value.trim();
+    const term = $('searchInput').value.trim(), view = document.querySelector('.view.active')?.id;
+    // A search covers the whole shop: leave the open sub-category and its filters; other pages go to the home list.
+    if (view === 'view-category' && term) { openCategoryPage('computer_accessories', 'all'); $('searchInput').value = term; }
+    else if (view !== 'view-home' && view !== 'view-category') void showView('home');
+    state.searchTerm = term;
     state.activeCategory = $('searchCategory').value;
     if (state.activeCategory !== 'all') state.activeListingType = 'product';
     updateMarketplaceCategoryHeading();
@@ -14764,10 +14806,11 @@ function bindEvents() {
     // The results sit under the home sections: bring them into view.
     document.querySelector('#view-home.active .hs-shelf')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   });
+  // Typing opens the live list under the box (houtly-signboard.js); an emptied box puts the full list back.
   $('searchInput').addEventListener('input', (e) => {
-    state.searchTerm = e.target.value.trim();
-    clearTimeout(window.searchWait);
-    window.searchWait = setTimeout(() => void loadProducts(), 350);
+    if (e.target.value.trim() || !state.searchTerm) return;
+    state.searchTerm = '';
+    void loadProducts();
   });
   $('searchCategory').addEventListener('change', (e) => {
     const category=e.target.value;

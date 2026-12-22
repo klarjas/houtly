@@ -340,6 +340,89 @@
     if (event.key !== 'Escape' || !matchMedia('(max-width: 767px)').matches) return;
     setSearchOpen(false); [...document.querySelectorAll('[data-search-toggle]')].find(toggle => toggle.offsetParent)?.focus();
   });
+  /* ---------- 9b. Live search: a list opens under the box while typing (owner 2026-12-23) ---------- */
+  (function liveSearch() {
+    const input = $id('searchInput'), form = $id('searchForm');
+    if (!input || !form) return;
+    const panel = document.createElement('div');
+    panel.className = 'hs-find'; panel.id = 'hsFind'; panel.hidden = true;
+    panel.setAttribute('role', 'listbox');
+    // Beside the form, not in it: the form clips its corners.
+    const box = form.closest('.header-search-group') || form.parentElement;
+    box.append(panel);
+    input.setAttribute('role', 'combobox'); input.setAttribute('aria-controls', 'hsFind'); input.setAttribute('aria-expanded', 'false'); input.setAttribute('aria-autocomplete', 'list'); input.autocomplete = 'off';
+    const LIMIT = 6;
+    let items = null, itemsAt = 0, loading = null, wait = 0, active = -1;
+    // The whole shop list, kept for a minute.
+    function shopItems() {
+      if (items && Date.now() - itemsAt < 60000) return Promise.resolve(items);
+      return loading ||= (async () => {
+        const rows = [];
+        for (let offset = 0; offset < 5000; offset += 50) {
+          const page = await api(`/api/marketplace/listings?limit=50&type=product&category=${CATEGORY}&offset=${offset}`);
+          rows.push(...(page.data || []));
+          if ((page.data || []).length < 50) break;
+        }
+        items = rows; itemsAt = Date.now();
+        return rows;
+      })().finally(() => { loading = null; });
+    }
+    function show(open) {
+      panel.hidden = !open; active = -1;
+      input.setAttribute('aria-expanded', String(open)); input.removeAttribute('aria-activedescendant');
+    }
+    const picture = p => {
+      const src = (p.product_images || []).filter(i => i.image_url).sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0))[0]?.image_url;
+      return src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async">` : productArt(p);
+    };
+    function row(p, rank) {
+      const price = p.display_price ?? p.price, old = Number(p.original_price) > Number(price) ? p.original_price : null;
+      const note = rank === 0 ? `<small data-user-content>${esc(displayProductCode(p))}</small>` : `<small>${esc(T(inferMarketplaceSubcategory(p) || 'Accessories'))}</small>`;
+      return `<button type="button" role="option" tabindex="-1" data-find-id="${esc(p.id)}"><span class="hs-find-pic">${picture(p)}</span><span class="hs-find-name"><b data-user-content>${esc(p.title)}</b>${note}</span><span class="hs-find-price">${old ? `<s>${money(old)}</s>` : ''}<b>${money(price)}</b></span></button>`;
+    }
+    async function run() {
+      const term = input.value.trim();
+      if (!term) { show(false); return; }
+      if (!items) { panel.innerHTML = '<div class="hs-find-wait skeleton" aria-hidden="true"></div>'.repeat(3); show(true); }
+      let list;
+      try { list = await shopItems(); } catch { show(false); return; }
+      if (term !== input.value.trim() || document.activeElement !== input) return;
+      const found = list.map(p => ({ p, rank: productSearchRank(p, term) })).filter(x => x.rank >= 0)
+        .sort((a, b) => a.rank - b.rank || new Date(b.p.created_at || 0) - new Date(a.p.created_at || 0));
+      panel.setAttribute('aria-label', T('លទ្ធផលស្វែងរក'));
+      panel.innerHTML = found.length
+        ? found.slice(0, LIMIT).map(x => row(x.p, x.rank)).join('') + `<button type="button" role="option" tabindex="-1" class="hs-find-all" data-find-all>${esc(T('មើលលទ្ធផលទាំងអស់'))} (${found.length})</button>`
+        : `<div class="hs-find-none"><b>${esc(T('រកមិនឃើញទំនិញទេ'))}</b><small>${esc(T('សាកឈ្មោះ លេខ ID ឬប្រភេទផ្សេង ឬសួរ Admin។'))}</small><button type="button" data-support-chat>${ic('chat', 18)}${esc(T('ឆាតជាមួយ Admin'))}</button></div>`;
+      panel.querySelectorAll('[role=option]').forEach((option, i) => { option.id = 'hsFind' + i; });
+      show(true);
+    }
+    input.addEventListener('focus', () => { void shopItems().catch(() => {}); if (input.value.trim() && panel.hidden) void run(); });
+    input.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(run, items ? 60 : 200); });
+    input.addEventListener('keydown', event => {
+      if (event.isComposing) return;
+      const options = [...panel.querySelectorAll('[role=option]')];
+      if (event.key === 'Escape' && !panel.hidden) { event.stopPropagation(); event.preventDefault(); show(false); return; }
+      if (panel.hidden || !options.length) return;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        active = event.key === 'ArrowDown' ? (active + 1) % options.length : (active <= 0 ? options.length : active) - 1;
+        options.forEach((option, i) => option.setAttribute('aria-selected', String(i === active)));
+        input.setAttribute('aria-activedescendant', options[active].id);
+        options[active].scrollIntoView({ block: 'nearest' });
+      } else if (event.key === 'Enter' && active >= 0) { event.preventDefault(); options[active].click(); }
+    });
+    // Keep the focus in the box, or the list would close before the tap lands.
+    panel.addEventListener('mousedown', event => event.preventDefault());
+    panel.addEventListener('click', event => {
+      const pick = event.target.closest('[data-find-id]');
+      if (pick) { show(false); input.blur(); void openProduct(pick.dataset.findId); }
+      else if (event.target.closest('[data-find-all]')) form.requestSubmit();
+      else if (event.target.closest('[data-support-chat]')) show(false);
+    });
+    form.addEventListener('submit', () => { clearTimeout(wait); show(false); input.blur(); });
+    document.addEventListener('pointerdown', event => { if (!box.contains(event.target)) show(false); });
+    window.addEventListener('houtly:locale-change', () => show(false));
+  })();
   // A search that is in use stays visible.
   if ($id('searchInput')?.value) setSearchOpen(true, false);
 
