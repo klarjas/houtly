@@ -17744,3 +17744,19 @@ html body #floatingPostBtn.hidden { display: none; }
 /* Post form: one stock box with a short hint under it (owner 2026-12-22) */
 #productFormModal .product-stock-hint{display:block;margin-top:6px;color:var(--theme-muted);font-size:11px;line-height:1.5}
 #productFormModal .product-form-grid > label[hidden]{display:none}
+/* ===== Post form: fewer lines (owner 2026-12-22 «border ច្រើនពេក») =====
+   Fields, tag box, chips and the photo picker are soft filled shapes with no outline; a field shows the accent outline only while in use.
+   Sections are split by space, not lines. The modal frame, header line and the save bar line stay. */
+html[data-theme] body #productFormModal .product-form-box .product-form-section,
+html[data-theme] body #productFormModal .product-form-box .product-form-optional{border-top:0;border-bottom:0}
+html[data-theme] body #productFormModal .product-form-box .product-form-section + .product-form-section,
+html[data-theme] body #productFormModal .product-form-box .product-form-section + .product-form-optional,
+html[data-theme] body #productFormModal .product-form-box .product-form-optional + .product-form-section{margin-top:8px}
+html[data-theme] body #productFormModal .product-form-box :is(.field,.modern-select-trigger.field,.product-tag-box){border-color:transparent;background:color-mix(in srgb,var(--theme-accent) 6%,var(--theme-surface));box-shadow:none}
+html[data-theme] body #productFormModal .product-form-box :is(.field,.modern-select-trigger.field):hover{border-color:transparent;background:color-mix(in srgb,var(--theme-accent) 9%,var(--theme-surface))}
+html[data-theme] body #productFormModal .product-form-box :is(.field:focus,.field:focus-visible,.modern-select-trigger.field[aria-expanded="true"],.product-tag-box:focus-within){border-color:var(--theme-accent);background:var(--theme-surface);box-shadow:none}
+html[data-theme] body #productFormModal .product-form-box .product-tag-box .product-tag-input{border:0;background:transparent}
+html[data-theme] body #productFormModal .product-form-box .tag-chip{border-color:transparent;background:color-mix(in srgb,var(--theme-accent) 8%,var(--theme-surface))}
+html[data-theme] body #productFormModal .product-form-box .tag-chip:hover{border-color:transparent;background:var(--theme-accent-soft)}
+html[data-theme] body #productFormModal .product-form-box :is(.product-album-picker,.product-album-empty){border:0;background:color-mix(in srgb,var(--theme-accent) 6%,var(--theme-surface))}
+html[data-theme] body #productFormModal .product-form-box .product-album-add{border:0;background:var(--theme-accent-soft);color:var(--theme-accent)}
