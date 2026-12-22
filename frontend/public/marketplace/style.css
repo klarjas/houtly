@@ -17741,3 +17741,51 @@ html body #floatingPostBtn.hidden { display: none; }
 #adminImageWatermarkPanel #imageWatermarkPreviewText:focus-visible{outline:2px dashed var(--theme-accent);outline-offset:4px}
 #adminImageWatermarkPanel .field[aria-invalid="true"]{border-color:var(--theme-danger)}
 #adminImageWatermarkPanel .admin-watermark-dialog{border:0;border-radius:0;background:transparent}
+/* Post form: one stock box with a short hint under it (owner 2026-12-22) */
+#productFormModal .product-stock-hint{display:block;margin-top:6px;color:var(--theme-muted);font-size:11px;line-height:1.5}
+#productFormModal .product-form-grid > label[hidden]{display:none}
+/* ===== Post form as a list (owner 2026-12-22 «គួរមើលទៅដូចបញ្ជី») =====
+   No filled groups (owner: «មិនគួរមានផ្ទៃ»); every field is a row: name on the left, value on the right,
+   rows split by a hairline. Long fields (descriptions, tags, video link) put the name above the value.
+   The modal frame, header line and the save bar line stay. */
+html[data-theme] body #productFormModal .product-form-box{--pf-row-line:color-mix(in srgb,var(--theme-text) 9%,transparent);--pf-group:transparent}
+html[data-theme] body #productFormModal .product-form-box .product-form-section,
+html[data-theme] body #productFormModal .product-form-box .product-form-optional{border-top:0;border-bottom:0}
+html[data-theme] body #productFormModal .product-form-box .product-form-section > h3{margin:0 0 4px;padding:0;color:var(--theme-muted);font-size:12.5px;font-weight:600}
+html[data-theme] body #productFormModal .product-form-box .product-form-section > .product-form-grid,
+html[data-theme] body #productFormModal .product-form-box .product-form-optional > .post-more-body{display:flex;flex-direction:column;gap:0;padding:0;border-radius:0;background:none}
+/* rows */
+html[data-theme] body #productFormModal .product-form-box .product-form-grid > label:not([hidden]),
+html[data-theme] body #productFormModal .product-form-box .listing-spec-fields .spec-field > label{display:grid;grid-template-columns:170px minmax(0,1fr);align-items:center;gap:12px;min-height:54px;margin:0;padding:5px 0;border-bottom:1px solid var(--pf-row-line)}
+html[data-theme] body #productFormModal .product-form-box .listing-spec-fields{display:block;margin:0;padding:0}
+html[data-theme] body #productFormModal .product-form-box .listing-spec-fields > h3{margin:0;padding:14px 0 6px;border-bottom:1px solid var(--pf-row-line);color:var(--theme-muted);font-size:12px;font-weight:600}
+html[data-theme] body #productFormModal .product-form-box .listing-spec-fields .spec-field{position:relative;margin:0}
+html[data-theme] body #productFormModal .product-form-box .product-form-grid > :last-child:is(label,div),
+html[data-theme] body #productFormModal .product-form-box .product-form-grid > label:has(+ label[hidden]:last-child){border-bottom:0}
+html[data-theme] body #productFormModal .product-form-box .product-form-grid .label{margin:0;color:var(--theme-text);font-size:13.5px;font-weight:500;line-height:1.4}
+/* values: no box, the row is the box */
+html[data-theme] body #productFormModal .product-form-box .product-form-grid :is(.field,.modern-select-trigger.field){min-height:42px;padding:0 10px;border:1px solid transparent;border-radius:10px;background:transparent;box-shadow:none}
+html[data-theme] body #productFormModal .product-form-box .product-form-grid :is(.field,.modern-select-trigger.field):hover{background:color-mix(in srgb,var(--theme-text) 4%,transparent)}
+html[data-theme] body #productFormModal .product-form-box .product-form-grid :is(.field:focus,.field:focus-visible,.modern-select-trigger.field[aria-expanded="true"]){border-color:transparent;background:var(--theme-surface);box-shadow:0 0 0 2px var(--theme-accent-soft)}
+/* long fields: name above, value full width */
+html[data-theme] body #productFormModal .product-form-box .product-form-grid > label.product-field-wide:has(textarea),
+html[data-theme] body #productFormModal .product-form-box .product-form-grid > label.product-field-wide:has(#productYoutubeVideoUrl){grid-template-columns:minmax(0,1fr);gap:6px;padding:14px 0}
+html[data-theme] body #productFormModal .product-form-box .product-form-grid textarea.field{padding:8px 10px;background:transparent}
+html[data-theme] body #productFormModal .product-form-box .product-form-grid .product-tag-field{padding:14px 0;border-bottom:0}
+html[data-theme] body #productFormModal .product-form-box .product-tag-box{border-color:transparent;background:transparent;box-shadow:none}
+html[data-theme] body #productFormModal .product-form-box .product-tag-box:focus-within{border-color:transparent;box-shadow:0 0 0 2px var(--theme-accent-soft)}
+html[data-theme] body #productFormModal .product-form-box .product-tag-box .product-tag-input{border:0;background:transparent}
+html[data-theme] body #productFormModal .product-form-box .tag-chip{border-color:transparent;background:var(--theme-accent-soft)}
+html[data-theme] body #productFormModal .product-form-box .tag-chip:hover{border-color:transparent;background:var(--theme-accent-soft)}
+html[data-theme] body #productFormModal .product-form-box .product-stock-hint{grid-column:2;margin-top:-4px;padding:0 10px}
+/* photos: one group too */
+html[data-theme] body #productFormModal .product-form-box :is(.product-album-picker,.product-album-empty){border:0;border-radius:0;background:none}
+html[data-theme] body #productFormModal .product-form-box .product-album-picker{padding-left:0;padding-right:0;border-bottom:1px solid var(--pf-row-line)}
+html[data-theme] body #productFormModal .product-form-box .product-album-add{border:0;background:var(--theme-accent-soft);color:var(--theme-accent)}
+html[data-theme] body #productFormModal .product-form-box .product-form-optional > summary{padding:12px 0}
+@media (max-width:640px){
+  html[data-theme] body #productFormModal .product-form-box .product-form-grid > label:not([hidden]),
+  html[data-theme] body #productFormModal .product-form-box .listing-spec-fields .spec-field > label{grid-template-columns:112px minmax(0,1fr);gap:8px}
+  html[data-theme] body #productFormModal .product-form-box .product-form-section > .product-form-grid,
+  html[data-theme] body #productFormModal .product-form-box .product-form-optional > .post-more-body{padding:0}
+}
