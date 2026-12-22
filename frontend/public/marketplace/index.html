@@ -159,6 +159,10 @@
     #appSplashScreen .splash-brand-mark{width:92px;height:92px;flex:0 0 92px;display:grid;place-items:center;overflow:hidden;border-radius:0;background:transparent;font-size:42px;color:var(--theme-accent,#2563EB);font-weight:800}
     #appSplashScreen .splash-brand-mark img{display:block;width:100%;height:100%;object-fit:contain}
     #appSplashScreen .splash-title{max-width:100%;font-size:clamp(22px,5vw,32px);font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+    #appSplashScreen .splash-sign{display:none;width:190px;height:auto}
+    #appSplashScreen.has-sign .splash-sign{display:block}
+    #appSplashScreen.has-sign .splash-title{display:none}
+    html[data-theme="dark"] #appSplashScreen .splash-sign{content:url("/marketplace/icons/houtly-sign-dark.svg")}
     #appSplashScreen .splash-subtitle{max-width:100%;font-size:14px;line-height:1.6;opacity:.82;overflow-wrap:anywhere}
     @media(prefers-reduced-motion:reduce){#appSplashScreen{transition:none;transform:none;will-change:auto}}
   </style>
@@ -265,9 +269,10 @@
       </section>
     </div>
   </div>
-  <div id="appSplashScreen" aria-hidden="true">
+  <div id="appSplashScreen" class="has-sign" aria-hidden="true">
     <div class="splash-content">
-      <div id="appSplashLogo" class="splash-brand-mark">P</div>
+      <div id="appSplashLogo" class="splash-brand-mark"><img src="/marketplace/icons/houtly-logo.webp" alt="" width="92" height="92" fetchpriority="high"></div>
+      <img class="splash-sign" src="/marketplace/icons/houtly-sign.svg" alt="" width="190" height="77" fetchpriority="high">
       <div id="appSplashTitle" class="splash-title">Houtly</div>
       <div id="appSplashSubtitle" class="splash-subtitle">ហាងលក់ Accessories</div>
     </div>
@@ -287,10 +292,15 @@
       if (b.splashScreenUrl) screen.style.backgroundImage = 'linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)),url("' + safeUrl(b.splashScreenUrl) + '")';
       if (title) title.textContent = b.splashTitle || b.title || 'Houtly';
       if (subtitle) subtitle.textContent = b.splashSubtitle || b.subtitle || '';
-      if (logo) {
-        if (b.logo) { var img = document.createElement('img'); img.src = b.logo; img.alt = ''; logo.replaceChildren(img); }
-        else if (b.title) logo.textContent = Array.from(b.title)[0] || 'P';
-      }
+      // Shop lettering under the logo; a different title, custom colour or background picture from the Admin uses plain text.
+      window.houtlySplashUsesSign = function (brand, name) {
+        var bg = String(brand.splashBackgroundColor || '').toLowerCase();
+        var fg = String(brand.splashTextColor || '').toLowerCase();
+        return String(name || '').trim().toLowerCase() === 'houtly' && !brand.splashScreenUrl && (!bg || bg === '#171a21') && (!fg || fg === '#ffffff');
+      };
+      screen.classList.toggle('has-sign', window.houtlySplashUsesSign(b, b.splashTitle || b.title || 'Houtly'));
+      // No saved logo (first visit, cleared cache): the HL logo in the markup stays.
+      if (logo && b.logo) { var img = document.createElement('img'); img.src = b.logo; img.alt = ''; logo.replaceChildren(img); }
       // Never keep people waiting: hide after 3.5 s even if the server config is still loading.
       window.setTimeout(function () { screen && screen.classList.add('is-hidden'); }, 3500);
     })();
@@ -1177,7 +1187,7 @@
                       <section class="rounded-2xl bg-slate-50 p-4" id="pwaSplashSettings">
                         <h3 class="mb-3 text-sm font-bold">Splash Screen (រូបពេញពេលបើក App)</h3>
                         <div id="splashAdminPreview" class="mb-4 flex min-h-[230px] flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl p-5 text-center" style="background:#171A21;color:#FFFFFF">
-                          <div id="splashAdminPreviewLogo" class="grid h-16 w-16 place-items-center rounded-2xl bg-slate-700 text-2xl font-bold">P</div>
+                          <div id="splashAdminPreviewLogo" class="grid h-16 w-16 place-items-center rounded-2xl bg-slate-700 text-2xl font-bold"><img src="/marketplace/icons/houtly-logo.webp" alt="" class="h-full w-full rounded-2xl object-contain"></div>
                           <b id="splashAdminPreviewTitle">Houtly</b>
                           <span id="splashAdminPreviewSubtitle" class="text-xs opacity-80">ហាងលក់ Accessories</span>
                         </div>

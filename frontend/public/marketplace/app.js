@@ -4210,6 +4210,9 @@ function applySiteBranding(data = {}) {
   renderBrandingPreviews();
 }
 
+// Shown wherever the shop logo is needed and the Admin has not uploaded one.
+const DEFAULT_BRAND_LOGO = '/marketplace/icons/houtly-logo.webp';
+
 async function renderAppSplashScreen() {
   const b = state.siteBranding || {};
   const screen = $('appSplashScreen');
@@ -4244,18 +4247,17 @@ async function renderAppSplashScreen() {
   screen.style.backgroundImage = splashUrl ? `linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)),url("${splashUrl.replace(/["\\]/g, '')}")` : 'none';
   screen.style.backgroundSize = 'cover';
   screen.style.backgroundPosition = 'center';
+  screen.classList.toggle('has-sign', window.houtlySplashUsesSign(b, b.splashTitle || b.siteTitle || 'Houtly'));
   if ($('appSplashTitle')) $('appSplashTitle').textContent = b.splashTitle || b.siteTitle || 'Houtly';
   if ($('appSplashSubtitle')) $('appSplashSubtitle').textContent = b.splashSubtitle || b.siteSubtitle || '';
   const logo = $('appSplashLogo');
   if (logo) {
-    logo.replaceChildren();
-    if (logoUrl) {
+    const source = new URL(logoUrl || DEFAULT_BRAND_LOGO, location.href).href;
+    if (logo.querySelector('img')?.src !== source) {
       const image = document.createElement('img');
-      image.src = logoUrl;
+      image.src = source;
       image.alt = '';
-      logo.appendChild(image);
-    } else {
-      logo.textContent = Array.from(b.siteTitle || 'P')[0] || 'P';
+      logo.replaceChildren(image);
     }
   }
 }
@@ -4294,10 +4296,15 @@ function renderBrandingPreviews() {
     splashPreview.style.backgroundSize = 'cover';
     splashPreview.style.backgroundPosition = 'center';
   }
-  if ($('splashAdminPreviewTitle')) $('splashAdminPreviewTitle').textContent = splashTitle;
+  if ($('splashAdminPreviewTitle')) {
+    const usesSign = window.houtlySplashUsesSign({ splashScreenUrl: splashImage, splashBackgroundColor: splashBgInput, splashTextColor: splashTextInput }, splashTitle);
+    const sign = document.documentElement.dataset.theme === 'dark' ? 'houtly-sign-dark' : 'houtly-sign';
+    if (usesSign) $('splashAdminPreviewTitle').innerHTML = `<img src="/marketplace/icons/${sign}.svg" alt="Houtly" width="150" height="61">`;
+    else $('splashAdminPreviewTitle').textContent = splashTitle;
+  }
   if ($('splashAdminPreviewSubtitle')) $('splashAdminPreviewSubtitle').textContent = splashSubtitle;
   const pickedLogo = pick('brandingLogoUpload') || b.siteLogoUrl || '';
-  if ($('splashAdminPreviewLogo')) $('splashAdminPreviewLogo').innerHTML = pickedLogo ? `<img src="${esc(pickedLogo)}" alt="" class="h-full w-full rounded-2xl object-contain">` : esc(Array.from($('brandTitleInput')?.value || b.siteTitle || 'P')[0]);
+  if ($('splashAdminPreviewLogo')) $('splashAdminPreviewLogo').innerHTML = `<img src="${esc(pickedLogo || DEFAULT_BRAND_LOGO)}" alt="" class="h-full w-full rounded-2xl object-contain">`;
   if (heroBox) {
     const picked = Array.from($('brandingHeroUpload')?.files || []).slice(0, 3).map(f => URL.createObjectURL(f));
     const saved = $('clearHeroImages')?.checked ? [] : (Array.isArray(b.heroImages) ? b.heroImages : []).map(i => i?.url).filter(Boolean);
