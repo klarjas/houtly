@@ -267,7 +267,7 @@
   </div>
   <div id="appSplashScreen" aria-hidden="true">
     <div class="splash-content">
-      <div id="appSplashLogo" class="splash-brand-mark">P</div>
+      <div id="appSplashLogo" class="splash-brand-mark"><img src="/marketplace/icons/houtly-badge.svg" alt="" width="92" height="92" fetchpriority="high"></div>
       <div id="appSplashTitle" class="splash-title">Houtly</div>
       <div id="appSplashSubtitle" class="splash-subtitle">ហាងលក់ Accessories</div>
     </div>
@@ -287,10 +287,8 @@
       if (b.splashScreenUrl) screen.style.backgroundImage = 'linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)),url("' + safeUrl(b.splashScreenUrl) + '")';
       if (title) title.textContent = b.splashTitle || b.title || 'Houtly';
       if (subtitle) subtitle.textContent = b.splashSubtitle || b.subtitle || '';
-      if (logo) {
-        if (b.logo) { var img = document.createElement('img'); img.src = b.logo; img.alt = ''; logo.replaceChildren(img); }
-        else if (b.title) logo.textContent = Array.from(b.title)[0] || 'P';
-      }
+      // No saved logo (first visit, cleared cache): the HL badge in the markup stays.
+      if (logo && b.logo) { var img = document.createElement('img'); img.src = b.logo; img.alt = ''; logo.replaceChildren(img); }
       // Never keep people waiting: hide after 3.5 s even if the server config is still loading.
       window.setTimeout(function () { screen && screen.classList.add('is-hidden'); }, 3500);
     })();
@@ -1177,7 +1175,7 @@
                       <section class="rounded-2xl bg-slate-50 p-4" id="pwaSplashSettings">
                         <h3 class="mb-3 text-sm font-bold">Splash Screen (រូបពេញពេលបើក App)</h3>
                         <div id="splashAdminPreview" class="mb-4 flex min-h-[230px] flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl p-5 text-center" style="background:#171A21;color:#FFFFFF">
-                          <div id="splashAdminPreviewLogo" class="grid h-16 w-16 place-items-center rounded-2xl bg-slate-700 text-2xl font-bold">P</div>
+                          <div id="splashAdminPreviewLogo" class="grid h-16 w-16 place-items-center rounded-2xl bg-slate-700 text-2xl font-bold"><img src="/marketplace/icons/houtly-badge.svg" alt="" class="h-full w-full rounded-2xl object-contain"></div>
                           <b id="splashAdminPreviewTitle">Houtly</b>
                           <span id="splashAdminPreviewSubtitle" class="text-xs opacity-80">ហាងលក់ Accessories</span>
                         </div>

@@ -4210,6 +4210,9 @@ function applySiteBranding(data = {}) {
   renderBrandingPreviews();
 }
 
+// Shown wherever the shop logo is needed and the Admin has not uploaded one.
+const DEFAULT_BRAND_LOGO = '/marketplace/icons/houtly-badge.svg';
+
 async function renderAppSplashScreen() {
   const b = state.siteBranding || {};
   const screen = $('appSplashScreen');
@@ -4248,14 +4251,12 @@ async function renderAppSplashScreen() {
   if ($('appSplashSubtitle')) $('appSplashSubtitle').textContent = b.splashSubtitle || b.siteSubtitle || '';
   const logo = $('appSplashLogo');
   if (logo) {
-    logo.replaceChildren();
-    if (logoUrl) {
+    const source = new URL(logoUrl || DEFAULT_BRAND_LOGO, location.href).href;
+    if (logo.querySelector('img')?.src !== source) {
       const image = document.createElement('img');
-      image.src = logoUrl;
+      image.src = source;
       image.alt = '';
-      logo.appendChild(image);
-    } else {
-      logo.textContent = Array.from(b.siteTitle || 'P')[0] || 'P';
+      logo.replaceChildren(image);
     }
   }
 }
@@ -4297,7 +4298,7 @@ function renderBrandingPreviews() {
   if ($('splashAdminPreviewTitle')) $('splashAdminPreviewTitle').textContent = splashTitle;
   if ($('splashAdminPreviewSubtitle')) $('splashAdminPreviewSubtitle').textContent = splashSubtitle;
   const pickedLogo = pick('brandingLogoUpload') || b.siteLogoUrl || '';
-  if ($('splashAdminPreviewLogo')) $('splashAdminPreviewLogo').innerHTML = pickedLogo ? `<img src="${esc(pickedLogo)}" alt="" class="h-full w-full rounded-2xl object-contain">` : esc(Array.from($('brandTitleInput')?.value || b.siteTitle || 'P')[0]);
+  if ($('splashAdminPreviewLogo')) $('splashAdminPreviewLogo').innerHTML = `<img src="${esc(pickedLogo || DEFAULT_BRAND_LOGO)}" alt="" class="h-full w-full rounded-2xl object-contain">`;
   if (heroBox) {
     const picked = Array.from($('brandingHeroUpload')?.files || []).slice(0, 3).map(f => URL.createObjectURL(f));
     const saved = $('clearHeroImages')?.checked ? [] : (Array.isArray(b.heroImages) ? b.heroImages : []).map(i => i?.url).filter(Boolean);
