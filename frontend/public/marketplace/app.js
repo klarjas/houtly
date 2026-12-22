@@ -3307,25 +3307,23 @@ window.addEventListener('houtly:locale-change', () => {
 });
 installMarketplaceDynamicTranslations();
 
+// One message at a time: a new one takes the place of the last instead of stacking (owner 2026-12-22).
+// Phones: a small pill just above the bottom bar, so it never covers the photo. Errors stay longer and can be closed.
+let toastTimer = 0;
 function toast(message, type = 'success') {
-  message = marketplaceUiText(message);
   const area = $('toastArea');
   if (!area) return;
-  const el = document.createElement('div');
   const kind = type === 'error' ? 'error' : type === 'warning' ? 'warning' : 'success';
   const icon = kind === 'error' ? 'x' : kind === 'warning' ? 'alert' : 'check';
-  el.className = 'toast toast--' + kind;
-  el.innerHTML = `<span class="toast-icon" aria-hidden="true">${ic(icon, 14)}</span><span class="toast-text">${esc(message)}</span><button type="button" class="toast-close" aria-label="${esc(marketplaceUiText('បិទ'))}">${ic('x', 14)}</button>`;
-  // Feedback v2: newest on top, at most 3; a thin bar counts down the time left and pauses while the pointer is on the toast.
-  const ms = kind === 'error' ? 4800 : 3200;
-  el.style.setProperty('--toast-ms', ms + 'ms');
-  el.insertAdjacentHTML('beforeend', '<span class="toast-timer" aria-hidden="true"></span>');
-  const leave = () => { if (el.classList.contains('is-leaving')) return; el.classList.add('is-leaving'); setTimeout(() => el.remove(), 240); };
-  el.querySelector('button').onclick = leave;
-  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) setTimeout(leave, ms);
-  else el.querySelector('.toast-timer').addEventListener('animationend', leave);
-  area.prepend(el);
-  [...area.querySelectorAll('.toast:not(.is-leaving)')].slice(3).forEach(old => { old.classList.add('is-leaving'); setTimeout(() => old.remove(), 240); });
+  const shown = area.querySelector('.toast:not(.is-leaving)');
+  const el = shown || document.createElement('div');
+  el.className = 'toast toast--' + kind + (shown ? ' is-again' : '');
+  el.innerHTML = `<span class="toast-icon" aria-hidden="true">${ic(icon, 14)}</span><span class="toast-text">${esc(marketplaceUiText(message))}</span>${kind === 'error' ? `<button type="button" class="toast-close" aria-label="${esc(marketplaceUiText('បិទ'))}">${ic('x', 14)}</button>` : ''}`;
+  const leave = () => { clearTimeout(toastTimer); el.classList.add('is-leaving'); setTimeout(() => { if (el.classList.contains('is-leaving')) el.remove(); }, 240); };
+  el.querySelector('.toast-close')?.addEventListener('click', leave);
+  if (!shown) area.replaceChildren(el);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(leave, kind === 'error' ? 4800 : 2000);
 }
 
 // Home photos: hidden (frame shimmers) until loaded, then fade in. Images already in the cache are shown at once.
@@ -7545,7 +7543,7 @@ function renderProductDetail(options = {}) {
     sellerHtml: '', // Houtly is one shop: no shop block on the product page.
     barHtml: contactOnly
       ? `${k24Phone ? `<a class="k24-tab" href="tel:${esc(k24Phone.replace(/[^\d+]/g, ''))}">${ic('phone', 24)}<small>ហៅ</small></a>` : ''}<button type="button" class="k24-tab" data-product-action="chat">${ic('chat', 24)}<small>ឆាត</small></button>`
-      : `<button type="button" class="k24-tab" data-product-action="cart">${ic('cart', 24)}<small>ដាក់កន្ត្រក</small></button><button type="button" class="k24-tab" data-product-action="chat">${ic('chat', 24)}<small>ឆាត</small></button><button type="button" class="k24-bar-buy" data-product-action="buy">ទិញឥឡូវនេះ</button>`
+      : `<button type="button" class="k24-tab" data-product-action="cart">${ic('cart', 24)}<small>ដាក់កន្ត្រក</small>${cartCountBadge()}</button><button type="button" class="k24-tab" data-product-action="chat">${ic('chat', 24)}<small>ឆាត</small></button><button type="button" class="k24-bar-buy" data-product-action="buy">ទិញឥឡូវនេះ</button>`
   });
   renderProductDetailMarkup($('productDetail'), `
   <div class="product-detail-page${contactOnly ? ' is-contact-only' : ''}">
@@ -13388,6 +13386,10 @@ function updateCartCount() {
   state.uxCartCount = count;
   document.querySelectorAll('[data-cart-count]').forEach(badge => { badge.hidden = count < 1; badge.textContent = count > 99 ? '99+' : String(count); if (grew) { badge.classList.remove('ux-pop'); void badge.offsetWidth; badge.classList.add('ux-pop'); const host = badge.parentElement; host?.classList.remove('ux-bump'); void host?.offsetWidth; host?.classList.add('ux-bump'); } });
   document.querySelectorAll('[data-home-side="cart"]').forEach(button => button.setAttribute('aria-label', marketplaceUiText('កន្ត្រកទំនិញ') + (count ? ' (' + count + ')' : '')));
+}
+function cartCountBadge() {
+  const count = (state.cart || loadCart()).reduce((sum, row) => sum + (Number(row.quantity) || 0), 0);
+  return `<b class="saved-count-badge" data-cart-count${count ? '' : ' hidden'}>${count > 99 ? '99+' : count}</b>`;
 }
 function addToCart(p, { variant = null, price = null, quantity = 1 } = {}) {
   if (!p?.id) return;
