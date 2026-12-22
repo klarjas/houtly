@@ -3496,8 +3496,20 @@ document.addEventListener('pointerdown', event => { const el = event.target.clos
 document.addEventListener('click', event => { const el = event.target.closest?.('button, a[href], [role="button"]'); if (el) { uxAction.el = el; uxAction.at = performance.now(); } }, true);
 document.addEventListener('submit', event => { const el = event.submitter || event.target.querySelector?.('[type="submit"]'); if (el) { uxAction.el = el; uxAction.at = performance.now(); } }, true);
 const uxReduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+// Inline, so it wins over any button's own colour rule; uxShowLabel() puts it back.
+function uxHideLabel(el) {
+  if (el.dataset.uxColor !== undefined) return;
+  el.style.setProperty('--ux-ink', getComputedStyle(el).color);
+  el.dataset.uxColor = el.style.color; el.style.color = 'transparent';
+}
+function uxShowLabel(el) {
+  if (el.dataset.uxColor === undefined) return;
+  el.style.color = el.dataset.uxColor; delete el.dataset.uxColor; el.style.removeProperty('--ux-ink');
+}
 function uxBusy(el) {
   if (!el?.isConnected || el.classList.contains('ux-busy')) return null;
+  // The spinner and the ✓ take the colour of the button's own label (--ux-ink).
+  uxHideLabel(el);
   if (getComputedStyle(el).position === 'static') { el.style.position = 'relative'; el.dataset.uxPos = '1'; }
   el.classList.add('ux-busy'); el.setAttribute('aria-busy', 'true');
   return el;
@@ -3506,15 +3518,17 @@ function uxDone(el, ok = true) {
   if (!el) return;
   el.classList.remove('ux-busy'); el.removeAttribute('aria-busy');
   if (!el.isConnected) return;
+  if (ok && el.tagName === 'BUTTON') uxHideLabel(el); else uxShowLabel(el);
   el.classList.remove('ux-ok', 'ux-fail'); void el.offsetWidth;
   el.classList.add(ok ? 'ux-ok' : 'ux-fail');
-  // Feedback v2: the table row / list row the button sits in glows softly green.
+  // The table row / list row the button sits in gets a light tint.
   if (ok) { const row = el.closest('tr, [data-ux-row], .inv-row'); if (row && row !== el) uxFlash(row); }
-  // Style A: the button's own text makes way for the drawn ✓ (inline colour, restored afterwards).
-  const hideLabel = ok && el.tagName === 'BUTTON';
-  const prevColor = el.style.color;
-  if (hideLabel) el.style.color = 'transparent';
-  setTimeout(() => { el.classList.remove('ux-ok', 'ux-fail'); if (hideLabel) el.style.color = prevColor; if (el.dataset.uxPos) { el.style.position = ''; delete el.dataset.uxPos; } }, ok ? 900 : 600);
+  setTimeout(() => { el.classList.remove('ux-ok', 'ux-fail'); if (!el.classList.contains('ux-busy')) uxShowLabel(el); if (el.dataset.uxPos) { el.style.position = ''; delete el.dataset.uxPos; } }, ok ? 750 : 500);
+}
+// A heart answers by itself: it fills at once with a small beat. No spinner, no ✓, no message (owner 2026-12-22).
+const UX_HEART = '[data-action="save"], [data-action="save-listing"], [data-detail-action="save"], [data-product-action="save"], .saved-item-remove';
+function uxBeat(nodes) {
+  nodes.forEach(node => { node.classList.remove('ux-beat'); void node.offsetWidth; node.classList.add('ux-beat'); setTimeout(() => node.classList.remove('ux-beat'), 400); });
 }
 // Soft highlight on a row/card that just changed.
 function uxFlash(target) {
@@ -3538,7 +3552,7 @@ function uxIn(el) { if (!el || uxReduced()) return; el.classList.remove('ux-in')
 const UX_NAV = 'a[href], .site-brand-lockup, [data-view], [data-home-product], [data-home-property], [data-action="view-listing"], [data-action="open-product"], [data-sd-go], [data-stk-go], [data-inv-open], .product-card, .cd, .home-hl-item, .home-store-row';
 async function api(path, options = {}) {
   const method = String(options.method || 'GET').toUpperCase();
-  const fresh = method !== 'GET' && !options.silent && uxAction.el && performance.now() - uxAction.at < 1200 && !uxAction.el.closest?.(UX_NAV);
+  const fresh = method !== 'GET' && !options.silent && uxAction.el && performance.now() - uxAction.at < 1200 && !uxAction.el.closest?.(UX_NAV) && !uxAction.el.closest?.(UX_HEART);
   const busy = fresh ? uxBusy(uxAction.el) : null;
   if (fresh) uxAction.el = null;
   try { const result = await apiRequest(path, options); uxDone(busy, true); return result; }
@@ -8509,11 +8523,11 @@ async function saveAction(productId, button) {
   if (isSaved) state.savedIds.add(id);
   else state.savedIds = new Set([...state.savedIds].filter(value => String(value) !== id));
   syncProductSaveButtons(id, isSaved);
+  if (isSaved) uxBeat(matchingButtons);
   matchingButtons.forEach(node => { node.disabled = true; });
 
   try {
     await api('/api/saved/' + encodeURIComponent(id), { method: isSaved ? 'POST' : 'DELETE' });
-    toast(isSaved ? 'បានរក្សាទុក' : 'បានដកចេញពីបញ្ជីរក្សាទុក');
     void refreshSavedSection();
     return isSaved;
   } catch (error) {
@@ -8572,10 +8586,10 @@ async function toggleSave(type, id, button) {
   state.savingListingKeys.add(key);
   if (isSaved) state.savedListingKeys.add(key); else state.savedListingKeys.delete(key);
   syncListingSaveButtons(type, id, isSaved);
+  if (isSaved && button) uxBeat([button]);
   try {
     if (isSaved) await api('/api/listing-saves', { method: 'POST', body: JSON.stringify({ listing_type: type, id }) });
     else await api('/api/listing-saves/' + encodeURIComponent(type) + '/' + encodeURIComponent(id), { method: 'DELETE' });
-    toast(isSaved ? 'បានរក្សាទុក' : 'បានដកចេញពីបញ្ជីរក្សាទុក');
     void refreshSavedSection();
     return isSaved;
   } catch (error) {
