@@ -17741,3 +17741,6 @@ html body #floatingPostBtn.hidden { display: none; }
 #adminImageWatermarkPanel #imageWatermarkPreviewText:focus-visible{outline:2px dashed var(--theme-accent);outline-offset:4px}
 #adminImageWatermarkPanel .field[aria-invalid="true"]{border-color:var(--theme-danger)}
 #adminImageWatermarkPanel .admin-watermark-dialog{border:0;border-radius:0;background:transparent}
+/* Post form: one stock box with a short hint under it (owner 2026-12-22) */
+#productFormModal .product-stock-hint{display:block;margin-top:6px;color:var(--theme-muted);font-size:11px;line-height:1.5}
+#productFormModal .product-form-grid > label[hidden]{display:none}

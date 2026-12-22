@@ -1387,6 +1387,9 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "មិនកំណត់ចំនួន": { km: "មិនកំណត់ចំនួន", en: "Unlimited quantity", 'zh-CN': "不限数量" },
   // Stock, store catalogue, buyer reviews
   "ស្តុក": { 'zh-CN': "库存", en: "Stock" },
+  "វីដេអូ YouTube": { en: "YouTube video", 'zh-CN': "YouTube 视频" },
+  "មិនកំណត់ (មានស្តុក)": { en: "Not set (in stock)", 'zh-CN': "不限（有货）" },
+  "ទុកទទេ = មានស្តុក · 0 = អស់ស្តុក": { en: "Leave empty = in stock · 0 = out of stock", 'zh-CN': "留空 = 有货 · 0 = 缺货" },
   "ចំនួនស្តុក": { 'zh-CN': "库存数量", en: "Stock quantity" },
   "ចំនួនស្តុក (មិនបាច់បំពេញក៏បាន)": { 'zh-CN': "库存数量（可选）", en: "Stock quantity (optional)" },
   "មិនកំណត់": { 'zh-CN': "不限", en: "Unlimited" },
@@ -11066,6 +11069,7 @@ async function renderProductForm(product = null, kind = 'product') {
   $('productForm').reset();
   $('productLocation').value = product ? normalizeKhLocation(product.location) : 'ភ្នំពេញ';
   ['Province','District','Commune','Village'].forEach(level => { const field = $('product' + level + 'Code'); if (field) field.value = ''; });
+  if (!product && $('productProvinceCode')) $('productProvinceCode').value = '12'; // Phnom Penh (the shop)
   $('productSubcategory').innerHTML = '<option value="">ជ្រើសរើសផ្នែករង</option>';
   $('productDetailType').innerHTML = '<option value="">ជ្រើសរើសប្រភេទលម្អិត</option>';
   $('productSpecificationFields').innerHTML = '';
@@ -11082,7 +11086,10 @@ async function renderProductForm(product = null, kind = 'product') {
     $('productLocation').value = normalizeKhLocation(product.location);
     $('productCondition').value = product.condition || 'ប្រើរួចស្អាត';
     if ($('productStock')) $('productStock').value = isInStock(product.stock) ? '1' : '0';
-    if ($('productStockQuantity')) $('productStockQuantity').value = stockQuantityOf(product) ?? '';
+    // one stock box: empty = in stock, 0 = sold out (an out-of-stock product without a count shows 0)
+    if ($('productStockQuantity')) $('productStockQuantity').value = stockQuantityOf(product) ?? (isInStock(product.stock) ? '' : '0');
+    // no location picker on Houtly: keep the saved place codes so saving does not clear them
+    ['province','district','commune','village'].forEach(level => { const field = $('product' + level[0].toUpperCase() + level.slice(1) + 'Code'); if (field) field.value = product.listing_details?.[level + '_code'] || ''; });
     state.productFormTags = productTagsOf(product).slice(0, PRODUCT_TAG_LIMIT);
     $('productYoutubeVideoUrl').value = product.youtube_video_url || '';
     const mapField = $('productForm').elements.google_map_url;
@@ -15278,11 +15285,11 @@ function bindEvents() {
     }
   });
 
-  // Typing a count keeps the stock status in step: 0 left = out of stock, more = in stock.
+  // One stock box (the status select is hidden): empty = in stock, 0 = out of stock, more = in stock.
   $('productStockQuantity')?.addEventListener('input', (e) => {
     const v = e.target.value.trim();
-    if (v === '' || !$('productStock')) return;
-    $('productStock').value = Number(v) > 0 ? '1' : '0';
+    if (!$('productStock')) return;
+    $('productStock').value = v === '' || Number(v) > 0 ? '1' : '0';
   });
   const resetProductFormAfterSave = () => {
     const form = $('productForm');
