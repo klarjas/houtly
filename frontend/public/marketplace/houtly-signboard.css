@@ -923,3 +923,15 @@ html[data-theme] body .back-to-top { border: 0; background: color-mix(in srgb, v
 @media (max-width: 767px) { html[data-theme] body:not(#hs) #view-product .product-detail-page .product-related-section { padding-inline: 11px; background: none; } }
 .hc-shop-banner b { text-wrap: balance; }
 .k24-desc dt::after { content: ":"; }
+
+/* ===== One quiet message at a time (owner decision 2026-12-22) ===== */
+html body #toastArea .toast { width: auto; min-height: 44px; gap: 9px; padding: 8px 18px 8px 10px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--theme-surface) 94%, transparent); color: var(--theme-heading); box-shadow: 0 4px 18px rgba(15, 23, 42, .14); font-size: 14px; }
+html body #toastArea .toast--error { padding-right: 8px; border-radius: 16px; }
+html body #toastArea .toast-icon { flex-basis: 24px; width: 24px; height: 24px; }
+html body #toastArea .toast-close { width: 36px; height: 36px; flex-basis: 36px; color: inherit; }
+html body #toastArea .toast.is-again { animation: none; }
+@media (max-width: 767px) {
+  html body #toastArea.toast-area { top: auto; bottom: calc(76px + env(safe-area-inset-bottom)); }
+}
+.k24-bar .k24-tab { position: relative; }
+.k24-bar .saved-count-badge:not([hidden]) { position: absolute; top: 0; left: calc(50% + 5px); }
