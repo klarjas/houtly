@@ -942,8 +942,8 @@ html body #toastArea .toast.is-again { animation: none; }
 .k24-bar .k24-tab { position: relative; }
 .k24-bar .saved-count-badge:not([hidden]) { position: absolute; top: 0; left: calc(50% + 5px); }
 
-/* ===== Phone: account in the header, search in the bottom bar, language and light / dark on the account page (owner decision 2026-12-22) ===== */
-.hs-prefs { display: none; }
+/* ===== Phone: two shop numbers and account in the header, search in the bottom bar, language and light / dark on the account page (owner decision 2026-12-22) ===== */
+.hs-prefs, .hs-tel-top { display: none; }
 .hd-theme { display: contents; }  /* wrapper: old rules force the button itself visible */
 @media (max-width: 767px) {
   html[data-theme] body:not(#hs) > header.hd :is(.site-language-control, .hd-theme) { display: none; }
@@ -953,7 +953,10 @@ html body #toastArea .toast.is-again { animation: none; }
   html[data-theme] body:not(#hs) > header.hd .hs-search-toggle { width: 44px; min-height: 48px; }
   html[data-theme] body:not(#hs) > header.hd .hs-search-toggle svg { width: 25px; height: 25px; }
   html[data-theme] body:not(#hs) > header.hd .hs-search-toggle-label { font-size: 11.5px; }
-  .hs-search-toggle .saved-count-badge { top: -4px; left: calc(50% + 5px); }
+  .hs-tel-top { display: grid; margin-right: 6px; }
+  .hs-tel-top a { display: grid; align-items: center; min-height: 25px; color: var(--theme-heading); font-size: 14.5px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hs-tel-top a:focus-visible { outline: 2px solid var(--hs-accent); outline-offset: 1px; border-radius: 6px; }
+  html[data-theme] body:not(#hs) > header.hd .hs-call-top { display: none; }
   .hs-search-toggle .hs-acc-dot { top: 2px; left: calc(50% + 6px); }
   .hs-prefs { display: grid; order: 2; gap: 4px; }
   .modal .hs-prefs { margin-top: 18px; }
@@ -965,6 +968,10 @@ html body #toastArea .toast.is-again { animation: none; }
   .hs-pref button[aria-pressed="true"] { background: var(--hs-tint-2); color: var(--hs-accent); }
   .hs-pref button:focus-visible { outline: 2px solid var(--hs-accent); outline-offset: 2px; }
 }
-/* Small phones: keep the icons clear of the sign lettering. */
+/* Small phones: keep the numbers clear of the sign lettering; under 356px there is no room, so one call icon shows instead. */
 @media (max-width: 419px) { html[data-theme] body:not(#hs) > header.hd .hd-actions { gap: 0; margin-right: -10px; } }
-@media (max-width: 345px) { html[data-theme] body:not(#hs) > header.hd .hs-saved-top { display: none; } }
+@media (max-width: 379px) { .hs-tel-top { margin-right: 0; } .hs-tel-top a { font-size: 13px; } }
+@media (max-width: 355px) {
+  html[data-theme] body:not(#hs) > header.hd .hs-tel-top { display: none; }
+  html[data-theme] body:not(#hs) > header.hd .hs-call-top { display: flex; }
+}
