@@ -196,7 +196,7 @@
   const shortName = item => item.custom ? catName(item) : esc(T(item.label).replace(/\s*[(（][^)）]*[)）]\s*$/, ''));
   const tile = item => `<button type="button" ${goTo(item.value)} title="${esc(item.custom || T(item.label))}">${tileArt(item.slug)}<span>${shortName(item)}</span></button>`;
   const categoryTiles = () => `<span class="hc-cat-all" aria-current="page"><span aria-hidden="true">${ic('grid', 26)}</span><span>${esc(T('ទាំងអស់'))}</span></span>` + homeCats().map(tile).join('');
-  const categories = () => homeCats().map(item => ({ value: item.value, art: tileArt(item.slug), name: catName(item) }));
+  const categories = () => homeCats().map(item => ({ value: item.value, art: tileArt(item.slug), name: shortName(item) }));
   function renderTiles() {
     const root = $id('hsTiles');
     if (!root) return;

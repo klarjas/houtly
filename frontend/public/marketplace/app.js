@@ -2911,6 +2911,7 @@ const MARKETPLACE_MESSAGE_PATTERNS = [
   [/^Renew (\d+) ផលិតផល$/, (m, l) => l === 'en' ? `Renew ${m[1]} products` : `续期 ${m[1]} 件商品`],
   [/^(\d+) ម៉ោងមុន$/, (m, l) => l === 'en' ? `${m[1]} h ago` : `${m[1]} 小时前`],
   [/^(\d+) (នាទី|ម៉ោង|ថ្ងៃ)$/, (m, l) => l === 'en' ? m[1] + ({ 'នាទី': 'm', 'ម៉ោង': 'h', 'ថ្ងៃ': 'd' })[m[2]] : m[1] + ({ 'នាទី': '分钟', 'ម៉ោង': '小时', 'ថ្ងៃ': '天' })[m[2]]],
+  [/^(\d+) មុខ$/, (m, l) => l === 'en' ? `${m[1]} ${m[1] === '1' ? 'item' : 'items'}` : `${m[1]} 件`],
   [/^មើល (\d+) មុខ$/, (m, l) => l === 'en' ? `Show ${m[1]} ${m[1] === '1' ? 'item' : 'items'}` : `查看 ${m[1]} 件`],
   [/^(\d+) ថ្ងៃមុន$/, (m, l) => l === 'en' ? `${m[1]} ${m[1] === '1' ? 'day' : 'days'} ago` : `${m[1]} 天前`],
   [/^(\d+) សប្តាហ៍មុន$/, (m, l) => l === 'en' ? `${m[1]} ${m[1] === '1' ? 'week' : 'weeks'} ago` : `${m[1]} 周前`],
@@ -5838,12 +5839,12 @@ function renderCategoryDrawer() {
   const complete = items.length > 0 && !state.searchTerm && !state.listingsHasMore;
   const counts = new Map();
   items.forEach(item => { const sub = inferMarketplaceSubcategory(item); counts.set(sub, (counts.get(sub) || 0) + 1); });
-  const row = (sub, art, name, count) => {
+  const cell = (sub, art, name, count) => {
     const on = onCategory && (state.activeSubcategory || 'all') === sub;
-    return `<button type="button" class="hc-drawer-row" data-cat-drawer-go="computer_accessories" data-cat-drawer-sub="${esc(sub)}"${on ? ' aria-current="page"' : ''}><span class="hc-drawer-art" aria-hidden="true">${art}</span><span class="hc-drawer-name">${name}</span>${complete ? `<small>${count}</small>` : ''}</button>`;
+    return `<button type="button" class="hc-drawer-cell" data-cat-drawer-go="computer_accessories" data-cat-drawer-sub="${esc(sub)}"${on ? ' aria-current="page"' : ''}><span class="hc-drawer-art" aria-hidden="true">${art}</span><span class="hc-drawer-name">${name}</span>${complete && count ? `<small>${count} មុខ</small>` : ''}</button>`;
   };
-  root.innerHTML = row('all', ic('grid', 24), 'ទំនិញទាំងអស់', items.length)
-    + (window.HoutlySignboard?.categories?.() || []).map(item => row(item.value, item.art, item.name, counts.get(item.value) || 0)).join('');
+  root.innerHTML = cell('all', ic('grid', 24), 'ទំនិញទាំងអស់', items.length)
+    + (window.HoutlySignboard?.categories?.() || []).map(item => cell(item.value, item.art, item.name, counts.get(item.value) || 0)).join('');
 }
 // Phone «តម្រង»: the filter sidebar slides in as a side drawer (same look as the cart panel).
 let categoryFilterDrawerRelease = null;
