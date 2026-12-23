@@ -368,13 +368,10 @@
       </div>
 
       <div class="hd-actions ml-auto flex shrink-0 items-center gap-2">
-        <button hidden disabled class="hidden items-center gap-2 brand-gradient px-4 py-2 text-[12px] font-bold text-white sm:flex" id="postAdBtn">
-          <span id="postIcon"></span><span data-i18n="ប្រកាស">ប្រកាស</span>
-        </button>
         <button hidden disabled aria-label="ប្រកាស" data-i18n-attr="aria-label:ប្រកាស" class="grid h-10 w-10 place-items-center brand-gradient text-white sm:hidden" id="mobilePostBtn"></button>
         <div class="header-shortcuts">
+          <button type="button" hidden disabled class="hidden" id="postAdBtn"><span id="postIcon" data-icon="plus" data-icon-size="16"></span><span data-i18n="ប្រកាស">ប្រកាស</span></button>
           <button type="button" data-home-side="saved" aria-label="ទំនិញដែលបានរក្សាទុក" data-i18n-attr="aria-label"><span data-icon="heart" data-icon-size="16"></span><span data-i18n="រក្សាទុក">រក្សាទុក</span><b class="saved-count-badge" data-saved-count hidden></b></button>
-          <button type="button" data-home-side="viewed" class="hidden" aria-label="បានមើលថ្មីៗ" data-i18n-attr="aria-label:បានមើលថ្មីៗ"><span data-icon="clock" data-icon-size="16"></span><span data-i18n="បានមើល">បានមើល</span></button>
           <button type="button" data-support-chat aria-label="ឆាតជាមួយអ្នកលក់" title="ឆាតជាមួយអ្នកលក់"><span data-icon="chat" data-icon-size="16"></span><span>ឆាត</span></button>
           <button type="button" data-home-side="cart" aria-label="កន្ត្រកទំនិញ"><span data-icon="cart" data-icon-size="16"></span><span data-i18n="កន្ត្រក">កន្ត្រក</span><b class="saved-count-badge cart-count-badge" data-cart-count hidden></b></button>
         </div>
@@ -468,12 +465,12 @@
               <div class="home-hero-dots"><button type="button" data-hero-go="0" class="is-active" aria-label="Banner 1" data-i18n-attr="aria-label:Banner 1"></button><button type="button" data-hero-go="1" aria-label="Banner 2" data-i18n-attr="aria-label:Banner 2"></button><button type="button" data-hero-go="2" aria-label="Banner 3" data-i18n-attr="aria-label:Banner 3"></button></div>
             </div>
             <section class="hs-new" id="hsNewProducts" aria-labelledby="hsNewProductTitle">
-              <header class="hs-new-head"><h2 id="hsNewProductTitle">ផលិតផលទើបមកដល់</h2><button type="button" class="hs-link hs-admin-only" data-hs-post="product"><span data-icon="plus" data-icon-size="16" aria-hidden="true"></span><span>ផុសផលិតផល</span></button>
+              <header class="hs-new-head"><h2 id="hsNewProductTitle">ផលិតផលទើបមកដល់</h2>
                 <button type="button" class="hs-link hs-see-all" id="hsNewProductAll" data-home-category data-category="computer_accessories" data-home-subcategory="all"><span>មើលទាំងអស់</span><span aria-hidden="true">→</span></button></header>
               <div class="hs-new-list" id="hsNewProductList" aria-busy="true"></div>
             </section>
             <section class="hs-new" id="hsNewSkins" aria-labelledby="hsNewSkinTitle">
-              <header class="hs-new-head"><h2 id="hsNewSkinTitle">ស្កុតទើបមកដល់</h2><button type="button" class="hs-link hs-admin-only" data-hs-post="skin"><span data-icon="plus" data-icon-size="16" aria-hidden="true"></span><span>ផុសស្កុតថ្មី</span></button>
+              <header class="hs-new-head"><h2 id="hsNewSkinTitle">ស្កុតទើបមកដល់</h2>
                 <button type="button" class="hs-link hs-see-all" id="hsNewSkinAll" data-home-category data-category="computer_accessories" data-home-subcategory="all"><span>មើលទាំងអស់</span><span aria-hidden="true">→</span></button></header>
               <div class="hs-new-list" id="hsNewList" aria-busy="true"></div>
             </section>
