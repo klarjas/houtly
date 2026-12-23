@@ -587,6 +587,35 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ដកចេញ": { 'zh-CN': "移除", en: "Remove" },
   "បន្ថយ": { 'zh-CN': "减少", en: "Decrease" },
   "បន្ថែម": { 'zh-CN': "添加", en: "Add" },
+  // Post form
+  "ជ្រើសរើស": { 'zh-CN': "请选择", en: "Choose" },
+  "ផុសទំនិញថ្មី": { 'zh-CN': "发布新商品", en: "Post a new item" },
+  "កែទំនិញ": { 'zh-CN': "编辑商品", en: "Edit item" },
+  "តម្លៃមុនបញ្ចុះ": { 'zh-CN': "折扣前价格", en: "Price before discount" },
+  "ការពិពណ៌នា និងវីដេអូ": { 'zh-CN': "描述和视频", en: "Description and video" },
+  "ពិពណ៌នាខ្លី": { 'zh-CN': "简短描述", en: "Short description" },
+  "ពិពណ៌នាលម្អិត": { 'zh-CN': "详细描述", en: "Full description" },
+  "តំណ YouTube": { 'zh-CN': "YouTube 链接", en: "YouTube link" },
+  "រក្សាទុក ហើយផុសមួយទៀត": { 'zh-CN': "保存并再发一个", en: "Save and post another" },
+  "រក្សាទុក និងបន្ត": { 'zh-CN': "保存并继续", en: "Save and next" },
+  "លក្ខណៈ": { 'zh-CN': "属性", en: "Details" },
+  "កែប្រអប់": { 'zh-CN': "编辑字段", en: "Edit fields" },
+  "កែជម្រើស": { 'zh-CN': "编辑选项", en: "Edit choices" },
+  "ជម្រើសថ្មី": { 'zh-CN': "新选项", en: "New choice" },
+  "ប្រអប់ថ្មី ឧ. ប្រវែងខ្សែ": { 'zh-CN': "新字段，如 线长", en: "New field, e.g. cable length" },
+  "ដកប្រអប់": { 'zh-CN': "移除字段", en: "Remove field" },
+  "ទុក «{name}» ក្នុងបញ្ជី": { 'zh-CN': "将「{name}」加入列表", en: "Keep “{name}” in the list" },
+  "បានទុក «{name}»": { 'zh-CN': "已添加「{name}」", en: "“{name}” added" },
+  "បានលុប «{name}»": { 'zh-CN': "已删除「{name}」", en: "“{name}” deleted" },
+  "បានកែជា «{name}»": { 'zh-CN': "已改为「{name}」", en: "Changed to “{name}”" },
+  "បានបន្ថែមប្រអប់ «{name}»": { 'zh-CN': "已添加字段「{name}」", en: "Field “{name}” added" },
+  "បានដកប្រអប់ «{name}»": { 'zh-CN': "已移除字段「{name}」", en: "Field “{name}” removed" },
+  "បានផុស «{name}»។ បន្តដាក់រូបថ្មី។": { 'zh-CN': "已发布「{name}」。请继续添加新图片。", en: "“{name}” is posted. Add photos for the next one." },
+  "មិនអាចរក្សាទុកជម្រើសបានទេ។": { 'zh-CN': "无法保存选项。", en: "Could not save the choices." },
+  "ការភ្ជាប់": { 'zh-CN': "连接方式", en: "Connection" },
+  "រហូតដល់ ១០ រូប": { 'zh-CN': "最多 10 张", en: "Up to 10 photos" },
+  "រូបមេ": { 'zh-CN': "主图", en: "Main photo" },
+  "កំណត់ជារូបមេ": { 'zh-CN': "设为主图", en: "Make main photo" },
   // Admin › ទំព័រដើម › ប្រភេទ
   "រូបរក្សាទុកភ្លាមៗពេលជ្រើស។ ការកែផ្សេងទៀត ត្រូវចុច «រក្សាទុក» ខាងក្រោម។": { 'zh-CN': "图片选好后立即保存。其他修改需点击下方「保存」。", en: "Pictures save as soon as you choose them. For other changes, press “Save” below." },
   "ឈ្មោះប្រភេទថ្មី": { 'zh-CN': "新分类名称", en: "New category name" },
@@ -4614,7 +4643,9 @@ function productDetailSpecEntries(product = {}) {
     if (!value || seen.has(value.toLowerCase())) return false;
     seen.add(value.toLowerCase());
     return true;
-  }).map(key => [labels[key], values.get(key)]);
+  }).map(key => [labels[key], values.get(key)])
+    // Fields the Admin added to the post form.
+    .concat(Object.entries(raw).filter(([key, value]) => postOptions.labels[key] && String(value ?? '').trim()).map(([key, value]) => [postOptions.labels[key], String(value).trim()]));
 }
 
 function productDetailContentParts(description = '') {
@@ -9842,18 +9873,14 @@ function renderProductImageAlbum() {
   const album = $('productImageAlbum');
   const images = state.selectedProductImages || [];
   if (!album) return;
-  $('productImageName').textContent = images.length ? (images.length + ' / ១០ រូបបានជ្រើសរើស') : 'ជ្រើសរើសរូបភាពផលិតផល';
+  const removeButton = index => '<button type="button" class="pf-rm" data-product-image-remove="' + index + '" aria-label="ដករូបចេញ" title="ដករូបចេញ">' + ic('x', 12) + '</button>';
   album.innerHTML = images.length ? images.map((item, index) => {
     const src = item.kind === 'new' ? item.previewUrl : item.image_url;
-    const main = index === 0;
-    return '<div class="product-album-item ' + (main ? 'is-main' : '') + '">' +
-      '<img src="' + esc(src) + '" alt="រូបភាពផលិតផល ' + (index + 1) + '">' +
-      (main ? '<span class="product-album-main-badge">រូបមេ</span>' : '') +
-      '<span class="product-album-index">' + (index + 1) + '</span>' +
-      (main ? '<span class="product-album-main-label">រូបមេដែលបានជ្រើស</span>' : '<button type="button" class="product-album-set-main" data-product-image-main="' + index + '">កំណត់ជារូបមេ</button>') +
-      '<button type="button" class="product-album-remove" data-product-image-remove="' + index + '" aria-label="លុបរូបភាព">' + ic('x', 14) + '</button></div>';
-  }).join('') : '<div class="product-album-empty"><span>' + ic('images', 25) + '</span><b>មិនទាន់មានរូបភាពទេ</b><small>ជ្រើសរើសរូបភាពរហូតដល់ ១០ រូប</small></div>';
-  document.querySelector('.product-album-picker')?.classList.toggle('is-full', images.length >= 10);
+    const image = '<img src="' + esc(src) + '" alt="រូបភាពផលិតផល ' + (index + 1) + '">';
+    return '<div class="product-album-item pf-photo' + (index ? '' : ' is-main') + '">' +
+      (index ? '<button type="button" class="pf-main" data-product-image-main="' + index + '" aria-label="កំណត់ជារូបមេ" title="កំណត់ជារូបមេ">' + image + '</button>' : image + '<span class="pf-tag">រូបមេ</span>') + removeButton(index) + '</div>';
+  }).join('') + (images.length < 10 ? '<label class="pf-add" for="productImage" title="បន្ថែមរូប">' + ic('plus', 22) + '</label>' : '')
+    : '<label class="pf-empty" for="productImage">' + ic('image', 32) + '<b>បន្ថែមរូប</b><small>រហូតដល់ ១០ រូប</small></label>';
   $('productImage').disabled = images.length >= 10;
 }
 
@@ -10376,12 +10403,13 @@ function productTypeOf(item, subcategory = inferMarketplaceSubcategory(item)) {
 const isProductOfType = (item, wanted) => wanted.includes(TYPE_MARK) ? String(item?.detail_type || item?.listing_details?.detail_type || '').trim() === wanted : productTypeOf(item) === wanted;
 
 const PRODUCT_SKIN_SUBCATEGORY = 'អ៊ុតស្កុតកុំព្យូទ័រ (Computer Skins)';
+const isSkinForm = () => $('productFormModal').dataset.form === 'skin';
 function renderProductTaxonomy(category) {
   const entry = LISTING_TAXONOMY.marketplace[category];
   const setOptions = (select, placeholder, values) => {
     select.innerHTML = '<option value="">' + placeholder + '</option>' + (values || []).map(value => '<option value="' + esc(value) + '">' + esc(value) + '</option>').join('');
   };
-  setOptions($('productSubcategory'), 'ជ្រើសរើសផ្នែករង', (entry?.subs || []).filter(value => value === PRODUCT_SKIN_SUBCATEGORY ? $('productFormModal').dataset.kind !== 'product' : !adminRemoved.has(value)));
+  setOptions($('productSubcategory'), 'ជ្រើសរើស', (entry?.subs || []).filter(value => value === PRODUCT_SKIN_SUBCATEGORY ? isSkinForm() : !adminRemoved.has(value)));
   renderProductTypeOptions(category);
 }
 // Types follow the chosen sub-category; the category's general list shows only while none is chosen.
@@ -10390,11 +10418,12 @@ function renderProductTypeOptions(category = $('productCategory')?.value, keep =
   if (!select) return;
   const entry = LISTING_TAXONOMY.marketplace[category];
   const subcategory = $('productSubcategory')?.value;
-  const values = subcategory ? subcategoryTypes(category, subcategory).flatMap(type => [type, ...subcategoryTypeKids(category, subcategory, type).map(kid => type + TYPE_MARK + kid)]) : [...(entry?.details || [])];
+  const values = subcategory ? subcategoryTypes(category, subcategory).flatMap(type => [type, ...subcategoryTypeKids(category, subcategory, type).map(kid => type + TYPE_MARK + kid)]) : category === 'computer_accessories' ? [] : [...(entry?.details || [])];
   if (keep && !values.includes(keep)) values.push(keep);
   const row = select.closest('label');
   if (row) row.hidden = !values.length;
-  select.innerHTML = '<option value="">ជ្រើសរើសប្រភេទ</option>' + values.map(value => '<option value="' + esc(value) + '"' + (value === keep ? ' selected' : '') + '>' + esc(value) + '</option>').join('');
+  $('productSubcategory')?.closest('label')?.classList.toggle('pf-wide', !values.length);
+  select.innerHTML = '<option value="">ជ្រើសរើស</option>' + values.map(value => '<option value="' + esc(value) + '"' + (value === keep ? ' selected' : '') + '>' + esc(value) + '</option>').join('');
   renderProductSpecFields(category);
 }
 // Suggested values offered in each product spec dropdown (the seller can still type anything).
@@ -10706,21 +10735,139 @@ function bindSpecMenus(container) {
   });
   document.addEventListener('pointerdown', event => { if (!event.target.closest?.('#productSpecificationFields .spec-field')) closeSpecMenus(); });
 }
+/* Post form (Note.md 13.27): short field names, and the Admin's own choices and fields.
+   postOptions = { lists: { brand: [...] }, fields: { keyboards: ['brand', …] }, labels: { x_…: 'ប្រវែងខ្សែ' } }; what is missing is built in. */
+const POST_FIELD_NAMES = { brand: 'ម៉ាក', model: 'ម៉ូដែល', connectivity: 'ការភ្ជាប់', color: 'ពណ៌', compatibility: 'ប្រើជាមួយ', warranty: 'ការធានា', material: 'សម្ភារៈ' };
+const POST_LIST_SOURCE = { connectivity: 'ប្រភេទ Connection', color: 'ពណ៌', compatibility: 'ត្រូវនឹងម៉ូដែល / ទំហំ', warranty: 'Warranty', material: 'សម្ភារៈផលិត' };
+const BUILT_IN_BRANDS = [...KNOWN_BRANDS.computer_accessories];
+let postOptions = { lists: {}, fields: {}, labels: {} };
+function setPostOptions(value) {
+  postOptions = { lists: value?.lists || {}, fields: value?.fields || {}, labels: value?.labels || {} };
+  // Brands the Admin added are recognised in product names and offered in the category filter too.
+  KNOWN_BRANDS.computer_accessories = [...new Set([...BUILT_IN_BRANDS, ...(postOptions.lists.brand || [])])];
+}
+const postFieldName = key => postOptions.labels[key] || POST_FIELD_NAMES[key] || key;
+const postFieldSlug = () => isSkinForm() ? 'computer-skins-wraps' : getMarketplaceSubcategories('computer_accessories').find(item => item.value === $('productSubcategory').value)?.slug || 'other-accessories';
+function postFields(slug = postFieldSlug()) {
+  if (postOptions.fields[slug]) return postOptions.fields[slug];
+  if (slug === 'computer-skins-wraps') return ['color'];
+  const labels = SUBCATEGORY_SPEC_FIELDS[getMarketplaceSubcategories('computer_accessories').find(item => item.slug === slug)?.value] || PRODUCT_SPEC_FIELDS.computer_accessories;
+  return labels.map(label => PRODUCT_SPEC_KEYS[label]);
+}
+function postList(key, slug = '') {
+  if (postOptions.lists[key]) return postOptions.lists[key];
+  if (key === 'brand') return BUILT_IN_BRANDS;
+  const list = SPEC_PRESETS[POST_LIST_SOURCE[key]] || [];
+  return key === 'compatibility' && slug === 'laptop-bags' ? list.filter(value => value.startsWith('Laptop')) : list;  // a laptop bag only fits laptops
+}
+const postWord = value => String(value || '').replace(/[,;|\n]+/g, ' ').replace(/\s+/g, ' ').trim();
+let postFieldsEditing = false, postListEditing = '';
+// Saves every change at once; what is on screen goes back when the server refuses.
+let postOptionsSaving = Promise.resolve();
+function changePostOptions(change, message) {
+  const before = postOptions, next = structuredClone(postOptions);
+  change(next);
+  setPostOptions(next);
+  postOptionsSaving = postOptionsSaving.then(async () => {
+    try { await api('/api/admin/post-options', { method: 'PUT', body: JSON.stringify(postOptions), silent: true }); toast(message); }
+    catch (error) { setPostOptions(before); renderProductSpecFields($('productCategory').value); toast(error.message || 'មិនអាចរក្សាទុកជម្រើសបានទេ។', 'error'); }
+  });
+}
+function postMenuHtml(key, slug) {
+  const list = postList(key, slug), edit = (icon, label, attr) => `<button type="button" class="pf-link" ${attr}>${ic(icon, 15)}<span>${esc(marketplaceUiText(label))}</span></button>`;
+  if (postListEditing === key) return `<div class="pf-menu" data-post-menu><div class="pf-list"><div class="pf-er"><input class="field" data-post-new maxlength="60" placeholder="${esc(marketplaceUiText('ជម្រើសថ្មី'))}" aria-label="${esc(marketplaceUiText('ជម្រើសថ្មី'))}" autocomplete="off">${edit('plus', 'បន្ថែម', 'data-post-add')}</div>${postList(key).map((value, index) => `<div class="pf-er"><input class="field" data-post-rename="${index}" maxlength="60" value="${esc(value)}" aria-label="${esc(value)}" autocomplete="off"><button type="button" class="pf-x" data-post-delete="${index}" aria-label="${esc(marketplaceUiText('លុប'))} ${esc(value)}" title="${esc(marketplaceUiText('លុប'))}">${ic('x', 14)}</button></div>`).join('')}</div><div class="pf-mfoot">${edit('check', 'រួចរាល់', 'data-post-done')}</div></div>`;
+  return specOptionsHtml(list.length ? list : ['']).replace('<div class="spec-menu" role="listbox" hidden>', `<div class="spec-menu" role="listbox" hidden><button type="button" class="pf-keep" data-post-keep hidden>${ic('plus', 16)}<span></span></button>`).replace(/<\/div>$/, `<div class="pf-mfoot">${edit('edit', 'កែជម្រើស', 'data-post-edit')}</div></div>`);
+}
+function renderPostFields() {
+  const root = $('productSpecificationFields'), slug = postFieldSlug(), link = (icon, label, attr) => `<button type="button" class="pf-link" ${attr}>${ic(icon, 15)}<span>${esc(marketplaceUiText(label))}</span></button>`;
+  const filled = new Map([...root.querySelectorAll('[data-listing-spec]')].filter(input => input.value).map(input => [input.dataset.listingSpec, input.value]));
+  root.innerHTML = `<div class="pf-sub"><h3>${esc(marketplaceUiText('លក្ខណៈ'))}</h3>${postFieldsEditing ? link('check', 'រួចរាល់', 'data-post-fields-done') : link('edit', 'កែប្រអប់', 'data-post-fields-edit')}</div>` + postFields(slug).map(key => {
+    const name = esc(marketplaceUiText(postFieldName(key))), own = postOptions.labels[key] ? ' data-user-content' : '', options = key !== 'model' || postList(key).length > 0;
+    return `<div class="spec-field pf-f${options ? ' has-options' : ''}${postListEditing === key ? ' is-open' : ''}" data-post-field="${esc(key)}"><label><span class="label"${own}>${name}</span><span class="spec-input-wrap"><input class="field" data-listing-spec="${esc(key)}" value="${esc(filled.get(key) || '')}" autocomplete="off"${options ? ' role="combobox" aria-autocomplete="list" aria-expanded="false"' : ''}>${options ? `<button type="button" class="spec-toggle" data-spec-toggle tabindex="-1" aria-label="${esc(marketplaceUiText('បង្ហាញជម្រើស'))}">${ic('chevronDown', 16)}</button>` : ''}</span></label>${postFieldsEditing ? `<button type="button" class="pf-x" data-post-field-x aria-label="${esc(marketplaceUiText('ដកប្រអប់'))} ${name}" title="${esc(marketplaceUiText('ដកប្រអប់'))}">${ic('x', 14)}</button>` : ''}${options ? postMenuHtml(key, slug) : ''}</div>`;
+  }).join('') + (postFieldsEditing ? `<div class="pf-f pf-wide pf-er"><input class="field" data-post-field-new maxlength="40" placeholder="${esc(marketplaceUiText('ប្រអប់ថ្មី ឧ. ប្រវែងខ្សែ'))}" aria-label="${esc(marketplaceUiText('ប្រអប់ថ្មី ឧ. ប្រវែងខ្សែ'))}" autocomplete="off">${link('plus', 'បន្ថែម', 'data-post-field-add')}</div>` : '');
+  // A value of a field that is no longer shown stays with the product.
+  const shown = new Set(postFields(slug));
+  filled.forEach((value, key) => { if (!shown.has(key)) root.insertAdjacentHTML('beforeend', `<input type="hidden" data-listing-spec="${esc(key)}" value="${esc(value)}">`); });
+  bindSpecMenus(root);
+  bindPostFields(root);
+}
+function syncPostKeep(field) {
+  const keep = field?.querySelector('[data-post-keep]'), menu = field?.querySelector('.spec-menu');
+  if (!keep) return;
+  const word = postWord(field.querySelector('[data-listing-spec]').value), known = postList(field.dataset.postField).some(value => value.toLowerCase() === word.toLowerCase());
+  keep.hidden = !word || known || field.dataset.postField === 'compatibility' && /[,;|]/.test(field.querySelector('[data-listing-spec]').value);
+  keep.querySelector('span').textContent = marketplaceUiText('ទុក «{name}» ក្នុងបញ្ជី').replace('{name}', word);
+  // Nothing in the list matches: keep the menu open, to offer adding the word.
+  if (!keep.hidden && menu.hidden) { field.classList.add('is-open'); menu.hidden = false; }
+}
+function bindPostFields(root) {
+  if (root.dataset.postBound) return;
+  root.dataset.postBound = 'true';
+  const keyOf = target => target.closest('[data-post-field]')?.dataset.postField;
+  const same = (a, b) => a.toLowerCase() === b.toLowerCase();
+  const focus = (key, selector) => root.querySelector(`[data-post-field="${CSS.escape(key)}"] ${selector}`)?.focus({ preventScroll: true });
+  const addWord = (key, value) => {
+    const word = postWord(value).slice(0, 60);
+    if (!word) return false;
+    if (postList(key).some(other => same(other, word))) { toast(marketplaceUiText('មាន «{name}» រួចហើយ').replace('{name}', word), 'warning'); return false; }
+    changePostOptions(next => { next.lists[key] = [...postList(key), word]; }, marketplaceUiText('បានទុក «{name}»').replace('{name}', word));
+    return true;
+  };
+  const addField = () => {
+    const input = root.querySelector('[data-post-field-new]'), name = postWord(input.value).slice(0, 40), slug = postFieldSlug(), now = postFields(slug);
+    if (!name) { input.focus(); return; }
+    // A field with this name in another category is the same field, with the same choices.
+    const keys = [...Object.keys(POST_FIELD_NAMES), ...Object.keys(postOptions.labels)], key = keys.find(item => same(postFieldName(item), name)) || 'x_' + Date.now().toString(36);
+    if (now.includes(key)) { toast(marketplaceUiText('មាន «{name}» រួចហើយ').replace('{name}', name), 'warning'); return; }
+    changePostOptions(next => { if (key.startsWith('x_')) next.labels[key] ??= name; next.fields[slug] = [...now, key]; }, marketplaceUiText('បានបន្ថែមប្រអប់ «{name}»').replace('{name}', name));
+    renderPostFields(); root.querySelector('[data-post-field-new]').focus({ preventScroll: true });
+  };
+  root.addEventListener('click', event => {
+    const t = event.target, key = keyOf(t);
+    if (t.closest('[data-post-fields-edit]')) { postFieldsEditing = true; postListEditing = ''; renderPostFields(); return; }
+    if (t.closest('[data-post-fields-done]')) { postFieldsEditing = false; renderPostFields(); return; }
+    if (t.closest('[data-post-field-add]')) { addField(); return; }
+    if (t.closest('[data-post-field-x]')) { const slug = postFieldSlug(), now = postFields(slug); changePostOptions(next => { next.fields[slug] = now.filter(item => item !== key); }, marketplaceUiText('បានដកប្រអប់ «{name}»').replace('{name}', marketplaceUiText(postFieldName(key)))); renderPostFields(); return; }
+    if (t.closest('[data-post-keep]')) { if (addWord(key, root.querySelector(`[data-listing-spec="${CSS.escape(key)}"]`).value)) { closeSpecMenus(); renderPostFields(); } return; }
+    if (t.closest('[data-post-edit]')) { postListEditing = key; renderPostFields(); root.querySelector('.pf-menu')?.scrollIntoView({ block: 'nearest' }); return; }
+    if (t.closest('[data-post-done]')) { postListEditing = ''; renderPostFields(); return; }
+    if (t.closest('[data-post-add]')) { if (addWord(key, root.querySelector('[data-post-new]').value)) renderPostFields(); focus(key, '[data-post-new]'); return; }
+    const drop = t.closest('[data-post-delete]');
+    if (drop) { const list = postList(key), word = list[Number(drop.dataset.postDelete)]; changePostOptions(next => { next.lists[key] = list.filter(value => value !== word); }, marketplaceUiText('បានលុប «{name}»').replace('{name}', word)); renderPostFields(); }
+  });
+  root.addEventListener('change', event => {
+    const input = event.target.closest('[data-post-rename]');
+    if (!input) return;
+    event.stopPropagation();
+    const key = keyOf(input), list = postList(key), index = Number(input.dataset.postRename), old = list[index], word = postWord(input.value).slice(0, 60);
+    if (!word || word === old || list.some((value, at) => at !== index && same(value, word))) { input.value = old; return; }
+    input.value = word;
+    changePostOptions(next => { next.lists[key] = list.map((value, at) => at === index ? word : value); }, marketplaceUiText('បានកែជា «{name}»').replace('{name}', word));
+  });
+  root.addEventListener('keydown', event => {
+    if (event.target.matches('[data-post-new], [data-post-rename]') && event.key === 'Escape') { event.stopPropagation(); postListEditing = ''; renderPostFields(); return; }
+    if (event.key !== 'Enter') return;
+    if (event.target.matches('[data-post-new]')) { event.preventDefault(); root.querySelector('[data-post-add]').click(); }
+    else if (event.target.matches('[data-post-field-new]')) { event.preventDefault(); addField(); }
+    else if (event.target.matches('[data-post-rename]')) { event.preventDefault(); event.target.blur(); }
+  });
+  root.addEventListener('input', event => { if (event.target.matches('[data-listing-spec]')) syncPostKeep(event.target.closest('[data-post-field]')); });
+  document.addEventListener('pointerdown', event => { if (postListEditing && !event.target.closest?.('[data-post-field="' + CSS.escape(postListEditing) + '"]')) { document.activeElement?.blur?.(); postListEditing = ''; renderPostFields(); } });
+}
 function renderProductSpecFields(category) {
+  if (category === 'computer_accessories') { renderPostFields(); return; }
   const detail = typeRoot($('productDetailType')?.value);
   const subcategory = $('productSubcategory')?.value || '';
-  const subcategoryFields = category === 'computer_accessories' ? SUBCATEGORY_SPEC_FIELDS[subcategory] : null;
-  let fields = subcategoryFields || PRODUCT_DETAIL_SPEC_FIELDS[detail] || PRODUCT_SPEC_FIELDS[category] || [];
-  if ($('productFormModal').dataset.kind === 'skin') fields = fields.filter(label => !/Connection|Warranty/i.test(label));
+  const fields = PRODUCT_DETAIL_SPEC_FIELDS[detail] || PRODUCT_SPEC_FIELDS[category] || [];
   const stableKeys = PRODUCT_SPEC_KEYS;
   // Changing the sub-category or type keeps what is already filled in (named fields that are still shown).
   const filled = new Map([...$('productSpecificationFields').querySelectorAll('[data-listing-spec]')]
     .filter(input => input.value && !input.dataset.listingSpec.startsWith('spec_')).map(input => [input.dataset.listingSpec, input.value]));
   $('productSpecificationFields').innerHTML = fields.length
-    ? '<h3 class="sm:col-span-2 text-xs font-bold text-slate-300">លក្ខណៈសម្បត្តិផលិតផល</h3>' + fields.map((label,index) => {
+    ? '<div class="pf-sub"><h3>លក្ខណៈ</h3></div>' + fields.map((label,index) => {
         const options = specPresetValues(label, category, subcategory);
         const combo = options.length ? ' role="combobox" aria-autocomplete="list" aria-expanded="false"' : '';
-        return '<div class="spec-field' + (options.length ? ' has-options' : '') + '"><label><span class="label">' + esc(label) + '</span><span class="spec-input-wrap"><input class="field" data-listing-spec="' + esc(stableKeys[label] || 'spec_' + index) + '" placeholder="' + esc(label) + '" autocomplete="off"' + combo + '>' +
+        return '<div class="spec-field pf-f' + (options.length ? ' has-options' : '') + '"><label><span class="label">' + esc(label) + '</span><span class="spec-input-wrap"><input class="field" data-listing-spec="' + esc(stableKeys[label] || 'spec_' + index) + '" placeholder="' + esc(label) + '" autocomplete="off"' + combo + '>' +
           (options.length ? '<button type="button" class="spec-toggle" data-spec-toggle tabindex="-1" aria-label="បង្ហាញជម្រើស" title="បង្ហាញជម្រើស">' + ic('chevronDown', 16) + '</button>' : '') +
           '</span></label>' + specOptionsHtml(options) + (options.some(entry => entry && typeof entry === 'object' && entry.items.some(specCodePrefix)) ? '<small class="spec-code-hint">វាយលេខកូដបន្ត ឧ. 34U ឬ 500H (មិនដឹងកូដ ទុកដូច្នេះក៏បាន)</small>' : '') + '</div>';
       }).join('')
@@ -11354,13 +11501,29 @@ function showPostingDraftRestoreNotice(draft, kind) {
   }
 }
 
-function openListingTypeChooser() {
-  if (!requireLogin()) return;
-  if (!canManageProducts()) { toast('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។', 'error'); return; }
-  prefetchCambodiaGeo();
-  openModal('listingTypeModal');
-  // «ផុសតាម Telegram Bot»: shown only when the Post Bot is set up on the server.
-  void api('/api/admin/post-bot', { silent: true }).then(({ data }) => { state.postBot = data; $('postViaTelegram').hidden = !data?.configured; }).catch(() => { $('postViaTelegram').hidden = true; });
+// Post or edit form: Accessories or a skin (owner 2026-12-23). Switching keeps the photos, name and price.
+function setProductFormKind(kind) {
+  const modal = $('productFormModal'), form = $('productForm'), skin = kind === 'skin', was = isSkinForm();
+  modal.dataset.form = kind;
+  postFieldsEditing = false; postListEditing = '';
+  if (!$('editProductId').value && modal.dataset.kind !== kind) {
+    // Each kind has its own draft: the one being written moves along.
+    const old = modal.dataset.postingDraftKey;
+    clearTimeout(postingDraftTimers.get(old)); postingDraftTimers.delete(old);
+    try { localStorage.removeItem(old); } catch {}
+    modal.dataset.kind = kind;
+    modal.dataset.postingDraftKey = postingDraftStorageKey('product', form);
+  }
+  $('productKind').querySelectorAll('[data-product-kind]').forEach(button => button.setAttribute('aria-checked', String(button.dataset.productKind === kind)));
+  $('productTitle').placeholder = marketplaceUiText(skin ? 'ឧ. ស្កុតក្រមា MacBook Air 13"' : 'ឧ. ខ្សែសាក USB-C 65W');
+  if (skin || was) {
+    $('productSpecificationFields').innerHTML = '';
+    renderProductTaxonomy('computer_accessories');
+    $('productSubcategory').value = skin ? PRODUCT_SKIN_SUBCATEGORY : '';
+    renderProductTypeOptions('computer_accessories', '');
+  }
+  // A skin has no count and is always in stock (owner 2026-12-23).
+  if (skin) { $('productStockQuantity').value = ''; $('productStock').value = '1'; if (!$('editProductId').value) $('productCondition').value = 'ថ្មី ១០០%'; }
 }
 async function openPropertyListingForm() {
   const form = $('propertyListingForm'), modal = $('propertyFormModal');
@@ -11473,21 +11636,20 @@ async function renderProductForm(product = null, kind = 'product') {
   const draftKey = postingDraftStorageKey('product', form, product?.id || (kind === 'skin' ? 'new-skin' : 'new'));
   if (modal.dataset.postingDraftKey === draftKey) { openModal('productFormModal'); return; }
   modal.dataset.postingDraftKey = draftKey;
+  const editedSub = product ? product.subcategory || product.listing_details?.subcategory || ownMarketplaceSubcategory(product) : '';
   modal.dataset.kind = product ? 'edit' : kind;
+  modal.dataset.form = product ? (editedSub === PRODUCT_SKIN_SUBCATEGORY ? 'skin' : 'product') : kind;
+  postFieldsEditing = false; postListEditing = '';
   revokeProductImagePreviews();
   state.selectedProductImages = [];
   $('productForm').reset();
   $('productLocation').value = product ? normalizeKhLocation(product.location) : 'ភ្នំពេញ';
   ['Province','District','Commune','Village'].forEach(level => { const field = $('product' + level + 'Code'); if (field) field.value = ''; });
   if (!product && $('productProvinceCode')) $('productProvinceCode').value = '12'; // Phnom Penh (the shop)
-  $('productSubcategory').innerHTML = '<option value="">ជ្រើសរើសផ្នែករង</option>';
-  $('productDetailType').innerHTML = '<option value="">ជ្រើសរើសប្រភេទលម្អិត</option>';
   $('productSpecificationFields').innerHTML = '';
   $('editProductId').value = product?.id || '';
   if ($('productOriginalPrice')) $('productOriginalPrice').value = '';
-  $('productFormTitle').textContent = product ? 'កែប្រែព័ត៌មានទំនិញ' : kind === 'skin' ? 'ផុសស្កុតថ្មី' : 'ផុសផលិតផលថ្មី';
-  $('productTitle').placeholder = marketplaceUiText(kind === 'skin' && !product ? 'ឧ. ស្កុតក្រមា MacBook Air 13"' : 'ឧ. ខ្សែសាក USB-C 65W');
-  $('productImageThumb').innerHTML = ic('image', 21);
+  $('productFormTitle').textContent = product ? 'កែទំនិញ' : 'ផុសទំនិញថ្មី';
   if (product) {
     $('productTitle').value = product.title;
     $('productPrice').value = product.price;
@@ -11514,13 +11676,18 @@ async function renderProductForm(product = null, kind = 'product') {
   if (!product) {
     state.productFormTags = [];
     $('productCategory').value = 'computer_accessories';
-    if (kind === 'skin') $('productCondition').value = 'ថ្មី ១០០%';
+    $('productCondition').value = 'ថ្មី ១០០%';
   }
-  renderProductTaxonomy($('productCategory').value);
-  if (!product && kind === 'skin') { $('productSubcategory').value = PRODUCT_SKIN_SUBCATEGORY; renderProductTypeOptions($('productCategory').value, ''); }
+  // Other main categories are only met when an old product is edited.
+  const accessories = $('productCategory').value === 'computer_accessories';
+  $('productCategoryRow').hidden = accessories; $('productKind').hidden = !accessories;
+  $('productSaveNext').hidden = Boolean(product); $('postViaTelegram').hidden = true;
+  if (!product) void api('/api/admin/post-bot', { silent: true }).then(({ data }) => { state.postBot = data; $('postViaTelegram').hidden = !data?.configured || Boolean($('editProductId').value); }).catch(() => {});
+  if (isSkinForm()) setProductFormKind('skin');
+  else { renderProductTaxonomy($('productCategory').value); if (accessories) setProductFormKind('product'); }
   if (product) {
     // Restore the saved sub-category and type when editing.
-    const sub = product.subcategory || product.listing_details?.subcategory || inferMarketplaceSubcategory(product);
+    const sub = editedSub;
     if (sub) { if (![...$('productSubcategory').options].some(o => o.value === sub)) $('productSubcategory').insertAdjacentHTML('beforeend', '<option value="' + esc(sub) + '">' + esc(sub) + '</option>'); $('productSubcategory').value = sub; }
     renderProductTypeOptions($('productCategory').value, productTypeOf(product, sub));
     // Put the saved specs back, so saving the edit does not wipe them.
@@ -11528,6 +11695,11 @@ async function renderProductForm(product = null, kind = 'product') {
     $('productSpecificationFields').querySelectorAll('[data-listing-spec]').forEach(input => {
       const value = savedSpecs[input.dataset.listingSpec];
       if (value != null && typeof value !== 'object') input.value = String(value);
+    });
+    // Details whose field is not shown here are kept as they are.
+    if (accessories) Object.entries(savedSpecs).forEach(([key, value]) => {
+      if (value == null || typeof value === 'object' || !String(value).trim() || /^spec_|^google_map_url$/.test(key) || $('productSpecificationFields').querySelector('[data-listing-spec="' + CSS.escape(key) + '"]')) return;
+      $('productSpecificationFields').insertAdjacentHTML('beforeend', '<input type="hidden" data-listing-spec="' + esc(key) + '" value="' + esc(String(value)) + '">');
     });
   }
   const draft = readPostingDraft('product', form);
@@ -15458,7 +15630,7 @@ function bindEvents() {
   $('postAdBtn').addEventListener('click', () => {
     if (!requireLogin()) return;
     if (!canManageProducts()) { toast('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។', 'error'); return; }
-    openListingTypeChooser();
+    void renderProductForm();
   });
   $('mobilePostBtn').addEventListener('click', () => $('postAdBtn').click());
   $('floatingPostBtn')?.addEventListener('click', () => $('postAdBtn').click());
@@ -15469,7 +15641,7 @@ function bindEvents() {
     ['pointerenter', 'pointerdown', 'focus'].forEach(type => button.addEventListener(type, () => { if (state.session) prefetchCambodiaGeo(); }, { once: true, passive: true }));
   });
   $('postViaTelegram').addEventListener('click', () => {
-    closeModal('listingTypeModal');
+    closeModal('productFormModal');
     const bot = state.postBot;
     if (bot?.linked) { window.open('https://t.me/' + encodeURIComponent(bot.bot_username), '_blank', 'noopener'); return; }
     // The bot recognises the Admin by the Telegram linked to this account.
@@ -15477,14 +15649,12 @@ function bindEvents() {
     showView('profile');
     setTimeout(() => document.querySelector('[data-open-profile-modal="telegramSecurityModal"]')?.click(), 300);
   });
-  document.querySelectorAll('[data-create-kind]').forEach((button) => button.addEventListener('click', () => {
-    const kind = button.dataset.createKind;
-    closeModal('listingTypeModal');
-    if (kind === 'product' || kind === 'skin') {
-      if (!canManageProducts()) { toast('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។', 'error'); return; }
-      void renderProductForm(null, kind);
-    } else if (kind === 'real_estate') openPropertyListingForm();
-  }));
+  $('productKind').addEventListener('click', event => {
+    const kind = event.target.closest('[data-product-kind]')?.dataset.productKind;
+    if (!kind || (kind === 'skin') === isSkinForm()) return;
+    setProductFormKind(kind);
+    schedulePostingDraftSave($('productForm'), 'product');
+  });
   $('productCategory').addEventListener('change', () => { renderProductTaxonomy($('productCategory').value); });
   $('productDetailType').addEventListener('change', () => renderProductSpecFields($('productCategory').value));
   $('productSubcategory').addEventListener('change', () => renderProductTypeOptions($('productCategory').value, ''));
@@ -15527,7 +15697,7 @@ function bindEvents() {
     if (a === 'post-ad') {
       if (!requireLogin()) return;
       if (!canManageProducts()) { toast('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។', 'error'); return; }
-      openListingTypeChooser();
+      void renderProductForm();
     }
     if (a === 'cart' && b.closest('#mobileMarketNav')) openCart();
     if (a === 'login') openAuth();
@@ -15700,6 +15870,26 @@ function bindEvents() {
     $('productFormModal').dataset.postingDraftKey = '';
     closeModal('productFormModal');
   };
+  // «រក្សាទុក ហើយផុសមួយទៀត»: category, details, price and condition stay; photos, name and words start again.
+  let postedInARow = false;
+  const prepareNextProduct = () => {
+    const form = $('productForm');
+    revokeProductImagePreviews();
+    state.selectedProductImages = [];
+    ['productTitle', 'productStockQuantity', 'productShortDesc', 'productDescription', 'productYoutubeVideoUrl'].forEach(field => { $(field).value = ''; });
+    $('productStock').value = '1';
+    renderProductImageAlbum(); updateShortDescriptionCounter(); updateProductYoutubePreview();
+    clearPostingDraft('product', form);
+    postedInARow = true;
+    form.querySelector('.pf-body').scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    $('productTitle').focus({ preventScroll: true });
+  };
+  // The lists behind the form show the new products once it is closed.
+  $('productFormModal').addEventListener('click', event => {
+    if (!postedInARow || !event.target.closest('[data-close]')) return;
+    postedInARow = false;
+    void refreshAccessoriesAfterProductSave();
+  });
   const refreshAccessoriesAfterProductSave = async (editedId = '') => {
     state.productsCacheByKey?.clear();
     if ($('adminProdList')?.offsetParent) void loadAdminProducts();
@@ -15739,8 +15929,9 @@ function bindEvents() {
   };
   $('productForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const saveButton = $('productSaveButton');
-    if (saveButton?.disabled) return;
+    const another = e.submitter?.id === 'productSaveNext';
+    const saveButton = $(another ? 'productSaveNext' : 'productSaveButton'), otherButton = $(another ? 'productSaveButton' : 'productSaveNext');
+    if (saveButton?.disabled || otherButton.disabled) return;
     const id = $('editProductId').value;
     const selectedImages = (state.selectedProductImages || []).slice();
     const newImages = selectedImages.filter((item) => item.kind === 'new');
@@ -15770,7 +15961,7 @@ function bindEvents() {
     let productSaved = false;
     let uploadingPhotoItems = [];
     if (saveButton) {
-      saveButton.disabled = true;
+      saveButton.disabled = otherButton.disabled = true;
       // This form saves through several API requests; keep one shared loader active
       // for the whole operation instead of stacking a local spinner with api() feedback.
       uxBusy(saveButton);
@@ -15840,16 +16031,17 @@ function bindEvents() {
         console.warn('Product taxonomy details were not saved:', detailsError.message);
       }
       if (state.profileTab === 'my-posts' && $('view-profile')?.classList.contains('active')) void renderMyPosts();
-      resetProductFormAfterSave();
-      await refreshAccessoriesAfterProductSave(id);
+      if (another) prepareNextProduct();
+      else { resetProductFormAfterSave(); await refreshAccessoriesAfterProductSave(id); }
       saveSucceeded = true;
       if (Number(payload.stock) === 0 || payload.stock_quantity === 0) {
         toast('ផលិតផលបានរក្សាទុករួច ប៉ុន្តែមិនបង្ហាញនៅទំព័រ Accessories ទេ ព្រោះស្ថានភាពអស់ស្តុក។ សូមប្ដូរទៅ «មានស្តុក» ដើម្បីបង្ហាញ។', 'warning');
       } else {
-        toast('បានរក្សាទុកទំនិញជោគជ័យ!');
+        toast(another ? marketplaceUiText('បានផុស «{name}»។ បន្តដាក់រូបថ្មី។').replace('{name}', payload.title) : 'បានរក្សាទុកទំនិញជោគជ័យ!');
       }
     } catch (err) {
       if (productSaved) {
+        postedInARow = false;
         resetProductFormAfterSave();
         try { await refreshAccessoriesAfterProductSave(id); }
         catch (refreshError) { console.warn('Saved product refresh failed:', refreshError.message); }
@@ -15867,7 +16059,7 @@ function bindEvents() {
       if ($('productUploadStatus')) $('productUploadStatus').hidden = true;
       uploadingPhotoItems.forEach(item => item.classList.remove('ux-uploading'));
       if (saveButton) {
-        saveButton.disabled = false;
+        saveButton.disabled = otherButton.disabled = false;
         saveButton.innerHTML = originalSaveButtonHTML;
         uxDone(saveButton, saveSucceeded);
       }
@@ -18242,7 +18434,7 @@ function renderBooksGrid() {
   const list = (cat === 'recent' ? bookHistory() : library.list).filter(b => libMatches(b) && (!author || bookAuthorKey(b) === author) && (cat === 'all' || cat === 'recent' || (cat === 'saved' ? saved.includes(b.id) : (b.category || 'other') === cat)));
   const editIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
   let head = '';
-  // posting a book: «ប្រកាស» → «សៀវភៅ» (Admin), see openListingTypeChooser()
+  // posting a book: «ប្រកាស» → «សៀវភៅ» (Admin)
   // popular authors and books on «ទាំងអស់» (not while searching); an author chosen: only the authors row, then all of that author's books
   if (library.loaded && cat === 'all' && !library.q.trim()) head += booksRowsHtml();
   if (author) {
@@ -19848,6 +20040,7 @@ async function boot() {
       state.telegramBotUsername = String(cfg.telegramBotUsername || '').replace(/^@/, '').trim();
       applySiteBranding(cfg);
       window.HoutlySignboard?.setHomeLayout?.(cfg.homeLayout);
+      setPostOptions(cfg.postOptions);
       // Not awaited: waiting for the splash/logo images only kept the splash up longer,
       // since it is hidden right below. The images still load (warm cache for next visit).
       void renderAppSplashScreen();

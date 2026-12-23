@@ -984,3 +984,21 @@ Approved from a live demo («អនុញ្ញាត»). Frontend only. Where t
   - **Header (PC):** «ប្រភេទ» sits left of the heart; every icon has its name under it from 1240px («បញ្ជាទិញ», not «ការបញ្ជាទិញ»); search box without a border, with one «ស្វែងរក» button.
   - **Product page:** tabs ព័ត៌មានទំនិញ / ការពិពណ៌នា / ការវាយតម្លៃ / ទីតាំង are in the right panel under the buy buttons; the service row is under the photo, which stays in view while the panel is read (`.product-gallery-col`). Stock shows only «មានស្តុក» / «អស់ស្តុក», never the count. No view count, posting date or promo card. The code is the short `P-` code and copies on click.
   - **ទីតាំង:** address, phones, links and drawn map live once in `<template id="houtlyPlace">` (`index.html`) and are filled by `HoutlySignboard.placeHtml()`: a tab on PC, a block under the details on phones.
+
+## 13.27 Owner decision — one post form, choices edited by the Admin (2026-12-23)
+
+Approved on a demo with «អនុញ្ញាត», backend change included. Replaces the two-choice window before posting and the two separate forms of 13.20.
+
+- «ប្រកាស» opens the form at once. At the top: **Accessories** or **ស្កុត** (`setProductFormKind()`); switching keeps photos, name and price. «ផុសតាម Telegram Bot» is a small link in the foot when the bot is set up.
+- Look: photos left (the first is the main photo, click another to make it the main one), light boxes two a row, no divider lines, one pink «រក្សាទុក». Phones: photos in a row on top, one column of pairs. Styles `.pf-*` at the end of `houtly-signboard.css`.
+- **ស្កុត** has photos, name, price, price before discount, colour and the folded words only: no brand, model, «ប្រើជាមួយ», count or condition. Always in stock and new.
+- «ស្ថានភាព» starts at «ថ្មី ១០០%». «ប្រភេទរង» is required for Accessories, so no product stays without a category. Descriptions and YouTube are optional and folded.
+- **Choices** (brand, connection, colour, works with, material, warranty): typing a new word offers «ទុក «…» ក្នុងបញ្ជី»; «កែជម្រើស» adds, renames and deletes. **Fields**: «កែប្រអប់» adds or removes fields of the chosen category. Saved at once; posted products are never changed.
+- «រក្សាទុក ហើយផុសមួយទៀត» keeps category, details, price and condition, and clears photos, name, count and words.
+- Storage: no new table or column. `site_settings.post_options` = `{ lists: { brand: [] }, fields: { keyboards: ['brand', 'x_…'] }, labels: { 'x_…': 'ប្រវែងខ្សែ' } }`, read back from `/api/config` as `postOptions`; what is missing is built in. A field the Admin added is saved in the product's `specifications` under its `x_…` key and shown on the product page with its label. Never delete a label: older products still use it.
+
+| Location | Purpose |
+|---|---|
+| `backend/server.js` — `cleanPostOptions()`, `PUT /api/admin/post-options` | Checks and stores the choices |
+| `app.js` — `setPostOptions()`, `postFields()`, `postList()`, `renderPostFields()`, `bindPostFields()`, `changePostOptions()` | Choices and fields in the form |
+| `app.js` — `renderProductForm()`, `setProductFormKind()`, `renderProductImageAlbum()`, `prepareNextProduct()` | The form |

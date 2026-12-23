@@ -1488,93 +1488,62 @@
     </section>
   </div>
 
-  <!-- 3. Add/Edit Product Modal -->
-  <div aria-hidden="true" class="modal product-form-modal" id="productFormModal">
-    <section class="modal-box product-form-box" role="dialog" aria-modal="true" aria-labelledby="productFormTitle">
-      <header class="product-form-header">
-        <div>
-          <p class="product-form-eyebrow">HOUTLY ADMIN</p>
-          <h2 id="productFormTitle">បន្ថែមទំនិញថ្មី</h2>
+  <!-- 3. Post or edit a product or a skin (Note.md 13.27). The Admin edits the choices and the fields inside the form. -->
+  <div aria-hidden="true" class="modal pf" id="productFormModal">
+    <section class="modal-box pf-box" role="dialog" aria-modal="true" aria-labelledby="productFormTitle">
+      <header class="pf-head">
+        <h2 id="productFormTitle">ផុសទំនិញថ្មី</h2>
+        <div class="pf-seg" id="productKind" role="radiogroup" aria-label="ប្រភេទ">
+          <button type="button" role="radio" aria-checked="true" data-product-kind="product">Accessories</button>
+          <button type="button" role="radio" aria-checked="false" data-product-kind="skin">ស្កុត</button>
         </div>
-        <button class="close-btn" data-close="productFormModal" type="button" aria-label="បិទ"></button>
+        <button class="pf-close" data-close="productFormModal" type="button" aria-label="បិទ" title="បិទ"><span data-icon="x" data-icon-size="20"></span></button>
       </header>
-      <form class="product-form-layout" id="productForm">
+      <form class="pf-form" id="productForm">
         <input id="editProductId" type="hidden" />
-        <div class="product-form-content">
-          <section class="product-form-section product-form-image-section">
-            <h3>រូបភាពផលិតផល</h3>
-            <label class="product-album-picker" for="productImage">
-              <span class="product-album-picker-icon" id="productImageThumb"></span>
-              <span class="min-w-0 flex-1"><b id="productImageName">ជ្រើសរើសរូបភាពផលិតផល</b><small>JPG / PNG / WEBP · រូបនីមួយៗមិនលើស ២០MB</small></span>
-              <span class="product-album-add"><span data-icon="plus" data-icon-size="13"></span> បន្ថែមរូប</span>
-            </label>
-            <input accept="image/jpeg,image/png,image/webp" class="hidden" id="productImage" multiple type="file" />
-            <div id="productImageAlbum" class="product-image-album" aria-live="polite"></div>
+        <div class="pf-body">
+          <div class="pf-photos">
+            <div id="productImageAlbum" class="pf-album" aria-live="polite"></div>
+            <input accept="image/jpeg,image/png,image/webp" class="pf-file" id="productImage" multiple type="file" aria-label="បន្ថែមរូប" />
             <div id="productUploadStatus" class="product-upload-status" role="status" aria-live="polite" hidden><span id="productUploadLabel">កំពុងបង្ហោះរូបភាព...</span><div class="product-upload-progress"><span id="productUploadProgressBar"></span></div></div>
-            <p class="product-album-hint">ចុច «កំណត់ជារូបមេ» លើរូបដែលអ្នកចង់ឲ្យបង្ហាញមុនគេ។ អាចដាក់បានអតិបរមា ១០ រូប។</p>
-          </section>
-          <section class="product-form-section">
-            <h3>ព័ត៌មានមូលដ្ឋាន</h3>
-            <div class="product-form-grid">
-              <label class="product-field-wide"><span class="label">ឈ្មោះទំនិញ *</span><input class="field" id="productTitle" maxlength="90" placeholder="ឧ. ខ្សែសាក USB-C 65W / កាបូបដាក់ Laptop" required /></label>
-              <label data-not-skin><span class="label">ប្រភេទ *</span><select class="field" id="productCategory" required><option value="">ជ្រើសរើសប្រភេទ</option></select></label>
-              <label data-not-skin><span class="label">ផ្នែករង / Subcategory</span><select class="field" id="productSubcategory"><option value="">ជ្រើសរើសផ្នែករង</option></select></label>
-              <label data-not-skin class="product-field-wide"><span class="label">ប្រភេទលម្អិត / Detailed Type</span><select class="field" id="productDetailType"><option value="">ជ្រើសរើសប្រភេទលម្អិត</option></select></label>
-              <div class="product-field-wide listing-spec-fields" id="productSpecificationFields"></div>
-              <!-- Houtly is one shop: no location picker; products keep «ភ្នំពេញ» (owner 2026-12-22) -->
-              <input type="hidden" id="productLocation" value="ភ្នំពេញ" />
-              <input type="hidden" id="productProvinceCode" />
-              <input type="hidden" id="productDistrictCode" />
-              <input type="hidden" id="productCommuneCode" />
-              <input type="hidden" id="productVillageCode" />
-              <label data-not-skin><span class="label">ស្ថានភាព</span><select class="field" id="productCondition"><option>ប្រើរួចស្អាត</option><option>ថ្មី ១០០%</option><option>ល្អដូចថ្មី</option></select></label>
+          </div>
+          <div class="pf-grid">
+            <label class="pf-f pf-wide"><span class="label">ឈ្មោះទំនិញ <i aria-hidden="true">*</i></span><input class="field" id="productTitle" maxlength="90" required /></label>
+            <div class="pf-row pf-wide">
+              <label class="pf-f pf-usd"><span class="label">តម្លៃ <i aria-hidden="true">*</i></span><input class="field" id="productPrice" min="0.01" placeholder="0.00" required step="0.01" type="number" inputmode="decimal" /></label>
+              <label class="pf-f pf-usd"><span class="label">តម្លៃមុនបញ្ចុះ</span><input class="field" id="productOriginalPrice" min="0" step="0.01" type="number" inputmode="decimal" /></label>
+              <label class="pf-f" data-not-skin><span class="label">ចំនួនស្តុក</span><input class="field" id="productStockQuantity" type="number" min="0" step="1" inputmode="numeric" placeholder="មានស្តុក" title="ទុកទទេ = មានស្តុក · 0 = អស់ស្តុក" /></label>
+              <label class="pf-f" data-not-skin><span class="label">ស្ថានភាព</span><select class="field" id="productCondition"><option value="ថ្មី ១០០%">ថ្មី ១០០%</option><option value="ល្អដូចថ្មី">ល្អដូចថ្មី</option><option value="ប្រើរួចស្អាត">ប្រើរួចស្អាត</option></select></label>
+              <select id="productStock" hidden aria-hidden="true" tabindex="-1"><option value="1" selected>មានស្តុក</option><option value="0">អស់ស្តុក</option></select>
             </div>
-          </section>
-          <section class="product-form-section">
-            <h3>តម្លៃ និងស្តុក</h3>
-            <div class="product-form-grid">
-              <label><span class="label">តម្លៃ (USD) *</span><input class="field" id="productPrice" min="0.01" placeholder="0.00" required step="0.01" type="number" /></label>
-              <label><span class="label">តម្លៃដើម មុនបញ្ចុះ (USD)</span><input class="field" id="productOriginalPrice" min="0" placeholder="មិនចាំបាច់" step="0.01" type="number" aria-label="តម្លៃដើម មុនបញ្ចុះ (USD)" /></label>
-              <label hidden><span class="label">ស្តុក</span><select class="field" id="productStock"><option value="1" selected>មានស្តុក</option><option value="0">អស់ស្តុក</option></select></label>
-              <label><span class="label">ចំនួនស្តុក</span><input class="field" id="productStockQuantity" type="number" min="0" step="1" inputmode="numeric" placeholder="មិនកំណត់ (មានស្តុក)" aria-describedby="productStockHint" /><small id="productStockHint" class="product-stock-hint">ទុកទទេ = មានស្តុក · 0 = អស់ស្តុក</small></label>
-            </div>
-          </section>
-          <section class="product-form-section">
-            <h3>ការពិពណ៌នា</h3>
-            <div class="product-form-grid">
-              <label class="product-field-wide"><span class="label">ការពិពណ៌នាសង្ខេប (បង្ហាញលើកាតទំនិញ) *</span><textarea class="field product-short-desc-field" id="productShortDesc" rows="3" wrap="off" placeholder="សរសេរមួយបន្ទាត់ម្តងៗ (អតិបរមា ៣ បន្ទាត់)..." required></textarea><small id="productShortDescCount">0/140 · 1/3 ជួរ</small></label>
-              <label class="product-field-wide"><span class="label">ការពិពណ៌នាលម្អិត</span><textarea class="field" id="productDescription" rows="5" maxlength="2000" placeholder="សរសេរព័ត៌មានលម្អិតពេញលេញអំពីទំនិញ..."></textarea></label>
-            </div>
-          </section>
-          <details class="post-more product-form-optional">
-            <summary>វីដេអូ YouTube <small>មិនចាំបាច់</small></summary>
-            <div class="post-more-body product-form-grid">
-              <label class="product-field-wide"><span class="label">YouTube Video តំណ</span><input class="field" id="productYoutubeVideoUrl" type="url" maxlength="1000" placeholder="https://www.youtube.com/watch?v=VIDEO_ID"><small>ភ្ជាប់វីដេអូ ១ ក្នុងវិចិត្រសាលរូបភាព · គាំទ្រ YouTube Video និង Shorts</small></label>
-              <div id="productYoutubePreview" class="product-youtube-preview hidden product-field-wide" aria-live="polite"></div>
-            </div>
-          </details>
+            <!-- Only for an old product of another main category; the shop posts Accessories and skins. -->
+            <label class="pf-f pf-wide" id="productCategoryRow" hidden><span class="label">ប្រភេទ <i aria-hidden="true">*</i></span><select class="field" id="productCategory"><option value="">ជ្រើសរើសប្រភេទ</option></select></label>
+            <label class="pf-f" data-not-skin><span class="label">ប្រភេទរង <i aria-hidden="true">*</i></span><select class="field" id="productSubcategory" required><option value="">ជ្រើសរើស</option></select></label>
+            <label class="pf-f" data-not-skin><span class="label">ប្រភេទលម្អិត</span><select class="field" id="productDetailType"><option value="">ជ្រើសរើស</option></select></label>
+            <div class="pf-wide pf-specs" id="productSpecificationFields"></div>
+            <!-- Houtly is one shop: no location picker; products keep «ភ្នំពេញ» (owner 2026-12-22) -->
+            <input type="hidden" id="productLocation" value="ភ្នំពេញ" />
+            <input type="hidden" id="productProvinceCode" />
+            <input type="hidden" id="productDistrictCode" />
+            <input type="hidden" id="productCommuneCode" />
+            <input type="hidden" id="productVillageCode" />
+            <details class="post-more pf-more pf-wide">
+              <summary><span>ការពិពណ៌នា និងវីដេអូ</span><span data-icon="chevronDown" data-icon-size="15"></span></summary>
+              <div class="pf-grid">
+                <label class="pf-f pf-wide"><span class="label">ពិពណ៌នាខ្លី</span><textarea class="field" id="productShortDesc" rows="3" wrap="off"></textarea></label>
+                <label class="pf-f pf-wide"><span class="label">ពិពណ៌នាលម្អិត</span><textarea class="field" id="productDescription" rows="5" maxlength="2000"></textarea></label>
+                <label class="pf-f pf-wide"><span class="label">តំណ YouTube</span><input class="field" id="productYoutubeVideoUrl" type="url" maxlength="1000" placeholder="https://www.youtube.com/watch?v=…"></label>
+                <div id="productYoutubePreview" class="product-youtube-preview hidden pf-wide" aria-live="polite"></div>
+              </div>
+            </details>
+          </div>
         </div>
-        <div class="product-form-actions">
-          <button class="product-form-cancel" data-close="productFormModal" type="button">បោះបង់</button>
-          <button id="productSaveButton" class="product-save-button" type="submit"><span>រក្សាទុកទំនិញ</span></button>
+        <div class="pf-foot">
+          <button type="button" class="pf-bot" id="postViaTelegram" hidden><span data-icon="send" data-icon-size="16"></span><span>ផុសតាម Telegram Bot</span></button>
+          <button id="productSaveNext" class="pf-next" type="submit"><span class="pf-lg">រក្សាទុក ហើយផុសមួយទៀត</span><span class="pf-sm">រក្សាទុក និងបន្ត</span></button>
+          <button id="productSaveButton" class="pf-save" type="submit"><span>រក្សាទុក</span></button>
         </div>
       </form>
-    </section>
-  </div>
-
-
-  <!-- 3A. Unified listing type chooser -->
-  <div aria-hidden="true" class="modal" id="listingTypeModal">
-    <section class="modal-box listing-type-box p-6 sm:p-7">
-      <div class="mb-5 flex items-start justify-between">
-        <div><p class="listing-type-eyebrow">HOUTLY STORE</p><h2 class="mt-1 text-xl font-bold">តើអ្នកចង់បង្ហោះអ្វី?</h2><p class="mt-1 text-xs text-slate-400">ជ្រើសរើសប្រភេទប្រកាស ដើម្បីបន្ត</p></div>
-        <button class="close-btn" data-close="listingTypeModal" type="button" aria-label="បិទ"></button>
-      </div>
-      <div class="listing-type-grid">
-        <button type="button" class="listing-type-option" data-create-kind="product"><span data-icon="package"></span><b>ផលិតផល</b><small>បិតស្គ្រីន ស្រោមទូរស័ព្ទ ឆ្នាំងសាក និងគ្រឿងផ្សេងៗ</small></button>
-        <button type="button" class="listing-type-option" data-create-kind="skin"><span data-icon="laptop"></span><b>ស្កុត</b><small>អ៊ុតស្កុតកុំព្យូទ័រ ជាមួយរូបពិត</small></button>
-      </div>
-      <button type="button" class="hs-post-telegram" id="postViaTelegram" hidden><span data-icon="send"></span><span><b>ផុសតាម Telegram Bot</b><small>ផ្ញើរូបទៅ Bot រួចឆ្លើយឈ្មោះ និងតម្លៃ</small></span></button>
     </section>
   </div>
 

@@ -1296,9 +1296,34 @@ app.put('/api/admin/home-layout', authenticate, requireAdmin, async (req, res) =
   if (error) { console.error('Could not save home layout:', error.message); return fail(res, 500, 'មិនអាចរក្សាទុកការកំណត់ទំព័រដើមបានទេ។'); }
   return res.json({ data: value });
 });
+// Choices of the post form, edited by the Admin inside the form (Note.md 13.27). site_settings.post_options, no extra table.
+// lists: choices per field; fields: which fields a category shows; labels: names of the fields the Admin added.
+const optionWord = value => clean(String(value ?? '').replace(/[,;|\n]+/g, ' ').replace(/\s+/g, ' '), 60);
+const optionKey = key => /^[a-z][a-z0-9_]{0,39}$/.test(key);
+function cleanPostOptions(raw) {
+  const value = listingObject(raw), out = { lists: {}, fields: {}, labels: {} };
+  const unique = (list, limit) => { const seen = new Set(); return list.filter(word => word && !seen.has(word.toLowerCase()) && seen.add(word.toLowerCase())).slice(0, limit); };
+  for (const [key, label] of Object.entries(listingObject(value.labels)).slice(0, 200)) if (/^x_[a-z0-9]{1,30}$/.test(key) && optionWord(label)) out.labels[key] = optionWord(label).slice(0, 40);
+  for (const [key, list] of Object.entries(listingObject(value.lists)).slice(0, 200)) if (optionKey(key) && Array.isArray(list)) out.lists[key] = unique(list.map(optionWord), 200);
+  for (const [slug, keys] of Object.entries(listingObject(value.fields)).slice(0, 80)) if (/^[a-z0-9-]{1,60}$/.test(slug) && Array.isArray(keys)) out.fields[slug] = unique(keys.map(String).filter(key => optionKey(key) && (!key.startsWith('x_') || out.labels[key])), 20);
+  return out;
+}
+async function getPostOptions() {
+  if (!supabase) return cleanPostOptions({});
+  const { data, error } = await supabase.from('site_settings').select('value').eq('key', 'post_options').maybeSingle();
+  if (error) { console.error('Could not read post options:', error.message); return cleanPostOptions({}); }
+  return cleanPostOptions(data?.value);
+}
+app.put('/api/admin/post-options', authenticate, requireAdmin, async (req, res) => {
+  if (!db(res)) return;
+  const value = cleanPostOptions(req.body);
+  const { error } = await supabase.from('site_settings').upsert({ key: 'post_options', value, updated_at: new Date().toISOString() }, { onConflict: 'key' });
+  if (error) { console.error('Could not save post options:', error.message); return fail(res, 500, 'មិនអាចរក្សាទុកជម្រើសបានទេ។'); }
+  return res.json({ data: value });
+});
 app.get('/api/config', async (_req, res) => {
-  const [maintenance,branding,telegramBotUsername,categoryImages,buyerSafety,homeLayout] = await Promise.all([
-    getMaintenanceSettings(), getSiteBranding(), getTelegramBotUsername(), getCategoryImages(), getBuyerSafetyTips(), getHomeLayout()
+  const [maintenance,branding,telegramBotUsername,categoryImages,buyerSafety,homeLayout,postOptions] = await Promise.all([
+    getMaintenanceSettings(), getSiteBranding(), getTelegramBotUsername(), getCategoryImages(), getBuyerSafetyTips(), getHomeLayout(), getPostOptions()
   ]);
   res.set('Cache-Control', 'no-store');
   res.json({
@@ -1309,6 +1334,7 @@ app.get('/api/config', async (_req, res) => {
     buyerSafetyTips: buyerSafety.tips,
     buyerSafetyTipsCustom: buyerSafety.custom,
     homeLayout,
+    postOptions,
     ...maintenance,
     ...branding
   });
