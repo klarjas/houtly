@@ -2,7 +2,7 @@
    Loaded after app.js so it reuses the existing Marketplace session, API and reader. */
 (() => {
   const tx = value => marketplaceUiText(value);
-  const $id = id => document.getElementById(id);
+  const $id = id => window.HoutlyPrivate.byId(id);
   let selectedBook = null, paymentSettings = null, paymentType = 'book', accessCache = null;
 
   function translateUi() {

@@ -21,6 +21,9 @@ const revalidateHeaders = [
   { key: 'Expires', value: '0' },
 ];
 
+// Account, shop and admin addresses never belong in search results.
+const privatePaths = ['/account', '/seller', '/admin', '/stock', '/join/:path*', '/dashboard', '/product-studio/:path*'];
+
 const nextConfig = {
   poweredByHeader: false,
   deploymentId,
@@ -35,25 +38,27 @@ const nextConfig = {
     return {
       beforeFiles: [
         { source: '/', destination: '/marketplace/index.html' },
-        { source: '/category/:path*', destination: '/marketplace/index.html' },
-        { source: '/product/:path*', destination: '/marketplace/index.html' },
-        { source: '/shop/:path*', destination: '/marketplace/index.html' },
-        { source: '/join/:path*', destination: '/marketplace/index.html' },
-        { source: '/account', destination: '/marketplace/index.html' },
-        { source: '/seller', destination: '/marketplace/index.html' },
-        { source: '/admin', destination: '/marketplace/index.html' },
-        { source: '/stock', destination: '/marketplace/index.html' },
+        // The same page with the head of that address (canonical, robots): src/app/storefront.
+        { source: '/category/:path*', destination: '/storefront/category/:path*' },
+        { source: '/product/:path*', destination: '/storefront/product/:path*' },
+        { source: '/shop/:path*', destination: '/storefront/shop/:path*' },
+        { source: '/join/:path*', destination: '/storefront/join/:path*' },
+        { source: '/account', destination: '/storefront/account' },
+        { source: '/seller', destination: '/storefront/seller' },
+        { source: '/admin', destination: '/storefront/admin' },
+        { source: '/stock', destination: '/storefront/stock' },
       ],
     };
   },
   async headers() {
     return [
+      ...privatePaths.map(source => ({ source, headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] })),
       {
         source: '/marketplace',
         headers: revalidateHeaders,
       },
       {
-        source: '/marketplace/:path(index.html|style.css|tailwind.css|houtly-signboard.css|app.js|i18n.js|houtly-signboard.js|houtly-chat.js|houtly-settings.js|library-payment.js)',
+        source: '/marketplace/:path(index.html|style.css|tailwind.css|houtly-signboard.css|app.js|private-views.js|i18n.js|houtly-signboard.js|houtly-chat.js|houtly-settings.js|library-payment.js)',
         headers: revalidateHeaders,
       },
     ];

@@ -1450,7 +1450,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "HOUTLY PICKS": { km: "ជម្រើសពិសេសពី HOUTLY", en: "HOUTLY PICKS", 'zh-CN': "HOUTLY 精选" },
   "Marketplace highlights": { km: "ចំណុចពិសេសនៃផ្សារ", en: "Marketplace highlights", 'zh-CN': "市场亮点" },
   "Featured banners": { km: "បដាពិសេស", en: "Featured banners", 'zh-CN': "精选横幅" },
-  "Featured promotion placeholder": { km: "រូបភាពជំនួសសម្រាប់ប្រូម៉ូសិន", en: "Featured promotion placeholder", 'zh-CN': "促销占位图" },
+  "Houtly — បិតស្គ្រីនទូរស័ព្ទ អ៊ុតស្កុតកុំព្យូទ័រ និងគ្រឿង Accessories ភ្នំពេញ": { en: "Houtly — phone screen protectors, computer skins and accessories in Phnom Penh", 'zh-CN': "Houtly — 金边手机贴膜、电脑贴膜及配件" },
   "New arrivals placeholder": { km: "រូបភាពជំនួសសម្រាប់ទំនិញថ្មី", en: "New arrivals placeholder", 'zh-CN': "新品占位图" },
   "Special offers placeholder": { km: "រូបភាពជំនួសសម្រាប់ការផ្តល់ជូនពិសេស", en: "Special offers placeholder", 'zh-CN': "特惠占位图" },
   "Previous banner": { km: "បដាមុន", en: "Previous banner", 'zh-CN': "上一个横幅" },
@@ -3210,10 +3210,16 @@ const state = {
   chatConversation: null
 };
 
+// Every sign-in path sets state.session, so the account and admin screens return to the page here, before anything uses them.
+{
+  let session = state.session;
+  Object.defineProperty(state, 'session', { enumerable: true, configurable: true, get: () => session, set(value) { session = value; if (value) window.HoutlyPrivate.attach(); } });
+}
+
 /* --------------------------------------------------------------------------
    3. DOM & Formatting Utilities
    -------------------------------------------------------------------------- */
-const $ = (id) => document.getElementById(id);
+const $ = (id) => window.HoutlyPrivate.byId(id);  // also finds the account and admin screens while they are out of the page
 
 const ic = (name, size = 17, extra = '') =>
   `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="${extra}">${ICON_PATHS[name] || ICON_PATHS.spark}</svg>`;
@@ -3522,6 +3528,7 @@ function openModal(id) {
   closeDropdowns();
   const modal = $(id);
   if (!modal) return;
+  if (!modal.isConnected) window.HoutlyPrivate.attach();
   openFilledPostMore(modal);
   setTimeout(() => openFilledPostMore(modal), 0);
   modal.classList.add('open');
@@ -4050,6 +4057,7 @@ document.addEventListener('click', event => {
 }, true);
 function showView(name, options = {}) {
   if (name === 'seller') name = 'home';
+  if (PRIVATE_VIEWS.includes(name) && (state.session || options.optimistic)) window.HoutlyPrivate.attach();
   const previousView = document.querySelector('.view.active')?.id?.replace(/^view-/, '') || '';
   if (name !== 'product' && typeof closeProductSheet === 'function') closeProductSheet();
   if (name !== 'profile') closeAccSheet({ now: true });
@@ -4129,6 +4137,7 @@ function showView(name, options = {}) {
   } catch {}
 
   if (!options.fromHistory && appRouteFromLocation() !== routeHash) syncAppRoute(routeHash);
+  syncSeoHead();
 
   closeDropdowns();
   if (!options.preserveScroll) window.scrollTo({ top: 0, behavior: (name === 'store' || name === 'product') ? 'instant' : 'smooth' });
@@ -4246,8 +4255,8 @@ function syncHeader() {
 
   const menu = $('profileMenu');
   // Shop accounts: «គណនីរបស់ខ្ញុំ» is already the shop (with «គ្រប់គ្រងហាង» on the account page), so no second item.
-  menu.querySelector('[data-action="seller-dashboard"]').classList.toggle('hidden', !seller);
-  menu.querySelector('[data-action="admin"]').classList.toggle('hidden', !admin);
+  menu.querySelector('[data-action="seller-dashboard"]')?.classList.toggle('hidden', !seller);
+  menu.querySelector('[data-action="admin"]')?.classList.toggle('hidden', !admin);
   menu.querySelector('[data-action="profile"]').classList.toggle('hidden', !logged);
 
   const accountAction = menu.querySelector('[data-action="login"],[data-action="logout"]');
@@ -4268,6 +4277,7 @@ function syncCartToAccount() {
 }
 
 function applyMaintenanceUI() {
+  if (state.maintenanceMode) window.HoutlyPrivate.attach('maintenance'); else window.HoutlyPrivate.detach('maintenance');
   const adminPreview = state.maintenanceMode && isAdmin();
   const blocked = state.maintenanceMode && !isAdmin();
   document.body.classList.toggle('maintenance-active', blocked);
@@ -4325,13 +4335,39 @@ function renderPayLogos() {
   const html = urls.map(url => `<img src="${esc(url)}" alt="" width="42" height="26" loading="lazy" decoding="async">`).join('');
   if (root.dataset.html !== html) { root.lastElementChild.innerHTML = html; root.dataset.html = html; }
 }
+// Title, canonical address and robots follow the open page. The home page keeps the words written in index.html.
+const SEO_ORIGIN = 'https://houtly.com';
+const SEO_HOME = { title: 'Houtly — បិតស្គ្រីនទូរស័ព្ទ អ៊ុតស្កុតកុំព្យូទ័រ និងគ្រឿង Accessories ភ្នំពេញ', description: document.querySelector('meta[name="description"]')?.content || '' };
+const PRIVATE_VIEWS = ['profile', 'seller', 'admin', 'stock'];
+function syncSeoHead() {
+  const view = document.querySelector('.view.active')?.id?.replace(/^view-/, '') || 'home', route = appRouteFromLocation().split('/')[0];
+  const priv = PRIVATE_VIEWS.includes(view) || route === 'join';
+  let { title, description } = SEO_HOME;
+  if (priv) title = 'Houtly';
+  else if (view === 'category' && !state.booksPage && state.activeSubcategory !== 'all') {
+    const item = resolveMarketplaceSubcategory(state.activeCategory, state.activeSubcategory);
+    title = (window.HoutlySignboard?.nameOfCategory?.(state.activeSubcategory) || item?.label || state.activeSubcategory) + ' — Houtly ភ្នំពេញ';
+  } else if (view === 'product' && state.currentProduct?.title) {
+    title = state.currentProduct.title + ' — Houtly ភ្នំពេញ';
+    description = productDescriptionParts(state.currentProduct).short || description;
+  }
+  const url = SEO_ORIGIN + (view === 'home' ? '/' : location.pathname);
+  document.title = title;
+  const put = (selector, attribute, value) => document.head.querySelector(selector)?.setAttribute(attribute, value);
+  put('meta[name="description"]', 'content', description);
+  put('meta[name="robots"]', 'content', priv ? 'noindex, nofollow' : 'index, follow');
+  put('link[rel="canonical"]', 'href', url);
+  put('meta[property="og:title"]', 'content', title);
+  put('meta[property="og:description"]', 'content', description);
+  put('meta[property="og:url"]', 'content', url);
+}
 function applySiteBranding(data = {}) {
   state.siteBranding = { ...state.siteBranding, ...data };
   const b = state.siteBranding;
   const title = String(b.siteTitle || 'Houtly');
   const subtitle = String(b.siteSubtitle || 'ហាងលក់គ្រឿងកុំព្យូទ័រ');
 
-  document.title = `${title} · ${subtitle}`;
+  syncSeoHead();
   renderPayLogos();
   applyContactLinks(); applyContactLinks($('houtlyPlace').content);
   if ($('siteTitle')) $('siteTitle').textContent = title;
@@ -6138,6 +6174,7 @@ function openCategoryPage(category, subcategory='all', options={}) {
  const canonicalRoute=categoryRoute(category,selected.value);
  if(!options.fromHistory) syncAppRoute(canonicalRoute,{replace:samePage});
  else if(appRouteFromLocation()!==canonicalRoute) syncAppRoute(canonicalRoute,{replace:true});
+ syncSeoHead();
  // The whole shop list is on the page already, so the new category shows in this same frame.
  if(samePage && state.products.length) renderProducts();
  const categoryLoad = loadProducts();
@@ -7537,6 +7574,7 @@ function bindK24StickyHeader() {
   update();
 }
 function renderProductDetail(options = {}) {
+  syncSeoHead();
   const root = $('productDetail');
   const p = state.currentProduct;
   const vendorRecord = state.currentVendor || p?.vendors || p?.vendor || {};
@@ -20040,6 +20078,8 @@ async function boot() {
         toast('ចូលគណនីមិនបានសម្រេចទេ។ សូមសាកល្បងម្ដងទៀត។', 'error');
       }
     }
+    // Guests on a public page: account, shop and admin screens leave the page (search engines read it like a guest).
+    if (!state.session && !PRIVATE_VIEWS.includes(document.querySelector('.view.active')?.id?.replace(/^view-/, ''))) window.HoutlyPrivate.detach();
     await bookProgressLoad();
     state.routeAccessReady = true;
 

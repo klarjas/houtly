@@ -207,7 +207,6 @@
     "Find accessories": "ស្វែងរកគ្រឿងបន្លាស់",
     "សម្រាប់ {model}": "គ្រឿងបន្លាស់សម្រាប់ {model}",
     "Featured banners": "បដាពិសេស",
-    "Featured promotion placeholder": "រូបភាពជំនួសសម្រាប់ប្រូម៉ូសិន",
     "New arrivals placeholder": "រូបភាពជំនួសសម្រាប់ទំនិញថ្មី",
     "Special offers placeholder": "រូបភាពជំនួសសម្រាប់ការផ្តល់ជូនពិសេស",
     "Previous banner": "បដាមុន",
@@ -319,7 +318,6 @@
     "Find accessories": "查找配件",
     "សម្រាប់ {model}": "{model} 适用配件",
     "Featured banners": "精选横幅",
-    "Featured promotion placeholder": "促销占位图",
     "New arrivals placeholder": "新品占位图",
     "Special offers placeholder": "特惠占位图",
     "Previous banner": "上一个横幅",
@@ -431,7 +429,6 @@
     "Find accessories": "Find accessories",
     "សម្រាប់ {model}": "Accessories for {model}",
     "Featured banners": "Featured banners",
-    "Featured promotion placeholder": "Featured promotion placeholder",
     "New arrivals placeholder": "New arrivals placeholder",
     "Special offers placeholder": "Special offers placeholder",
     "Previous banner": "Previous banner",
@@ -467,7 +464,7 @@
   const marketplaceKeys = ["ផ្សារទិញលក់កម្ពុជា","ទីតាំងរបស់អ្នក","ប្រទេសកម្ពុជា","អ្នកតាមដាន","នាក់អនឡាញ","គ្រប់ប្រភេទ","ស្វែងរកតាមឈ្មោះ ID ឬប្រភេទ...","ស្វែងរក","ប្រកាស","រក្សាទុក","ទំនិញដែលបានរក្សាទុក","ផលិតផលដែលអ្នកចាប់អារម្មណ៍","ការបញ្ជាទិញ","ការជូនដំណឹង","ភ្ញៀវ","មិនទាន់ចូលគណនី","សួស្តី!","សូមស្វាគមន៍មកកាន់ Houtly","គណនីរបស់ខ្ញុំ","គ្រប់គ្រងហាង","ផ្ទាំងគ្រប់គ្រង","ចូល / ប្តូរគណនី","ប្រភេទប្រកាស","ទាំងអស់","ផលិតផល","ការងារ","អចលនទ្រព្យ","ប្រភេទទាំងអស់","ប្រកាសទាំងអស់","ប្រភេទផលិតផល","ទំនិញទាំងអស់","កំពុងផ្ទុកទំនិញ...","រកមិនឃើញទំនិញទេ","សាកល្បងពាក្យស្វែងរក ឬប្រភេទផ្សេងទៀត។"];
   marketplaceKeys.push("HOUTLY MARKETPLACE","Discover something you’ll love.","Explore trusted shops and great finds.","NEW ARRIVALS","Find your next favorite thing.","Browse new products from local sellers.","HOUTLY PICKS","Good finds. One marketplace.","Shop across categories in one place.","Accessories for your devices.");
   marketplaceKeys.push("Contact Houtly","Screen protectors and computer skins for all types.","Call us","Visit our shop","ផ្លូវកម្ពុជាក្រោម (St.128), ផ្ទះលេខ 431Eo, ខាងលិចស្តុប D.N. (ស្តុប iBC) ប្រហែល 250 ម៉ែត្រ ជាប់ BRED BANK, ភ្នំពេញ។","Open map","Facebook page");
-  marketplaceKeys.push("Marketplace highlights","Featured banners","Featured promotion placeholder","New arrivals placeholder","Special offers placeholder","Previous banner","Next banner","Banner 1","Banner 2","Banner 3","Shop new arrivals placeholder","Featured deals placeholder","EXPLORE MORE","New arrivals","Featured finds");
+  marketplaceKeys.push("Marketplace highlights","Featured banners","New arrivals placeholder","Special offers placeholder","Previous banner","Next banner","Banner 1","Banner 2","Banner 3","Shop new arrivals placeholder","Featured deals placeholder","EXPLORE MORE","New arrivals","Featured finds");
   marketplaceKeys.push("ប្រព័ន្ធសម្រាប់លក់","ផលិតផលឌីជីថល","ជ្រើសរើសប្រព័ន្ធអាជីវកម្មដែលអ្នកត្រូវការ។","ប្រព័ន្ធ POS","ប្រព័ន្ធ Website","ប្រព័ន្ធគ្រប់គ្រងស្តុក","ប្រព័ន្ធភោជនីយដ្ឋាន","ប្រព័ន្ធកក់សេវាកម្ម","ប្រព័ន្ធគិតលុយ និងគ្រប់គ្រងការលក់សម្រាប់ហាង។","បង្កើត Website សម្រាប់អាជីវកម្ម និងហាងរបស់អ្នក។","គ្រប់គ្រងទំនិញ ចំនួនស្តុក និងប្រវត្តិចេញចូល។","គ្រប់គ្រងតុ ការកុម្ម៉ង់ និងការទូទាត់។","គ្រប់គ្រងការកក់ និងកាលវិភាគសេវាកម្ម។","អាចប្រើបាន","កំពុងរៀបចំ","នឹងមានក្នុងពេលឆាប់ៗ","មើលព័ត៌មាន","សាកល្បង Demo");
   marketplaceKeys.push("ស្ថានភាព","ប្រភេទតម្លៃ","ថ្មី","ចាស់","ទើបមកដល់","Free","Pay");
   marketplaceKeys.push("បានមើលថ្មីៗ","បានមើល","កន្ត្រក","ដំឡើងកម្មវិធី","ដំណឹង","គ្រប់គ្រងស្តុក","អ្នកគ្រប់គ្រង");
