@@ -9849,16 +9849,6 @@ html body .tag-chip.is-chosen,html body .tag-chip.is-active{background:var(--the
 html body .tag-chip.is-active small{color:var(--theme-accent)}
 html body .tag-chip.is-chosen button{display:grid;place-items:center;width:16px;height:16px;margin-right:-4px;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer}
 
-/* form */
-html body .product-tag-field{display:flex;flex-direction:column;gap:6px}
-html body .product-tag-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-html body .product-tag-head small,html body .product-tag-hint{color:var(--theme-muted);font-size:11px}
-html body .product-tag-box{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:44px;padding:6px 8px;border:1px solid var(--theme-border);border-radius:12px;background:var(--theme-surface)}
-html body .product-tag-box:focus-within{border-color:var(--theme-accent)}
-html body .product-tag-box .tag-list{display:contents}
-html body .product-tag-input{flex:1;min-width:140px;height:30px;padding:0 4px;border:0!important;outline:0;box-shadow:none!important;background:transparent!important;color:var(--theme-heading);font-size:13px}
-html body .product-tag-input::placeholder{color:var(--theme-muted)}
-
 /* Chat message box: no scrollbar arrows (still scrolls when the text is long) */
 html body #sellerChatModal #sellerChatInput{scrollbar-width:none;-ms-overflow-style:none;overflow-y:auto}
 html body #sellerChatModal #sellerChatInput::-webkit-scrollbar{display:none;width:0;height:0}
@@ -17557,16 +17547,10 @@ html[data-theme] body #productFormModal .product-form-grid .field::placeholder {
 }
 html[data-theme] body #productFormModal .product-form-grid .cambodia-location-picker { gap: 9px; }
 html[data-theme] body #productFormModal .product-form-grid [data-location-summary],
-html[data-theme] body #productFormModal .product-form-grid .product-tag-hint,
 html[data-theme] body #productFormModal .product-form-grid #productShortDescCount {
   color: var(--theme-muted);
   font-size: 11px;
   font-weight: 400;
-}
-html[data-theme] body #productFormModal .product-form-grid .product-tag-box {
-  border-color: var(--theme-border);
-  border-radius: 9px;
-  background: var(--theme-control);
 }
 html[data-theme] body #productFormModal .product-form-optional { margin: 0 0 20px; }
 html[data-theme] body #productFormModal .product-form-image-section {
@@ -17769,12 +17753,6 @@ html[data-theme] body #productFormModal .product-form-box .product-form-grid :is
 html[data-theme] body #productFormModal .product-form-box .product-form-grid > label.product-field-wide:has(textarea),
 html[data-theme] body #productFormModal .product-form-box .product-form-grid > label.product-field-wide:has(#productYoutubeVideoUrl){grid-template-columns:minmax(0,1fr);gap:6px;padding:14px 0}
 html[data-theme] body #productFormModal .product-form-box .product-form-grid textarea.field{padding:8px 10px;background:transparent}
-html[data-theme] body #productFormModal .product-form-box .product-form-grid .product-tag-field{padding:14px 0;border-bottom:0}
-html[data-theme] body #productFormModal .product-form-box .product-tag-box{border-color:transparent;background:transparent;box-shadow:none}
-html[data-theme] body #productFormModal .product-form-box .product-tag-box:focus-within{border-color:transparent;box-shadow:0 0 0 2px var(--theme-accent-soft)}
-html[data-theme] body #productFormModal .product-form-box .product-tag-box .product-tag-input{border:0;background:transparent}
-html[data-theme] body #productFormModal .product-form-box .tag-chip{border-color:transparent;background:var(--theme-accent-soft)}
-html[data-theme] body #productFormModal .product-form-box .tag-chip:hover{border-color:transparent;background:var(--theme-accent-soft)}
 html[data-theme] body #productFormModal .product-form-box .product-stock-hint{grid-column:2;margin-top:-4px;padding:0 10px}
 /* photos: one group too */
 html[data-theme] body #productFormModal .product-form-box :is(.product-album-picker,.product-album-empty){border:0;border-radius:0;background:none}
@@ -17865,3 +17843,6 @@ html body #toastArea .toast:hover .toast-timer{animation-play-state:paused}
   html body #toastArea :is(.toast,.toast.is-leaving,.toast-icon){animation:none}
   html body #toastArea .toast-timer{display:none}
 }
+
+/* Post form: a sub-category without types hides the «ប្រភេទលម្អិត» row */
+html[data-theme] body #productFormModal .product-form-box .product-form-grid > label[hidden]{display:none}

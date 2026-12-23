@@ -1477,6 +1477,12 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "Case & Cooling": { 'zh-CN': "机箱 / 散热", en: "Case & Cooling" },
   "Backpack": { 'zh-CN': "双肩包", en: "Backpack" },
   "Sleeve": { 'zh-CN': "内胆包", en: "Sleeve" },
+  "Computer Bag": { 'zh-CN': "电脑包", en: "Computer Bag" },
+  "Hard Case": { 'zh-CN': "硬壳包", en: "Hard Case" },
+  "សម្ភារៈផលិត": { 'zh-CN': "材质", en: "Material" },
+  "Nylon": { 'zh-CN': "尼龙", en: "Nylon" },
+  "Polyester": { 'zh-CN': "聚酯纤维", en: "Polyester" },
+  "Neoprene": { 'zh-CN': "氯丁橡胶", en: "Neoprene" },
   "Messenger Bag": { 'zh-CN': "单肩包", en: "Messenger Bag" },
   "Mechanical Keyboard": { 'zh-CN': "机械键盘", en: "Mechanical Keyboard" },
   "Wireless Keyboard": { 'zh-CN': "无线键盘", en: "Wireless Keyboard" },
@@ -4542,7 +4548,7 @@ function productDetailSpecEntries(product = {}) {
     resolution:'កម្រិតបង្ហាញ', gpu:'ក្រាហ្វិក (GPU)', battery:'ថ្ម',
     battery_health:'សុខភាពថ្ម', battery_life:'អាយុកាលថ្ម', weight:'ទម្ងន់',
     color:'ពណ៌', os:'ប្រព័ន្ធប្រតិបត្តិការ', connectivity:'ការតភ្ជាប់',
-    camera:'កាមេរ៉ា', water_resistance:'ធន់នឹងទឹក', material:'សម្ភារៈ',
+    camera:'កាមេរ៉ា', water_resistance:'ធន់នឹងទឹក', material:'សម្ភារៈផលិត',
     warranty:'ការធានា', dimensions:'វិមាត្រ', size:'ទំហំ', capacity:'ទំហំផ្ទុក', compatibility:'ប្រើជាមួយ',
     year:'ឆ្នាំផលិត', engine:'ម៉ាស៊ីន', transmission:'ប្រអប់លេខ', fuel_type:'ប្រភេទប្រេង', mileage:'ចម្ងាយបើកបរ',
     tax_documents:'ឯកសារពន្ធ', gender:'សម្រាប់ភេទ'
@@ -5211,8 +5217,8 @@ function inferMarketplaceSubcategory(item) {
     ],
     computer_accessories: [
       // Positions follow MARKETPLACE_TAXONOMY.computer_accessories.subs.
-      [/screen protector/, 0], [/computer skin|skin wrap/, 1], [/phone case|phone accessor/, 2],
-      [/computer bag|laptop bag/, 3], [/keyboard/, 4], [/mouse/, 5], [/charger|power adapter/, 6],
+      [/screen protector/, 0], [/computer skin|skin wrap/, 1], [/phone case|phone accessor|case.*cover|phone holder/, 2],
+      [/computer bag|laptop bag|backpack|messenger bag|sleeve|hard case/, 3], [/keyboard/, 4], [/mouse/, 5], [/charger|power adapter/, 6],
       [/cable|adapter/, 7], [/webcam/, 8], [/headphone|speaker/, 9], [/other accessor/, 10]
     ],
     phones: [
@@ -6421,48 +6427,10 @@ function openReviewPhotoViewer(urls, index = 0) {
   releaseBack = overlayBackGuard(close);
 }
 
-// Product tags: suggestions per category (Khmer is stored; translations live in MARKETPLACE_UI_MESSAGES).
-const PRODUCT_TAG_SUGGESTIONS = {
-  _common: ['តម្លៃសមរម្យ', 'ថ្មីក្នុងប្រអប់', 'មានធានា', 'ដឹកជញ្ជូនដល់ផ្ទះ'],
-  computers: ['សម្រាប់សិស្ស', 'ការិយាល័យ', 'Gaming', 'Design & Editing', 'Coding', 'ស្រាល ងាយកាន់', 'ថ្មប្រើបានយូរ', 'Copilot+ PC', 'Touchscreen', '2-in-1'],
-  computer_accessories: ['Wireless', 'Gaming', 'ការិយាល័យ', 'USB-C', 'RGB', 'សម្រាប់ Laptop'],
-  phones: ['កាមេរ៉ាល្អ', 'ថ្មប្រើបានយូរ', 'Gaming', 'សម្រាប់សិស្ស', '5G', 'ពីរស៊ីម'],
-  vehicles: ['សន្សំប្រេង', 'ក្រដាសពន្ធគ្រប់', 'សម្រាប់គ្រួសារ', 'សម្រាប់សិស្ស', 'EV / Hybrid'],
-  fashion: ['បុរស', 'នារី', 'កុមារ', 'ទៅធ្វើការ', 'កីឡា'],
-  furniture: ['បន្ទប់គេង', 'បន្ទប់ទទួលភ្ញៀវ', 'ការិយាល័យ', 'ផ្ទះបាយ', 'កន្លែងតូច'],
-  property: ['ជិតសាលារៀន', 'ជិតផ្សារ', 'មានចំណត']
-};
+// Product tags: the form no longer shows them (owner 2026-12-23); saved tags are kept on save and still help search.
 const PRODUCT_TAG_LIMIT = 10;
-function productTagSuggestions(category) {
-  return [...new Set([...(PRODUCT_TAG_SUGGESTIONS[category] || []), ...PRODUCT_TAG_SUGGESTIONS._common])];
-}
 function productTagsOf(item) {
   return Array.isArray(item?.tags) ? item.tags.filter(Boolean) : [];
-}
-function cleanProductTag(value) {
-  return String(value || '').replace(/[%_(),{}"\\#]/g, '').replace(/\s+/g, ' ').trim().slice(0, 30);
-}
-function renderProductTagPicker() {
-  const chosenEl = $('productTagChosen'), suggestEl = $('productTagSuggest');
-  if (!chosenEl || !suggestEl) return;
-  const tags = state.productFormTags || [];
-  const lower = new Set(tags.map(t => t.toLowerCase()));
-  chosenEl.innerHTML = tags.map((tag, index) => '<span class="tag-chip is-chosen">' + esc(tag) + '<button type="button" data-tag-remove="' + index + '" aria-label="ដកស្លាកចេញ">' + ic('x', 12) + '</button></span>').join('');
-  chosenEl.hidden = !tags.length;
-  const full = tags.length >= PRODUCT_TAG_LIMIT;
-  suggestEl.innerHTML = productTagSuggestions($('productCategory')?.value).filter(t => !lower.has(t.toLowerCase()))
-    .map(tag => '<button type="button" class="tag-chip" data-tag-add="' + esc(tag) + '"' + (full ? ' disabled' : '') + '>+ ' + esc(tag) + '</button>').join('');
-  const count = $('productTagCount'); if (count) count.textContent = tags.length + '/' + PRODUCT_TAG_LIMIT;
-  const input = $('productTagInput'); if (input) input.disabled = full;
-}
-function addProductFormTag(value) {
-  const tag = cleanProductTag(value);
-  const tags = state.productFormTags || (state.productFormTags = []);
-  if (!tag || tags.some(t => t.toLowerCase() === tag.toLowerCase())) return;
-  if (tags.length >= PRODUCT_TAG_LIMIT) { toast('អាចដាក់ស្លាកបានអតិបរមា ១០។', 'warning'); return; }
-  tags.push(tag);
-  renderProductTagPicker();
-  if ($('productForm')) schedulePostingDraftSave($('productForm'), 'product');
 }
 
 function renderProductDetailMarkup(root, markup, options = {}) {
@@ -9993,7 +9961,7 @@ const PRODUCT_SPEC_KEYS = {
   'ស្ថានភាពធានា':'warranty','Warranty':'warranty','ប្រភេទ Connection':'connectivity','Compatibility':'compatibility','ត្រូវនឹងម៉ូដែល / ទំហំ':'compatibility',
   'ឆ្នាំផលិត':'year','ចំណុះម៉ាស៊ីន (cc)':'engine','ប្រអប់លេខ':'transmission','ប្រភេទប្រេង':'fuel_type',
   'ចម្ងាយបើកបរ (km)':'mileage','ឯកសារពន្ធ':'tax_documents',
-  'ទំហំ / Size':'size','សម្រាប់ភេទ / Gender':'gender','សម្ភារៈ':'material','ទំហំ (បណ្តោយ × ទទឹង × កម្ពស់)':'dimensions'
+  'ទំហំ / Size':'size','សម្រាប់ភេទ / Gender':'gender','សម្ភារៈ':'material','សម្ភារៈផលិត':'material','ទំហំ (បណ្តោយ × ទទឹង × កម្ពស់)':'dimensions'
 };
 const PRODUCT_SPEC_FIELDS = {
   computers: ['ម៉ាក / Brand','ម៉ូដែល / Model','CPU','RAM','Storage','GPU','ទំហំអេក្រង់','Operating System','ពណ៌','ទម្ងន់','Battery (Wh)'],
@@ -10003,6 +9971,12 @@ const PRODUCT_SPEC_FIELDS = {
   property: ['ទីតាំងលម្អិត','ទំហំដី (m²)','ទំហំសំណង់ (m²)','បន្ទប់គេង','បន្ទប់ទឹក','ប្រភេទប្លង់'],
   fashion: ['ម៉ាក / Brand','ទំហំ / Size','ពណ៌','សម្ភារៈ','សម្រាប់ភេទ / Gender'],
   furniture: ['ម៉ាក / Brand','សម្ភារៈ','ទំហំ (បណ្តោយ × ទទឹង × កម្ពស់)','ពណ៌','ស្ថានភាព']
+};
+// Accessories whose attributes differ from the category's list (keys are the MARKETPLACE_TAXONOMY names).
+const SUBCATEGORY_SPEC_FIELDS = {
+  'បិតស្គ្រីនទូរស័ព្ទ និង Tablet': ['ម៉ាក / Brand','ម៉ូដែល / Model','ពណ៌','ត្រូវនឹងម៉ូដែល / ទំហំ','Warranty'],
+  'អ៊ុតស្កុតកុំព្យូទ័រ (Computer Skins)': ['ម៉ាក / Brand','ម៉ូដែល / Model','ពណ៌','ត្រូវនឹងម៉ូដែល / ទំហំ','Warranty'],
+  'កាបូប Laptop': ['ម៉ាក / Brand','ម៉ូដែល / Model','ពណ៌','សម្ភារៈផលិត','ត្រូវនឹងម៉ូដែល / ទំហំ','Warranty']
 };
 const PRODUCT_DETAIL_SPEC_FIELDS = {
   'CPU': ['CPU Brand (Intel / AMD)','CPU Series & Model','Generation','Socket','Cores / Threads','Base / Boost Clock (GHz)'],
@@ -10032,6 +10006,8 @@ const SUBCATEGORY_TYPES = {
   computer_accessories: {
     // Keys are the MARKETPLACE_TAXONOMY names. Shown as chips inside each category (owner 2026-12-22).
     "បិតស្គ្រីនទូរស័ព្ទ និង Tablet": ['ទូរស័ព្ទ', 'Tablet'],
+    'គ្រឿងបន្លាស់ទូរស័ព្ទ': ['Case & Cover', 'Phone Holder'],
+    'កាបូប Laptop': ['Backpack', 'Messenger Bag', 'Sleeve', 'Hard Case'],
     'Keyboard': ['Cable', 'Bluetooth', 'Wireless 2.4G'],
     'Mouse': ['Cable', 'Bluetooth', 'Wireless 2.4G'],
     'Chargers': ['Laptop', 'USB-C / PD', 'Power Bank'],
@@ -10086,6 +10062,8 @@ function subcategoryTypes(category, subcategory) {
 const CONNECTION_GUESSES = [[/bluetooth|ប៊្លូធូស/, 'Bluetooth'], [/2\.4\s*g|wireless|ឥតខ្សែ/, 'Wireless 2.4G'], [/\b(usb|wired|cable)\b|មានខ្សែ/, 'Cable']];
 const PRODUCT_TYPE_GUESSES = {
   "បិតស្គ្រីនទូរស័ព្ទ និង Tablet": [[/\b(ipad|tablet|tab)\b/, 'Tablet'], [/\b(iphone|galaxy|redmi|oppo|vivo|phone)\b|ទូរស័ព្ទ/, 'ទូរស័ព្ទ']],
+  'គ្រឿងបន្លាស់ទូរស័ព្ទ': [[/\b(holder|stand)\b/, 'Phone Holder'], [/\b(case|cover)\b|ស្រោម/, 'Case & Cover']],
+  'កាបូប Laptop': [[/backpack|ស្ពាយក្រោយ/, 'Backpack'], [/messenger|shoulder/, 'Messenger Bag'], [/sleeve/, 'Sleeve'], [/hard\s*case/, 'Hard Case']],
   'Keyboard': CONNECTION_GUESSES,
   'Mouse': CONNECTION_GUESSES,
   'Chargers': [[/power\s*bank/, 'Power Bank'], [/laptop/, 'Laptop'], [/usb-?c|type-?c|\bpd\b/, 'USB-C / PD']],
@@ -10120,14 +10098,16 @@ function renderProductTaxonomy(category) {
   setOptions($('productSubcategory'), 'ជ្រើសរើសផ្នែករង', (entry?.subs || []).filter(value => $('productFormModal').dataset.kind !== 'product' || value !== PRODUCT_SKIN_SUBCATEGORY));
   renderProductTypeOptions(category);
 }
-// Types follow the chosen sub-category; without one, the category's general list is used.
+// Types follow the chosen sub-category; the category's general list shows only while none is chosen.
 function renderProductTypeOptions(category = $('productCategory')?.value, keep = $('productDetailType')?.value) {
   const select = $('productDetailType');
   if (!select) return;
   const entry = LISTING_TAXONOMY.marketplace[category];
-  const types = subcategoryTypes(category, $('productSubcategory')?.value);
-  const values = types.length ? types : (entry?.details || []);
+  const subcategory = $('productSubcategory')?.value;
+  const values = [...(subcategory ? subcategoryTypes(category, subcategory) : entry?.details || [])];
   if (keep && !values.includes(keep)) values.push(keep);
+  const row = select.closest('label');
+  if (row) row.hidden = !values.length;
   select.innerHTML = '<option value="">ជ្រើសរើសប្រភេទ</option>' + values.map(value => '<option value="' + esc(value) + '"' + (value === keep ? ' selected' : '') + '>' + esc(value) + '</option>').join('');
   renderProductSpecFields(category);
 }
@@ -10215,6 +10195,7 @@ const SPEC_PRESETS = (() => {
     'ទំហំ / Size': ['XS','S','M','L','XL','XXL'],
     'សម្រាប់ភេទ / Gender': ['បុរស','នារី','Unisex','កុមារ'],
     'សម្ភារៈ': ['ឈើ','ដែក','ប្លាស្ទិក','កញ្ចក់','ក្រណាត់','ស្បែក','កប្បាស'],
+    'សម្ភារៈផលិត': ['Nylon','Polyester','Neoprene','ក្រណាត់','ស្បែក','ប្លាស្ទិក'],
     'ស្ថានភាព': ['ថ្មី','ប្រើរួចស្អាត'], 'Condition': ['ថ្មី','ប្រើរួចស្អាត'],
     'Capacity (GB / TB)': ['500GB','1TB','2TB','4TB'],
     'Interface (NVMe PCIe 3.0 / 4.0 / 5.0)': ['NVMe PCIe 3.0','NVMe PCIe 4.0','NVMe PCIe 5.0'],
@@ -10227,7 +10208,9 @@ const SPEC_PRESETS = (() => {
   };
 })();
 // Brands come from the category list; labels ending in "(A / B / C)" offer A, B and C.
-function specPresetValues(label, category) {
+function specPresetValues(label, category, subcategory = '') {
+  // A laptop bag only fits laptops.
+  if (label === 'ត្រូវនឹងម៉ូដែល / ទំហំ' && subcategory === 'កាបូប Laptop') return SPEC_PRESETS[label].filter(value => value.startsWith('Laptop'));
   if (label === 'ម៉ាក / Brand' || label === 'Brand') return KNOWN_BRANDS[category] || [];
   if (SPEC_PRESETS[label]) return SPEC_PRESETS[label];
   const inner = String(label).match(/\(([^()]+)\)\s*$/)?.[1];
@@ -10439,18 +10422,24 @@ function bindSpecMenus(container) {
 }
 function renderProductSpecFields(category) {
   const detail = $('productDetailType')?.value || '';
-  let fields = PRODUCT_DETAIL_SPEC_FIELDS[detail] || PRODUCT_SPEC_FIELDS[category] || [];
+  const subcategory = $('productSubcategory')?.value || '';
+  const subcategoryFields = category === 'computer_accessories' ? SUBCATEGORY_SPEC_FIELDS[subcategory] : null;
+  let fields = subcategoryFields || PRODUCT_DETAIL_SPEC_FIELDS[detail] || PRODUCT_SPEC_FIELDS[category] || [];
   if ($('productFormModal').dataset.kind === 'skin') fields = fields.filter(label => !/Connection|Warranty/i.test(label));
   const stableKeys = PRODUCT_SPEC_KEYS;
+  // Changing the sub-category or type keeps what is already filled in (named fields that are still shown).
+  const filled = new Map([...$('productSpecificationFields').querySelectorAll('[data-listing-spec]')]
+    .filter(input => input.value && !input.dataset.listingSpec.startsWith('spec_')).map(input => [input.dataset.listingSpec, input.value]));
   $('productSpecificationFields').innerHTML = fields.length
     ? '<h3 class="sm:col-span-2 text-xs font-bold text-slate-300">លក្ខណៈសម្បត្តិផលិតផល</h3>' + fields.map((label,index) => {
-        const options = specPresetValues(label, category);
+        const options = specPresetValues(label, category, subcategory);
         const combo = options.length ? ' role="combobox" aria-autocomplete="list" aria-expanded="false"' : '';
         return '<div class="spec-field' + (options.length ? ' has-options' : '') + '"><label><span class="label">' + esc(label) + '</span><span class="spec-input-wrap"><input class="field" data-listing-spec="' + esc(stableKeys[label] || 'spec_' + index) + '" placeholder="' + esc(label) + '" autocomplete="off"' + combo + '>' +
           (options.length ? '<button type="button" class="spec-toggle" data-spec-toggle tabindex="-1" aria-label="បង្ហាញជម្រើស" title="បង្ហាញជម្រើស">' + ic('chevronDown', 16) + '</button>' : '') +
           '</span></label>' + specOptionsHtml(options) + (options.some(entry => entry && typeof entry === 'object' && entry.items.some(specCodePrefix)) ? '<small class="spec-code-hint">វាយលេខកូដបន្ត ឧ. 34U ឬ 500H (មិនដឹងកូដ ទុកដូច្នេះក៏បាន)</small>' : '') + '</div>';
       }).join('')
     : '';
+  $('productSpecificationFields').querySelectorAll('[data-listing-spec]').forEach(input => { if (filled.has(input.dataset.listingSpec)) input.value = filled.get(input.dataset.listingSpec); });
   bindSpecMenus($('productSpecificationFields'));
 }
 
@@ -10976,7 +10965,6 @@ async function restorePostingDraft(form, kind, draft, { skipLocation = false } =
     if (!skipLocation) restorePostingDraftLocationLevels(form, values);
     if (kind === 'product') {
       state.productFormTags = Array.isArray(draft.tags) ? draft.tags.slice(0, PRODUCT_TAG_LIMIT) : [];
-      renderProductTagPicker();
       renderProductImageAlbum();
       updateShortDescriptionCounter();
       updateProductYoutubePreview();
@@ -11242,7 +11230,6 @@ async function renderProductForm(product = null, kind = 'product') {
     $('productCategory').value = 'computer_accessories';
     if (kind === 'skin') $('productCondition').value = 'ថ្មី ១០០%';
   }
-  renderProductTagPicker();
   renderProductTaxonomy($('productCategory').value);
   if (!product && kind === 'skin') { $('productSubcategory').value = PRODUCT_SKIN_SUBCATEGORY; renderProductTypeOptions($('productCategory').value, ''); }
   if (product) {
@@ -15213,16 +15200,7 @@ function bindEvents() {
       void renderProductForm(null, kind);
     } else if (kind === 'real_estate') openPropertyListingForm();
   }));
-  $('productCategory').addEventListener('change', () => { renderProductTaxonomy($('productCategory').value); renderProductTagPicker(); });
-  $('productTagSuggest')?.addEventListener('click', e => { const b = e.target.closest('[data-tag-add]'); if (b) addProductFormTag(b.dataset.tagAdd); });
-  $('productTagChosen')?.addEventListener('click', e => { const b = e.target.closest('[data-tag-remove]'); if (b) { state.productFormTags.splice(Number(b.dataset.tagRemove), 1); renderProductTagPicker(); savePostingDraftNow($('productForm'), 'product'); } });
-  $('productTagInput')?.addEventListener('keydown', e => {
-    if (e.isComposing) return;
-    if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); addProductFormTag(e.target.value); e.target.value = ''; }
-    else if (e.key === 'Backspace' && !e.target.value && state.productFormTags?.length) { state.productFormTags.pop(); renderProductTagPicker(); }
-  });
-  $('productTagInput')?.addEventListener('blur', e => { if (e.target.value.trim()) { addProductFormTag(e.target.value); e.target.value = ''; } });
-
+  $('productCategory').addEventListener('change', () => { renderProductTaxonomy($('productCategory').value); });
   $('productDetailType').addEventListener('change', () => renderProductSpecFields($('productCategory').value));
   $('productSubcategory').addEventListener('change', () => renderProductTypeOptions($('productCategory').value, ''));
   bindListingImageAlbums();
@@ -15430,7 +15408,6 @@ function bindEvents() {
     form.reset();
     state.selectedProductImages = [];
     state.productFormTags = [];
-    renderProductTagPicker();
     renderProductImageAlbum();
     updateShortDescriptionCounter();
     updateProductYoutubePreview();
