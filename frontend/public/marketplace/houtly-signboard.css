@@ -144,12 +144,6 @@ html[data-theme] body:not(#hs) #view-product .product-variant-options button.is-
 
 
 /* ---- Support chat ---- */
-html[data-theme] .library-support-chat-drawer .library-support-chat-messages { padding: 4px; }
-html[data-theme] .library-support-chat-drawer .library-support-chat-message { border-radius: 16px 16px 16px 4px; background: var(--hs-gutter); font-size: 15px; white-space: pre-wrap; }
-html[data-theme] .library-support-chat-drawer .library-support-chat-message.is-user { border-radius: 16px 16px 4px 16px; background: var(--hs-tint-2); }
-html[data-theme] .library-support-chat-drawer :is(.library-support-chat-message small, .library-support-chat-empty) { font-size: 13px; }
-html[data-theme] .library-support-chat-drawer .library-support-chat-form textarea { resize: none; background: var(--hs-field); font-size: 16px; }
-html[data-theme] .library-support-chat-drawer .library-support-chat-form button { min-height: 44px; border-radius: 12px; background: var(--hs-tint-2); color: var(--hs-accent); font-size: 14px; font-weight: 600; }
 
 /* ---- Footer ---- */
 html[data-theme] body > footer { border-color: var(--hs-line); background: transparent; }
@@ -1426,3 +1420,39 @@ html[data-theme] body #view-profile :is(.hs-acc-sheet, .acc-panel) #accSecurityB
 :is(#mobileMarketNav .mobile-market-item, .k24-bar .k24-tab) svg { transition: transform .15s ease; }
 :is(#mobileMarketNav .mobile-market-item, .k24-bar .k24-tab):active svg { transform: scale(.88); }
 html[data-theme] body:not(#hs) > #mobileMarketNav .mobile-market-item:active { color: var(--hs-accent); }
+
+/* ===== Chat with the shop (houtly-chat.js, Note.md 13.25); the frame is `.tg-chat` in style.css ===== */
+html body #supportChat.tg-chat #supportChatInput { flex: 1; min-height: 48px; max-height: 140px; margin: 0; padding: 13px 2px; border: 0; outline: 0; resize: none; background: none; box-shadow: none; color: var(--tg-ink); font: inherit; font-size: 16px; line-height: 1.4; }
+html body #supportChat.tg-chat #supportChatInput::placeholder { color: var(--tg-muted); }
+html body #supportChat.tg-chat .sc-close { color: var(--tg-muted); }
+html body #supportChat.tg-chat .tg-av.is-logo { background: #fff; }
+html body #supportChat.tg-chat .tg-badge { background: var(--theme-accent); color: #fff; }
+html body #supportChat.tg-chat .tg-send:not(:disabled) { background: var(--theme-accent); color: #fff; }
+html[data-theme="colorful"] body #supportChat.tg-chat :is(.tg-field, .tg-send:disabled) { background: #f7f1f5; box-shadow: none; }
+html[data-theme="colorful"] body #supportChat.tg-chat .tg-msg.other .tg-bubble { background: #f4f2f7; box-shadow: none; }
+html body #supportChat.tg-chat .tg-who-text a { color: inherit; }
+html body #supportChat.tg-chat .sc-about { position: relative; z-index: 2; display: flex; align-items: center; gap: 8px; margin: 0 max(14px, calc((100% - 720px) / 2)) 4px; padding: 4px 4px 4px 14px; border-left: 3px solid var(--theme-accent); border-radius: 8px; background: var(--tg-panel); box-shadow: var(--tg-shadow); }
+html body #supportChat.tg-chat .sc-about[hidden] { display: none; }
+.sc-about > span { display: grid; flex: 1; min-width: 0; color: var(--tg-ink); line-height: 1.5; }
+.sc-about small { color: var(--theme-accent); font-size: 12px; }
+.sc-about b { overflow: hidden; font-size: 14px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+html body #supportChat.tg-chat .tg-msg.is-failed .tg-bubble { text-align: left; }
+html body #supportChat.tg-chat .tg-msg.is-failed .tg-meta, .sc-retry { color: #e02020; }
+.sc-retry { display: block; clear: both; padding-top: 4px; font-size: 12px; }
+.sc-wait { display: grid; gap: 8px; margin-top: auto; }
+.sc-wait > span { height: 36px; border-radius: 15px; }
+.sc-wait > .is-own { justify-self: end; }
+@media (min-width: 768px) {
+  html body #supportChat.tg-chat.is-solo .tg-shell { width: min(440px, 100vw); grid-template-columns: minmax(0, 1fr); }
+  html body #supportChat.tg-chat.is-solo .tg-thread { display: flex; }
+  html body #supportChat.tg-chat.is-solo :is(.tg-msgs, .tg-compose) { padding-inline: 14px; }
+  html body #supportChat.tg-chat.is-thread .tg-list .sc-close { display: none; }
+}
+@media (max-width: 767px) {
+  html body #supportChat.tg-chat.is-solo .tg-thread { transform: none; visibility: visible; transition: none; }
+  html body #supportChat.tg-chat .tg-thread .sc-close { display: none; }
+}
+html body #supportChat.tg-chat.is-solo .tg-list { display: none; }
+.sc-count[hidden] { display: none; }
+html body .ad-nav .sc-count:not([hidden]) { position: static; margin-left: auto; }
+html body #supportChat.tg-chat .tg-row-wrap:hover :is(.tg-l1 time, .tg-badge) { visibility: visible; }

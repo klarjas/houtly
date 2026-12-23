@@ -16,7 +16,7 @@ export function registerSupportChat(app, deps) {
         body: JSON.stringify({
           chat_id: String(link.telegram_user_id),
           text: 'Houtly · សារថ្មីពី ' + clean(name, 80) + '\n' + clean(body, 220) +
-            '\n\nសូមចូល Website → Admin → Live Chat ដើម្បីឆ្លើយតប។'
+            '\n\nសូមចូលគេហទំព័រ ហើយចុច «ឆាត» ដើម្បីឆ្លើយតប។'
         })
       })));
     } catch (error) { console.warn('Support chat notification failed:', clean(error.message, 200)); }
@@ -148,12 +148,12 @@ export function registerSupportChat(app, deps) {
     const body = clean(req.body.body, 4000);
     if (!body) return fail(res, 400, 'សូមសរសេរសារជាមុនសិន។');
     try {
-      let { data: conv, error } = await supabase.from('support_conversations').select('id')
+      let { data: conv, error } = await supabase.from('support_conversations').select('id,unread_admin_count')
         .eq('user_id', req.user.id).eq('status', 'open')
         .order('last_message_at', { ascending: false }).limit(1).maybeSingle();
       if (error) throw error;
       if (!conv) {
-        const created = await supabase.from('support_conversations').insert({ user_id: req.user.id }).select('id').single();
+        const created = await supabase.from('support_conversations').insert({ user_id: req.user.id }).select('id,unread_admin_count').single();
         if (created.error) throw created.error;
         conv = created.data;
       }
@@ -163,7 +163,7 @@ export function registerSupportChat(app, deps) {
       if (inserted.error) throw inserted.error;
       await supabase.from('support_conversations').update({
         last_message_at: inserted.data.created_at, last_message_preview: body.slice(0, 180),
-        unread_admin_count: 1, updated_at: new Date().toISOString()
+        unread_admin_count: (conv.unread_admin_count || 0) + 1, updated_at: new Date().toISOString()
       }).eq('id', conv.id);
       const { data: profile } = await supabase.from('profiles').select('display_name').eq('id', req.user.id).maybeSingle();
       void notifyAdmins(profile?.display_name || req.user.email || 'Customer', body);
@@ -222,7 +222,7 @@ export function registerSupportChat(app, deps) {
     const body = clean(req.body.body, 4000);
     if (!body) return fail(res, 400, 'សូមសរសេរសារជាមុនសិន។');
     try {
-      const { data: conv, error } = await supabase.from('support_conversations').select('id')
+      const { data: conv, error } = await supabase.from('support_conversations').select('id,unread_user_count')
         .eq('id', req.params.id).maybeSingle();
       if (error || !conv) return fail(res, 404, 'រកមិនឃើញសន្ទនានេះទេ។');
       const inserted = await supabase.from('support_messages').insert({
@@ -231,7 +231,7 @@ export function registerSupportChat(app, deps) {
       if (inserted.error) throw inserted.error;
       await supabase.from('support_conversations').update({
         last_message_at: inserted.data.created_at, last_message_preview: body.slice(0, 180),
-        unread_user_count: 1, updated_at: new Date().toISOString()
+        unread_user_count: (conv.unread_user_count || 0) + 1, updated_at: new Date().toISOString()
       }).eq('id', conv.id);
       res.status(201).json({ data: { message: inserted.data } });
     } catch (e) { console.error('Admin chat send failed:', e.message); fail(res, 500, 'មិនអាចផ្ញើសារបានទេ។'); }

@@ -1047,6 +1047,7 @@
           <aside class="ad-side" aria-label="ម៉ឺនុយអ្នកគ្រប់គ្រង">
             <div class="ad-me"><span class="ad-me-icon"><span data-icon="shield" data-icon-size="17"></span></span><div><b>អ្នកគ្រប់គ្រង</b><small id="adminMeName"></small></div></div>
             <p class="ad-grp">ហាង</p>
+            <button type="button" class="ad-nav" data-support-chat><span data-icon="chat" data-icon-size="17"></span><span>ឆាតអតិថិជន</span></button>
             <button type="button" class="ad-nav" data-admin-go="products"><span data-icon="package" data-icon-size="17"></span><span>គ្រប់គ្រងទំនិញ</span></button>
             <p class="ad-grp">ប្រព័ន្ធ</p>
             <button type="button" class="ad-nav" data-admin-go="system"><span data-icon="activity" data-icon-size="17"></span><span>ស្ថានភាពប្រព័ន្ធ</span><i class="ad-dot" id="adminSystemDot" hidden></i></button>
@@ -1059,6 +1060,7 @@
             <div class="ad-phead"><span class="ad-me-icon"><span data-icon="shield" data-icon-size="17"></span></span><div><b>ផ្ទាំងអ្នកគ្រប់គ្រង</b><small data-admin-me-name></small></div></div>
             <nav class="ad-tabs" aria-label="ផ្នែក">
               <button type="button" class="ad-tab" data-admin-go="products"><span data-icon="package" data-icon-size="17"></span><span>ទំនិញ</span></button>
+              <button type="button" class="ad-tab" data-support-chat><span data-icon="chat" data-icon-size="17"></span><span>ឆាត</span></button>
               <button type="button" class="ad-tab" data-admin-go="system"><span data-icon="activity" data-icon-size="17"></span><span>ប្រព័ន្ធ</span></button>
               <button type="button" class="ad-tab" data-admin-go="home"><span data-icon="home" data-icon-size="17"></span><span>ទំព័រដើម</span></button>
               <button type="button" class="ad-tab" data-admin-go="brand"><span data-icon="image" data-icon-size="17"></span><span>បដា</span></button>
@@ -1786,20 +1788,28 @@
       <div class="library-payment-body"><div id="libraryPaymentHistoryStandalone" aria-live="polite"><p>កំពុងផ្ទុកប្រវត្តិបង់ប្រាក់…</p></div></div>
     </section>
   </div>
-  <div class="modal cart-drawer library-support-chat-drawer" id="libraryPaymentChatDrawer" aria-hidden="true">
-    <section class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="libraryPaymentChatTitle">
-      <header class="cart-head">
-        <h2 id="libraryPaymentChatTitle">ឆាតជាមួយ Admin</h2>
-        <div class="library-support-chat-head-actions">
-          <button type="button" id="libraryPaymentChatReload" aria-label="ផ្ទុកឡើងវិញ">↻</button>
-          <button type="button" class="cart-close" id="libraryPaymentChatClose" aria-label="បិទ"><span data-icon="x" data-icon-size="18"></span></button>
-        </div>
-      </header>
-      <div class="library-support-chat-body">
-        <div id="libraryPaymentChatMessages" class="library-support-chat-messages" aria-live="polite"></div>
-        <form id="libraryPaymentChatForm" class="library-support-chat-form">
-          <textarea id="libraryPaymentChatInput" rows="2" maxlength="4000" placeholder="សរសេរសារ…"></textarea>
-          <button type="submit" id="libraryPaymentChatSend">ផ្ញើសារ</button>
+  <!-- Chat with the shop (houtly-chat.js): a customer sees one conversation, an Admin every customer -->
+  <div class="modal tg-chat is-empty" id="supportChat" aria-hidden="true">
+    <section class="modal-box tg-shell" role="dialog" aria-modal="true" aria-label="ឆាតជាមួយ Admin">
+      <aside class="tg-list">
+        <header class="tg-list-head">
+          <label class="tg-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="supportChatSearch" type="search" placeholder="ស្វែងរក" aria-label="ស្វែងរកសន្ទនា" autocomplete="off"></label>
+          <button type="button" class="tg-ico sc-close" data-chat-close aria-label="បិទ" title="បិទ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </header>
+        <div class="tg-rows" id="supportChatRows"></div>
+      </aside>
+      <div class="tg-thread">
+        <header class="tg-thread-head">
+          <button type="button" class="tg-ico tg-back" data-chat-back aria-label="ត្រឡប់ក្រោយ" title="ត្រឡប់ក្រោយ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <div class="tg-who"><div class="tg-head-av" id="supportChatAvatar"></div><span class="tg-who-text"><b id="supportChatTitle" data-user-content></b><small id="supportChatSub"></small></span></div>
+          <button type="button" class="tg-ico sc-close" data-chat-close aria-label="បិទ" title="បិទ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </header>
+        <div class="tg-wall" aria-hidden="true"></div>
+        <div class="tg-msgs" id="supportChatMessages" aria-live="polite"></div>
+        <div class="sc-about" id="supportChatAbout" hidden><span><small>សួរអំពី</small><b id="supportChatAboutText" data-user-content></b></span><button type="button" class="tg-ico" data-chat-about-x aria-label="ដកចេញ" title="ដកចេញ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+        <form class="tg-compose" id="supportChatForm">
+          <div class="tg-field"><textarea id="supportChatInput" rows="1" maxlength="3600" placeholder="សរសេរសារ…" aria-label="សរសេរសារ…"></textarea></div>
+          <button class="tg-send" id="supportChatSend" type="submit" aria-label="ផ្ញើសារ" title="ផ្ញើសារ"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6V10l12.6 2-12.6 2z"/></svg></button>
         </form>
       </div>
     </section>
@@ -1909,5 +1919,6 @@
   <script src="/marketplace/app.js" defer></script>
   <script src="/marketplace/library-payment.js" defer></script>
   <script src="/marketplace/houtly-signboard.js" defer></script>
+  <script src="/marketplace/houtly-chat.js" defer></script>
   </body>
 </html>
