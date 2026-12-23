@@ -1048,7 +1048,7 @@ Approved step by step on a live demo with «អនុញ្ញាត». Frontend
 
 Approved from a live demo («ស្រាល អនុញ្ញាត»). Frontend only; replaces the footer part of 13.24.
 
-- **Skyline:** the owner's own picture (`icons/houtly-skyline.webp`, transparent), used as a CSS mask, so it always has the footer's colour: soft pink, deep plum in the dark theme. Never stretch it; phones show its middle part with the «HL» shop.
+- **Skyline:** the owner's own picture (`icons/houtly-skyline.webp`, transparent), used as a CSS mask, so it always has the footer's colour: soft pink, deep plum in the dark theme. Never stretch it; phones show its middle part (temple and palace).
 - **PC (from 768px):** four columns with icons: តាមដាន ហ៊ួត លី (Facebook, Telegram), សេវាកម្មអតិថិជន (chat, my orders, my account), ប្រភេទទំនិញ (the Admin's categories), មករកហាង (numbers, address, map). Below: sign, ©, «យើងទទួលយក៖».
 - **Phones:** same content as before (sign, numbers, three icons, ©, street) plus the payment logos.
 - **Payment logos:** Admin › ការកំណត់ › ហាង › «ធនាគារដែលទទួលយក», up to 6, 240 × 150 px. With none the line is hidden. Only what the shop really accepts; the site itself takes KHQR / bank transfer and cash on delivery, no cards.
