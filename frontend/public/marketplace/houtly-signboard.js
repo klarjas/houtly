@@ -308,7 +308,7 @@
     };
     function row(p, rank) {
       const price = p.display_price ?? p.price, old = Number(p.original_price) > Number(price) ? p.original_price : null;
-      const note = rank === 0 ? `<small data-user-content>${esc(displayProductCode(p))}</small>` : `<small>${esc(T(inferMarketplaceSubcategory(p) || 'Accessories'))}</small>`;
+      const note = rank === 0 ? `<small data-user-content>${esc(displayProductCode(p))}</small>` : `<small>${esc(T(shownCategoryName(p) || 'Accessories'))}</small>`;
       return `<button type="button" role="option" tabindex="-1" data-find-id="${esc(p.id)}"><span class="hs-find-pic">${picture(p)}</span><span class="hs-find-name"><b data-user-content>${esc(p.title)}</b>${note}</span><span class="hs-find-price">${old ? `<s>${money(old)}</s>` : ''}<b>${money(price)}</b></span></button>`;
     }
     async function run() {
@@ -404,5 +404,5 @@
   renderAll();
   if (state.products.length) syncProducts();
   window.addEventListener('houtly:locale-change', renderAll);
-  window.HoutlySignboard = { placeHtml, syncProducts, setHomeLayout, setShopBanner, renderCats, tileArt, categoryTiles, categories, homeCats, getHomeLayout: () => layout };
+  window.HoutlySignboard = { placeHtml, syncProducts, setHomeLayout, setShopBanner, renderCats, tileArt, categoryTiles, categories, homeCats, nameOfCategory: value => homeCats({ withHidden: true }).find(item => item.value === value)?.custom || '', getHomeLayout: () => layout };
 })();

@@ -5006,10 +5006,12 @@ function productSearchRank(item, term) {
 }
 // The one product card of the shop: home rows, shelf, category, search, similar items and account feed (owner 2026-12-22).
 // No border; the photo fills the width; name and category stay on one line each. Styles: «Product card» in houtly-signboard.css.
+// The name the Admin gave a category, wherever a product shows its own.
+const shownCategoryName = item => { const value = inferMarketplaceSubcategory(item); return window.HoutlySignboard?.nameOfCategory?.(value) || value || CATEGORIES[item.category] || ''; };
 function productCard(p, index = 0) {
   const image = (p.product_images || []).filter(item => item.image_url).sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0))[0]?.image_url || '';
   const price = p.display_price ?? p.price;
-  const category = inferMarketplaceSubcategory(p) || CATEGORIES[p.category] || '';
+  const category = shownCategoryName(p);
   const off = parseInt(discountPercent(p.original_price, price), 10) || 0;
   const soldOut = !isInStock(p.stock, stockQuantityOf(p));
   const saved = isItemSaved('product', p.id);
@@ -6078,11 +6080,12 @@ function renderCategoryPage(category) {
  
  const error=$('categoryNotFound'); if(error) error.hidden=true;
  
+ const selectedName=window.HoutlySignboard?.nameOfCategory?.(selected.value)||selected.label;
  const crumbCategory=$('categoryPageBreadcrumb');
  crumbCategory.textContent=meta.label_km || meta.title; crumbCategory.dataset.category=category;
  crumbCategory.setAttribute('aria-current',selected.value==='all'?'page':'false');
  const crumbSub=$('categoryPageBreadcrumbSub');
- if(crumbSub){ crumbSub.textContent=selected.value==='all'?'':selected.label; crumbSub.hidden=selected.value==='all'; crumbSub.dataset.category=category; crumbSub.dataset.categorySub=selected.value; crumbSub.setAttribute('aria-current',selected.value!=='all'?'page':'false'); }
+ if(crumbSub){ crumbSub.textContent=selected.value==='all'?'':selectedName; crumbSub.hidden=selected.value==='all'; crumbSub.dataset.category=category; crumbSub.dataset.categorySub=selected.value; crumbSub.setAttribute('aria-current',selected.value!=='all'?'page':'false'); }
  const crumbSeparator=$('categoryPageBreadcrumbSeparator'); if(crumbSeparator) crumbSeparator.hidden=selected.value==='all';
  
  const tiles=$('categorySubcategoryTiles');
@@ -6097,7 +6100,7 @@ function renderCategoryPage(category) {
  const pageIcon=$('categoryPageIcon'); if(pageIcon) pageIcon.innerHTML=meta.icon||'';
  const pageDescription=$('categoryPageDescription'); if(pageDescription){ pageDescription.dataset.base=String(meta.description||''); pageDescription.textContent=pageDescription.dataset.base; }
  const resultsBar=$('categoryResultsBar'); if(resultsBar) resultsBar.hidden=false;
- const resultsTitle=$('categoryResultsTitle'); if(resultsTitle) resultsTitle.textContent=selected.value==='all'?'ទំនិញទាំងអស់':selected.label;
+ const resultsTitle=$('categoryResultsTitle'); if(resultsTitle) resultsTitle.textContent=selected.value==='all'?'ទំនិញទាំងអស់':selectedName;
  const sortSelect=$('categorySortSelect'); if(sortSelect) sortSelect.value=state.marketplaceSort||'newest';
  document.querySelectorAll('[data-price-type-filter]').forEach(input => { input.checked = input.value === (state.activePriceType || 'all'); });
  updateMarketplaceCategoryHeading();
@@ -7549,7 +7552,7 @@ function renderProductDetail(options = {}) {
   const stockLeft = stockQuantityOf(stockItem);
   const inStock = isInStock(stockItem.stock, stockLeft);
   const stockLabel = inStock ? 'មានស្តុក' : 'អស់ស្តុក';  // buyers never see how many are left (owner 2026-12-23)
-  const categoryName = inferMarketplaceSubcategory(p) || CATEGORIES[p.category] || 'ទំនិញ';
+  const categoryName = shownCategoryName(p) || 'ទំនិញ';
   const qtyHtml = p.category !== 'vehicles' && inStock ? `<b>ចំនួន</b><div class="product-qty" role="group" aria-label="ចំនួន"><button type="button" data-product-qty="-1" aria-label="បន្ថយ">−</button><output data-product-qty-value aria-live="polite">1</output><button type="button" data-product-qty="1" aria-label="បន្ថែម">+</button></div>` : '';
   const related = state.products.filter((item) => String(item.id) !== String(p.id) && (item.category === p.category || String(item.vendor_id) === String(p.vendor_id))).slice(0, 6);
 
