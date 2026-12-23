@@ -13,7 +13,7 @@
   const imageOf = slug => state.siteBranding?.categoryImages?.['sub:' + slug] || '';
   const TABS = [['cat', 'ប្រភេទ'], ['brand', 'ម៉ាក'], ['slide', 'Slide & Title'], ['shop', 'ហាង'], ['wm', 'Watermark']];
   // Rows of GROUPS shown in each of these two tabs.
-  const TAB_GROUPS = { slide: [1, 2], shop: [0, 3, 4] };
+  const TAB_GROUPS = { slide: [1, 2], shop: [0, 3, 5, 4] };
   let tab = 'cat', find = '';
 
   /* ---------- What the shop sells, to count and name the products ---------- */
@@ -198,7 +198,10 @@
       read: b => ({ contact_telegram: b.contactLinks?.telegram || '', contact_map: b.contactLinks?.map || '', contact_facebook: b.contactLinks?.facebook || '' }) },
     { title: 'App និងផ្ទាំងបើក', icon: 'download', note: () => T('ឈ្មោះ App និងរូបពេលបើក'),
       fields: [text('pwaShortName', 'ឈ្មោះក្រោមរូប App', '', 24), picture('splashScreen', 'រូបពេលបើក App', 'គ្មានរូប ប្រើ Logo ហាង', true), text('splashTitle', 'ចំណងជើង', '', 80), text('splashSubtitle', 'អក្សរតូច', '', 160), colour('splashBackgroundColor', 'ពណ៌ផ្ទៃ'), colour('splashTextColor', 'ពណ៌អក្សរ'), colour('pwaThemeColor', 'ពណ៌ App')],
-      read: b => ({ pwaShortName: b.pwaShortName || b.siteTitle || '', splashScreen: b.splashScreenUrl || '', splashTitle: b.splashTitle || '', splashSubtitle: b.splashSubtitle || '', splashBackgroundColor: b.splashBackgroundColor || '#171A21', splashTextColor: b.splashTextColor || '#FFFFFF', pwaThemeColor: b.pwaThemeColor || '#1B2838' }) }
+      read: b => ({ pwaShortName: b.pwaShortName || b.siteTitle || '', splashScreen: b.splashScreenUrl || '', splashTitle: b.splashTitle || '', splashSubtitle: b.splashSubtitle || '', splashBackgroundColor: b.splashBackgroundColor || '#171A21', splashTextColor: b.splashTextColor || '#FFFFFF', pwaThemeColor: b.pwaThemeColor || '#1B2838' }) },
+    { title: 'ធនាគារដែលទទួលយក', icon: 'wallet', note: () => fill('{n} / 6 រូប', { n: PAY_LOGO_KEYS.filter(imageOf).length }),
+      fields: [{ kind: 'logos', key: 'pay' }], hint: 'បង្ហាញខាងក្រោមគេហទំព័រ។ ដាក់តែអ្វីដែលហាងទទួល។',
+      read: () => ({ pay: PAY_LOGO_KEYS.map(imageOf) }) }
   ];
   const FILE_FIELDS = ['logo', 'favicon', 'splashScreen'];
   // The server replaces the whole brand record, so what this group does not hold is sent back unchanged.
@@ -224,6 +227,17 @@
       if (url) { const form = new FormData(); form.append('slot', String(index)); form.append('file', files.get(url)); result = await apiUploadRequest('/api/admin/hero-image', form, sending); }
       else result = await api('/api/admin/hero-image/' + index, { method: 'DELETE', silent: true });
       applySiteBranding({ ...(result.data || {}), heroImages: result.data?.heroImages || [] });
+    }
+    say(T('កំពុងរក្សាទុក…'));
+  }
+
+  // Payment logos are kept with the category pictures (`sub:pay-1` … `sub:pay-6`); only the changed ones are sent.
+  async function savePayLogos(urls) {
+    for (const [index, url] of urls.entries()) {
+      const key = PAY_LOGO_KEYS[index];
+      if (url === imageOf(key)) continue;
+      if (url) await sendImage(key, files.get(url), sending); else await dropImage(key);
+      renderPayLogos();
     }
     say(T('កំពុងរក្សាទុក…'));
   }
@@ -294,6 +308,7 @@
     if (item.kind === 'text') return field(id, item.label, inputHtml(id, item.key, value, T(item.placeholder), item.max, item.type));
     if (item.kind === 'colour') return `<label class="st-line"><span class="st-label">${esc(T(item.label))}</span><input type="color" data-st-key="${item.key}" value="${esc(value)}"></label>`;
     if (item.kind === 'choice') return `<div class="st-field"><span class="st-label">${esc(T(item.label))}</span><div class="st-seg" role="radiogroup" aria-label="${esc(T(item.label))}">${item.options.map(([key, name]) => `<button type="button" role="radio" aria-checked="${value === key}" data-st-choice="${item.key}:${key}">${esc(T(name))}</button>`).join('')}</div></div>`;
+    if (item.kind === 'logos') return `<div class="st-field"><p class="st-size"><b>${esc(T('ទំហំរូប៖ 240 × 150 px'))}</b><span>${esc(T('រូបផ្តេក PNG, JPG ឬ WEBP · ដាក់បានដល់ 6'))}</span></p><div class="st-logos">${value.map((url, index) => `<div class="st-logo"><button type="button" data-st-pick="${item.key}:${index}" aria-label="${esc(T(url ? 'ប្តូររូប' : 'ដាក់រូប'))} ${index + 1}">${url ? `<img src="${esc(url)}" alt="">` : `${icon('plus')}<span>240 × 150</span>`}</button>${url ? `<button type="button" class="st-logo-x" data-st-clear="${item.key}:${index}" aria-label="${esc(T('ដករូបចេញ'))} ${index + 1}" title="${esc(T('ដករូបចេញ'))}">${icon('x', 14)}</button>` : ''}</div>`).join('')}</div></div>`;
     if (item.kind === 'banners') return `<div class="st-field"><span class="st-label">${esc(T(item.label))}</span><div class="st-banners">${value.map((url, index) => `<div class="st-banner">${url ? `<img src="${esc(url)}" alt=""><button type="button" class="st-over" data-st-clear="hero:${index}" aria-label="${esc(T('ដករូបចេញ'))}" title="${esc(T('ដករូបចេញ'))}">${icon('x', 14)}</button>` : `<button type="button" data-st-pick="hero:${index}">${icon('plus')}<span>${esc(fill('រូប {n}', { n: index + 1 }))}</span></button>`}</div>`).join('')}</div></div>`;
     return `<div class="st-field"><span class="st-label">${esc(T(item.label))}</span><div class="st-photo is-small">${thumb(value ? `<img src="${esc(value)}" alt="">` : icon('image', 24), value ? '' : 'is-icon')}<div>${pickButton(item.key, value ? 'ប្តូររូប' : 'ដាក់រូប')}${value && item.clear ? clearButton(item.key, 'ដករូបចេញ') : item.hint ? `<p class="st-info">${esc(T(item.hint))}</p>` : ''}</div></div></div>`;
   }
@@ -365,6 +380,7 @@
   async function saveGroup(group, data) {
     const at = GROUPS.indexOf(group);
     if (at === 2) { await saveLayout(next => { Object.entries(data).forEach(([key, title]) => { next.sections[key] = { ...next.sections[key], title: title.trim() }; }); }); return; }
+    if (at === 5) { await savePayLogos(data.pay); return; }
     if (at !== 1) { await saveBranding(data); return; }
     await saveBanners(data.hero);
     await saveLayout(next => { next.banner = { ...next.banner, title: data.title.trim(), subtitle: data.subtitle.trim(), height: data.height }; });

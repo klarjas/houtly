@@ -149,6 +149,8 @@
     if (!menu) return;
     menu.innerHTML = `<button type="button" ${goTo('all')}><span class="hs-menu-all" aria-hidden="true">${ic('grid', 22)}</span><span>${esc(T('ទំនិញទាំងអស់'))}</span></button>`
       + homeCats().map(item => `<button type="button" ${goTo(item.value)}>${tileArt(item.slug)}<span>${catName(item)}</span></button>`).join('');
+    const foot = $id('hsFootCats');
+    if (foot) foot.innerHTML = homeCats().map(item => `<button type="button" ${goTo(item.value)}>${catName(item)}</button>`).join('');
     syncCategoryButton();
   }
   // The box names the category that is open; a search from it stays in that category.
