@@ -86,7 +86,7 @@
   };
   // The Admin's picture for a sub-category (Admin › ទំព័រដើម) replaces the drawing.
   const catImage = slug => state.siteBranding?.categoryImages?.['sub:' + slug] || '';
-  const tileArt = slug => catImage(slug)
+  const tileArt = (slug, drawn = false) => !drawn && catImage(slug)
     ? `<span class="hs-cat-img"><img src="${esc(catImage(slug))}" alt="" loading="lazy" decoding="async"></span>`
     : `<svg viewBox="0 0 200 200" aria-hidden="true">${(TILE_ART[slug] || TILE_ART['other-accessories'])()}</svg>`;
   const goTo = value => `data-home-category data-category="${CATEGORY}" data-home-subcategory="${esc(value)}"`;
@@ -169,8 +169,13 @@
   /* ---------- 4. Home: newest products and skins ---------- */
   let newest = null;     // null = still loading
   // Two rows of up to six: newest products (not skins) and newest skins. An empty row is hidden from customers.
+  // Fills what is left of a short row: ask the shop.
+  const askTile = (count, pair) => pair && count < 3 ? `<div class="hs-ask" style="--hs-left-over:${3 - count}"><b>${esc(T('រកអ្វីផ្សេងទៀត?'))}</b><span>${esc(T('សួរហាងផ្ទាល់បាន'))}</span><button type="button" data-support-chat>${ic('chat', 18)}<span>${esc(T('ឆាតជាមួយហាង'))}</span></button></div>` : '';
   function renderNewest() {
     const rows = [['hsNewProductList', 'hsNewProducts', 'hsNewProductAll', newest?.products, 'all'], ['hsNewList', 'hsNewSkins', 'hsNewSkinAll', newest?.skins, subValue(SKINS)]];
+    // Two blocks of three side by side on PC (owner 2026-12-23); when only one kind has goods it takes the whole line.
+    const pair = Boolean(newest?.products.length && newest.skins.length);
+    document.querySelector('#view-home .hs-top')?.classList.toggle('is-pair', pair);
     rows.forEach(([listId, sectionId, allId, items, sub]) => {
       const list = $id(listId);
       if (!list) return;
@@ -179,7 +184,7 @@
       $id(sectionId).hidden = newest !== null && !items.length && !document.body.classList.contains('is-site-admin');
       homeSetHtml(list, newest === null
         ? Array.from({ length: 6 }, () => '<div class="hc" aria-hidden="true"><span class="hc-photo skeleton"></span><span class="skeleton hs-sk"></span><span class="skeleton hs-sk is-short"></span></div>').join('')
-        : items.length ? items.map(productCard).join('') : `<p class="hs-empty">${esc(T('មិនទាន់មានទំនិញទេ'))}</p>`);
+        : items.length ? items.slice(0, pair ? 3 : 6).map(productCard).join('') + askTile(items.length, pair) : `<p class="hs-empty">${esc(T('មិនទាន់មានទំនិញទេ'))}</p>`);
     });
   }
   // Called by renderProducts() in app.js each time the full, unsearched product list is on hand.
@@ -194,7 +199,7 @@
   /* ---------- 5. Home: category tiles and shelf tabs ---------- */
   // Tile names drop the bracket («អ៊ុតស្កុតកុំព្យូទ័រ (Computer Skins)» -> «អ៊ុតស្កុតកុំព្យូទ័រ») to stay on two lines.
   const shortName = item => item.custom ? catName(item) : esc(T(item.label).replace(/\s*[(（][^)）]*[)）]\s*$/, ''));
-  const tile = item => `<button type="button" ${goTo(item.value)} title="${esc(item.custom || T(item.label))}">${tileArt(item.slug)}<span>${shortName(item)}</span></button>`;
+  const tile = item => `<button type="button" ${goTo(item.value)} title="${esc(item.custom || T(item.label))}">${tileArt(item.slug, true)}<span>${shortName(item)}</span></button>`;
   const categoryTiles = () => `<button type="button" class="hc-cat-all" ${goTo('all')}><span aria-hidden="true">${ic('grid', 26)}</span><span>${esc(T('ទាំងអស់'))}</span></button>` + homeCats().map(tile).join('');
   const categories = () => homeCats().map(item => ({ value: item.value, art: tileArt(item.slug), name: shortName(item) }));
   function renderTiles() {
@@ -219,11 +224,9 @@
   }
 
   /* ---------- 6. Shop map ---------- */
-  function renderMap() {
-    const root = $id('hsMap');
-    if (!root) return;
+  function mapSvg() {
     // Street name sits in the road (the dashes start after it); the shop is the one coloured building.
-    root.innerHTML = `<svg viewBox="0 0 640 300" role="img" aria-label="${esc(T('គំនូសសង្ខេប មិនតាមមាត្រដ្ឋាន'))}">
+    return `<svg viewBox="0 0 640 300" role="img" aria-label="${esc(T('គំនូសសង្ខេប មិនតាមមាត្រដ្ឋាន'))}">
       <path d="M12 150h616a12 12 0 0 1 12 12v36a12 12 0 0 1-12 12H12a12 12 0 0 1-12-12v-36a12 12 0 0 1 12-12zM502 12h40a12 12 0 0 1 12 12v252a12 12 0 0 1-12 12h-40a12 12 0 0 1-12-12V24a12 12 0 0 1 12-12z" fill="var(--hs-tint-2)"/>
       <path d="M292 180h186M566 180h62" stroke="var(--theme-surface)" stroke-width="3" stroke-dasharray="14 12" stroke-linecap="round"/>
       <text x="18" y="186" class="is-road">${esc(T('ផ្លូវកម្ពុជាក្រោម (St.128)'))}</text>
@@ -235,6 +238,14 @@
       <path d="M88 236v14M88 243h434M522 236v14" fill="none" stroke="var(--theme-accent)" stroke-width="2.5" stroke-linecap="round"/>
       <text x="300" y="272" text-anchor="middle" class="is-far">${esc(T('ប្រហែល 250 ម៉ែត្រ'))}</text>
     </svg>`;
+  }
+
+  // The block in the «ទីតាំង» tab (PC) and under the details (phone) of a product.
+  function placeHtml() {
+    const box = document.createElement('div');
+    box.append($id('houtlyPlace').content.cloneNode(true));
+    box.querySelector('.hs-map').innerHTML = mapSvg();
+    return box.innerHTML;
   }
 
   /* ---------- 8. Admin › «ទំព័រដើម» editor ---------- */
@@ -497,12 +508,12 @@
   });
   function renderCats() { renderCategoryMenu(); renderTiles(); if ($id('adminHomeEditor')?.offsetParent) renderHomeEditor(); }
   function renderAll() {
-    renderCategoryMenu(); renderNewest(); renderTiles(); renderMap(); applyLayout(); if (shopBanner) setShopBanner(true);
+    renderCategoryMenu(); renderNewest(); renderTiles(); applyLayout(); if (shopBanner) setShopBanner(true);
   }
   document.body.insertAdjacentHTML('beforeend', defsSvg());
   bindCategoryMenu();
   renderAll();
   if (state.products.length) syncProducts();
   window.addEventListener('houtly:locale-change', renderAll);
-  window.HoutlySignboard = { syncProducts, setHomeLayout, setShopBanner, renderCats, tileArt, categoryTiles, categories, renderHomeEditor: () => { draft = null; renderHomeEditor(); } };
+  window.HoutlySignboard = { placeHtml, syncProducts, setHomeLayout, setShopBanner, renderCats, tileArt, categoryTiles, categories, renderHomeEditor: () => { draft = null; renderHomeEditor(); } };
 })();
