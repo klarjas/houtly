@@ -280,6 +280,7 @@ Marketplace is a static HTML/CSS/JavaScript application served from the Next.js 
 | category-page.css | Category results layout, filters, sort controls and results bar |
 | mobile-responsive.css | Small-screen presentation layer |
 | houtly-signboard.js | Storefront home blocks, category menu and sketch map (Sections 13.19, 13.22) |
+| houtly-settings.js | Admin › «ការកំណត់»: categories, brands, shop & banners, watermark (Section 13.28) |
 | houtly-signboard.css | Signboard header, app frame, home, product page and chat look; loaded last |
 | icons/houtly-badge.svg, icons/houtly-sign.svg, icons/houtly-sign-dark.svg (Dark theme, no white box) | HL badge and «ហ៊ួត លី / HOUT LY / 發利» lettering, redrawn from the owner's shop sign photo |
 | tailwind.css | Generated/compiled utility CSS asset; inspect build script before editing generated output |
@@ -315,7 +316,7 @@ Search exact function names in frontend/public/marketplace/app.js.
 | Navigation/scroll | showView, overlayBackGuard, syncBodyScrollLock |
 | Branding/startup | applySiteBranding, applyFavicon, renderAppSplashScreen, syncHeader, applyMaintenanceUI |
 | Products/cards | productCard, renderProducts, loadProducts, productImage, productDetailContentParts, renderProductDescriptionHtml |
-| Category taxonomy/filters | normalizeTaxonomyText, inferMarketplaceSubcategory, renderCategoryTypeTree, renderMarketplaceSubcategoryFilters, renderCategoryActiveFilters, renderCategorySpecFilters, updateMarketplaceSubcategoryCounts, removeCategoryFilter |
+| Category taxonomy/filters | normalizeTaxonomyText, inferMarketplaceSubcategory, renderCategoryTypeTree, renderMarketplaceSubcategoryFilters, renderCategoryActiveFilters, renderCategoryFilters, updateMarketplaceSubcategoryCounts, removeCategoryFilter |
 | Category page | renderCategoryPage, openCategoryPage, leaveCategoryPage, updateMarketplaceCategoryHeading, renderCategoryDrawer, openCategoryDrawer, closeCategoryDrawer, renderCategoryNotFound |
 | UX feedback | uxBusy, uxDone, uxFlash, uxRemove, uxIn, toast |
 | System Sale card | openSystemSaleCardEditor, closeSystemSaleCardEditor, marketplaceCard (Website / Stock Management products only) |
@@ -344,7 +345,7 @@ For cart/checkout, search the current app.js for cart state, cart view and check
 
 ### Category Page — exact location
 
-- Category results toolbar keeps Sort and Grid/List controls; condition and Free/Paid filters live in the left sidebar. On phones, the sidebar remains available through its Filter drawer trigger.
+- Category results toolbar keeps Sort only (no Grid/List switch since 2026-12-23, Section 13.29); the filters live in the left sidebar. On phones, the sidebar remains available through its Filter drawer trigger.
 - Sidebar subcategory and detailed-type choices with a zero count are hidden unless that choice is currently active; an active choice remains visible so it can be cleared.
 
 1. Structure/mounts: frontend/public/marketplace/index.html — search marketplaceCategoryPage, view-category and categoryViewMount.
@@ -964,7 +965,7 @@ Approved from a live demo («អនុញ្ញាត»). Frontend only. Where t
 | `frontend/public/marketplace/app.js` — `renderCategoryNav()` | Icon grid or type chips in `#hcCategoryNav`, back link `#hcCategoryBack`; called by `renderCategoryPage()` and `updateMarketplaceSubcategoryCounts()` |
 | `frontend/public/marketplace/app.js` — `SUBCATEGORY_TYPES.computer_accessories`, `PRODUCT_TYPE_GUESSES` | Types per category (keys = `MARKETPLACE_TAXONOMY` names), saved in `detail_type` by the posting form; guessed from the title when missing (e.g. Telegram posts) |
 | `frontend/public/marketplace/app.js` — `renderCategoryDrawer()` | Category drawer `#categoryDrawer`, opened by `[data-cat-drawer]` |
-| `frontend/public/marketplace/app.js` — `specFilterValues()`, `renderCategorySpecFilters()` | Filter values and blocks; «fits» = spec `compatibility`; discount is stored as `activeSpecFilters.discount` |
+| `frontend/public/marketplace/app.js` — `specFilterValues()`, `renderCategoryFilters()` | Filter values and the whole filter list (Section 13.29); «fits» = spec `compatibility`; discount is stored as `activeSpecFilters.discount` |
 | `frontend/public/marketplace/houtly-signboard.js` — `categoryTiles()`, `categories()`, `setShopBanner()` | Icon grid, drawer rows and the drawn banner |
 | Tests | `npm run check`, `npm run translation:scan`; Playwright with mocked `/api/**`: 360, 390, 820, 1280 and 1440px, both themes, three languages |
 - 2026-12-22 (replaces the toast part of «Action feedback v2»): messages no longer stack. `toast()` shows one at a time and a new one takes the place of the last; light pill, no border, no countdown bar; on phones just above the bottom bar so it never covers the photo, on PC top right. Success and warnings leave after 2 s without a close button; errors stay 4.8 s and can be closed. The product page's «ដាក់កន្ត្រក» tab shows the cart count (`cartCountBadge()`).
@@ -1002,3 +1003,42 @@ Approved on a demo with «អនុញ្ញាត», backend change included. R
 | `backend/server.js` — `cleanPostOptions()`, `PUT /api/admin/post-options` | Checks and stores the choices |
 | `app.js` — `setPostOptions()`, `postFields()`, `postList()`, `renderPostFields()`, `bindPostFields()`, `changePostOptions()` | Choices and fields in the form |
 | `app.js` — `renderProductForm()`, `setProductFormKind()`, `renderProductImageAlbum()`, `prepareNextProduct()` | The form |
+
+## 13.28 Owner decision — one «ការកំណត់» page for the Admin (2026-12-23)
+
+Approved from a demo, then «ដកការបិទបើក កែផង». Frontend only; no backend, table or SQL change. Replaces the Admin panels «ទំព័រដើម», «Brand & បដា» and «Watermark រូបភាព», and the edit mode, pencils and product-page buttons of 13.19, 13.22 and 13.26.
+
+- **Five tabs:** ប្រភេទ, ម៉ាក, Slide & Title, ហាង, Watermark. Lists of rows; a row opens a side panel (440px, full width on phones, phone Back closes it). One «រក្សាទុក» in the panel saves everything in it, picture included, with its progress; closing with unsaved changes asks first. Order: drag the dots or use the arrow keys, saved at once.
+- **Shop pages have no edit controls:** no pencils on the home page, no banner buttons, no «កែ» / «លុប» on the product page, no «កែប្រែ» switch in the account menu. Only the post buttons stay, always shown to an Admin. A product is edited from Admin › គ្រប់គ្រងទំនិញ, where a click on the row opens the form.
+- **ម៉ាក** is the same list the post form offers (`postOptions.lists.brand`). A new brand goes on top. Renaming moves the logo and writes the new name into every product on sale that uses it; deleting never changes products. The logo also shows in the brand filter of the category page.
+- **Slide & Title** (what changes often): Slide ទំព័រដើម, Title ផ្នែក. **ហាង** (set once): Logo និងឈ្មោះហាង, Link ទំនាក់ទំនង, App និងផ្ទាំងបើក. On this page a banner is called «Slide». Each banner place is saved alone (`/api/admin/hero-image`); an empty place is skipped by the carousel. Fields that nothing on the site shows (hero badge, title, text) are no longer editable, but their stored values are kept.
+- `PATCH /api/admin/branding` replaces the whole record: always read `/api/config` first and send every value back, as `saveBranding()` does.
+
+| Location | Purpose |
+|---|---|
+| `houtly-settings.js` | The page, the side panel `#settingDrawer` and saving; opened by `switchAdminPanel('settings')` through `HoutlySettings.open()` |
+| `app.js` — `brandImageSlug()` | Key of a brand logo, stored with the category pictures as `sub:brand-…` |
+| `houtly-signboard.js` — `getHomeLayout()`, `homeCats()`, `tileArt()` | Saved layout, categories and drawings used by the page |
+| `houtly-signboard.css` — `.st-*` | Styles |
+
+## 13.29 Owner decision — category page, header and card like a large store (2026-12-23)
+
+Approved step by step on a live demo with «អនុញ្ញាត». Frontend only. Where it differs from 13.22, 13.23, 13.25 or 13.28, this section applies.
+
+- **One soft surface:** `--hs-soft` (`#fcfafb`, dark `#252525`) everywhere; boxes one types in get the hairline `--hs-edge`.
+- **Category page:** on PC no icon row; the filters are plain text without a box or folding, in this order: ប្រភេទ (with counts, types indented, «‹ ប្រភេទទាំងអស់»), ម៉ាក (only brands with goods, 6 then «មើលម៉ាកទាំងអស់», logo when there is one), ត្រូវនឹងម៉ូដែល, ពណ៌, តម្លៃ (from–to and «រក», no ready-made price ranges), ការបញ្ចុះតម្លៃ, ស្ថានភាព. The path stands on top of the list from 1024px, so products start right under the header. Above the products: «1–4 ក្នុង 4 លទ្ធផល · កាបូប» and «តម្រៀប៖» without a box; no grid / list switch.
+- **Phones:** the icon row stays; the chosen category is pink with a thin line under it, no box; names on one line.
+- **Search box (PC):** «ប្រភេទ ⌄» inside it on the left, a solid pink button on the right. Choosing opens the category. A search inside a category stays there and covers the whole shop only when that category has no match (replaces «a search always covers the whole shop»).
+- **Header (PC):** រក្សាទុក, ឆាត, កន្ត្រក, ដំណឹង, avatar. Orders, language (opens under its row) and light / dark (icon and text) are in the avatar menu, for guests too.
+- **Card:** the whole picture (never cropped) with 6px corners, no surface, no border, no category line; name in regular weight on up to two lines, red price. The gap below equals the gap beside (16px, phones 10px). Heart and cart on hover; phones show the heart only.
+- **Words:** customers see «អ្នកលក់», not «Admin». The Admin panel, the retired book / KHQR texts and the messages the server sends keep «Admin». No Khmer and English mixed in one label: «ទំនិញទាំងអស់», «ហាងលក់គ្រឿងកុំព្យូទ័រ», «គ្រឿងបន្លាស់សម្រាប់…».
+- **Admin › គ្រប់គ្រងទំនិញ:** three in a row (two or one when narrow), 64px picture, pencil and red bin as icons; the state shows only when a product is not on sale.
+- Cards in search, the path and the product page show the Admin's category names.
+
+| Location | Purpose |
+|---|---|
+| `app.js` — `renderCategoryFilters()` (`#hcFilters`), `placeCategoryPath()` | The filter list for PC and the phone drawer; where the path stands |
+| `app.js` — `shownCategoryName()` | Category name of a product as the Admin wrote it |
+| `houtly-signboard.js` — `syncCategoryButton()`, `openCategory()`, `syncMenu()`, `openLanguages()` | Category in the search box; language and theme rows of the avatar menu |
+| `houtly-signboard.css` — block «Shop pages in the manner of a large store» | Styles |
+| Tests | `npm run check`, `npm run translation:scan`; Playwright with mocked `/api/**`: 390, 820 and 1366px, both themes, three languages |

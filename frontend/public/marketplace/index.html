@@ -22,8 +22,8 @@
     })();
   </script>
 
-  <title>Houtly — ទិញគ្រឿង Accessories តាមអនឡាញ</title>
-  <meta name="description" content="Houtly — គ្រឿង Accessories សម្រាប់ទូរស័ព្ទ និងកុំព្យូទ័រ។ មានបិតស្គ្រីន និងអ៊ុតស្កុតកុំព្យូទ័រគ្រប់ប្រភេទ។" />
+  <title>Houtly — ទិញគ្រឿងកុំព្យូទ័រតាមអនឡាញ</title>
+  <meta name="description" content="Houtly — គ្រឿងបន្លាស់សម្រាប់ទូរស័ព្ទ និងកុំព្យូទ័រ។ មានបិតស្គ្រីន និងអ៊ុតស្កុតកុំព្យូទ័រគ្រប់ប្រភេទ។" />
   <link rel="icon" data-site-favicon type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23252C8E'/%3E%3Ctext x='32' y='46' font-family='Arial,sans-serif' font-size='42' font-weight='700' text-anchor='middle' fill='%23fff'%3EH%3C/text%3E%3C/svg%3E" data-site-favicon="true" />
   <script>
     // Paint cached public branding before the first frame; preload the splash artwork to avoid a late image swap.
@@ -274,7 +274,7 @@
       <div id="appSplashLogo" class="splash-brand-mark"><img src="/marketplace/icons/houtly-logo.webp" alt="" width="92" height="92" fetchpriority="high"></div>
       <img class="splash-sign" src="/marketplace/icons/houtly-sign.svg" alt="" width="190" height="77" fetchpriority="high">
       <div id="appSplashTitle" class="splash-title">Houtly</div>
-      <div id="appSplashSubtitle" class="splash-subtitle">ហាងលក់ Accessories</div>
+      <div id="appSplashSubtitle" class="splash-subtitle">ហាងលក់គ្រឿងកុំព្យូទ័រ</div>
     </div>
   </div>
   <script>
@@ -318,7 +318,7 @@
         </span>
         <span class="min-w-0 leading-tight">
           <b class="site-title block truncate" id="siteTitle">Houtly</b>
-          <small class="site-subtitle block truncate" id="siteSubtitle">ហាងលក់ Accessories</small>
+          <small class="site-subtitle block truncate" id="siteSubtitle">ហាងលក់គ្រឿងកុំព្យូទ័រ</small>
         </span>
       </button>
       <script>
@@ -356,6 +356,10 @@
         <select class="hidden h-9 max-w-[145px] cursor-pointer bg-transparent px-3 text-[11px] font-semibold text-slate-600 outline-none sm:block" id="searchCategory" aria-label="ជ្រើសរើសប្រភេទសម្រាប់ស្វែងរក">
           <option value="all">ប្រភេទទាំងអស់</option></select>
       <form class="flex min-w-0 flex-1 items-center" id="searchForm">
+          <div class="hs-cat">
+            <button type="button" class="hs-cat-btn" id="hsCategoryBtn" aria-expanded="false" aria-controls="hsCategoryMenu"><span id="hsCategoryName">ប្រភេទ</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+            <nav class="hs-cat-menu" id="hsCategoryMenu" aria-label="ប្រភេទ"></nav>
+          </div>
   
           <span class="ml-2 text-slate-400" id="searchIcon"></span>
           <input class="min-w-0 flex-1 bg-transparent px-2.5 outline-none" id="searchInput" aria-label="ស្វែងរកទំនិញ" placeholder="ស្វែងរកតាមឈ្មោះ ID ឬប្រភេទ..." data-i18n-attr="placeholder:ស្វែងរកតាមឈ្មោះ ID ឬប្រភេទ..." type="search" />
@@ -368,16 +372,11 @@
           <span id="postIcon"></span><span data-i18n="ប្រកាស">ប្រកាស</span>
         </button>
         <button hidden disabled aria-label="ប្រកាស" data-i18n-attr="aria-label:ប្រកាស" class="grid h-10 w-10 place-items-center brand-gradient text-white sm:hidden" id="mobilePostBtn"></button>
-        <div class="hs-cat">
-          <button type="button" class="hs-cat-btn" id="hsCategoryBtn" aria-expanded="false" aria-controls="hsCategoryMenu"><span data-icon="grid" data-icon-size="19" aria-hidden="true"></span><span>ប្រភេទ</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
-          <nav class="hs-cat-menu" id="hsCategoryMenu" aria-label="ប្រភេទ"></nav>
-        </div>
         <div class="header-shortcuts">
           <button type="button" data-home-side="saved" aria-label="ទំនិញដែលបានរក្សាទុក" data-i18n-attr="aria-label"><span data-icon="heart" data-icon-size="16"></span><span data-i18n="រក្សាទុក">រក្សាទុក</span><b class="saved-count-badge" data-saved-count hidden></b></button>
           <button type="button" data-home-side="viewed" class="hidden" aria-label="បានមើលថ្មីៗ" data-i18n-attr="aria-label:បានមើលថ្មីៗ"><span data-icon="clock" data-icon-size="16"></span><span data-i18n="បានមើល">បានមើល</span></button>
-          <button type="button" data-support-chat aria-label="ឆាតជាមួយ Admin" title="ឆាតជាមួយ Admin"><span data-icon="chat" data-icon-size="16"></span><span>ឆាត</span></button>
+          <button type="button" data-support-chat aria-label="ឆាតជាមួយអ្នកលក់" title="ឆាតជាមួយអ្នកលក់"><span data-icon="chat" data-icon-size="16"></span><span>ឆាត</span></button>
           <button type="button" data-home-side="cart" aria-label="កន្ត្រកទំនិញ"><span data-icon="cart" data-icon-size="16"></span><span data-i18n="កន្ត្រក">កន្ត្រក</span><b class="saved-count-badge cart-count-badge" data-cart-count hidden></b></button>
-          <button type="button" data-home-side="orders" aria-label="ការបញ្ជាទិញ"><span data-icon="package" data-icon-size="16"></span><span>បញ្ជាទិញ</span></button>
         </div>
 
         <div class="site-language-control" id="siteLanguageControl">
@@ -434,10 +433,16 @@
             <button class="menu-action hs-buyer-only" data-action="profile"><span id="menuUserIcon"></span><span data-i18n="គណនីរបស់ខ្ញុំ">គណនីរបស់ខ្ញុំ</span></button>
             <button hidden class="menu-action" data-action="seller-dashboard"><span id="menuStoreIcon"></span><span data-i18n="គ្រប់គ្រងហាង">គ្រប់គ្រងហាង</span></button>
             <button class="menu-action hidden" data-action="stock" data-menu-stock><span id="menuStockIcon"></span><span data-i18n="គ្រប់គ្រងស្តុក">គ្រប់គ្រងស្តុក</span></button>
+            <button type="button" class="menu-action hs-buyer-only" data-home-side="orders"><span data-icon="package" data-icon-size="17"></span><span>បញ្ជាទិញ</span></button>
             <button class="menu-action" data-action="admin"><span id="menuAdminIcon"></span><span data-i18n="អ្នកគ្រប់គ្រង">អ្នកគ្រប់គ្រង</span></button>
-            <!-- Admin edit mode: off = the Admin sees the shop as a buyer does; on = edit controls appear (owner 2026-12-21). -->
-            <button type="button" class="menu-action hs-edit-toggle" id="hsEditToggle" data-hs-edit-toggle role="switch" aria-checked="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 4 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15z"/></svg><span>កែប្រែ</span><i class="hs-switch" aria-hidden="true"></i></button>
             <span hidden><span id="menuSaveIcon"></span></span>
+            <button type="button" class="menu-action" id="menuLanguage" aria-expanded="false" aria-controls="menuLanguages"><span data-icon="globe" data-icon-size="17"></span><span>ភាសា</span><em id="menuLanguageName" data-user-content>ខ្មែរ</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+            <div class="menu-languages" id="menuLanguages" inert><div>
+              <button type="button" class="menu-action" data-pref-lang="km"><span data-user-content>ខ្មែរ</span></button>
+              <button type="button" class="menu-action" data-pref-lang="en"><span data-user-content>English</span></button>
+              <button type="button" class="menu-action" data-pref-lang="zh-CN"><span data-user-content>简体中文</span></button>
+            </div></div>
+            <button type="button" class="menu-action" id="menuTheme"></button>
             <button class="menu-action" data-action="login"><span id="menuLoginIcon"></span><span data-i18n="ចូល / ប្តូរគណនី">ចូល / ប្តូរគណនី</span></button>
           </div>
         </div>
@@ -460,23 +465,20 @@
               <div class="home-hero-slide is-active"><img src="/marketplace/banner-placeholder-1.svg" alt="Featured promotion placeholder" data-i18n-attr="alt:Featured promotion placeholder"><div class="home-hero-copy"><span>HOUTLY ACCESSORIES STORE</span><h1>Upgrade your everyday tech.</h1><p>Discover screen protection, computer skins and everyday accessories selected for your devices.</p></div></div>
               <div class="home-hero-slide"><img alt=""><div class="home-hero-copy"><span data-i18n="NEW ARRIVALS">NEW ARRIVALS</span><h2 data-i18n="Find your next favorite thing.">Find your next favorite thing.</h2><p data-i18n="Browse new products from local sellers.">Browse new products from local sellers.</p></div></div>
               <div class="home-hero-slide"><img alt=""><div class="home-hero-copy"><span data-i18n="HOUTLY PICKS">HOUTLY PICKS</span><h2 data-i18n="Accessories for your devices.">Accessories for your devices.</h2><p data-i18n="Screen protectors and computer skins for all types.">Screen protectors and computer skins for all types.</p></div></div>
-              <div class="home-hero-admin"><button type="button" data-hero-image-edit aria-label="ប្តូររូប banner" title="ប្តូររូប banner"><span data-icon="camera" data-icon-size="14"></span><span>ប្តូររូប</span></button><button type="button" data-hero-image-remove aria-label="ដករូបចេញ" title="ដករូបចេញ"><span data-icon="x" data-icon-size="14"></span></button></div>
               <div class="home-hero-dots"><button type="button" data-hero-go="0" class="is-active" aria-label="Banner 1" data-i18n-attr="aria-label:Banner 1"></button><button type="button" data-hero-go="1" aria-label="Banner 2" data-i18n-attr="aria-label:Banner 2"></button><button type="button" data-hero-go="2" aria-label="Banner 3" data-i18n-attr="aria-label:Banner 3"></button></div>
             </div>
             <section class="hs-new" id="hsNewProducts" aria-labelledby="hsNewProductTitle">
-              <header class="hs-new-head"><h2 id="hsNewProductTitle">ផលិតផលទើបមកដល់</h2><button type="button" class="hs-link hs-admin-only hs-edit-home" data-hs-edit-home aria-label="កែទំព័រដើម" title="កែទំព័រដើម"><span data-icon="pencil" data-icon-size="15" aria-hidden="true"></span></button>
-                <button type="button" class="hs-link hs-admin-only" data-hs-post="product"><span data-icon="plus" data-icon-size="16" aria-hidden="true"></span><span>ផុសផលិតផល</span></button>
+              <header class="hs-new-head"><h2 id="hsNewProductTitle">ផលិតផលទើបមកដល់</h2><button type="button" class="hs-link hs-admin-only" data-hs-post="product"><span data-icon="plus" data-icon-size="16" aria-hidden="true"></span><span>ផុសផលិតផល</span></button>
                 <button type="button" class="hs-link hs-see-all" id="hsNewProductAll" data-home-category data-category="computer_accessories" data-home-subcategory="all"><span>មើលទាំងអស់</span><span aria-hidden="true">→</span></button></header>
               <div class="hs-new-list" id="hsNewProductList" aria-busy="true"></div>
             </section>
             <section class="hs-new" id="hsNewSkins" aria-labelledby="hsNewSkinTitle">
-              <header class="hs-new-head"><h2 id="hsNewSkinTitle">ស្កុតទើបមកដល់</h2><button type="button" class="hs-link hs-admin-only hs-edit-home" data-hs-edit-home aria-label="កែទំព័រដើម" title="កែទំព័រដើម"><span data-icon="pencil" data-icon-size="15" aria-hidden="true"></span></button>
-                <button type="button" class="hs-link hs-admin-only" data-hs-post="skin"><span data-icon="plus" data-icon-size="16" aria-hidden="true"></span><span>ផុសស្កុតថ្មី</span></button>
+              <header class="hs-new-head"><h2 id="hsNewSkinTitle">ស្កុតទើបមកដល់</h2><button type="button" class="hs-link hs-admin-only" data-hs-post="skin"><span data-icon="plus" data-icon-size="16" aria-hidden="true"></span><span>ផុសស្កុតថ្មី</span></button>
                 <button type="button" class="hs-link hs-see-all" id="hsNewSkinAll" data-home-category data-category="computer_accessories" data-home-subcategory="all"><span>មើលទាំងអស់</span><span aria-hidden="true">→</span></button></header>
               <div class="hs-new-list" id="hsNewList" aria-busy="true"></div>
             </section>
           </div>
-          <section class="hs-cats" aria-labelledby="hsCatsTitle"><header class="hs-cats-head"><h2 id="hsCatsTitle">ប្រភេទផលិតផល</h2><button type="button" class="hs-link hs-admin-only hs-edit-home" data-hs-edit-home aria-label="កែទំព័រដើម" title="កែទំព័រដើម"><span data-icon="pencil" data-icon-size="15" aria-hidden="true"></span></button><button type="button" class="hs-link hs-see-all" data-cat-drawer aria-haspopup="dialog"><span>មើលទាំងអស់</span><span aria-hidden="true">→</span></button></header><div class="hs-tiles" id="hsTiles"></div></section>
+          <section class="hs-cats" aria-labelledby="hsCatsTitle"><header class="hs-cats-head"><h2 id="hsCatsTitle">ប្រភេទផលិតផល</h2><button type="button" class="hs-link hs-see-all" data-cat-drawer aria-haspopup="dialog"><span>មើលទាំងអស់</span><span aria-hidden="true">→</span></button></header><div class="hs-tiles" id="hsTiles"></div></section>
         </div>
       </section>
 
@@ -492,7 +494,7 @@
       </section>
 
       <div id="homeCategoryReturnPoint" hidden></div>
-      <section id="marketplaceCategoryPage" class="marketplace-category-page shell" hidden aria-live="polite"><nav class="category-page-breadcrumb" aria-label="ទីតាំងទំព័រ"><button type="button" data-category-home>Home</button><span>›</span><button type="button" id="categoryPageBreadcrumb" class="category-breadcrumb-link">Category</button><span id="categoryPageBreadcrumbSeparator" hidden>›</span><button type="button" id="categoryPageBreadcrumbSub" class="category-breadcrumb-link" data-category-sub hidden></button></nav><button type="button" id="hcCategoryBack" class="hc-back"></button><h1 id="categoryResultsTitle" class="hc-title sr-only"></h1><nav id="hcCategoryNav" class="hc-category-nav" aria-label="ប្រភេទផលិតផល" hidden></nav><div id="categorySubcategoryTiles" class="category-subcategory-chips" aria-label="ប្រភេទរង"></div><div id="categoryNotFound" class="category-not-found" hidden role="status"></div></section>
+      <section id="marketplaceCategoryPage" class="marketplace-category-page shell" hidden aria-live="polite"><nav class="category-page-breadcrumb" aria-label="ទីតាំងទំព័រ"><button type="button" data-category-home>ទំព័រដើម</button><span>›</span><button type="button" id="categoryPageBreadcrumb" class="category-breadcrumb-link">Category</button><span id="categoryPageBreadcrumbSeparator" hidden>›</span><button type="button" id="categoryPageBreadcrumbSub" class="category-breadcrumb-link" data-category-sub hidden></button></nav><button type="button" id="hcCategoryBack" class="hc-back"></button><h1 id="categoryResultsTitle" class="hc-title sr-only"></h1><nav id="hcCategoryNav" class="hc-category-nav" aria-label="ប្រភេទផលិតផល" hidden></nav><div id="categorySubcategoryTiles" class="category-subcategory-chips" aria-label="ប្រភេទរង"></div><div id="categoryNotFound" class="category-not-found" hidden role="status"></div></section>
       <div class="home-layout-shell amazon-store-body shell">
         <!-- Amazon-style filters: existing category and sort actions are preserved. -->
         <!-- Phone: «តម្រង» opens this sidebar as a side drawer (backdrop + header are phone-only). -->
@@ -537,15 +539,7 @@
           </section>
           <button type="button" id="clearCategoryFilters" class="store-filter-link">សម្អាតតម្រងទាំងអស់</button>
           <section class="store-filter-group category-sub-filter" id="categorySubFilter" aria-label="ប្រភេទរង"></section>
-          <section class="store-filter-group" id="hcTypeFilter" hidden></section>
-          <section class="store-filter-group condition-filter-group">
-            <h3>ស្ថានភាព</h3>
-            <div class="condition-segment">
-            <label class="store-filter-radio"><input type="radio" name="conditionFilter" value="all" data-condition-filter checked /> ទាំងអស់</label>
-            <label class="store-filter-radio"><input type="radio" name="conditionFilter" value="new" data-condition-filter /> ថ្មី</label>
-            <label class="store-filter-radio"><input type="radio" name="conditionFilter" value="used" data-condition-filter /> ប្រើរួច</label>
-            </div>
-          </section>
+          <div class="hc-filters" id="hcFilters"></div>
           <section class="store-filter-group category-price-type-filter" id="categoryPriceTypeFilterGroup">
             <h3 data-i18n="ប្រភេទតម្លៃ">ប្រភេទតម្លៃ</h3>
             <div class="category-price-type-options">
@@ -553,10 +547,6 @@
               <label class="store-filter-radio"><input type="radio" name="categoryPriceTypeFilter" value="free" data-price-type-filter /><span data-i18n="Free">Free</span></label>
               <label class="store-filter-radio"><input type="radio" name="categoryPriceTypeFilter" value="paid" data-price-type-filter /><span data-i18n="Pay">Pay</span></label>
             </div>
-          </section>
-          <section class="store-filter-group" id="specificationFilterGroup" hidden>
-            <h3>តម្រងលក្ខណៈបច្ចេកទេស</h3>
-            <div id="specificationFilters"></div>
           </section>
           <section class="store-filter-group hc-sort-group">
             <h3>តម្រៀប</h3>
@@ -578,14 +568,13 @@
             <div class="category-results-controls">
               <button type="button" id="libraryPaymentHistoryOpen" class="category-filter-toggle" hidden><span data-icon="receipt" data-icon-size="15"></span><span>ប្រវត្តិបង់ប្រាក់</span></button>
               <button type="button" id="categoryFilterToggle" class="category-filter-toggle" aria-expanded="false"><span data-icon="sliders" data-icon-size="15"></span><span>តម្រង</span><b id="categoryFilterBadge" hidden></b></button>
-              <label class="category-sort"><span class="sr-only">តម្រៀប</span><select id="categorySortSelect" aria-label="តម្រៀប"><option value="newest">ថ្មីបំផុត</option><option value="low">តម្លៃទាបទៅខ្ពស់</option><option value="high">តម្លៃខ្ពស់ទៅទាប</option></select></label>
-              <span class="category-view-toggle" role="group" aria-label="របៀបបង្ហាញ"><button type="button" class="is-active" data-category-grid-mode="grid" aria-pressed="true" aria-label="បង្ហាញជាក្រឡា"><span data-icon="grid" data-icon-size="16"></span></button><button type="button" data-category-grid-mode="list" aria-pressed="false" aria-label="បង្ហាញជាបញ្ជី"><span data-icon="file" data-icon-size="16"></span></button></span>
+              <label class="category-sort"><span class="category-sort-label">តម្រៀប៖</span><select id="categorySortSelect" aria-label="តម្រៀប"><option value="newest">ថ្មីបំផុត</option><option value="low">តម្លៃទាបទៅខ្ពស់</option><option value="high">តម្លៃខ្ពស់ទៅទាប</option></select></label>
             </div>
           </div>
           <div class="category-active-filters" id="categoryActiveFilters" hidden></div>
           <!-- Listing Header -->
                     <!-- Skeleton & Product Grid -->
-          <header class="hs-shelf"><div class="hs-shelf-title"><h2 id="hsShelfTitle">ទំនិញក្នុងហាង</h2><button type="button" class="hs-link hs-admin-only hs-edit-home" data-hs-edit-home aria-label="កែទំព័រដើម" title="កែទំព័រដើម"><span data-icon="pencil" data-icon-size="15" aria-hidden="true"></span></button></div></header>
+          <header class="hs-shelf"><div class="hs-shelf-title"><h2 id="hsShelfTitle">ទំនិញក្នុងហាង</h2></div></header>
           <div id="skeletonGrid" class="sk-grid" role="status" aria-live="polite">
             <span class="sr-only" data-i18n="កំពុងផ្ទុកទំនិញ...">កំពុងផ្ទុកទំនិញ...</span>
             <div class="sk-card" aria-hidden="true"><span class="skeleton sk-img"></span><span class="sk-body"><span class="skeleton sk-line"></span><span class="skeleton sk-line is-short"></span><span class="skeleton sk-price"></span><span class="sk-shop"><span class="skeleton sk-avatar"></span><span class="skeleton sk-line is-shop"></span></span></span></div>
@@ -677,7 +666,7 @@
             <nav class="hs-acc-nav" aria-label="ម៉ឺនុយគណនី">
               <button type="button" class="hs-acc-first" data-profile-tab="overview"><span data-icon="home" data-icon-size="21"></span><span>ទិដ្ឋភាពទូទៅ</span></button>
               <button type="button" class="hs-admin-only hs-acc-pc" data-acc-admin="products"><span data-icon="package" data-icon-size="21"></span><span>គ្រប់គ្រងទំនិញ</span></button>
-              <button type="button" class="hs-admin-only hs-acc-pc" data-acc-admin="home"><span data-icon="image" data-icon-size="21"></span><span>កែទំព័រដើម</span></button>
+              <button type="button" class="hs-admin-only hs-acc-pc" data-acc-admin="settings"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>ការកំណត់</span></button>
               <button type="button" class="hs-admin-only hs-acc-pc" data-acc-admin=""><span data-icon="settings" data-icon-size="21"></span><span>ផ្ទាំងអ្នកគ្រប់គ្រង</span></button>
               <button type="button" class="hs-buyer-only" data-profile-tab="history"><span data-icon="package" data-icon-size="21"></span><span>បញ្ជាទិញ</span><b class="hs-acc-n" id="accOrdersBadge" hidden></b></button>
               <button type="button" class="hs-buyer-only" data-profile-tab="saved"><span data-icon="heart" data-icon-size="21"></span><span>រក្សាទុក</span><b class="hs-acc-n" id="accSavedBadge" hidden></b></button>
@@ -688,7 +677,7 @@
               <button type="button" class="hs-acc-phone" data-acc-telegram><span data-icon="send" data-icon-size="21"></span><span>Telegram</span></button>
               <hr>
               <button type="button" data-open-profile-modal="telegramSecurityModal"><span data-icon="shield" data-icon-size="21"></span><span>សុវត្ថិភាព</span></button>
-              <button type="button" class="hs-buyer-only" data-support-chat><span data-icon="chat" data-icon-size="21"></span><span>ឆាតជាមួយ Admin</span></button>
+              <button type="button" class="hs-buyer-only" data-support-chat><span data-icon="chat" data-icon-size="21"></span><span>ឆាតជាមួយអ្នកលក់</span></button>
               <button type="button" class="hs-acc-pc" data-open-rules><span data-icon="help" data-icon-size="21"></span><span>ច្បាប់ការប្រើប្រាស់</span></button>
               <button type="button" class="hs-acc-out" data-action="logout"><span data-icon="logout" data-icon-size="21"></span><span>ចាកចេញ</span></button>
             </nav>
@@ -705,9 +694,8 @@
                 <button type="button" data-acc-post="product"><span data-icon="package" data-icon-size="25"></span><span>ផុសផលិតផល</span></button>
                 <button type="button" data-team-stock hidden><span data-icon="archive" data-icon-size="25"></span><span>គ្រប់គ្រងស្តុក</span></button>
                 <button type="button" data-acc-admin="products"><span data-icon="layers" data-icon-size="25"></span><span>គ្រប់គ្រងទំនិញ</span></button>
-                <button type="button" data-acc-admin="home"><span data-icon="image" data-icon-size="25"></span><span>កែទំព័រដើម</span></button>
+                <button type="button" data-acc-admin="settings"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>ការកំណត់</span></button>
                 <button type="button" data-acc-admin><span data-icon="settings" data-icon-size="25"></span><span>ផ្ទាំងអ្នកគ្រប់គ្រង</span></button>
-                <button type="button" class="hs-edit-toggle hs-acc-editmode" data-hs-edit-toggle role="switch" aria-checked="false"><span data-icon="pencil" data-icon-size="25"></span><span>កែប្រែ</span><i class="hs-switch" aria-hidden="true"></i></button>
               </div>
             </section>
             <section class="hs-acc-home hs-buyer-only" id="accLive" aria-live="polite" hidden></section>
@@ -1052,9 +1040,7 @@
             <p class="ad-grp">ប្រព័ន្ធ</p>
             <button type="button" class="ad-nav" data-admin-go="system"><span data-icon="activity" data-icon-size="17"></span><span>ស្ថានភាពប្រព័ន្ធ</span><i class="ad-dot" id="adminSystemDot" hidden></i></button>
             <p class="ad-grp">គេហទំព័រ</p>
-            <button type="button" class="ad-nav" data-admin-go="home"><span data-icon="home" data-icon-size="17"></span><span>ទំព័រដើម</span></button>
-            <button type="button" class="ad-nav" data-admin-go="brand"><span data-icon="image" data-icon-size="17"></span><span>Brand &amp; បដា</span></button>
-            <button type="button" class="ad-nav" data-admin-go="watermark"><span data-icon="download" data-icon-size="17"></span><span>Watermark រូបភាព</span></button>
+            <button type="button" class="ad-nav" data-admin-go="settings"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>ការកំណត់</span></button>
           </aside>
           <div class="ad-main">
             <div class="ad-phead"><span class="ad-me-icon"><span data-icon="shield" data-icon-size="17"></span></span><div><b>ផ្ទាំងអ្នកគ្រប់គ្រង</b><small data-admin-me-name></small></div></div>
@@ -1062,9 +1048,7 @@
               <button type="button" class="ad-tab" data-admin-go="products"><span data-icon="package" data-icon-size="17"></span><span>ទំនិញ</span></button>
               <button type="button" class="ad-tab" data-support-chat><span data-icon="chat" data-icon-size="17"></span><span>ឆាត</span></button>
               <button type="button" class="ad-tab" data-admin-go="system"><span data-icon="activity" data-icon-size="17"></span><span>ប្រព័ន្ធ</span></button>
-              <button type="button" class="ad-tab" data-admin-go="home"><span data-icon="home" data-icon-size="17"></span><span>ទំព័រដើម</span></button>
-              <button type="button" class="ad-tab" data-admin-go="brand"><span data-icon="image" data-icon-size="17"></span><span>បដា</span></button>
-              <button type="button" class="ad-tab" data-admin-go="watermark"><span data-icon="download" data-icon-size="17"></span><span>Watermark</span></button>
+              <button type="button" class="ad-tab" data-admin-go="settings"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>ការកំណត់</span></button>
             </nav>
             <header class="ad-bar"><h1 id="adminPageTitle">គ្រប់គ្រងទំនិញ</h1></header>
             <section class="admin-section-panel" data-admin-panel="products" hidden>
@@ -1166,82 +1150,22 @@
                     </div>
                   </section>
             </section>
-            <section class="admin-section-panel" data-admin-panel="home" hidden><div class="hse" id="adminHomeEditor"></div></section>
-            <section class="admin-section-panel" data-admin-panel="brand" hidden>
-                  <div class="admin-control-card admin-branding-card" id="siteBrandingPanel">
-                    <h2 class="mb-5 text-xl font-bold">ការកំណត់ Brand &amp; Hero បដា</h2>
-                    <div class="grid gap-5 xl:grid-cols-2">
-                      <section class="rounded-2xl bg-slate-50 p-4">
-                        <div class="mb-4 flex items-center gap-4 rounded-2xl bg-white p-4">
-                          <div class="brand-logo-preview" id="brandLogoPreview"><span>7</span></div>
-                          <div><b class="block text-sm" id="brandPreviewTitle">Houtly</b><small class="text-[10px] text-slate-500" id="brandPreviewSubtitle">ហាងលក់ Accessories</small></div>
-                        </div>
-                        <label class="mb-3 block"><span class="label">Header Logo</span><small class="mb-1 block text-[11px] text-slate-500">រូបមូលនៅខាងឆ្វេង header (រូបការ៉េ ល្អបំផុត)</small><input id="brandingLogoUpload" class="field bg-white" type="file" accept="image/jpeg,image/png,image/webp" /></label>
-                        <div class="mb-3 flex items-center gap-4 rounded-2xl bg-white p-3">
-                          <div class="brand-logo-preview" id="brandFaviconPreview"><span>7</span></div>
-                          <div><b class="block text-xs">Browser Favicon</b></div>
-                        </div>
-                        <label class="mb-3 block"><span class="label">Browser Favicon</span><input id="brandingFaviconUpload" class="field bg-white" type="file" accept="image/jpeg,image/png,image/webp" /></label>
-                        <label class="mb-3 block"><span class="label">ឈ្មោះ Brand</span><input id="brandTitleInput" class="field bg-white" maxlength="80" value="Houtly" /></label>
-                        <label class="block"><span class="label">អក្សរតូចក្រោមរូបសញ្ញា</span><input id="brandSubtitleInput" class="field bg-white" maxlength="120" value="ហាងលក់ Accessories" /></label>
-                        <div class="mt-5 border-t border-slate-200 pt-4">
-                          <h3 class="mb-1 text-sm font-bold">Link ទំនាក់ទំនងហាង</h3>
-                          <p class="mb-3 text-[11px] leading-5 text-slate-500">បង្ហាញជា icon នៅ footer។ ទុកទទេ = លាក់ icon នោះ។</p>
-                          <label class="mb-3 block"><span class="label">Telegram</span><input id="shopTelegramInput" class="field bg-white" type="url" inputmode="url" maxlength="300" placeholder="https://t.me/..." value="https://t.me/houtlyshop" data-user-content /></label>
-                          <label class="mb-3 block"><span class="label">ផែនទី (Google Maps)</span><input id="shopMapInput" class="field bg-white" type="url" inputmode="url" maxlength="300" placeholder="https://maps.app.goo.gl/..." value="https://goo.gl/maps/JA7Sb58dUmDYzYg6A" data-user-content /></label>
-                          <label class="mb-3 block"><span class="label">Facebook</span><input id="shopFacebookInput" class="field bg-white" type="url" inputmode="url" maxlength="300" placeholder="https://facebook.com/..." value="https://web.facebook.com/houtlyshop" data-user-content /></label>
-                        </div>
-                        <div class="mt-5 border-t border-slate-200 pt-4">
-                          <h3 class="mb-3 text-sm font-bold">PWA App Name &amp; Icon</h3>
-                          <label class="mb-3 block"><span class="label">ឈ្មោះខ្លីក្រោម App Icon (Short Name)</span><input id="pwaShortNameInput" class="field bg-white" maxlength="24" placeholder="Houtly" /></label>
-                          <p class="text-[10px] leading-5 text-slate-500">App Icon ប្រើ Browser Favicon ខាងលើ។ ឈ្មោះ និង Icon ថ្មីនឹងអនុវត្តលើការដំឡើង App ថ្មី/ពេល Chrome ធ្វើបច្ចុប្បន្នភាព Manifest។</p>
-                        </div>
-                      </section>
-                      <section class="rounded-2xl bg-slate-50 p-4" id="pwaSplashSettings">
-                        <h3 class="mb-3 text-sm font-bold">Splash Screen (រូបពេញពេលបើក App)</h3>
-                        <div id="splashAdminPreview" class="mb-4 flex min-h-[230px] flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl p-5 text-center" style="background:#171A21;color:#FFFFFF">
-                          <div id="splashAdminPreviewLogo" class="grid h-16 w-16 place-items-center rounded-2xl bg-slate-700 text-2xl font-bold"><img src="/marketplace/icons/houtly-logo.webp" alt="" class="h-full w-full rounded-2xl object-contain"></div>
-                          <b id="splashAdminPreviewTitle">Houtly</b>
-                          <span id="splashAdminPreviewSubtitle" class="text-xs opacity-80">ហាងលក់ Accessories</span>
-                        </div>
-                        <label class="mb-3 block"><span class="label">រូប Splash Screen (JPG / PNG / WEBP · អតិបរមា 20MB)</span><input id="brandingSplashUpload" class="field bg-white" type="file" accept="image/jpeg,image/png,image/webp" /></label>
-                        <label class="mb-3 block"><span class="label">ចំណងជើង Splash Screen</span><input id="splashTitleInput" class="field bg-white" maxlength="80" placeholder="Houtly" /></label>
-                        <label class="mb-3 block"><span class="label">អត្ថបទក្រោមចំណងជើង</span><input id="splashSubtitleInput" class="field bg-white" maxlength="160" placeholder="ហាងលក់ Accessories" /></label>
-                        <div class="grid grid-cols-2 gap-3">
-                          <label class="block"><span class="label">ពណ៌ផ្ទៃ Splash</span><input id="splashBackgroundColorInput" class="field h-11 bg-white" type="color" value="#171A21" /></label>
-                          <label class="block"><span class="label">ពណ៌អក្សរ</span><input id="splashTextColorInput" class="field h-11 bg-white" type="color" value="#FFFFFF" /></label>
-                          <label class="col-span-2 block"><span class="label">Theme Color របស់ App</span><input id="pwaThemeColorInput" class="field h-11 bg-white" type="color" value="#1B2838" /></label>
-                        </div>
-                        <label class="mt-3 flex items-center gap-2 text-[10px]"><input id="clearSplashImage" type="checkbox" /> លុបរូប Splash ចាស់ ហើយប្រើ Logo ជំនួស</label>
-                      </section>
-          
-                      <section class="rounded-2xl bg-slate-50 p-4">
-                        <div class="hero-admin-preview mb-4">
-                          <div>
-                            <small class="text-amber-200" id="brandHeroPreviewBadge">ផ្សារអនឡាញ</small>
-                            <b class="mt-1 block text-sm" id="brandHeroPreviewTitle">ទិញលក់ងាយៗ នៅជិតអ្នក</b>
-                            <span class="mt-1 block text-[10px] opacity-80" id="brandHeroPreviewSubtitle">ស្វែងរកទំនិញ...</span>
-                          </div>
-                          <div id="heroBannerPreviews" class="hero-admin-preview-images">
-                            <div class="hero-admin-preview-empty">01</div>
-                            <div class="hero-admin-preview-empty">02</div>
-                            <div class="hero-admin-preview-empty">03</div>
-                          </div>
-                        </div>
-                        <label class="mb-3 block"><span class="label">Hero Images (1-3 រូប)</span><input id="brandingHeroUpload" class="field bg-white" type="file" accept="image/jpeg,image/png,image/webp" multiple /></label>
-                        <label class="mb-3 block"><span class="label">Hero Badge</span><input id="heroBadgeInput" class="field bg-white" maxlength="100" /></label>
-                        <label class="mb-3 block"><span class="label">ចំណងជើងបដា</span><input id="heroTitleInput" class="field bg-white" maxlength="160" /></label>
-                        <label class="block"><span class="label">អត្ថបទពិពណ៌នាបដា</span><textarea id="heroSubtitleInput" class="field min-h-[80px] bg-white" maxlength="600"></textarea></label>
-                        <label class="mt-3 flex items-center gap-2 text-[10px]"><input id="clearHeroImages" type="checkbox" /> លុបរូបបដាចាស់ទាំងអស់</label>
-                      </section>
-                    </div>
-          
-                    <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
-                      <p class="text-[10px] text-slate-500" id="brandingStatus">ការកំណត់ Brand បច្ចុប្បន្ន</p>
-                      <button class="brand-gradient rounded-full px-6 py-3 text-[11px] font-bold text-white" id="saveBrandingBtn" type="button">រក្សាទុកការកំណត់ Brand &amp; បដា</button>
-                    </div>
-                  </div>
-            </section>
+            <section class="admin-section-panel" data-admin-panel="settings" hidden><div class="st">
+              <div class="st-tabs" id="adminSettingsTabs" role="tablist" aria-label="ការកំណត់"></div>
+              <div id="adminSettingsList" role="tabpanel"></div>
+              <div class="st-wm" id="adminImageWatermarkPanel" role="tabpanel" aria-label="Watermark" hidden>
+                <div id="imageWatermarkPreview"><img id="imageWatermarkPreviewImage" alt="" aria-hidden="true"><span id="imageWatermarkPreviewText" style="left:50%;top:50%" role="slider" aria-label="ទីតាំង Watermark" tabindex="0" data-user-content>Houtly</span></div>
+                <div class="st-wm-form">
+                  <p class="st-info">អូសអក្សរលើរូប ដើម្បីដាក់ទីតាំង។ Watermark ដាក់តែលើរូបដែលអតិថិជនទាញយក។</p>
+                  <label class="st-line"><span>ដាក់ Watermark</span><input type="checkbox" class="st-switch" role="switch" id="imageWatermarkEnabled" checked></label>
+                  <div class="st-field"><label class="st-label" for="imageWatermarkText">អក្សរ</label><input class="st-in" id="imageWatermarkText" maxlength="80" value="Houtly" autocomplete="off"></div>
+                  <div class="st-field"><label class="st-label" for="imageWatermarkFontSize">ទំហំអក្សរ <output id="imageWatermarkSizeValue" for="imageWatermarkFontSize">72</output></label><input id="imageWatermarkFontSize" type="range" min="8" max="96" step="1" value="72"></div>
+                  <div class="st-field"><label class="st-label" for="imageWatermarkOpacity">ភាពដិត <output id="imageWatermarkOpacityValue" for="imageWatermarkOpacity">22%</output></label><input id="imageWatermarkOpacity" type="range" min="3" max="50" value="22"></div>
+                  <label class="st-line"><span class="st-label">ពណ៌អក្សរ</span><input id="imageWatermarkColor" type="color" value="#e5e7eb"></label>
+                  <button id="saveImageWatermark" type="button" class="st-save">រក្សាទុក</button>
+                </div>
+              </div>
+            </div></section>
             <section class="admin-section-panel" data-admin-panel="safety" hidden>
         <div class="mb-6 rounded-3xl bg-white p-5 soft-shadow sm:p-6" id="adminBuyerSafetyPanel">
           <h2 class="text-lg font-bold">ការណែនាំសុវត្ថិភាពអ្នកទិញ</h2>
@@ -1283,36 +1207,6 @@
                 </div>
               </section>
             </section>
-            <section class="admin-section-panel" data-admin-panel="watermark" hidden>
-        <section class="mb-6 admin-watermark-inline" id="adminImageWatermarkPanel" aria-labelledby="imageWatermarkModalTitle">
-          <h2 id="imageWatermarkModalTitle" class="sr-only">Watermark រូបភាព</h2>
-          <div class="admin-watermark-dialog">
-            <p class="admin-watermark-lead">កំណត់រូបរាង និងទីតាំង Watermark សម្រាប់រូបភាពទាញយក</p>
-            <div class="admin-watermark-dialog-body">
-              <label class="admin-watermark-enabled"><input id="imageWatermarkEnabled" type="checkbox" checked /> បើក Watermark</label>
-              <div class="admin-watermark-settings-grid">
-                <div class="grid grid-cols-2 gap-3">
-                  <label class="col-span-2 block"><span class="label">អក្សរ Watermark</span><input class="field" id="imageWatermarkText" maxlength="80" value="Houtly" /></label>
-                  <label class="block"><span class="label">ទំហំអក្សរ (8–96)</span><input class="field" id="imageWatermarkFontSize" type="number" min="8" max="96" step="1" inputmode="numeric" value="72" /></label>
-                  <label class="block"><span class="label">ពណ៌</span><input class="field h-11 p-1" id="imageWatermarkColor" type="color" value="#e5e7eb" /></label>
-                  <label class="col-span-2 block"><span class="label">កម្រិតស្រាល (Opacity)</span><input class="w-full" id="imageWatermarkOpacity" type="range" min="3" max="50" value="22" /><small class="text-[10px] text-slate-500" id="imageWatermarkOpacityValue">22%</small></label>
-                  <p class="col-span-2 text-[10px] text-slate-500">អូសអក្សរនៅក្នុង Preview ដើម្បីកំណត់ទីតាំងតាមចិត្ត។</p>
-                </div>
-                <div><span class="label">Preview · អូស Watermark</span>
-                  <div id="imageWatermarkPreview" class="relative mt-2 aspect-square w-full overflow-hidden rounded-xl border border-[var(--theme-border)]">
-                    <img id="imageWatermarkPreviewImage" class="absolute inset-0 h-full w-full object-cover" alt="" aria-hidden="true" />
-                    <span id="imageWatermarkPreviewText" class="absolute cursor-move select-none whitespace-nowrap" style="left:50%;top:50%;transform:translate(-50%,-50%);touch-action:none;color:#fff;opacity:.12;font-size:12px;text-shadow:none" role="slider" aria-label="ទីតាំង Watermark" tabindex="0">Houtly</span>
-                  </div><p class="mt-2 text-[10px] text-slate-500" id="imageWatermarkPosition">X: 50% · Y: 50%</p>
-                </div>
-              </div>
-              <p class="admin-watermark-note">Watermark នឹងបន្ថែមតែពេលអ្នកប្រើទាញយករូបភាពប៉ុណ្ណោះ។ រូបដើមក្នុង Telegram និងរូបលើ Website មិនត្រូវបានកែប្រែទេ។</p>
-            </div>
-            <footer class="admin-watermark-dialog-footer">
-              <button id="saveImageWatermark" type="button" class="admin-watermark-save">រក្សាទុក Watermark</button>
-            </footer>
-          </div>
-        </section>
-            </section>
           </div>
         </div>
       </div>
@@ -1351,7 +1245,7 @@
   <nav class="mobile-market-nav" id="mobileMarketNav" aria-label="ម៉ឺនុយ">
     <button type="button" data-view="home" class="mobile-market-item active"><span data-nav-icon="store"></span><small>ទំព័រដើម</small></button>
     <button type="button" data-cat-drawer aria-haspopup="dialog" class="mobile-market-item"><span data-nav-icon="grid"></span><small>ប្រភេទ</small></button>
-    <button type="button" data-support-chat class="mobile-market-item" aria-label="ឆាតជាមួយ Admin"><span data-nav-icon="chat"></span><small>ឆាត</small></button>
+    <button type="button" data-support-chat class="mobile-market-item" aria-label="ឆាតជាមួយអ្នកលក់"><span data-nav-icon="chat"></span><small>ឆាត</small></button>
     <button type="button" data-action="cart" class="mobile-market-item"><span data-nav-icon="cart"></span><small>កន្ត្រក</small><b class="saved-count-badge" data-cart-count hidden></b></button>
     <button type="button" data-search-toggle class="mobile-market-item" aria-expanded="false" aria-controls="searchForm"><span data-nav-icon="search"></span><small>ស្វែងរក</small></button>
   </nav>
@@ -1372,7 +1266,7 @@
       <div class="auth-head">
         <div>
           <h2 id="authTitle">សូមស្វាគមន៍មកកាន់ Houtly</h2>
-          <p class="auth-sub">ទិញគ្រឿង Accessories សម្រាប់ទូរស័ព្ទ និងកុំព្យូទ័រ</p>
+          <p class="auth-sub">ទិញគ្រឿងបន្លាស់សម្រាប់ទូរស័ព្ទ និងកុំព្យូទ័រ</p>
         </div>
         <button class="close-btn" data-close="authModal" aria-label="បិទ" title="បិទ"></button>
       </div>
@@ -1494,7 +1388,7 @@
       <header class="pf-head">
         <h2 id="productFormTitle">ផុសទំនិញថ្មី</h2>
         <div class="pf-seg" id="productKind" role="radiogroup" aria-label="ប្រភេទ">
-          <button type="button" role="radio" aria-checked="true" data-product-kind="product">Accessories</button>
+          <button type="button" role="radio" aria-checked="true" data-product-kind="product">គ្រឿងកុំព្យូទ័រ</button>
           <button type="button" role="radio" aria-checked="false" data-product-kind="skin">ស្កុត</button>
         </div>
         <button class="pf-close" data-close="productFormModal" type="button" aria-label="បិទ" title="បិទ"><span data-icon="x" data-icon-size="20"></span></button>
@@ -1759,7 +1653,7 @@
   </div>
   <!-- Chat with the shop (houtly-chat.js): a customer sees one conversation, an Admin every customer -->
   <div class="modal tg-chat is-empty" id="supportChat" aria-hidden="true">
-    <section class="modal-box tg-shell" role="dialog" aria-modal="true" aria-label="ឆាតជាមួយ Admin">
+    <section class="modal-box tg-shell" role="dialog" aria-modal="true" aria-label="ឆាតជាមួយអ្នកលក់">
       <aside class="tg-list">
         <header class="tg-list-head">
           <label class="tg-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="supportChatSearch" type="search" placeholder="ស្វែងរក" aria-label="ស្វែងរកសន្ទនា" autocomplete="off"></label>
@@ -1888,6 +1782,7 @@
   <script src="/marketplace/app.js" defer></script>
   <script src="/marketplace/library-payment.js" defer></script>
   <script src="/marketplace/houtly-signboard.js" defer></script>
+  <script src="/marketplace/houtly-settings.js" defer></script>
   <script src="/marketplace/houtly-chat.js" defer></script>
   </body>
 </html>
