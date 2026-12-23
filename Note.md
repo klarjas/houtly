@@ -1034,6 +1034,7 @@ Approved step by step on a live demo with «អនុញ្ញាត». Frontend
 - **Header (PC):** រក្សាទុក, ឆាត, កន្ត្រក, ដំណឹង, avatar. The Admin also gets «ប្រកាស» first, an icon with its name like the others, in the accent colour; it is the only post button on the shop pages (no «ផុសផលិតផល» / «ផុសស្កុត» beside the home rows). «បានមើល» is in the account page only. Orders, language (opens under its row) and light / dark (icon and text) are in the avatar menu, for guests too.
 - **Card:** the whole picture (never cropped) with 6px corners, no surface, no border, no category line; name in regular weight on up to two lines, red price. The gap below equals the gap beside (16px, phones 10px). Heart and cart on hover; phones show the heart only.
 - **Words:** customers see «អ្នកលក់», not «Admin». The Admin panel, the retired book / KHQR texts and the messages the server sends keep «Admin». No Khmer and English mixed in one label: «ទំនិញទាំងអស់», «ហាងលក់គ្រឿងកុំព្យូទ័រ», «គ្រឿងបន្លាស់សម្រាប់…».
+- **Skin or product in the Admin list:** `GET /api/admin/products` has no category, so `withAdminCategories()` reads it from the shop list (sold-out products one by one). Without it the «ស្កុត» tab counts 0.
 - **Admin › គ្រប់គ្រងទំនិញ:** three in a row (two or one when narrow), 64px picture, pencil and red bin as icons; the state shows only when a product is not on sale.
 - Cards in search, the path and the product page show the Admin's category names.
 
