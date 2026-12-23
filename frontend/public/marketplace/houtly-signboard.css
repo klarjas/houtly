@@ -11,7 +11,7 @@ html[data-theme="colorful"] {
 }
 html[data-theme="dark"] {
   /* The Dark palette itself is unchanged: these only point at it. */
-  --hs-pink: #b8396f; --hs-tint: var(--theme-surface); --hs-tint-2: var(--theme-surface-soft); --hs-press: var(--theme-line); --hs-accent: var(--theme-accent);
+  --hs-pink: #b8396f; --hs-tint: var(--theme-surface); --hs-tint-2: var(--theme-surface-soft); --hs-press: var(--theme-accent-soft); --hs-accent: var(--theme-accent);
   --hs-line: var(--theme-border); --hs-device: #5b616c; --hs-gutter: #121212; --hs-board: var(--theme-header); --hs-field: var(--theme-page);
 }
 @media (prefers-reduced-motion: reduce) { html[data-theme] { --hs-motion: 0ms; } }
@@ -524,7 +524,7 @@ html[data-theme="dark"] body :is(.field:focus, #searchForm:focus-within) { box-s
   html body #view-product .k24-bar.k24-bar > .k24-tab { flex: 1 1 0; min-width: 0; min-height: 50px; flex-direction: column; gap: 2px; padding: 0 2px; border: 0; border-radius: 12px; background: none; color: var(--theme-muted); font-weight: 600; text-decoration: none; }
   html body #view-product .k24-bar.k24-bar > .k24-tab small { overflow: hidden; max-width: 100%; font-size: 12px; line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; }
   html body #view-product .k24-bar.k24-bar > .k24-tab svg { width: 24px; height: 24px; }
-  html body #view-product .k24-bar.k24-bar > .k24-tab:active { background: var(--theme-accent-soft); color: var(--theme-accent); }
+  html body #view-product .k24-bar.k24-bar > .k24-tab:active { background: none; color: var(--theme-accent); }
   html body #view-product .k24-bar.k24-bar > .k24-bar-buy { flex: 1.7 1 0; min-width: 0; min-height: 46px; border: 0; border-radius: 14px; background: var(--theme-accent); color: #fff; font-size: 15px; font-weight: 600; }
   html body #view-product .k24-bar.k24-bar > .k24-bar-buy:active { background: var(--theme-accent-strong); }
   html body #view-product .k24-bar.k24-bar > :focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 2px; }
@@ -1285,7 +1285,9 @@ html[data-theme] body #view-profile .hs-acc h3 { font-size: 18px; }
   body.is-site-admin #view-profile#view-profile .hs-acc-nav > button { grid-column: span 3; margin-top: 6px; border-radius: 0; }
   body.is-site-admin #view-profile#view-profile .hs-acc-nav > #accBellBtn { border-radius: 8px 0 0 8px; }
   body.is-site-admin #view-profile#view-profile .hs-acc-nav > .hs-acc-out { border-radius: 0 8px 8px 0; }
-  html[data-theme] body #view-profile:not(.is-section-open) .hs-acc-nav > button:active { background: var(--hs-press); }
+  /* A tap shows on the icon only, never as a square on the shared surface */
+  html[data-theme] body #view-profile:not(.is-section-open) .hs-acc-nav > button > [data-icon] { transition: transform .15s ease, opacity .15s ease; }
+  html[data-theme] body #view-profile:not(.is-section-open) .hs-acc-nav > button:active > [data-icon] { opacity: .6; transform: scale(.88); }
   html[data-theme] body #view-profile:not(.is-section-open) .hs-acc-nav > button > [data-icon] { color: var(--hs-accent); }
   html[data-theme] body #view-profile:not(.is-section-open) .hs-acc-nav > button > .hs-acc-n { top: 10px; }
   html[data-theme] body #view-profile:not(.is-section-open) .hs-acc-nav > button > .hs-acc-dot { top: 16px; }
@@ -1403,3 +1405,8 @@ html[data-theme] body #view-profile .hs-acc h3 { font-size: 18px; }
   .hs-foot-info a { font-size: 12px; }
   .hs-foot-links a { font-size: 9.5px; }
 }
+
+/* A tap in the bottom bars shows on the icon, not as a grey square (owner 2026-12-23) */
+:is(#mobileMarketNav .mobile-market-item, .k24-bar .k24-tab) svg { transition: transform .15s ease; }
+:is(#mobileMarketNav .mobile-market-item, .k24-bar .k24-tab):active svg { transform: scale(.88); }
+html[data-theme] body:not(#hs) > #mobileMarketNav .mobile-market-item:active { color: var(--hs-accent); }
