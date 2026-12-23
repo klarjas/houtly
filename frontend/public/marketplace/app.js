@@ -598,8 +598,9 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "រក្សាទុករូបមិនបាន": { 'zh-CN': "图片保存失败", en: "Picture not saved" },
   "លុប «{name}»?": { 'zh-CN': "删除「{name}」？", en: "Delete “{name}”?" },
   "មាន «{name}» រួចហើយ": { 'zh-CN': "「{name}」已存在", en: "“{name}” already exists" },
-  "មានទំនិញ {count} ក្នុងប្រភេទនេះ។ ទំនិញមិនលុបទេ វានៅក្នុង «ទំនិញទាំងអស់»។": { 'zh-CN': "此分类有 {count} 件商品。商品不会被删除，仍在「全部商品」中。", en: "This category has {count} items. They are not deleted and stay in “All products”." },
-  "ទំនិញមិនលុបទេ វានៅក្នុង «ទំនិញទាំងអស់»។": { 'zh-CN': "商品不会被删除，仍在「全部商品」中。", en: "Items are not deleted and stay in “All products”." },
+  "មានទំនិញ {count} ក្នុងប្រភេទនេះ។ ទំនិញមិនលុបទេ វានឹងចូលក្នុង «ផ្សេងៗ» ដោយខ្លួនឯង។": { 'zh-CN': "此分类有 {count} 件商品。商品不会被删除，将自动归入「其他配件」。", en: "This category has {count} items. They are not deleted and move to “Other Accessories” by themselves." },
+  "«ផ្សេងៗ» មានទំនិញ {count} មិនទាន់លុបបានទេ។": { 'zh-CN': "「其他配件」还有 {count} 件商品，暂时不能删除。", en: "“Other Accessories” still has {count} items, so it cannot be deleted yet." },
+  "គ្មានទំនិញក្នុងប្រភេទនេះទេ។": { 'zh-CN': "此分类没有商品。", en: "There are no items in this category." },
   "មានប្រភេទរង {count} នៅខាងក្នុង នឹងលុបតាម។ ទំនិញមិនលុបទេ។": { 'zh-CN': "其中的 {count} 个子分类也会删除。商品不会被删除。", en: "The {count} sub-categories inside are deleted too. Items are not deleted." },
   "បានលុប។ ចុច «រក្សាទុក» ដើម្បីប្រើ។": { 'zh-CN': "已删除。点击「保存」生效。", en: "Deleted. Press “Save” to apply." },
   "បានបន្ថែម។ ចុច «រក្សាទុក» ដើម្បីប្រើ។": { 'zh-CN': "已添加。点击「保存」生效。", en: "Added. Press “Save” to apply." },
@@ -1523,7 +1524,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "Laptop Stand": { 'zh-CN': "笔记本支架", en: "Laptop Stand" },
   "Mouse Pad": { 'zh-CN': "鼠标垫", en: "Mouse Pad" },
   "Cooling Pad": { 'zh-CN': "散热垫", en: "Cooling Pad" },
-  "Other Accessories": { 'zh-CN': "其他配件", en: "Other Accessories" },
+  "Other Accessories": { km: "ផ្សេងៗ", 'zh-CN': "其他配件", en: "Other Accessories" },
   "iPhone": { 'zh-CN': "iPhone", en: "iPhone" },
   "Samsung Galaxy": { 'zh-CN': "三星 Galaxy", en: "Samsung Galaxy" },
   "Xiaomi / Redmi": { 'zh-CN': "小米 / 红米", en: "Xiaomi / Redmi" },
@@ -5237,7 +5238,14 @@ function marketplaceCard(item, index) {
 function normalizeTaxonomyText(value) {
   return String(value || '').normalize('NFKC').toLowerCase().replace(/[\s_.\/-]+/g, ' ').trim();
 }
+// Products of a category the Admin deleted are shown under «ផ្សេងៗ» (owner 2026-12-23). The product itself keeps its
+// category, so bringing that category back brings them back too.
+const OTHER_SUBCATEGORY = 'Other Accessories';
 function inferMarketplaceSubcategory(item) {
+  const own = ownMarketplaceSubcategory(item);
+  return own && adminRemoved.has(own) ? OTHER_SUBCATEGORY : own;
+}
+function ownMarketplaceSubcategory(item) {
   const category = String(item.category || '').trim();
   const options = getMarketplaceSubcategories(category);
   if (!options.length) return '';
@@ -7395,7 +7403,7 @@ document.addEventListener('click', async event => {
 
 // Admin › គ្រប់គ្រងទំនិញ: every product and skin in one list, with edit, delete and put-back-on-sale.
 const ADMIN_PRODUCT_STATUS = { active: 'កំពុងលក់', pending: 'រង់ចាំ', archived: 'បានដកចេញ', sold: 'លក់អស់', rejected: 'បានបដិសេធ' };
-const isSkinProduct = item => /skin|wrap|ស្កុត/i.test(String(inferMarketplaceSubcategory(item) || item.subcategory || ''));
+const isSkinProduct = item => /skin|wrap|ស្កុត/i.test(String(ownMarketplaceSubcategory(item) || item.subcategory || ''));
 async function loadAdminProducts() {
   const box = $('adminProdList'); if (!box || !isAdmin()) return;
   if (!state.adminProducts) box.innerHTML = '<div class="ad-loading" role="status">' + '<span class="skeleton"></span>'.repeat(4) + '</div>';

@@ -97,13 +97,15 @@
   try { layout = JSON.parse(localStorage.getItem(LAYOUT_CACHE) || 'null'); } catch { layout = null; }
   applyAdminCategories(layout?.categories);
   // Categories in the Admin's order with the Admin's names; hidden and deleted ones are left out unless asked for.
+  // «ផ្សេងៗ» comes back by itself while it holds products of a deleted category.
+  const otherHasGoods = () => state.products.some(item => item.listing_type === 'product' && item.category === CATEGORY && inferMarketplaceSubcategory(item) === OTHER_SUBCATEGORY);
   function homeCats({ withHidden = false } = {}) {
     const list = subs(), saved = layout?.categories || [];
     const at = new Map(saved.map((item, index) => [item.slug, index]));
     const own = new Map(saved.map(item => [item.slug, item]));
     return list.map((item, index) => ({ ...item, rank: at.has(item.slug) ? at.get(item.slug) : 1000 + index, custom: own.get(item.slug)?.label || own.get(item.slug)?.name || '', hidden: own.get(item.slug)?.hidden === true, removed: own.get(item.slug)?.removed === true }))
-      .sort((a, b) => a.rank - b.rank)
-      .filter(item => withHidden || !(item.hidden || item.removed));
+      .sort((a, b) => a.removed - b.removed || a.rank - b.rank)
+      .filter(item => withHidden || !(item.hidden || item.removed) || (item.value === OTHER_SUBCATEGORY && otherHasGoods()));
   }
   // A name the Admin typed is shown as written (not translated); otherwise the translated default.
   const catName = item => item.custom ? `<span data-user-content>${esc(item.custom)}</span>` : esc(T(item.label));
@@ -194,6 +196,7 @@
     const isSkin = item => inferMarketplaceSubcategory(item) === subValue(SKINS);
     newest = { products: items.filter(item => !isSkin(item)).slice(0, 6), skins: items.filter(isSkin).slice(0, 6) };
     renderNewest();
+    if ($id('hsTiles')?.childElementCount) { renderTiles(); renderCategoryMenu(); }
   }
 
   /* ---------- 5. Home: category tiles and shelf tabs ---------- */
@@ -342,7 +345,8 @@
   }
   async function deleteCategory(item) {
     const count = state.products.filter(product => product.listing_type === 'product' && product.category === CATEGORY && inferMarketplaceSubcategory(product) === baseOf(item)).length;
-    const message = count ? T('មានទំនិញ {count} ក្នុងប្រភេទនេះ។ ទំនិញមិនលុបទេ វានៅក្នុង «ទំនិញទាំងអស់»។').replace('{count}', count) : T('ទំនិញមិនលុបទេ វានៅក្នុង «ទំនិញទាំងអស់»។');
+    if (count && baseOf(item) === OTHER_SUBCATEGORY) { toast(T('«ផ្សេងៗ» មានទំនិញ {count} មិនទាន់លុបបានទេ។').replace('{count}', count), 'warning'); return; }
+    const message = count ? T('មានទំនិញ {count} ក្នុងប្រភេទនេះ។ ទំនិញមិនលុបទេ វានឹងចូលក្នុង «ផ្សេងៗ» ដោយខ្លួនឯង។').replace('{count}', count) : T('គ្មានទំនិញក្នុងប្រភេទនេះទេ។');
     if (!await appDialog({ title: T('លុប «{name}»?').replace('{name}', rowName(item)), message, confirmLabel: 'លុប', confirmIcon: 'trash', danger: true })) return;
     item.removed = true; item.label = ''; catOpen.delete(item.slug);
     renderHomeEditor(); toast(T('បានលុប។ ចុច «រក្សាទុក» ដើម្បីប្រើ។'));
