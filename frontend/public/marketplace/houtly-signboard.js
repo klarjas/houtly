@@ -171,8 +171,6 @@
   /* ---------- 4. Home: newest products and skins ---------- */
   let newest = null;     // null = still loading
   // Two rows of up to six: newest products (not skins) and newest skins. An empty row is hidden from customers.
-  // Fills what is left of a short row: ask the shop.
-  const askTile = (count, pair) => pair && count < 3 ? `<div class="hs-ask" style="--hs-left-over:${3 - count}"><b>${esc(T('រកអ្វីផ្សេងទៀត?'))}</b><span>${esc(T('សួរហាងផ្ទាល់បាន'))}</span><button type="button" data-support-chat>${ic('chat', 18)}<span>${esc(T('ឆាតជាមួយហាង'))}</span></button></div>` : '';
   function renderNewest() {
     const rows = [['hsNewProductList', 'hsNewProducts', 'hsNewProductAll', newest?.products, 'all'], ['hsNewList', 'hsNewSkins', 'hsNewSkinAll', newest?.skins, subValue(SKINS)]];
     // Two blocks of three side by side on PC (owner 2026-12-23); when only one kind has goods it takes the whole line.
@@ -186,7 +184,7 @@
       $id(sectionId).hidden = newest !== null && !items.length && !document.body.classList.contains('is-site-admin');
       homeSetHtml(list, newest === null
         ? Array.from({ length: 6 }, () => '<div class="hc" aria-hidden="true"><span class="hc-photo skeleton"></span><span class="skeleton hs-sk"></span><span class="skeleton hs-sk is-short"></span></div>').join('')
-        : items.length ? items.slice(0, pair ? 3 : 6).map(productCard).join('') + askTile(items.length, pair) : `<p class="hs-empty">${esc(T('មិនទាន់មានទំនិញទេ'))}</p>`);
+        : items.length ? items.slice(0, pair ? 3 : 6).map(productCard).join('') : `<p class="hs-empty">${esc(T('មិនទាន់មានទំនិញទេ'))}</p>`);
     });
   }
   // Called by renderProducts() in app.js each time the full, unsearched product list is on hand.
