@@ -11,7 +11,9 @@
   const same = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
   const word = value => String(value || '').replace(/›/g, ' ').replace(/\s+/g, ' ').trim();
   const imageOf = slug => state.siteBranding?.categoryImages?.['sub:' + slug] || '';
-  const TABS = [['cat', 'ប្រភេទ'], ['brand', 'ម៉ាក'], ['site', 'Slide & Title'], ['wm', 'Watermark']];
+  const TABS = [['cat', 'ប្រភេទ'], ['brand', 'ម៉ាក'], ['slide', 'Slide & Title'], ['shop', 'ហាង'], ['wm', 'Watermark']];
+  // Rows of GROUPS shown in each of these two tabs.
+  const TAB_GROUPS = { slide: [1, 2], shop: [0, 3, 4] };
   let tab = 'cat', find = '';
 
   /* ---------- What the shop sells, to count and name the products ---------- */
@@ -83,7 +85,7 @@
   function rowsHtml() {
     if (tab === 'cat') return categoryRows().filter(row => !row.removed).map(row => rowHtml({ key: row.slug, art: thumb(SB.tileArt(row.slug)), name: nameOf(row), note: `${goodsText(goodsOfCategory(baseOf(row)))} · ${fill('{n} ប្រភេទរង', { n: typesOf(row).length })}${row.hidden ? ' · ' + T('លាក់') : ''}`, off: row.hidden })).join('');
     if (tab === 'brand') return postList('brand').filter(name => name.toLowerCase().includes(find.trim().toLowerCase())).map(name => rowHtml({ key: name, art: thumb(brandArt(name)), name, note: goodsText(goodsOfBrand(name)), grip: !find.trim() })).join('') || `<li class="st-none">${esc(T('រកមិនឃើញម៉ាកនេះទេ។'))}</li>`;
-    return GROUPS.map((group, index) => rowHtml({ key: String(index), art: index ? thumb(icon(group.icon, 22), 'is-icon') : thumb(`<img src="${esc(state.siteBranding.siteLogoUrl || DEFAULT_BRAND_LOGO)}" alt="">`), name: T(group.title), note: group.note(), own: false, grip: false })).join('');
+    return TAB_GROUPS[tab].map(index => [GROUPS[index], index]).map(([group, index]) => rowHtml({ key: String(index), art: index ? thumb(icon(group.icon, 22), 'is-icon') : thumb(`<img src="${esc(state.siteBranding.siteLogoUrl || DEFAULT_BRAND_LOGO)}" alt="">`), name: T(group.title), note: group.note(), own: false, grip: false })).join('');
   }
   const addButton = () => `<button type="button" class="st-link" data-st-add>${icon('plus')}<span>${esc(T(tab === 'brand' ? 'បន្ថែមម៉ាក' : 'បន្ថែមប្រភេទ'))}</span></button>`;
   function render() {
@@ -91,9 +93,9 @@
     list.hidden = tab === 'wm'; wm.hidden = tab !== 'wm';
     if (tab === 'wm') { syncImageWatermarkPreview(); syncWatermarkNumbers(); return; }
     const box = document.activeElement?.matches?.('[data-st-find]') ? document.activeElement.selectionStart : -1;
-    list.innerHTML = (tab === 'site' ? '' : `<div class="st-top">${tab === 'brand' ? `<input class="st-in" type="search" data-st-find value="${esc(find)}" placeholder="${esc(T('ស្វែងរកម៉ាក'))}" aria-label="${esc(T('ស្វែងរកម៉ាក'))}" autocomplete="off">` : '<span></span>'}${addButton()}</div>`) + `<ul class="st-rows">${rowsHtml()}</ul>`;
+    list.innerHTML = (TAB_GROUPS[tab] ? '' : `<div class="st-top">${tab === 'brand' ? `<input class="st-in" type="search" data-st-find value="${esc(find)}" placeholder="${esc(T('ស្វែងរកម៉ាក'))}" aria-label="${esc(T('ស្វែងរកម៉ាក'))}" autocomplete="off">` : '<span></span>'}${addButton()}</div>`) + `<ul class="st-rows">${rowsHtml()}</ul>`;
     if (box >= 0) { const input = list.querySelector('[data-st-find]'); input?.focus(); input?.setSelectionRange(box, box); }
-    if (tab !== 'site') void loadGoods();
+    if (!TAB_GROUPS[tab]) void loadGoods();
   }
   async function leaveWatermark() {
     if (tab !== 'wm' || !imageWatermarkDirty) return true;
@@ -173,7 +175,7 @@
     event.target.focus();
   });
 
-  /* ---------- «Slide & Title»: five groups ---------- */
+  /* ---------- «Slide & Title» and «ហាង»: five groups ---------- */
   const text = (key, label, placeholder = '', max = 120, type = 'text') => ({ kind: 'text', key, label, placeholder, max, type });
   const picture = (key, label, hint = '', clear = false) => ({ kind: 'image', key, label, hint, clear });
   const colour = (key, label) => ({ kind: 'colour', key, label });
@@ -184,10 +186,10 @@
     { title: 'Logo និងឈ្មោះហាង', icon: 'image', note: () => state.siteBranding.siteTitle || 'Houtly',
       fields: [picture('logo', 'Logo ហាង', 'រូបការ៉េ ល្អបំផុត'), text('siteTitle', 'ឈ្មោះហាង', '', 80), text('siteSubtitle', 'អក្សរតូចក្រោមឈ្មោះ'), picture('favicon', 'រូបតូចលើ tab Browser និង App')],
       read: b => ({ logo: b.siteLogoUrl || '', siteTitle: b.siteTitle || '', siteSubtitle: b.siteSubtitle || '', favicon: b.faviconUrl || '' }) },
-    { title: 'បដាទំព័រដើម', icon: 'image', note: () => fill('{n} / 3 រូប', { n: heroUrls().filter(Boolean).length }),
-      fields: [{ kind: 'banners', key: 'hero', label: 'រូបបដា (រហូតដល់ 3)' }, text('title', 'អក្សរធំលើបដា', 'ទុកទទេ ដើម្បីមិនបង្ហាញ', 80), text('subtitle', 'អក្សរតូចលើបដា', '', 160), { kind: 'choice', key: 'height', label: 'កម្ពស់បដា', options: [['short', 'ទាប'], ['medium', 'មធ្យម'], ['tall', 'ខ្ពស់']] }],
+    { title: 'Slide ទំព័រដើម', icon: 'image', note: () => fill('{n} / 3 រូប', { n: heroUrls().filter(Boolean).length }),
+      fields: [{ kind: 'banners', key: 'hero', label: 'រូប Slide (រហូតដល់ 3)' }, text('title', 'អក្សរធំលើ Slide', 'ទុកទទេ ដើម្បីមិនបង្ហាញ', 80), text('subtitle', 'អក្សរតូចលើ Slide', '', 160), { kind: 'choice', key: 'height', label: 'កម្ពស់ Slide', options: [['short', 'ទាប'], ['medium', 'មធ្យម'], ['tall', 'ខ្ពស់']] }],
       read: () => ({ hero: heroUrls(), title: banner().title || '', subtitle: banner().subtitle || '', height: banner().height || 'medium' }) },
-    { title: 'ចំណងជើងផ្នែក', icon: 'edit', note: () => T('ទុកទទេ ដើម្បីប្រើឈ្មោះដើម'),
+    { title: 'Title ផ្នែក', icon: 'edit', note: () => T('ទុកទទេ ដើម្បីប្រើឈ្មោះដើម'),
       fields: [['products', 'ផលិតផលទើបមកដល់'], ['skins', 'ស្កុតទើបមកដល់'], ['categories', 'ប្រភេទផលិតផល'], ['shelf', 'ទំនិញក្នុងហាង']].map(([key, label]) => text(key, label, label, 60)),
       read: () => Object.fromEntries(['products', 'skins', 'categories', 'shelf'].map(key => [key, sectionTitle(key)])) },
     { title: 'Link ទំនាក់ទំនង', icon: 'send', note: () => fill('{n} link', { n: Object.values(state.siteBranding.contactLinks || {}).filter(Boolean).length }),
@@ -236,20 +238,20 @@
   const isOpen = () => modal.classList.contains('open');
   const snapshot = () => JSON.stringify(panel.data);
   function openPanel(kind, key) {
-    const what = kind === 'site' ? GROUPS[Number(key)] : null;
+    const what = TAB_GROUPS[kind] ? GROUPS[Number(key)] : null;
     openType = -1; opener = document.activeElement;
     if (kind === 'cat') { const row = key ? categoryRows().find(item => item.slug === key) : null; panel = { kind, row, data: { name: row ? nameOf(row) : '', image: row ? imageOf(row.slug) : '', on: !row?.hidden, types: row ? structuredClone(typesOf(row)) : [] } }; }
     else if (kind === 'brand') panel = { kind, old: key || '', data: { name: key || '', image: key ? imageOf(brandImageSlug(key)) : '' } };
-    else panel = { kind, group: what, data: what.read(state.siteBranding) };
+    else panel = { kind: 'site', group: what, data: what.read(state.siteBranding) };
     panel.saved = snapshot();
     $id('settingDrawerTitle').textContent = what ? T(what.title) : T(kind === 'cat' ? (key ? 'កែប្រភេទ' : 'បន្ថែមប្រភេទ') : key ? 'កែម៉ាក' : 'បន្ថែមម៉ាក');
     const close = modal.querySelector('.st-close'); close.innerHTML = icon('x', 19); close.setAttribute('aria-label', T('បិទ')); close.title = T('បិទ');
-    const drop = modal.querySelector('[data-st-delete]'); drop.innerHTML = `${icon('trash')}<span>${esc(T('លុប'))}</span>`; drop.hidden = !key || kind === 'site';
+    const drop = modal.querySelector('[data-st-delete]'); drop.innerHTML = `${icon('trash')}<span>${esc(T('លុប'))}</span>`; drop.hidden = !key || Boolean(what);
     saveButton.textContent = T('រក្សាទុក');
     drawBody(); body.scrollTop = 0;
     openModal('settingDrawer');
     release = overlayBackGuard(() => { release = null; void closePanel(true); });
-    if (!key && kind !== 'site' && window.matchMedia('(hover: hover) and (pointer: fine)').matches) setTimeout(() => $id('stName')?.focus(), 280);
+    if (!key && window.matchMedia('(hover: hover) and (pointer: fine)').matches) setTimeout(() => $id('stName')?.focus(), 280);
   }
   // `back` = the phone's Back key: its history step is already used, so asking again needs a new one.
   async function closePanel(back = false) {
