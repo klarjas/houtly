@@ -747,9 +747,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "បានរក្សាទុក ជម្រើស។": { 'zh-CN': "变体已保存。", en: "Variant saved." },
   "សូមបញ្ចូលឈ្មោះ ជម្រើស និងតម្លៃលក់។": { 'zh-CN': "请输入变体名称和售价。", en: "Enter the variant name and selling price." },
   "បានបន្ថែម ជម្រើស។": { 'zh-CN': "变体已添加。", en: "Variant added." },
-  "បានរក្សាទុកព័ត៌មានផលិតផល AURORA។": { 'zh-CN': "AURORA 商品信息已保存。", en: "AURORA product information saved." },
-  "មិនទាន់រកឃើញហាង AURORA Computer។": { 'zh-CN': "尚未找到 AURORA Computer 店铺。", en: "AURORA Computer shop was not found." },
-  "បានរក្សាទុកព័ត៌មាន AURORA Computer។": { 'zh-CN': "AURORA Computer 信息已保存。", en: "AURORA Computer information saved." },
   "ទំនិញនេះអស់ស្តុកហើយ។": { 'zh-CN': "该商品已售罄。", en: "This product is out of stock." },
   "សូមចូលគណនី Houtly ជាមុនសិន។": { 'zh-CN': "请先登录 Houtly 账户。", en: "Please sign in to your Houtly account first." },
   "បានចាកចេញពីគណនីរួចរាល់។": { 'zh-CN': "已成功退出账户。", en: "Signed out successfully." },
@@ -1024,7 +1021,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ACCOUNT ACTIVITY": { km: "សកម្មភាពគណនី", 'zh-CN': "账户活动", en: "ACCOUNT ACTIVITY" },
   "SELLER CENTER": { km: "មជ្ឈមណ្ឌលអ្នកលក់", 'zh-CN': "卖家中心", en: "SELLER CENTER" },
   "ADMIN CONTROL CENTER": { km: "មជ្ឈមណ្ឌលគ្រប់គ្រងអ្នកគ្រប់គ្រង", 'zh-CN': "管理控制中心", en: "ADMIN CONTROL CENTER" },
-  "AURORA COMPUTER · PRODUCT MANAGEMENT": { km: "AURORA COMPUTER · ការគ្រប់គ្រងផលិតផល", 'zh-CN': "AURORA COMPUTER · 商品管理", en: "AURORA COMPUTER · PRODUCT MANAGEMENT" },
   "SMART PRODUCT GALLERY": { km: "វិចិត្រសាលផលិតផលឆ្លាតវៃ", 'zh-CN': "智能商品图库", en: "SMART PRODUCT GALLERY" },
   "OFFICIAL SHOP MANAGEMENT": { km: "ការគ្រប់គ្រងហាងផ្លូវការ", 'zh-CN': "官方店铺管理", en: "OFFICIAL SHOP MANAGEMENT" },
   "SELLER REGISTRATION": { km: "ការចុះឈ្មោះអ្នកលក់", 'zh-CN': "卖家注册", en: "SELLER REGISTRATION" },
@@ -1105,7 +1101,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ពិនិត្យបូត, ឆានែលនិងសិទ្ធិផ្ទុករូបភាព។": { 'zh-CN': "检查 Bot、频道和图片上传权限。", en: "Check the Bot, channel, and image upload permissions." },
   "ពិនិត្យស្ថានភាព": { 'zh-CN': "检查状态", en: "Check status" },
   "ចុច «ពិនិត្យស្ថានភាព» ដើម្បីពិនិត្យការភ្ជាប់ Telegram។": { 'zh-CN': "点击“检查状态”以检查 Telegram 连接。", en: "Click “Check status” to test the Telegram connection." },
-  "គ្រប់គ្រងផលិតផល AURORA Computer": { 'zh-CN': "管理 AURORA Computer 商品", en: "Manage AURORA Computer products" },
   "បញ្ជីផលិតផល ASUS ទាំងអស់រៀបជា List។ ចុចលើផលិតផលដើម្បីបើក Popup កែប្រែ។ ព័ត៌មានអ្នកផ្គត់ផ្គង់បង្ហាញតែអ្នកគ្រប់គ្រង។": { 'zh-CN': "所有 ASUS 商品以列表显示。点击商品打开编辑弹窗。供应商信息仅管理员可见。", en: "All ASUS products are listed. Select a product to open the edit popup. Supplier details are Admin-only." },
   "ផ្ទុកឡើងវិញ": { 'zh-CN': "刷新", en: "Refresh" },
   "នាំចូលផលិតផលពីអ្នកផ្គត់ផ្គង់តាម URL": { 'zh-CN': "通过 URL 从供应商导入商品", en: "Import products from supplier URL" },
@@ -1128,7 +1123,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "វាយឈ្មោះផលិតផលដើម្បីចាប់ផ្តើម។": { 'zh-CN': "输入商品名称以开始。", en: "Enter a product name to begin." },
   "រូបភាពរង់ចាំអ្នកគ្រប់គ្រងអនុម័ត": { 'zh-CN': "等待管理员批准的图片", en: "Images awaiting Admin approval" },
   "គ្រប់គ្រងហាងផ្លូវការ": { 'zh-CN': "管理官方店铺", en: "Manage official shop" },
-  "គ្រប់គ្រង AURORA Computer ដាច់ដោយឡែកពីហាងអ្នកលក់ធម្មតា។": { 'zh-CN': "将 AURORA Computer 与普通卖家店铺分开管理。", en: "Manage AURORA Computer separately from regular seller shops." },
   "មើលទំព័រហាង": { 'zh-CN': "查看店铺页面", en: "View shop page" },
   "កំពុងផ្ទុកព័ត៌មានហាង...": { 'zh-CN': "正在加载店铺信息...", en: "Loading shop information..." },
   "ការពិពណ៌នាហាង": { 'zh-CN': "店铺描述", en: "Shop description" },
@@ -1405,7 +1399,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "Preview": { km: "មើលជាមុន", en: "Preview", 'zh-CN': "预览" },
   "កែព័ត៌មានហាង": { km: "កែព័ត៌មានហាង", en: "Edit shop information", 'zh-CN': "编辑店铺信息" },
   "កែព័ត៌មានហាងផ្លូវការ": { km: "កែព័ត៌មានហាងផ្លូវការ", en: "Edit official shop information", 'zh-CN': "编辑官方店铺信息" },
-  "កែប្រែព័ត៌មានសាធារណៈរបស់ AURORA Computer": { km: "កែប្រែព័ត៌មានសាធារណៈរបស់ AURORA Computer", en: "Edit AURORA Computer public information", 'zh-CN': "编辑 AURORA Computer 公开信息" },
   "Shop ID": { km: "លេខសម្គាល់ហាង", en: "Shop ID", 'zh-CN': "店铺 ID" },
   "Official Shop": { km: "ហាងផ្លូវការ", en: "Official Shop", 'zh-CN': "官方店铺" },
   "ឈ្មោះហាង": { km: "ឈ្មោះហាង", en: "Shop name", 'zh-CN': "店铺名称" },
@@ -3512,8 +3505,7 @@ window.addEventListener('popstate', event => {
 
 function syncBodyScrollLock() {
   const shouldLock = Boolean(document.querySelector(
-    '.modal.open, #view-category.active.filter-drawer-open, .admin-aurora-modal, .aurora-edit-overlay, ' +
-    'dialog[open]:not(#homeShortsPopup), .product-lightbox.open, .seller-chat-image-preview, .chat-photo-sheet, .loc-sheet, .pv-viewer'
+    '.modal.open, #view-category.active.filter-drawer-open, dialog[open]:not(#homeShortsPopup), .product-lightbox.open, .seller-chat-image-preview, .chat-photo-sheet, .loc-sheet, .pv-viewer'
   ));
   document.body.classList.toggle('overflow-hidden', shouldLock);
 }
@@ -8148,28 +8140,6 @@ async function loadMoreStoreProducts() {
 }
 
 
-function isAuroraStorefront(data = state.currentStoreData) {
-  return Boolean(data && (String(data.public_shop_id || '').toUpperCase() === 'A001' || String(data.shop_code || '').toUpperCase() === 'A001' || String(data.store_name || '').trim().toLowerCase() === 'aurora computer'));
-}
-function auroraProductGroup(product = {}) {
-  const title=String(product.title||'').toLowerCase();
-  if(title.includes('expertbook')) return 'ASUS ExpertBook';
-  if(title.includes('vivobook')) return 'ASUS Vivobook';
-  const type=String(product.detail_type||product.listing_details?.detail_type||'').trim();
-  if(type==='Desktop PC') return 'Desktop PC';
-  if(/accessor/i.test(type)) return 'Accessories';
-  return type||'ផលិតផលផ្សេងៗ';
-}
-function auroraProductMatchesCategory(product,category) {
-  const group=auroraProductGroup(product).toLowerCase();
-  if(!category||category==='all') return true;
-  if(category==='laptop') return group.includes('asus')||group==='laptop';
-  if(category==='expertbook') return group.includes('expertbook');
-  if(category==='vivobook') return group.includes('vivobook');
-  if(category==='desktop') return group.includes('desktop');
-  if(category==='accessories') return group.includes('accessor');
-  return true;
-}
 const STORE_CATEGORY_LABELS = {
   computers: 'កុំព្យូទ័រ (Computers)',
   computer_accessories: 'គ្រឿងបន្លាស់កុំព្យូទ័រ (Accessories)',
@@ -8316,7 +8286,6 @@ function renderStoreCatalogSidebar() {
 }
 
 function storeProductsMarkup(visible) {
-  const aurora = isAuroraStorefront();
   if (!visible.length) return '<div class="storefront-empty"><span>' + ic('package', 30) + '</span><strong>មិនមានទំនិញដែលត្រូវនឹងការស្វែងរកទេ</strong><p>សូមសាកល្បងពាក្យស្វែងរក ឬតម្រងផ្សេង។</p></div>';
   return '<div id="storeProductGrid">' + visible.map(productCard).join('') + '</div>';
 }
@@ -8331,55 +8300,6 @@ function renderStoreCategoryFilters() {
       '<button type="button" data-store-subcategory="' + esc(key) + '" class="store-filter ' + (state.currentStoreSubcategory === key ? 'active' : '') + '">' + esc(label) + '</button>'
     ).join('') + '</div>' : '';
   return '<div class="storefront-toolbar-chips" id="storeCategoryFilters">' + categoryMarkup + '</div>' + subcategoryMarkup;
-}
-function renderAuroraProductList(products) {
-  if (!products.length) return '<div class="storefront-empty"><span>'+ic('package',30)+'</span><strong>មិនមានផលិតផលដែលត្រូវនឹងការស្វែងរកទេ</strong></div>';
-  return '<div id="storeProductGrid">' + products.map((p, index) => {
-    const editMarkup = isAdmin()
-      ? '<button type="button" class="aurora-edit-button" data-aurora-edit="' + esc(p.id) + '">' + ic('pencil',12) + ' កែប្រែ</button>'
-      : '';
-    return productCard(p, index).replace('</article>', editMarkup + '</article>');
-  }).join('') + '</div>';
-}
-function closeAuroraProductEditor(){const modal=$('auroraProductEditModal');if(modal)modal.remove();syncBodyScrollLock();}
-function openAuroraProductEditor(productId){
-  if(!isAdmin())return;
-  const p=state.currentStoreProducts.find(x=>String(x.id)===String(productId));
-  if(!p){toast('រកមិនឃើញផលិតផលនេះទេ។','error');return;}
-  closeAuroraProductEditor();
-  const specs=normalizedProductSpecs(p),desc=productDescriptionParts(p);
-  const imgs=(p.product_images||[]).filter(x=>x.image_url);
-  const modal=document.createElement('div');modal.id='auroraProductEditModal';modal.className='aurora-edit-overlay';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');
-  modal.innerHTML='<div class="aurora-edit-panel"><header><div><small>AURORA COMPUTER · PRODUCT MANAGER</small><h2>កែប្រែផលិតផល</h2></div><button type="button" data-aurora-close aria-label="បិទ">×</button></header><form id="auroraProductEditForm" data-product-id="'+esc(p.id)+'">'+
-  '<label>ឈ្មោះផលិតផល<input class="field" name="title" required value="'+esc(p.title||'')+'"></label>'+
-  '<div class="aurora-edit-grid"><label>តម្លៃលក់ ($)<input class="field" name="price" type="number" min="0" step="0.01" required value="'+esc(p.display_price??p.price??0)+'"></label><label>តម្លៃដើម មុនបញ្ចុះ ($)<input class="field" name="original_price" type="number" min="0" step="0.01" placeholder="មិនចាំបាច់" value="'+esc(p.original_price??'')+'"></label><label>ស្តុក'+stockSelectMarkup('class="field" name="stock"',p.stock)+'</label><label>ចំនួនស្តុក'+stockQuantityInputMarkup('class="field" name="stock_quantity"',p.stock_quantity)+'</label></div>'+
-  '<label>ប្រភេទ<input class="field" name="category" value="'+esc(p.category||'computers')+'"></label>'+
-  '<label>ការពិពណ៌នា<textarea class="field" name="description" rows="3">'+esc(desc.full)+'</textarea></label>'+
-  '<div class="aurora-edit-section"><strong>លក្ខណៈបច្ចេកទេស</strong><div class="aurora-edit-grid">'+
-  '<label>CPU<input class="field" name="cpu_model" value="'+esc(specs.cpu_model||specs.processor||'')+'"></label><label>RAM<input class="field" name="ram_type_capacity" value="'+esc(specs.ram_type_capacity||specs.ram||'')+'"></label>'+
-  '<label>Storage<input class="field" name="storage_type_capacity" value="'+esc(specs.storage_type_capacity||specs.storage||specs.ssd||'')+'"></label><label>Display<input class="field" name="screen_size" value="'+esc(specs.screen_size||specs.display||'')+'"></label><label>GPU<input class="field" name="gpu_model_vram" value="'+esc(specs.gpu_model_vram||specs.gpu||'')+'"></label></div></div>'+
-  '<div class="aurora-edit-section"><strong>រូបភាពផលិតផល</strong><div class="aurora-edit-images">'+imgs.map(x=>'<img src="'+esc(x.image_url)+'" alt="">').join('')+'</div><input class="field" type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple><small>រូបថ្មីបង្ហោះតាម Telegram ដើម។ រូបចាស់មិនត្រូវបានលុបដោយស្វ័យប្រវត្តិទេ។</small></div>'+
-  '<label class="aurora-edit-status"><input type="checkbox" name="active" '+(p.status==='active'?'checked':'')+'> បង្ហាញផលិតផលនៅលើហាង</label><footer><button type="button" data-aurora-close>បោះបង់</button><button type="submit" class="aurora-edit-save">រក្សាទុក</button></footer></form></div>';
-  modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-aurora-close]'))closeAuroraProductEditor();});
-  modal.addEventListener('submit',async e=>{
-    if(e.target.id!=='auroraProductEditForm')return;e.preventDefault();
-    const form=e.target,data=new FormData(form),btn=form.querySelector('[type=submit]'),files=Array.from(form.elements.images.files||[]);
-    if(imgs.length+files.length>10){toast('រូបភាពសរុបមិនអាចលើស ១០ រូបទេ។','error');return;}
-    if(files.some(f=>!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>20*1024*1024)){toast('សូមប្រើ JPG / PNG / WEBP មិនលើស ២០MB ក្នុងមួយរូប។','error');return;}
-    btn.disabled=true;btn.textContent='កំពុងរក្សាទុក...';
-    try{
-      const opRaw=String(data.get('original_price')||'').trim();
-      if(opRaw&&Number(opRaw)>0&&!(Number(opRaw)>Number(data.get('price')))){toast('តម្លៃដើម មុនបញ្ចុះ ត្រូវតែធំជាងតម្លៃលក់។','error');btn.disabled=false;btn.textContent='រក្សាទុក';return;}
-      const payload={original_price:opRaw===''?null:Number(opRaw),title:String(data.get('title')||'').trim(),price:Number(data.get('price')),stock:Number(data.get('stock')),stock_quantity:stockQuantityPayload(data.get('stock_quantity')),category:String(data.get('category')||'').trim(),description:composeProductDescription(desc.short,data.get('description')),location:p.location||'កម្ពុជា',condition:p.condition||'ថ្មី'};
-      await api('/api/products/'+encodeURIComponent(p.id),{method:'PATCH',body:JSON.stringify(payload)});
-      const next={...specs};['cpu_model','ram_type_capacity','storage_type_capacity','screen_size','gpu_model_vram'].forEach(k=>{const v=String(data.get(k)||'').trim();if(v)next[k]=v;else delete next[k];});
-      await api('/api/products/'+encodeURIComponent(p.id)+'/listing-details',{method:'PUT',body:JSON.stringify({category:payload.category,subcategory:p.subcategory||p.listing_details?.subcategory||'',detail_type:p.detail_type||p.listing_details?.detail_type||'Laptop',specifications:next})});
-      if(files.length){const fd=new FormData();files.forEach(f=>fd.append('images',f));await apiUploadWithProgress('/api/products/'+encodeURIComponent(p.id)+'/images',fd,n=>{btn.textContent=n>=100?'កំពុងរក្សាទុក...':'កំពុងបង្ហោះរូបភាព '+n+'%';});}
-      if(Boolean(data.get('active'))!==(p.status==='active'))await api('/api/admin/products/'+encodeURIComponent(p.id),{method:'PATCH',body:JSON.stringify({status:data.get('active')?'active':'archived'})});
-      toast('បានរក្សាទុកការកែប្រែផលិតផល។');closeAuroraProductEditor();await openStorefront(state.currentStoreId,{preserveScroll:true});
-    }catch(err){toast(err.message||'មិនអាចរក្សាទុកផលិតផលបានទេ។','error');btn.disabled=false;btn.textContent='រក្សាទុក';}
-  });
-  document.body.appendChild(modal);syncBodyScrollLock();
 }
 
 function renderStorefront() {
@@ -8418,7 +8338,6 @@ function renderStorefront() {
 
   const data = state.currentStoreData;
   const query = state.currentStoreSearch.trim().toLowerCase();
-  const aurora = isAuroraStorefront(data);
   const visible = storeVisibleProducts();
   const rating = Number(data.rating || 0);
   const ratingLabel = rating ? rating.toFixed(1) : '—';
@@ -8584,8 +8503,6 @@ function handleStorefrontAction(event) {
   if (event.target.closest('[data-store-load-more]')) { void loadMoreStoreProducts(); return; }
   if (event.target.closest('[data-store-chat]')) { void startStoreChat(state.currentStoreId); return; }
   if (event.target.closest('[data-store-follow]')) { void toggleStoreFollow(state.currentStoreId); return; }
-  const auroraEdit=event.target.closest('[data-aurora-edit]');
-  if(auroraEdit){event.preventDefault();event.stopPropagation();openAuroraProductEditor(auroraEdit.dataset.auroraEdit);return;}
   const heart = event.target.closest('[data-action="save"]');
   if (heart) { event.preventDefault(); event.stopPropagation(); Promise.resolve(saveAction(heart.dataset.id, heart)); return; }
   const view = event.target.closest('[data-action="view"]');
@@ -11880,228 +11797,19 @@ async function renderSeller() {
 }
 
 
-async function renderAdminGalleryCandidates() {
-  const target = $('adminGalleryCandidates');
-  if (!target || !isAdmin()) return;
-  try {
-    const result = await api('/api/admin/product-gallery-candidates?status=pending');
-    const items = result.data || [];
-    if (!items.length) {
-      target.innerHTML = '<p class="text-[10px] text-slate-400">មិនមានរូបភាពរង់ចាំអនុម័តទេ។</p>';
-      return;
-    }
-    target.innerHTML = items.map(item => {
-      const evidence = item.match_evidence || {};
-      const matches = (evidence.matched_model_tokens || []).join(', ');
-      const sourceDomain = evidence.source_domain || (() => { try { return new URL(item.source_url).hostname.replace(/^www\./, ''); } catch { return '—'; } })();
-      const codeVerified = evidence.verification_level === 'code_verified';
-      const verificationLabel = codeVerified ? 'Model + Code/SKU មានភស្តុតាង' : 'Model match ប៉ុណ្ណោះ · ត្រូវពិនិត្យបន្ថែម';
-      const verificationClass = codeVerified ? 'theme-accent-text theme-surface-soft-bg' : 'text-amber-700 bg-amber-50';
-      return '<article class="rounded-xl border border-slate-200 bg-white p-3">' +
-        '<div class="grid grid-cols-[88px_minmax(0,1fr)] gap-3">' +
-          '<a href="' + esc(item.image_url) + '" target="_blank" rel="noopener noreferrer"><img src="' + esc(item.image_url) + '" alt="" loading="lazy" class="h-24 w-full rounded-lg object-contain bg-slate-50"></a>' +
-          '<div class="min-w-0"><b class="block text-[11px]">' + esc(item.products?.title || item.source_title || 'ផលិតផល') + '</b>' +
-            '<p class="mt-1 text-[10px] text-slate-500">Website: ' + esc(sourceDomain) + ' · Match score: ' + Number(item.match_score || 0) + '/100</p>' +
-            '<p class="mt-1 text-[10px] text-slate-500">Model ដែលត្រូវគ្នា: ' + esc(matches || '—') + '</p>' +
-            '<p class="mt-1 text-[10px] text-slate-500">Product Code/SKU: ' + esc(evidence.exact_product_code ? 'ត្រូវគ្នា' : (evidence.matched_skus || []).length ? 'SKU ត្រូវគ្នា' : 'មិនទាន់ផ្ទៀងផ្ទាត់') + '</p>' +
-            '<span class="mt-1 inline-block rounded-full px-2 py-1 text-[9px] font-bold ' + verificationClass + '">' + verificationLabel + '</span>' +
-            '<a class="mt-1 inline-block text-[10px] font-semibold text-violet-700 underline" href="' + esc(item.source_url) + '" target="_blank" rel="noopener noreferrer">មើល Website ប្រភព</a>' +
-          '</div></div>' +
-        '<p class="mt-2 text-[10px] text-slate-500">' + esc(evidence.review_note || 'អ្នកគ្រប់គ្រងត្រូវពិនិត្យរូបភាព និងម៉ូដែលជាក់ស្តែង មុនអនុម័ត។') + '</p>' +
-        '<div class="mt-3 flex gap-2"><button type="button" class="rounded-full theme-accent-strong-bg px-3 py-1.5 text-[10px] font-bold text-white" data-gallery-approve="' + esc(item.id) + '">អនុម័ត និងបង្ហោះ Telegram</button>' +
-        '<button type="button" class="rounded-full border border-slate-200 px-3 py-1.5 text-[10px] font-bold" data-gallery-reject="' + esc(item.id) + '">បដិសេធ</button></div></article>';
-    }).join('');
-  } catch (error) {
-    target.innerHTML = '<p class="text-[10px] text-rose-500">' + esc(error.message || 'មិនអាចផ្ទុករូបភាពរង់ចាំអនុម័តបានទេ។') + '</p>';
-  }
-}
 
-async function searchAdminGalleryProducts() {
-  const target = $('adminGalleryProductResults');
-  const term = String($('adminGalleryProductSearch')?.value || '').trim();
-  if (!target) return;
-  if (term.length < 2) {
-    target.innerHTML = '<p class="text-[10px] text-rose-500">សូមបញ្ចូលឈ្មោះផលិតផលយ៉ាងតិច ២ តួអក្សរ។</p>';
-    return;
-  }
-  target.innerHTML = '<p class="text-[10px] text-slate-400">កំពុងស្វែងរក...</p>';
-  try {
-    const result = await api('/api/admin/gallery-products?q=' + encodeURIComponent(term));
-    const items = result.data || [];
-    target.innerHTML = items.length ? items.map(item =>
-      '<article class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50 p-3">' +
-        '<div class="min-w-0"><b class="block truncate text-[11px]">' + esc(item.title) + '</b><small class="text-[10px] text-slate-500">' + esc(item.category || '—') + ' · រូបបច្ចុប្បន្ន ' + Number(item.image_count || 0) + '/10</small></div>' +
-        '<button type="button" class="rounded-full bg-violet-700 px-3 py-1.5 text-[10px] font-bold text-white" data-gallery-search-product="' + esc(item.id) + '" ' + (Number(item.image_count) >= 10 ? 'disabled' : '') + '>ស្វែងរករូបបន្ថែម</button>' +
-      '</article>').join('') : '<p class="text-[10px] text-slate-400">រកមិនឃើញផលិតផលទេ។</p>';
-  } catch (error) {
-    target.innerHTML = '<p class="text-[10px] text-rose-500">' + esc(error.message || 'មិនអាចស្វែងរកផលិតផលបានទេ។') + '</p>';
-  }
-}
 
 // Products stay listed until an Admin removes them (owner decision 2026-12-23): nothing expires, nothing needs renewing.
-function auroraProductExpiry() {
+function productExpiry() {
   return { label: '—', date: '—', daysLeft: null, canRenew: false };
 }
 
-let adminAuroraTab = 'published';
-const adminAuroraPages = { published: 1, pending: 1 };
 
-async function renderAdminSupplierProducts() {
-  const target = $('adminSupplierProductsList');
-  if (!target || !isAdmin()) return;
-  target.innerHTML = '<div class="ad-loading" role="status" aria-label="កំពុងផ្ទុក...">' + '<span class="skeleton"></span>'.repeat(3) + '</div>';
-  try {
-    const result = await api('/api/admin/supplier-products');
-    state.adminSupplierProducts = result.data || [];
-    void renderAdminGalleryCandidates();
-    const term = String($('adminSupplierSearch')?.value || '').trim().toLowerCase();
-    const allAurora = state.adminSupplierProducts.filter(p =>
-      String(p.vendors?.store_name || '').trim().toLowerCase() === 'aurora computer'
-    );
-    const published = allAurora.filter(p => p.status === 'active');
-    const pending = allAurora.filter(p => p.status === 'pending');
-    const source = adminAuroraTab === 'published' ? published : pending;
-    const filtered = source.filter(p => !term || [p.title,p.category,p.supplier_source?.supplier_name,p.supplier_source?.supplier_product_code].join(' ').toLowerCase().includes(term));
-    const pageSize = 10;
-    const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
-    adminAuroraPages[adminAuroraTab] = Math.min(Math.max(1, adminAuroraPages[adminAuroraTab] || 1), pageCount);
-    const page = adminAuroraPages[adminAuroraTab];
-    const pageItems = filtered.slice((page - 1) * pageSize, page * pageSize);
-    const labels={active:'បានផុស',pending:'រង់ចាំអ្នកគ្រប់គ្រង',rejected:'បដិសេធ',archived:'បានលាក់',sold:'លក់រួច'};
-    const selectedIds = new Set();
-    target.innerHTML =
-      '<div class="admin-aurora-list-toolbar"><span>បង្ហាញ '+(filtered.length ? ((page-1)*pageSize+1)+'–'+Math.min(page*pageSize,filtered.length) : '0')+' ក្នុង '+filtered.length+' ផលិតផល</span>'+
-      (adminAuroraTab === 'pending' ? '<div class="admin-aurora-bulk-tools"><label><input type="checkbox" data-aurora-select-page> ជ្រើសរើសទាំង ១០</label><button type="button" class="admin-aurora-publish-link" data-aurora-publish-selected><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> ផុសផលិតផលដែលបានជ្រើស</button></div>' : '')+
-      '</div>'+
-      (pageItems.length ? '<div class="admin-aurora-list">'+pageItems.map(p=>{
-        const image=productImage(p);
-        return '<article class="admin-aurora-row" data-admin-aurora-edit="'+esc(p.id)+'" tabindex="0" role="button">'+
-          (adminAuroraTab === 'pending' ? '<label class="admin-aurora-select" aria-label="ជ្រើសរើស '+esc(p.title||'ផលិតផល')+'"><input type="checkbox" data-aurora-product-select="'+esc(p.id)+'"></label>' : '')+
-          '<div class="admin-aurora-thumb">'+(image?'<img src="'+esc(image)+'" alt="">':ic('image',24))+'</div>'+
-          '<div class="admin-aurora-info"><strong>'+esc(p.title||'')+'</strong><span>'+esc(p.category==='computers'?'Computer':p.category||'Computer')+' · '+esc(p.listing_details?.detail_type||'Laptop')+' · '+esc(p.supplier_source?.supplier_product_code||'គ្មាន Product Code')+'</span></div>'+
-          '<div class="admin-aurora-meta"><strong>'+money(p.price)+'</strong><span>'+(Number(p.stock)>0?'មានលក់':'អស់ស្តុក')+'</span><small class="admin-aurora-status is-'+esc(p.status||'pending')+'">'+esc(labels[p.status]||p.status||'—')+'</small>'+'</div>'+
-          '<div class="admin-aurora-actions"><button type="button" class="admin-aurora-edit" data-admin-aurora-edit="'+esc(p.id)+'">'+ic('pencil',14)+' កែប្រែ</button><button type="button" class="admin-aurora-delete" data-admin-aurora-delete="'+esc(p.id)+'" aria-label="លុបផលិតផល">'+ic('trash-2',14)+' លុប</button></div></article>';
-      }).join('')+'</div>' : '<div class="admin-aurora-empty">'+(adminAuroraTab==='published'?'មិនទាន់មានផលិតផលដែលបានផុសទេ។':'មិនមានផលិតផលរង់ចាំអ្នកគ្រប់គ្រងពិនិត្យទេ។')+'</div>')+
-      (pageCount>1 ? '<nav class="admin-aurora-pagination" aria-label="ទំព័រផលិតផល"><span>ទំព័រ '+page+' / '+pageCount+'</span><div><button type="button" data-aurora-page="'+(page-1)+'" '+(page<=1?'disabled':'')+'>Previous</button><button type="button" data-aurora-page="'+(page+1)+'" '+(page>=pageCount?'disabled':'')+'>Next</button></div></nav>' : '');
-    const count=$('adminAuroraPendingCount'); if(count) count.textContent=String(pending.length);
-    document.querySelectorAll('[data-aurora-tab]').forEach(button=>button.classList.toggle('is-active',button.dataset.auroraTab===adminAuroraTab));
-  } catch(error) {
-    target.innerHTML='<p class="py-6 text-center text-xs text-rose-500">មិនអាចផ្ទុកផលិតផល AURORA បានទេ។</p>';
-    toast(error.message||'មិនអាចផ្ទុកផលិតផលបានទេ។','error');
-  }
-}
 
-function closeAdminAuroraProductEditor() {
-  const modal=$('adminAuroraProductEditModal');
-  if(modal)modal.remove();
-  syncBodyScrollLock();
-}
 
-function openAdminAuroraProductEditor(productId) {
-  if(!isAdmin())return;
-  const p=(state.adminSupplierProducts||[]).find(item=>String(item.id)===String(productId));
-  if(!p)return toast('រកមិនឃើញផលិតផលនេះទេ។','error');
-  closeAdminAuroraProductEditor();
-  const source=p.supplier_source||{},details=p.listing_details||{},specs=details.specifications||{};
-  const images=(p.product_images||[]).filter(item=>item.image_url),variants=p.product_variants||[];
-  const modal=document.createElement('div');
-  modal.id='adminAuroraProductEditModal';modal.className='admin-aurora-modal admin-aurora-drawer-overlay';
-  modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');
-  const statusOptions=['active','pending','rejected','archived','sold'].map(v=>'<option value="'+v+'" '+(p.status===v?'selected':'')+'>'+({active:'បង្ហាញលើហាង',pending:'រង់ចាំ',rejected:'បដិសេធ',archived:'លាក់ផលិតផល',sold:'លក់រួច'}[v])+'</option>').join('');
-  const categoryOptions=[['computers','Computer'],['computer_accessories','Computer Accessories'],['mobile','Mobile'],['mobile_accessories','Mobile Accessories'],['audio','Audio'],['networking','Networking'],['storage','Storage'],['components','Components']].map(([value,label])=>'<option value="'+value+'" '+((p.category||'computers')===value?'selected':'')+'>'+label+'</option>').join('');
-  const variantRows=variants.map(v=>{
-    const vs=v.supplier_source||{};
-    return '<div class="admin-aurora-variant" data-variant-id="'+esc(v.id)+'">'+
-      '<label>ជម្រើស<input class="field" data-variant-field="option_value" value="'+esc(v.option_value||'')+'"></label>'+
-      '<label>តម្លៃលក់ ($)<input class="field" data-variant-field="price" type="number" min="0" step="0.01" value="'+Number(v.price||0)+'"></label>'+
-      '<label>ស្តុក'+stockSelectMarkup('class="field" data-variant-field="stock"',v.stock)+'</label>'+
-      '<label>ចំនួនស្តុក'+stockQuantityInputMarkup('class="field" data-variant-field="stock_quantity"',v.stock_quantity)+'</label>'+
-      '<label>ថ្លៃអ្នកផ្គត់ផ្គង់ ($)<input class="field" data-variant-field="supplier_price" type="number" min="0" step="0.01" value="'+Number(vs.supplier_price||0)+'"></label>'+
-      '<label>Supplier Code<input class="field" data-variant-field="supplier_product_code" value="'+esc(vs.supplier_product_code||v.sku||'')+'"></label>'+
-      '<label>Supplier URL<input class="field" data-variant-field="supplier_url" type="url" value="'+esc(vs.supplier_url||source.supplier_url||'')+'"></label>'+
-      '<div class="admin-aurora-variant-actions"><button type="button" data-admin-variant-save="'+esc(v.id)+'">រក្សាទុក ជម្រើស</button><button type="button" class="is-danger" data-admin-variant-delete="'+esc(v.id)+'">លុប</button></div></div>';
-  }).join('');
-  modal.innerHTML='<div class="admin-aurora-dialog"><header class="admin-aurora-dialog-head"><div><small>AURORA COMPUTER · PRODUCT MANAGEMENT</small><h2>កែប្រែផលិតផល</h2><p>'+esc(p.title||'')+'</p></div><button type="button" data-admin-aurora-close aria-label="បិទ">×</button></header>'+
-    '<form id="adminAuroraProductEditForm" data-product-id="'+esc(p.id)+'">'+
-    '<section class="admin-aurora-form-section"><h3>ព័ត៌មានផលិតផល</h3><label>ឈ្មោះផលិតផល<input class="field" name="title" required maxlength="160" value="'+esc(p.title||'')+'"></label>'+
-    '<div class="admin-aurora-form-grid"><label>តម្លៃលក់ ($)<input class="field" name="price" type="number" min="0" step="0.01" required value="'+Number(p.price||0)+'"></label><label>តម្លៃដើម មុនបញ្ចុះ ($)<input class="field" name="original_price" type="number" min="0" step="0.01" placeholder="មិនចាំបាច់" value="'+esc(p.original_price??'')+'"></label><label>ស្តុក'+stockSelectMarkup('class="field" name="stock"',p.stock)+'</label><label>ចំនួនស្តុក'+stockQuantityInputMarkup('class="field" name="stock_quantity"',p.stock_quantity)+'</label>'+
-    '<label>Category<select class="field" name="category">'+categoryOptions+'</select></label><label>Subcategory<input class="field" name="subcategory" value="'+esc(details.subcategory||'laptop')+'"></label><label>ប្រភេទលម្អិត<input class="field" name="detail_type" value="'+esc(details.detail_type||'Laptop')+'"></label></div>'+
-    '<label>ការពិពណ៌នា<textarea class="field" name="description" rows="3">'+esc(productDescriptionParts(p).full)+'</textarea></label><label>ស្ថានភាពលក់<select class="field" name="status">'+statusOptions+'</select></label></section>'+
-    '<section class="admin-aurora-form-section"><h3>លក្ខណៈបច្ចេកទេស</h3><div class="admin-aurora-form-grid">'+
-    '<label>CPU<input class="field" name="cpu_model" value="'+esc(specs.cpu_model||specs.processor||'')+'"></label><label>RAM<input class="field" name="ram_type_capacity" value="'+esc(specs.ram_type_capacity||specs.ram||'')+'"></label>'+
-    '<label>Storage<input class="field" name="storage_type_capacity" value="'+esc(specs.storage_type_capacity||specs.storage||specs.ssd||'')+'"></label><label>Display<input class="field" name="screen_size" value="'+esc(specs.screen_size||specs.display||'')+'"></label><label>GPU<input class="field" name="gpu_model_vram" value="'+esc(specs.gpu_model_vram||specs.gpu||'')+'"></label></div></section>'+
-    '<section class="admin-aurora-form-section"><h3>ព័ត៌មានអ្នកផ្គត់ផ្គង់ (សម្រាប់អ្នកគ្រប់គ្រងប៉ុណ្ណោះ)</h3><div class="admin-aurora-form-grid">'+
-    '<label>Supplier<input class="field" name="supplier_name" value="'+esc(source.supplier_name||'')+'"></label><label>Supplier Price ($)<input class="field" name="supplier_price" type="number" min="0" step="0.01" value="'+Number(source.supplier_price||0)+'"></label>'+
-    '<label>Supplier Product Code<input class="field" name="supplier_product_code" value="'+esc(source.supplier_product_code||'')+'"></label><label>Supplier URL<input class="field" name="supplier_url" type="url" value="'+esc(source.supplier_url||'')+'"></label></div></section>'+
-    '<section class="admin-aurora-form-section"><h3>រូបភាពផលិតផល</h3><div class="admin-aurora-image-strip">'+(images.map(img=>'<img src="'+esc(img.image_url)+'" alt="">').join('')||'<span>មិនទាន់មានរូបភាព</span>')+'</div>'+
-    '<input class="field" type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple><small>រូបថ្មីបង្ហោះតាម Telegram channel ដើម។ អាចមានរូបសរុបមិនលើស ១០។</small></section>'+
-    '<section class="admin-aurora-form-section"><div class="admin-aurora-section-title"><h3>Variants / ជម្រើសផលិតផល</h3><span>'+variants.length+' ជម្រើស</span></div>'+
-    '<div class="admin-aurora-variants">'+(variantRows||'<p class="admin-aurora-no-variants">មិនទាន់មាន ជម្រើស ទេ។</p>')+'</div>'+
-    '<div class="admin-aurora-add-variant"><strong>បន្ថែម ជម្រើស ថ្មី</strong><div class="admin-aurora-form-grid">'+
-    '<label>ជម្រើស<input class="field" name="new_variant_value" placeholder="512GB SSD"></label><label>តម្លៃលក់ ($)<input class="field" name="new_variant_price" type="number" min="0" step="0.01"></label>'+
-    '<label>ស្តុក'+stockSelectMarkup('class="field" name="new_variant_stock"',1)+'</label><label>ចំនួនស្តុក'+stockQuantityInputMarkup('class="field" name="new_variant_stock_quantity"','')+'</label><label>ថ្លៃអ្នកផ្គត់ផ្គង់ ($)<input class="field" name="new_variant_supplier_price" type="number" min="0" step="0.01" value="0"></label>'+
-    '<label>Supplier Code<input class="field" name="new_variant_supplier_code"></label><label>Supplier URL<input class="field" name="new_variant_supplier_url" type="url"></label></div><button type="button" data-admin-variant-add>បន្ថែម ជម្រើស</button></div></section>'+
-    '<footer class="admin-aurora-form-footer"><button type="button" data-admin-aurora-close>បោះបង់</button><button type="submit" class="is-primary">រក្សាទុកផលិតផល</button></footer></form></div>';
-
-  modal.addEventListener('click',async event=>{
-    if(event.target===modal||event.target.closest('[data-admin-aurora-close]')){closeAdminAuroraProductEditor();return;}
-    const remove=event.target.closest('[data-admin-variant-delete]');
-    if(remove){
-      const confirmed = await appDialog({ mode:'confirm', title:'លុប ជម្រើស', message:'តើអ្នកចង់លុប ជម្រើស នេះមែនទេ?', confirmLabel:'លុប ជម្រើស', danger:true });
-      if(!confirmed)return;
-      try{await api('/api/admin/supplier-products/'+encodeURIComponent(p.id)+'/variants/'+encodeURIComponent(remove.dataset.adminVariantDelete),{method:'DELETE'});toast('បានលុប ជម្រើស។');closeAdminAuroraProductEditor();await renderAdminSupplierProducts();openAdminAuroraProductEditor(p.id);}
-      catch(error){toast(error.message||'មិនអាចលុប ជម្រើស បានទេ។','error');}return;
-    }
-    const save=event.target.closest('[data-admin-variant-save]');
-    if(save){
-      const row=save.closest('[data-variant-id]'),get=name=>row.querySelector('[data-variant-field="'+name+'"]')?.value||'';
-      const base='/api/admin/supplier-products/'+encodeURIComponent(p.id)+'/variants/'+encodeURIComponent(save.dataset.adminVariantSave);
-      save.disabled=true;
-      try{await api(base,{method:'PATCH',body:JSON.stringify({option_value:get('option_value'),price:Number(get('price')),stock:Number(get('stock')),stock_quantity:stockQuantityPayload(get('stock_quantity'))})});
-        await api(base+'/source',{method:'PUT',body:JSON.stringify({supplier_price:Number(get('supplier_price')),supplier_product_code:get('supplier_product_code'),supplier_url:get('supplier_url')})});
-        toast('បានរក្សាទុក ជម្រើស។');closeAdminAuroraProductEditor();await renderAdminSupplierProducts();openAdminAuroraProductEditor(p.id);
-      }catch(error){toast(error.message||'មិនអាចរក្សាទុក ជម្រើស បានទេ។','error');}finally{save.disabled=false;}return;
-    }
-    if(event.target.closest('[data-admin-variant-add]')){
-      const form=$('adminAuroraProductEditForm'),get=name=>form.elements[name]?.value||'',price=Number(get('new_variant_price'));
-      if(!get('new_variant_value').trim()||!Number.isFinite(price)||price<0)return toast('សូមបញ្ចូលឈ្មោះ ជម្រើស និងតម្លៃលក់។','error');
-      const button=event.target.closest('[data-admin-variant-add]');button.disabled=true;
-      try{const base='/api/admin/supplier-products/'+encodeURIComponent(p.id)+'/variants';
-        const created=await api(base,{method:'POST',body:JSON.stringify({option_name:'Storage',option_value:get('new_variant_value'),price,stock:Number(get('new_variant_stock')||0),stock_quantity:stockQuantityPayload(get('new_variant_stock_quantity')),sku:get('new_variant_supplier_code')})});
-        const id=created.data?.id;if(!id)throw new Error('មិនទទួលបាន ជម្រើស ID');
-        await api(base+'/'+encodeURIComponent(id)+'/source',{method:'PUT',body:JSON.stringify({supplier_price:Number(get('new_variant_supplier_price')||0),supplier_product_code:get('new_variant_supplier_code'),supplier_url:get('new_variant_supplier_url')})});
-        toast('បានបន្ថែម ជម្រើស។');closeAdminAuroraProductEditor();await renderAdminSupplierProducts();openAdminAuroraProductEditor(p.id);
-      }catch(error){toast(error.message||'មិនអាចបន្ថែម ជម្រើស បានទេ។','error');}finally{button.disabled=false;}
-    }
-  });
-  modal.addEventListener('submit',async event=>{
-    if(event.target.id!=='adminAuroraProductEditForm')return;
-    event.preventDefault();
-    const form=event.target,data=new FormData(form),button=form.querySelector('[type="submit"]'),files=Array.from(form.elements.images.files||[]);
-    if(images.length+files.length>10)return toast('រូបភាពសរុបមិនអាចលើស ១០ រូបទេ។','error');
-    if(files.some(file=>!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>20*1024*1024))return toast('សូមប្រើ JPG / PNG / WEBP មិនលើស ២០MB ក្នុងមួយរូប។','error');
-    const get=name=>String(data.get(name)||'').trim();
-    const originalButtonHTML=button.innerHTML;
-    let saveSucceeded=false;
-    button.disabled=true;uxBusy(button);
-    try{
-      if(get('original_price')&&Number(get('original_price'))>0&&!(Number(get('original_price'))>Number(get('price')))){toast('តម្លៃដើម មុនបញ្ចុះ ត្រូវតែធំជាងតម្លៃលក់។','error');return;}
-      const payload={original_price:get('original_price')===''?null:Number(get('original_price')),title:get('title'),price:Number(get('price')),stock:Number(get('stock')),stock_quantity:stockQuantityPayload(get('stock_quantity')),category:get('category'),description:composeProductDescription(productDescriptionParts(p).short,get('description'))};
-      await api('/api/products/'+encodeURIComponent(p.id),{method:'PATCH',body:JSON.stringify(payload)});
-      const next={...specs};['cpu_model','ram_type_capacity','storage_type_capacity','screen_size','gpu_model_vram'].forEach(key=>{const value=get(key);if(value)next[key]=value;else delete next[key];});
-      await api('/api/admin/supplier-products/'+encodeURIComponent(p.id)+'/details',{method:'PUT',body:JSON.stringify({category:payload.category,subcategory:get('subcategory')||'other',detail_type:get('detail_type')||'Laptop',specifications:next})});
-      await api('/api/admin/supplier-products/'+encodeURIComponent(p.id)+'/source',{method:'PUT',body:JSON.stringify({supplier_name:get('supplier_name'),supplier_url:get('supplier_url'),supplier_price:Number(get('supplier_price')||0),supplier_product_code:get('supplier_product_code')})});
-      if(get('status')!==p.status)await api('/api/admin/products/'+encodeURIComponent(p.id),{method:'PATCH',body:JSON.stringify({status:get('status')})});
-      if(files.length){const upload=new FormData();files.forEach(file=>upload.append('images',file));await apiUploadWithProgress('/api/products/'+encodeURIComponent(p.id)+'/images',upload,()=>{});}
-      toast('បានរក្សាទុកព័ត៌មានផលិតផល AURORA។');closeAdminAuroraProductEditor();await renderAdminSupplierProducts();saveSucceeded=true;
-    }catch(error){toast(error.message||'មិនអាចរក្សាទុកផលិតផលបានទេ។','error');}
-    finally{button.disabled=false;button.innerHTML=originalButtonHTML;uxDone(button,saveSucceeded);}
-  });
-  document.body.appendChild(modal);syncBodyScrollLock();
-}
 
 function sellerInventoryStatus(product) {
-  const expiry = auroraProductExpiry(product);
+  const expiry = productExpiry(product);
   const due = product?.status === 'active' && expiry.daysLeft !== null && expiry.daysLeft <= 0 && expiry.canRenew;
   const expired = product?.status === 'active' && expiry.daysLeft !== null && expiry.daysLeft <= 0 && !expiry.canRenew;
   return { ...expiry, due, expired };
@@ -12483,7 +12191,6 @@ function switchSellerTab(tab, filter) {
   if (tab === 'inventory') { inv.section = 'items'; void showView('stock'); return; }  // old links: «ស្តុក» has its own page (account menu)
   if (!tab || tab === 'overview') tab = 'shop';  // «ផ្ទាំងដើម» was removed: the shop page is the first page
   if (tab === 'offers' || tab === 'supplier') tab = 'shop';  // removed from the shop dashboard
-  if (tab === 'supplier' && !state.supplierLoaded) { state.supplierLoaded = true; void renderAdminSupplierProducts(); }
   // «ការប្រកាស» opens the first kind the shop has (products, then jobs, then real estate)
   if (tab === 'posts') {
     const kinds = { products: (state.sellerProductCache || []).length, property: (state.sellerPosts || []).filter(p => SELLER_PROPERTY_TYPES.includes(p.type)).length };
@@ -12609,32 +12316,6 @@ document.addEventListener('keydown', event => {
   else if (event.key === 'Enter' && input.tagName === 'INPUT') { event.preventDefault(); document.querySelector('#sellerTabShop [data-si-save]')?.click(); }
 });
 
-async function renderAdminManagedShop(vendors = null) {
-  const panel = $('adminManagedShopPanel');
-  if (!panel || !isAdmin()) return;
-  try {
-    const list = vendors || (await api('/api/admin/vendors')).data || [];
-    const shop = list.find(v => v.public_shop_id === 'A001' || v.shop_code === 'A001' || v.store_name === 'AURORA Computer');
-    const status = $('adminManagedShopStatus');
-    if (!shop) {
-      if (status) status.textContent = 'រកមិនឃើញហាង AURORA Computer (A001)។';
-      panel.dataset.vendorId = '';
-      return;
-    }
-    panel.dataset.vendorId = shop.id;
-    const form = $('adminManagedShopForm');
-    form.elements.store_name.value = shop.store_name || '';
-    form.elements.store_location.value = shop.store_location || shop.address || '';
-    form.elements.description.value = shop.description || '';
-    $('adminManagedShopId').value = shop.public_shop_id || shop.shop_code || '—';
-    $('adminManagedShopLogoPreview').innerHTML = shop.store_logo_url ? '<img class="h-16 w-16 rounded-full object-cover" src="' + esc(shop.store_logo_url) + '" alt="Shop logo">' : 'មិនទាន់មានរូបសញ្ញា';
-    $('adminManagedShopCoverPreview').innerHTML = shop.store_cover_url ? '<img class="h-20 w-full rounded-xl object-cover" src="' + esc(shop.store_cover_url) + '" alt="Shop cover">' : 'មិនទាន់មានគម្រប';
-    if (status) status.textContent = shop.store_name + ' · ' + (shop.public_shop_id || 'A001') + ' · ' + shop.status;
-  } catch (error) {
-    const status = $('adminManagedShopStatus');
-    if (status) status.textContent = error.message || 'មិនអាចផ្ទុកព័ត៌មានហាងបានទេ។';
-  }
-}
 
 
 async function loadAdminImageWatermark() {
@@ -13178,62 +12859,6 @@ async function renderAdmin() {
   loadAdminImageWatermark();
 
   // All Admin sections are regular panels; edit forms use their own focused dialogs.
-  const managedPanel = $('adminManagedShopPanel');
-  if (managedPanel && managedPanel.dataset.bound !== 'true') {
-    managedPanel.dataset.bound = 'true';
-    const shopModal = $('adminManagedShopModal');
-    const closeShopModal = () => {
-      if (!shopModal) return;
-      shopModal.hidden = true;
-      shopModal.setAttribute('aria-hidden', 'true');
-    };
-    const openShopModal = () => {
-      if (!managedPanel.dataset.vendorId) return toast('មិនទាន់រកឃើញហាង AURORA Computer។', 'warning');
-      if (!shopModal) return;
-      shopModal.hidden = false;
-      shopModal.setAttribute('aria-hidden', 'false');
-      requestAnimationFrame(() => {
-        shopModal.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-        shopModal.querySelector('input[name="store_name"]')?.focus({ preventScroll: true });
-      });
-    };
-    $('adminManagedShopReload')?.addEventListener('click', () => void renderAdminManagedShop());
-    $('adminManagedShopEdit')?.addEventListener('click', openShopModal);
-    $('adminManagedShopOpen')?.addEventListener('click', () => {
-      const vendorId = managedPanel.dataset.vendorId;
-      if (vendorId) { syncAppRoute('store/' + encodeURIComponent(vendorId)); }
-      else toast('មិនទាន់រកឃើញហាង AURORA Computer។', 'warning');
-    });
-    shopModal?.querySelectorAll('[data-admin-shop-close]').forEach(button => button.addEventListener('click', closeShopModal));
-    shopModal?.querySelector('.admin-official-shop-dialog')?.addEventListener('click', event => event.stopPropagation());
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && shopModal && !shopModal.hidden) closeShopModal();
-    });
-    $('adminManagedShopForm')?.addEventListener('submit', async event => {
-      event.preventDefault();
-      const vendorId = managedPanel.dataset.vendorId;
-      if (!vendorId) return toast('មិនទាន់រកឃើញហាង AURORA Computer។', 'error');
-      const form = event.currentTarget;
-      const payload = new FormData();
-      payload.append('store_name', form.elements.store_name.value || '');
-      payload.append('store_location', form.elements.store_location.value || '');
-      payload.append('description', form.elements.description.value || '');
-      if (form.elements.logo.files[0]) payload.append('logo', form.elements.logo.files[0]);
-      if (form.elements.cover.files[0]) payload.append('cover', form.elements.cover.files[0]);
-      const button = form.querySelector('button[type="submit"]');
-      if (button) button.disabled = true;
-      try {
-        await api('/api/admin/vendors/' + encodeURIComponent(vendorId) + '/profile', { method: 'PATCH', body: payload });
-        form.elements.logo.value = '';
-        form.elements.cover.value = '';
-        toast('បានរក្សាទុកព័ត៌មាន AURORA Computer។');
-        await renderAdminManagedShop();
-        closeShopModal();
-      } catch (error) {
-        toast(error.message || 'មិនអាចរក្សាទុកព័ត៌មានហាងបានទេ។', 'error');
-      } finally { if (button) button.disabled = false; }
-    });
-  }
   // First load: shimmer skeleton on the counters and the list instead of «0» / an empty list.
   if (!state.adminVendors) {
     ['adminPendingCount', 'adminApprovedCount', 'adminRejectedCount'].forEach(id => { const n = $(id); if (n) n.innerHTML = '<span class="skeleton ad-sk-num"></span>'; });
@@ -13249,13 +12874,10 @@ async function renderAdmin() {
     state.adminVendors = vendors;
     renderAdminApplications();
     document.querySelectorAll('[data-admin-pending-badge]').forEach(badge => { const n = vendors.filter(v => v.status === 'pending' && v.docs_ready).length; badge.textContent = n; badge.hidden = !n; });
-    await renderAdminManagedShop(vendors);
   } catch (e) {
     const message = e?.message || 'មិនអាចផ្ទុកទិន្នន័យអ្នកគ្រប់គ្រងបានទេ។';
     const applications = $('adminApplications');
-    const shopStatus = $('adminManagedShopStatus');
     if (applications) applications.innerHTML = '<p class="ad-empty is-error">' + esc(message) + '</p>';
-    if (shopStatus) shopStatus.textContent = message;
     ['adminPendingCount', 'adminApprovedCount', 'adminRejectedCount'].forEach(id => { const n = $(id); if (n?.querySelector('.skeleton')) n.textContent = '—'; });
     state.adminLoadedFor = null;
     toast('មិនអាចផ្ទុកអ្នកគ្រប់គ្រង៖ ' + message, 'error');
@@ -16101,7 +15723,7 @@ function bindEvents() {
       const id = actionBtn.dataset.id;
       if (actionBtn.dataset.sellerAction === 'renew') {
         const product = state.sellerProductCache.find((x) => String(x.id) === String(id));
-        const expiry = product ? auroraProductExpiry(product) : null;
+        const expiry = product ? productExpiry(product) : null;
         if (!product || !expiry?.canRenew || product.status !== 'active') { toast('ផលិតផលនេះមិនអាចបន្តសុពលភាពបានទេ។', 'error'); return; }
         if (!(await appDialog({ title: 'បន្តការផ្សាយផលិតផល', message: 'តើអ្នកចង់បន្តការផ្សាយ "' + product.title + '" រយៈពេល ៧ ថ្ងៃទៀតមែនទេ?', confirmLabel: 'បន្តសុពលភាព៧ ថ្ងៃ' }))) return;
         actionBtn.disabled = true;
@@ -16698,109 +16320,6 @@ function bindEvents() {
     }
   });
   
-  $('adminGalleryProductSearchRun')?.addEventListener('click', () => void searchAdminGalleryProducts());
-  $('adminGalleryProductSearch')?.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); void searchAdminGalleryProducts(); } });
-  $('adminGalleryCandidatesRefresh')?.addEventListener('click', () => void renderAdminGalleryCandidates());
-  $('adminGalleryProductResults')?.addEventListener('click', async event => {
-    const button = event.target.closest('[data-gallery-search-product]');
-    if (!button) return;
-    button.disabled = true;
-    const original = button.textContent;
-    button.textContent = 'កំពុងស្វែងរក...';
-    try {
-      const result = await api('/api/admin/products/' + encodeURIComponent(button.dataset.gallerySearchProduct) + '/gallery-search', { method: 'POST', body: JSON.stringify({}) });
-      toast(result.message || ('រកឃើញរូប ' + Number(result.found || 0) + '។'));
-      await renderAdminGalleryCandidates();
-    } catch (error) {
-      toast(error.message || 'មិនអាចស្វែងរករូបបានទេ។', 'error');
-    } finally {
-      button.disabled = false;
-      button.textContent = original;
-    }
-  });
-  $('adminGalleryCandidates')?.addEventListener('click', async event => {
-    const approve = event.target.closest('[data-gallery-approve]');
-    const reject = event.target.closest('[data-gallery-reject]');
-    const button = approve || reject;
-    if (!button) return;
-    button.disabled = true;
-    try {
-      if (approve) {
-        await api('/api/admin/product-gallery-candidates/' + encodeURIComponent(approve.dataset.galleryApprove) + '/approve', { method: 'POST', body: JSON.stringify({}) });
-        toast('បានអនុម័ត និងបង្ហោះរូបទៅ Telegram រួចរាល់។');
-      } else {
-        await api('/api/admin/product-gallery-candidates/' + encodeURIComponent(reject.dataset.galleryReject), { method: 'PATCH', body: JSON.stringify({ status: 'rejected' }) });
-        toast('បានបដិសេធរូបភាព។');
-      }
-      await renderAdminGalleryCandidates();
-      await renderAdminSupplierProducts();
-    } catch (error) {
-      button.disabled = false;
-      toast(error.message || 'មិនអាចរក្សាទុកការសម្រេចបានទេ។', 'error');
-    }
-  });
-  $('adminSupplierRefresh')?.addEventListener('click',()=>{void renderAdminSupplierProducts();});
-  $('adminSupplierSearch')?.addEventListener('input',()=>{adminAuroraPages[adminAuroraTab]=1;void renderAdminSupplierProducts();});
-  $('adminSupplierProductsPanel')?.addEventListener('click', async event => {
-    const tab=event.target.closest('[data-aurora-tab]');
-    if(tab){adminAuroraTab=tab.dataset.auroraTab;void renderAdminSupplierProducts();return;}
-    const page=event.target.closest('[data-aurora-page]');
-    if(page&&!page.disabled){adminAuroraPages[adminAuroraTab]=Number(page.dataset.auroraPage)||1;void renderAdminSupplierProducts();return;}
-    const publish=event.target.closest('[data-aurora-publish-selected]');
-    if(publish){
-      const ids=Array.from(document.querySelectorAll('[data-aurora-product-select]:checked')).map(input=>input.dataset.auroraProductSelect);
-      if(!ids.length)return toast('សូមជ្រើសរើសផលិតផលយ៉ាងតិច ១ មុខ។','error');
-      const confirmed=await appDialog({mode:'confirm',title:'ផុសផលិតផលជាក្រុម',message:'តើអ្នកចង់ផុសផលិតផល '+ids.length+' មុខដែលបានជ្រើសរើសមែនទេ?',confirmLabel:'ផុសផលិតផល'});
-      if(!confirmed)return;
-      publish.disabled=true;
-      let succeeded=0;const failed=[];
-      for(const id of ids){
-        try{await api('/api/products/'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify({status:'active'})});succeeded++;}
-        catch(error){failed.push(error.message||id);}
-      }
-      toast('ផុសបាន '+succeeded+'/'+ids.length+' ផលិតផល'+(failed.length?' · មាន '+failed.length+' មុខមិនទាន់ផុស':''));
-      await renderAdminSupplierProducts();return;
-    }
-  });
-  $('adminSupplierProductsList')?.addEventListener('change',event=>{
-    if(event.target.matches('[data-aurora-select-page]')){
-      document.querySelectorAll('[data-aurora-product-select]').forEach(input=>input.checked=event.target.checked);
-    }
-  });
-  $('adminSupplierCreateForm')?.addEventListener('submit',async event=>{
-    event.preventDefault();const form=event.currentTarget,data=Object.fromEntries(new FormData(form).entries());
-    try{const created=await api('/api/products',{method:'POST',body:JSON.stringify({title:data.title,category:data.category,description:data.description||'',price:Math.round((Number(data.supplier_price||0)+5)*100)/100,stock:Number(data.stock||0),stock_quantity:stockQuantityPayload(data.stock_quantity),location:'ភ្នំពេញ',condition:'ថ្មី'})});const id=created.data?.id;if(!id)throw new Error('មិនទទួលបានលេខសម្គាល់ទំនិញ');
-      await api('/api/admin/supplier-products/'+encodeURIComponent(id)+'/source',{method:'PUT',body:JSON.stringify({supplier_name:data.supplier_name||'',supplier_url:data.supplier_url||'',supplier_price:Number(data.supplier_price||0),supplier_product_code:data.supplier_product_code||''})});
-      form.reset();toast('បានបង្កើតផលិតផលអ្នកផ្គត់ផ្គង់ជោគជ័យ។');await renderAdminSupplierProducts();
-    }catch(error){toast(error.message||'មិនអាចបង្កើតផលិតផលបានទេ។','error');}
-  });
-  $('adminSupplierProductsList')?.addEventListener('click',async event=>{
-    if(event.target.closest('[data-aurora-product-select],[data-aurora-select-page],[data-aurora-publish-selected],[data-aurora-page]')){event.stopPropagation();return;}
-    const deleteButton=event.target.closest('[data-admin-aurora-delete]');
-    if(deleteButton){
-      event.preventDefault();event.stopPropagation();
-      const productId=deleteButton.dataset.adminAuroraDelete;
-      const product=(state.adminSupplierProducts||[]).find(item=>String(item.id)===String(productId));
-      if(!product)return;
-      const confirmed = await appDialog({ mode:'confirm', title:'លុបផលិតផល AURORA', message:'តើអ្នកប្រាកដថាចង់លុបផលិតផល "'+(product.title||'')+'"?', confirmLabel:'លុបផលិតផល', danger:true });
-      if(!confirmed)return;
-      deleteButton.disabled=true;
-      try{
-        const result=await api('/api/products/'+encodeURIComponent(productId),{method:'DELETE'});
-        closeAdminAuroraProductEditor();
-        toast(result.archived?'ផលិតផលមានប្រវត្តិបញ្ជាទិញ ដូច្នេះបានលាក់ជំនួសការលុប។':'បានលុបផលិតផលរួចរាល់។');
-        await renderAdminSupplierProducts();
-      }catch(error){deleteButton.disabled=false;toast(error.message||'មិនអាចលុបផលិតផលបានទេ។','error');}
-      return;
-    }
-    const row=event.target.closest('[data-admin-aurora-edit]');
-    if(row)openAdminAuroraProductEditor(row.dataset.adminAuroraEdit);
-  });
-  $('adminSupplierProductsList')?.addEventListener('keydown',event=>{
-    if(event.key!=='Enter'&&event.key!==' ')return;
-    const row=event.target.closest('.admin-aurora-row');if(!row)return;
-    event.preventDefault();openAdminAuroraProductEditor(row.dataset.adminAuroraEdit);
-  });
   $('adminApplications')?.addEventListener('click', async (e) => { const b = e.target.closest('[data-admin-review]'); if (!b) return; try { await api('/api/admin/vendors/' + encodeURIComponent(b.dataset.id), { method: 'PATCH', body: JSON.stringify({ status: b.dataset.adminReview }) }); await renderAdmin(); toast('បានធ្វើបច្ចុប្បន្នភាពពាក្យស្នើសុំ។'); } catch (err) { toast(err.message || 'មិនអាចពិនិត្យពាក្យស្នើសុំបានទេ។', 'error'); } });
 
   // Open chat images in an in-page lightbox; never navigate to a new tab.
@@ -17987,7 +17506,7 @@ document.addEventListener('submit', event => {
 });
 
 /* --------------------------------------------------------------------------
-   «សៀវភៅ» Library — books posted by Admin shops (e.g. AURORA · A001), read like a real book.
+   «សៀវភៅ» Library — books posted by Admin shops (shop A001), read like a real book.
    Text lives in the Telegram channel as small chunks (a few chapters each); the reader downloads
    only the parts of the PDF being read. Pages are drawn with pdf.js (vendor/pdfjs), loaded on demand.
    -------------------------------------------------------------------------- */
@@ -19500,8 +19019,8 @@ async function openBookDrawer(id) {
     try {
       if (!library.shops) library.shops = (await api('/api/admin/library/shops', { silent: true }))?.data || [];
       shopSel.innerHTML = library.shops.map(s => '<option value="' + esc(s.id) + '">' + esc(s.store_name + ' · ' + (s.public_shop_id || '')) + '</option>').join('');
-      const aurora = library.shops.find(s => s.public_shop_id === 'A001');
-      if (aurora) shopSel.value = aurora.id;
+      const own = library.shops.find(s => s.public_shop_id === 'A001');
+      if (own) shopSel.value = own.id;
       bookDraft.vendor_id = shopSel.value;
     } catch (error) { shopSel.innerHTML = ''; $('bookDrawerStatus').textContent = marketplaceUiText(error.message); }
   }
