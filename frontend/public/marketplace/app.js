@@ -7380,10 +7380,27 @@ async function adminDeleteProduct(product) {
 // Admin › គ្រប់គ្រងទំនិញ: every product and skin in one list, with edit, delete and put-back-on-sale.
 const ADMIN_PRODUCT_STATUS = { active: 'កំពុងលក់', pending: 'រង់ចាំ', archived: 'បានដកចេញ', sold: 'លក់អស់', rejected: 'បានបដិសេធ' };
 const isSkinProduct = item => /skin|wrap|ស្កុត/i.test(String(ownMarketplaceSubcategory(item) || item.subcategory || ''));
+// GET /api/admin/products leaves out the category of each product, so it is read from the shop list; a product that
+// list does not hold (sold out) is asked for by itself. Without this every skin counted as an ordinary product.
+async function withAdminCategories(products) {
+  const known = new Map();
+  try {
+    for (let offset = 0; offset < 5000; offset += 50) {
+      const rows = (await api(`/api/marketplace/listings?limit=50&type=product&category=computer_accessories&offset=${offset}`, { silent: true })).data || [];
+      rows.forEach(row => known.set(String(row.id), row));
+      if (rows.length < 50) break;
+    }
+  } catch { /* the names still show; only the kind is unknown */ }
+  const unknown = products.filter(p => !p.subcategory && !known.has(String(p.id)) && p.status !== 'archived').slice(0, 40);
+  await Promise.all(unknown.map(async p => {
+    try { const full = (await api('/api/products/' + encodeURIComponent(p.id), { silent: true })).data; if (full) known.set(String(p.id), { ...full.listing_details, subcategory: full.subcategory || full.listing_details?.subcategory }); } catch {}
+  }));
+  return products.map(p => { const row = known.get(String(p.id)); return row ? { ...p, subcategory: p.subcategory || row.subcategory || '', detail_type: p.detail_type || row.detail_type || '' } : p; });
+}
 async function loadAdminProducts() {
   const box = $('adminProdList'); if (!box || !isAdmin()) return;
   if (!state.adminProducts) box.innerHTML = '<div class="ad-loading" role="status">' + '<span class="skeleton"></span>'.repeat(4) + '</div>';
-  try { state.adminProducts = (await api('/api/admin/products')).data || []; }
+  try { state.adminProducts = await withAdminCategories((await api('/api/admin/products')).data || []); }
   catch (error) { box.innerHTML = `<p class="ad-empty">${esc(marketplaceUiText('មិនអាចផ្ទុកទំនិញបានទេ។'))}</p>`; return; }
   renderAdminProducts();
 }
