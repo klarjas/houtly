@@ -282,6 +282,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "Slide ទំព័រដើម": { km: "Slide ទំព័រដើម", 'zh-CN': "首页轮播图", en: "Home slides" },
   "បន្ថែមម៉ាក": { km: "បន្ថែមម៉ាក", 'zh-CN': "添加品牌", en: "Add brand" },
   "បានរក្សាទុក «{name}»": { km: "បានរក្សាទុក «{name}»", 'zh-CN': "已保存“{name}”", en: "«{name}» saved" },
+  "បានរក្សាទុក «{name}»។ ប្រព័ន្ធដាក់ប្រភេទទៅកន្លែងត្រឹមត្រូវឱ្យហើយ។": { en: "Saved “{name}”. Categories were put in their right places.", 'zh-CN': "已保存“{name}”，分类已自动归位。" },
   "បានរក្សាទុកលំដាប់": { km: "បានរក្សាទុកលំដាប់", 'zh-CN': "顺序已保存", en: "Order saved" },
   "ប្តូរ Logo": { km: "ប្តូរ Logo", 'zh-CN': "更换标志", en: "Change logo" },
   "ប្តូរឈ្មោះ ទំនិញទាំងនេះប្តូរតាម": { km: "ប្តូរឈ្មោះ ទំនិញទាំងនេះប្តូរតាម", 'zh-CN': "改名后这些商品也会随之更改", en: "Renaming also changes these products" },
