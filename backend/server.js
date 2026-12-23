@@ -2528,17 +2528,7 @@ app.get('/api/products/:id', async (req, res) => {
   data.seller_rating = trust[data.vendor_id]?.average ?? null;
   data.seller_review_count = trust[data.vendor_id]?.count ?? 0;
   const ownerId = data.vendors?.user_id;
-  const isAuroraOfficialShop = String(data.vendors?.public_shop_id || '').toUpperCase() === 'A001'
-    || String(data.vendors?.store_name || '').trim().toLowerCase() === 'aurora computer';
-  if (isAuroraOfficialShop) {
-    // Official AURORA product pages must use the shop logo, never an admin/seller profile avatar.
-    // Do not query the owner's profile image for this shop.
-    data.poster = {
-      user_id: ownerId || null,
-      display_name: data.vendors?.store_name || 'AURORA Computer',
-      avatar_url: null
-    };
-  } else if (ownerId) {
+  if (ownerId) {
     const { data: profile } = await supabase.from('profiles').select('id,display_name,avatar_url,avatar_file_id,avatar_path').eq('id', ownerId).maybeSingle();
     data.poster = profile ? {
       user_id: profile.id,
@@ -3614,7 +3604,7 @@ async function adminStore(userId) {
     ? await supabase.from('vendors').update({ status: 'approved' }).eq('id', existing.id).select().single()
     : await supabase.from('vendors').insert({
       user_id: userId,
-      store_name: 'Houtly Admin',
+      store_name: 'Houtly Shop',
       description: 'Official products managed by the marketplace administrator.',
       status: 'approved'
     }).select().single();

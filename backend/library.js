@@ -1,4 +1,4 @@
-// «សៀវភៅ» books posted by Admin-owned shops (e.g. AURORA Computer · A001), read like real books.
+// «សៀវភៅ» books posted by Admin-owned shops, read like real books.
 //
 // Format: the original PDF (no conversion). The Admin's browser uploads it in parts of at most 18 MB
 // (under Telegram's 20 MB bot download limit); every part is one document in the Telegram storage channel
