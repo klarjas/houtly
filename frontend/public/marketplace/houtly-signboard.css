@@ -1746,6 +1746,12 @@ html[data-theme] body:not(#hs) > .hs-foot > .shell > p { margin: 0; color: var(-
   .hs-foot-cols h2 .is-icon { width: 21px; height: 21px; }
   .hs-foot-cols p { margin: 0 0 2px; color: var(--foot-quiet); font-size: 14.5px; line-height: 1.6; }
   .hs-foot-tel { display: flex; align-items: center; gap: 16px; }
+  /* Phone and map icons share one 24px column, so the numbers, the street and the button start on one line. */
+  .hs-foot-tel > .is-icon { box-sizing: content-box; margin-right: -7px; padding-inline: 2.5px; }
+  .hs-foot-place { display: flex; align-items: center; gap: 9px; }
+  .hs-foot-cols .hs-foot-place p { margin: 0; }
+  .hs-foot-cols .hs-foot-map { margin-left: 33px; }
+  .hs-foot-cols :is(a, button):active { color: var(--hs-accent); text-decoration: underline; text-underline-offset: 4px; }
   .hs-foot-cols .hs-foot-tel a { font-size: 18px; font-weight: 700; white-space: nowrap; }
   .hs-foot-cats { display: grid; grid-template-columns: repeat(2, minmax(0, auto)); column-gap: 28px; }
   .hs-foot-cols .hs-foot-cats button { width: auto; line-height: 1.5; }
@@ -1754,7 +1760,7 @@ html[data-theme] body:not(#hs) > .hs-foot > .shell > p { margin: 0; color: var(-
   html[data-theme] body:not(#hs) > .hs-foot > .shell > p { font-size: 13px; }
 }
 @media (min-width: 1100px) { .hs-foot-cols { grid-template-columns: repeat(4, auto); } }
-@media (min-width: 768px) and (hover: hover) { .hs-foot-cols :is(a, button):hover { text-decoration: underline; text-underline-offset: 4px; } }
+@media (min-width: 768px) and (hover: hover) { .hs-foot-cols :is(a, button):hover { color: var(--hs-accent); text-decoration: underline; text-underline-offset: 4px; } }
 @media (max-width: 767px) {
   /* The middle of the picture, at its own proportions; the ground runs on under the bottom bar. */
   html[data-theme] body:not(#hs) > .hs-foot { --foot-sky: 111px; overflow: hidden; box-shadow: 0 60px var(--foot); }
