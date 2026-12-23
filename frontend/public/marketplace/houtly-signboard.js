@@ -143,12 +143,22 @@
     renderCategoryMenu(); renderTiles();
   }
 
-  /* ---------- 3. Header: «ប្រភេទ» menu ---------- */
+  /* ---------- 3. Header: «ប្រភេទ» menu, inside the search box ---------- */
   function renderCategoryMenu() {
     const menu = $id('hsCategoryMenu');
     if (!menu) return;
     menu.innerHTML = `<button type="button" ${goTo('all')}><span class="hs-menu-all" aria-hidden="true">${ic('grid', 22)}</span><span>${esc(T('ទំនិញទាំងអស់'))}</span></button>`
       + homeCats().map(item => `<button type="button" ${goTo(item.value)}>${tileArt(item.slug)}<span>${catName(item)}</span></button>`).join('');
+    syncCategoryButton();
+  }
+  // The box names the category that is open; a search from it stays in that category.
+  const openCategory = () => document.querySelector('#view-category.active') && state.activeCategory === CATEGORY && state.activeSubcategory !== 'all' ? state.activeSubcategory : '';
+  function syncCategoryButton() {
+    const value = openCategory(), name = $id('hsCategoryName');
+    if (!name) return;
+    const item = value && homeCats({ withHidden: true }).find(cat => cat.value === value), html = item ? catName(item) : esc(T('ប្រភេទ'));
+    if (name.dataset.html !== html) { name.innerHTML = html; name.dataset.html = html; }
+    document.querySelectorAll('#hsCategoryMenu [data-home-subcategory]').forEach(button => button.setAttribute('aria-current', String(button.dataset.homeSubcategory === (value || (document.querySelector('#view-category.active') ? 'all' : ''))))); 
   }
   function toggleCategoryMenu(open) {
     $id('hsCategoryMenu')?.classList.toggle('is-open', open);
@@ -191,6 +201,7 @@
   }
   // Called by renderProducts() in app.js each time the full, unsearched product list is on hand.
   function syncProducts() {
+    syncCategoryButton();
     if (state.searchTerm || state.activeCategory !== CATEGORY) return;
     const items = state.products.filter(item => item.listing_type === 'product').sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
     const isSkin = item => inferMarketplaceSubcategory(item) === subValue(SKINS);
@@ -308,7 +319,7 @@
     };
     function row(p, rank) {
       const price = p.display_price ?? p.price, old = Number(p.original_price) > Number(price) ? p.original_price : null;
-      const note = rank === 0 ? `<small data-user-content>${esc(displayProductCode(p))}</small>` : `<small>${esc(T(shownCategoryName(p) || 'Accessories'))}</small>`;
+      const note = rank === 0 ? `<small data-user-content>${esc(displayProductCode(p))}</small>` : `<small>${esc(T(shownCategoryName(p) || 'ទំនិញ'))}</small>`;
       return `<button type="button" role="option" tabindex="-1" data-find-id="${esc(p.id)}"><span class="hs-find-pic">${picture(p)}</span><span class="hs-find-name"><b data-user-content>${esc(p.title)}</b>${note}</span><span class="hs-find-price">${old ? `<s>${money(old)}</s>` : ''}<b>${money(price)}</b></span></button>`;
     }
     async function run() {
@@ -318,12 +329,14 @@
       let list;
       try { list = await shopItems(); } catch { show(false); return; }
       if (term !== input.value.trim() || document.activeElement !== input) return;
-      const found = list.map(p => ({ p, rank: productSearchRank(p, term) })).filter(x => x.rank >= 0)
+      const all = list.map(p => ({ p, rank: productSearchRank(p, term) })).filter(x => x.rank >= 0), value = openCategory();
+      const inside = value ? all.filter(x => inferMarketplaceSubcategory(x.p) === value) : [];
+      const found = (inside.length ? inside : all)
         .sort((a, b) => a.rank - b.rank || new Date(b.p.created_at || 0) - new Date(a.p.created_at || 0));
       panel.setAttribute('aria-label', T('លទ្ធផលស្វែងរក'));
       panel.innerHTML = found.length
         ? found.slice(0, LIMIT).map(x => row(x.p, x.rank)).join('') + `<button type="button" role="option" tabindex="-1" class="hs-find-all" data-find-all>${esc(T('មើលលទ្ធផលទាំងអស់'))} (${found.length})</button>`
-        : `<div class="hs-find-none"><b>${esc(T('រកមិនឃើញទំនិញទេ'))}</b><small>${esc(T('សាកឈ្មោះ លេខ ID ឬប្រភេទផ្សេង ឬសួរ Admin។'))}</small><button type="button" data-support-chat>${ic('chat', 18)}${esc(T('ឆាតជាមួយ Admin'))}</button></div>`;
+        : `<div class="hs-find-none"><b>${esc(T('រកមិនឃើញទំនិញទេ'))}</b><small>${esc(T('សាកឈ្មោះ លេខ ID ឬប្រភេទផ្សេង ឬសួរអ្នកលក់។'))}</small><button type="button" data-support-chat>${ic('chat', 18)}${esc(T('ឆាតជាមួយអ្នកលក់'))}</button></div>`;
       panel.querySelectorAll('[role=option]').forEach((option, i) => { option.id = 'hsFind' + i; });
       show(true);
     }
@@ -358,7 +371,31 @@
   if ($id('searchInput')?.value) setSearchOpen(true, false);
 
   // Phone: language and light / dark are chosen on the account page (guests: in the sign-in box).
+  // Account menu on PC: language opens under its row, light / dark is one row with its icon (owner 2026-12-23).
+  const MOON = '<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/>', SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+  function openLanguages(open) {
+    $id('menuLanguage')?.setAttribute('aria-expanded', String(open));
+    const list = $id('menuLanguages');
+    if (list) { list.classList.toggle('is-open', open); list.inert = !open; }
+  }
+  function syncMenu() {
+    const theme = $id('menuTheme'), light = document.documentElement.dataset.theme === 'colorful', name = $id('menuLanguageName');
+    if (name) name.textContent = { en: 'English', 'zh-CN': '简体中文' }[window.SiteI18n?.locale] || 'ខ្មែរ';
+    if (!theme) return;
+    const html = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${light ? MOON : SUN}</svg><span>${esc(T(light ? 'ផ្ទៃងងឹត' : 'ផ្ទៃភ្លឺ'))}</span>`;
+    if (theme.dataset.html !== html) { theme.innerHTML = html; theme.dataset.html = html; }
+  }
+  $id('menuLanguage')?.addEventListener('click', event => openLanguages(event.currentTarget.getAttribute('aria-expanded') !== 'true'));
+  // Redrawing the row would make this click look like one outside the menu, which closes it.
+  $id('menuTheme')?.addEventListener('click', event => { event.stopPropagation(); applySiteTheme(document.documentElement.dataset.theme === 'colorful' ? 'dark' : 'colorful'); });
+  $id('profileMenuBtn')?.addEventListener('click', () => { openLanguages(false); syncMenu(); });
+  $id('profileMenu')?.addEventListener('click', event => { if (event.target.closest('[data-action], [data-home-side]')) closeDropdowns(); });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !$id('profileMenu')?.classList.contains('open')) return;
+    closeDropdowns(); $id('profileMenuBtn')?.focus();
+  });
   function syncPrefs() {
+    syncMenu();
     const lang = window.SiteI18n?.locale || 'km', theme = document.documentElement.dataset.theme;
     document.querySelectorAll('[data-pref-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.prefLang === lang)));
     document.querySelectorAll('[data-pref-theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.prefTheme === theme)));
@@ -370,7 +407,7 @@
     else { const select = $id('siteLanguageSelect'); select.value = pick.dataset.prefLang; select.dispatchEvent(new Event('change')); }
     syncPrefs();
   });
-  window.addEventListener('houtly:locale-change', syncPrefs);
+  window.addEventListener('houtly:locale-change', () => { syncPrefs(); syncCategoryButton(); });
   new MutationObserver(syncPrefs).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   syncPrefs();
 
@@ -404,5 +441,6 @@
   renderAll();
   if (state.products.length) syncProducts();
   window.addEventListener('houtly:locale-change', renderAll);
-  window.HoutlySignboard = { placeHtml, syncProducts, setHomeLayout, setShopBanner, renderCats, tileArt, categoryTiles, categories, homeCats, nameOfCategory: value => homeCats({ withHidden: true }).find(item => item.value === value)?.custom || '', getHomeLayout: () => layout };
+  window.HoutlySignboard = { placeHtml, syncProducts, setHomeLayout, setShopBanner, renderCats, tileArt, categoryTiles, categories, homeCats, nameOfCategory: value => homeCats({ withHidden: true }).find(item => item.value === value)?.custom || '', getHomeLayout: () => layout,
+    categoryNames: () => homeCats().map(item => ({ value: item.value, name: item.custom || item.label, own: Boolean(item.custom) })), syncMenu, syncCategoryButton };
 })();
