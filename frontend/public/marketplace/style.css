@@ -3464,14 +3464,14 @@ body > footer {
 .product-detail-title,.storefront-name,.storefront-title-line h1,
 .profile-name,.seller-name,.account-title,.panel-title,#listingTitle,
 .cd .cb h3) {
-  font-family: "Kantumruy Pro", "Noto Sans Khmer", sans-serif;
+  font-family: var(--font-text, "Kantumruy Pro", "Noto Sans Khmer", sans-serif);
   font-weight: 700;
 }
 
 :is(.site-subtitle,.hero-subtitle,.hero-copy .sub,#listingSub,
 .subtitle,.section-subtitle,.storefront-description,.profile-meta,
 .seller-meta) {
-  font-family: "Kantumruy Pro", "Noto Sans Khmer", sans-serif;
+  font-family: var(--font-text, "Kantumruy Pro", "Noto Sans Khmer", sans-serif);
   font-weight: 400;
 }
 
@@ -15577,7 +15577,7 @@ html body :is(#sellerChatModal,#supportChat).tg-chat{
   --tg-shadow:0 1px 2px rgba(16,35,47,.12);--tg-pat:.035;--tg-wall:var(--theme-page);
   --tg-ease:cubic-bezier(.2,.8,.2,1);
   align-items:stretch;justify-content:flex-end;padding:0;background:rgba(0,0,0,.35);pointer-events:none;
-  font-family:Roboto,"Kantumruy Pro","Noto Sans Khmer",system-ui,sans-serif;
+  font-family:var(--font-text,Roboto,"Kantumruy Pro","Noto Sans Khmer",system-ui,sans-serif);
 }
 html body :is(#sellerChatModal,#supportChat).tg-chat.open{pointer-events:auto}
 html body :is(#sellerChatModal,#supportChat).tg-chat .tg-shell{
