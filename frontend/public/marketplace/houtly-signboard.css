@@ -1358,7 +1358,13 @@ html[data-theme] body #productFormModal.pf .pf-form { display: grid; min-height:
 html[data-theme] body #productFormModal.pf .pf-photo { position: relative; aspect-ratio: 1; overflow: hidden; border: 0; border-radius: 8px; background: var(--pf-in); box-shadow: none; }
 html[data-theme] body #productFormModal.pf .pf-photo.is-main { grid-column: 1 / -1; border-radius: 10px; }
 #productFormModal.pf .pf-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.pf-main { display: block; width: 100%; height: 100%; padding: 0; }
+.pf-main { display: block; width: 100%; height: 100%; padding: 0; cursor: grab; }
+.pf-album { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.pf-album.is-sorting, .pf-album.is-sorting .pf-main { cursor: grabbing; }
+.pf-photo:not(.is-main) .pf-tag, .pf-album.is-sorting .pf-rm { display: none; }
+.pf-photo.is-drag::after { content: ""; position: absolute; inset: 0; border: 2px dashed var(--theme-accent); border-radius: inherit; pointer-events: none; }
+.pf-photo.is-drag img { opacity: .35; }
+.pf-ghost { position: fixed; z-index: 2147483000; top: 0; left: 0; border: 2px solid var(--theme-accent); border-radius: 8px; object-fit: cover; opacity: .92; pointer-events: none; }
 .pf-tag { position: absolute; bottom: 8px; left: 8px; padding: 3px 9px; border-radius: 6px; background: rgb(0 0 0 / .55); color: #fff; font-size: 12.5px; }
 .pf-rm { position: absolute; top: 0; right: 0; display: grid; width: 36px; height: 36px; place-items: center; padding: 0; color: #fff; }
 .pf-rm::before { content: ""; position: absolute; width: 21px; height: 21px; border-radius: 50%; background: rgb(0 0 0 / .55); }

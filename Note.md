@@ -992,7 +992,7 @@ Approved from a live demo («អនុញ្ញាត»). Frontend only. Where t
 Approved on a demo with «អនុញ្ញាត», backend change included. Replaces the two-choice window before posting and the two separate forms of 13.20.
 
 - «ប្រកាស» opens the form at once. At the top: **Accessories** or **ស្កុត** (`setProductFormKind()`); switching keeps photos, name and price. «ផុសតាម Telegram Bot» is a small link in the foot when the bot is set up.
-- Look: photos left (the first is the main photo, click another to make it the main one), light boxes two a row, no divider lines, one pink «រក្សាទុក». Phones: photos in a row on top, one column of pairs. Styles `.pf-*` at the end of `houtly-signboard.css`.
+- Look: photos left (the first is the main photo, click another or drag it to the first place to make it the main one; dragging also changes the order: a mouse at once, a finger after a short hold, arrow keys too — `bindProductImageDrag()`, `moveProductImage()`), light boxes two a row, no divider lines, one pink «រក្សាទុក». Phones: photos in a row on top, one column of pairs. Styles `.pf-*` at the end of `houtly-signboard.css`.
 - **ស្កុត** has photos, name, price, price before discount, colour and the folded words only: no brand, model, «ប្រើជាមួយ», count or condition. Always in stock and new.
 - «ស្ថានភាព» starts at «ថ្មី ១០០%». «ប្រភេទរង» is required for Accessories, so no product stays without a category. Descriptions and YouTube are optional and folded.
 - **Choices** (brand, connection, colour, works with, material, warranty): typing a new word offers «ទុក «…» ក្នុងបញ្ជី»; «កែជម្រើស» adds, renames and deletes. **Fields**: «កែប្រអប់» adds or removes fields of the chosen category. Saved at once; posted products are never changed.
