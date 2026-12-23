@@ -16,6 +16,7 @@
   let current = null;         // Admin: open conversation
   let messages = null;        // messages on screen; null = loading
   let about = '';             // product or order asked about, sent with the next message
+  let kept = new Map(), keptFor = '';  // messages already seen, by conversation: reopening shows them at once
   let turn = 0;               // answers of an earlier conversation are ignored
   let pollTimer = 0, localId = 0, opener = null;
   let releasePanel = null, releaseThread = null;
@@ -76,7 +77,7 @@
     const same = messages && list.length === messages.length && list.at(-1)?.id === messages.at(-1)?.id;
     if (same) return;
     const grew = messages && list.length > messages.length;
-    messages = list;
+    messages = list; kept.set(current?.id || 'shop', list);
     drawMessages(toEnd || (grew && list.at(-1)?.sender_role === (admin ? 'admin' : 'user')));
   }
   async function loadThread(toEnd = false) {
@@ -114,10 +115,11 @@
 
   /* ---------- Opening and closing ---------- */
   function openThread(chat) {
-    turn += 1; current = chat; messages = null;
+    if (keptFor !== uid()) { kept = new Map(); keptFor = uid(); }
+    turn += 1; current = chat; messages = kept.get(chat?.id || 'shop') || null;
     input.value = ''; syncInput();
     modal.classList.remove('is-empty'); modal.classList.add('is-thread');
-    drawHead(); drawMessages(); if (admin) drawRows();
+    drawHead(); drawMessages(true); if (admin) drawRows();
     if (admin && MOUSE.matches) input.focus({ preventScroll: true });
     if (admin && PHONE.matches && !releaseThread) releaseThread = overlayBackGuard(() => { releaseThread = null; closeThread(); });
     focusInput();
@@ -135,8 +137,10 @@
     admin = isAdmin();
     modal.classList.toggle('is-solo', !admin);
     about = admin ? '' : String(topic || '').trim().slice(0, 300);
+    // Admin: go back to the list while the panel is still hidden, so only the panel moves when it opens.
+    if (admin) { const still = !isOpen(); modal.classList.toggle('is-still', still); closeThread(); if (still) { void modal.offsetWidth; modal.classList.remove('is-still'); } }
     if (!isOpen()) { openModal('supportChat'); releasePanel = overlayBackGuard(() => { releasePanel = null; closeChat(); }); }
-    if (admin) { closeThread(); void loadChats(); } else openThread(null);
+    if (admin) void loadChats(); else openThread(null);
     syncAbout(); poll();
   }
   function closeChat() {
@@ -151,7 +155,7 @@
 
   /* ---------- Sending: the message shows at once ---------- */
   async function post(message) {
-    const mine = turn, chat = current;
+    const chat = current;
     message.sending = true; message.failed = false; drawMessages(true);
     try {
       const saved = (await api(admin ? '/api/admin/chats/' + encodeURIComponent(chat.id) + '/messages' : '/api/chat/messages', { method: 'POST', body: JSON.stringify({ body: message.body }), silent: true })).data?.message;
@@ -161,7 +165,7 @@
       Object.assign(message, { sending: false, failed: true });
       toast(error.message || 'មិនអាចផ្ញើសារបានទេ។', 'error');
     }
-    if (mine === turn) drawMessages();
+    if (messages?.includes(message)) drawMessages();
   }
   $id('supportChatForm').addEventListener('submit', event => {
     event.preventDefault();
@@ -201,7 +205,7 @@
   let countedFor = '', countedAt = 0;
   async function count() {
     const id = uid();
-    if (id !== countedFor) { countedFor = id; countedAt = 0; chats = null; setBadge(0); if (!id) { closeChat(); return; } }
+    if (id !== countedFor) { countedFor = id; countedAt = 0; chats = null; kept.clear(); setBadge(0); if (!id) { closeChat(); return; } }
     if (!id || document.hidden || isOpen() || Date.now() - countedAt < 60000 || !state.me) return;
     countedAt = Date.now();
     if (isAdmin()) { await loadChats(); return; }

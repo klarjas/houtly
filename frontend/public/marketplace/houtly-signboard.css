@@ -1453,6 +1453,7 @@ html body #supportChat.tg-chat .tg-msg.is-failed .tg-meta, .sc-retry { color: #e
   html body #supportChat.tg-chat .tg-thread .sc-close { display: none; }
 }
 html body #supportChat.tg-chat.is-solo .tg-list { display: none; }
+html body #supportChat.tg-chat.is-still :is(.tg-shell, .tg-list, .tg-thread) { transition: none; }
 .sc-count[hidden] { display: none; }
 html body .ad-nav .sc-count:not([hidden]) { position: static; margin-left: auto; }
 html body #supportChat.tg-chat .tg-row-wrap:hover :is(.tg-l1 time, .tg-badge) { visibility: visible; }

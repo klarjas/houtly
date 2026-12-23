@@ -881,6 +881,7 @@ Approved from a live demo («អនុញ្ញាត»).
 - **Backend** (`support-chat.js`, no schema change): the unread numbers count up instead of staying at 1; the Telegram notice names «ឆាត».
 - **Database:** the tables come from `supabase/support_chat_archives.sql` (not in `migrations/`); the owner ran it on 2026-12-23.
 - **Text only.** Photos need a backend and database change; not decided yet. No read receipts: ✓ means sent.
+- 2026-12-23: Reopening must not jump. Messages already seen stay in memory (`kept`, cleared when the account changes) and show at once while the server is checked quietly; the loading blocks appear only the first time. For the Admin the inbox returns to the list before the panel slides in (`.is-still`), so only one thing moves.
 
 ## 13.22 Owner decision — home layout with banner (2026-12-21)
 
