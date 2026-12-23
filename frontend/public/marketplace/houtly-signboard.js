@@ -103,11 +103,11 @@
     const list = subs(), saved = layout?.categories || [];
     const at = new Map(saved.map((item, index) => [item.slug, index]));
     const own = new Map(saved.map(item => [item.slug, item]));
-    return list.map((item, index) => ({ ...item, rank: at.has(item.slug) ? at.get(item.slug) : 1000 + index, custom: own.get(item.slug)?.label || own.get(item.slug)?.name || '', hidden: own.get(item.slug)?.hidden === true, removed: own.get(item.slug)?.removed === true }))
+    return list.map((item, index) => ({ ...item, rank: at.has(item.slug) ? at.get(item.slug) : 1000 + index, typed: own.get(item.slug)?.label || own.get(item.slug)?.name || '', custom: shopNameText(own.get(item.slug)?.label || own.get(item.slug)?.name || '', item.value), hidden: own.get(item.slug)?.hidden === true, removed: own.get(item.slug)?.removed === true }))
       .sort((a, b) => a.removed - b.removed || a.rank - b.rank)
       .filter(item => withHidden || !(item.hidden || item.removed) || (item.value === OTHER_SUBCATEGORY && otherHasGoods()));
   }
-  // A name the Admin typed is shown as written (not translated); otherwise the translated default.
+  // `typed` = the Admin's words, `custom` = the same in the visitor's language (shopNameText); without either, the translated default.
   const catName = item => item.custom ? `<span data-user-content>${esc(item.custom)}</span>` : esc(T(item.label));
   const SECTION_TITLES = { products: 'hsNewProductTitle', skins: 'hsNewSkinTitle', categories: 'hsCatsTitle', shelf: 'hsShelfTitle' };
   function applyLayout() {
@@ -121,7 +121,7 @@
       const h2 = $id(id);
       if (!h2) return;
       h2.dataset.hsDefault ??= h2.textContent.trim();
-      const custom = sections[key]?.title || '';
+      const custom = shopNameText(sections[key]?.title || '');
       h2.toggleAttribute('data-user-content', Boolean(custom));
       h2.classList.toggle('has-size', Boolean(sections[key]?.size));
       if (custom) { h2.textContent = custom; return; }
@@ -444,6 +444,6 @@
   renderAll();
   if (state.products.length) syncProducts();
   window.addEventListener('houtly:locale-change', renderAll);
-  window.HoutlySignboard = { placeHtml, syncProducts, setHomeLayout, setShopBanner, renderCats, tileArt, categoryTiles, categories, homeCats, nameOfCategory: value => homeCats({ withHidden: true }).find(item => item.value === value)?.custom || '', getHomeLayout: () => layout,
+  window.HoutlySignboard = { placeHtml, syncProducts, setHomeLayout, setShopBanner, renderCats, tileArt, categoryTiles, categories, homeCats, typedCategoryName: value => homeCats({ withHidden: true }).find(item => item.value === value)?.typed || '', nameOfCategory: value => homeCats({ withHidden: true }).find(item => item.value === value)?.custom || '', getHomeLayout: () => layout,
     categoryNames: () => homeCats().map(item => ({ value: item.value, name: item.custom || item.label, own: Boolean(item.custom) })), syncMenu, syncCategoryButton };
 })();

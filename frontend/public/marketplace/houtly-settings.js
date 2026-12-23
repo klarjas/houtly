@@ -293,6 +293,13 @@
   function typesHtml() {
     return panel.data.types.map((type, index) => { const open = openType === index; return `<div class="st-type${open ? ' is-open' : ''}"><button type="button" data-st-type="${index}" aria-expanded="${open}"><span data-user-content>${esc(type.name)}${type.kids.length ? ` (${type.kids.length})` : ''}</span>${icon('chevronDown', 15)}</button>${removeButton('data-st-type-x', index, type.name)}</div>${open ? `<div class="st-kids">${type.kids.map((kid, at) => `<div class="st-type"><span data-user-content>${esc(kid)}</span>${removeButton('data-st-kid-x', at, kid)}</div>`).join('')}${addForm('data-st-add-kid', fill('ឈ្មោះថ្មី ក្នុង {name}', { name: type.name }))}</div>` : ''}`; }).join('') + addForm('data-st-add-type', T('ឈ្មោះប្រភេទរងថ្មី'));
   }
+  // What visitors read in the other languages, while the name is being typed.
+  function wordsHtml() {
+    const name = word(panel.data.name), value = panel.row ? baseOf(panel.row) : '';
+    if (!name) return '';
+    const missing = ['en', 'zh-CN'].every(locale => shopNameText(name, value, locale) === name) && /[\u1780-\u17ff]/.test(name);
+    return missing ? esc(T('មិនទាន់ស្គាល់ពាក្យនេះ៖ English និង 中文 នឹងឃើញជាខ្មែរ')) : `English៖ <b data-user-content>${esc(shopNameText(name, value, 'en'))}</b> · 中文៖ <b data-user-content>${esc(shopNameText(name, value, 'zh-CN'))}</b>`;
+  }
   function infoHtml() {
     if (!goods) return '';
     const items = panel.kind === 'cat' ? goodsOfCategory(baseOf(panel.row)) : goodsOfBrand(panel.old), base = panel.kind === 'cat' ? baseOf(panel.row) : '';
@@ -317,11 +324,11 @@
     if (kind === 'site') { body.innerHTML = panel.group.fields.map(fieldHtml).join('') + (panel.group.hint ? `<p class="st-info">${esc(T(panel.group.hint))}</p>` : ''); return; }
     const brand = kind === 'brand', art = data.image ? `<img src="${esc(data.image)}" alt="">` : brand ? `<span class="st-mono" data-user-content>${esc(Array.from(data.name)[0]?.toUpperCase() || '?')}</span>` : SB.tileArt(panel.row?.slug || OTHER_SLUG, true);
     body.innerHTML = `<div class="st-photo">${thumb(art)}<div>${pickButton('image', brand ? (data.image ? 'ប្តូរ Logo' : 'ដាក់ Logo') : data.image ? 'ប្តូររូប' : 'ដាក់រូប')}${data.image ? clearButton('image', brand ? 'ដក Logo ចេញ' : 'ដករូបចេញ') : ''}</div></div>`
-      + `<div class="st-field"><label class="st-label" for="stName">${esc(T('ឈ្មោះ'))}</label>${inputHtml('stName', 'name', data.name, T(brand ? 'ឧ. Xiaomi' : 'ឧ. ស្រោមការពារ'))}${panel.row || panel.old ? infoHtml() : ''}</div>`
+      + `<div class="st-field"><label class="st-label" for="stName">${esc(T('ឈ្មោះ'))}</label>${inputHtml('stName', 'name', data.name, T(brand ? 'ឧ. Xiaomi' : 'ឧ. ស្រោមការពារ'))}${brand ? '' : `<p class="st-info" data-st-words>${wordsHtml()}</p>`}${panel.row || panel.old ? infoHtml() : ''}</div>`
       + (brand ? '' : `<label class="st-line"><span>${esc(T('បង្ហាញឱ្យអតិថិជន'))}</span><input type="checkbox" class="st-switch" role="switch" data-st-on ${data.on ? 'checked' : ''}></label><div class="st-field"><span class="st-label">${esc(T('ប្រភេទរង'))}</span><div class="st-types">${typesHtml()}</div></div>`);
   }
   const drawTypes = focus => { const box = body.querySelector('.st-types'); box.innerHTML = typesHtml(); if (focus) box.querySelector(focus + ' input')?.focus({ preventScroll: true }); };
-  body.addEventListener('input', event => { const key = event.target.dataset.stKey; if (!key) return; panel.data[key] = event.target.value; event.target.removeAttribute('aria-invalid'); });
+  body.addEventListener('input', event => { const key = event.target.dataset.stKey; if (!key) return; panel.data[key] = event.target.value; event.target.removeAttribute('aria-invalid'); const words = body.querySelector('[data-st-words]'); if (words && key === 'name') words.innerHTML = wordsHtml(); });
   body.addEventListener('change', event => { if (event.target.matches('[data-st-on]')) panel.data.on = event.target.checked; });
   body.addEventListener('submit', event => {
     event.preventDefault();
