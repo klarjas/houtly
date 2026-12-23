@@ -9599,7 +9599,7 @@ html body #sellerChatModal #sellerChatBack.hidden{display:none!important}
 /* Category-page subcategory tile presentation is owned by category-page.css. */
 /* condition: plain text, soft selected pill */
 html[data-theme] body #view-category .condition-segment .store-filter-radio{font-weight:500!important;color:var(--theme-muted)!important;background:transparent!important;box-shadow:none!important;border:0!important}
-html[data-theme] body #view-category .condition-segment .store-filter-radio:has(input:checked){background:var(--theme-surface)!important;color:var(--theme-accent)!important;font-weight:600!important;box-shadow:0 1px 2px rgba(15,23,42,.06)!important}
+html[data-theme] body #view-category .condition-segment .store-filter-radio:has(input:checked){background:var(--theme-accent-soft)!important;color:var(--theme-accent)!important;font-weight:600!important;box-shadow:none!important}
 html[data-theme="dark"] body #view-category .condition-segment .store-filter-radio:has(input:checked){background:var(--theme-accent-soft)!important;box-shadow:none!important}
 /* price: inputs and slider follow the theme */
 html[data-theme] body #view-category .spec-price-inputs input{background:var(--theme-surface)!important;border:1px solid var(--theme-border)!important;color:var(--theme-heading)!important;box-shadow:none!important}
