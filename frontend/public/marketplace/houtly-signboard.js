@@ -279,7 +279,6 @@
   const sameWord = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
   const cleanWord = value => value.replace(/›/g, ' ').replace(/\s+/g, ' ').trim();
   const catOpen = new Map();     // slug -> chosen type name ('' = only the first level is open)
-  let goneOpen = true;
   const pics = new Map();        // slug -> picture on its way: { k: 'up' | 'save' | 'ok' | 'bad', p, url, file }
   const addForm = (attr, label, button) => `<form class="hse-add" ${attr} novalidate><input type="text" maxlength="40" placeholder="${esc(label)}" aria-label="${esc(label)}" autocomplete="off" data-user-content><button type="submit">${ic('plus', 16)}<span>${esc(button)}</span></button></form>`;
   const isSending = pic => pic?.k === 'up' || pic?.k === 'save';
@@ -314,10 +313,6 @@
           <span class="hse-cat-acts"><label class="hse-pic${isSending(pics.get(item.slug)) ? ' is-off' : ''}" title="${esc(T('ប្តូររូប'))}">${ic('camera', 16)}<span class="hse-sr">${esc(T('ប្តូររូប'))}</span><input type="file" accept="image/jpeg,image/png,image/webp" data-hse-pic="${esc(item.slug)}"></label>${act('data-hse-move="-1"', 'chevronUp', 'ឡើងលើ', !index)}${act('data-hse-move="1"', 'chevronDown', 'ចុះក្រោម', index === list.length - 1)}${act('data-hse-cat-x', 'trash', 'លុបប្រភេទ', false, ' class="hse-del"')}
           <label class="hse-show"><input type="checkbox" data-hse-show ${item.hidden ? '' : 'checked'}><span>${esc(T('បង្ហាញ'))}</span></label></span>${typesPanel(item)}</li>`;
   }
-  function goneRows() {
-    const gone = draft.categories.filter(item => item.removed);
-    return gone.length ? `<details class="hse-gone" ${goneOpen ? 'open' : ''}><summary><span>${esc(T('ប្រភេទដែលបានលុប'))}</span> <span data-user-content>(${gone.length})</span></summary>${gone.map(item => `<div data-hse-cat="${esc(item.slug)}"><b data-user-content>${esc(rowName(item))}</b><button type="button" data-hse-cat-back>${esc(T('ដាក់មកវិញ'))}</button></div>`).join('')}</details>` : '';
-  }
   const editorRow = slug => $id('adminHomeEditor')?.querySelector(`li[data-hse-cat="${CSS.escape(slug)}"]`);
   // Only the picture and its message change while it is sent, so a name being typed is left alone.
   function syncPic(slug) {
@@ -347,9 +342,9 @@
   }
   async function deleteCategory(item) {
     const count = state.products.filter(product => product.listing_type === 'product' && product.category === CATEGORY && inferMarketplaceSubcategory(product) === baseOf(item)).length;
-    const message = count ? T('មានទំនិញ {count} ក្នុងប្រភេទនេះ។ ទំនិញមិនលុបទេ វានៅក្នុង «ទំនិញទាំងអស់»។ អ្នកអាចដាក់ប្រភេទនេះមកវិញបាន។').replace('{count}', count) : T('ទំនិញមិនលុបទេ វានៅក្នុង «ទំនិញទាំងអស់»។ អ្នកអាចដាក់ប្រភេទនេះមកវិញបាន។');
+    const message = count ? T('មានទំនិញ {count} ក្នុងប្រភេទនេះ។ ទំនិញមិនលុបទេ វានៅក្នុង «ទំនិញទាំងអស់»។').replace('{count}', count) : T('ទំនិញមិនលុបទេ វានៅក្នុង «ទំនិញទាំងអស់»។');
     if (!await appDialog({ title: T('លុប «{name}»?').replace('{name}', rowName(item)), message, confirmLabel: 'លុប', confirmIcon: 'trash', danger: true })) return;
-    item.removed = true; goneOpen = true; catOpen.delete(item.slug);
+    item.removed = true; item.label = ''; catOpen.delete(item.slug);
     renderHomeEditor(); toast(T('បានលុប។ ចុច «រក្សាទុក» ដើម្បីប្រើ។'));
   }
   async function deleteType(item, name) {
@@ -376,9 +371,13 @@
       if (taken(type.kids)) return;
       type.kids.push(name); renderHomeEditor(); again('data-hse-add-kid'); return;
     }
-    if (taken(draft.categories.flatMap(row => [baseOf(row), baseName(row), rowName(row)]))) return;
-    const slug = 'c-' + Date.now().toString(36);
-    draft.categories.push({ slug, label: '', hidden: false, removed: false, name, types: [] });
+    const namesOf = row => [baseOf(row), baseName(row), rowName(row)];
+    if (taken(liveRows().flatMap(namesOf))) return;
+    // The name of a deleted category brings that one back, with its products.
+    const old = draft.categories.find(row => row.removed && namesOf(row).some(other => sameWord(other, name)));
+    const slug = old?.slug || 'c-' + Date.now().toString(36);
+    if (old) { draft.categories.splice(draft.categories.indexOf(old), 1); Object.assign(old, { removed: false, hidden: false }); }
+    draft.categories.push(old || { slug, label: '', hidden: false, removed: false, name, types: [] });
     catOpen.set(slug, ''); renderHomeEditor();
     editorRow(slug).scrollIntoView({ block: 'center' });
     toast(T('បានបន្ថែម។ ចុច «រក្សាទុក» ដើម្បីប្រើ។'));
@@ -405,7 +404,6 @@
         <p class="hse-hint">${esc(T('រូបរក្សាទុកភ្លាមៗពេលជ្រើស។ ការកែផ្សេងទៀត ត្រូវចុច «រក្សាទុក» ខាងក្រោម។'))}</p>
         <ol class="hse-cats">${liveRows().map(catRow).join('')}</ol>
         ${addForm('data-hse-add-cat', T('ឈ្មោះប្រភេទថ្មី'), T('បន្ថែមប្រភេទ'))}
-        ${goneRows()}
       </section>
       <div class="hse-foot"><button type="button" class="ad-quiet" data-hse-reset>${esc(T('ត្រឡប់ទៅលំនាំដើម'))}</button><button type="button" class="ad-line hse-save" data-hse-save>${esc(T('រក្សាទុក'))}</button></div>`;
   }
@@ -441,13 +439,11 @@
       if (target.closest('[data-hse-pic-retry]')) { void sendPic(row.slug, pics.get(row.slug).file); return; }
       if (target.closest('[data-hse-pic-drop]')) { dropPic(row.slug); return; }
       if (target.closest('[data-hse-cat-x]')) { void deleteCategory(row); return; }
-      if (target.closest('[data-hse-cat-back]')) { row.removed = false; renderHomeEditor(); return; }
       if (target.closest('[data-hse-types]')) { catOpen.has(row.slug) ? catOpen.delete(row.slug) : catOpen.set(row.slug, ''); renderHomeEditor(); editorRow(row.slug).querySelector('[data-hse-types]').focus({ preventScroll: true }); return; }
       if (type !== undefined) { catOpen.set(row.slug, catOpen.get(row.slug) === type ? '' : type); renderHomeEditor(); return; }
       if (typeX !== undefined) { void deleteType(row, typeX); return; }
       if (kidX !== undefined) { const kids = ownTypes(row).find(entry => entry.name === catOpen.get(row.slug)).kids; kids.splice(kids.indexOf(kidX), 1); renderHomeEditor(); return; }
     }
-    if (target.closest('.hse-gone summary')) { goneOpen = !target.closest('.hse-gone').open; return; }
     const height = target.closest('[data-hse-height]');
     if (height) { draft.banner.height = height.dataset.hseHeight; renderHomeEditor(); $id('adminHomeEditor').querySelector(`[data-hse-height="${height.dataset.hseHeight}"]`)?.focus(); return; }
     const move = target.closest('[data-hse-move]');
