@@ -4064,6 +4064,8 @@ function showView(name, options = {}) {
       || state.categoryUnsortedOnly || state.activeDetailType !== 'all'
       || state.specPriceMin || state.specPriceMax || Object.keys(state.activeSpecFilters || {}).length > 0;
     if (homeFilterDirty) {
+      // Search results live on the category page; home always shows everything.
+      state.searchTerm = ''; if ($('searchInput')) $('searchInput').value = '';
       state.categoryUnsortedOnly = false;
       $('view-category')?.classList.remove('is-subcategory-page');
       setListingType('all');
@@ -5595,7 +5597,7 @@ function renderProducts() {
   const visibleResultCount = list.length;
   if(categoryCount && document.querySelector('.view.active')?.id==='view-category') {
     const place=state.activeSubcategory==='all'?'ទំនិញទាំងអស់':window.HoutlySignboard?.nameOfCategory?.(state.activeSubcategory)||state.activeSubcategory;
-    categoryCount.innerHTML='<span>'+(visibleResultCount?'1–'+visibleList.length+' ក្នុង ':'')+visibleResultCount+' លទ្ធផល</span> · <b>'+esc(place)+'</b>';
+    categoryCount.innerHTML='<span>'+(visibleResultCount?'1–'+visibleList.length+' ក្នុង ':'')+visibleResultCount+' លទ្ធផល</span> · <b>'+esc(place)+'</b>'+(state.searchTerm?' · <b data-user-content>«'+esc(state.searchTerm)+'»</b>':'');
   }
   updateMarketplaceSubcategoryCounts();
   renderMarketplaceSubcategoryFilters();
@@ -15264,20 +15266,17 @@ function bindEvents() {
   $('searchForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const term = $('searchInput').value.trim(), view = document.querySelector('.view.active')?.id;
-    // Inside a category the search stays there; with nothing found it covers the whole shop. Other pages go to the home list.
-    if (view === 'view-category' && term) {
-      const sub = state.activeSubcategory || 'all', inside = sub !== 'all' && state.products.some(item => inferMarketplaceSubcategory(item) === sub && productSearchRank(item, term) >= 0);
+    // Results always open on the category page (owner 2026-12-23). A search inside a category stays there; with nothing found it covers the whole shop.
+    if (term) {
+      const sub = view === 'view-category' ? state.activeSubcategory || 'all' : 'all', inside = sub !== 'all' && state.products.some(item => inferMarketplaceSubcategory(item) === sub && productSearchRank(item, term) >= 0);
       openCategoryPage('computer_accessories', inside ? sub : 'all'); $('searchInput').value = term;
     }
-    else if (view !== 'view-home' && view !== 'view-category') void showView('home');
     state.searchTerm = term;
     state.activeCategory = $('searchCategory').value;
     if (state.activeCategory !== 'all') state.activeListingType = 'product';
     updateMarketplaceCategoryHeading();
     document.querySelectorAll('[data-listing-type]').forEach((b) => b.classList.toggle('active', b.dataset.listingType === state.activeListingType));
     void loadProducts();
-    // The results sit under the home sections: bring them into view.
-    document.querySelector('#view-home.active .hs-shelf')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   });
   // Typing opens the live list under the box (houtly-signboard.js); an emptied box puts the full list back.
   $('searchInput').addEventListener('input', (e) => {

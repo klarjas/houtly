@@ -295,7 +295,8 @@
     const box = form.closest('.header-search-group') || form.parentElement;
     box.append(panel);
     input.setAttribute('role', 'combobox'); input.setAttribute('aria-controls', 'hsFind'); input.setAttribute('aria-expanded', 'false'); input.setAttribute('aria-autocomplete', 'list'); input.autocomplete = 'off';
-    const LIMIT = 6;
+    // A wide box shows many finds three a row; a phone keeps one list.
+    const LIMIT = 6, WIDE_LIMIT = 9;
     let items = null, itemsAt = 0, loading = null, wait = 0, active = -1;
     // The whole shop list, kept for a minute.
     function shopItems() {
@@ -335,9 +336,11 @@
       const inside = value ? all.filter(x => inferMarketplaceSubcategory(x.p) === value) : [];
       const found = (inside.length ? inside : all)
         .sort((a, b) => a.rank - b.rank || new Date(b.p.created_at || 0) - new Date(a.p.created_at || 0));
+      const wide = found.length > 3 && box.offsetWidth >= 600;
+      panel.classList.toggle('is-cols', wide);
       panel.setAttribute('aria-label', T('លទ្ធផលស្វែងរក'));
       panel.innerHTML = found.length
-        ? found.slice(0, LIMIT).map(x => row(x.p, x.rank)).join('') + `<button type="button" role="option" tabindex="-1" class="hs-find-all" data-find-all>${esc(T('មើលលទ្ធផលទាំងអស់'))} (${found.length})</button>`
+        ? found.slice(0, wide ? WIDE_LIMIT : LIMIT).map(x => row(x.p, x.rank)).join('') + `<button type="button" role="option" tabindex="-1" class="hs-find-all" data-find-all>${esc(T('មើលលទ្ធផលទាំងអស់'))} (${found.length})</button>`
         : `<div class="hs-find-none"><b>${esc(T('រកមិនឃើញទំនិញទេ'))}</b><small>${esc(T('សាកឈ្មោះ លេខ ID ឬប្រភេទផ្សេង ឬសួរអ្នកលក់។'))}</small><button type="button" data-support-chat>${ic('chat', 18)}${esc(T('ឆាតជាមួយអ្នកលក់'))}</button></div>`;
       panel.querySelectorAll('[role=option]').forEach((option, i) => { option.id = 'hsFind' + i; });
       show(true);
