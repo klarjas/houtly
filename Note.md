@@ -303,7 +303,7 @@ Search these IDs in index.html, then find their references in app.js.
 | Profile/account | view-profile (`.hs-acc`: `.hs-acc-nav`, `#accLive`, `#accRecent`, `#accOrderBot`, `#accAddress`, `#accFeed`; `.acc-panel` section page), profileTabContent, profileForm, telegramSecurityModal |
 | Seller | view-seller, sellerDashboardContent, sellerTabProducts, (retired Jobs panel), sellerTabProperty, sellerTabOrders, sellerTabOffers, sellerTabShop |
 | Stock | view-stock, stockApp |
-| Admin | view-admin, adminPageTitle, adminVendorApplicationsPanel, adminSupplierProductsPanel, adminSmartGalleryPanel, adminModSearch |
+| Admin | view-admin, adminPageTitle, adminVendorApplicationsPanel, adminModSearch |
 | Shared navigation | searchForm, siteLanguageControl, themeToggleBtn, notificationMenu, profileMenu |
 
 ## 13.4 Marketplace JavaScript — main function map
@@ -1074,3 +1074,4 @@ Requested by the owner after an audit of houtly.com. Frontend only; no backend, 
 - **Private screens stay out of public pages:** account, shop, stock and Admin pages, the post form, the retired book-posting panel, the sign-in box and the maintenance screen live in `private-views.js`, never in `index.html`. They mount while the app starts so handlers bind, then leave the page for guests. Signing in, or opening one of these pages, puts them back. In the marketplace scripts, find elements with `$()` / `$id()` (they call `HoutlyPrivate.byId()`), not `document.getElementById()`.
 - **One head per address:** `/` is `index.html` as it is. Category, product, shop and account addresses go through `src/app/storefront/[...path]/route.ts`, which gives them their own canonical, or `noindex, nofollow` when private. `syncSeoHead()` in `app.js` keeps title, canonical and robots right while browsing.
 - **`/robots.txt`, `/sitemap.xml`:** `src/app/robots.ts`, `src/app/sitemap.ts` (home, visible categories, products on sale; refreshed at most every 10 minutes). `/api` stays open except `/api/admin` and `/api/me`, because search engines load the products through it. A new built-in category also goes in `categorySlugs` in `src/lib/seo.ts`; a new private address goes in `privateRoutes` there and in `privatePaths` in `next.config.mjs`.
+- **AURORA removed (2026-12-24):** Houtly is the only shop name. The old AURORA screens (supplier products, Smart Gallery, official-shop card, product editor on the shop page) had no button leading to them and were deleted with their styles. Do not bring the name or these screens back.

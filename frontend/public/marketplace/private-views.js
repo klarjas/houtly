@@ -311,52 +311,6 @@
               <div id="sellerOffers" class="sd-list seller-list-rows"></div>
             </section>
 
-            <!-- AURORA (admin only): supplier info, pending review, Smart Gallery -->
-            <section class="seller-tab-panel sd-panel" id="sellerTabSupplier" data-seller-panel="supplier" hidden>
-        <div id="adminSupplierProductsPanel" class="sd-supplier">
-          <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <div><p class="text-[10px] font-bold theme-accent-text">AURORA COMPUTER · PRODUCT MANAGEMENT</p><h2 class="mt-1 text-xl font-bold">គ្រប់គ្រងផលិតផល AURORA Computer</h2><p class="mt-1 text-[10px] text-slate-500">បែងចែកផលិតផលដែលបានផុស និងផលិតផលរង់ចាំពិនិត្យ។ បង្ហាញ ១០ ក្នុងមួយទំព័រ និងកែប្រែតាម Drawer។ ព័ត៌មានអ្នកផ្គត់ផ្គង់បង្ហាញតែអ្នកគ្រប់គ្រង។</p></div>
-            <button type="button" id="adminSupplierRefresh" class="rounded-full border border-slate-200 px-4 py-2 text-[11px] font-bold">ផ្ទុកឡើងវិញ</button>
-          </div>
-          <details class="mb-5 rounded-2xl border border-slate-200 bg-slate-50">
-            <summary class="cursor-pointer px-4 py-3 text-[11px] font-bold">＋ បន្ថែមផលិតផលថ្មី</summary>
-          <form id="adminSupplierCreateForm" class="grid gap-3 border-t border-slate-200 p-4 sm:grid-cols-2">
-            <div class="sm:col-span-2"><b class="text-[12px]">បង្កើតផលិតផលថ្មី</b></div>
-            <label><span class="label">ឈ្មោះផលិតផល *</span><input class="field bg-white" name="title" required maxlength="160" placeholder="ឧ. ASUS ExpertBook B3605CCA"></label>
-            <label><span class="label">Category *</span><input class="field bg-white" name="category" required maxlength="80" placeholder="Laptop"></label>
-            <label><span class="label">តម្លៃលក់ដំបូង ($) *</span><input class="field bg-white" name="price" type="number" min="0" step="0.01" required></label>
-            <label><span class="label">ស្តុក</span><select class="field bg-white" name="stock"><option value="1" selected>មានស្តុក</option><option value="0">អស់ស្តុក</option></select></label>
-            <label><span class="label">ចំនួនស្តុក</span><input class="field bg-white" name="stock_quantity" type="number" min="0" step="1" placeholder="មិនកំណត់"></label>
-            <label class="sm:col-span-2"><span class="label">ពិពណ៌នា</span><textarea class="field bg-white" name="description" rows="2" maxlength="5000"></textarea></label>
-            <label><span class="label">ឈ្មោះអ្នកផ្គត់ផ្គង់</span><input class="field bg-white" name="supplier_name" aria-label="ឈ្មោះអ្នកផ្គត់ផ្គង់" value=""></label>
-            <label><span class="label">Supplier URL (Admin only)</span><input class="field bg-white" name="supplier_url" type="url" placeholder="https://..."></label>
-            <label><span class="label">Supplier Price ($)</span><input class="field bg-white" name="supplier_price" type="number" min="0" step="0.01" value="0"></label>
-            <label><span class="label">Supplier Product Code</span><input class="field bg-white" name="supplier_product_code"></label>
-            <div class="flex items-center justify-end sm:col-span-2"><button class="brand-gradient rounded-full px-5 py-2.5 text-[11px] font-bold text-white" type="submit">បង្កើតផលិតផល</button></div>
-          </form>
-          </details>
-          <label class="mb-4 block"><span class="label">ស្វែងរកផលិតផល</span><input class="field" id="adminSupplierSearch" placeholder="ស្វែងរកតាមឈ្មោះ ឬប្រភេទ..."></label>
-          <div class="admin-aurora-tabs" role="tablist" aria-label="ប្រភេទផលិតផល"><button type="button" class="admin-aurora-tab is-active" data-aurora-tab="published">ផលិតផលបានផុសរួច</button><button type="button" class="admin-aurora-tab" data-aurora-tab="pending">ផលិតផលរង់ចាំពិនិត្យ <span id="adminAuroraPendingCount">0</span></button></div>
-          <div id="adminSupplierProductsList"><p class="py-6 text-center text-xs text-slate-400">កំពុងផ្ទុកផលិតផល...</p></div>
-          <section class="mt-6 rounded-2xl border border-slate-200 p-4" id="adminSmartGalleryPanel">
-            <div class="mb-3">
-              <p class="text-[10px] font-bold text-violet-700">SMART PRODUCT GALLERY</p>
-              <h3 class="mt-1 text-sm font-bold">ស្វែងរករូបផលិតផលបន្ថែម</h3>
-              <p class="mt-1 text-[10px] text-slate-500">ស្វែងរកតាមឈ្មោះផលិតផល រួចពិនិត្យម៉ូដែល និងរូបភាពមុនអនុម័ត។ រូបដែលអនុម័តនឹងបង្ហោះទៅ Telegram មុនបង្ហាញក្នុងវិចិត្រសាលរូបភាព។</p>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <input class="field min-w-0 flex-1" id="adminGalleryProductSearch" aria-label="ស្វែងរកឈ្មោះផលិតផលក្នុងវិចិត្រសាលរូបភាព" placeholder="ស្វែងរកឈ្មោះផលិតផល..." autocomplete="off">
-              <button type="button" id="adminGalleryProductSearchRun" class="rounded-full bg-slate-900 px-4 py-2 text-[10px] font-bold text-white">ស្វែងរកផលិតផល</button>
-            </div>
-            <div id="adminGalleryProductResults" class="mt-3 space-y-2"><p class="text-[10px] text-slate-400">វាយឈ្មោះផលិតផលដើម្បីចាប់ផ្តើម។</p></div>
-            <div class="mt-5 border-t border-slate-100 pt-4">
-              <div class="mb-2 flex items-center justify-between gap-2"><b class="text-[11px]">រូបភាពរង់ចាំអ្នកគ្រប់គ្រងអនុម័ត</b><button type="button" id="adminGalleryCandidatesRefresh" class="text-[10px] font-bold text-violet-700">ផ្ទុកឡើងវិញ</button></div>
-              <div id="adminGalleryCandidates" class="space-y-3"><p class="text-[10px] text-slate-400">កំពុងផ្ទុក...</p></div>
-            </div>
-          </section>
-        </div>
-            </section>
-
             <!-- Shop profile -->
             <!-- «ស្តុក»: private inventory, free for verified shops (rendered by renderInventory) -->
                         <section class="seller-tab-panel sd-panel" id="sellerTabShop" data-seller-panel="shop" hidden>
@@ -469,51 +423,6 @@
                     <div class="admin-applications-list">
                       <label class="ad-search ad-app-search"><span data-icon="search" data-icon-size="18"></span><input id="adminAppSearch" type="search" autocomplete="off" placeholder="ស្វែងរក ID ហាង ឈ្មោះ ឬលេខទូរសព្ទ..." aria-label="ស្វែងរកពាក្យស្នើសុំ" /></label>
                       <div class="space-y-3" id="adminApplications"></div>
-                    </div>
-                  </section>
-            </section>
-            <section class="admin-section-panel" data-admin-panel="shop" hidden>
-                  <section class="admin-control-card admin-official-shop-panel" id="adminManagedShopPanel">
-                    <div class="admin-official-shop-card">
-                      <div class="admin-official-shop-identity">
-                        <div class="admin-official-shop-mark" aria-hidden="true"><span data-icon="store" data-icon-size="22"></span></div>
-                        <div class="min-w-0">
-                          <p class="admin-official-shop-eyebrow">OFFICIAL SHOP MANAGEMENT</p>
-                          <h2 class="admin-official-shop-title">គ្រប់គ្រងហាងផ្លូវការ</h2>
-                          <p class="admin-official-shop-description">គ្រប់គ្រង AURORA Computer ដាច់ដោយឡែកពីហាងអ្នកលក់ធម្មតា។</p>
-                        </div>
-                      </div>
-                      <div class="admin-official-shop-summary" id="adminManagedShopStatus" aria-live="polite">កំពុងផ្ទុកព័ត៌មានហាង...</div>
-                      <div class="admin-official-shop-actions">
-                        <button type="button" id="adminManagedShopEdit" class="admin-official-shop-edit"><span data-icon="pencil" data-icon-size="15"></span> កែព័ត៌មានហាង</button>
-                        <button type="button" id="adminManagedShopOpen" class="admin-official-shop-view">មើលទំព័រហាង <span data-icon="external-link" data-icon-size="14"></span></button>
-                        <button type="button" id="adminManagedShopReload" class="admin-official-shop-reload" aria-label="ផ្ទុកព័ត៌មានហាងឡើងវិញ" title="ផ្ទុកឡើងវិញ"><span data-icon="refresh-cw" data-icon-size="15"></span></button>
-                      </div>
-                    </div>
-                    <div class="admin-official-shop-modal" id="adminManagedShopModal" hidden aria-hidden="true">
-                      <section class="admin-official-shop-dialog" aria-labelledby="adminManagedShopModalTitle">
-                        <header class="admin-official-shop-modal-header">
-                          <div><h2 id="adminManagedShopModalTitle">កែព័ត៌មានហាងផ្លូវការ</h2><p>កែប្រែព័ត៌មានសាធារណៈរបស់ AURORA Computer</p></div>
-                          <button type="button" class="admin-official-shop-close" data-admin-shop-close aria-label="បិទ"><span data-icon="x" data-icon-size="19"></span></button>
-                        </header>
-                        <form id="adminManagedShopForm" class="admin-official-shop-form">
-                          <div class="admin-official-shop-id-row">
-                            <div><span class="admin-official-shop-field-label">Shop ID</span><strong id="adminManagedShopId">—</strong></div>
-                            <span class="admin-official-shop-fixed"><span data-icon="shield-check" data-icon-size="13"></span> Official Shop</span>
-                          </div>
-                          <label><span class="label">ឈ្មោះហាង</span><input class="field" name="store_name" required maxlength="80"></label>
-                          <label><span class="label">ទីតាំងហាង</span><input class="field" name="store_location" maxlength="160"></label>
-                          <label><span class="label">ការពិពណ៌នាហាង</span><textarea class="field" name="description" rows="3" maxlength="1000"></textarea></label>
-                          <div class="admin-official-shop-media-grid">
-                            <label><span class="label">រូបសញ្ញាហាង</span><input class="field" name="logo" type="file" accept="image/jpeg,image/png,image/webp"><span id="adminManagedShopLogoPreview" class="admin-official-shop-preview">មិនទាន់មានរូបសញ្ញា</span></label>
-                            <label><span class="label">គម្របហាង</span><input class="field" name="cover" type="file" accept="image/jpeg,image/png,image/webp"><span id="adminManagedShopCoverPreview" class="admin-official-shop-preview">មិនទាន់មានគម្រប</span></label>
-                          </div>
-                          <footer class="admin-official-shop-modal-footer">
-                            <button type="button" class="admin-official-shop-cancel" data-admin-shop-close>បោះបង់</button>
-                            <button type="submit" class="admin-official-shop-save"><span data-icon="save" data-icon-size="15"></span> រក្សាទុកព័ត៌មានហាង</button>
-                          </footer>
-                        </form>
-                      </section>
                     </div>
                   </section>
             </section>
