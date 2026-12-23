@@ -4280,7 +4280,7 @@ function applyMaintenanceUI() {
   document.body.classList.add('maintenance-ready');
 }
 
-const DEFAULT_FAVICON_URL = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B74B8'/%3E%3Ctext x='32' y='47' font-family='Arial,sans-serif' font-size='44' font-weight='700' text-anchor='middle' fill='%23fff'%3E7%3C/text%3E%3C/svg%3E";
+const DEFAULT_FAVICON_URL = new URL('/marketplace/icons/houtly-icon-192.png', location.href).href;
 
 function applyFavicon(url) {
   let link = document.querySelector('link[data-site-favicon]');
@@ -4293,7 +4293,7 @@ function applyFavicon(url) {
 
   // Keep an immediate local fallback while the Admin-configured icon loads.
   if (!url) {
-    link.type = 'image/svg+xml';
+    link.type = 'image/png';
     link.href = DEFAULT_FAVICON_URL;
     return;
   }
@@ -4302,7 +4302,7 @@ function applyFavicon(url) {
   if (link.href === new URL(url, location.href).href) return;  // already showing it: do not reload (no blink)
   link.onerror = () => {
     if (link.href !== DEFAULT_FAVICON_URL) {
-      link.type = 'image/svg+xml';
+      link.type = 'image/png';
       link.href = DEFAULT_FAVICON_URL;
     }
   };
