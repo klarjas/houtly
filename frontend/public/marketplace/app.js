@@ -154,7 +154,6 @@ function composeProductDescription(short, full) {
 const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ទិញគ្រឿងបន្លាស់សម្រាប់ទូរស័ព្ទ និងកុំព្យូទ័រ": { en: "Shop accessories for phones and computers", 'zh-CN': "选购手机和电脑配件" },
   "ត្រូវនឹងម៉ូដែល": { en: "Fits model", 'zh-CN': "适用型号" },
-  "‹ ប្រភេទទាំងអស់": { en: "\u2039 All categories", 'zh-CN': "‹ 所有类别" },
   "មើលម៉ាកទាំងអស់": { en: "All brands", 'zh-CN': "查看所有品牌" },
   "$ ពី": { en: "$ from", 'zh-CN': "$ 最低" },
   "$ ដល់": { en: "$ to", 'zh-CN': "$ 最高" },
@@ -4850,21 +4849,23 @@ function renderCategoryFilters() {
   const scoped = state.activeDetailType === 'all' ? inSub : inSub.filter(item => isProductOfType(item, state.activeDetailType));
   const link = (attrs, name, count, { on = false, kid = '', own = false } = {}) => `<li><button type="button" class="hf-link${kid}" ${attrs} aria-pressed="${on}"><span${own ? ' data-user-content' : ''}>${name}</span>${count === '' ? '' : `<small>(${count})</small>`}</button></li>`;
   const block = (title, body) => `<section><h3>${title}</h3>${body}</section>`;
-  // Categories, or the chosen one with its types.
-  let list = '';
-  if (sub === 'all') {
-    const counts = new Map();
-    goods.forEach(item => { const value = inferMarketplaceSubcategory(item); counts.set(value, (counts.get(value) || 0) + 1); });
-    list = (window.HoutlySignboard?.categoryNames?.() || []).map(item => link(`data-home-category data-category="${esc(category)}" data-home-subcategory="${esc(item.value)}"`, esc(item.name), counts.get(item.value) || 0, { own: item.own })).join('');
-  } else {
-    const types = subcategoryTypes(category, sub), counts = new Map(), open = typeRoot(state.activeDetailType);
-    inSub.forEach(item => counts.set(productTypeOf(item), (counts.get(productTypeOf(item)) || 0) + 1));
-    const kids = subcategoryTypeKids(category, sub, open).map(kid => ({ value: open + TYPE_MARK + kid, name: kid })).map(kid => ({ ...kid, count: inSub.filter(item => isProductOfType(item, kid.value)).length })).filter(kid => kid.count || kid.value === state.activeDetailType);
-    list = link(`data-home-category data-category="${esc(category)}" data-home-subcategory="all"`, '‹ ប្រភេទទាំងអស់', '')
-      + link('data-category-type="all"', esc(window.HoutlySignboard?.nameOfCategory?.(sub) || sub), inSub.length, { on: state.activeDetailType === 'all' })
-      + types.filter(type => counts.get(type) || type === open).map(type => link(`data-category-type="${esc(type)}"`, esc(type), counts.get(type) || 0, { on: state.activeDetailType === type, kid: ' is-kid' })
-        + (type === open ? kids.map(kid => link(`data-category-type="${esc(kid.value)}"`, esc(kid.name), kid.count, { on: state.activeDetailType === kid.value, kid: ' is-kid is-kid-2' })).join('') : '')).join('');
+  // Every category stays in the list; the chosen one opens its types under it (owner 2026-12-23). Clicking it again folds them.
+  const counts = new Map(), names = window.HoutlySignboard?.categoryNames?.() || [], place = `data-home-category data-category="${esc(category)}" data-home-subcategory`;
+  goods.forEach(item => { const value = inferMarketplaceSubcategory(item); counts.set(value, (counts.get(value) || 0) + 1); });
+  let kids = '';
+  if (sub !== 'all') {
+    const open = typeRoot(state.activeDetailType), ofType = new Map();
+    inSub.forEach(item => ofType.set(productTypeOf(item), (ofType.get(productTypeOf(item)) || 0) + 1));
+    const under = subcategoryTypeKids(category, sub, open).map(kid => ({ value: open + TYPE_MARK + kid, name: kid })).map(kid => ({ ...kid, count: inSub.filter(item => isProductOfType(item, kid.value)).length })).filter(kid => kid.count || kid.value === state.activeDetailType);
+    kids = subcategoryTypes(category, sub).filter(type => ofType.get(type) || type === open).map(type => link(`data-category-type="${esc(type)}"`, esc(type), ofType.get(type) || 0, { on: state.activeDetailType === type, kid: ' is-kid' })
+      + (type === open ? under.map(kid => link(`data-category-type="${esc(kid.value)}"`, esc(kid.name), kid.count, { on: state.activeDetailType === kid.value, kid: ' is-kid is-kid-2' })).join('') : '')).join('');
   }
+  // A category hidden by the Admin can still be open through its address.
+  if (sub !== 'all' && !names.some(item => item.value === sub)) names.push({ value: sub, name: window.HoutlySignboard?.nameOfCategory?.(sub) || sub, own: false });
+  const list = link(`${place}="all"`, 'ទំនិញទាំងអស់', goods.length, { on: sub === 'all' }) + names.map(item => {
+    const on = item.value === sub;
+    return link(`${place}="${esc(item.value)}"${on && kids ? ` aria-expanded="${!state.categoryTypesClosed}"` : ''}`, esc(item.name), counts.get(item.value) || 0, { on, own: item.own }) + (on && !state.categoryTypesClosed ? kids : '');
+  }).join('');
   let html = block('ប្រភេទ', `<ul>${list}</ul>`);
   FILTER_SPECS.forEach(([key, label, aliases]) => {
     const counts = new Map(), chosen = new Set(state.activeSpecFilters[key] || []);
@@ -6111,10 +6112,15 @@ function openCategoryPage(category, subcategory='all', options={}) {
  const layout=document.querySelector('#view-home > .home-layout-shell') || mount?.querySelector('.home-layout-shell');
  if(root && layout && mount){ mount.append(root,layout); root.hidden=false; layout.hidden=false; }
  renderCategoryPage(category);
- void showView('category',{fromHistory:true,preserveScroll:options.preserveScroll===true});
+ state.categoryTypesClosed=false;
+ // Already on this page: only the products change. No page entrance, no jump to the top (owner 2026-12-23).
+ if(samePage){ closeDropdowns(); if(window.scrollY>window.innerHeight) window.scrollTo({top:0,behavior:'instant'}); }
+ else void showView('category',{fromHistory:true,preserveScroll:options.preserveScroll===true});
  const canonicalRoute=categoryRoute(category,selected.value);
  if(!options.fromHistory) syncAppRoute(canonicalRoute,{replace:samePage});
  else if(appRouteFromLocation()!==canonicalRoute) syncAppRoute(canonicalRoute,{replace:true});
+ // The whole shop list is on the page already, so the new category shows in this same frame.
+ if(samePage && state.products.length) renderProducts();
  const categoryLoad = loadProducts();
  if (restoredCategoryState && options.restoreSnapshot) {
    Promise.resolve(categoryLoad).then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -15168,6 +15174,12 @@ function bindEvents() {
   const homeCategory = e.target.closest('[data-home-category]');
   if (homeCategory) {
     const category = homeCategory.dataset.category, sub = homeCategory.dataset.homeSubcategory || 'all', inPage = Boolean(homeCategory.closest('#hcCategoryNav, #hcFilters'));
+    // The open category again, in the filters: fold or unfold its types. A folded type no longer filters.
+    if (homeCategory.closest('#hcFilters') && sub !== 'all' && sub === state.activeSubcategory) {
+      state.categoryTypesClosed = !state.categoryTypesClosed;
+      if (state.categoryTypesClosed) state.activeDetailType = 'all';
+      renderProducts(); return;
+    }
     if (!inPage || !isCurrentCategorySelection(category, sub)) openCategoryPage(category, sub, { preserveScroll: inPage });
     return;
   }
