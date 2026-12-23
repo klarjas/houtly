@@ -1761,15 +1761,7 @@ html[data-theme] body:not(#hs) > .hs-foot > .shell > p { margin: 0; color: var(-
   html[data-theme] body:not(#hs) > .hs-foot { --foot-sky: 111px; overflow: hidden; box-shadow: 0 60px var(--foot); }
   .hs-foot-sky { width: 760px; margin-left: calc(50% - 319px); }
   html[data-theme] body:not(#hs) > .hs-foot .hs-foot-info a, html[data-theme] body:not(#hs) > .hs-foot .hs-foot-links a { color: var(--foot-ink); }
-  /* Four named icons need a row of their own; the numbers sit at the right of the sign. */
-  html[data-theme] body:not(#hs) > .hs-foot > .shell { grid-template-columns: auto minmax(0, 1fr); gap: 8px 10px; }
-  html[data-theme] body:not(#hs) > .hs-foot .hs-foot-info { justify-content: end; }
-  html[data-theme] body:not(#hs) > .hs-foot .hs-foot-info a { font-size: 16px; line-height: 24px; }
-  html[data-theme] body:not(#hs) > .hs-foot .hs-foot-links { grid-column: 1 / -1; grid-row: 2; }
-  html[data-theme] body:not(#hs) > .hs-foot .hs-foot-links a { font-size: 12px; }
-  html[data-theme] body:not(#hs) > .hs-foot > .shell > p { grid-area: 5 / 1 / 6 / -1; justify-self: center; font-size: 12px; text-align: center; }
-  html[data-theme] body:not(#hs) > .hs-foot > .shell > .hs-foot-street { grid-row: 3; }
-  html[data-theme] body:not(#hs) > .hs-foot > .shell > .hs-foot-pay { grid-column: 1 / -1; grid-row: 4; justify-self: center; font-size: 12px; }
+  html[data-theme] body:not(#hs) > .hs-foot > .shell > .hs-foot-pay { grid-column: 1 / -1; grid-row: 3; font-size: 12px; }
   .hs-foot-pay > div { gap: 6px; }
   .hs-foot-pay img { width: 36px; height: 22px; }
 }
