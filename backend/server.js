@@ -523,7 +523,7 @@ async function deleteTelegramMessage(messageId) {
   } catch (error) { console.warn('Telegram cleanup failed:', error.message); }
 }
 
-registerSupportChat(app, { supabase, authenticate, requireAdmin, telegram, telegramStorageChatId, deleteTelegramMessage, clean, fail });
+registerSupportChat(app, { supabase, authenticate, requireAdmin, telegram, telegramStorageChatId, deleteTelegramMessage, clean, fail, isUserOnline });
 registerProductStudioRoutes(app, { authenticate, requireAdmin });
 const mediaEncryptionKey = () => createHash('sha256').update(String(serviceKey || process.env.TELEGRAM_BOT_TOKEN || '')).digest();
 function encodeMediaToken(fileId) {
@@ -1241,6 +1241,18 @@ app.put('/api/admin/buyer-safety-tips', authenticate, requireAdmin, async (req, 
 // Home page words and sizes chosen by Admin: banner text and height, section titles, category names/order/visibility.
 // Stored in site_settings (key home_layout); no extra table.
 const homeSize = (value, min, max) => { const n = Math.round(Number(value)); return Number.isFinite(n) && n >= min && n <= max ? n : null; };
+// Products save a type as «Bluetooth › Mechanical», so a name cannot hold that mark.
+const categoryWord = value => clean(String(value ?? '').replace(/›/g, ' ').replace(/\s+/g, ' '), 40);
+// Two levels under a category: [{ name, kids: [name] }]. No list saved = the built-in types of the website.
+function cleanCategoryTypes(list) {
+  const unique = names => { const seen = new Set(); return names.filter(name => name && !seen.has(name.toLowerCase()) && seen.add(name.toLowerCase())); };
+  const kids = new Map();
+  for (const item of list.slice(0, 40)) {
+    const name = categoryWord(item?.name);
+    if (name && !kids.has(name)) kids.set(name, unique((Array.isArray(item.kids) ? item.kids : []).slice(0, 40).map(categoryWord)));
+  }
+  return unique([...kids.keys()]).map(name => ({ name, kids: kids.get(name) }));
+}
 function cleanHomeLayout(raw) {
   const value = raw && typeof raw === 'object' ? raw : {};
   const banner = value.banner && typeof value.banner === 'object' ? value.banner : {};
@@ -1258,11 +1270,16 @@ function cleanHomeLayout(raw) {
     out.sections[key] = { title: clean(section.title, 60), size: homeSize(section.size, 14, 40) };
   }
   const seen = new Set();
-  for (const item of (Array.isArray(value.categories) ? value.categories : []).slice(0, 40)) {
+  for (const item of (Array.isArray(value.categories) ? value.categories : []).slice(0, 80)) {
     const slug = clean(item?.slug, 60);
     if (!/^[a-z0-9-]+$/.test(slug) || seen.has(slug)) continue;
     seen.add(slug);
-    out.categories.push({ slug, label: clean(item.label, 40), hidden: item.hidden === true });
+    const row = { slug, label: clean(item.label, 40), hidden: item.hidden === true };
+    if (item.removed === true) row.removed = true;
+    // «c-…» = a category the Admin added; products keep its first name, so that name never changes.
+    if (slug.startsWith('c-')) { row.name = categoryWord(item.name); if (!row.name) continue; }
+    if (Array.isArray(item.types)) row.types = cleanCategoryTypes(item.types);
+    out.categories.push(row);
   }
   return out;
 }

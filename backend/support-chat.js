@@ -1,9 +1,19 @@
 import { gzipSync, gunzipSync } from 'node:zlib';
 
 export function registerSupportChat(app, deps) {
-  const { supabase, authenticate, requireAdmin, telegram, telegramStorageChatId, deleteTelegramMessage, clean, fail } = deps;
+  const { supabase, authenticate, requireAdmin, telegram, telegramStorageChatId, deleteTelegramMessage, clean, fail, isUserOnline } = deps;
   const archiveDays = 30;
   let archivePromise = null;
+
+  // Green dot for the customer: an Admin has the website open now.
+  let adminIds = { at: 0, ids: [] };
+  async function shopOnline() {
+    if (Date.now() - adminIds.at > 5 * 60_000) {
+      const { data, error } = await supabase.from('profiles').select('id').eq('role', 'admin');
+      if (!error) adminIds = { at: Date.now(), ids: (data || []).map(row => row.id) };
+    }
+    return adminIds.ids.some(isUserOnline);
+  }
 
   async function notifyAdmins(name, body) {
     try {
@@ -140,7 +150,7 @@ export function registerSupportChat(app, deps) {
       ]);
       if (mr.error || ar.error) throw mr.error || ar.error;
       await supabase.from('support_conversations').update({ unread_user_count: 0 }).eq('id', conversation.id);
-      res.json({ data: { conversation, messages: (mr.data || []).reverse(), archives: ar.data || [] } });
+      res.json({ data: { conversation, messages: (mr.data || []).reverse(), archives: ar.data || [], shop_online: await shopOnline() } });
     } catch (e) { console.error('Support chat load failed:', e.message); fail(res, 500, 'មិនអាចផ្ទុកប្រវត្តិឆាតបានទេ។'); }
   });
 
