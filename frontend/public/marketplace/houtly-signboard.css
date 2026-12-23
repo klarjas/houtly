@@ -1431,6 +1431,8 @@ html body #supportChat.tg-chat .tg-send:not(:disabled) { background: var(--theme
 html[data-theme="colorful"] body #supportChat.tg-chat :is(.tg-field, .tg-send:disabled) { background: #f7f1f5; box-shadow: none; }
 html[data-theme="colorful"] body #supportChat.tg-chat .tg-msg.other .tg-bubble { background: #f4f2f7; box-shadow: none; }
 html body #supportChat.tg-chat .tg-who-text a { color: inherit; }
+html body #supportChat.tg-chat .tg-head-av { position: relative; }
+html body #supportChat.tg-chat .tg-who-text small[hidden] { display: none; }
 html body #supportChat.tg-chat .sc-about { position: relative; z-index: 2; display: flex; align-items: center; gap: 8px; margin: 0 max(14px, calc((100% - 720px) / 2)) 4px; padding: 4px 4px 4px 14px; border-left: 3px solid var(--theme-accent); border-radius: 8px; background: var(--tg-panel); box-shadow: var(--tg-shadow); }
 html body #supportChat.tg-chat .sc-about[hidden] { display: none; }
 .sc-about > span { display: grid; flex: 1; min-width: 0; color: var(--tg-ink); line-height: 1.5; }

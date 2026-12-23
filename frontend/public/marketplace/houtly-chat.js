@@ -17,6 +17,7 @@
   let messages = null;        // messages on screen; null = loading
   let about = '';             // product or order asked about, sent with the next message
   let kept = new Map(), keptFor = '';  // messages already seen, by conversation: reopening shows them at once
+  let shopOnline = false;     // an Admin has the website open now (`shop_online` from GET /api/chat)
   let turn = 0;               // answers of an earlier conversation are ignored
   let pollTimer = 0, localId = 0, opener = null;
   let releasePanel = null, releaseThread = null;
@@ -59,10 +60,11 @@
       || `<p class="tg-empty">${find ? 'រកមិនឃើញសន្ទនា' : 'មិនទាន់មានសារពីអតិថិជនទេ'}</p>`;
   }
   function drawHead() {
-    $id('supportChatAvatar').innerHTML = admin ? faceOf(nameOf(current), '', current?.user_id) : LOGO;
+    $id('supportChatAvatar').innerHTML = admin ? faceOf(nameOf(current), '', current?.user_id) : LOGO + (shopOnline ? `<i class="tg-dot" role="img" aria-label="${esc(T('អនឡាញ'))}" title="${esc(T('អនឡាញ'))}"></i>` : '');
     const title = $id('supportChatTitle'), sub = $id('supportChatSub'), phone = admin ? current?.profiles?.phone || '' : '';
     title.textContent = admin ? nameOf(current) : 'Houtly';
-    sub.innerHTML = phone ? `<a href="tel:${esc(phone.replace(/[^\d+]/g, ''))}" data-user-content>${esc(phone)}</a>` : admin ? 'អតិថិជន' : 'ឆាតជាមួយ Admin';
+    sub.innerHTML = phone ? `<a href="tel:${esc(phone.replace(/[^\d+]/g, ''))}" data-user-content>${esc(phone)}</a>` : admin ? 'អតិថិជន' : '';
+    sub.hidden = !admin;
   }
   function syncAbout() { $id('supportChatAbout').hidden = !about; $id('supportChatAboutText').textContent = about; syncInput(); }
   function syncInput() {
@@ -86,7 +88,8 @@
       const data = (await api(admin ? '/api/admin/chats/' + encodeURIComponent(chat.id) : '/api/chat', { silent: true })).data || {};
       if (mine !== turn || messages?.some(m => m.sending)) return;
       takeMessages([...(data.messages || []), ...(messages || []).filter(m => m.failed)], toEnd);
-      if (admin) { if (chat.unread_admin_count) { chat.unread_admin_count = 0; drawRows(); } countAdmin(); } else setBadge(0);
+      if (admin) { if (chat.unread_admin_count) { chat.unread_admin_count = 0; drawRows(); } countAdmin(); }
+      else { setBadge(0); if (shopOnline !== (data.shop_online === true)) { shopOnline = !shopOnline; drawHead(); } }
     } catch (error) {
       if (mine === turn && !messages) box.innerHTML = `<p class="tg-hello">${esc(error.message || 'មិនអាចផ្ទុកប្រវត្តិឆាតបានទេ។')}</p>`;
     }
