@@ -1672,6 +1672,8 @@ html[data-theme] body #view-category #categoryResultCount { margin: 0; color: va
 html[data-theme] body #view-category .category-sort { gap: 5px; color: var(--theme-muted); font-size: 14.5px; }
 html[data-theme] body:not(#hs) #view-category .category-sort :is(select, .modern-select-trigger) { width: auto; min-width: 0; min-height: 36px; gap: 6px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--theme-text); font-size: 14.5px; }
 @media (min-width: 768px) {
+  /* A short or empty category must not pull the page up. */
+  #view-category .home-main-content { min-height: calc(100vh + 60px); }
   html body #view-category .hc-category-nav { display: none; }
   html[data-theme] body:not(#hs) #view-category #categoryViewMount aside.amazon-filter-sidebar { padding: 0 14px 0 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
 }
