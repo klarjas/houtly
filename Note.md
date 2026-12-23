@@ -881,6 +881,26 @@ Approved from a live demo («អនុញ្ញាត»).
 - **Backend** (`support-chat.js`, no schema change): the unread numbers count up instead of staying at 1; the Telegram notice names «ឆាត».
 - **Database:** the tables come from `supabase/support_chat_archives.sql` (not in `migrations/`); the owner ran it on 2026-12-23.
 - **Text only.** Photos need a backend and database change; not decided yet. No read receipts: ✓ means sent.
+- 2026-12-23: Reopening must not jump. Messages already seen stay in memory (`kept`, cleared when the account changes) and show at once while the server is checked quietly; the loading blocks appear only the first time. For the Admin the inbox returns to the list before the panel slides in (`.is-still`), so only one thing moves.
+- 2026-12-23 (owner authorized this backend change): the customer's header has no words under «Houtly»; a green dot with a soft pulse on the logo shows that an Admin has the website open now. It is the real state: `GET /api/chat` answers `shop_online` from the signed-in presence in `server.js` (`isUserOnline()`), refreshed with the messages every 8 s. Never show it always on.
+
+## 13.26 Owner decision — categories run by the Admin (2026-12-23)
+
+Approved on a demo with «អនុញ្ញាតទាំងអស់», backend change included. Admin › ទំព័រដើម › ប្រភេទ:
+
+- **Picture:** the chosen photo shows at once with a ring, «កំពុងបញ្ជូនរូប… %» → «កំពុងរក្សាទុក…» → «រក្សាទុករូបហើយ» (only after the server stored it), or «រក្សាទុករូបមិនបាន» with «ព្យាយាមម្តងទៀត». The word Telegram is not shown. Pictures save at once; everything else saves with «រក្សាទុក».
+- **Delete:** the red bin asks first. Products are never deleted: they stay in «ទំនិញទាំងអស់». Deleted categories are listed under the list with «ដាក់មកវិញ». ✕ on the photo removes only the photo.
+- **Add:** a category (slug `c-…`), types under it and types under a type. Three levels in all, no more (category › type › type).
+- «ត្រឡប់ទៅលំនាំដើម» keeps the categories the Admin added.
+- Storage: no new table or column. `site_settings.home_layout.categories[]` = `{ slug, label, hidden, removed?, name?, types?: [{ name, kids[] }] }`. `name` is what products save and never changes; a new name goes in `label`. No `types` = the built-in `SUBCATEGORY_TYPES`. A product keeps its type in `detail_type` as «Bluetooth» or «Bluetooth › Mechanical».
+- The Telegram posting bot (`backend/post-bot.js`) still offers the built-in list only.
+
+| Location | Purpose |
+|---|---|
+| `backend/server.js` — `cleanHomeLayout()`, `cleanCategoryTypes()` | Checks and stores the list |
+| `backend/support-chat.js` — `shopOnline()` | Green dot of the shop chat |
+| `app.js` — `applyAdminCategories()`, `subcategoryTypes()`, `subcategoryTypeKids()`, `isProductOfType()` | Puts the Admin's list into the taxonomy, the filter «ប្រភេទរង» and the post form |
+| `houtly-signboard.js` — `catRow()`, `typesPanel()`, `sendPic()`, `deleteCategory()` | The editor |
 
 ## 13.22 Owner decision — home layout with banner (2026-12-21)
 

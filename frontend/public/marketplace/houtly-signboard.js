@@ -95,14 +95,15 @@
   const LAYOUT_CACHE = 'houtly.homeLayout';
   let layout = null;
   try { layout = JSON.parse(localStorage.getItem(LAYOUT_CACHE) || 'null'); } catch { layout = null; }
-  // Categories in the Admin's order with the Admin's names; hidden ones are left out unless asked for.
+  applyAdminCategories(layout?.categories);
+  // Categories in the Admin's order with the Admin's names; hidden and deleted ones are left out unless asked for.
   function homeCats({ withHidden = false } = {}) {
     const list = subs(), saved = layout?.categories || [];
     const at = new Map(saved.map((item, index) => [item.slug, index]));
     const own = new Map(saved.map(item => [item.slug, item]));
-    return list.map((item, index) => ({ ...item, rank: at.has(item.slug) ? at.get(item.slug) : 1000 + index, custom: own.get(item.slug)?.label || '', hidden: own.get(item.slug)?.hidden === true }))
+    return list.map((item, index) => ({ ...item, rank: at.has(item.slug) ? at.get(item.slug) : 1000 + index, custom: own.get(item.slug)?.label || own.get(item.slug)?.name || '', hidden: own.get(item.slug)?.hidden === true, removed: own.get(item.slug)?.removed === true }))
       .sort((a, b) => a.rank - b.rank)
-      .filter(item => withHidden || !item.hidden);
+      .filter(item => withHidden || !(item.hidden || item.removed));
   }
   // A name the Admin typed is shown as written (not translated); otherwise the translated default.
   const catName = item => item.custom ? `<span data-user-content>${esc(item.custom)}</span>` : esc(T(item.label));
@@ -135,6 +136,7 @@
   function setHomeLayout(value) {
     layout = value && typeof value === 'object' ? value : null;
     try { layout ? localStorage.setItem(LAYOUT_CACHE, JSON.stringify(layout)) : localStorage.removeItem(LAYOUT_CACHE); } catch {}
+    applyAdminCategories(layout?.categories);
     applyLayout();
     renderCategoryMenu(); renderTiles();
   }
@@ -199,7 +201,8 @@
   /* ---------- 5. Home: category tiles and shelf tabs ---------- */
   // Tile names drop the bracket («អ៊ុតស្កុតកុំព្យូទ័រ (Computer Skins)» -> «អ៊ុតស្កុតកុំព្យូទ័រ») to stay on two lines.
   const shortName = item => item.custom ? catName(item) : esc(T(item.label).replace(/\s*[(（][^)）]*[)）]\s*$/, ''));
-  const tile = item => `<button type="button" ${goTo(item.value)} title="${esc(item.custom || T(item.label))}">${tileArt(item.slug, true)}<span>${shortName(item)}</span></button>`;
+  // A category the Admin added has no drawing of its own, so its picture is used.
+  const tile = item => `<button type="button" ${goTo(item.value)} title="${esc(item.custom || T(item.label))}">${tileArt(item.slug, !item.slug.startsWith('c-'))}<span>${shortName(item)}</span></button>`;
   const categoryTiles = () => `<button type="button" class="hc-cat-all" ${goTo('all')}><span aria-hidden="true">${ic('grid', 26)}</span><span>${esc(T('ទាំងអស់'))}</span></button>` + homeCats().map(tile).join('');
   const categories = () => homeCats().map(item => ({ value: item.value, art: tileArt(item.slug), name: shortName(item) }));
   function renderTiles() {
@@ -252,18 +255,142 @@
   const SIZE_DEFAULTS = { titleSize: 36, subtitleSize: 16, section: 27 };
   const SECTION_LABELS = { products: 'ផលិតផលទើបមកដល់', skins: 'ស្កុតទើបមកដល់', categories: 'ប្រភេទផលិតផល', shelf: 'ទំនិញក្នុងហាង' };
   let draft = null;
+  const homeRows = source => {
+    const saved = new Map((layout?.categories || []).map(row => [row.slug, row]));
+    const list = source ? homeCats({ withHidden: true }) : subs();
+    return list.map(({ slug }) => {
+      const row = saved.get(slug) || {}, own = source || row.name ? row : {};
+      return { slug, label: own.label || '', hidden: own.hidden === true, removed: own.removed === true, ...(row.name ? { name: row.name } : {}), types: own.types ? structuredClone(own.types) : null };
+    });
+  };
   const freshDraft = source => ({
     banner: { title: '', subtitle: '', titleSize: null, subtitleSize: null, height: 'medium', ...(source?.banner || {}) },
     sections: Object.fromEntries(Object.keys(SECTION_LABELS).map(key => [key, { title: '', size: null, ...(source?.sections?.[key] || {}) }])),
-    categories: (source ? homeCats({ withHidden: true }) : subs().map(item => ({ ...item, custom: '', hidden: false }))).map(item => ({ slug: item.slug, label: source ? item.custom : '', hidden: source ? item.hidden : false }))
+    // «ត្រឡប់ទៅលំនាំដើម» brings deleted built-in categories back and keeps the ones the Admin added.
+    categories: homeRows(source)
   });
   const sizeField = (path, value, min, max, fallback) => `<label class="hse-size"><span>${esc(T('ទំហំអក្សរ'))}</span><input type="range" min="${min}" max="${max}" step="1" value="${value || fallback}" data-hse-size="${path}" aria-label="${esc(T('ទំហំអក្សរ'))}"><output>${value || fallback}px</output></label>`;
+  /* Categories: rows of the draft by slug. `types` null = the built-in types, copied when first changed. */
+  const rowOf = slug => draft.categories.find(item => item.slug === slug);
+  const liveRows = () => draft.categories.filter(item => !item.removed);
+  const baseOf = item => item.name || subs().find(sub => sub.slug === item.slug)?.value || '';
+  const baseName = item => item.name || T(baseOf(item));
+  const rowName = item => item.label.trim() || baseName(item);
+  const typesOf = item => item.types || builtInTypes(baseOf(item));
+  const ownTypes = item => item.types ??= builtInTypes(baseOf(item));
+  const sameWord = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+  const cleanWord = value => value.replace(/›/g, ' ').replace(/\s+/g, ' ').trim();
+  const catOpen = new Map();     // slug -> chosen type name ('' = only the first level is open)
+  let goneOpen = true;
+  const pics = new Map();        // slug -> picture on its way: { k: 'up' | 'save' | 'ok' | 'bad', p, url, file }
+  const addForm = (attr, label, button) => `<form class="hse-add" ${attr} novalidate><input type="text" maxlength="40" placeholder="${esc(label)}" aria-label="${esc(label)}" autocomplete="off" data-user-content><button type="submit">${ic('plus', 16)}<span>${esc(button)}</span></button></form>`;
+  const isSending = pic => pic?.k === 'up' || pic?.k === 'save';
+  function catArt(item) {
+    const pic = pics.get(item.slug), busy = isSending(pic);
+    const ring = busy ? `<svg class="hse-ring${pic.k === 'save' ? ' is-wait' : ''}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="16" pathLength="100" stroke-dashoffset="${pic.k === 'save' ? 70 : 100 - pic.p}"/></svg>` : '';
+    const unpic = catImage(item.slug) && (!pic || pic.k === 'ok') ? `<button type="button" class="hse-unpic" data-hse-pic-remove="${esc(item.slug)}" aria-label="${esc(T('ដករូបចេញ'))}" title="${esc(T('ដករូបចេញ'))}">${ic('x', 12)}</button>` : '';
+    return `<span class="hse-art${busy ? ' is-busy' : ''}">${pic && pic.k !== 'ok' ? `<span class="hs-cat-img"><img src="${esc(pic.url)}" alt=""></span>` : tileArt(item.slug)}${ring}${unpic}</span>`;
+  }
+  function picStatus(item) {
+    const pic = pics.get(item.slug);
+    if (!pic) return '';
+    if (pic.k === 'up') return `<span class="hse-st" role="status">${esc(T('កំពុងបញ្ជូនរូប…'))} <span data-user-content>${pic.p}%</span></span>`;
+    if (pic.k === 'save') return `<span class="hse-st" role="status">${esc(T('កំពុងរក្សាទុក…'))}</span>`;
+    if (pic.k === 'ok') return `<span class="hse-st is-ok" role="status">${ic('check', 15)}<span>${esc(T('រក្សាទុករូបហើយ'))}</span></span>`;
+    return `<span class="hse-st is-bad" role="alert">${ic('alert', 15)}<span>${esc(T('រក្សាទុករូបមិនបាន'))}</span><button type="button" data-hse-pic-retry>${esc(T('ព្យាយាមម្តងទៀត'))}</button><button type="button" data-hse-pic-drop>${esc(T('បោះបង់'))}</button></span>`;
+  }
+  const chipX = (attr, name) => `<button type="button" class="hse-rm" ${attr}="${esc(name)}" aria-label="${esc(T('លុប'))} ${esc(name)}" title="${esc(T('លុប'))}">${ic('x', 13)}</button>`;
+  function typesPanel(item) {
+    if (!catOpen.has(item.slug)) return '';
+    const types = typesOf(item), chosen = types.find(type => type.name === catOpen.get(item.slug));
+    const chips = types.map(type => `<span class="hse-chip${type === chosen ? ' is-on' : ''}"><button type="button" class="hse-in" data-hse-type="${esc(type.name)}" aria-expanded="${type === chosen}"><span data-user-content>${esc(type.name)}${type.kids.length ? ` (${type.kids.length})` : ''}</span>${ic('chevronDown', 13)}</button>${chipX('data-hse-type-x', type.name)}</span>`).join('');
+    const kids = chosen ? `<div class="hse-kids"><b data-user-content>${esc(rowName(item))} › ${esc(chosen.name)}</b>${chosen.kids.map(kid => `<span class="hse-chip"><span data-user-content>${esc(kid)}</span>${chipX('data-hse-kid-x', kid)}</span>`).join('')}${addForm('data-hse-add-kid', T('ឈ្មោះថ្មី ក្នុង {name}').replace('{name}', chosen.name), T('បន្ថែម'))}</div>` : '';
+    return `<div class="hse-subs">${chips}${addForm('data-hse-add-type', T('ឈ្មោះប្រភេទរងថ្មី'), T('បន្ថែម'))}${kids}</div>`;
+  }
+  function catRow(item, index, list) {
+    const act = (attr, icon, label, off = false, cls = '') => `<button type="button" ${attr}${cls} ${off ? 'disabled' : ''} aria-label="${esc(T(label))}" title="${esc(T(label))}">${ic(icon, 16)}</button>`;
+    return `<li class="${item.hidden ? 'is-hidden' : ''}" data-hse-cat="${esc(item.slug)}">
+          ${catArt(item)}
+          <span class="hse-mid"><input type="text" maxlength="40" value="${esc(item.label)}" placeholder="${esc(baseName(item))}" data-hse-cat-name aria-label="${esc(T('ឈ្មោះប្រភេទ'))}: ${esc(baseName(item))}">
+            <span class="hse-under"><button type="button" class="hse-tog" data-hse-types aria-expanded="${catOpen.has(item.slug)}"><span>${esc(T('ប្រភេទរង'))}</span> <span data-user-content>(${typesOf(item).length})</span>${ic('chevronDown', 14)}</button><span data-hse-status>${picStatus(item)}</span></span></span>
+          <span class="hse-cat-acts"><label class="hse-pic${isSending(pics.get(item.slug)) ? ' is-off' : ''}" title="${esc(T('ប្តូររូប'))}">${ic('camera', 16)}<span class="hse-sr">${esc(T('ប្តូររូប'))}</span><input type="file" accept="image/jpeg,image/png,image/webp" data-hse-pic="${esc(item.slug)}"></label>${act('data-hse-move="-1"', 'chevronUp', 'ឡើងលើ', !index)}${act('data-hse-move="1"', 'chevronDown', 'ចុះក្រោម', index === list.length - 1)}${act('data-hse-cat-x', 'trash', 'លុបប្រភេទ', false, ' class="hse-del"')}
+          <label class="hse-show"><input type="checkbox" data-hse-show ${item.hidden ? '' : 'checked'}><span>${esc(T('បង្ហាញ'))}</span></label></span>${typesPanel(item)}</li>`;
+  }
+  function goneRows() {
+    const gone = draft.categories.filter(item => item.removed);
+    return gone.length ? `<details class="hse-gone" ${goneOpen ? 'open' : ''}><summary><span>${esc(T('ប្រភេទដែលបានលុប'))}</span> <span data-user-content>(${gone.length})</span></summary>${gone.map(item => `<div data-hse-cat="${esc(item.slug)}"><b data-user-content>${esc(rowName(item))}</b><button type="button" data-hse-cat-back>${esc(T('ដាក់មកវិញ'))}</button></div>`).join('')}</details>` : '';
+  }
+  const editorRow = slug => $id('adminHomeEditor')?.querySelector(`li[data-hse-cat="${CSS.escape(slug)}"]`);
+  // Only the picture and its message change while it is sent, so a name being typed is left alone.
+  function syncPic(slug) {
+    const li = editorRow(slug), item = draft && rowOf(slug);
+    if (!li || !item) return;
+    li.querySelector('.hse-art').outerHTML = catArt(item);
+    li.querySelector('[data-hse-status]').innerHTML = picStatus(item);
+    li.querySelector('.hse-pic').classList.toggle('is-off', isSending(pics.get(slug)));
+  }
+  function dropPic(slug) { const pic = pics.get(slug); if (pic) URL.revokeObjectURL(pic.url); pics.delete(slug); syncPic(slug); }
+  async function sendPic(slug, file) {
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 20 * 1024 * 1024) { toast('សូមប្រើ JPG / PNG / WEBP មិនលើស 20MB។', 'error'); return; }
+    dropPic(slug);
+    const pic = { k: 'up', p: 0, url: URL.createObjectURL(file), file };
+    pics.set(slug, pic); syncPic(slug);
+    const form = new FormData();
+    form.append('category', 'sub:' + slug); form.append('file', file);
+    try {
+      // The server answers after the picture is stored, so the tick is true.
+      const result = await apiUploadWithProgress('/api/admin/category-image', form, percent => { if (percent >= 100) pic.k = 'save'; else pic.p = percent; syncPic(slug); });
+      state.siteBranding = { ...state.siteBranding, categoryImages: result.data || {} };
+      pic.k = 'ok';
+      renderCategoryMenu(); renderTiles();
+      setTimeout(() => { if (pics.get(slug) === pic) dropPic(slug); }, 4000);
+    } catch { pic.k = 'bad'; }  // the row says so, with «ព្យាយាមម្តងទៀត»
+    syncPic(slug);
+  }
+  async function deleteCategory(item) {
+    const count = state.products.filter(product => product.listing_type === 'product' && product.category === CATEGORY && inferMarketplaceSubcategory(product) === baseOf(item)).length;
+    const message = count ? T('មានទំនិញ {count} ក្នុងប្រភេទនេះ។ ទំនិញមិនលុបទេ វានៅក្នុង «ទំនិញទាំងអស់»។ អ្នកអាចដាក់ប្រភេទនេះមកវិញបាន។').replace('{count}', count) : T('ទំនិញមិនលុបទេ វានៅក្នុង «ទំនិញទាំងអស់»។ អ្នកអាចដាក់ប្រភេទនេះមកវិញបាន។');
+    if (!await appDialog({ title: T('លុប «{name}»?').replace('{name}', rowName(item)), message, confirmLabel: 'លុប', confirmIcon: 'trash', danger: true })) return;
+    item.removed = true; goneOpen = true; catOpen.delete(item.slug);
+    renderHomeEditor(); toast(T('បានលុប។ ចុច «រក្សាទុក» ដើម្បីប្រើ។'));
+  }
+  async function deleteType(item, name) {
+    const type = typesOf(item).find(entry => entry.name === name);
+    if (type.kids.length && !await appDialog({ title: T('លុប «{name}»?').replace('{name}', name), message: T('មានប្រភេទរង {count} នៅខាងក្នុង នឹងលុបតាម។ ទំនិញមិនលុបទេ។').replace('{count}', type.kids.length), confirmLabel: 'លុប', confirmIcon: 'trash', danger: true })) return;
+    item.types = ownTypes(item).filter(entry => entry.name !== name);
+    if (catOpen.get(item.slug) === name) catOpen.set(item.slug, '');
+    renderHomeEditor();
+  }
+  document.addEventListener('submit', event => {
+    const form = event.target;
+    if (!form.matches?.('#adminHomeEditor .hse-add') || !draft) return;
+    event.preventDefault();
+    const input = form.querySelector('input'), name = cleanWord(input.value);
+    if (!name) { input.focus(); return; }
+    const taken = names => names.some(other => sameWord(other, name)) && (toast(T('មាន «{name}» រួចហើយ').replace('{name}', name), 'warning'), input.focus(), true);
+    const item = rowOf(form.closest('[data-hse-cat]')?.dataset.hseCat), again = attr => editorRow(item.slug).querySelector(`[${attr}] input`).focus();
+    if (form.matches('[data-hse-add-type]')) {
+      if (taken(typesOf(item).map(type => type.name))) return;
+      ownTypes(item).push({ name, kids: [] }); renderHomeEditor(); again('data-hse-add-type'); return;
+    }
+    if (form.matches('[data-hse-add-kid]')) {
+      const type = ownTypes(item).find(entry => entry.name === catOpen.get(item.slug));
+      if (taken(type.kids)) return;
+      type.kids.push(name); renderHomeEditor(); again('data-hse-add-kid'); return;
+    }
+    if (taken(draft.categories.flatMap(row => [baseOf(row), baseName(row), rowName(row)]))) return;
+    const slug = 'c-' + Date.now().toString(36);
+    draft.categories.push({ slug, label: '', hidden: false, removed: false, name, types: [] });
+    catOpen.set(slug, ''); renderHomeEditor();
+    editorRow(slug).scrollIntoView({ block: 'center' });
+    toast(T('បានបន្ថែម។ ចុច «រក្សាទុក» ដើម្បីប្រើ។'));
+  });
   const previewSize = px => `font-size:${Math.min(px, 34)}px`;
   function renderHomeEditor() {
     const root = $id('adminHomeEditor');
     if (!root || !isAdmin()) return;
     draft ??= freshDraft(layout);
-    const b = draft.banner, bySlug = new Map(subs().map(item => [item.slug, item]));
+    const b = draft.banner;
     const heights = [['short', 'ទាប'], ['medium', 'មធ្យម'], ['tall', 'ខ្ពស់']];
     root.innerHTML = `
       <section class="hse-card"><h3>${esc(T('បដា'))}</h3>
@@ -277,11 +404,10 @@
         <p class="hse-hint">${esc(T('ទុកទទេ ដើម្បីប្រើឈ្មោះដើម ដែលបកប្រែតាមភាសា។ ឈ្មោះដែលអ្នកវាយ បង្ហាញដូចដែលបានសរសេរ គ្រប់ភាសា។'))}</p>
       </section>
       <section class="hse-card"><h3>${esc(T('ប្រភេទ'))}</h3>
-        <ol class="hse-cats">${draft.categories.map((item, index) => { const base = bySlug.get(item.slug); if (!base) return ''; return `<li class="${item.hidden ? 'is-hidden' : ''}" data-hse-cat="${index}">
-          <span class="hse-art" aria-hidden="true">${tileArt(item.slug)}</span>
-          <input type="text" maxlength="40" value="${esc(item.label)}" placeholder="${esc(T(base.label))}" data-hse-cat-name aria-label="${esc(T('ឈ្មោះប្រភេទ'))}: ${esc(T(base.label))}">
-          <span class="hse-cat-acts"><label class="hse-pic" title="${esc(T('ប្តូររូប'))}">${ic('camera', 16)}<span class="hse-sr">${esc(T('ប្តូររូប'))}</span><input type="file" accept="image/jpeg,image/png,image/webp" data-hse-pic="${esc(item.slug)}"></label>${catImage(item.slug) ? `<button type="button" data-hse-pic-remove="${esc(item.slug)}" aria-label="${esc(T('ដករូបចេញ'))}" title="${esc(T('ដករូបចេញ'))}">${ic('x', 16)}</button>` : ''}<button type="button" data-hse-move="-1" ${index ? '' : 'disabled'} aria-label="${esc(T('ឡើងលើ'))}">${ic('chevronUp', 16)}</button><button type="button" data-hse-move="1" ${index < draft.categories.length - 1 ? '' : 'disabled'} aria-label="${esc(T('ចុះក្រោម'))}">${ic('chevronDown', 16)}</button>
-          <label class="hse-show"><input type="checkbox" data-hse-show ${item.hidden ? '' : 'checked'}><span>${esc(T('បង្ហាញ'))}</span></label></span></li>`; }).join('')}</ol>
+        <p class="hse-hint">${esc(T('រូបរក្សាទុកភ្លាមៗពេលជ្រើស។ ការកែផ្សេងទៀត ត្រូវចុច «រក្សាទុក» ខាងក្រោម។'))}</p>
+        <ol class="hse-cats">${liveRows().map(catRow).join('')}</ol>
+        ${addForm('data-hse-add-cat', T('ឈ្មោះប្រភេទថ្មី'), T('បន្ថែមប្រភេទ'))}
+        ${goneRows()}
       </section>
       <div class="hse-foot"><button type="button" class="ad-quiet" data-hse-reset>${esc(T('ត្រឡប់ទៅលំនាំដើម'))}</button><button type="button" class="ad-line hse-save" data-hse-save>${esc(T('រក្សាទុក'))}</button></div>`;
   }
@@ -297,29 +423,43 @@
       const field = el.closest('.hse-pair')?.querySelector('[data-hse-text]');
       if (field) field.style.fontSize = Math.min(px, 34) + 'px';
     }
-    if (el.matches('[data-hse-cat-name]')) draft.categories[Number(el.closest('[data-hse-cat]').dataset.hseCat)].label = el.value;
-    if (el.matches('[data-hse-show]')) { const li = el.closest('[data-hse-cat]'); draft.categories[Number(li.dataset.hseCat)].hidden = !el.checked; li.classList.toggle('is-hidden', !el.checked); }
+    if (el.matches('[data-hse-cat-name]')) rowOf(el.closest('[data-hse-cat]').dataset.hseCat).label = el.value;
+    if (el.matches('[data-hse-show]')) { const li = el.closest('[data-hse-cat]'); rowOf(li.dataset.hseCat).hidden = !el.checked; li.classList.toggle('is-hidden', !el.checked); }
   });
-  document.addEventListener('change', async event => {
-    const input = event.target.closest?.('#adminHomeEditor [data-hse-pic]');
-    if (!input?.files?.[0]) return;
-    await uploadCategoryImage('sub:' + input.dataset.hsePic, input.files[0]);
+  document.addEventListener('change', event => {
+    const input = event.target.closest?.('#adminHomeEditor [data-hse-pic]'), file = input?.files?.[0];
+    if (!file) return;
     input.value = '';
-    renderCats();
+    void sendPic(input.dataset.hsePic, file);
   });
   document.addEventListener('click', async event => {
     const target = event.target;
     if (!target.closest?.('#adminHomeEditor') || !draft) return;
     const removePic = target.closest('[data-hse-pic-remove]');
     if (removePic) { await removeCategoryImage('sub:' + removePic.dataset.hsePicRemove); renderCats(); return; }
+    const row = rowOf(target.closest('[data-hse-cat]')?.dataset.hseCat);
+    if (row) {
+      const type = target.closest('[data-hse-type]')?.dataset.hseType, typeX = target.closest('[data-hse-type-x]')?.dataset.hseTypeX, kidX = target.closest('[data-hse-kid-x]')?.dataset.hseKidX;
+      if (target.closest('[data-hse-pic-retry]')) { void sendPic(row.slug, pics.get(row.slug).file); return; }
+      if (target.closest('[data-hse-pic-drop]')) { dropPic(row.slug); return; }
+      if (target.closest('[data-hse-cat-x]')) { void deleteCategory(row); return; }
+      if (target.closest('[data-hse-cat-back]')) { row.removed = false; renderHomeEditor(); return; }
+      if (target.closest('[data-hse-types]')) { catOpen.has(row.slug) ? catOpen.delete(row.slug) : catOpen.set(row.slug, ''); renderHomeEditor(); editorRow(row.slug).querySelector('[data-hse-types]').focus({ preventScroll: true }); return; }
+      if (type !== undefined) { catOpen.set(row.slug, catOpen.get(row.slug) === type ? '' : type); renderHomeEditor(); return; }
+      if (typeX !== undefined) { void deleteType(row, typeX); return; }
+      if (kidX !== undefined) { const kids = ownTypes(row).find(entry => entry.name === catOpen.get(row.slug)).kids; kids.splice(kids.indexOf(kidX), 1); renderHomeEditor(); return; }
+    }
+    if (target.closest('.hse-gone summary')) { goneOpen = !target.closest('.hse-gone').open; return; }
     const height = target.closest('[data-hse-height]');
     if (height) { draft.banner.height = height.dataset.hseHeight; renderHomeEditor(); $id('adminHomeEditor').querySelector(`[data-hse-height="${height.dataset.hseHeight}"]`)?.focus(); return; }
     const move = target.closest('[data-hse-move]');
     if (move) {
-      const from = Number(move.closest('[data-hse-cat]').dataset.hseCat), to = from + Number(move.dataset.hseMove);
-      const list = draft.categories; [list[from], list[to]] = [list[to], list[from]];
+      const live = liveRows(), other = live[live.indexOf(row) + Number(move.dataset.hseMove)], list = draft.categories;
+      const from = list.indexOf(row), to = list.indexOf(other);
+      [list[from], list[to]] = [list[to], list[from]];
       renderHomeEditor();
-      $id('adminHomeEditor').querySelector(`[data-hse-cat="${to}"] [data-hse-move="${move.dataset.hseMove}"]:not(:disabled), [data-hse-cat="${to}"] [data-hse-move]:not(:disabled)`)?.focus();
+      const moved = editorRow(row.slug);
+      (moved.querySelector(`[data-hse-move="${move.dataset.hseMove}"]:not(:disabled)`) || moved.querySelector('[data-hse-move]:not(:disabled)'))?.focus();
       return;
     }
     if (target.closest('[data-hse-images]')) { switchAdminPanel('brand'); return; }

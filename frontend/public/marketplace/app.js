@@ -586,7 +586,25 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "តម្លៃ និងស្តុកនឹងត្រូវបានពិនិត្យម្ដងទៀតពេលបញ្ជាទិញ។": { 'zh-CN': "下单时将再次核对价格和库存。", en: "Price and stock are checked again when you order." },
   "ដកចេញ": { 'zh-CN': "移除", en: "Remove" },
   "បន្ថយ": { 'zh-CN': "减少", en: "Decrease" },
-  "បន្ថែម": { 'zh-CN': "增加", en: "Increase" },
+  "បន្ថែម": { 'zh-CN': "添加", en: "Add" },
+  // Admin › ទំព័រដើម › ប្រភេទ
+  "រូបរក្សាទុកភ្លាមៗពេលជ្រើស។ ការកែផ្សេងទៀត ត្រូវចុច «រក្សាទុក» ខាងក្រោម។": { 'zh-CN': "图片选好后立即保存。其他修改需点击下方「保存」。", en: "Pictures save as soon as you choose them. For other changes, press “Save” below." },
+  "ឈ្មោះប្រភេទថ្មី": { 'zh-CN': "新分类名称", en: "New category name" },
+  "ឈ្មោះប្រភេទរងថ្មី": { 'zh-CN': "新子分类名称", en: "New sub-category name" },
+  "ឈ្មោះថ្មី ក្នុង {name}": { 'zh-CN': "{name} 下的新名称", en: "New name in {name}" },
+  "លុបប្រភេទ": { 'zh-CN': "删除分类", en: "Delete category" },
+  "ប្រភេទដែលបានលុប": { 'zh-CN': "已删除的分类", en: "Deleted categories" },
+  "ដាក់មកវិញ": { 'zh-CN': "恢复", en: "Restore" },
+  "កំពុងបញ្ជូនរូប…": { 'zh-CN': "正在上传图片…", en: "Sending picture…" },
+  "រក្សាទុករូបហើយ": { 'zh-CN': "图片已保存", en: "Picture saved" },
+  "រក្សាទុករូបមិនបាន": { 'zh-CN': "图片保存失败", en: "Picture not saved" },
+  "លុប «{name}»?": { 'zh-CN': "删除「{name}」？", en: "Delete “{name}”?" },
+  "មាន «{name}» រួចហើយ": { 'zh-CN': "「{name}」已存在", en: "“{name}” already exists" },
+  "មានទំនិញ {count} ក្នុងប្រភេទនេះ។ ទំនិញមិនលុបទេ វានៅក្នុង «ទំនិញទាំងអស់»។ អ្នកអាចដាក់ប្រភេទនេះមកវិញបាន។": { 'zh-CN': "此分类有 {count} 件商品。商品不会被删除，仍在「全部商品」中。您可以恢复此分类。", en: "This category has {count} items. They are not deleted and stay in “All products”. You can restore the category." },
+  "ទំនិញមិនលុបទេ វានៅក្នុង «ទំនិញទាំងអស់»។ អ្នកអាចដាក់ប្រភេទនេះមកវិញបាន។": { 'zh-CN': "商品不会被删除，仍在「全部商品」中。您可以恢复此分类。", en: "Items are not deleted and stay in “All products”. You can restore the category." },
+  "មានប្រភេទរង {count} នៅខាងក្នុង នឹងលុបតាម។ ទំនិញមិនលុបទេ។": { 'zh-CN': "其中的 {count} 个子分类也会删除。商品不会被删除。", en: "The {count} sub-categories inside are deleted too. Items are not deleted." },
+  "បានលុប។ ចុច «រក្សាទុក» ដើម្បីប្រើ។": { 'zh-CN': "已删除。点击「保存」生效。", en: "Deleted. Press “Save” to apply." },
+  "បានបន្ថែម។ ចុច «រក្សាទុក» ដើម្បីប្រើ។": { 'zh-CN': "已添加。点击「保存」生效。", en: "Added. Press “Save” to apply." },
   "សរុប": { 'zh-CN': "合计", en: "Total" },
   "ដកចេញពីបញ្ជីរក្សាទុក": { 'zh-CN': "从收藏中移除", en: "Remove from saved" },
   "បានដកចេញពីបញ្ជីរក្សាទុក": { 'zh-CN': "已从收藏中移除", en: "Removed from saved" },
@@ -3451,7 +3469,7 @@ function closeModal(id) {
   syncBodyScrollLock();
 }
 
-function appDialog({ mode = 'confirm', title = 'បញ្ជាក់សកម្មភាព', message = '', placeholder = 'សរសេរមូលហេតុនៅទីនេះ...', confirmLabel, danger = false } = {}) {
+function appDialog({ mode = 'confirm', title = 'បញ្ជាក់សកម្មភាព', message = '', placeholder = 'សរសេរមូលហេតុនៅទីនេះ...', confirmLabel, confirmIcon = '', danger = false } = {}) {
   title = marketplaceUiText(title);
   message = marketplaceUiText(message);
   placeholder = marketplaceUiText(placeholder);
@@ -3473,7 +3491,7 @@ function appDialog({ mode = 'confirm', title = 'បញ្ជាក់សកម�
       <form id="appDialogForm" class="app-dialog-form" novalidate>${field}
         <div class="app-dialog-actions">
           <button type="button" class="app-dialog-cancel" id="appDialogCancel">${esc(marketplaceUiText('បោះបង់'))}</button>
-          <button type="submit" class="app-dialog-submit ${danger ? 'is-danger' : ''}">${esc(confirmLabel || marketplaceUiText(isPrompt ? 'ផ្ញើរបាយការណ៍' : 'យល់ព្រម'))}</button>
+          <button type="submit" class="app-dialog-submit ${danger ? 'is-danger' : ''}${confirmIcon ? ' has-icon' : ''}">${confirmIcon ? ic(confirmIcon, 18) : ''}${esc(confirmLabel || marketplaceUiText(isPrompt ? 'ផ្ញើរបាយការណ៍' : 'យល់ព្រម'))}</button>
         </div>
       </form>
     </section>`;
@@ -4471,7 +4489,7 @@ function normalizedProductSpecs(product = {}) {
     ? product.listing_details.specifications : {};
   const productSpecs = product.specifications && typeof product.specifications === 'object' ? product.specifications : {};
   const specs = { ...listingSpecs, ...productSpecs };
-  const detailType = String(product.detail_type || product.listing_details?.detail_type || '');
+  const detailType = typeRoot(product.detail_type || product.listing_details?.detail_type);
   const legacyKeys = detailType === 'Laptop'
     ? { cpu_model:'spec_0', ram_type_capacity:'spec_1', gpu_model_vram:'spec_2', storage_type_capacity:'spec_3', screen_size:'spec_4', battery_health:'spec_5' }
     : detailType === 'Desktop PC'
@@ -4833,7 +4851,7 @@ function renderCategorySpecFilters() {
   // Sub-categories with their own type list show it in the sidebar tree instead of this select.
   const hasTypeTree = subcategoryTypes(state.activeCategory, state.activeSubcategory).length > 0;
   const detailTypes = hasTypeTree || state.activeSubcategory === 'all' ? [] : [...new Set(subcategoryProducts.map(item => productTypeOf(item)).filter(Boolean))].sort((a,b) => a.localeCompare(b));
-  const scopedProducts = state.activeDetailType === 'all' ? subcategoryProducts : subcategoryProducts.filter(item => productTypeOf(item) === state.activeDetailType);
+  const scopedProducts = state.activeDetailType === 'all' ? subcategoryProducts : subcategoryProducts.filter(item => isProductOfType(item, state.activeDetailType));
   const sections = definitions.map(([key,label,aliases]) => {
     const counts = new Map();
     // «Fits» only makes sense inside one category.
@@ -5314,8 +5332,12 @@ function renderCategoryTypeFilter() {
   const types = sub === 'all' ? [] : subcategoryTypes(state.activeCategory, sub);
   const goods = types.length ? state.products.filter(item => item.listing_type === 'product' && inferMarketplaceSubcategory(item) === sub) : [];
   goods.forEach(item => counts.set(productTypeOf(item), (counts.get(productTypeOf(item)) || 0) + 1));
-  const shown = types.filter(type => counts.get(type) || type === state.activeDetailType);
-  const html = shown.length ? `<h3>ប្រភេទរង</h3><div class="hc-type-list">${['all', ...shown].map(type => `<button type="button" data-category-type="${esc(type)}"><span>${type === 'all' ? 'ទាំងអស់' : esc(type)}</span><small>${type === 'all' ? goods.length : counts.get(type) || 0}</small></button>`).join('')}</div>` : '';
+  const open = typeRoot(state.activeDetailType);
+  const shown = types.filter(type => counts.get(type) || type === open);
+  // The types under the chosen type, when it has any with goods.
+  const kids = subcategoryTypeKids(state.activeCategory, sub, open).map(kid => [open + TYPE_MARK + kid, kid]).map(([value, name]) => ({ value, name, count: goods.filter(item => isProductOfType(item, value)).length })).filter(kid => kid.count || kid.value === state.activeDetailType);
+  const kidsHtml = kids.map(kid => `<button type="button" class="is-kid" data-category-type="${esc(kid.value)}"><span>${esc(kid.name)}</span><small>${kid.count}</small></button>`).join('');
+  const html = shown.length ? `<h3>ប្រភេទរង</h3><div class="hc-type-list">${['all', ...shown].map(type => `<button type="button" data-category-type="${esc(type)}"><span>${type === 'all' ? 'ទាំងអស់' : esc(type)}</span><small>${type === 'all' ? goods.length : counts.get(type) || 0}</small></button>${type === open ? kidsHtml : ''}`).join('')}</div>` : '';
   if (root.dataset.html !== html) { root.innerHTML = html; root.dataset.html = html; }
   root.hidden = !html;
   root.querySelectorAll('[data-category-type]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.categoryType === state.activeDetailType)));
@@ -5514,7 +5536,7 @@ function renderProducts() {
       if (state.activeSubcategory !== 'all' && inferMarketplaceSubcategory(item) !== state.activeSubcategory) return false;
       if (state.categoryUnsortedOnly && inferMarketplaceSubcategory(item)) return false;
       if (state.activeDetailType === CATEGORY_OTHER) { if (subcategoryTypes(item.category, inferMarketplaceSubcategory(item)).includes(productTypeOf(item))) return false; }
-      else if (state.activeDetailType !== 'all' && productTypeOf(item) !== state.activeDetailType) return false;
+      else if (state.activeDetailType !== 'all' && !isProductOfType(item, state.activeDetailType)) return false;
       for (const [key, selected] of Object.entries(state.activeSpecFilters || {})) {
         if (!selected?.length) continue;
         const aliases = {
@@ -6081,7 +6103,7 @@ function renderCategoryPage(category) {
  renderCategoryNav();
  const subFilter=$('categorySubFilter');
  if(subFilter){
-   const items=[{value:'all',label:'ទាំងអស់'},...getMarketplaceSubcategories(category)];
+   const items=[{value:'all',label:'ទាំងអស់'},...getMarketplaceSubcategories(category).filter(item => !adminRemoved.has(item.value) || item.value === selected.value)];
    subFilter.innerHTML='<h3>ប្រភេទរង</h3>'+items.map(item=>'<button type="button" class="store-filter-link category-sub-link'+(item.value===selected.value?' active':'')+'" data-category="'+esc(category)+'" data-category-sub="'+esc(item.value)+'" aria-pressed="'+(item.value===selected.value)+'"><span>'+esc(item.label)+'</span><small class="chip-count" data-chip-count="'+esc(item.value)+'"></small></button>').join('');
    subFilter.hidden=false;
  }
@@ -10290,9 +10312,32 @@ const SUBCATEGORY_TYPES = {
     'គ្រឿងតុបតែងផ្ទះ': ['ភ្លើងបំភ្លឺ', 'វាំងនន', 'កំរាល', 'គ្រឿងតុបតែង']
   }
 };
+// Admin › ទំព័រដើម › ប្រភេទ (owner 2026-12-23): categories the Admin added or deleted, and up to two levels of types
+// under each one. A product saves its type in detail_type: «Bluetooth» or «Bluetooth › Mechanical».
+const TYPE_MARK = ' › ';
+const adminTypes = new Map(), adminRemoved = new Set();  // keys = category names
+const typeRoot = value => String(value || '').split(TYPE_MARK)[0].trim();
+const builtInTypes = subcategory => (SUBCATEGORY_TYPES.computer_accessories[subcategory] || []).map(name => ({ name, kids: [] }));
+function applyAdminCategories(rows) {
+  const meta = MARKETPLACE_TAXONOMY.computer_accessories;
+  meta.baseSubs ??= [...meta.subs]; meta.baseChildren ??= [...meta.children];
+  const added = (rows || []).filter(row => row.name && !meta.baseSubs.includes(row.name));
+  meta.subs = [...meta.baseSubs, ...added.map(row => row.name)];
+  meta.children = [...meta.baseChildren, ...added.map(row => ({ id: row.slug, slug: row.slug, value: row.name, label_km: row.label || row.name, label_en: row.label || row.name, icon: lineIcon('▦', 22) }))];
+  adminTypes.clear(); adminRemoved.clear();
+  const valueOf = new Map(meta.children.map(child => [child.slug, child.value]));
+  (rows || []).forEach(row => {
+    const value = valueOf.get(row.slug);
+    if (!value) return;
+    if (row.removed) adminRemoved.add(value);
+    if (Array.isArray(row.types)) adminTypes.set(value, row.types);
+  });
+}
 function subcategoryTypes(category, subcategory) {
+  if (category === 'computer_accessories' && adminTypes.has(subcategory)) return adminTypes.get(subcategory).map(type => type.name);
   return SUBCATEGORY_TYPES[category]?.[subcategory] || [];
 }
+const subcategoryTypeKids = (category, subcategory, type) => category === 'computer_accessories' ? adminTypes.get(subcategory)?.find(item => item.name === type)?.kids || [] : [];
 // Saved type, or a careful guess from the title for products posted before types existed.
 const CONNECTION_GUESSES = [[/bluetooth|ប៊្លូធូស/, 'Bluetooth'], [/2\.4\s*g|wireless|ឥតខ្សែ/, 'Wireless 2.4G'], [/\b(usb|wired|cable)\b|មានខ្សែ/, 'Cable']];
 const PRODUCT_TYPE_GUESSES = {
@@ -10319,10 +10364,13 @@ function productTypeOf(item, subcategory = inferMarketplaceSubcategory(item)) {
   const saved = String(item?.detail_type || item?.listing_details?.detail_type || '').trim();
   const types = subcategoryTypes(String(item?.category || ''), subcategory);
   if (saved && (!types.length || types.includes(saved))) return saved;
+  if (types.includes(typeRoot(saved))) return typeRoot(saved);
   const title = String(item?.title || '').toLowerCase();
-  for (const [pattern, type] of PRODUCT_TYPE_GUESSES[subcategory] || []) if (pattern.test(title)) return type;
+  for (const [pattern, type] of PRODUCT_TYPE_GUESSES[subcategory] || []) if (pattern.test(title) && types.includes(type)) return type;
   return saved;
 }
+// `wanted` is a type or «type › type under it».
+const isProductOfType = (item, wanted) => wanted.includes(TYPE_MARK) ? String(item?.detail_type || item?.listing_details?.detail_type || '').trim() === wanted : productTypeOf(item) === wanted;
 
 const PRODUCT_SKIN_SUBCATEGORY = 'អ៊ុតស្កុតកុំព្យូទ័រ (Computer Skins)';
 function renderProductTaxonomy(category) {
@@ -10330,7 +10378,7 @@ function renderProductTaxonomy(category) {
   const setOptions = (select, placeholder, values) => {
     select.innerHTML = '<option value="">' + placeholder + '</option>' + (values || []).map(value => '<option value="' + esc(value) + '">' + esc(value) + '</option>').join('');
   };
-  setOptions($('productSubcategory'), 'ជ្រើសរើសផ្នែករង', (entry?.subs || []).filter(value => $('productFormModal').dataset.kind !== 'product' || value !== PRODUCT_SKIN_SUBCATEGORY));
+  setOptions($('productSubcategory'), 'ជ្រើសរើសផ្នែករង', (entry?.subs || []).filter(value => value === PRODUCT_SKIN_SUBCATEGORY ? $('productFormModal').dataset.kind !== 'product' : !adminRemoved.has(value)));
   renderProductTypeOptions(category);
 }
 // Types follow the chosen sub-category; the category's general list shows only while none is chosen.
@@ -10339,7 +10387,7 @@ function renderProductTypeOptions(category = $('productCategory')?.value, keep =
   if (!select) return;
   const entry = LISTING_TAXONOMY.marketplace[category];
   const subcategory = $('productSubcategory')?.value;
-  const values = [...(subcategory ? subcategoryTypes(category, subcategory) : entry?.details || [])];
+  const values = subcategory ? subcategoryTypes(category, subcategory).flatMap(type => [type, ...subcategoryTypeKids(category, subcategory, type).map(kid => type + TYPE_MARK + kid)]) : [...(entry?.details || [])];
   if (keep && !values.includes(keep)) values.push(keep);
   const row = select.closest('label');
   if (row) row.hidden = !values.length;
@@ -10656,7 +10704,7 @@ function bindSpecMenus(container) {
   document.addEventListener('pointerdown', event => { if (!event.target.closest?.('#productSpecificationFields .spec-field')) closeSpecMenus(); });
 }
 function renderProductSpecFields(category) {
-  const detail = $('productDetailType')?.value || '';
+  const detail = typeRoot($('productDetailType')?.value);
   const subcategory = $('productSubcategory')?.value || '';
   const subcategoryFields = category === 'computer_accessories' ? SUBCATEGORY_SPEC_FIELDS[subcategory] : null;
   let fields = subcategoryFields || PRODUCT_DETAIL_SPEC_FIELDS[detail] || PRODUCT_SPEC_FIELDS[category] || [];
@@ -15127,7 +15175,7 @@ function bindEvents() {
     state.categoryUnsortedOnly = !state.categoryUnsortedOnly; state.activeDetailType = 'all'; renderProducts(); return;
   }
   const typeLink = e.target.closest('[data-category-type]');
-  if (typeLink) { state.activeDetailType = state.activeDetailType === typeLink.dataset.categoryType ? 'all' : typeLink.dataset.categoryType; renderProducts(); return; }
+  if (typeLink) { const type = typeLink.dataset.categoryType; state.activeDetailType = state.activeDetailType !== type ? type : type.includes(TYPE_MARK) ? typeRoot(type) : 'all'; renderProducts(); return; }
   const subCategory = e.target.closest('[data-category-sub]');
   if (subCategory) {
     const category=subCategory.dataset.category || state.activeCategory;
@@ -16104,7 +16152,7 @@ function bindEvents() {
   document.addEventListener('change', (event) => {
     const input = event.target;
     if (!(input instanceof HTMLInputElement) || input.type !== 'file') return;
-    if (!String(input.accept || '').toLowerCase().includes('image') || input.dataset.sellerDocInput) return;
+    if (!String(input.accept || '').toLowerCase().includes('image') || input.dataset.sellerDocInput || input.dataset.hsePic) return;
     if (['productImage', 'avatarUpload', 'coverUpload', 'sellerShopLogo', 'sellerShopCover'].includes(input.id)) return;  // these show the new photo in place
 
     const files = Array.from(input.files || []).filter(file => file.type.startsWith('image/'));
