@@ -492,7 +492,6 @@ html[data-theme] body > header.hd #notificationBtn i {
 html[data-theme] body > header.hd #profileMenuBtn .nav-avatar {
   border-color: var(--theme-border);
 }
-html[data-theme] body > header.hd #postAdBtn,
 html[data-theme] body > header.hd #mobilePostBtn,
 html[data-theme] body > header.hd #searchBtn {
   color: var(--theme-on-accent);

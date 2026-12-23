@@ -375,8 +375,6 @@ html[data-theme] #refreshSkeleton .hs-top > .hs-cats { min-height: 760px; paddin
   .hs-new-head { flex-wrap: nowrap; gap: 0 12px; }
   html[data-theme] .hs-new-head h2 { flex: 1; min-width: 0; font-size: 19px; }
   .hs-new-head .hs-link { flex: none; }
-  .hs-new-head .hs-admin-only > span:not([data-icon]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .hs-new-head .hs-admin-only { min-width: 44px; justify-content: center; }
 }
 
 
@@ -1739,7 +1737,7 @@ html[data-theme] body:not(#hs) > .hs-foot > .shell > p { margin: 0; color: var(-
 .hs-foot-pay > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .hs-foot-pay img { display: block; width: 42px; height: 26px; border-radius: 4px; background: #fff; object-fit: cover; }
 @media (min-width: 768px) {
-  .hs-foot-cols { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 20px 32px; padding: 16px 40px 0; }
+  .hs-foot-cols { display: grid; grid-template-columns: auto auto minmax(0, max-content); justify-content: space-between; gap: 20px 32px; padding: 16px 40px 0; }
   html[data-theme] .hs-foot-cols h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; color: var(--foot-ink); font-size: 16px; font-weight: 700; line-height: 1.7; }
   .hs-foot-cols :is(a, button) { display: flex; width: max-content; max-width: 100%; min-height: 32px; align-items: center; gap: 9px; color: var(--foot-ink); font-size: 15px; font-weight: 400; text-align: start; }
   .hs-foot-cols a[hidden] { display: none; }
@@ -1749,7 +1747,8 @@ html[data-theme] body:not(#hs) > .hs-foot > .shell > p { margin: 0; color: var(-
   .hs-foot-cols p { margin: 0 0 2px; color: var(--foot-quiet); font-size: 14.5px; line-height: 1.6; }
   .hs-foot-tel { display: flex; align-items: center; gap: 16px; }
   .hs-foot-cols .hs-foot-tel a { font-size: 18px; font-weight: 700; white-space: nowrap; }
-  .hs-foot-cats { display: grid; grid-template-columns: repeat(2, auto); column-gap: 28px; }
+  .hs-foot-cats { display: grid; grid-template-columns: repeat(2, minmax(0, auto)); column-gap: 28px; }
+  .hs-foot-cols .hs-foot-cats button { width: auto; line-height: 1.5; }
   .hs-foot-cols :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
   html[data-theme] body:not(#hs) > .hs-foot > .shell { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 20px; width: 100%; max-width: none; margin: 0; padding: 2px 40px 12px; }
   html[data-theme] body:not(#hs) > .hs-foot > .shell > p { font-size: 13px; }
@@ -1778,3 +1777,7 @@ html[data-theme] body:not(#hs) > .hs-foot > .shell > p { margin: 0; color: var(-
 .st-logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .st-logo-x { position: absolute; top: -9px; right: -9px; display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid var(--hs-edge); border-radius: 50%; background: var(--theme-surface); color: #e02020; }
 html[data-theme="dark"] .st-logo-x { color: #ff6b6b; }
+
+/* Admin's «ប្រកាស» in the PC header looks like the other icons, in the accent colour (owner 2026-12-23) */
+html[data-theme] body:not(#hs) > header.hd .header-shortcuts #postAdBtn:not([hidden]) { color: var(--theme-accent); }
+html[data-theme] body:not(#hs) > header.hd .hd-actions .header-shortcuts #postAdBtn[hidden] { display: none; }

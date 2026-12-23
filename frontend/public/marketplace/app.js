@@ -4240,7 +4240,6 @@ function syncHeader() {
     if ('disabled' in element) element.disabled = !admin;
     element.classList.toggle('hidden', !admin);
   });
-  document.querySelectorAll('[data-home-side="viewed"]').forEach(button => button.classList.toggle('hidden', !logged));
 
   const menu = $('profileMenu');
   // Shop accounts: «គណនីរបស់ខ្ញុំ» is already the shop (with «គ្រប់គ្រងហាង» on the account page), so no second item.

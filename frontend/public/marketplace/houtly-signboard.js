@@ -195,7 +195,7 @@
       if (!list) return;
       $id(allId).dataset.homeSubcategory = sub;
       list.setAttribute('aria-busy', String(newest === null));
-      $id(sectionId).hidden = newest !== null && !items.length && !document.body.classList.contains('is-site-admin');
+      $id(sectionId).hidden = newest !== null && !items.length;
       homeSetHtml(list, newest === null
         ? Array.from({ length: 6 }, () => '<div class="hc" aria-hidden="true"><span class="hc-photo skeleton"></span><span class="skeleton hs-sk"></span><span class="skeleton hs-sk is-short"></span></div>').join('')
         : items.length ? items.slice(0, pair ? 3 : 6).map(productCard).join('') : `<p class="hs-empty">${esc(T('មិនទាន់មានទំនិញទេ'))}</p>`);
@@ -431,8 +431,6 @@
     const rowAction = target.closest('.hs-new-list [data-action]');
     if (rowAction?.dataset.action === 'save') { Promise.resolve(saveAction(rowAction.dataset.id, rowAction)); return; }
     if (rowAction?.dataset.action === 'view') { void openProduct(rowAction.dataset.id, { sourceElement: rowAction }); return; }
-    const post = target.closest('[data-hs-post]');
-    if (post) void renderProductForm(null, post.dataset.hsPost || 'skin');
   });
   function renderCats() { renderCategoryMenu(); renderTiles(); }
   function renderAll() {

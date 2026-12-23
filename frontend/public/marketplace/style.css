@@ -1948,7 +1948,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 #searchForm input{height:34px;font-size:12px}
 /* Only the round submit button; this used to hit the category picker and its menu items too. */
 #searchForm #searchBtn{width:34px;height:34px;border-radius:50%;box-shadow:none}
-#postAdBtn,#mobilePostBtn{border-radius:980px;box-shadow:none;min-height:40px}
+#mobilePostBtn{border-radius:980px;box-shadow:none;min-height:40px}
 #notificationBtn{border:0;background:transparent;border-radius:50%}
 #profileMenuBtn{border-radius:980px}
 .menu-action:hover{color:var(--theme-accent)}
@@ -2392,7 +2392,7 @@ textarea,
 #searchIcon{display:none}
 #searchInput{height:100%;background:var(--theme-page);color:#FFFFFF;font-size:13px}
 #searchBtn{width:46px;height:100%;border:0;border-radius:0;background:var(--theme-accent-strong);color:#FFFFFF}
-#postAdBtn{background:#3e4f64;color:#FFFFFF;border-radius:5px;white-space:nowrap}
+
 #notificationBtn,#profileMenuBtn{color:#FFFFFF}
 #navName,#navRole{color:#FFFFFF}
 #profileMenuBtn .nav-avatar{border-color:rgba(255,255,255,.45)}
@@ -10151,7 +10151,7 @@ html body #view-home .home-stores-list .home-jobs-empty{grid-column:1/-1}
 
 /* Header actions: same size and spacing, light labels, no hover background */
 html body > header.hd .header-shortcuts{gap:4px}
-html body > header.hd .header-shortcuts button,
+html body > header.hd .header-shortcuts button:not([hidden]),
 html body > header.hd .lang-switch-btn,
 html body > header.hd #themeToggleBtn,
 html body > header.hd #notificationBtn{display:inline-flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:52px;height:46px;padding:4px 6px;border:0;border-radius:0;background:transparent!important;box-shadow:none!important;color:var(--theme-text)}
@@ -10692,7 +10692,7 @@ html[data-theme] body button.brand-gradient:not(#searchBtn):not(#mobilePostBtn):
 html[data-theme] body button.brand-gradient:not(#searchBtn):not(#mobilePostBtn):not(.product-mobile-buy):disabled{opacity:.5;cursor:not-allowed;background:transparent!important}
 html[data-theme] body button.brand-gradient:not(#searchBtn):not(#mobilePostBtn):not(.product-mobile-buy) svg{color:currentColor;stroke:currentColor}
 /* Header «ប្រកាស» (text) keeps the header height */
-html[data-theme] body button#postAdBtn.brand-gradient{min-height:38px;padding-inline:14px;font-size:13px!important}
+
 /* Icon-only buttons: soft tint, accent icon, no border */
 html[data-theme] body :is(#searchBtn,#mobilePostBtn).brand-gradient{border:0!important;background:var(--theme-accent-soft)!important;background-image:none!important;color:var(--theme-accent)!important;box-shadow:none!important}
 html[data-theme] body :is(#searchBtn,#mobilePostBtn).brand-gradient:active{opacity:.8}
