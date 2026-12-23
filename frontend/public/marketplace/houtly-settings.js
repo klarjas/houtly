@@ -385,8 +385,72 @@
     await saveBanners(data.hero);
     await saveLayout(next => { next.banner = { ...next.banner, title: data.title.trim(), subtitle: data.subtitle.trim(), height: data.height }; });
   }
+  // Every built-in category is a fixed place: skins always go to `computer-skins-wraps`, a place has its own types and form boxes.
+  // The Admin only thinks in names, so the name decides the place (owner 2026-12-24: «ហេតុមិនអោយគ្រប់យ៉ាង auto»).
+  const PLACE_NAMES = [
+    ['computer-skins-wraps', /ស្កុត|\bskins?\b|\bwraps?\b/], ['phone-screen-protectors', /បិតស្គ្រីន|បិទស្គ្រីន|screen protect|tempered/],
+    ['keyboards', /^ក្តារចុច|^ឃីបត|^keyboards?\b/], ['computer-mice', /^(computer )?(mouse|mice)$|^ម៉ៅស៍|^កណ្តុរ/], ['laptop-bags', /^កាបូប|\bbags?\b|^backpacks?\b/],
+    ['chargers', /^ឆ្នាំងសាក|^ដុំសាក|^chargers?\b/], ['cables-adapters', /^ខ្សែ|^cables?\b|^hubs?\b/], ['webcams', /^webcams?\b|^កាមេរ៉ា/],
+    ['headphones-speakers', /^កាស|^ឧបករណ៍បំពង|^headphones?\b|^earphones?\b|^speakers?\b/]
+  ];
+  function placeOf(name) {
+    const built = getMarketplaceSubcategories(CATEGORY).find(item => item.slug !== OTHER_SLUG && !item.slug.startsWith('c-') && [item.value, item.label_en, T(item.value)].some(other => same(other, name)));
+    const text = searchText(name);
+    return built?.slug || PLACE_NAMES.find(([, words]) => words.test(text))?.[0] || '';
+  }
+  // tiles = the shown categories in order, { slug, name }. Gives each its place; `extra` = places that keep products but lost their name.
+  function arrange(tiles, count) {
+    const at = new Map(tiles.filter(tile => tile.slug).map(tile => [tile.slug, tile])), to = new Map(), taken = new Set();
+    const put = (tile, slug) => { to.set(tile, slug); taken.add(slug); };
+    const wants = tile => tile.slug?.startsWith('c-') ? '' : placeOf(tile.name);
+    tiles.forEach(tile => { if (tile.slug && wants(tile) === tile.slug) put(tile, tile.slug); });
+    tiles.forEach(tile => {
+      const slug = wants(tile), sitting = at.get(slug);
+      if (!slug || to.has(tile) || taken.has(slug)) return;
+      if (sitting && sitting !== tile && !wants(sitting) && count(slug)) return;   // a free name with products of its own stays
+      put(tile, slug);
+    });
+    tiles.forEach((tile, index) => { if (!to.has(tile)) put(tile, tile.slug && !taken.has(tile.slug) ? tile.slug : 'c-' + (Date.now() + index).toString(36)); });
+    return { to, extra: [...at.keys()].filter(slug => !taken.has(slug) && count(slug)), moved: tiles.some(tile => tile.slug ? to.get(tile) !== tile.slug : wants(tile) && to.get(tile) === wants(tile)) };
+  }
+  async function saveArranged(name, data, rows, tiles, plan) {
+    const saved = new Map(rows.map(row => [row.slug, row])), mine = tiles.find(tile => tile.mine);
+    await work(async () => {
+      // All pictures are read before any is replaced.
+      const pictures = [];
+      for (const tile of tiles) {
+        const slug = plan.to.get(tile), url = tile.image;
+        if (slug === tile.slug && !files.has(url)) { if (!url && imageOf(slug)) pictures.push([slug, null]); continue; }
+        pictures.push([slug, files.get(url) || (url ? await fileFrom(url, 'category') : null)]);
+      }
+      const used = new Set([...plan.to.values(), ...plan.extra]);
+      for (const [slug, file] of pictures) { if (file) await sendImage(slug, file, sending); else if (imageOf(slug)) await dropImage(slug); }
+      for (const tile of tiles) if (tile.slug && !used.has(tile.slug) && imageOf(tile.slug)) await dropImage(tile.slug).catch(() => {});
+      say(T('កំពុងរក្សាទុក…'));
+      await saveLayout(next => {
+        const out = [];
+        for (const tile of tiles) {
+          const slug = plan.to.get(tile), stays = slug === tile.slug, there = saved.get(slug), own = there && !there.name && [baseOf(there), T(baseOf(there))].some(other => same(other, tile.name));
+          const edited = tile === mine && JSON.stringify(data.types) !== JSON.stringify(panel.row ? typesOf(panel.row) : []);
+          out.push({ slug, ...(slug.startsWith('c-') ? { name: there?.name || tile.name } : {}), label: own ? '' : tile.name, hidden: tile.hidden, removed: false, types: edited ? data.types : (stays ? tile.types : there?.types) ?? null });
+          if (tile.slug && plan.extra.includes(tile.slug)) { const row = saved.get(tile.slug); out.push({ ...row, label: placeOf(nameOf(row)) === tile.slug ? row.label : '', hidden: false, removed: false }); }
+        }
+        const kept = new Set(out.map(row => row.slug));
+        next.categories = [...out, ...rows.filter(row => !kept.has(row.slug)).map(row => ({ ...row, label: '', removed: true }))];
+      });
+    }, fill('បានរក្សាទុក «{name}»។ ប្រព័ន្ធដាក់ប្រភេទទៅកន្លែងត្រឹមត្រូវឱ្យហើយ។', { name }));
+  }
   async function saveCategory(name, data) {
     const rows = categoryRows(), names = row => [baseOf(row), T(baseOf(row)), nameOf(row)];
+    if (rows.some(row => !row.removed && row.slug !== panel.row?.slug && same(nameOf(row), name))) { badName(fill('មាន «{name}» រួចហើយ', { name })); return; }
+    const tiles = rows.filter(row => !row.removed).map(row => row.slug === panel.row?.slug ? { slug: row.slug, name, image: data.image, hidden: !data.on, types: row.types, mine: true } : { slug: row.slug, name: nameOf(row), image: imageOf(row.slug), hidden: row.hidden, types: row.types });
+    if (!panel.row) tiles.push({ slug: '', name, image: data.image, hidden: !data.on, types: null, mine: true });
+    if (arrange(tiles, () => 1).moved || arrange(tiles, () => 0).moved) {
+      goodsAt = 0; await loadGoods();
+      if (!goodsAt) { toast(T('មិនអាចរក្សាទុកបានទេ។'), 'error'); return; }
+      const plan = arrange(tiles, slug => goodsOfCategory(baseOf(rows.find(row => row.slug === slug) || { slug })).length);
+      if (plan.moved) { await saveArranged(name, data, rows, tiles, plan); return; }
+    }
     if (rows.some(row => !row.removed && row.slug !== panel.row?.slug && names(row).some(other => same(other, name)))) { badName(fill('មាន «{name}» រួចហើយ', { name })); return; }
     // The name of a deleted category brings that one back, with its products.
     const slug = panel.row?.slug || rows.find(row => row.removed && names(row).some(other => same(other, name)))?.slug || 'c-' + Date.now().toString(36);
