@@ -1008,10 +1008,10 @@ Approved on a demo with «អនុញ្ញាត», backend change included. R
 
 Approved from a demo, then «ដកការបិទបើក កែផង». Frontend only; no backend, table or SQL change. Replaces the Admin panels «ទំព័រដើម», «Brand & បដា» and «Watermark រូបភាព», and the edit mode, pencils and product-page buttons of 13.19, 13.22 and 13.26.
 
-- **Four tabs:** ប្រភេទ, ម៉ាក, ហាង & បដា, Watermark. Lists of rows; a row opens a side panel (440px, full width on phones, phone Back closes it). One «រក្សាទុក» in the panel saves everything in it, picture included, with its progress; closing with unsaved changes asks first. Order: drag the dots or use the arrow keys, saved at once.
+- **Four tabs:** ប្រភេទ, ម៉ាក, Slide & Title, Watermark. Lists of rows; a row opens a side panel (440px, full width on phones, phone Back closes it). One «រក្សាទុក» in the panel saves everything in it, picture included, with its progress; closing with unsaved changes asks first. Order: drag the dots or use the arrow keys, saved at once.
 - **Shop pages have no edit controls:** no pencils on the home page, no banner buttons, no «កែ» / «លុប» on the product page, no «កែប្រែ» switch in the account menu. Only the post buttons stay, always shown to an Admin. A product is edited from Admin › គ្រប់គ្រងទំនិញ, where a click on the row opens the form.
 - **ម៉ាក** is the same list the post form offers (`postOptions.lists.brand`). A new brand goes on top. Renaming moves the logo and writes the new name into every product on sale that uses it; deleting never changes products. The logo also shows in the brand filter of the category page.
-- **ហាង & បដា:** five groups. Each banner place is saved alone (`/api/admin/hero-image`); an empty place is skipped by the carousel. Fields that nothing on the site shows (hero badge, title, text) are no longer editable, but their stored values are kept.
+- **Slide & Title:** five groups. Each banner place is saved alone (`/api/admin/hero-image`); an empty place is skipped by the carousel. Fields that nothing on the site shows (hero badge, title, text) are no longer editable, but their stored values are kept.
 - `PATCH /api/admin/branding` replaces the whole record: always read `/api/config` first and send every value back, as `saveBranding()` does.
 
 | Location | Purpose |

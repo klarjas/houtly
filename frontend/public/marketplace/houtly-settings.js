@@ -11,7 +11,7 @@
   const same = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
   const word = value => String(value || '').replace(/›/g, ' ').replace(/\s+/g, ' ').trim();
   const imageOf = slug => state.siteBranding?.categoryImages?.['sub:' + slug] || '';
-  const TABS = [['cat', 'ប្រភេទ'], ['brand', 'ម៉ាក'], ['site', 'ហាង & បដា'], ['wm', 'Watermark']];
+  const TABS = [['cat', 'ប្រភេទ'], ['brand', 'ម៉ាក'], ['site', 'Slide & Title'], ['wm', 'Watermark']];
   let tab = 'cat', find = '';
 
   /* ---------- What the shop sells, to count and name the products ---------- */
@@ -173,7 +173,7 @@
     event.target.focus();
   });
 
-  /* ---------- «ហាង & បដា»: five groups ---------- */
+  /* ---------- «Slide & Title»: five groups ---------- */
   const text = (key, label, placeholder = '', max = 120, type = 'text') => ({ kind: 'text', key, label, placeholder, max, type });
   const picture = (key, label, hint = '', clear = false) => ({ kind: 'image', key, label, hint, clear });
   const colour = (key, label) => ({ kind: 'colour', key, label });

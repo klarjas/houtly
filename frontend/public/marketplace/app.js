@@ -273,7 +273,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "រូបបដា (រហូតដល់ 3)": { km: "រូបបដា (រហូតដល់ 3)", 'zh-CN': "横幅图片（最多 3 张）", en: "Banner pictures (up to 3)" },
   "រូបពេលបើក App": { km: "រូបពេលបើក App", 'zh-CN': "App 启动图片", en: "Picture when the app opens" },
   "ស្វែងរកម៉ាក": { km: "ស្វែងរកម៉ាក", 'zh-CN': "搜索品牌", en: "Search brands" },
-  "ហាង & បដា": { km: "ហាង & បដា", 'zh-CN': "店铺与横幅", en: "Shop & banners" },
+  "Slide & Title": { km: "Slide & Title", 'zh-CN': "轮播图与标题", en: "Slides & titles" },
   "អក្សរ": { km: "អក្សរ", 'zh-CN': "文字", en: "Text" },
   "អក្សរតូចក្រោមឈ្មោះ": { km: "អក្សរតូចក្រោមឈ្មោះ", 'zh-CN': "名称下的小字", en: "Small text under the name" },
   "អក្សរតូចលើបដា": { km: "អក្សរតូចលើបដា", 'zh-CN': "横幅小字", en: "Small banner text" },
