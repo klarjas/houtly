@@ -1776,14 +1776,13 @@ html[data-theme] .category-tree-children button.active{
   color: var(--theme-accent);
 }html[data-theme] .category-tree-children button:hover{
   color: var(--theme-accent)}
-html[lang="km"] body { font-family: "Kantumruy Pro","Noto Sans Khmer",sans-serif; }
-/* English: Ubuntu (owner 2026-12-24). The family has no 600, so half-bold text takes 500 instead of jumping to 700. Khmer names in it keep Kantumruy Pro. */
+/* Latin letters and numbers: Ubuntu, in every language (owner 2026-12-24). The family has no 600, so half-bold text takes 500 instead of jumping to 700. Khmer keeps Kantumruy Pro. */
 @font-face { font-family: Ubuntu; font-weight: 100 450; font-display: swap; src: url("fonts/ubuntu-400.woff2") format("woff2"); }
 @font-face { font-family: Ubuntu; font-weight: 451 650; font-display: swap; src: url("fonts/ubuntu-500.woff2") format("woff2"); }
 @font-face { font-family: Ubuntu; font-weight: 651 900; font-display: swap; src: url("fonts/ubuntu-700.woff2") format("woff2"); }
-html[lang="en"] { --font-text: Ubuntu,"Kantumruy Pro","Noto Sans Khmer",sans-serif; }
-html[lang="en"] body { font-family: var(--font-text); }
-html[lang] .book-reader { --font-text: initial; }   /* the reader keeps its own fonts */
+html[lang] { --font-text: Ubuntu,"Kantumruy Pro","Noto Sans Khmer",sans-serif; }
+html[lang] body { font-family: var(--font-text); }
+html[lang] .book-reader { --font-text: initial; font-family: "Kantumruy Pro","Noto Sans Khmer",sans-serif; }   /* the reader keeps its own fonts */
 @media (max-width: 700px) {
   .theme-toggle { display: inline-flex; width: 36px; min-width: 36px; min-height: 36px; visibility: visible; opacity: 1; }
 }
