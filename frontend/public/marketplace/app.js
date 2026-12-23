@@ -8789,7 +8789,7 @@ async function renderProfile() {
   await renderProfileTab();
 }
 
-const ACCOUNT_SECTION_TITLES = { reviews: 'ត្រូវវាយតម្លៃ', addresses: 'អាសយដ្ឋានដឹកជញ្ជូន', follows: 'ហាងដែលខ្ញុំតាមដាន', overview: 'ទិដ្ឋភាពទូទៅ', history: 'ការបញ្ជាទិញ', saved: 'ទំនិញដែលបានរក្សាទុក', 'my-posts': 'ប្រកាសរបស់ខ្ញុំ', seller: 'ហាងរបស់ខ្ញុំ' };
+const ACCOUNT_SECTION_TITLES = { viewed: 'បានមើល', security: 'សុវត្ថិភាព', reviews: 'ត្រូវវាយតម្លៃ', addresses: 'អាសយដ្ឋានដឹកជញ្ជូន', follows: 'ហាងដែលខ្ញុំតាមដាន', overview: 'ទិដ្ឋភាពទូទៅ', history: 'ការបញ្ជាទិញ', saved: 'ទំនិញដែលបានរក្សាទុក', 'my-posts': 'ប្រកាសរបស់ខ្ញុំ', seller: 'ហាងរបស់ខ្ញុំ' };
 const ORDER_STATUS_LABELS = { pending: ['រង់ចាំ', 'is-pending'], paid: ['បានបង់ប្រាក់', 'is-active'], processing: ['កំពុងរៀបចំ', 'is-active'], shipped: ['កំពុងដឹក', 'is-active'], completed: ['បានទទួល', 'is-done'], cancelled: ['បានលុបចោល', 'is-cancelled'] };
 
 async function loadAccountSnapshot() {
@@ -9238,6 +9238,42 @@ async function openAccViewed() {
   try { state.recentlyViewed = (await api('/api/recently-viewed')).data || []; if (accSheet.kind === 'viewed') putAccViewed(body); }
   catch (error) { if (accSheet.kind === 'viewed' && !state.recentlyViewed) body.innerHTML = `<div class="hs-none"><b>${esc(error.message || 'មិនអាចផ្ទុកបញ្ជីដែលបានមើលបានទេ។')}</b></div>`; }
 }
+// PC: the account page shows every item of its menu on the right; the drawers are for the other pages (owner 2026-12-23).
+const accPanelOn = () => !ACC_PHONE.matches && Boolean($('view-profile')?.classList.contains('active'));
+function openAccPanel(tab) {
+  state.profileTab = tab; state.orderFilter = 'all';
+  void renderProfileTab();
+  window.scrollTo({ top: 0 });
+}
+// The security form lives in its dialog (used from other places) and is borrowed by the panel.
+function accSecurityHome() {
+  const form = $('accSecurityBody'), home = $('telegramSecurityModal')?.firstElementChild;
+  if (form && home && $('profileTabContent')?.contains(form)) home.append(form);
+}
+async function renderAccountViewedTab() {
+  const root = $('profileTabContent');
+  const put = () => {
+    if (state.profileTab !== 'viewed') return;
+    const n = (state.recentlyViewed || []).length;
+    if (!$('accViewedBox')) root.innerHTML = '<div id="accViewedBox"></div><button type="button" class="hs-link hs-acc-clear" data-acc-viewed-clear>សម្អាតទាំងអស់</button>';
+    putAccViewed($('accViewedBox'));
+    syncAccViewedCount(n);
+  };
+  if (state.recentlyViewed) put();
+  state.recentlyViewed = (await api('/api/recently-viewed')).data || [];
+  put();
+}
+function syncAccViewedCount(n = (state.recentlyViewed || []).length) {
+  if (state.profileTab !== 'viewed') return;
+  $('profileActivityCount').textContent = n ? String(n) : '';
+  const clear = document.querySelector('[data-acc-viewed-clear]'); if (clear) clear.hidden = !n;
+}
+async function clearRecentlyViewed(done) {
+  const ok = await appDialog({ mode: 'confirm', title: 'សម្អាតបញ្ជីដែលបានមើល?', message: 'បញ្ជីនេះនឹងត្រូវលុបចេញពីគណនីរបស់អ្នក។', confirmLabel: 'សម្អាតទាំងអស់', danger: true });
+  if (!ok) return;
+  try { await api('/api/recently-viewed', { method: 'DELETE' }); state.recentlyViewed = []; done(); }
+  catch (error) { toast(error.message || 'មិនអាចសម្អាតបញ្ជីបានទេ។', 'error'); }
+}
 async function accMiniAction(event) {
   const row = event.target.closest('.hs-mini'); if (!row) return false;
   const [type, id] = row.dataset.mini.split(':');
@@ -9260,11 +9296,11 @@ async function accMiniAction(event) {
   if (!list.children.length) { if (saved) root.innerHTML = accSavedNone(); else { state.recentlyViewed = []; putAccViewed(root); } }
   try {
     if (saved) await toggleSave(type, id);
-    else { state.recentlyViewed = (state.recentlyViewed || []).filter(item => item !== viewed); await api('/api/recently-viewed/' + encodeURIComponent(type) + '/' + encodeURIComponent(id), { method: 'DELETE', silent: true }); }
+    else { state.recentlyViewed = (state.recentlyViewed || []).filter(item => item !== viewed); syncAccViewedCount(); await api('/api/recently-viewed/' + encodeURIComponent(type) + '/' + encodeURIComponent(id), { method: 'DELETE', silent: true }); }
   } catch (error) {
     // Not removed on the server: show it again.
     if (saved) putAccSaved(root, state.accSaved || []);
-    else { state.recentlyViewed = viewed ? [viewed, ...(state.recentlyViewed || [])] : state.recentlyViewed; putAccViewed(root); toast(error.message || 'មិនអាចដកចេញបានទេ។', 'error'); }
+    else { state.recentlyViewed = viewed ? [viewed, ...(state.recentlyViewed || [])] : state.recentlyViewed; putAccViewed(root); syncAccViewedCount(); toast(error.message || 'មិនអាចដកចេញបានទេ។', 'error'); }
   }
   return true;
 }
@@ -9283,10 +9319,14 @@ async function accMiniAction(event) {
   ACC_PHONE.addEventListener?.('change', () => {
     const open = $('view-profile')?.classList.contains('active');
     if (sheet.open) { if (accSheet.kind === 'tab') state.profileTab = 'overview'; closeAccSheet({ now: true }); }
+    if (ACC_PHONE.matches && ['viewed', 'security'].includes(state.profileTab)) state.profileTab = 'overview';  // their own drawers there
+    $('profileTabContent').querySelector('.hs-acc-mini')?.remove();
     if (open) void renderProfileTab();
   });
   document.addEventListener('click', event => {
     const t = event.target;
+    if (t.closest('#profileTabContent .hs-mini')) { void accMiniAction(event); return; }
+    if (t.closest('[data-acc-viewed-clear]')) { void clearRecentlyViewed(() => { putAccViewed($('accViewedBox')); syncAccViewedCount(); }); return; }
     if (t.closest('[data-acc-theme]')) { applySiteTheme(document.documentElement.dataset.theme === 'dark' ? 'colorful' : 'dark'); return; }
     if (t.closest('[data-acc-lang]')) {
       const now = window.SiteI18n?.locale || 'km';
@@ -9309,8 +9349,8 @@ function syncAccountSection(tab) {
   view.classList.toggle('is-section-open', tab !== 'overview' && !phone);
   if (phone && tab !== 'overview') openAccSheet('tab', ACC_SHEET_TITLES[tab] || ACCOUNT_SECTION_TITLES[tab], { mount: $('profileTabContent') });
   else if (accSheet.kind === 'tab') closeAccSheet({ now: !phone });
-  view.querySelectorAll('.hs-acc-nav [data-profile-tab]').forEach((b) => {
-    const active = b.dataset.profileTab === tab && !phone;
+  view.querySelectorAll('.hs-acc-nav :is([data-profile-tab], [data-open-viewed], [data-open-profile-modal])').forEach((b) => {
+    const active = (b.dataset.profileTab || (b.hasAttribute('data-open-viewed') ? 'viewed' : 'security')) === tab && !phone;
     b.classList.toggle('is-active', active);
     b.setAttribute('aria-current', active ? 'page' : 'false');
   });
@@ -9329,12 +9369,14 @@ function renderProfileTabSkeleton() {
 async function renderProfileTab() {
   if (!state.session) return;
   // The Admin is the shop, not a buyer: buyer sections are hidden for them (owner decision 2026-12-21).
-  if (isAdmin() && ['history', 'saved', 'addresses', 'reviews'].includes(state.profileTab)) state.profileTab = 'overview';
+  if (isAdmin() && ['history', 'saved', 'viewed', 'addresses', 'reviews'].includes(state.profileTab)) state.profileTab = 'overview';
   void syncAccountBadges();
   if (state.uxLastProfileTab !== state.profileTab) { state.uxLastProfileTab = state.profileTab; requestAnimationFrame(() => uxIn($('profileTabContent'))); }
+  if (state.profileTab !== 'security') accSecurityHome();
   syncAccountSection(state.profileTab);
   // Each tab sets its own count; clear the previous tab's ("4 ប្រកាស" showed on «ហាងរបស់ខ្ញុំ»).
   if ($('profileActivityCount')) $('profileActivityCount').textContent = '';
+  if (state.profileTab === 'security') { $('profileTabContent').replaceChildren($('accSecurityBody')); return; }
   const cancelSkeleton = typeof scheduleSkeleton === 'function' ? scheduleSkeleton(renderProfileTabSkeleton) : null;
   try {
     // The drawer lies over the account page, so that page must be there too.
@@ -9344,10 +9386,9 @@ async function renderProfileTab() {
     } else if (state.profileTab === 'saved') {
       const saved = await loadAllSaved();
       $('profileActivityCount').textContent = saved.length ? String(saved.length) : '';
-      if (ACC_PHONE.matches) putAccSaved($('profileTabContent'), saved);
-      else $('profileTabContent').innerHTML = saved.length
-        ? `<div class="acc-saved-grid">${saved.map(savedEntryCard).join('')}</div>`
-        : accountNoneHtml('មិនទាន់រក្សាទុកទំនិញ', 'ចុចបេះដូងលើទំនិញ ដើម្បីទុកមើលពេលក្រោយ។');
+      putAccSaved($('profileTabContent'), saved);
+    } else if (state.profileTab === 'viewed') {
+      await renderAccountViewedTab();
     } else if (state.profileTab === 'history') {
       const [allOrders, offers] = await Promise.all([loadOrders(), loadOffers()]);
       const filter = ACCOUNT_ORDER_GROUPS[state.orderFilter] ? state.orderFilter : 'all';
@@ -13758,6 +13799,7 @@ function renderViewedList() {
 // «បានរក្សាទុក»: right-side panel like the cart (products, jobs, real estate).
 async function openSavedDrawer() {
   if (!requireLogin()) return;
+  if (accPanelOn()) { openAccPanel('saved'); return; }
   bindSavedDrawer();
   openModal('savedDrawer');
   const list = $('savedDrawerList');
@@ -13797,6 +13839,7 @@ function bindSavedDrawer() {
 }
 async function openViewedDrawer() {
   if (!requireLogin()) return;
+  if (accPanelOn()) { openAccPanel('viewed'); return; }
   openModal('viewedDrawer');
   const list = $('viewedList');
   if (!state.recentlyViewed) list.innerHTML = Array.from({ length: 4 }, () => '<div class="viewed-row is-loading"><span class="skeleton viewed-thumb"></span><span class="viewed-info"><span class="skeleton" style="width:70%;height:12px"></span><span class="skeleton" style="width:40%;height:10px"></span></span></div>').join('');
@@ -13833,12 +13876,7 @@ function bindViewedDrawer() {
       catch (error) { toast(error.message || 'មិនអាចដកចេញបានទេ។', 'error'); }
     }
   });
-  $('viewedClear')?.addEventListener('click', async () => {
-    const ok = await appDialog({ mode: 'confirm', title: 'សម្អាតបញ្ជីដែលបានមើល?', message: 'បញ្ជីនេះនឹងត្រូវលុបចេញពីគណនីរបស់អ្នក។', confirmLabel: 'សម្អាតទាំងអស់', danger: true });
-    if (!ok) return;
-    try { await api('/api/recently-viewed', { method: 'DELETE' }); state.recentlyViewed = []; renderViewedList(); }
-    catch (error) { toast(error.message || 'មិនអាចសម្អាតបញ្ជីបានទេ។', 'error'); }
-  });
+  $('viewedClear')?.addEventListener('click', () => void clearRecentlyViewed(renderViewedList));
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && drawer.classList.contains('open')) closeModal('viewedDrawer'); });
   document.addEventListener('click', event => { if (event.target.closest('[data-open-viewed]')) { event.preventDefault(); if (ACC_PHONE.matches && requireLogin()) void openAccViewed(); else void openViewedDrawer(); } });
 }
@@ -16125,7 +16163,7 @@ function bindEvents() {
     catch (err) { toast(err.message || 'មិនអាចដាក់ពាក្យបានទេ។', 'error'); }
   });
 
-  const selectProfileTab = (tab) => { if (!['overview', 'saved', 'history', 'my-posts', 'seller', 'reviews', 'addresses', 'follows'].includes(tab) || !requireLogin()) return; state.profileTab = tab; state.orderFilter = 'all'; document.querySelectorAll('[data-profile-tab]').forEach((b) => { const active = b.dataset.profileTab === tab; b.classList.toggle('is-active', active); b.classList.toggle('active', active); }); void renderProfileTab(); };
+  const selectProfileTab = (tab) => { if (!['overview', 'saved', 'viewed', 'history', 'my-posts', 'seller', 'reviews', 'addresses', 'follows'].includes(tab) || !requireLogin()) return; state.profileTab = tab; state.orderFilter = 'all'; document.querySelectorAll('[data-profile-tab]').forEach((b) => { const active = b.dataset.profileTab === tab; b.classList.toggle('is-active', active); b.classList.toggle('active', active); }); void renderProfileTab(); };
   document.querySelectorAll('[data-profile-tab]').forEach((b) => b.addEventListener('click', () => { selectProfileTab(b.dataset.profileTab); if (!ACC_PHONE.matches && window.matchMedia('(max-width: 860px)').matches) window.scrollTo({ top: 0 }); }));
   document.querySelectorAll('[data-profile-jump]').forEach((b) => b.addEventListener('click', () => selectProfileTab(b.dataset.profileJump)));
   $('profileForm')?.addEventListener('submit', async (e) => {
@@ -16140,6 +16178,7 @@ function bindEvents() {
   document.querySelectorAll('[data-open-profile-modal]').forEach((button) => {
     button.addEventListener('click', () => {
       if (button.dataset.openProfileModal === 'telegramSecurityModal' && ACC_PHONE.matches) { openAccSheet('security', 'សុវត្ថិភាព', { mount: $('accSecurityBody') }); return; }
+      if (button.dataset.openProfileModal === 'telegramSecurityModal' && accPanelOn()) { openAccPanel('security'); return; }
       const dialog = $(button.dataset.openProfileModal);
       if (dialog && !dialog.open) {
         dialog.showModal();
