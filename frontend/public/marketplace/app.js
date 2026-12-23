@@ -281,6 +281,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "បង្ហាញឱ្យអតិថិជន": { km: "បង្ហាញឱ្យអតិថិជន", 'zh-CN': "对顾客显示", en: "Show to customers" },
   "Slide ទំព័រដើម": { km: "Slide ទំព័រដើម", 'zh-CN': "首页轮播图", en: "Home slides" },
   "បន្ថែមម៉ាក": { km: "បន្ថែមម៉ាក", 'zh-CN': "添加品牌", en: "Add brand" },
+  "មិនទាន់ស្គាល់ពាក្យនេះ៖ English និង 中文 នឹងឃើញជាខ្មែរ": { en: "This word is not known yet: English and Chinese visitors will see Khmer", 'zh-CN': "暂不认识这个词：英文和中文页面将显示高棉文" },
   "ស្វ័យប្រវត្តិ": { en: "auto", 'zh-CN': "自动" },
   "បានរក្សាទុក «{name}»": { km: "បានរក្សាទុក «{name}»", 'zh-CN': "已保存“{name}”", en: "«{name}» saved" },
   "បានរក្សាទុក «{name}»។ ប្រព័ន្ធដាក់ប្រភេទទៅកន្លែងត្រឹមត្រូវឱ្យហើយ។": { en: "Saved “{name}”. Categories were put in their right places.", 'zh-CN': "已保存“{name}”，分类已自动归位。" },
@@ -3424,6 +3425,16 @@ window.addEventListener('houtly:locale-change', () => {
   if (languageSelect && window.SiteI18n) languageSelect.value = window.SiteI18n.locale;
 });
 installMarketplaceDynamicTranslations();
+// Names the Admin typed are translated while drawing (shopNameText), so what shows them is drawn again.
+window.addEventListener('houtly:locale-change', () => queueMicrotask(() => {
+  const view = document.querySelector('.view.active')?.id;
+  if (view === 'view-category' && !state.booksPage) {
+    const crumb = $('categoryPageBreadcrumbSub'), name = window.HoutlySignboard?.nameOfCategory?.(state.activeSubcategory);
+    if (crumb && name) crumb.textContent = name;
+    renderProducts();
+  } else if (view === 'view-product' && state.currentProduct?.title) { const y = window.scrollY; renderProductDetail(); window.scrollTo({ top: y, behavior: 'instant' }); }
+  syncSeoHead();
+}));
 
 // One message at a time: a new one takes the place of the last instead of stacking (owner 2026-12-22).
 // Phones: a small pill just above the bottom bar, so it never covers the photo. Errors stay longer and can be closed.
@@ -4910,8 +4921,8 @@ function renderCategoryFilters() {
   if (sub !== 'all') {
     const open = typeRoot(state.activeDetailType), ofType = new Map();
     inSub.forEach(item => ofType.set(productTypeOf(item), (ofType.get(productTypeOf(item)) || 0) + 1));
-    const under = subcategoryTypeKids(category, sub, open).map(kid => ({ value: open + TYPE_MARK + kid, name: kid })).map(kid => ({ ...kid, count: inSub.filter(item => isProductOfType(item, kid.value)).length })).filter(kid => kid.count || kid.value === state.activeDetailType);
-    kids = subcategoryTypes(category, sub).filter(type => ofType.get(type) || type === open).map(type => link(`data-category-type="${esc(type)}"`, esc(type), ofType.get(type) || 0, { on: state.activeDetailType === type, kid: ' is-kid' })
+    const under = subcategoryTypeKids(category, sub, open).map(kid => ({ value: open + TYPE_MARK + kid, name: shopNameText(kid) })).map(kid => ({ ...kid, count: inSub.filter(item => isProductOfType(item, kid.value)).length })).filter(kid => kid.count || kid.value === state.activeDetailType);
+    kids = subcategoryTypes(category, sub).filter(type => ofType.get(type) || type === open).map(type => link(`data-category-type="${esc(type)}"`, esc(shopNameText(type)), ofType.get(type) || 0, { on: state.activeDetailType === type, kid: ' is-kid' })
       + (type === open ? under.map(kid => link(`data-category-type="${esc(kid.value)}"`, esc(kid.name), kid.count, { on: state.activeDetailType === kid.value, kid: ' is-kid is-kid-2' })).join('') : '')).join('');
   }
   // A category hidden by the Admin can still be open through its address.
@@ -11511,6 +11522,62 @@ const POST_GUESSES = [
   ['keyboards', /ក្តារចុច|ឃីបត|\bkeyboards?\b/], ['computer-mice', /ម៉ៅស៍|កណ្តុរ|\b(mouse|mice)\b/], ['chargers', /ឆ្នាំងសាក|ដុំសាក|\b(chargers?|power ?banks?|power adapters?)\b/],
   ['cables-adapters', /ខ្សែ|\b(cables?|hubs?|adapters?|dongles?|docks?)\b/], ['webcams', /\bwebcams?\b/], ['headphones-speakers', /ឧបករណ៍បំពង|កាសស្តាប់|\b(headphones?|headsets?|earphones?|earbuds?|speakers?)\b/]
 ];
+/* Names the Admin types (categories, types, section titles) in the visitor's language (owner 2026-12-24).
+   Shop words only, no service and no cost: a name is translated when every Khmer part of it is known, otherwise it stays as written. */
+const SHOP_WORDS = [
+  ['គ្រឿងបន្លាស់កុំព្យូទ័រ', 'Computer Accessories', '电脑配件'], ['គ្រឿងបន្លាស់ទូរស័ព្ទ', 'Phone Accessories', '手机配件'], ['គ្រឿងបន្លាស់', 'Accessories', '配件'], ['គ្រឿងកុំព្យូទ័រ', 'Computer Accessories', '电脑配件'],
+  ['អ៊ុតស្កុតកុំព្យូទ័រ|ស្កុតកុំព្យូទ័រ|ស្កុត laptop', 'Laptop Skins', '电脑贴膜'], ['អ៊ុតស្កុត|ស្កុត|skins|skin', 'Skins', '贴膜'], ['ស្ទីកឃ័រ|stickers|sticker', 'Stickers', '贴纸'],
+  ['បិតស្គ្រីន|បិទស្គ្រីន|ហ្វីល|screen protectors|screen protector', 'Screen Protectors', '屏幕保护膜'], ['កញ្ចក់ការពារ|កញ្ចក់', 'Tempered Glass', '钢化膜'],
+  ['ក្តារចុច|ឃីបត|keyboards|keyboard', 'Keyboards', '键盘'], ['បន្ទះដាក់ mouse|កម្រាល mouse|កម្រាលម៉ៅស៍|mouse pads|mouse pad|mousepad', 'Mouse Pads', '鼠标垫'], ['ម៉ៅស៍|កណ្តុរ|mouse|mice', 'Mouse', '鼠标'],
+  ['កាបូបស្ពាយ|backpacks|backpack', 'Backpacks', '双肩包'], ['កាបូប laptop|កាបូបកុំព្យូទ័រ|laptop bags|laptop bag|bag laptop', 'Laptop Bags', '电脑包'], ['កាបូប|bags|bag', 'Bags', '包'],
+  ['ស្រោមទូរស័ព្ទ|សំបកទូរស័ព្ទ|phone cases|phone case', 'Phone Cases', '手机壳'], ['ស្រោម laptop|ស្រោមកុំព្យូទ័រ|សំបក laptop', 'Laptop Cases', '电脑保护壳'], ['ស្រោមការពារ', 'Protective Cases', '保护壳'], ['ស្រោម|សំបក|cases|case|covers|cover', 'Cases', '保护壳'], ['sleeves|sleeve', 'Sleeves', '内胆包'],
+  ['cable connect', 'Cable Connect', '连接线'], ['ខ្សែសាក|charging cables|charging cable', 'Charging Cables', '充电线'], ['ខ្សែភ្ជាប់', 'Connection Cables', '连接线'], ['ខ្សែ|cables|cable', 'Cables', '线缆'], ['hubs|hub', 'Hubs', '扩展坞'], ['adapters|adapter|អាដាប់ទ័រ', 'Adapters', '转接头'],
+  ['ឆ្នាំងសាក|ដុំសាក|chargers|charger', 'Chargers', '充电器'], ['ថ្មបម្រុង|power banks|power bank|powerbank', 'Power Banks', '充电宝'], ['ថ្ម|batteries|battery', 'Batteries', '电池'],
+  ['កាមេរ៉ា webcam|webcams|webcam', 'Webcams', '网络摄像头'], ['កាមេរ៉ា|cameras|camera', 'Cameras', '摄像头'], ['មីក្រូហ្វូន|microphones|microphone', 'Microphones', '麦克风'],
+  ['កាសស្តាប់|កាស|headphones|headphone|headsets|headset', 'Headphones', '耳机'], ['earphones|earphone|earbuds', 'Earphones', '入耳式耳机'], ['ឧបករណ៍បំពងសំឡេង|ធុងបាស|speakers|speaker', 'Speakers', '音箱'],
+  ['ជើងទ្រទូរស័ព្ទ|ជើងទូរស័ព្ទ|phone holders|phone holder|phone stands|phone stand', 'Phone Holders', '手机支架'], ['ជើងទ្រ laptop|ជើងទម្រ laptop|laptop stands|laptop stand', 'Laptop Stands', '电脑支架'], ['ជើងទ្រ|ជើងទម្រ|stands|stand|holders|holder', 'Stands', '支架'],
+  ['កង្ហារ laptop|កង្ហារត្រជាក់|cooling pads|cooling pad|coolers|cooler', 'Cooling Pads', '散热器'], ['កង្ហារ|fans|fan', 'Fans', '风扇'], ['usb flash|flash drives|flash drive|ហ្វ្លាស', 'Flash Drives', 'U盘'], ['កាតមេម៉ូរី|memory cards|memory card', 'Memory Cards', '存储卡'], ['ហាតឌីស|hard disks|hard disk|hard drives|hard drive', 'Hard Drives', '硬盘'],
+  ['ទឹកលាង|ទឹកសម្អាត|ទឹកជូត', 'Cleaning Liquid', '清洁液'], ['សម្ភារសម្អាត|cleaning kits|cleaning kit|cleaner', 'Cleaning Kits', '清洁套装'], ['ក្រណាត់ជូត|ក្រណាត់', 'Cleaning Cloths', '清洁布'], ['កន្ត្រៃ|scissors', 'Scissors', '剪刀'], ['កាវ|ស្កុតជាប់', 'Adhesive', '胶'], ['ឧបករណ៍|tools|tool', 'Tools', '工具'],
+  ['ភ្លើង led|ភ្លើង|lights|light', 'Lights', '灯'], ['ម៉ូនីទ័រ|អេក្រង់|monitors|monitor', 'Monitors', '显示器'], ['ព្រីនទ័រ|ម៉ាស៊ីនព្រីន|printers|printer', 'Printers', '打印机'], ['រ៉ោតទ័រ|routers|router', 'Routers', '路由器'], ['ឧបករណ៍លេងហ្គេម|controllers|controller|joystick', 'Game Controllers', '游戏手柄'],
+  ['ទូរស័ព្ទ|phones|phone', 'Phone', '手机'], ['កុំព្យូទ័រយួរដៃ|laptops|laptop', 'Laptop', '笔记本电脑'], ['កុំព្យូទ័រ|computers|computer', 'Computer', '电脑'], ['នាឡិកា|smartwatch|watch', 'Watch', '手表'],
+  ['ការពារ', 'Protective', '保护'], ['ឥតខ្សែ|wireless', 'Wireless', '无线'], ['មានខ្សែ|wired', 'Wired', '有线'], ['ហ្គេម|gaming', 'Gaming', '游戏'], ['ថ្មី', 'New', '新款'], ['ប្រើរួច|មួយទឹក', 'Used', '二手'], ['លក់ដាច់', 'Best-selling', '热销'], ['បញ្ចុះតម្លៃ', 'Discounted', '特价'], ['ដើម|original', 'Original', '原装'], ['ធំ', 'Large', '大号'], ['តូច', 'Small', '小号'],
+  ['កាដូ', 'Gifts', '礼品'], ['ផ្សេងៗ|ផ្សេងទៀត|others|other', 'Other', '其他'], ['ទំនិញ|ផលិតផល|products|product', 'Products', '商品'], ['និង|and', '&', '和']
+];
+const SHOP_WORD_LIST = SHOP_WORDS.flatMap(([words, en, zh]) => words.split('|').map(word => ({ word: searchText(word), en, zh }))).sort((a, b) => b.word.length - a.word.length);
+// '' = not everything is known.
+function shopWordsIn(name, locale) {
+  const text = searchText(name), key = locale === 'en' ? 'en' : 'zh', parts = [];
+  if (!text || locale === 'km') return '';
+  // A name in Latin letters already reads well in English.
+  if (locale === 'en' && !/[\u1780-\u17ff]/.test(text)) return String(name).trim();
+  let rest = text;
+  while (rest) {
+    const hit = SHOP_WORD_LIST.find(({ word }) => rest.startsWith(word) && (/[^a-z0-9]$/.test(word) || !/^[a-z0-9]/.test(rest.slice(word.length))));
+    if (hit) { parts.push({ text: hit[key], known: true }); rest = rest.slice(hit.word.length).trimStart(); continue; }
+    const plain = /^[^\s\u1780-\u17ff]+/.exec(rest);   // a brand, a size, a model
+    if (!plain) return '';
+    const last = parts.at(-1);   // «USB-C» stays one word
+    if (last && !last.known) last.text += ' ' + plain[0]; else parts.push({ text: plain[0], known: false });
+    rest = rest.slice(plain[0].length).trimStart();
+  }
+  if (!parts.some(part => part.known)) return '';
+  // Brands and sizes as the Admin wrote them.
+  parts.filter(part => !part.known).forEach(part => { const own = new RegExp(part.text.split(' ').map(word => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[^\\p{L}\\p{N}]+'), 'iu').exec(String(name)); if (own) part.text = own[0]; });
+  // Khmer puts the thing first and what kind it is after it; English and Chinese the other way round. «A និង B» stays in order.
+  if (/^[\u1780-\u17ff]/.test(text)) { const and = parts.findIndex(part => part.text === '&' || part.text === '和'); if (and < 0) parts.reverse(); else parts.splice(0, parts.length, ...parts.slice(0, and).reverse(), parts[and], ...parts.slice(and + 1).reverse()); }
+  return parts.map(part => part.text).join(' ').replace(/([\u4e00-\u9fff]) (?=[\u4e00-\u9fff])/g, '$1');
+}
+// `value` = the built-in category a name stands for: its own translation is better than none.
+function shopNameText(name, value = '', locale = window.SiteI18n?.locale || 'km') {
+  const own = String(name || '').trim();
+  if (!own || locale === 'km') return own;
+  const ready = marketplaceUiTextForLocale(own, locale);
+  if (ready !== own) return ready;
+  const words = shopWordsIn(own, locale);
+  if (words) return words;
+  const slug = value && getMarketplaceSubcategories('computer_accessories').find(row => row.value === value)?.slug;
+  return slug && POST_GUESSES.find(([place]) => place === slug)?.[1].test(searchText(own)) ? marketplaceUiTextForLocale(value, locale) : own;
+}
 // The category whose word comes first in the name: «កាបូបដាក់ Mouse» is a bag. '' = nothing known.
 function guessPostSubcategory(title) {
   const text = searchText(title), rows = getMarketplaceSubcategories('computer_accessories').filter(row => !adminRemoved.has(row.value));
@@ -11518,7 +11585,7 @@ function guessPostSubcategory(title) {
   const note = (row, at, size) => { if (row && at >= 0 && (!best || at < best.at || at === best.at && size > best.size)) best = { value: row.value, at, size }; };
   POST_GUESSES.forEach(([slug, words]) => { const hit = words.exec(text); if (hit) note(rows.find(row => row.slug === slug), hit.index, hit[0].length); });
   // The Admin's own names count too.
-  rows.forEach(row => { const name = searchText(window.HoutlySignboard?.nameOfCategory?.(row.value) || (row.slug.startsWith('c-') ? row.value : '')); if (name.length > 2) note(row, /^[a-z0-9 ]+$/.test(name) ? (' ' + text + ' ').indexOf(' ' + name + ' ') : text.indexOf(name), name.length); });
+  rows.forEach(row => { const name = searchText(window.HoutlySignboard?.typedCategoryName?.(row.value) || (row.slug.startsWith('c-') ? row.value : '')); if (name.length > 2) note(row, /^[a-z0-9 ]+$/.test(name) ? (' ' + text + ' ').indexOf(' ' + name + ' ') : text.indexOf(name), name.length); });
   return best?.value || '';
 }
 // The longest word of a list that stands in the name; Khmer has no spaces between words.
