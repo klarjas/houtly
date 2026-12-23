@@ -5970,21 +5970,16 @@ function refreshMainCategoryChips() {
   const html = mainCategoryChipsHtml(active);
   if (tiles.innerHTML !== html) tiles.innerHTML = html;
 }
-// Category drawer («មើលទាំងអស់ →» on home and «ប្រភេទ» in the phone bar): every category with its drawing and item count.
+// Category drawer («មើលទាំងអស់ →» on home and «ប្រភេទ» in the phone bar): «all goods» as a line, then every category as a picture tile (no counts).
 function renderCategoryDrawer() {
   const root = $('categoryDrawerGrid'); if (!root) return;
   const onCategory = $('view-category')?.classList.contains('active');
-  const items = state.products.filter(item => item.listing_type === 'product' && item.category === 'computer_accessories');
-  // Counts only when the whole list is loaded, so a number is never too small.
-  const complete = items.length > 0 && !state.searchTerm && !state.listingsHasMore;
-  const counts = new Map();
-  items.forEach(item => { const sub = inferMarketplaceSubcategory(item); counts.set(sub, (counts.get(sub) || 0) + 1); });
-  const cell = (sub, art, name, count) => {
+  const cell = (sub, art, name, more = '') => {
     const on = onCategory && (state.activeSubcategory || 'all') === sub;
-    return `<button type="button" class="hc-drawer-cell" data-cat-drawer-go="computer_accessories" data-cat-drawer-sub="${esc(sub)}"${on ? ' aria-current="page"' : ''}><span class="hc-drawer-art" aria-hidden="true">${art}</span><span class="hc-drawer-name">${name}</span>${complete && count ? `<small>${count} មុខ</small>` : ''}</button>`;
+    return `<button type="button" class="hc-drawer-cell" data-cat-drawer-go="computer_accessories" data-cat-drawer-sub="${esc(sub)}"${on ? ' aria-current="page"' : ''}><span class="hc-drawer-art" aria-hidden="true">${art}</span><span class="hc-drawer-name">${name}</span>${more}</button>`;
   };
-  root.innerHTML = cell('all', ic('grid', 24), 'ទំនិញទាំងអស់', items.length)
-    + (window.HoutlySignboard?.categories?.() || []).map(item => cell(item.value, item.art, item.name, counts.get(item.value) || 0)).join('');
+  root.innerHTML = cell('all', ic('grid', 22), 'ទំនិញទាំងអស់', '<span class="hc-drawer-go" aria-hidden="true">→</span>')
+    + (window.HoutlySignboard?.categories?.() || []).map(item => cell(item.value, item.art, item.name)).join('');
 }
 // Phone «តម្រង»: the filter sidebar slides in as a side drawer (same look as the cart panel).
 let categoryFilterDrawerRelease = null;

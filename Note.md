@@ -965,7 +965,7 @@ Approved from a live demo («អនុញ្ញាត»). Frontend only. Where t
 | `frontend/public/marketplace/app.js` — `productCard()`, `cardAge()`, `productArt()` | The shared card, short age and the category drawing used without a photo; styles `.hc*` in `houtly-signboard.css` |
 | `frontend/public/marketplace/app.js` — `renderCategoryNav()` | Icon grid or type chips in `#hcCategoryNav`, back link `#hcCategoryBack`; called by `renderCategoryPage()` and `updateMarketplaceSubcategoryCounts()` |
 | `frontend/public/marketplace/app.js` — `SUBCATEGORY_TYPES.computer_accessories`, `PRODUCT_TYPE_GUESSES` | Types per category (keys = `MARKETPLACE_TAXONOMY` names), saved in `detail_type` by the posting form; guessed from the title when missing (e.g. Telegram posts) |
-| `frontend/public/marketplace/app.js` — `renderCategoryDrawer()` | Category drawer `#categoryDrawer`, opened by `[data-cat-drawer]` |
+| `frontend/public/marketplace/app.js` — `renderCategoryDrawer()` | Category drawer `#categoryDrawer`, opened by `[data-cat-drawer]`; «ទំនិញទាំងអស់» on one line, then picture tiles two a row, never a product count (owner 2026-12-23) |
 | `frontend/public/marketplace/app.js` — `specFilterValues()`, `renderCategoryFilters()` | Filter values and the whole filter list (Section 13.29); «fits» = spec `compatibility`; discount is stored as `activeSpecFilters.discount` |
 | `frontend/public/marketplace/houtly-signboard.js` — `categoryTiles()`, `categories()`, `setShopBanner()` | Icon grid, drawer rows and the drawn banner |
 | Tests | `npm run check`, `npm run translation:scan`; Playwright with mocked `/api/**`: 360, 390, 820, 1280 and 1440px, both themes, three languages |
