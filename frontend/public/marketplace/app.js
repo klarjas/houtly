@@ -281,6 +281,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "បង្ហាញឱ្យអតិថិជន": { km: "បង្ហាញឱ្យអតិថិជន", 'zh-CN': "对顾客显示", en: "Show to customers" },
   "Slide ទំព័រដើម": { km: "Slide ទំព័រដើម", 'zh-CN': "首页轮播图", en: "Home slides" },
   "បន្ថែមម៉ាក": { km: "បន្ថែមម៉ាក", 'zh-CN': "添加品牌", en: "Add brand" },
+  "ស្វ័យប្រវត្តិ": { en: "auto", 'zh-CN': "自动" },
   "បានរក្សាទុក «{name}»": { km: "បានរក្សាទុក «{name}»", 'zh-CN': "已保存“{name}”", en: "«{name}» saved" },
   "បានរក្សាទុក «{name}»។ ប្រព័ន្ធដាក់ប្រភេទទៅកន្លែងត្រឹមត្រូវឱ្យហើយ។": { en: "Saved “{name}”. Categories were put in their right places.", 'zh-CN': "已保存“{name}”，分类已自动归位。" },
   "បានរក្សាទុកលំដាប់": { km: "បានរក្សាទុកលំដាប់", 'zh-CN': "顺序已保存", en: "Order saved" },
@@ -11502,6 +11503,77 @@ async function openPropertyListingForm() {
   openModal('propertyFormModal');
   await finishPostingFormLocation(form, draft);
 }
+/* The product name fills the rest (owner 2026-12-24, «ផុស auto»): category, type, brand, connection and colour.
+   Only empty boxes and boxes it filled itself are touched; what the Admin chose is never changed. */
+const POST_GUESSES = [
+  ['computer-skins-wraps', /ស្កុត|\b(skins?|wraps?)\b/], ['phone-screen-protectors', /បិ[តទ]ស្គ្រីន|\bscreen protectors?\b|\btempered glass\b/],
+  ['laptop-bags', /កាបូប|\b(bags?|backpacks?|sleeves?|messenger)\b/], ['phone-accessories', /ស្រោម|\b(cases?|covers?|phone (holder|stand))\b/],
+  ['keyboards', /ក្តារចុច|ឃីបត|\bkeyboards?\b/], ['computer-mice', /ម៉ៅស៍|កណ្តុរ|\b(mouse|mice)\b/], ['chargers', /ឆ្នាំងសាក|ដុំសាក|\b(chargers?|power ?banks?|power adapters?)\b/],
+  ['cables-adapters', /ខ្សែ|\b(cables?|hubs?|adapters?|dongles?|docks?)\b/], ['webcams', /\bwebcams?\b/], ['headphones-speakers', /ឧបករណ៍បំពង|កាសស្តាប់|\b(headphones?|headsets?|earphones?|earbuds?|speakers?)\b/]
+];
+// The category whose word comes first in the name: «កាបូបដាក់ Mouse» is a bag. '' = nothing known.
+function guessPostSubcategory(title) {
+  const text = searchText(title), rows = getMarketplaceSubcategories('computer_accessories').filter(row => !adminRemoved.has(row.value));
+  let best = null;
+  const note = (row, at, size) => { if (row && at >= 0 && (!best || at < best.at || at === best.at && size > best.size)) best = { value: row.value, at, size }; };
+  POST_GUESSES.forEach(([slug, words]) => { const hit = words.exec(text); if (hit) note(rows.find(row => row.slug === slug), hit.index, hit[0].length); });
+  // The Admin's own names count too.
+  rows.forEach(row => { const name = searchText(window.HoutlySignboard?.nameOfCategory?.(row.value) || (row.slug.startsWith('c-') ? row.value : '')); if (name.length > 2) note(row, /^[a-z0-9 ]+$/.test(name) ? (' ' + text + ' ').indexOf(' ' + name + ' ') : text.indexOf(name), name.length); });
+  return best?.value || '';
+}
+// The longest word of a list that stands in the name; Khmer has no spaces between words.
+function guessPostWord(title, words) {
+  const text = ' ' + searchText(title) + ' ';
+  // «Black» in the name picks «ខ្មៅ».
+  return words.filter(word => [word, marketplaceUiTextForLocale(word, 'en')].some(form => { const own = searchText(form); return own.length > 1 && text.includes(/^[a-z0-9 ]+$/.test(own) ? ' ' + own + ' ' : own); })).sort((a, b) => b.length - a.length)[0] || '';
+}
+let postAuto = {}, postAutoWriting = false;
+const postAutoInput = key => key === 'sub' ? $('productSubcategory') : key === 'type' ? $('productDetailType') : $('productSpecificationFields').querySelector('input:not([type="hidden"])[data-listing-spec="' + key + '"]');
+function markPostAuto() {
+  ['sub', 'type', 'brand', 'connectivity', 'color'].forEach(key => {
+    const input = postAutoInput(key), label = input?.closest('label')?.querySelector('.label'), on = Boolean(input?.value && input.value === postAuto[key]);
+    if (!label) return;
+    const mark = label.querySelector('.pf-auto');
+    if (on && !mark) label.insertAdjacentHTML('beforeend', '<em class="pf-auto">' + esc(marketplaceUiText('ស្វ័យប្រវត្តិ')) + '</em>'); else if (!on) mark?.remove();
+  });
+}
+function fillPostFromTitle() {
+  const form = $('productForm'), title = $('productTitle').value.trim();
+  if ($('productCategory').value !== 'computer_accessories' || form.dataset.restoringPostingDraft === 'true') return;
+  const put = (key, value) => {
+    const input = postAutoInput(key);
+    if (!input || input.value === value || input.value && input.value !== postAuto[key]) return false;
+    if (!value && !postAuto[key]) return false;
+    input.value = value; postAuto[key] = value;
+    return true;
+  };
+  postAutoWriting = true;
+  try {
+    if (!isSkinForm()) {
+      const sub = guessPostSubcategory(title);
+      // A new post named «ស្កុត…» belongs in the skin form; choosing the form by hand settles it.
+      if (sub === PRODUCT_SKIN_SUBCATEGORY) {
+        if (!$('editProductId').value && !postAuto.kindChosen && (!$('productSubcategory').value || $('productSubcategory').value === postAuto.sub)) { setProductFormKind('skin'); postAuto.kind = true; }
+      } else if (put('sub', sub)) renderProductTypeOptions('computer_accessories', '');
+      const type = $('productSubcategory').value ? productTypeOf({ title, category: 'computer_accessories' }, $('productSubcategory').value) : '';
+      if ((type === '' || [...$('productDetailType').options].some(option => option.value === type)) && put('type', type)) renderProductSpecFields('computer_accessories');
+    } else if (postAuto.kind && guessPostSubcategory(title) !== PRODUCT_SKIN_SUBCATEGORY) { postAuto.kind = false; setProductFormKind('product'); postAutoWriting = false; fillPostFromTitle(); return; }
+    ['brand', 'connectivity', 'color'].forEach(key => { if (put(key, guessPostWord(title, postList(key).map(String)))) postAutoInput(key).dispatchEvent(new Event('change', { bubbles: true })); });
+  } finally { postAutoWriting = false; }
+  markPostAuto();
+}
+function bindPostAuto() {
+  let wait = 0;
+  $('productTitle').addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(fillPostFromTitle, 300); });
+  $('productTitle').addEventListener('change', () => { clearTimeout(wait); fillPostFromTitle(); });
+  // A box changed by hand is the Admin's from now on.
+  const byHand = event => {
+    if (postAutoWriting || event.target === $('productTitle')) return;
+    ['sub', 'type', 'brand', 'connectivity', 'color'].forEach(key => { if (event.target === postAutoInput(key)) postAuto[key] = undefined; });
+    markPostAuto();
+  };
+  $('productForm').addEventListener('change', byHand); $('productForm').addEventListener('input', byHand);
+}
 function collectListingSpecs(form, extraFields) {
   const specs = {};
   for (const input of form.querySelectorAll('[data-listing-spec]')) {
@@ -11591,7 +11663,7 @@ async function renderProductForm(product = null, kind = 'product') {
   const editedSub = product ? product.subcategory || product.listing_details?.subcategory || ownMarketplaceSubcategory(product) : '';
   modal.dataset.kind = product ? 'edit' : kind;
   modal.dataset.form = product ? (editedSub === PRODUCT_SKIN_SUBCATEGORY ? 'skin' : 'product') : kind;
-  postFieldsEditing = false; postListEditing = '';
+  postFieldsEditing = false; postListEditing = ''; postAuto = {}; markPostAuto();
   revokeProductImagePreviews();
   state.selectedProductImages = [];
   $('productForm').reset();
@@ -15229,12 +15301,15 @@ function bindEvents() {
   $('productKind').addEventListener('click', event => {
     const kind = event.target.closest('[data-product-kind]')?.dataset.productKind;
     if (!kind || (kind === 'skin') === isSkinForm()) return;
+    postAuto.kindChosen = true; postAuto.kind = false;
     setProductFormKind(kind);
+    if (kind !== 'skin') fillPostFromTitle();
     schedulePostingDraftSave($('productForm'), 'product');
   });
   $('productCategory').addEventListener('change', () => { renderProductTaxonomy($('productCategory').value); });
   $('productDetailType').addEventListener('change', () => renderProductSpecFields($('productCategory').value));
   $('productSubcategory').addEventListener('change', () => renderProductTypeOptions($('productCategory').value, ''));
+  bindPostAuto();
   bindListingImageAlbums();
   bindPostingDraftPersistence();
   applySiteTheme(document.documentElement.dataset.theme, false);
@@ -15457,6 +15532,8 @@ function bindEvents() {
     $('productStock').value = '1';
     renderProductImageAlbum(); updateShortDescriptionCounter(); updateProductYoutubePreview();
     clearPostingDraft('product', form);
+    // The kept details may follow the next name.
+    postAuto = { sub: $('productSubcategory').value, type: $('productDetailType').value }; ['brand', 'connectivity', 'color'].forEach(key => { postAuto[key] = postAutoInput(key)?.value; });
     postedInARow = true;
     form.querySelector('.pf-body').scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     $('productTitle').focus({ preventScroll: true });
