@@ -243,7 +243,10 @@
       var allowed = ['home', 'profile', 'admin', 'product', 'category', 'stock'];
       var rawHash = String(window.location.hash || '').replace(/^#/, '');
       if (rawHash === 'systems') { rawHash = 'category/systems'; window.history.replaceState(null, '', '#category/systems'); }
-      var parts = rawHash.split('/');
+      // Links are clean paths now («/category/…»); «#…» is only met on old links and when a sign-in comes back.
+      var pathRoute = window.location.pathname.replace(/^\/+|\/+$/g, '').replace(/^marketplace(\/index\.html)?$/, '').replace(/^shop(?=\/|$)/, 'store').replace(/^account$/, 'profile');
+      var signInReturn = /^(?:.*&)?(?:access_token|refresh_token|error|error_code|error_description)=/.test(rawHash);
+      var parts = (pathRoute || rawHash).split('/');
       if ((parts[0] === 'product' && ['job', 'real_estate'].includes(parts[1])) || (parts[0] === 'category' && parts[1] === 'jobs')) { window.history.replaceState(null, '', '#home'); rawHash = 'home'; parts = ['home']; }
       var hashView = parts[0] || '';
       var fromStorage = '';
@@ -258,7 +261,7 @@
 
       try {
         fromStorage = sessionStorage.getItem('houtly.activeView') || '';
-        if (!listingType && !productId && (hashView === 'product' || fromStorage === 'product')) {
+        if (!listingType && !productId && (hashView === 'product' || (signInReturn && fromStorage === 'product'))) {
           var storedListingType = sessionStorage.getItem('houtly.currentListingType') || '';
           var storedListingId = sessionStorage.getItem('houtly.currentListingId') || '';
           if (['job'].includes(storedListingType) && storedListingId) {
@@ -268,12 +271,14 @@
             productId = sessionStorage.getItem('houtly.currentProductId') || '';
           }
         }
-        if (!storeId && (hashView === 'store' || fromStorage === 'store')) {
+        if (!storeId && (hashView === 'store' || (signInReturn && fromStorage === 'store'))) {
           storeId = sessionStorage.getItem('houtly.currentStoreId') || '';
         }
       } catch (e) {}
 
-      var initial = categoryId ? 'category' : (allowed.includes(hashView) ? hashView : (allowed.includes(fromStorage) ? fromStorage : 'home'));
+      var initial = categoryId ? 'category' : (allowed.includes(hashView) ? hashView : (signInReturn && allowed.includes(fromStorage) ? fromStorage : 'home'));
+      // «/» is the home page, whatever this tab showed before. Only a sign-in goes back to the page it started from.
+      if (initial === 'category' && !categoryId) initial = 'home';
       if (initial === 'product' && !productId && !(listingType && listingId)) initial = 'home';
       if (initial === 'store' && !storeId) initial = 'home';
 
