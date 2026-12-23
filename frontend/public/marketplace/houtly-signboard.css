@@ -723,7 +723,7 @@ html[data-theme] .hc-cat-row > [aria-pressed="true"] { background: var(--hs-tint
 .hc-cat-all > span:first-child { display: grid; width: 48px; height: 48px; place-items: center; }
 .hc-cat-row .hc-cat-all svg { width: 28px; height: 28px; }
 .hc-cat-row button:focus-visible, .hc-back:focus-visible, .hc-drawer-cell:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: -2px; border-radius: 12px; }
-@media (hover: hover) { .hc-cat-row button:hover, .hc-drawer-cell:hover { color: var(--theme-accent); } }
+@media (hover: hover) { .hc-cat-row button:hover, .hc-drawer-cell:hover { color: var(--theme-accent); } html[data-theme] .hc-drawer-cell:hover { background: var(--theme-accent-soft); } }
 @media (max-width: 767px) {
   html body #view-category .category-page-breadcrumb { display: none; }
   .hc-back { display: block; }
@@ -751,16 +751,25 @@ html body #view-category #libraryPaymentHistoryOpen[hidden] { display: none; }
 html[data-theme] body:not(#hs) #view-category #categoryViewMount #categorySubcategoryTiles[hidden] { display: none; }
 @media (max-width: 767px) { html body #view-category #marketplaceCategoryPage { padding-bottom: 6px; } }
 
-/* ---- Category drawer: a grid like the one on home (owner 2026-12-22) ---- */
-.hc-drawer-list { display: grid; flex: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; gap: 8px 6px; min-height: 0; padding: 14px 12px calc(20px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; }
-.hc-drawer-cell { display: grid; align-content: start; justify-items: center; gap: 3px; min-width: 0; padding: 10px 2px 8px; border-radius: 14px; color: var(--theme-text); font-size: 14px; text-align: center; }
-.hc-drawer-art { display: grid; width: 64px; height: 64px; place-items: center; }
-.hc-drawer-art > :is(svg, .hs-cat-img) { width: 64px; height: 64px; border-radius: 12px; }
-.hc-drawer-cell:first-child .hc-drawer-art svg { width: 34px; height: 34px; }
+/* ---- Category drawer: «all goods» on one line, then picture tiles two a row like on home (owner 2026-12-23) ---- */
+#categoryDrawer .cart-panel { box-shadow: none; }
+#categoryDrawer .cart-head { padding: 10px 10px 10px 16px; border: 0; }
+#categoryDrawer .cart-close { width: 44px; height: 44px; color: #dc2626; }
+html[data-theme="dark"] #categoryDrawer .cart-close { color: #f87171; }
+.hc-drawer-list { display: grid; flex: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 10px; min-height: 0; padding: 0 16px calc(20px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; }
+.hc-drawer-cell { display: grid; min-width: 0; align-content: center; justify-items: center; gap: 6px; padding: 14px 8px 12px; border-radius: 8px; background: #fdf9fb; color: var(--theme-heading); font-size: 15px; font-weight: 500; text-align: center; transition: background-color .16s ease, color .16s ease; }
+html[data-theme="dark"] .hc-drawer-cell { background: #2f2f2f; }
+.hc-drawer-art { display: grid; width: 92px; height: 92px; place-items: center; }
+.hc-drawer-art > :is(svg, .hs-cat-img) { width: 92px; height: 92px; border-radius: 8px; }
+.hc-drawer-cell:first-child { display: flex; grid-column: 1 / -1; min-height: 52px; align-items: center; gap: 12px; padding: 0 16px; text-align: left; }
+.hc-drawer-cell:first-child .hc-drawer-art, .hc-drawer-cell:first-child .hc-drawer-art svg { flex: none; width: 24px; height: 24px; }
 .hc-drawer-name { display: -webkit-box; overflow: hidden; width: 100%; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.6; overflow-wrap: anywhere; }
-.hc-drawer-cell small { color: var(--theme-muted); font-size: 13px; font-weight: 400; }
+.hc-drawer-go { color: var(--hs-accent); font-size: 18px; }
 .hc-drawer-cell:active { opacity: .7; }
-.hc-drawer-cell[aria-current] { background: var(--hs-tint); color: var(--hs-accent); font-weight: 600; }
+.hc-drawer-cell[aria-current], html[data-theme="dark"] .hc-drawer-cell[aria-current] { background: var(--theme-accent-soft); color: var(--hs-accent); font-weight: 600; }
+
+/* the closed book-posting panel must not shade the right edge of every page */
+html:not(.book-drawer-open) .book-drawer { box-shadow: none; }
 
 /* ---- Find us: no surface; phone, map and Facebook with their own icons ---- */
 .hc-contact-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 6px 0; }
