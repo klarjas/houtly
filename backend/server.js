@@ -1109,8 +1109,27 @@ const DEFAULT_SITE_BRANDING = {
   heroTitle: 'ទិញលក់ងាយៗ នៅជិតអ្នក',
   heroSubtitle: 'ស្វែងរកទំនិញដែលអ្នកស្រឡាញ់ ឬដាក់លក់របស់ដែលអ្នកមិនប្រើ។ ភ្ជាប់អ្នកទិញ និងអ្នកលក់នៅទូទាំងប្រទេសកម្ពុជា។'
 };
+// Shop links for the footer (Admin › Brand & បដា). A link never saved uses the official one; an empty one hides its icon.
+const DEFAULT_CONTACT_LINKS = { telegram: 'https://t.me/houtlyshop', map: 'https://goo.gl/maps/JA7Sb58dUmDYzYg6A', facebook: 'https://web.facebook.com/houtlyshop' };
+const CONTACT_LINK_HOSTS = {
+  telegram: /^(www\.)?(t|telegram)\.me$/,
+  map: /^(goo\.gl|maps\.app\.goo\.gl|(www\.|maps\.)?google\.com(\.kh)?)$/,
+  facebook: /^((www|web|m)\.)?(facebook\.com|fb\.com|fb\.me|m\.me)$/
+};
+// null = not a link of that service.
+function contactLink(key, raw) {
+  const text = clean(raw, 300); if (!text) return '';
+  try {
+    const url = new URL(/^[a-z][a-z0-9+.-]*:/i.test(text) ? text : 'https://' + text);
+    return url.protocol === 'https:' && !url.username && !url.port && CONTACT_LINK_HOSTS[key].test(url.hostname) ? url.href : null;
+  } catch { return null; }
+}
+function siteContactLinks(saved) {
+  return Object.fromEntries(Object.entries(DEFAULT_CONTACT_LINKS).map(([key, fallback]) =>
+    [key, typeof saved?.[key] === 'string' ? contactLink(key, saved[key]) ?? fallback : fallback]));
+}
 async function getSiteBranding({ includeStorage = false } = {}){
-  const defaults = { ...DEFAULT_SITE_BRANDING, pwaShortName: DEFAULT_SITE_BRANDING.siteTitle, splashTitle: DEFAULT_SITE_BRANDING.siteTitle, splashSubtitle: DEFAULT_SITE_BRANDING.siteSubtitle, splashBackgroundColor: '#171A21', splashTextColor: '#FFFFFF', pwaThemeColor: '#1B2838', splashScreenUrl: '', siteLogoUrl: '', faviconUrl: '', heroImages: [], sidePosters: {} };
+  const defaults = { ...DEFAULT_SITE_BRANDING, contactLinks: DEFAULT_CONTACT_LINKS, pwaShortName: DEFAULT_SITE_BRANDING.siteTitle, splashTitle: DEFAULT_SITE_BRANDING.siteTitle, splashSubtitle: DEFAULT_SITE_BRANDING.siteSubtitle, splashBackgroundColor: '#171A21', splashTextColor: '#FFFFFF', pwaThemeColor: '#1B2838', splashScreenUrl: '', siteLogoUrl: '', faviconUrl: '', heroImages: [], sidePosters: {} };
   if(!supabase)return defaults;
   const {data,error}=await supabase.from('site_settings').select('value,updated_at').eq('key','site_branding').maybeSingle();
   if(error){console.error('Could not read website branding:',error.message);return defaults}
@@ -1129,7 +1148,7 @@ async function getSiteBranding({ includeStorage = false } = {}){
   while(heroImages.length&&!heroImages[heroImages.length-1].url)heroImages.pop();
   const splashScreenFileId=clean(value.splashScreenFileId,2048),splashVersion=clean(value.splashScreenVersion,80)||data?.updated_at||'1';
   const splashScreenUrl=splashScreenFileId?'/api/site/splash?v='+encodeURIComponent(splashVersion):'';
-  return {siteLogoUrl,faviconUrl,siteTitle:clean(value.siteTitle,80)||DEFAULT_SITE_BRANDING.siteTitle,siteSubtitle:clean(value.siteSubtitle,120)||DEFAULT_SITE_BRANDING.siteSubtitle,pwaShortName:clean(value.pwaShortName,24)||clean(value.siteTitle,24)||DEFAULT_SITE_BRANDING.siteTitle,splashTitle:clean(value.splashTitle,80)||clean(value.siteTitle,80)||DEFAULT_SITE_BRANDING.siteTitle,splashSubtitle:clean(value.splashSubtitle,160)||clean(value.siteSubtitle,120)||DEFAULT_SITE_BRANDING.siteSubtitle,splashBackgroundColor:/^#[0-9a-f]{6}$/i.test(value.splashBackgroundColor||'')?value.splashBackgroundColor:'#171A21',splashTextColor:/^#[0-9a-f]{6}$/i.test(value.splashTextColor||'')?value.splashTextColor:'#FFFFFF',pwaThemeColor:/^#[0-9a-f]{6}$/i.test(value.pwaThemeColor||'')?value.pwaThemeColor:'#1B2838',splashScreenUrl,...(includeStorage?{faviconFileId,faviconVersion,splashScreenFileId}:{}),heroBadge:clean(value.heroBadge,100)||DEFAULT_SITE_BRANDING.heroBadge,heroTitle:clean(value.heroTitle,160)||DEFAULT_SITE_BRANDING.heroTitle,heroSubtitle:clean(value.heroSubtitle,600)||DEFAULT_SITE_BRANDING.heroSubtitle,heroImages,sidePosters:Object.fromEntries(['top','middle','tall'].map(slot=>{
+  return {siteLogoUrl,faviconUrl,contactLinks:siteContactLinks(value.contactLinks),siteTitle:clean(value.siteTitle,80)||DEFAULT_SITE_BRANDING.siteTitle,siteSubtitle:clean(value.siteSubtitle,120)||DEFAULT_SITE_BRANDING.siteSubtitle,pwaShortName:clean(value.pwaShortName,24)||clean(value.siteTitle,24)||DEFAULT_SITE_BRANDING.siteTitle,splashTitle:clean(value.splashTitle,80)||clean(value.siteTitle,80)||DEFAULT_SITE_BRANDING.siteTitle,splashSubtitle:clean(value.splashSubtitle,160)||clean(value.siteSubtitle,120)||DEFAULT_SITE_BRANDING.siteSubtitle,splashBackgroundColor:/^#[0-9a-f]{6}$/i.test(value.splashBackgroundColor||'')?value.splashBackgroundColor:'#171A21',splashTextColor:/^#[0-9a-f]{6}$/i.test(value.splashTextColor||'')?value.splashTextColor:'#FFFFFF',pwaThemeColor:/^#[0-9a-f]{6}$/i.test(value.pwaThemeColor||'')?value.pwaThemeColor:'#1B2838',splashScreenUrl,...(includeStorage?{faviconFileId,faviconVersion,splashScreenFileId}:{}),heroBadge:clean(value.heroBadge,100)||DEFAULT_SITE_BRANDING.heroBadge,heroTitle:clean(value.heroTitle,160)||DEFAULT_SITE_BRANDING.heroTitle,heroSubtitle:clean(value.heroSubtitle,600)||DEFAULT_SITE_BRANDING.heroSubtitle,heroImages,sidePosters:Object.fromEntries(['top','middle','tall'].map(slot=>{
     const item=value.sidePosters?.[slot];if(!item||typeof item!=='object')return [slot,null];
     const fileId=clean(item.fileId||item.file_id,2048);
     return [slot,{url:fileId?mediaProxyUrl(fileId):normalizeMediaUrl(clean(item.url,2000)),...(includeStorage?{fileId}: {}),link:clean(item.link,2000),enabled:item.enabled!==false,alt:clean(item.alt,120)}];
@@ -1445,6 +1464,12 @@ app.patch('/api/admin/branding', authenticate, requireAdmin, upload.fields([{nam
   const splashError=splashScreen?imageUploadError(splashScreen,20*1024*1024):null;if(splashError)return fail(res,400,'Splash Screen: '+splashError);
   const bannerError=bannerFiles.map(file=>imageUploadError(file, 20 * 1024 * 1024)).find(Boolean);if(bannerError)return fail(res,400,'Banner: '+bannerError);
   const posterError=Object.values(posterFiles).map(file=>file?imageUploadError(file, 20 * 1024 * 1024):null).find(Boolean);if(posterError)return fail(res,400,'Poster: '+posterError);
+  const contactLinks={};
+  for(const key of Object.keys(DEFAULT_CONTACT_LINKS)){
+    if(!Object.prototype.hasOwnProperty.call(req.body,'contact_'+key))continue;
+    contactLinks[key]=contactLink(key,req.body['contact_'+key]);
+    if(contactLinks[key]===null)return fail(res,400,'Link ទំនាក់ទំនងហាងមិនត្រឹមត្រូវ។ សូមប្រើ link ពេញរបស់ Telegram, Google Maps ឬ Facebook។');
+  }
   const clearHeroImages=String(req.body.clearHeroImages||'')==='true',clearSplashImage=String(req.body.clearSplashImage||'')==='true',newlyUploaded=[];
   try{
     const {data:priorRow,error:readError}=await supabase.from('site_settings').select('value').eq('key','site_branding').maybeSingle();if(readError)throw readError;
@@ -1468,7 +1493,7 @@ app.patch('/api/admin/branding', authenticate, requireAdmin, upload.fields([{nam
     const splashVersion=newSplash?randomUUID():clean(prior.splashScreenVersion,80)||randomUUID();
     const splashFileId=newSplash?.fileId||(clearSplashImage?null:(priorSplashId||null));
     const logoFileId=newLogo?.fileId||priorLogoId||null,faviconFileId=newFavicon?.fileId||priorFaviconId||null;
-    const value={...prior,
+    const value={...prior,contactLinks:{...(prior.contactLinks||{}),...contactLinks},
       siteLogoUrl:logoFileId?'/api/site/logo?v='+encodeURIComponent(logoVersion):clean(prior.siteLogoUrl,2000),
       siteLogoFileId:logoFileId,siteLogoMessageId:newLogo?.messageId||clean(prior.siteLogoMessageId,40)||(prior.siteLogoFileId&&prior.siteLogoFileId===prior.faviconFileId?clean(prior.faviconMessageId,40):'')||null,siteLogoMimeType:newLogo?.mimeType||clean(prior.siteLogoMimeType,80)||(prior.siteLogoFileId&&prior.siteLogoFileId===prior.faviconFileId?clean(prior.faviconMimeType,80):'')||null,siteLogoVersion:logoVersion,
       faviconUrl:faviconFileId?'/api/site/favicon?v='+encodeURIComponent(faviconVersion):clean(prior.faviconUrl,2000),

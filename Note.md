@@ -27,6 +27,7 @@
 - Official address: ផ្លូវកម្ពុជាក្រោម (St.128), ផ្ទះលេខ 431Eo, ខាងលិចស្តុប D.N. (ស្តុប iBC) ប្រហែល 250 ម៉ែត្រ ជាប់ BRED BANK, ភ្នំពេញ។
 - Official map: https://goo.gl/maps/JA7Sb58dUmDYzYg6A
 - Official Facebook page: https://web.facebook.com/houtlyshop
+- Official Telegram: https://t.me/houtlyshop
 - Keep these contact details consistent across the public contact area and future Houtly business information. Do not reuse contact or infrastructure details from Phsar/7inOne.
 
 ## 1. Communication and decision authority
@@ -415,7 +416,7 @@ Decision (2026-12-15, replaces the WEBP-pages decision of the same day): books a
 
 ### Account page («គណនី», `/account`) — function and feature records
 
-Design rules: Section 13.21.
+Design rules: Sections 13.21 and 13.24 (phones).
 
 | Location | Purpose; caller / route; related files and tests |
 |---|---|
@@ -855,6 +856,19 @@ The owner approved the signboard storefront prototype for **frontend only** (pos
 - Frontend only; it uses the existing account, order, address, saved and Order Bot APIs.
 - 2026-12-21: in the Dark theme the header is plain (no sign edge or pink/blue band, one thin bottom line); the light theme keeps the sign. On PC the language button is an icon like the other header buttons.
 
+## 13.24 Owner decision — phone account page, drawers and footer (2026-12-23)
+
+Approved from a live demo («អនុញ្ញាត»). Where this section differs from 13.21, 13.22 or 13.23, this section applies.
+
+- **Account page on phones (≤767px):** one profile row (language and light / dark are icons beside «កែ»), then one surface with a 3 × 3 icon grid: បញ្ជាទិញ, រក្សាទុក, បានមើល, អាសយដ្ឋាន, ត្រូវវាយតម្លៃ, ការជូនដំណឹង, Telegram, សុវត្ថិភាព, ចាកចេញ. Blocks are 6px apart with 8px corners on `--hs-soft`. The Admin has one row of four (notices, Telegram, security, log out) under the shop tools. «ឆាតជាមួយ Admin» is only in the bottom bar.
+- **Drawer:** each item opens from the bottom edge over the page (square corners), not as its own page. One `<dialog id="accSheet">`: `openAccSheet()`, `closeAccSheet()`, `leaveAccSheet()` in `app.js`. It borrows the page's own node (`#profileTabContent`, `#accOrderBot`, `#notificationList`, `#accSecurityBody`) and puts it back on close; phone Back closes it (`overlayBackGuard()`). A dialog is in the browser's top layer, so `toast()` and `appDialog()` place themselves inside it while it is open. PC keeps sections on the right and the old dialogs.
+- **Saved and viewed on phones:** small rows, two side by side (`accMiniHtml()`), with cart and a red ✕; a tap opens the product. A product whose options are unknown or must be chosen opens its page instead of going in the cart.
+- **Empty orders:** no «មិនទាន់មានការបញ្ជាទិញ» block on the account page (phone and PC); it shows only inside «បញ្ជាទិញ».
+- **«ចាកចេញ» always asks first:** `confirmLogout()` (drawer on the phone account page, `appDialog()` elsewhere).
+- **Footer:** no «ហាងលក់ Accessories» and no rules link (the rules stay in sign-up and the PC account menu). Phones: sign, two numbers, Telegram / ផែនទី / Facebook with names (brand colours in the light theme, white lines in dark), then «© រក្សាសិទ្ធិដោយ ហ៊ួត លី» and the short address. PC: sign, ©, ទំព័រដើម, គណនី. The back-to-top button stays above the footer on phones.
+- **Product page on phones:** no «ទីតាំង» block, the footer has it. PC keeps the «ទីតាំង» tab.
+- **Shop links (backend change within this approval, no schema change):** Admin › Brand & បដា › «Link ទំនាក់ទំនងហាង» sets Telegram, map and Facebook, stored in `site_settings.site_branding.contactLinks`, sent as `contact_telegram|map|facebook` to `PATCH /api/admin/branding`, checked by `contactLink()` (https and that service's own host only) and returned in `siteBranding.contactLinks`. Never saved = the official link; empty = the icon is hidden. Used by the footer and the PC «ទីតាំង» tab (`applyContactLinks()`, `[data-foot-telegram|map|facebook]`).
+
 ## 13.22 Owner decision — home layout with banner (2026-12-21)
 
 - Left column: the Admin banner (`#homeTopCarousel`, images from «Brand & បដា»; the old text overlay is hidden), then «ផលិតផលទើបមកដល់» (3 newest products that are not skins) and «ស្កុតទើបមកដល់» (3 newest skins). A row with nothing in it is hidden from customers.
@@ -908,8 +922,8 @@ Approved from a live demo («អនុញ្ញាត»). Frontend only. Where t
 - **Banner:** with no banner picture in Brand & បដា, a drawn shop banner shows (product photos no longer fill it). An Admin picture always wins.
 - **Category page:** «ទំនិញទាំងអស់» shows every category as an icon grid. Inside a category the other categories are not shown, only its own types (Mouse → Cable, Bluetooth, Wireless 2.4G). The sidebar holds filters only.
 - **Filters:** condition, sort, brand, price from–to, colour, «ត្រូវនឹងម៉ូដែល / ទំហំ» (inside a category only) and «មានបញ្ចុះតម្លៃ». Brand, colour and «fits» show only when there are two or more choices. One «fits» field may hold several models separated by commas.
-- **Product page on phones:** no report button, no view count, one code only, real category and type, quantity stepper. Contact: «មករកយើង» with Call, Map and Facebook in their own icons (Simple Icons, Font Awesome Free), numbers and address together, no surface. The Telegram button waits for the owner's link.
-- Footer shows the sign lettering and «ហាងលក់ Accessories».
+- **Product page on phones:** no report button, no view count, one code only, real category and type, quantity stepper. Contact: «មករកយើង» with Call, Map and Facebook in their own icons (Simple Icons, Font Awesome Free), numbers and address together, no surface. (The contact block on phones was removed 2026-12-23, see 13.24.)
+- Footer: see 13.24.
 
 | Location | Purpose; caller / route; related files and tests |
 |---|---|
