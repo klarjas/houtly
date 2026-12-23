@@ -680,6 +680,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ការភ្ជាប់": { 'zh-CN': "连接方式", en: "Connection" },
   "រហូតដល់ ១០ រូប": { 'zh-CN': "最多 10 张", en: "Up to 10 photos" },
   "រូបមេ": { 'zh-CN': "主图", en: "Main photo" },
+  "អូសដើម្បីប្តូរលំដាប់ ចុចដើម្បីធ្វើជារូបមេ": { 'zh-CN': "拖动可调整顺序，点击可设为主图", en: "Drag to reorder, click to make it the main photo" },
   "កំណត់ជារូបមេ": { 'zh-CN': "设为主图", en: "Make main photo" },
   // Admin › ទំព័រដើម › ប្រភេទ
   "ឈ្មោះប្រភេទរងថ្មី": { 'zh-CN': "新子分类名称", en: "New sub-category name" },
@@ -9835,12 +9836,101 @@ function renderProductImageAlbum() {
   const removeButton = index => '<button type="button" class="pf-rm" data-product-image-remove="' + index + '" aria-label="ដករូបចេញ" title="ដករូបចេញ">' + ic('x', 12) + '</button>';
   album.innerHTML = images.length ? images.map((item, index) => {
     const src = item.kind === 'new' ? item.previewUrl : item.image_url;
-    const image = '<img src="' + esc(src) + '" alt="រូបភាពផលិតផល ' + (index + 1) + '">';
-    return '<div class="product-album-item pf-photo' + (index ? '' : ' is-main') + '">' +
-      (index ? '<button type="button" class="pf-main" data-product-image-main="' + index + '" aria-label="កំណត់ជារូបមេ" title="កំណត់ជារូបមេ">' + image + '</button>' : image + '<span class="pf-tag">រូបមេ</span>') + removeButton(index) + '</div>';
+    // Every photo has the same markup, so dragging only moves nodes; the first one is the main photo.
+    return '<div class="product-album-item pf-photo' + (index ? '' : ' is-main') + '"><button type="button" class="pf-main" aria-label="' + marketplaceUiText('អូសដើម្បីប្តូរលំដាប់ ចុចដើម្បីធ្វើជារូបមេ') + '" title="' + marketplaceUiText('អូសដើម្បីប្តូរលំដាប់ ចុចដើម្បីធ្វើជារូបមេ') + '">' +
+      '<img src="' + esc(src) + '" alt="រូបភាពផលិតផល ' + (index + 1) + '" draggable="false"></button><span class="pf-tag">រូបមេ</span>' + removeButton(index) + '</div>';
   }).join('') + (images.length < 10 ? '<label class="pf-add" for="productImage" title="បន្ថែមរូប">' + ic('plus', 22) + '</label>' : '')
     : '<label class="pf-empty" for="productImage">' + ic('image', 32) + '<b>បន្ថែមរូប</b><small>រហូតដល់ ១០ រូប</small></label>';
   $('productImage').disabled = images.length >= 10;
+}
+
+// Move one photo; the others glide to their new places.
+function moveProductImage(from, to) {
+  const album = $('productImageAlbum'), images = state.selectedProductImages || [], nodes = [...album.querySelectorAll('.pf-photo')];
+  if (from === to || !images[from] || !images[to]) return;
+  const before = new Map(nodes.map(node => [node, node.getBoundingClientRect()]));
+  images.splice(to, 0, images.splice(from, 1)[0]);
+  const node = nodes.splice(from, 1)[0];
+  nodes.splice(to, 0, node);
+  album.insertBefore(node, nodes[to + 1] || album.querySelector('.pf-add'));
+  nodes.forEach((item, index) => { item.classList.toggle('is-main', !index); item.querySelector('[data-product-image-remove]').dataset.productImageRemove = index; });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  nodes.forEach(item => {
+    const old = before.get(item), now = item.getBoundingClientRect();
+    if (Math.abs(old.left - now.left) + Math.abs(old.top - now.top) < 1) return;
+    item.animate([{ transformOrigin: '0 0', transform: `translate(${old.left - now.left}px, ${old.top - now.top}px) scale(${old.width / now.width})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 180, easing: 'ease-out' });
+  });
+}
+
+// Drag a photo to another place; the first place is the main photo.
+// A mouse drags at once, a finger after a short hold, so the phone row still scrolls.
+function bindProductImageDrag() {
+  const album = $('productImageAlbum');
+  if (!album) return;
+  let drag = null, dragged = false;
+  const place = () => {
+    const { x, y, ghost, node, size } = drag, box = album.getBoundingClientRect();
+    ghost.style.transform = `translate(${x - size / 2}px, ${y - size / 2}px)`;
+    const at = drag.slots.findIndex(slot => { const left = box.left + slot.x - album.scrollLeft, top = box.top + slot.y; return x >= left && x <= left + slot.w && y >= top && y <= top + slot.h; });
+    if (at >= 0) moveProductImage([...album.querySelectorAll('.pf-photo')].indexOf(node), at);
+  };
+  const lift = () => {
+    const { node, id } = drag, box = album.getBoundingClientRect(), nodes = [...album.querySelectorAll('.pf-photo')];
+    clearTimeout(drag.timer);
+    drag.on = true; drag.from = nodes.indexOf(node);
+    drag.slots = nodes.map(item => { const r = item.getBoundingClientRect(); return { x: r.left - box.left + album.scrollLeft, y: r.top - box.top, w: r.width, h: r.height }; });
+    drag.size = Math.min(110, node.offsetWidth);
+    drag.ghost = node.querySelector('img').cloneNode();
+    drag.ghost.className = 'pf-ghost'; drag.ghost.alt = '';
+    drag.ghost.style.width = drag.ghost.style.height = drag.size + 'px';
+    document.body.append(drag.ghost);
+    node.classList.add('is-drag'); album.classList.add('is-sorting');
+    try { album.setPointerCapture(id); } catch {}
+    // Near the edge the phone row scrolls by itself.
+    const roll = () => {
+      if (!drag?.on) return;
+      const r = album.getBoundingClientRect();
+      if (album.scrollWidth > album.clientWidth) { const by = drag.x > r.right - 36 ? 7 : drag.x < r.left + 36 ? -7 : 0; if (by) { album.scrollLeft += by; place(); } }
+      requestAnimationFrame(roll);
+    };
+    place(); requestAnimationFrame(roll);
+  };
+  const end = keep => {
+    if (!drag) return;
+    const { node, ghost, timer, on, from } = drag;
+    clearTimeout(timer); drag = null;
+    if (!on) return;
+    ghost.remove(); node.classList.remove('is-drag'); album.classList.remove('is-sorting');
+    if (!keep) moveProductImage([...album.querySelectorAll('.pf-photo')].indexOf(node), from);
+    dragged = true; setTimeout(() => { dragged = false; }, 0);
+  };
+  album.addEventListener('pointerdown', event => {
+    const node = event.target.closest('.pf-photo');
+    if (drag || !node || event.button || event.target.closest('.pf-rm') || (state.selectedProductImages || []).length < 2 || $('productSaveButton')?.disabled) return;
+    drag = { node, id: event.pointerId, x: event.clientX, y: event.clientY, x0: event.clientX, y0: event.clientY, mouse: event.pointerType === 'mouse' };
+    if (!drag.mouse) drag.timer = setTimeout(lift, 260);
+  });
+  document.addEventListener('pointermove', event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    drag.x = event.clientX; drag.y = event.clientY;
+    if (drag.on) return place();
+    if (Math.hypot(drag.x - drag.x0, drag.y - drag.y0) < 6) return;
+    if (drag.mouse) lift(); else end(false);
+  });
+  document.addEventListener('pointerup', event => { if (event.pointerId === drag?.id) end(true); });
+  document.addEventListener('pointercancel', event => { if (event.pointerId === drag?.id) end(false); });
+  album.addEventListener('touchmove', event => { if (drag?.on) event.preventDefault(); }, { passive: false });
+  album.addEventListener('contextmenu', event => { if (drag && !drag.mouse) event.preventDefault(); });
+  // A drag is not a click.
+  album.addEventListener('click', event => { if (dragged) { event.preventDefault(); event.stopImmediatePropagation(); } }, true);
+  album.addEventListener('keydown', event => {
+    const step = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[event.key], node = event.target.closest('.pf-main')?.parentNode;
+    if (!step || !node) return;
+    event.preventDefault();
+    const from = [...album.querySelectorAll('.pf-photo')].indexOf(node);
+    moveProductImage(from, from + step);
+    event.target.focus();
+  });
 }
 
 const listingImageAlbums = new WeakMap();
@@ -15664,13 +15754,13 @@ function bindEvents() {
     renderProductImageAlbum();
     event.currentTarget.value = '';
   });
+  bindProductImageDrag();
   $('productImageAlbum')?.addEventListener('click', (event) => {
-    const mainButton = event.target.closest('[data-product-image-main]');
+    const mainButton = event.target.closest('.pf-main');
     const removeButton = event.target.closest('[data-product-image-remove]');
     const images = state.selectedProductImages || [];
     if (mainButton) {
-      const index = Number(mainButton.dataset.productImageMain);
-      if (index > 0 && images[index]) { images.unshift(images.splice(index, 1)[0]); renderProductImageAlbum(); }
+      moveProductImage([...event.currentTarget.querySelectorAll('.pf-photo')].indexOf(mainButton.parentNode), 0);
       return;
     }
     if (removeButton) {
