@@ -2,7 +2,7 @@
 // Lists open a side panel; one «រក្សាទុក» there saves everything in it. Loaded after app.js and houtly-signboard.js.
 (() => {
   'use strict';
-  const $id = id => document.getElementById(id);
+  const $id = id => window.HoutlyPrivate.byId(id);
   const list = $id('adminSettingsList'), wm = $id('adminImageWatermarkPanel');
   if (!list) return;
   const SB = window.HoutlySignboard, CATEGORY = 'computer_accessories', OTHER_SLUG = 'other-accessories';

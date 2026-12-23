@@ -14,7 +14,9 @@ const ROOT = process.cwd();
 const FILES = {
   i18n: path.join(ROOT, 'frontend/public/marketplace/i18n.js'),
   app: path.join(ROOT, 'frontend/public/marketplace/app.js'),
-  html: path.join(ROOT, 'frontend/public/marketplace/index.html')
+  html: path.join(ROOT, 'frontend/public/marketplace/index.html'),
+  // Account and admin screens: the same markup, kept out of the public page.
+  privateHtml: path.join(ROOT, 'frontend/public/marketplace/private-views.js')
 };
 const LOCALES = ['km', 'en', 'zh-CN'];
 const hasKhmer = (value) => /[\u1780-\u17FF]/u.test(value);
@@ -170,7 +172,7 @@ function scanJavaScriptUiCandidates(appSource) {
 function main() {
   const i18nSource = readRequired(FILES.i18n);
   const appSource = readRequired(FILES.app);
-  const htmlSource = readRequired(FILES.html);
+  const htmlSource = readRequired(FILES.html) + '\n' + readRequired(FILES.privateHtml).replace(/^[\s\S]*?const PARTS = \{|\n  \};\n[\s\S]*$/g, '');
   const i18n = createI18nRuntime(i18nSource);
   const messages = readMessageDictionary(appSource);
   const messageReport = scanMessages(messages);

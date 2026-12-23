@@ -2,7 +2,7 @@
 // Look: the chat of 7inOne (`.tg-chat` in style.css) in the shop's colours. Text only; API in backend/support-chat.js.
 (() => {
   'use strict';
-  const $id = id => document.getElementById(id);
+  const $id = id => window.HoutlyPrivate.byId(id);
   const modal = $id('supportChat');
   if (!modal) return;
   const T = text => marketplaceUiText(text);

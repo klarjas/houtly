@@ -4,7 +4,7 @@
    Admin › «ទំព័រដើម» edits the banner words and height, section titles and sizes, and category names, order and
    visibility (PUT /api/admin/home-layout, read back from /api/config as homeLayout). */
 (() => {
-  const $id = id => document.getElementById(id);
+  const $id = id => window.HoutlyPrivate.byId(id);
   const T = value => marketplaceUiText(value);
   const CATEGORY = 'computer_accessories';
   const subs = () => getMarketplaceSubcategories(CATEGORY);

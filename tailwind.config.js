@@ -2,6 +2,7 @@
 export default {
   content: [
     './frontend/public/marketplace/index.html',
+    './frontend/public/marketplace/private-views.js',
     './frontend/public/marketplace/app.js',
   ],
   safelist: [
