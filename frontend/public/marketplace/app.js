@@ -184,7 +184,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ចុចបេះដូងលើទំនិញ ដើម្បីទុកមើលពេលក្រោយ។": { km: "ចុចបេះដូងលើទំនិញ ដើម្បីទុកមើលពេលក្រោយ។", 'zh-CN': "点击商品上的爱心，稍后查看。", en: "Tap the heart on a product to keep it here." },
   "ទំនិញដែលបានទទួលរួច នឹងបង្ហាញនៅទីនេះ។": { km: "ទំនិញដែលបានទទួលរួច នឹងបង្ហាញនៅទីនេះ។", 'zh-CN': "已收到的商品会显示在这里。", en: "Items you have received appear here." },
   // Signboard storefront (houtly-signboard.js)
-  "ទំហំអក្សរ (8–96)": { en: "Font size (8–96)", 'zh-CN': "文字大小（8–96）" },
   "សូមបញ្ចូលអក្សរ Watermark។": { en: "Please enter the watermark text.", 'zh-CN': "请输入水印文字。" },
   "ទំហំអក្សរត្រូវនៅចន្លោះ 8 ដល់ 96។": { en: "Font size must be between 8 and 96.", 'zh-CN': "文字大小必须在 8 到 96 之间。" },
   "Watermark មិនទាន់រក្សាទុក": { en: "Watermark not saved", 'zh-CN': "水印尚未保存" },
@@ -193,10 +192,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "បានរក្សាទុក Watermark ជោគជ័យ។": { en: "Watermark saved.", 'zh-CN': "水印已保存。" },
   "មិនអាចរក្សាទុក Watermark បានទេ។": { en: "Could not save the watermark.", 'zh-CN': "无法保存水印。" },
   "មិនអាចផ្ទុកការកំណត់ Watermark បានទេ។": { en: "Could not load the watermark settings.", 'zh-CN': "无法加载水印设置。" },
-  "Preview · អូស Watermark": { en: "Preview · drag the watermark", 'zh-CN': "预览 · 拖动水印" },
-  "បិទការកែប្រែ": { km: "បិទការកែប្រែ", 'zh-CN': "关闭编辑", en: "Stop editing" },
-  "បើកការកែប្រែ": { km: "បើកការកែប្រែ", 'zh-CN': "已开启编辑", en: "Editing on" },
-  "បិទការកែប្រែ — មើលដូចអ្នកទិញ": { km: "បិទការកែប្រែ — មើលដូចអ្នកទិញ", 'zh-CN': "已关闭编辑 — 以买家视角查看", en: "Editing off — you see what buyers see" },
   "ចំនួន:": { km: "ចំនួន:", 'zh-CN': "数量：", en: "Quantity:" },
   "ការទិញ": { km: "ការទិញ", 'zh-CN': "购物", en: "shopping" },
   "ដឹកជញ្ជូនលឿន": { km: "ដឹកជញ្ជូនលឿន", 'zh-CN': "快速配送", en: "Fast delivery" },
@@ -208,7 +203,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ភ្លឺ": { km: "ភ្លឺ", 'zh-CN': "浅色", en: "Light" },
   "ប្ដូរទៅភ្លឺ": { km: "ប្ដូរទៅភ្លឺ", 'zh-CN': "切换到浅色主题", en: "Switch to light theme" },
   "ដាក់កន្ត្រក": { km: "ដាក់កន្ត្រក", 'zh-CN': "加入购物车", en: "Add to cart" },
-  "រូបមូលនៅខាងឆ្វេង header (រូបការ៉េ ល្អបំផុត)": { km: "រូបមូលនៅខាងឆ្វេង header (រូបការ៉េ ល្អបំផុត)", 'zh-CN': "页眉左侧的圆形标志（最好用方形图片）", en: "Round logo on the left of the header (a square picture works best)" },
   "ស្វែងរកឈ្មោះ ឬកូដទំនិញ...": { km: "ស្វែងរកឈ្មោះ ឬកូដទំនិញ...", 'zh-CN': "搜索名称或商品编号...", en: "Search name or product code..." },
   "លក់អស់": { km: "លក់អស់", 'zh-CN': "已售完", en: "Sold out" },
   "ដាក់លក់វិញ": { km: "ដាក់លក់វិញ", 'zh-CN': "重新上架", en: "Put back on sale" },
@@ -223,23 +217,71 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ចំណងជើង": { km: "ចំណងជើង", 'zh-CN': "标题", en: "Title" },
   "អក្សរតូច": { km: "អក្សរតូច", 'zh-CN': "副标题", en: "Subtitle" },
   "ទំហំអក្សរ": { km: "ទំហំអក្សរ", 'zh-CN': "字号", en: "Text size" },
-  "ទុកទទេ ដើម្បីមិនបង្ហាញអក្សរលើបដា": { km: "ទុកទទេ ដើម្បីមិនបង្ហាញអក្សរលើបដា", 'zh-CN': "留空则横幅上不显示文字", en: "Leave empty to show no text on the banner" },
   "កម្ពស់បដា": { km: "កម្ពស់បដា", 'zh-CN': "横幅高度", en: "Banner height" },
   "ទាប": { km: "ទាប", 'zh-CN': "矮", en: "Short" },
   "មធ្យម": { km: "មធ្យម", 'zh-CN': "中", en: "Medium" },
   "ខ្ពស់": { km: "ខ្ពស់", 'zh-CN': "高", en: "Tall" },
-  "ប្តូររូបភាពបដា": { km: "ប្តូររូបភាពបដា", 'zh-CN': "更换横幅图片", en: "Change banner images" },
   "ចំណងជើងផ្នែក": { km: "ចំណងជើងផ្នែក", 'zh-CN': "栏目标题", en: "Section titles" },
-  "ទុកទទេ ដើម្បីប្រើឈ្មោះដើម ដែលបកប្រែតាមភាសា។ ឈ្មោះដែលអ្នកវាយ បង្ហាញដូចដែលបានសរសេរ គ្រប់ភាសា។": { km: "ទុកទទេ ដើម្បីប្រើឈ្មោះដើម ដែលបកប្រែតាមភាសា។ ឈ្មោះដែលអ្នកវាយ បង្ហាញដូចដែលបានសរសេរ គ្រប់ភាសា។", 'zh-CN': "留空则使用原名称并按语言翻译。您输入的名称在所有语言中按原样显示。", en: "Leave empty to use the original name, translated per language. A name you type shows as written in every language." },
   "ឈ្មោះប្រភេទ": { km: "ឈ្មោះប្រភេទ", 'zh-CN': "分类名称", en: "Category name" },
-  "ឡើងលើ": { km: "ឡើងលើ", 'zh-CN': "上移", en: "Move up" },
-  "ចុះក្រោម": { km: "ចុះក្រោម", 'zh-CN': "下移", en: "Move down" },
   "បង្ហាញ": { km: "បង្ហាញ", 'zh-CN': "显示", en: "Show" },
-  "ត្រឡប់ទៅលំនាំដើម": { km: "ត្រឡប់ទៅលំនាំដើម", 'zh-CN': "恢复默认", en: "Reset to default" },
-  "ត្រឡប់ទៅលំនាំដើមហើយ។ ចុច «រក្សាទុក» ដើម្បីប្រើ។": { km: "ត្រឡប់ទៅលំនាំដើមហើយ។ ចុច «រក្សាទុក» ដើម្បីប្រើ។", 'zh-CN': "已恢复默认。点击“保存”以应用。", en: "Reset to default. Press “Save” to apply." },
-  "បានរក្សាទុកទំព័រដើម។": { km: "បានរក្សាទុកទំព័រដើម។", 'zh-CN': "首页已保存。", en: "Home page saved." },
-  "មិនអាចរក្សាទុកការកំណត់ទំព័រដើមបានទេ។": { km: "មិនអាចរក្សាទុកការកំណត់ទំព័រដើមបានទេ។", 'zh-CN': "无法保存首页设置。", en: "Could not save the home page settings." },
-  "កែទំព័រដើម": { km: "កែទំព័រដើម", 'zh-CN': "编辑首页", en: "Edit home page" },
+  "App និងផ្ទាំងបើក": { km: "App និងផ្ទាំងបើក", 'zh-CN': "App 与启动画面", en: "App and opening screen" },
+  "Link ទំនាក់ទំនង": { km: "Link ទំនាក់ទំនង", 'zh-CN': "联系链接", en: "Contact links" },
+  "Logo និងឈ្មោះហាង": { km: "Logo និងឈ្មោះហាង", 'zh-CN': "标志与店名", en: "Logo and shop name" },
+  "Logo ហាង": { km: "Logo ហាង", 'zh-CN': "店铺标志", en: "Shop logo" },
+  "{n} / 3 រូប": { km: "{n} / 3 រូប", 'zh-CN': "{n} / 3 张图", en: "{n} / 3 pictures" },
+  "{n} link": { km: "{n} link", 'zh-CN': "{n} 个链接", en: "{n} links" },
+  "{n} ទំនិញ": { km: "{n} ទំនិញ", 'zh-CN': "{n} 件商品", en: "{n} products" },
+  "{n} ទំនិញ មិនទាន់ប្តូរឈ្មោះម៉ាកបានទេ។": { km: "{n} ទំនិញ មិនទាន់ប្តូរឈ្មោះម៉ាកបានទេ។", 'zh-CN': "{n} 件商品的品牌名尚未更改。", en: "{n} products still have the old brand name." },
+  "{n} ប្រភេទរង": { km: "{n} ប្រភេទរង", 'zh-CN': "{n} 个子类", en: "{n} types" },
+  "កែម៉ាក": { km: "កែម៉ាក", 'zh-CN': "编辑品牌", en: "Edit brand" },
+  "កំពុងប្តូរទំនិញ…": { km: "កំពុងប្តូរទំនិញ…", 'zh-CN': "正在更新商品…", en: "Updating products…" },
+  "គ្មានទំនិញប្រើម៉ាកនេះទេ។": { km: "គ្មានទំនិញប្រើម៉ាកនេះទេ។", 'zh-CN': "没有商品使用此品牌。", en: "No product uses this brand." },
+  "គ្មានរូប ប្រើ Logo ហាង": { km: "គ្មានរូប ប្រើ Logo ហាង", 'zh-CN': "无图片时使用店铺标志", en: "No picture: the shop logo is used" },
+  "ចាកចេញដោយមិនរក្សាទុកការកែនេះ?": { km: "ចាកចេញដោយមិនរក្សាទុកការកែនេះ?", 'zh-CN': "不保存更改就离开吗？", en: "Leave without saving these changes?" },
+  "ឈ្មោះ": { km: "ឈ្មោះ", 'zh-CN': "名称", en: "Name" },
+  "ឈ្មោះ App និងរូបពេលបើក": { km: "ឈ្មោះ App និងរូបពេលបើក", 'zh-CN': "App 名称和启动图片", en: "App name and opening picture" },
+  "ឈ្មោះក្រោមរូប App": { km: "ឈ្មោះក្រោមរូប App", 'zh-CN': "App 图标下的名称", en: "Name under the app icon" },
+  "ដក Logo ចេញ": { km: "ដក Logo ចេញ", 'zh-CN': "移除标志", en: "Remove logo" },
+  "ដាក់ Logo": { km: "ដាក់ Logo", 'zh-CN': "添加标志", en: "Add logo" },
+  "ដាក់ Watermark": { km: "ដាក់ Watermark", 'zh-CN': "添加水印", en: "Add watermark" },
+  "ដាក់រូប": { km: "ដាក់រូប", 'zh-CN': "添加图片", en: "Add picture" },
+  "ទីតាំង Watermark": { km: "ទីតាំង Watermark", 'zh-CN': "水印位置", en: "Watermark position" },
+  "ទុកទទេ ដើម្បីប្រើឈ្មោះដើម": { km: "ទុកទទេ ដើម្បីប្រើឈ្មោះដើម", 'zh-CN': "留空则使用默认名称", en: "Leave empty to use the default name" },
+  "ទុកទទេ ដើម្បីមិនបង្ហាញ": { km: "ទុកទទេ ដើម្បីមិនបង្ហាញ", 'zh-CN': "留空则不显示", en: "Leave empty to hide" },
+  "បង្ហាញខាងក្រោមគេហទំព័រ។ ទុកទទេ ដើម្បីលាក់។": { km: "បង្ហាញខាងក្រោមគេហទំព័រ។ ទុកទទេ ដើម្បីលាក់។", 'zh-CN': "显示在网站底部。留空则隐藏。", en: "Shown at the bottom of the site. Leave empty to hide." },
+  "បង្ហាញឱ្យអតិថិជន": { km: "បង្ហាញឱ្យអតិថិជន", 'zh-CN': "对顾客显示", en: "Show to customers" },
+  "បដាទំព័រដើម": { km: "បដាទំព័រដើម", 'zh-CN': "首页横幅", en: "Home banner" },
+  "បន្ថែមម៉ាក": { km: "បន្ថែមម៉ាក", 'zh-CN': "添加品牌", en: "Add brand" },
+  "បានរក្សាទុក «{name}»": { km: "បានរក្សាទុក «{name}»", 'zh-CN': "已保存“{name}”", en: "«{name}» saved" },
+  "បានរក្សាទុកលំដាប់": { km: "បានរក្សាទុកលំដាប់", 'zh-CN': "顺序已保存", en: "Order saved" },
+  "ប្តូរ Logo": { km: "ប្តូរ Logo", 'zh-CN': "更换标志", en: "Change logo" },
+  "ប្តូរឈ្មោះ ទំនិញទាំងនេះប្តូរតាម": { km: "ប្តូរឈ្មោះ ទំនិញទាំងនេះប្តូរតាម", 'zh-CN': "改名后这些商品也会随之更改", en: "Renaming also changes these products" },
+  "ប្រភេទដើម៖": { km: "ប្រភេទដើម៖", 'zh-CN': "原分类：", en: "Original category:" },
+  "ពណ៌ App": { km: "ពណ៌ App", 'zh-CN': "App 颜色", en: "App colour" },
+  "ពណ៌ផ្ទៃ": { km: "ពណ៌ផ្ទៃ", 'zh-CN': "背景颜色", en: "Background colour" },
+  "ពណ៌អក្សរ": { km: "ពណ៌អក្សរ", 'zh-CN': "文字颜色", en: "Text colour" },
+  "ភាពដិត": { km: "ភាពដិត", 'zh-CN': "浓度", en: "Strength" },
+  "មាន {count} ទំនិញប្រើម៉ាកនេះ។ ទំនិញមិនប្តូរទេ គ្រាន់តែលែងមានម៉ាកនេះឱ្យជ្រើស។": { km: "មាន {count} ទំនិញប្រើម៉ាកនេះ។ ទំនិញមិនប្តូរទេ គ្រាន់តែលែងមានម៉ាកនេះឱ្យជ្រើស។", 'zh-CN': "有 {count} 件商品使用此品牌。商品不会改变，只是不再提供此品牌供选择。", en: "{count} products use this brand. They stay as they are; the brand is only no longer offered." },
+  "មាន {n} ទំនិញ៖": { km: "មាន {n} ទំនិញ៖", 'zh-CN': "{n} 件商品：", en: "{n} products:" },
+  "មិនទាន់មានទំនិញក្នុងនេះ": { km: "មិនទាន់មានទំនិញក្នុងនេះ", 'zh-CN': "这里还没有商品", en: "No products here yet" },
+  "មិនទាន់រក្សាទុក": { km: "មិនទាន់រក្សាទុក", 'zh-CN': "尚未保存", en: "Not saved yet" },
+  "មិនអាចរក្សាទុករូបបានទេ។": { km: "មិនអាចរក្សាទុករូបបានទេ។", 'zh-CN': "无法保存图片。", en: "Could not save the picture." },
+  "រកមិនឃើញម៉ាកនេះទេ។": { km: "រកមិនឃើញម៉ាកនេះទេ។", 'zh-CN': "未找到该品牌。", en: "Brand not found." },
+  "រូប {n}": { km: "រូប {n}", 'zh-CN': "图片 {n}", en: "Picture {n}" },
+  "រូបការ៉េ ល្អបំផុត": { km: "រូបការ៉េ ល្អបំផុត", 'zh-CN': "正方形最佳", en: "Square works best" },
+  "រូបតូចលើ tab Browser និង App": { km: "រូបតូចលើ tab Browser និង App", 'zh-CN': "浏览器标签和 App 小图标", en: "Small icon for the browser tab and app" },
+  "រូបបដា (រហូតដល់ 3)": { km: "រូបបដា (រហូតដល់ 3)", 'zh-CN': "横幅图片（最多 3 张）", en: "Banner pictures (up to 3)" },
+  "រូបពេលបើក App": { km: "រូបពេលបើក App", 'zh-CN': "App 启动图片", en: "Picture when the app opens" },
+  "ស្វែងរកម៉ាក": { km: "ស្វែងរកម៉ាក", 'zh-CN': "搜索品牌", en: "Search brands" },
+  "ហាង & បដា": { km: "ហាង & បដា", 'zh-CN': "店铺与横幅", en: "Shop & banners" },
+  "អក្សរ": { km: "អក្សរ", 'zh-CN': "文字", en: "Text" },
+  "អក្សរតូចក្រោមឈ្មោះ": { km: "អក្សរតូចក្រោមឈ្មោះ", 'zh-CN': "名称下的小字", en: "Small text under the name" },
+  "អក្សរតូចលើបដា": { km: "អក្សរតូចលើបដា", 'zh-CN': "横幅小字", en: "Small banner text" },
+  "អក្សរធំលើបដា": { km: "អក្សរធំលើបដា", 'zh-CN': "横幅大字", en: "Large banner text" },
+  "អូសប្តូរលំដាប់": { km: "អូសប្តូរលំដាប់", 'zh-CN': "拖动排序", en: "Drag to reorder" },
+  "អូសអក្សរលើរូប ដើម្បីដាក់ទីតាំង។ Watermark ដាក់តែលើរូបដែលអតិថិជនទាញយក។": { km: "អូសអក្សរលើរូប ដើម្បីដាក់ទីតាំង។ Watermark ដាក់តែលើរូបដែលអតិថិជនទាញយក។", 'zh-CN': "在图片上拖动文字以定位。水印只加在顾客下载的图片上。", en: "Drag the text on the picture to place it. The watermark is only added to pictures customers download." },
+  "ឧ. Xiaomi": { km: "ឧ. Xiaomi", 'zh-CN': "例如 Xiaomi", en: "e.g. Xiaomi" },
+  "ឧ. ស្រោមការពារ": { km: "ឧ. ស្រោមការពារ", 'zh-CN': "例如 保护套", en: "e.g. Case" },
   "ផលិតផលទើបមកដល់": { km: "ផលិតផលទើបមកដល់", 'zh-CN': "新到商品", en: "New products" },
   "ស្កុតទើបមកដល់": { km: "ស្កុតទើបមកដល់", 'zh-CN': "新到贴皮", en: "New skins" },
   "សូមភ្ជាប់ Telegram ជាមួយគណនីនេះជាមុនសិន។": { km: "សូមភ្ជាប់ Telegram ជាមួយគណនីនេះជាមុនសិន។", 'zh-CN': "请先将 Telegram 绑定到此账户。", en: "Link Telegram to this account first." },
@@ -518,23 +560,17 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "You are already in this shop team.": { km: "អ្នកនៅក្នុងក្រុមការងារហាងនេះរួចហើយ។", 'zh-CN': "您已在此店铺团队中。", en: "You are already in this shop team." },
   "You no longer have access to this shop.": { km: "អ្នកលែងមានសិទ្ធិចូលហាងនេះហើយ។", 'zh-CN': "您已无权访问此店铺。", en: "You no longer have access to this shop." },
   "You don't have permission for this.": { km: "អ្នកមិនមានសិទ្ធិធ្វើការនេះទេ។", 'zh-CN': "您没有此操作的权限。", en: "You don't have permission for this." },
-  "Watermark រូបភាព": { 'zh-CN': "图片水印", en: "Image watermark" },
   "កំណត់ Watermark": { 'zh-CN': "设置水印", en: "Watermark settings" },
   "បិទ": { 'zh-CN': "关闭", en: "Close" },
   "ពង្រីករូបភាព": { 'zh-CN': "放大图片", en: "Zoom in" },
   "បង្រួមរូបភាព": { 'zh-CN': "缩小图片", en: "Zoom out" },
   "កំណត់ទំហំដើម": { 'zh-CN': "恢复原始大小", en: "Reset zoom" },
-  "កំណត់រូបរាង និងទីតាំង Watermark សម្រាប់រូបភាពទាញយក": { 'zh-CN': "设置下载图片水印的样式和位置", en: "Configure the watermark style and position for downloaded images" },
 
   "កំណត់ Watermark សម្រាប់រូបភាពដែលអ្នកប្រើទាញយក": { 'zh-CN': "设置用户下载图片的水印", en: "Set the watermark for images users download" },
-  "បើក Watermark": { 'zh-CN': "启用水印", en: "Enable watermark" },
   "អក្សរ Watermark": { 'zh-CN': "水印文字", en: "Watermark text" },
   "ទំហំអក្សរ (គោល 1440px)": { 'zh-CN': "文字大小（以短边 1440px 为基准）", en: "Font size (1440px reference)" },
   "ពណ៌": { 'zh-CN': "颜色", en: "Color" },
-  "កម្រិតស្រាល (Opacity)": { 'zh-CN': "透明度", en: "Opacity" },
-  "អូសអក្សរនៅក្នុង Preview ដើម្បីកំណត់ទីតាំងតាមចិត្ត។": { 'zh-CN': "拖动预览中的文字以设置水印位置。", en: "Drag the text in the preview to position the watermark." },
   "រក្សាទុក Watermark": { 'zh-CN': "保存水印", en: "Save watermark" },
-  "Watermark នឹងបន្ថែមតែពេលអ្នកប្រើទាញយករូបភាពប៉ុណ្ណោះ។ រូបដើមក្នុង Telegram និងរូបលើ Website មិនត្រូវបានកែប្រែទេ។": { 'zh-CN': "水印仅在用户下载图片时添加。Telegram 中的原图和网站显示的图片不会被修改。", en: "Watermarks are added only when users download images. Telegram originals and website images remain unchanged." },
   "ប្រកាសនេះផុតរយៈពេល Renew ហើយ។": { 'zh-CN': "该帖子已超过续期期限。", en: "This post can no longer be renewed." },
   "ប្រកាសដែលបានបិទ/លក់រួច មិនអាច Renew បានទេ។": { 'zh-CN': "已售出、已出租或已关闭的帖子无法续期。", en: "Sold, rented, or closed listings cannot be renewed." },
   "តម្លៃដើម មុនបញ្ចុះ ត្រូវតែធំជាងតម្លៃលក់។": { 'zh-CN': "原价必须高于售价。", en: "The original price must be higher than the selling price." },
@@ -617,22 +653,15 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "រូបមេ": { 'zh-CN': "主图", en: "Main photo" },
   "កំណត់ជារូបមេ": { 'zh-CN': "设为主图", en: "Make main photo" },
   // Admin › ទំព័រដើម › ប្រភេទ
-  "រូបរក្សាទុកភ្លាមៗពេលជ្រើស។ ការកែផ្សេងទៀត ត្រូវចុច «រក្សាទុក» ខាងក្រោម។": { 'zh-CN': "图片选好后立即保存。其他修改需点击下方「保存」。", en: "Pictures save as soon as you choose them. For other changes, press “Save” below." },
-  "ឈ្មោះប្រភេទថ្មី": { 'zh-CN': "新分类名称", en: "New category name" },
   "ឈ្មោះប្រភេទរងថ្មី": { 'zh-CN': "新子分类名称", en: "New sub-category name" },
   "ឈ្មោះថ្មី ក្នុង {name}": { 'zh-CN': "{name} 下的新名称", en: "New name in {name}" },
   "លុបប្រភេទ": { 'zh-CN': "删除分类", en: "Delete category" },
   "កំពុងបញ្ជូនរូប…": { 'zh-CN': "正在上传图片…", en: "Sending picture…" },
-  "រក្សាទុករូបហើយ": { 'zh-CN': "图片已保存", en: "Picture saved" },
-  "រក្សាទុករូបមិនបាន": { 'zh-CN': "图片保存失败", en: "Picture not saved" },
   "លុប «{name}»?": { 'zh-CN': "删除「{name}」？", en: "Delete “{name}”?" },
   "មាន «{name}» រួចហើយ": { 'zh-CN': "「{name}」已存在", en: "“{name}” already exists" },
   "មានទំនិញ {count} ក្នុងប្រភេទនេះ។ ទំនិញមិនលុបទេ វានឹងចូលក្នុង «ផ្សេងៗ» ដោយខ្លួនឯង។": { 'zh-CN': "此分类有 {count} 件商品。商品不会被删除，将自动归入「其他配件」。", en: "This category has {count} items. They are not deleted and move to “Other Accessories” by themselves." },
   "«ផ្សេងៗ» មានទំនិញ {count} មិនទាន់លុបបានទេ។": { 'zh-CN': "「其他配件」还有 {count} 件商品，暂时不能删除。", en: "“Other Accessories” still has {count} items, so it cannot be deleted yet." },
   "គ្មានទំនិញក្នុងប្រភេទនេះទេ។": { 'zh-CN': "此分类没有商品。", en: "There are no items in this category." },
-  "មានប្រភេទរង {count} នៅខាងក្នុង នឹងលុបតាម។ ទំនិញមិនលុបទេ។": { 'zh-CN': "其中的 {count} 个子分类也会删除。商品不会被删除。", en: "The {count} sub-categories inside are deleted too. Items are not deleted." },
-  "បានលុប។ ចុច «រក្សាទុក» ដើម្បីប្រើ។": { 'zh-CN': "已删除。点击「保存」生效。", en: "Deleted. Press “Save” to apply." },
-  "បានបន្ថែម។ ចុច «រក្សាទុក» ដើម្បីប្រើ។": { 'zh-CN': "已添加。点击「保存」生效。", en: "Added. Press “Save” to apply." },
   "សរុប": { 'zh-CN': "合计", en: "Total" },
   "ដកចេញពីបញ្ជីរក្សាទុក": { 'zh-CN': "从收藏中移除", en: "Remove from saved" },
   "បានដកចេញពីបញ្ជីរក្សាទុក": { 'zh-CN': "已从收藏中移除", en: "Removed from saved" },
@@ -835,7 +864,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "មិនអាចផ្ញើមតិយោបល់បានទេ។": { 'zh-CN': "无法发送评论。", en: "Could not post the comment." },
   "មិនអាចបើកព័ត៌មានប្រកាសបានទេ។": { 'zh-CN': "无法打开帖子详情。", en: "Could not open listing details." },
   "បានរក្សាទុក": { 'zh-CN': "已收藏", en: "Saved" },
-  "មិនអាចរក្សាទុកបានទេ។": { 'zh-CN': "无法收藏。", en: "Could not save." },
+  "មិនអាចរក្សាទុកបានទេ។": { 'zh-CN': "无法保存。", en: "Could not save." },
   "រាយការណ៍ប្រកាស": { 'zh-CN': "举报帖子", en: "Report post" },
   "សូមបញ្ជាក់មូលហេតុដែលអ្នកចង់រាយការណ៍ ដើម្បីឱ្យអ្នកគ្រប់គ្រងអាចពិនិត្យបានត្រឹមត្រូវ។": { 'zh-CN': "请说明举报原因，以便管理员准确审核。", en: "Explain why you are reporting this so Admin can review it properly." },
   "ឧ. ព័ត៌មានមិនត្រឹមត្រូវ ឬសង្ស័យថាបោកប្រាស់...": { 'zh-CN': "例如：信息不实或疑似诈骗...", en: "E.g. incorrect information or suspected fraud..." },
@@ -1034,11 +1063,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ការកំណត់ Brand & Hero បដា": { 'zh-CN': "品牌与主视觉横幅设置", en: "Brand & Hero Banner settings" },
   "ផ្សារអនឡាញ": { 'zh-CN': "网上商城", en: "Online marketplace" },
   "ទិញលក់ងាយៗ នៅជិតអ្នក": { 'zh-CN': "轻松买卖，就在您身边", en: "Easy buying and selling near you" },
-  "ស្វែងរកទំនិញ...": { 'zh-CN': "搜索商品...", en: "Find products..." },
-  "Hero Images (1-3 រូប)": { 'zh-CN': "主视觉图片（1-3 张）", en: "Hero images (1–3 images)" },
-  "ចំណងជើងបដា": { 'zh-CN': "横幅标题", en: "Banner title" },
-  "អត្ថបទពិពណ៌នាបដា": { 'zh-CN': "横幅描述", en: "Banner description" },
-  "លុបរូបបដាចាស់ទាំងអស់": { 'zh-CN': "删除所有旧横幅图片", en: "Remove all previous banner images" },
   "គ្រប់គ្រង Poster ខាងស្ដាំ": { 'zh-CN': "管理右侧海报", en: "Manage right-side posters" },
   "Poster ផ្ដេក ១": { 'zh-CN': "横向海报 1", en: "Horizontal poster 1" },
   "Poster ផ្ដេក ២": { 'zh-CN': "横向海报 2", en: "Horizontal poster 2" },
@@ -1347,11 +1371,8 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "Seller Verification": { km: "ការផ្ទៀងផ្ទាត់អ្នកលក់", en: "Seller Verification", 'zh-CN': "卖家认证" },
   "Header Logo": { km: "រូបសញ្ញា Header", en: "Header Logo", 'zh-CN': "页眉标志" },
   "Browser Favicon": { km: "រូបសញ្ញា Browser", en: "Browser Favicon", 'zh-CN': "浏览器图标" },
-  "ឈ្មោះ Brand": { km: "ឈ្មោះម៉ាក", en: "Brand name", 'zh-CN': "品牌名称" },
-  "អក្សរតូចក្រោមរូបសញ្ញា": { km: "អក្សររងក្រោមរូបសញ្ញា", en: "Logo subtitle", 'zh-CN': "标志副标题" },
   "Hero Badge": { km: "ស្លាកបដាមេ", en: "Hero Badge", 'zh-CN': "主横幅标签" },
   "Preview": { km: "មើលជាមុន", en: "Preview", 'zh-CN': "预览" },
-  "ការកំណត់ Brand បច្ចុប្បន្ន": { km: "ការកំណត់ម៉ាកបច្ចុប្បន្ន", en: "Current brand settings", 'zh-CN': "当前品牌设置" },
   "កែព័ត៌មានហាង": { km: "កែព័ត៌មានហាង", en: "Edit shop information", 'zh-CN': "编辑店铺信息" },
   "កែព័ត៌មានហាងផ្លូវការ": { km: "កែព័ត៌មានហាងផ្លូវការ", en: "Edit official shop information", 'zh-CN': "编辑官方店铺信息" },
   "កែប្រែព័ត៌មានសាធារណៈរបស់ AURORA Computer": { km: "កែប្រែព័ត៌មានសាធារណៈរបស់ AURORA Computer", en: "Edit AURORA Computer public information", 'zh-CN': "编辑 AURORA Computer 公开信息" },
@@ -1745,13 +1766,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "មិនទាន់មានអចលនទ្រព្យទេ": { 'zh-CN': "暂无房产", en: "No properties yet" },
   "ប្តូររូប": { 'zh-CN': "更换图片", en: "Change picture" },
   "ដករូបចេញ": { 'zh-CN': "移除图片", en: "Remove picture" },
-  "បានប្តូររូបប្រភេទ": { 'zh-CN': "分类图片已更新", en: "Category picture updated" },
-  "បានដករូបចេញ": { 'zh-CN': "图片已移除", en: "Picture removed" },
   "សូមប្រើ JPG / PNG / WEBP មិនលើស 20MB។": { 'zh-CN': "请使用不超过 3MB 的 JPG / PNG / WEBP。", en: "Please use JPG / PNG / WEBP up to 3MB." },
-  "មិនអាចប្តូររូបបានទេ។": { 'zh-CN': "无法更换图片。", en: "Could not change the picture." },
-  "មិនអាចដករូបបានទេ។": { 'zh-CN': "无法移除图片。", en: "Could not remove the picture." },
-  "ប្តូររូប banner": { 'zh-CN': "更换横幅图片", en: "Change banner" },
-  "បានប្តូររូប banner": { 'zh-CN': "横幅已更新", en: "Banner updated" },
   "សូមប្រើ JPG / PNG / WEBP មិនលើស 20MB។": { 'zh-CN': "请使用不超过 20MB 的 JPG / PNG / WEBP。", en: "Please use JPG / PNG / WEBP up to 20MB." },
   "ព័ត៌មានអចលនទ្រព្យ": { 'zh-CN': "房产信息", en: "Property details" },
   "អចលនទ្រព្យស្រដៀងគ្នា": { 'zh-CN': "类似房产", en: "Similar properties" },
@@ -1771,7 +1786,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ពិនិត្យការផុស": { 'zh-CN': "帖子审核", en: "Review posts" },
   "ហាងផ្លូវការ": { 'zh-CN': "官方店铺", en: "Official shop" },
   "គេហទំព័រ": { 'zh-CN': "网站", en: "Website" },
-  "Brand & បដា": { 'zh-CN': "品牌与横幅", en: "Brand & banners" },
   "ការណែនាំសុវត្ថិភាព": { 'zh-CN': "安全提示", en: "Safety tips" },
   "ពាក្យស្នើសុំ": { 'zh-CN': "申请", en: "Applications" },
   "បដា": { 'zh-CN': "横幅", en: "Banners" },
@@ -2531,8 +2545,6 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "ទំនិញដែលអ្នកបើកមើល នឹងបង្ហាញនៅទីនេះ។": { en: "Items you open will appear here.", 'zh-CN': "您浏览过的商品会显示在这里。" },
   "រក្សាសិទ្ធិដោយ ហ៊ួត លី": { en: "Hout Ly", 'zh-CN': "发利 版权所有" },
   "ផ្លូវកម្ពុជាក្រោម St.128 ហួសស្តុប DN ~250m": { en: "St. 128, ~250 m past DN lights", 'zh-CN': "128路，过DN红绿灯约250米" },
-  "Link ទំនាក់ទំនងហាង": { en: "Shop contact links", 'zh-CN': "店铺联系链接" },
-  "បង្ហាញជា icon នៅ footer។ ទុកទទេ = លាក់ icon នោះ។": { en: "Shown as icons in the footer. Leave empty to hide an icon.", 'zh-CN': "在页脚显示为图标。留空则隐藏该图标。" },
   "ផែនទី (Google Maps)": { en: "Map (Google Maps)", 'zh-CN': "地图（Google Maps）" },
   "Link ទំនាក់ទំនងហាងមិនត្រឹមត្រូវ។ សូមប្រើ link ពេញរបស់ Telegram, Google Maps ឬ Facebook។": { en: "A shop contact link is not valid. Use the full Telegram, Google Maps or Facebook link.", 'zh-CN': "店铺联系链接无效。请使用完整的 Telegram、Google Maps 或 Facebook 链接。" },
   "ប្ដូរទៅងងឹត": { en: "Switch to dark theme", 'zh-CN': "切换到深色主题" },
@@ -4266,11 +4278,10 @@ function applyFavicon(url) {
   link.href = url;
 }
 
-// Shop links (Admin › Brand & បដា): footer icons and the «ទីតាំង» tab. An empty link hides its icon.
-const CONTACT_LINK_INPUTS = { telegram: 'shopTelegramInput', map: 'shopMapInput', facebook: 'shopFacebookInput' };
+// Shop links (Admin › ការកំណត់): footer icons and the «ទីតាំង» tab. An empty link hides its icon.
 function applyContactLinks(root = document) {
   const links = state.siteBranding.contactLinks; if (!links) return;
-  Object.keys(CONTACT_LINK_INPUTS).forEach(key => root.querySelectorAll('[data-foot-' + key + ']').forEach(a => {
+  ['telegram', 'map', 'facebook'].forEach(key => root.querySelectorAll('[data-foot-' + key + ']').forEach(a => {
     a.hidden = !links[key];
     if (links[key]) a.href = links[key];
   }));
@@ -4321,7 +4332,6 @@ function applySiteBranding(data = {}) {
   if (Array.isArray(data.heroImages)) window.HoutlySignboard?.setShopBanner?.(!data.heroImages.some(item => typeof item === 'string' ? item : item?.url || item?.image_url));
   syncHomeHeroImagesFromProducts();
   renderHomeSidePosters();
-  renderBrandingPreviews();
 }
 
 // Shown wherever the shop logo is needed and the Admin has not uploaded one.
@@ -4375,65 +4385,6 @@ async function renderAppSplashScreen() {
     }
   }
 }
-
-// Admin «Brand & Hero»: previews show what is saved now, or the new file picked (before saving).
-function renderBrandingPreviews() {
-  const b = state.siteBranding || {};
-  const pick = id => { const f = $(id)?.files?.[0]; return f ? URL.createObjectURL(f) : ''; };
-  const logoBox = $('brandLogoPreview'), favBox = $('brandFaviconPreview'), heroBox = $('heroBannerPreviews');
-  const splashPreview = $('splashAdminPreview');
-  const logo = pick('brandingLogoUpload') || b.siteLogoUrl || '';
-  const fav = pick('brandingFaviconUpload') || b.faviconUrl || '';
-  if (logoBox) logoBox.innerHTML = logo ? `<img src="${esc(logo)}" alt="">` : `<span>${esc(Array.from($('brandTitleInput')?.value || b.siteTitle || '7')[0])}</span>`;
-  if (favBox) favBox.innerHTML = fav ? `<img src="${esc(fav)}" alt="">` : '<span>7</span>';
-  if ($('brandPreviewTitle')) $('brandPreviewTitle').textContent = $('brandTitleInput')?.value || b.siteTitle || '';
-  if ($('brandPreviewSubtitle')) $('brandPreviewSubtitle').textContent = $('brandSubtitleInput')?.value || b.siteSubtitle || '';
-  if ($('brandHeroPreviewBadge')) $('brandHeroPreviewBadge').textContent = $('heroBadgeInput')?.value || b.heroBadge || '';
-  if ($('brandHeroPreviewTitle')) $('brandHeroPreviewTitle').textContent = $('heroTitleInput')?.value || b.heroTitle || '';
-  if ($('brandHeroPreviewSubtitle')) $('brandHeroPreviewSubtitle').textContent = $('heroSubtitleInput')?.value || b.heroSubtitle || '';
-  const splashTitle = $('splashTitleInput')?.value || b.splashTitle || $('brandTitleInput')?.value || b.siteTitle || 'Houtly';
-  const splashSubtitle = $('splashSubtitleInput')?.value || b.splashSubtitle || $('brandSubtitleInput')?.value || b.siteSubtitle || '';
-  const splashFile = $('brandingSplashUpload')?.files?.[0];
-  const splashImage = splashFile ? URL.createObjectURL(splashFile) : ($('clearSplashImage')?.checked ? '' : (b.splashScreenUrl || ''));
-  const splashBgInput = $('splashBackgroundColorInput')?.value || b.splashBackgroundColor || '#171A21';
-  const splashTextInput = $('splashTextColorInput')?.value || b.splashTextColor || '#FFFFFF';
-  // Same rule as the real splash (renderAppSplashScreen): the default colours mean «follow the site theme».
-  const previewTheme = getComputedStyle(document.documentElement);
-  const customBg = /^#[0-9a-f]{6}$/i.test(splashBgInput) && splashBgInput.toLowerCase() !== '#171a21';
-  const customText = /^#[0-9a-f]{6}$/i.test(splashTextInput) && splashTextInput.toLowerCase() !== '#ffffff';
-  const splashBg = customBg ? splashBgInput : (previewTheme.getPropertyValue('--theme-page').trim() || '#F5F8FF');
-  const splashText = customText ? splashTextInput : (customBg ? '#FFFFFF' : (previewTheme.getPropertyValue('--theme-text').trim() || '#2C3852'));
-  if (splashPreview) {
-    splashPreview.style.backgroundColor = splashBg;
-    splashPreview.style.color = splashText;
-    splashPreview.style.backgroundImage = splashImage ? `linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)),url("${splashImage}")` : 'none';
-    splashPreview.style.backgroundSize = 'cover';
-    splashPreview.style.backgroundPosition = 'center';
-  }
-  if ($('splashAdminPreviewTitle')) {
-    const usesSign = window.houtlySplashUsesSign({ splashScreenUrl: splashImage, splashBackgroundColor: splashBgInput, splashTextColor: splashTextInput }, splashTitle);
-    const sign = document.documentElement.dataset.theme === 'dark' ? 'houtly-sign-dark' : 'houtly-sign';
-    if (usesSign) $('splashAdminPreviewTitle').innerHTML = `<img src="/marketplace/icons/${sign}.svg" alt="Houtly" width="150" height="61">`;
-    else $('splashAdminPreviewTitle').textContent = splashTitle;
-  }
-  if ($('splashAdminPreviewSubtitle')) $('splashAdminPreviewSubtitle').textContent = splashSubtitle;
-  const pickedLogo = pick('brandingLogoUpload') || b.siteLogoUrl || '';
-  if ($('splashAdminPreviewLogo')) $('splashAdminPreviewLogo').innerHTML = `<img src="${esc(pickedLogo || DEFAULT_BRAND_LOGO)}" alt="" class="h-full w-full rounded-2xl object-contain">`;
-  if (heroBox) {
-    const picked = Array.from($('brandingHeroUpload')?.files || []).slice(0, 3).map(f => URL.createObjectURL(f));
-    const saved = $('clearHeroImages')?.checked ? [] : (Array.isArray(b.heroImages) ? b.heroImages : []).map(i => i?.url).filter(Boolean);
-    const list = (picked.length ? picked : saved).slice(0, 3);
-    heroBox.innerHTML = [0, 1, 2].map(i => list[i] ? `<img src="${esc(list[i])}" alt="">` : `<div class="hero-admin-preview-empty">0${i + 1}</div>`).join('');
-  }
-}
-document.addEventListener('change', event => {
-  if (!event.target.matches?.('#brandingLogoUpload, #brandingFaviconUpload, #brandingHeroUpload, #clearHeroImages, #brandingSplashUpload, #clearSplashImage, #splashBackgroundColorInput, #splashTextColorInput, #pwaThemeColorInput')) return;
-  renderBrandingPreviews();
-  uxFlash(event.target.id === 'brandingHeroUpload' || event.target.id === 'clearHeroImages' ? '#heroBannerPreviews' : event.target.id === 'brandingLogoUpload' ? '#brandLogoPreview' : event.target.id === 'brandingSplashUpload' || event.target.id === 'clearSplashImage' ? '#splashAdminPreview' : event.target.id === 'brandingFaviconUpload' ? '#brandFaviconPreview' : '#pwaSplashSettings');
-});
-document.addEventListener('input', event => {
-  if (event.target.matches?.('#brandTitleInput, #brandSubtitleInput, #heroBadgeInput, #heroTitleInput, #heroSubtitleInput, #pwaShortNameInput, #splashTitleInput, #splashSubtitleInput')) renderBrandingPreviews();
-});
 
 function renderHomeSidePosters() {
   const rail = $('homePromoRail');
@@ -4887,7 +4838,7 @@ function renderCategorySpecFilters() {
     const selected = new Set(state.activeSpecFilters[key] || []);
     // One choice is not a filter.
     if (values.length < 2 && !selected.size) return '';
-    const option = value => `<label><input type="checkbox" data-spec-filter="${key}" value="${esc(value)}" ${selected.has(value) ? 'checked' : ''}><span${key === 'color' ? '' : ' data-user-content'}>${esc(value)}</span><small>${counts.get(value).toLocaleString('km-KH')}</small></label>`;
+    const option = value => `<label><input type="checkbox" data-spec-filter="${key}" value="${esc(value)}" ${selected.has(value) ? 'checked' : ''}>${key === 'brand' && state.siteBranding?.categoryImages?.['sub:' + brandImageSlug(value)] ? `<img class="hc-brand-logo" src="${esc(state.siteBranding.categoryImages['sub:' + brandImageSlug(value)])}" alt="" loading="lazy">` : ''}<span${key === 'color' ? '' : ' data-user-content'}>${esc(value)}</span><small>${counts.get(value).toLocaleString('km-KH')}</small></label>`;
     const visible = values.slice(0, 6), hidden = values.slice(6);
     const more = hidden.length ? `<details class="spec-filter-more"${hidden.some(v => selected.has(v)) ? ' open' : ''}><summary>+ ${hidden.length.toLocaleString('km-KH')} ទៀត</summary>${hidden.map(option).join('')}</details>` : '';
     return `<div class="spec-filter-field"><b>${label}</b><div>${visible.map(option).join('')}${more}</div></div>`;
@@ -5943,7 +5894,8 @@ function syncHomeHeroImagesFromProducts() {
 
     const item = configured[index];
     const configuredUrl = typeof item === 'string' ? item : (item?.url || item?.image_url || '');
-    if (!configuredUrl) return;
+    // An empty place is skipped; with no picture at all the drawn shop banner shows.
+    if (!configuredUrl) { if (configured.some(entry => entry?.url)) target.removeAttribute('src'); return; }
     const imageUrl = configuredUrl;
 
     // Re-assigning the same URL restarts decoding and makes the banner blink.
@@ -5952,6 +5904,7 @@ function syncHomeHeroImagesFromProducts() {
     if (item && typeof item === 'object' && item.alt) target.alt = String(item.alt);
   });
   try { localStorage.setItem(HERO_CACHE_KEY, JSON.stringify(resolved)); } catch {}
+  root.dispatchEvent(new Event('hero:sync'));
 }
 
 // Show the last banner images immediately on refresh instead of flashing the
@@ -7396,10 +7349,6 @@ document.addEventListener('keydown', event => {
   const next = tabs[(tabs.indexOf(tab) + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
   next.focus(); next.click();
 });
-function productAdminBarHtml(p) {
-  if (!isAdmin() || !p?.id || (p.listing_type && p.listing_type !== 'product')) return '';
-  return `<div class="hs-admin-bar" role="group" aria-label="${esc(marketplaceUiText('គ្រប់គ្រងទំនិញ'))}"><button type="button" data-product-admin="edit">${ic('pencil', 16)}<span>${esc(marketplaceUiText('កែ'))}</span></button><button type="button" class="is-danger" data-product-admin="delete">${ic('trash', 16)}<span>${esc(marketplaceUiText('លុប'))}</span></button></div>`;
-}
 // Edit always starts from the full product (with its specifications), so saving never blanks them.
 async function adminEditProduct(id, known = null) {
   let product = known?.listing_details ? known : null;
@@ -7419,19 +7368,6 @@ async function adminDeleteProduct(product) {
   state.productsCacheByKey?.clear?.();
   return true;
 }
-document.addEventListener('click', async event => {
-  const button = event.target.closest?.('[data-product-admin]');
-  if (!button || !isAdmin()) return;
-  const product = state.currentProduct;
-  if (!product?.id) return;
-  if (button.dataset.productAdmin === 'edit') { void adminEditProduct(product.id, product); return; }
-  button.disabled = true;
-  try {
-    if (await adminDeleteProduct(product)) { await showView('home'); await loadProducts({ force: true }); }
-  } catch (error) { toast(error.message || 'មិនអាចលុបទំនិញបានទេ។', 'error'); }
-  button.disabled = false;
-});
-
 // Admin › គ្រប់គ្រងទំនិញ: every product and skin in one list, with edit, delete and put-back-on-sale.
 const ADMIN_PRODUCT_STATUS = { active: 'កំពុងលក់', pending: 'រង់ចាំ', archived: 'បានដកចេញ', sold: 'លក់អស់', rejected: 'បានបដិសេធ' };
 const isSkinProduct = item => /skin|wrap|ស្កុត/i.test(String(ownMarketplaceSubcategory(item) || item.subcategory || ''));
@@ -7455,7 +7391,7 @@ function renderAdminProducts() {
   const t = marketplaceUiText;
   box.innerHTML = `<div class="ad-seg" role="tablist">${Object.keys(groups).map(k => `<button type="button" role="tab" aria-selected="${k === tab}" class="${k === tab ? 'is-active' : ''}" data-admin-prod-tab="${k}">${esc(t(labels[k]))} <small>${groups[k].length}</small></button>`).join('')}</div>
     ${rows.length ? rows.map(p => `<div class="ad-row ad-prod-row" data-admin-prod="${esc(p.id)}">
-      <button type="button" class="ad-prod-open" data-admin-prod-act="view" ${p.status === 'active' ? '' : 'disabled'}><span class="ad-thumb">${thumb(p) ? `<img src="${esc(thumb(p))}" alt="" loading="lazy" decoding="async">` : ic('package', 18)}</span>
+      <button type="button" class="ad-prod-open" data-admin-prod-act="edit" ${p.status === 'archived' ? 'disabled' : ''}><span class="ad-thumb">${thumb(p) ? `<img src="${esc(thumb(p))}" alt="" loading="lazy" decoding="async">` : ic('package', 18)}</span>
       <span class="ad-row-main"><b>${esc(p.title || '')}</b><small>${esc(money(p.price))} · ${esc(t(isSkinProduct(p) ? 'ស្កុត' : 'ផលិតផល'))} · <span class="ad-state is-${esc(p.status)}">${esc(t(ADMIN_PRODUCT_STATUS[p.status] || p.status))}</span></small></span></button>
       <span class="ad-row-acts">${p.status === 'archived'
         ? `<button type="button" class="ad-line" data-admin-prod-act="restore">${ic('refresh', 14)} ${esc(t('ដាក់លក់វិញ'))}</button>`
@@ -7474,7 +7410,6 @@ document.addEventListener('click', async event => {
   const product = (state.adminProducts || []).find(p => String(p.id) === String(id));
   if (!product) return;
   const kind = act.dataset.adminProdAct;
-  if (kind === 'view') { void openProduct(product.id); return; }
   if (kind === 'edit') { act.disabled = true; await adminEditProduct(product.id); act.disabled = false; return; }
   act.disabled = true;
   try {
@@ -7513,7 +7448,6 @@ function k24DetailHtml(o) {
         ${o.subMeta ? `<p class="k24-meta">${esc(o.subMeta)}</p>` : ''}
         <p class="k24-price">${o.priceHtml || ''}</p>
         ${o.qtyHtml || ''}
-        ${o.adminHtml || ''}
       </section>
       ${o.noSafety ? '' : `      <details class="k24-safety">
         <summary><span class="k24-safety-icon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M10.3 3.9 1.8 18.4A2 2 0 0 0 3.5 21.4h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path stroke="#fff" stroke-width="2.2" stroke-linecap="round" d="M12 9v5M12 17.4v.1"/></svg></span><span class="k24-safety-text"><b>${esc(o.safetyTitle || 'ព័ត៌មានសុវត្ថិភាពសម្រាប់អ្នកទិញ')}</b><small>${safetyTips.length} ការណែនាំ · ${esc(o.safetyHint || 'ចុចអានមុនទិញ')}</small></span>${ic('chevronDown', 18)}</summary>
@@ -7677,7 +7611,6 @@ function renderProductDetail(options = {}) {
     !contactOnly && stockLabel ? ['ស្តុក', esc(stockLabel)] : null
   ].filter(Boolean);
   const k24Html = k24DetailHtml({
-    adminHtml: productAdminBarHtml(p),
     saveItem: { ...p, listing_type: 'product' },
     images: images.map(im => im.image_url),
     title: p.title,
@@ -7732,7 +7665,6 @@ function renderProductDetail(options = {}) {
             `}
             <button type="button" class="product-save-icon product-chat-icon" data-product-action="chat" aria-label="${esc(marketplaceUiText('ឆាតជាមួយ Admin'))}" title="${esc(marketplaceUiText('ឆាតជាមួយ Admin'))}">${ic('chat', 20)}</button>
           </div>
-          ${productAdminBarHtml(p)}
           ${detailContent.promotions.length ? `<div class="product-short-caption-offers" aria-label="ប្រូម៉ូសិន">
             ${detailContent.promotions.map(offer => `<div class="product-short-offer"><span class="product-short-offer-label">${ic('tag', 13)} ប្រូម៉ូសិន</span><span>${esc(offer)}</span></div>`).join('')}
           </div>` : ''}
@@ -10171,69 +10103,13 @@ function renderHomeTaxonomyTiles() {
   const root = document.querySelector('.home-categories-grid');
   if (!root) return;
   // Use the same category order as the category page.
-  // Admin can set a picture per category (small glass buttons on each tile).
   const images = state.siteBranding?.categoryImages || {};
   // The icon stays in the markup as a fallback if the photo cannot load.
   const visual = (key, icon) => images[key] ? '<img src="' + esc(images[key]) + '" alt="" loading="lazy"><span class="home-category-fallback">' + icon + '</span>' : icon;
-  const adminTools = key => '<span class="home-category-admin"><button type="button" data-category-image-edit="' + key + '" aria-label="ប្តូររូប" title="ប្តូររូប">' + ic('camera', 13) + '</button>' + (images[key] ? '<button type="button" data-category-image-remove="' + key + '" aria-label="ដករូបចេញ" title="ដករូបចេញ">' + ic('x', 13) + '</button>' : '') + '</span>';
-  const cell = (key, attrs, icon, label) => '<div class="home-category-wrap' + (images[key] ? ' has-image' : '') + '"><button type="button" class="home-category-cell" ' + attrs + '><span class="home-category-image">' + visual(key, icon) + '</span><span class="home-category-name">' + esc(label) + '</span></button>' + adminTools(key) + '</div>';
+  const cell = (key, attrs, icon, label) => '<div class="home-category-wrap' + (images[key] ? ' has-image' : '') + '"><button type="button" class="home-category-cell" ' + attrs + '><span class="home-category-image">' + visual(key, icon) + '</span><span class="home-category-name">' + esc(label) + '</span></button></div>';
   root.innerHTML = Object.entries(MARKETPLACE_TAXONOMY).map(([category, meta]) =>
     cell(category, 'data-home-category data-category="' + esc(category) + '"', meta.icon || '▦', meta.label_km || meta.title)
   ).join('');
-}
-// Admin: change / remove the banner that is showing now (one slot at a time).
-function activeHeroSlot() {
-  const slides = Array.from(document.querySelectorAll('#homeTopCarousel .home-hero-slide'));
-  return Math.max(0, slides.findIndex(slide => slide.classList.contains('is-active')));
-}
-async function uploadHeroImage(slot, file) {
-  if (!file) return;
-  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 20 * 1024 * 1024) { toast('សូមប្រើ JPG / PNG / WEBP មិនលើស 20MB។', 'error'); return; }
-  const form = new FormData();
-  form.append('slot', String(slot));
-  form.append('file', file);
-  try {
-    const res = await api('/api/admin/hero-image', { method: 'POST', body: form });
-    applySiteBranding(res.data || {});
-    syncHomeHeroImagesFromProducts();
-    toast('បានប្តូររូប banner');
-  } catch (error) { toast(error.message || 'មិនអាចប្តូររូបបានទេ។', 'error'); }
-}
-async function removeHeroImage(slot) {
-  try {
-    const res = await api('/api/admin/hero-image/' + slot, { method: 'DELETE' });
-    applySiteBranding({ ...(res.data || {}), heroImages: res.data?.heroImages || [] });
-    const img = document.querySelectorAll('#homeTopCarousel .home-hero-slide img')[slot];
-    if (img) {
-      img.src = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 420%22%3E%3Crect width=%221200%22 height=%22420%22 fill=%22%231b2838%22/%3E%3Cpath d=%22M0 340 300 180l190 100 210-170 500 230v80H0Z%22 fill=%22%232a475e%22 opacity=%22.55%22/%3E%3C/svg%3E';
-      img.alt = '';
-    }
-    syncHomeHeroImagesFromProducts();
-    toast('បានដករូបចេញ');
-  } catch (error) { toast(error.message || 'មិនអាចដករូបបានទេ។', 'error'); }
-}
-async function uploadCategoryImage(category, file) {
-  if (!file) return;
-  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 20 * 1024 * 1024) { toast('សូមប្រើ JPG / PNG / WEBP មិនលើស 20MB។', 'error'); return; }
-  const form = new FormData();
-  form.append('category', category);
-  form.append('file', file);
-  try {
-    const res = await api('/api/admin/category-image', { method: 'POST', body: form });
-    state.siteBranding = { ...state.siteBranding, categoryImages: res.data || {} };
-    renderHomeTaxonomyTiles();
-    refreshMainCategoryChips();
-    toast('បានប្តូររូបប្រភេទ');
-  } catch (error) { toast(error.message || 'មិនអាចប្តូររូបបានទេ។', 'error'); }
-}
-async function removeCategoryImage(category) {
-  try {
-    const res = await api('/api/admin/category-image/' + encodeURIComponent(category), { method: 'DELETE' });
-    state.siteBranding = { ...state.siteBranding, categoryImages: res.data || {} };
-    renderHomeTaxonomyTiles();
-    refreshMainCategoryChips();
-    toast('បានដករូបចេញ');
-  } catch (error) { toast(error.message || 'មិនអាចដករូបបានទេ។', 'error'); }
 }
 // Named keys for spec fields, so the product page knows what each value is.
 // Fields without a key are saved as spec_<index> (older products use that for every field).
@@ -10760,6 +10636,12 @@ function postList(key, slug = '') {
   const list = SPEC_PRESETS[POST_LIST_SOURCE[key]] || [];
   return key === 'compatibility' && slug === 'laptop-bags' ? list.filter(value => value.startsWith('Laptop')) : list;  // a laptop bag only fits laptops
 }
+// A brand's logo is stored beside the category pictures under «sub:» + this key; a Khmer name gets a short code.
+const brandImageSlug = name => {
+  const word = String(name || '').trim().toLowerCase();
+  const key = /^[a-z0-9]+([ -][a-z0-9]+)*$/.test(word) ? word.replace(/ /g, '-') : 'x' + [...word].reduce((sum, char) => (sum * 31 + char.codePointAt(0)) >>> 0, 7).toString(36);
+  return 'brand-' + key.slice(0, 50);
+};
 const postWord = value => String(value || '').replace(/[,;|\n]+/g, ' ').replace(/\s+/g, ' ').trim();
 let postFieldsEditing = false, postListEditing = '';
 // Saves every change at once; what is on screen goes back when the server refuses.
@@ -12669,7 +12551,6 @@ function bindImageWatermarkControls() {
   const stage = $('imageWatermarkPreview'), marker = $('imageWatermarkPreviewText');
   if (!stage || !marker || stage.dataset.bound) return;
   stage.dataset.bound = 'true';
-  // Settings sit directly in the Admin «Watermark» panel (decision 2026-12-22, owner): no popup.
   syncImageWatermarkPreview();
   // The panel is hidden when this runs, so the preview is sized again whenever it gets its real size.
   if (window.ResizeObserver) new ResizeObserver(() => syncImageWatermarkPreview()).observe(stage);
@@ -12715,7 +12596,7 @@ function bindImageWatermarkControls() {
 }
 
 // ===== Admin page: one section at a time (sidebar on PC, icon tabs on phone) =====
-const ADMIN_PANEL_TITLES = { products: 'គ្រប់គ្រងទំនិញ', home: 'ទំព័រដើម', system: 'ស្ថានភាពប្រព័ន្ធ', moderation: 'ពិនិត្យការផុស', applications: 'ពាក្យស្នើសុំអ្នកលក់', shop: 'ហាងផ្លូវការ', brand: 'Brand & បដា', safety: 'ការណែនាំសុវត្ថិភាព', watermark: 'Watermark រូបភាព', 'library-payments': 'KHQR និងការទូទាត់សៀវភៅ' };
+const ADMIN_PANEL_TITLES = { products: 'គ្រប់គ្រងទំនិញ', settings: 'ការកំណត់', system: 'ស្ថានភាពប្រព័ន្ធ', moderation: 'ពិនិត្យការផុស', applications: 'ពាក្យស្នើសុំអ្នកលក់', shop: 'ហាងផ្លូវការ', safety: 'ការណែនាំសុវត្ថិភាព', 'library-payments': 'KHQR និងការទូទាត់សៀវភៅ' };
 function switchAdminPanel(key) {
   // Panels taken out of the menu (owner 2026-12-21): posts review, seller requests, official shop, safety tips, library payments.
   if (['moderation', 'applications', 'shop', 'safety', 'library-payments'].includes(key)) key = 'products';
@@ -12733,19 +12614,16 @@ function switchAdminPanel(key) {
   document.querySelector('#view-admin .ad-tabs [data-admin-go="' + key + '"]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
   if (key === 'library-payments' && state.adminLoadedFor === state.session?.user?.id) window.loadLibraryPaymentAdminPanel?.();
   if (key === 'products') void loadAdminProducts();
-  if (key === 'home') window.HoutlySignboard?.renderHomeEditor?.();
+  if (key === 'settings') window.HoutlySettings?.open();
   if (key === 'moderation' && !state.modLoaded) void renderModeration();
   if (key === 'applications' && state.adminVendors && !$('adminApplications')?.children.length) renderAdminApplications();
 }
 document.addEventListener('click', event => {
   const go = event.target.closest?.('#view-admin [data-admin-go]');
   if (!go) return;
-  if (state.adminPanel === 'watermark' && imageWatermarkDirty && go.dataset.adminGo !== 'watermark') {
+  if (state.adminPanel === 'settings' && imageWatermarkDirty && go.dataset.adminGo !== 'settings') {
     event.preventDefault();
-    void appDialog({ title: 'Watermark មិនទាន់រក្សាទុក', message: 'ការកែ Watermark នឹងបាត់ បើចាកចេញឥឡូវ។ ចាកចេញដោយមិនរក្សាទុក?', confirmLabel: 'ចាកចេញដោយមិនរក្សាទុក', danger: true }).then(ok => {
-      if (!ok) return;
-      imageWatermarkDirty = false; void loadAdminImageWatermark(); go.click();
-    });
+    void window.HoutlySettings.leave().then(left => { if (left) go.click(); });
     return;
   }
   if (go.dataset.adminGo === 'library-payments') {
@@ -13142,20 +13020,6 @@ async function renderAdmin() {
   document.querySelectorAll('[data-admin-me-name]').forEach(n => { n.textContent = meName; });
   switchAdminPanel(state.adminPanel || 'products');
   api('/api/admin/moderation/reports').then(res => syncReportsBadge(res.total || 0)).catch(() => {});
-  const b = state.siteBranding;
-  $('brandTitleInput').value = b.siteTitle || 'Houtly';
-  $('brandSubtitleInput').value = b.siteSubtitle || '';
-  if (b.contactLinks) Object.entries(CONTACT_LINK_INPUTS).forEach(([key, id]) => { if ($(id)) $(id).value = b.contactLinks[key] || ''; });
-  $('heroBadgeInput').value = b.heroBadge || '';
-  $('heroTitleInput').value = b.heroTitle || '';
-  $('heroSubtitleInput').value = b.heroSubtitle || '';
-  if ($('pwaShortNameInput')) $('pwaShortNameInput').value = b.pwaShortName || b.siteTitle || '';
-  if ($('splashTitleInput')) $('splashTitleInput').value = b.splashTitle || b.siteTitle || '';
-  if ($('splashSubtitleInput')) $('splashSubtitleInput').value = b.splashSubtitle || b.siteSubtitle || '';
-  if ($('splashBackgroundColorInput')) $('splashBackgroundColorInput').value = b.splashBackgroundColor || '#171A21';
-  if ($('splashTextColorInput')) $('splashTextColorInput').value = b.splashTextColor || '#FFFFFF';
-  if ($('pwaThemeColorInput')) $('pwaThemeColorInput').value = b.pwaThemeColor || '#1B2838';
-  renderBrandingPreviews();
   $('maintenanceToggle').checked = state.maintenanceMode;
   $('maintenanceMessageInput').value = state.maintenanceMessage;
   if ($('buyerSafetyTipsInput')) $('buyerSafetyTipsInput').value = buyerSafetyTips().join('\n');
@@ -15023,12 +14887,16 @@ function initHomeTopCarousel() {
   if (slides.length < 2) return;
   // Banners cross-fade: the next one fades in over the current one (no sideways slide).
   let active = Math.max(0, slides.findIndex(s => s.classList.contains('is-active'))), timer = null;
-  const mark = () => { slides.forEach((s, i) => s.classList.toggle('is-active', i === active)); dots.forEach((d, i) => d.classList.toggle('is-active', i === active)); };
+  const filled = i => Boolean(slides[i].querySelector('img')?.getAttribute('src'));
+  const mark = () => { slides.forEach((s, i) => s.classList.toggle('is-active', i === active)); dots.forEach((d, i) => { d.classList.toggle('is-active', i === active); d.style.display = filled(i) && slides.filter((_, k) => filled(k)).length > 1 ? '' : 'none'; }); };
   const show = index => {
-    const next = (index + slides.length) % slides.length;
+    const way = index < active ? -1 : 1;
+    let next = (index + slides.length) % slides.length;
+    for (let i = 0; i < slides.length && !filled(next); i += 1) next = (next + way + slides.length) % slides.length;
     if (next === active) return;
     active = next; mark();
   };
+  root.addEventListener('hero:sync', () => { if (!filled(active)) show(active + 1); mark(); });
   mark();
   const stop = () => { if (timer) window.clearInterval(timer); timer = null; };
   const start = () => { stop(); timer = window.setInterval(() => { if (!document.hidden) show(active + 1); }, 5000); };
@@ -15311,23 +15179,6 @@ function bindEvents() {
   document.addEventListener('click', (e) => {
   const homeLanding = e.target.closest('[data-home-nav="home"]');
   if (homeLanding) { leaveCategoryPage(); return; }
-    if (e.target.closest('[data-hero-image-edit]')) {
-    const slot = activeHeroSlot();
-    const input = document.createElement('input');
-    input.type = 'file'; input.accept = 'image/jpeg,image/png,image/webp';
-    input.addEventListener('change', () => uploadHeroImage(slot, input.files?.[0]), { once: true });
-    input.click(); return;
-  }
-  if (e.target.closest('[data-hero-image-remove]')) { void removeHeroImage(activeHeroSlot()); return; }
-  const catImageEdit = e.target.closest('[data-category-image-edit]');
-  if (catImageEdit) {
-    const input = document.createElement('input');
-    input.type = 'file'; input.accept = 'image/jpeg,image/png,image/webp';
-    input.addEventListener('change', () => uploadCategoryImage(catImageEdit.dataset.categoryImageEdit, input.files?.[0]), { once: true });
-    input.click(); return;
-  }
-  const catImageRemove = e.target.closest('[data-category-image-remove]');
-  if (catImageRemove) { void removeCategoryImage(catImageRemove.dataset.categoryImageRemove); return; }
   const homeCategory = e.target.closest('[data-home-category]');
   if (homeCategory) {
     const category = homeCategory.dataset.category, sub = homeCategory.dataset.homeSubcategory || 'all', inPage = Boolean(homeCategory.closest('#hcCategoryNav'));
@@ -16296,7 +16147,8 @@ function bindEvents() {
       else if (e.key === '0') { e.preventDefault(); productDetailZoomController?.reset(); }
     }
     if (e.key === 'Escape') {
-      document.querySelectorAll('.modal.open').forEach((m) => {
+      // The settings panel closes itself: it asks first when something is not saved.
+      document.querySelectorAll('.modal.open:not(.st-modal)').forEach((m) => {
         const kind = Object.keys(POSTING_DRAFT_CONFIG).find(key => POSTING_DRAFT_CONFIG[key].modalId === m.id);
         if (kind) savePostingDraftNow($(POSTING_DRAFT_CONFIG[kind].formId), kind);
         closeModal(m.id);
@@ -16729,7 +16581,6 @@ function bindEvents() {
   });
   $('resetBuyerSafetyTips')?.addEventListener('click', () => void saveBuyerSafetyTips([], 'បានប្រើអត្ថបទដើមវិញ។'));
   $('saveMaintenanceSettings')?.addEventListener('click', async () => { try { const payload = { maintenanceMode: Boolean($('maintenanceToggle')?.checked), maintenanceMessage: $('maintenanceMessageInput')?.value || '' }; const res = await api('/api/admin/settings', { method: 'PATCH', body: JSON.stringify(payload) }); state.maintenanceMode = payload.maintenanceMode; state.maintenanceMessage = payload.maintenanceMessage; applyMaintenanceUI(); if ($('maintenanceStatusHint')) $('maintenanceStatusHint').textContent = state.maintenanceMode ? 'ស្ថានភាពបច្ចុប្បន្ន៖ការថែទាំ' : 'ស្ថានភាពបច្ចុប្បន្ន៖ កំពុងដំណើរការ'; toast(res.message || 'បានរក្សាទុកការកំណត់ការថែទាំ។'); } catch (err) { toast(err.message || 'មិនអាចរក្សាទុកការកំណត់ការថែទាំបានទេ។', 'error'); } });
-  $('saveBrandingBtn')?.addEventListener('click', async () => { const form = new FormData(); form.append('siteTitle', $('brandTitleInput')?.value || ''); form.append('siteSubtitle', $('brandSubtitleInput')?.value || ''); Object.entries(CONTACT_LINK_INPUTS).forEach(([key, id]) => form.append('contact_' + key, $(id)?.value.trim() || '')); form.append('pwaShortName', $('pwaShortNameInput')?.value || ''); form.append('splashTitle', $('splashTitleInput')?.value || ''); form.append('splashSubtitle', $('splashSubtitleInput')?.value || ''); form.append('splashBackgroundColor', $('splashBackgroundColorInput')?.value || '#171A21'); form.append('splashTextColor', $('splashTextColorInput')?.value || '#FFFFFF'); form.append('pwaThemeColor', $('pwaThemeColorInput')?.value || '#1B2838'); form.append('clearSplashImage', String(Boolean($('clearSplashImage')?.checked))); form.append('heroBadge', $('heroBadgeInput')?.value || ''); form.append('heroTitle', $('heroTitleInput')?.value || ''); form.append('heroSubtitle', $('heroSubtitleInput')?.value || ''); form.append('clearHeroImages', String(Boolean($('clearHeroImages')?.checked))); const logo = $('brandingLogoUpload')?.files?.[0], favicon = $('brandingFaviconUpload')?.files?.[0], splashScreen = $('brandingSplashUpload')?.files?.[0]; if (logo) form.append('logo', logo); if (favicon) form.append('favicon', favicon); if (splashScreen) form.append('splashScreen', splashScreen); Array.from($('brandingHeroUpload')?.files || []).slice(0, 3).forEach((f) => form.append('heroImages', f)); try { const res = await api('/api/admin/branding', { method: 'PATCH', body: form }); ['brandingLogoUpload', 'brandingFaviconUpload', 'brandingHeroUpload', 'brandingSplashUpload'].forEach(id => { if ($(id)) $(id).value = ''; }); if ($('clearHeroImages')) $('clearHeroImages').checked = false; if ($('clearSplashImage')) $('clearSplashImage').checked = false; applySiteBranding(res.data || {}); uxFlash('#siteBrandingPanel'); if ($('brandingStatus')) $('brandingStatus').textContent = 'បានរក្សាទុក Brand និងបដាជោគជ័យ'; toast('បានរក្សាទុក Brand និង PWA Splash Screen ជោគជ័យ!'); } catch (err) { toast(err.message || 'មិនអាចរក្សាទុក Brand បានទេ។', 'error'); } });
   $('telegramDiagnosticsBtn')?.addEventListener('click', async () => {
     const target = $('telegramDiagnosticsResult');
     const button = $('telegramDiagnosticsBtn');

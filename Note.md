@@ -280,6 +280,7 @@ Marketplace is a static HTML/CSS/JavaScript application served from the Next.js 
 | category-page.css | Category results layout, filters, sort controls and results bar |
 | mobile-responsive.css | Small-screen presentation layer |
 | houtly-signboard.js | Storefront home blocks, category menu and sketch map (Sections 13.19, 13.22) |
+| houtly-settings.js | Admin › «ការកំណត់»: categories, brands, shop & banners, watermark (Section 13.28) |
 | houtly-signboard.css | Signboard header, app frame, home, product page and chat look; loaded last |
 | icons/houtly-badge.svg, icons/houtly-sign.svg, icons/houtly-sign-dark.svg (Dark theme, no white box) | HL badge and «ហ៊ួត លី / HOUT LY / 發利» lettering, redrawn from the owner's shop sign photo |
 | tailwind.css | Generated/compiled utility CSS asset; inspect build script before editing generated output |
@@ -1002,3 +1003,20 @@ Approved on a demo with «អនុញ្ញាត», backend change included. R
 | `backend/server.js` — `cleanPostOptions()`, `PUT /api/admin/post-options` | Checks and stores the choices |
 | `app.js` — `setPostOptions()`, `postFields()`, `postList()`, `renderPostFields()`, `bindPostFields()`, `changePostOptions()` | Choices and fields in the form |
 | `app.js` — `renderProductForm()`, `setProductFormKind()`, `renderProductImageAlbum()`, `prepareNextProduct()` | The form |
+
+## 13.28 Owner decision — one «ការកំណត់» page for the Admin (2026-12-23)
+
+Approved from a demo, then «ដកការបិទបើក កែផង». Frontend only; no backend, table or SQL change. Replaces the Admin panels «ទំព័រដើម», «Brand & បដា» and «Watermark រូបភាព», and the edit mode, pencils and product-page buttons of 13.19, 13.22 and 13.26.
+
+- **Four tabs:** ប្រភេទ, ម៉ាក, ហាង & បដា, Watermark. Lists of rows; a row opens a side panel (440px, full width on phones, phone Back closes it). One «រក្សាទុក» in the panel saves everything in it, picture included, with its progress; closing with unsaved changes asks first. Order: drag the dots or use the arrow keys, saved at once.
+- **Shop pages have no edit controls:** no pencils on the home page, no banner buttons, no «កែ» / «លុប» on the product page, no «កែប្រែ» switch in the account menu. Only the post buttons stay, always shown to an Admin. A product is edited from Admin › គ្រប់គ្រងទំនិញ, where a click on the row opens the form.
+- **ម៉ាក** is the same list the post form offers (`postOptions.lists.brand`). A new brand goes on top. Renaming moves the logo and writes the new name into every product on sale that uses it; deleting never changes products. The logo also shows in the brand filter of the category page.
+- **ហាង & បដា:** five groups. Each banner place is saved alone (`/api/admin/hero-image`); an empty place is skipped by the carousel. Fields that nothing on the site shows (hero badge, title, text) are no longer editable, but their stored values are kept.
+- `PATCH /api/admin/branding` replaces the whole record: always read `/api/config` first and send every value back, as `saveBranding()` does.
+
+| Location | Purpose |
+|---|---|
+| `houtly-settings.js` | The page, the side panel `#settingDrawer` and saving; opened by `switchAdminPanel('settings')` through `HoutlySettings.open()` |
+| `app.js` — `brandImageSlug()` | Key of a brand logo, stored with the category pictures as `sub:brand-…` |
+| `houtly-signboard.js` — `getHomeLayout()`, `homeCats()`, `tileArt()` | Saved layout, categories and drawings used by the page |
+| `houtly-signboard.css` — `.st-*` | Styles |
