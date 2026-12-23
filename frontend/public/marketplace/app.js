@@ -1483,6 +1483,8 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "Nylon": { 'zh-CN': "尼龙", en: "Nylon" },
   "Polyester": { 'zh-CN': "聚酯纤维", en: "Polyester" },
   "Neoprene": { 'zh-CN': "氯丁橡胶", en: "Neoprene" },
+  "រកអ្វីផ្សេងទៀត?": { 'zh-CN': "还在找别的？", en: "Looking for something else?" },
+  "សួរហាងផ្ទាល់បាន": { 'zh-CN': "可以直接问店铺", en: "Ask the shop directly" },
   "Messenger Bag": { 'zh-CN': "单肩包", en: "Messenger Bag" },
   "Mechanical Keyboard": { 'zh-CN': "机械键盘", en: "Mechanical Keyboard" },
   "Wireless Keyboard": { 'zh-CN': "无线键盘", en: "Wireless Keyboard" },
@@ -4878,7 +4880,8 @@ async function copyProductCode(button) {
     const original=button.innerHTML;
     const originalLabel=button.getAttribute('aria-label');
     const originalTitle=button.getAttribute('title');
-    button.innerHTML=ic('check',13);
+    const mark=button.querySelector('svg');  // the code itself stays; only the icon turns into a tick
+    if(mark)mark.outerHTML=ic('check',14);else button.innerHTML=ic('check',14);
     button.setAttribute('aria-label','បានចម្លងលេខសម្គាល់ទំនិញ');
     button.setAttribute('title','បានចម្លង');
     button.classList.add('is-copied');
@@ -4937,16 +4940,6 @@ function discountPercent(original, price) {
   const o = Number(original), p = Number(price);
   return Number.isFinite(o) && Number.isFinite(p) && o > p && p >= 0 ? Math.round((1 - p / o) * 100) : 0;
 }
-// How long ago an item was posted, short («1 ថ្ងៃ»). Older than 30 days: nothing, so stock never looks stale.
-function cardAge(date) {
-  const at = new Date(date || '').getTime();
-  if (!Number.isFinite(at)) return '';
-  const minutes = Math.max(1, Math.floor((Date.now() - at) / 60000));
-  if (minutes < 60) return `${minutes} នាទី`;
-  if (minutes < 1440) return `${Math.floor(minutes / 60)} ម៉ោង`;
-  const days = Math.floor(minutes / 1440);
-  return days <= 30 ? `${days} ថ្ងៃ` : '';
-}
 // Drawing of the item's category, used where a product has no photo.
 function productArt(p) {
   const value = inferMarketplaceSubcategory(p), sub = getMarketplaceSubcategories(p?.category).find(item => item.value === value);
@@ -4989,7 +4982,7 @@ function productCard(p, index = 0) {
   const image = (p.product_images || []).filter(item => item.image_url).sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0))[0]?.image_url || '';
   const price = p.display_price ?? p.price;
   const category = inferMarketplaceSubcategory(p) || CATEGORIES[p.category] || '';
-  const age = cardAge(p.created_at);
+  const off = parseInt(discountPercent(p.original_price, price), 10) || 0;
   const soldOut = !isInStock(p.stock, stockQuantityOf(p));
   const saved = isItemSaved('product', p.id);
   const canEditSystemSaleCard = isAdmin() && state.activeCategory === 'systems';
@@ -5003,8 +4996,8 @@ function productCard(p, index = 0) {
     <h3 class="hc-name" data-action="view" data-id="${esc(p.id)}" title="${esc(p.title)}" data-user-content>${esc(p.title)}</h3>
     <p class="hc-cat">${esc(category) || '&nbsp;'}</p>
     <div class="hc-foot">
-      <span class="hc-price"><b>${money(price)}</b>${discountPercent(p.original_price, price) ? `<s>${money(p.original_price)}</s>` : ''}</span>
-      <span class="hc-acts">${age ? `<time datetime="${esc(p.created_at)}">${age}</time>` : ''}<button type="button" class="hc-save${saved ? ' is-saved' : ''}" data-action="save" data-id="${esc(p.id)}" aria-pressed="${saved}" aria-label="${saved ? 'ដកចេញពីបញ្ជីរក្សាទុក' : 'រក្សាទុក'}" title="${saved ? 'បានរក្សាទុក' : 'រក្សាទុក'}">${ic('heart', 20)}</button><button type="button" class="hc-cart" data-hs-cart="${esc(p.id)}" aria-label="បញ្ចូលកន្ត្រក" title="បញ្ចូលកន្ត្រក"${soldOut ? ' disabled' : ''}>${ic('cart', 20)}</button></span>
+      <span class="hc-price"><b>${money(price)}</b>${off ? `<s>${money(p.original_price)}</s><em class="hc-off">−${off}%</em>` : ''}</span>
+      <span class="hc-acts"><button type="button" class="hc-save${saved ? ' is-saved' : ''}" data-action="save" data-id="${esc(p.id)}" aria-pressed="${saved}" aria-label="${saved ? 'ដកចេញពីបញ្ជីរក្សាទុក' : 'រក្សាទុក'}" title="${saved ? 'បានរក្សាទុក' : 'រក្សាទុក'}">${ic('heart', 20)}</button><button type="button" class="hc-cart" data-hs-cart="${esc(p.id)}" aria-label="បញ្ចូលកន្ត្រក" title="បញ្ចូលកន្ត្រក"${soldOut ? ' disabled' : ''}>${ic('cart', 20)}</button></span>
     </div>
   </article>`;
 }
@@ -7530,13 +7523,13 @@ function renderProductDetail(options = {}) {
   const stockItem = selectedVariant || p;
   const stockLeft = stockQuantityOf(stockItem);
   const inStock = isInStock(stockItem.stock, stockLeft);
-  const stockLabel = !inStock ? 'អស់ស្តុក' : stockLeft !== null ? 'នៅសល់ ' + stockLeft : '';  // in stock is the normal state: no label (owner 2026-12-22)
+  const stockLabel = inStock ? 'មានស្តុក' : 'អស់ស្តុក';  // buyers never see how many are left (owner 2026-12-23)
   const categoryName = inferMarketplaceSubcategory(p) || CATEGORIES[p.category] || 'ទំនិញ';
   const qtyHtml = p.category !== 'vehicles' && inStock ? `<b>ចំនួន</b><div class="product-qty" role="group" aria-label="ចំនួន"><button type="button" data-product-qty="-1" aria-label="បន្ថយ">−</button><output data-product-qty-value aria-live="polite">1</output><button type="button" data-product-qty="1" aria-label="បន្ថែម">+</button></div>` : '';
   const related = state.products.filter((item) => String(item.id) !== String(p.id) && (item.category === p.category || String(item.vendor_id) === String(p.vendor_id))).slice(0, 6);
 
   const galleryHtml = galleryCount
-    ? `<div class="product-gallery-stage ${state.productGalleryVideoActive && hasVideo ? 'is-video' : ''}">${activeImage ? `<img id="productMainImage" src="${esc(activeImage.image_url)}" alt="${esc(p.title)}" data-gallery-zoom>` : ic('image', 48)}<span class="product-gallery-views" title="អ្នកចូលមើល" aria-label="អ្នកចូលមើល">${ic('eye', 14)} <b>${Number(p.view_count || 0).toLocaleString()}</b></span><button type="button" class="product-gallery-zoom" data-gallery-zoom-button aria-label="ពង្រីករូបភាព" title="ពង្រីករូបភាព">${ic('maximize', 17)}</button>${galleryCount > 1 ? `<button type="button" class="product-gallery-arrow prev" data-gallery-step="-1" aria-label="រូបភាពមុន">${ic('chevronLeft', 18)}</button><button type="button" class="product-gallery-arrow next" data-gallery-step="1" aria-label="រូបភាពបន្ទាប់">${ic('chevronRight', 18)}</button>` : ''}<span class="product-gallery-counter">${state.productGalleryVideoActive && hasVideo ? galleryCount : state.productGalleryIndex + 1} / ${galleryCount}</span></div><div class="product-gallery-thumbs" id="productGalleryThumbs">${images.map((im, i) => `<button type="button" class="product-gallery-thumb ${!state.productGalleryVideoActive && i === state.productGalleryIndex ? 'active' : ''}" data-image="${i}"><img src="${esc(im.image_url)}" alt=""></button>`).join('')}${hasVideo ? `<button type="button" class="product-gallery-thumb product-gallery-video-thumb ${state.productGalleryVideoActive ? 'active' : ''}" data-gallery-video aria-label="មើលវីដេអូ YouTube"><img src="https://img.youtube.com/vi/${videoId}/hqdefault.jpg" alt="YouTube video"><span>${ic('play',18)}</span></button>` : ''}</div>`
+    ? `<div class="product-gallery-stage ${state.productGalleryVideoActive && hasVideo ? 'is-video' : ''}">${activeImage ? `<img id="productMainImage" src="${esc(activeImage.image_url)}" alt="${esc(p.title)}" data-gallery-zoom>` : ic('image', 48)}<button type="button" class="product-gallery-zoom" data-gallery-zoom-button aria-label="ពង្រីករូបភាព" title="ពង្រីករូបភាព">${ic('maximize', 17)}</button>${galleryCount > 1 ? `<button type="button" class="product-gallery-arrow prev" data-gallery-step="-1" aria-label="រូបភាពមុន">${ic('chevronLeft', 18)}</button><button type="button" class="product-gallery-arrow next" data-gallery-step="1" aria-label="រូបភាពបន្ទាប់">${ic('chevronRight', 18)}</button>` : ''}<span class="product-gallery-counter">${state.productGalleryVideoActive && hasVideo ? galleryCount : state.productGalleryIndex + 1} / ${galleryCount}</span></div><div class="product-gallery-thumbs" id="productGalleryThumbs">${images.map((im, i) => `<button type="button" class="product-gallery-thumb ${!state.productGalleryVideoActive && i === state.productGalleryIndex ? 'active' : ''}" data-image="${i}"><img src="${esc(im.image_url)}" alt=""></button>`).join('')}${hasVideo ? `<button type="button" class="product-gallery-thumb product-gallery-video-thumb ${state.productGalleryVideoActive ? 'active' : ''}" data-gallery-video aria-label="មើលវីដេអូ YouTube"><img src="https://img.youtube.com/vi/${videoId}/hqdefault.jpg" alt="YouTube video"><span>${ic('play',18)}</span></button>` : ''}</div>`
     : `<div class="product-gallery-stage"><span class="hc-art">${productArt(p)}</span></div>`;
 
   const reviewItems = (v.reviews || []).slice(0, 5);
@@ -7601,13 +7594,13 @@ function renderProductDetail(options = {}) {
     descTitle: 'ព័ត៌មានទំនិញ',
     placeholderHtml: `<span class="hc-art">${productArt(p)}</span>`,
     qtyHtml: qtyHtml && `<div class="hc-qty">${qtyHtml}</div>`,
-    priceHtml: `<b>${money(effectivePrice)}</b>${k24Old ? `<s>${k24Old}</s>` : ''}`,
+    priceHtml: `<b>${money(effectivePrice)}</b>${k24Old ? `<s>${k24Old}</s><em class="hc-off">−${discountPercent(p.original_price, effectivePrice)}%</em>` : ''}`,
     stickyPrice: money(effectivePrice),
     lines: k24Lines,
     descHtml: renderProductDescriptionHtml(detailContent.narrative || ''),
     // No safety tips and no map on a product (owner decision 2026-12-21): Houtly is one shop.
     noSafety: true,
-    locationHtml: '',
+    locationHtml: `<h2>ទីតាំង</h2>${window.HoutlySignboard?.placeHtml?.() || ''}`,
     sellerHtml: '', // Houtly is one shop: no shop block on the product page.
     barHtml: contactOnly
       ? `${k24Phone ? `<a class="k24-tab" href="tel:${esc(k24Phone.replace(/[^\d+]/g, ''))}">${ic('phone', 24)}<small>ហៅ</small></a>` : ''}<button type="button" class="k24-tab" data-product-action="chat">${ic('chat', 24)}<small>ឆាត</small></button>`
@@ -7617,42 +7610,38 @@ function renderProductDetail(options = {}) {
   <div class="product-detail-page${contactOnly ? ' is-contact-only' : ''}">
     ${k24Html}
     <section class="product-hero-grid">
-      <div class="product-detail-gallery">${galleryHtml}</div>
+      <div class="product-gallery-col">
+        <div class="product-detail-gallery">${galleryHtml}</div>
+        ${contactOnly ? '' : `<ul class="product-trust-row" aria-label="Houtly">
+            <li>${ic('shield-check', 26)}<span><b>សុវត្ថិភាព</b><small>ការទិញ</small></span></li>
+            <li>${ic('truck', 26)}<span><b>ដឹកជញ្ជូនលឿន</b><small>ទូទាំងប្រទេស</small></span></li>
+            <li>${ic('headphones', 26)}<span><b>ជំនួយអតិថិជន</b><small>010 33 33 38</small></span></li>
+          </ul>`}
+      </div>
       <div class="product-detail-info">
 
         <div class="product-heading-block">
           <nav class="product-crumbs" aria-label="ទីតាំងទំព័រ"><button type="button" data-product-crumb="home" aria-label="ទំព័រដើម">${ic('home', 16)}</button><span aria-hidden="true">›</span>${p.category ? `<button type="button" data-product-crumb="category">${esc(CATEGORIES[p.category] || p.category)}</button>` : ''}</nav>
           <h1 class="product-detail-title">${esc(p.title)}</h1>
           <div class="product-posted-date">
-            <time datetime="${esc(p.created_at || '')}">${fmtDate(p.created_at)}</time>
-            <span class="product-meta-separator" aria-hidden="true">·</span>
             <span class="product-category-badge">${esc(categoryName)}</span>
             <span class="product-meta-separator" aria-hidden="true">·</span>
-            <span class="product-detail-id" aria-label="លេខសម្គាល់ទំនិញ">
-              <code>${esc(selectedVariant?.sku || displayProductCode(p))}</code>
-              <button type="button" data-copy-product-code="${esc(selectedVariant?.sku || displayProductCode(p))}" aria-label="ចម្លងលេខសម្គាល់ទំនិញ" title="ចម្លងលេខសម្គាល់ទំនិញ">${ic('clipboard',13)}</button>
-            </span>
+            <button type="button" class="product-code-copy" data-copy-product-code="${esc(selectedVariant?.sku || p.product_code || postCodeOf(p.id))}" aria-label="ចម្លងលេខសម្គាល់ទំនិញ" title="ចម្លងលេខសម្គាល់ទំនិញ"><span data-user-content>${esc(selectedVariant?.sku || p.product_code || postCodeOf(p.id))}</span>${ic('copy', 14)}</button>
           </div>
           <div class="product-price-stock-row">
             <strong class="product-facts-price">${money(effectivePrice)}</strong>${!selectedVariant && discountPercent(p.original_price, effectivePrice) ? `<s class="product-facts-old">${money(p.original_price)}</s><em class="pr-off">-${discountPercent(p.original_price, effectivePrice)}%</em>` : ''}
-            ${stockLabel ? `<span class="product-stock-badge ${inStock ? '' : 'is-out'}">${ic(inStock ? 'checkcircle' : 'xcircle', 14)} ${stockLabel}</span>` : ''}
           </div>
           ${p.variants?.length ? `<section class="product-variant-picker"><b>ជ្រើសរើសជម្រើស</b><div class="product-variant-options">${p.variants.map(variant => `<button type="button" data-product-variant="${esc(variant.id)}" class="${String(selectedVariant?.id) === String(variant.id) ? 'is-selected' : ''}" aria-pressed="${String(selectedVariant?.id) === String(variant.id)}" ${Number(variant.stock) <= 0 ? 'disabled' : ''}><span>${esc(variant.option_value)}</span>${Number(variant.stock) <= 0 ? '<small class="product-variant-stock">អស់ស្តុក</small>' : ''}</button>`).join('')}</div></section>` : ''}
-          ${qtyHtml && `<div class="product-qty-row">${qtyHtml}</div>`}
+          ${contactOnly ? '' : `<div class="product-qty-row">${qtyHtml}<span class="product-stock-badge ${inStock ? '' : 'is-out'}">${ic(inStock ? 'checkcircle' : 'xcircle', 14)} ${stockLabel}</span></div>`}
           <div class="product-primary-actions">
             ${contactOnly ? `
-            <button type="button" ${listingSaveButtonAttrs({...p,listing_type:'product'}).replace('class="', 'class="product-chat-primary ')}>${ic('heart', 18)} ${isItemSaved('product', p.id) ? 'បានរក្សាទុក' : 'រក្សាទុក'}</button>` : `<button type="button" class="product-chat-primary product-cart-primary" data-product-action="cart">${ic('cart', 19)} បញ្ចូលកន្ត្រក</button>
-            <button type="button" class="product-buy-primary" data-product-action="buy">${ic('zap', 18)} ទិញឥឡូវនេះ</button>
+            <button type="button" ${listingSaveButtonAttrs({...p,listing_type:'product'}).replace('class="', 'class="product-chat-primary ')}>${ic('heart', 18)} ${isItemSaved('product', p.id) ? 'បានរក្សាទុក' : 'រក្សាទុក'}</button>` : `<button type="button" class="product-chat-primary product-cart-primary" data-product-action="cart"${inStock ? '' : ' disabled'}>${ic('cart', 19)} បញ្ចូលកន្ត្រក</button>
+            <button type="button" class="product-buy-primary" data-product-action="buy"${inStock ? '' : ' disabled'}>${ic('zap', 18)} ទិញឥឡូវនេះ</button>
             <button type="button" ${listingSaveButtonAttrs({...p,listing_type:'product'}).replace('class="', 'class="product-save-icon ')} aria-label="${isItemSaved('product', p.id) ? 'ដកចេញពីបញ្ជីរក្សាទុក' : 'រក្សាទុក'}" title="${isItemSaved('product', p.id) ? 'បានរក្សាទុក' : 'រក្សាទុក'}">${ic('heart', 20)}</button>
             `}
             <button type="button" class="product-save-icon product-chat-icon" data-product-action="chat" aria-label="${esc(marketplaceUiText('ឆាតជាមួយ Admin'))}" title="${esc(marketplaceUiText('ឆាតជាមួយ Admin'))}">${ic('chat', 20)}</button>
           </div>
           ${productAdminBarHtml(p)}
-          ${contactOnly ? '' : `<ul class="product-trust-row" aria-label="Houtly">
-            <li>${ic('shield-check', 26)}<span><b>សុវត្ថិភាព</b><small>ការទិញ</small></span></li>
-            <li>${ic('truck', 26)}<span><b>ដឹកជញ្ជូនលឿន</b><small>ទូទាំងប្រទេស</small></span></li>
-            <li>${ic('headphones', 26)}<span><b>ជំនួយអតិថិជន</b><small>010 33 33 38</small></span></li>
-          </ul>`}
           ${detailContent.promotions.length ? `<div class="product-short-caption-offers" aria-label="ប្រូម៉ូសិន">
             ${detailContent.promotions.map(offer => `<div class="product-short-offer"><span class="product-short-offer-label">${ic('tag', 13)} ប្រូម៉ូសិន</span><span>${esc(offer)}</span></div>`).join('')}
           </div>` : ''}
@@ -7661,17 +7650,13 @@ function renderProductDetail(options = {}) {
 
 
         ${sheetMenuHtml}
-
-
-      </div>
-    </section>
-    <!-- PC: details and reviews in tabs under the photos, with a promo card (owner's reference, 2026-12-21). -->
-    <section class="product-lower-grid">
+        <!-- PC: details, description and reviews in tabs under the buy buttons (owner 2026-12-23). -->
       <div class="product-tabs-card">
         <div class="product-tabs" role="tablist" aria-label="ព័ត៌មានទំនិញ">
           <button type="button" role="tab" id="productTabInfo" aria-controls="productPanelInfo" aria-selected="true" data-product-tab="info">${ic('sliders', 18)} ព័ត៌មានទំនិញ</button>
           <button type="button" role="tab" id="productTabDesc" aria-controls="productPanelDesc" aria-selected="false" tabindex="-1" data-product-tab="desc">${ic('file', 18)} ការពិពណ៌នា</button>
           <button type="button" role="tab" id="productTabReviews" aria-controls="productPanelReviews" aria-selected="false" tabindex="-1" data-product-tab="reviews">${ic('star', 18)} ការវាយតម្លៃ</button>
+          <button type="button" role="tab" id="productTabPlace" aria-controls="productPanelPlace" aria-selected="false" tabindex="-1" data-product-tab="place">${ic('pin', 18)} ទីតាំង</button>
         </div>
         <div class="product-tab-panel" role="tabpanel" id="productPanelInfo" aria-labelledby="productTabInfo">
         <article class="product-detail-description">
@@ -7708,12 +7693,11 @@ function renderProductDetail(options = {}) {
             ${renderProductReviewsSection(v, reviewFormHtml)}
           </div>
         </div>
+        <div class="product-tab-panel" role="tabpanel" id="productPanelPlace" aria-labelledby="productTabPlace" hidden>${window.HoutlySignboard?.placeHtml?.() || ''}</div>
       </div>
-      <button type="button" class="product-promo-card" data-home-category data-category="computer_accessories" data-home-subcategory="all">
-        <span class="product-promo-copy"><b>គ្រឿងបន្លាស់កុំព្យូទ័រ</b><em>គុណភាពល្អ • តម្លៃសមរម្យ</em></span>
-        <span class="product-promo-art" aria-hidden="true">${window.HoutlySignboard?.tileArt?.('computer-skins-wraps') || ''}</span>
-      </button>
+      </div>
     </section>
+
 
 
     ${related.length ? `<section class="product-related-section"><h2>ទំនិញស្រដៀងគ្នា</h2><div class="product-related-grid">${related.map(productCard).join('')}</div></section>` : ''}
@@ -14618,7 +14602,7 @@ function initNavIcons(root = document) {
 function initIcons() {
   if ($('logoIcon')) $('logoIcon').innerHTML = ic('bag', 20);  // only when no saved logo was painted
   $('searchIcon').innerHTML = ic('search', 17);
-  $('searchBtn').innerHTML = ic('search', 16);
+  $('searchBtn').innerHTML = ic('search', 16) + '<span class="hs-search-word">ស្វែងរក</span>';
   $('postIcon').innerHTML = ic('plus', 16);
   $('mobilePostBtn').innerHTML = ic('plus', 18);
   $('bellIcon').innerHTML = ic('bell', 18);
