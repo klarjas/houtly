@@ -1767,8 +1767,9 @@ html[data-theme] body:not(#hs) > .hs-foot > .shell > p { margin: 0; color: var(-
   html[data-theme] body:not(#hs) > .hs-foot .hs-foot-info a { font-size: 16px; line-height: 24px; }
   html[data-theme] body:not(#hs) > .hs-foot .hs-foot-links { grid-column: 1 / -1; grid-row: 2; }
   html[data-theme] body:not(#hs) > .hs-foot .hs-foot-links a { font-size: 12px; }
-  html[data-theme] body:not(#hs) > .hs-foot > .shell > p { grid-area: 3 / 1 / 4 / -1; }
-  html[data-theme] body:not(#hs) > .hs-foot > .shell > .hs-foot-pay { grid-column: 1 / -1; grid-row: 4; font-size: 12px; }
+  html[data-theme] body:not(#hs) > .hs-foot > .shell > p { grid-area: 5 / 1 / 6 / -1; justify-self: center; font-size: 12px; text-align: center; }
+  html[data-theme] body:not(#hs) > .hs-foot > .shell > .hs-foot-street { grid-row: 3; }
+  html[data-theme] body:not(#hs) > .hs-foot > .shell > .hs-foot-pay { grid-column: 1 / -1; grid-row: 4; justify-self: center; font-size: 12px; }
   .hs-foot-pay > div { gap: 6px; }
   .hs-foot-pay img { width: 36px; height: 22px; }
 }

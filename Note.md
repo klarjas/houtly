@@ -1051,7 +1051,7 @@ Approved from a live demo («ស្រាល អនុញ្ញាត»). Fronte
 
 - **Skyline:** the owner's own picture (`icons/houtly-skyline.webp`, transparent), used as a CSS mask, so it always has the footer's colour: soft pink, deep plum in the dark theme. Never stretch it; phones show its middle part (temple and palace).
 - **PC (from 768px):** four columns with icons: តាមដាន ហ៊ួត លី (Facebook, Telegram, TikTok), សេវាកម្មអតិថិជន (chat, my orders, my account), ប្រភេទទំនិញ (the Admin's categories), មករកហាង (numbers, address, map). Below: sign, ©, «យើងទទួលយក៖».
-- **Phones:** sign with the numbers at the right, a row of four icons (Telegram, map, Facebook, TikTok), © and street, then the payment logos.
+- **Phones:** sign with the numbers at the right, a row of four icons (Telegram, map, Facebook, TikTok), then, each centred on its own line: street, payment logos, ©.
 - **TikTok:** https://www.tiktok.com/@houtly099333338 is written in `index.html`. Unlike the other three links it cannot be changed in Admin yet: `contactLinks` in the backend knows only Telegram, map and Facebook. Icon from Simple Icons (CC0).
 - **Payment logos:** Admin › ការកំណត់ › ហាង › «ធនាគារដែលទទួលយក», up to 6, 240 × 150 px. With none the line is hidden. Only what the shop really accepts; the site itself takes KHQR / bank transfer and cash on delivery, no cards.
 - Storage: no backend or database change. The logos are kept with the category pictures under `sub:pay-1` … `sub:pay-6` (`/api/admin/category-image`), like the brand logos.
