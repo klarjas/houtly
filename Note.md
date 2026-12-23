@@ -1043,3 +1043,21 @@ Approved step by step on a live demo with «អនុញ្ញាត». Frontend
 | `houtly-signboard.js` — `syncCategoryButton()`, `openCategory()`, `syncMenu()`, `openLanguages()` | Category in the search box; language and theme rows of the avatar menu |
 | `houtly-signboard.css` — block «Shop pages in the manner of a large store» | Styles |
 | Tests | `npm run check`, `npm run translation:scan`; Playwright with mocked `/api/**`: 390, 820 and 1366px, both themes, three languages |
+
+## 13.30 Owner decision — footer with the city skyline and payment logos (2026-12-23)
+
+Approved from a live demo («ស្រាល អនុញ្ញាត»). Frontend only; replaces the footer part of 13.24.
+
+- **Skyline:** the owner's own picture (`icons/houtly-skyline.webp`, transparent), used as a CSS mask, so it always has the footer's colour: soft pink, deep plum in the dark theme. Never stretch it; phones show its middle part with the «HL» shop.
+- **PC (from 768px):** four columns with icons: តាមដាន ហ៊ួត លី (Facebook, Telegram), សេវាកម្មអតិថិជន (chat, my orders, my account), ប្រភេទទំនិញ (the Admin's categories), មករកហាង (numbers, address, map). Below: sign, ©, «យើងទទួលយក៖».
+- **Phones:** same content as before (sign, numbers, three icons, ©, street) plus the payment logos.
+- **Payment logos:** Admin › ការកំណត់ › ហាង › «ធនាគារដែលទទួលយក», up to 6, 240 × 150 px. With none the line is hidden. Only what the shop really accepts; the site itself takes KHQR / bank transfer and cash on delivery, no cards.
+- Storage: no backend or database change. The logos are kept with the category pictures under `sub:pay-1` … `sub:pay-6` (`/api/admin/category-image`), like the brand logos.
+
+| Location | Purpose |
+|---|---|
+| `index.html` — `footer.hs-foot` | Markup |
+| `app.js` — `PAY_LOGO_KEYS`, `renderPayLogos()` | Payment logos, called by `applySiteBranding()` |
+| `houtly-signboard.js` — `renderCategoryMenu()` | Fills `#hsFootCats` |
+| `houtly-settings.js` — `savePayLogos()`, field kind `logos` | The Admin's upload |
+| `houtly-signboard.css` — block «Footer» | Styles, colours `--foot`, `--foot-ink`, `--foot-quiet` |

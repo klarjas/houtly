@@ -152,6 +152,19 @@ function composeProductDescription(short, full) {
   return head ? head + PRODUCT_DESC_SEPARATOR + body : body;
 }
 const MARKETPLACE_UI_MESSAGES = Object.freeze({
+  "តាមដាន ហ៊ួត លី": { en: "Follow Hout Ly", 'zh-CN': "关注发利" },
+  "សេវាកម្មអតិថិជន": { en: "Customer service", 'zh-CN': "客户服务" },
+  "បញ្ជាទិញរបស់ខ្ញុំ": { en: "My orders", 'zh-CN': "我的订单" },
+  "គណនីរបស់ខ្ញុំ": { en: "My account", 'zh-CN': "我的账户" },
+  "មករកហាង": { en: "Visit the shop", 'zh-CN': "到店购买" },
+  "យើងទទួលយក៖": { en: "We accept:", 'zh-CN': "支持付款：" },
+  "ផ្លូវកម្ពុជាក្រោម (St.128) ផ្ទះលេខ 431Eo": { en: "No. 431Eo, Kampuchea Krom Blvd (St. 128)", 'zh-CN': "甘布亚克隆大道（128 街）431Eo 号" },
+  "ជាប់ BRED BANK ភ្នំពេញ": { en: "Next to BRED Bank, Phnom Penh", 'zh-CN': "金边，BRED 银行旁" },
+  "ធនាគារដែលទទួលយក": { en: "Accepted payments", 'zh-CN': "支持的付款方式" },
+  "ទំហំរូប៖ 240 × 150 px": { en: "Picture size: 240 \u00d7 150 px", 'zh-CN': "图片尺寸：240 × 150 px" },
+  "រូបផ្តេក PNG, JPG ឬ WEBP · ដាក់បានដល់ 6": { en: "Wide picture, PNG, JPG or WEBP \u00b7 up to 6", 'zh-CN': "横向图片，PNG、JPG 或 WEBP · 最多 6 张" },
+  "{n} / 6 រូប": { en: "{n} / 6 pictures", 'zh-CN': "{n} / 6 张图片" },
+  "បង្ហាញខាងក្រោមគេហទំព័រ។ ដាក់តែអ្វីដែលហាងទទួល។": { en: "Shown at the bottom of the site. Add only what the shop accepts.", 'zh-CN': "显示在网站底部。只添加本店支持的付款方式。" },
   "ទិញគ្រឿងបន្លាស់សម្រាប់ទូរស័ព្ទ និងកុំព្យូទ័រ": { en: "Shop accessories for phones and computers", 'zh-CN': "选购手机和电脑配件" },
   "ត្រូវនឹងម៉ូដែល": { en: "Fits model", 'zh-CN': "适用型号" },
   "មើលម៉ាកទាំងអស់": { en: "All brands", 'zh-CN': "查看所有品牌" },
@@ -2360,7 +2373,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "មិនអាចបដិសេធសំណើបានទេ។": { km: "មិនអាចបដិសេធសំណើបានទេ។", 'zh-CN': "无法拒绝申请。", en: "Could not reject the request." },
   "សំណើមិនត្រឹមត្រូវ។": { km: "សំណើមិនត្រឹមត្រូវ។", 'zh-CN': "申请无效。", en: "Invalid request." },
 
-  "ឆាតជាមួយអ្នកលក់": { en: "Chat with the seller", 'zh-CN': "联系卖家" },
   "សរសេរសារអំពីការទូទាត់ KHQR…": { km: "សរសេរសារអំពីការទូទាត់ KHQR…", en: "Ask a question about KHQR payment…", 'zh-CN': "咨询 KHQR 付款问题…" },
   "ផ្ញើសារ": { km: "ផ្ញើសារ", en: "Send message", 'zh-CN': "发送消息" },
   "កំពុងផ្ញើ…": { km: "កំពុងផ្ញើ…", en: "Sending…", 'zh-CN': "正在发送…" },
@@ -4302,6 +4314,15 @@ function applyContactLinks(root = document) {
     if (links[key]) a.href = links[key];
   }));
 }
+// Footer «យើងទទួលយក៖»: logos of the banks and payments the shop takes, chosen by the Admin (Admin › ការកំណត់ › ហាង).
+const PAY_LOGO_KEYS = [1, 2, 3, 4, 5, 6].map(number => 'pay-' + number);
+function renderPayLogos() {
+  const root = $('hsFootPay'); if (!root) return;
+  const urls = PAY_LOGO_KEYS.map(key => state.siteBranding.categoryImages?.['sub:' + key]).filter(Boolean);
+  root.hidden = !urls.length;
+  const html = urls.map(url => `<img src="${esc(url)}" alt="" width="42" height="26" loading="lazy" decoding="async">`).join('');
+  if (root.dataset.html !== html) { root.lastElementChild.innerHTML = html; root.dataset.html = html; }
+}
 function applySiteBranding(data = {}) {
   state.siteBranding = { ...state.siteBranding, ...data };
   const b = state.siteBranding;
@@ -4309,6 +4330,7 @@ function applySiteBranding(data = {}) {
   const subtitle = String(b.siteSubtitle || 'ហាងលក់គ្រឿងកុំព្យូទ័រ');
 
   document.title = `${title} · ${subtitle}`;
+  renderPayLogos();
   applyContactLinks(); applyContactLinks($('houtlyPlace').content);
   if ($('siteTitle')) $('siteTitle').textContent = title;
   if ($('siteSubtitle')) $('siteSubtitle').textContent = subtitle;
