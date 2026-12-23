@@ -53,7 +53,7 @@ const nextConfig = {
         headers: revalidateHeaders,
       },
       {
-        source: '/marketplace/:path(index.html|style.css|tailwind.css|houtly-signboard.css|app.js|i18n.js|houtly-signboard.js|library-payment.js)',
+        source: '/marketplace/:path(index.html|style.css|tailwind.css|houtly-signboard.css|app.js|i18n.js|houtly-signboard.js|houtly-chat.js|library-payment.js)',
         headers: revalidateHeaders,
       },
     ];

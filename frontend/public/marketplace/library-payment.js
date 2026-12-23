@@ -43,9 +43,6 @@
     if (receiptLabel) receiptLabel.textContent = tx('បង្ហោះបង្កាន់ដៃ (JPG / PNG / WEBP / PDF · មិនលើស 20MB)');
     if ($id('libraryPaymentSubmit')) $id('libraryPaymentSubmit').textContent = tx('ខ្ញុំបានបង់ប្រាក់ · ដាក់ស្នើបង្កាន់ដៃ');
     if ($id('libraryPaymentChat')) $id('libraryPaymentChat').innerHTML = '<span data-icon="chat" data-icon-size="17"></span> ' + esc(tx('ឆាតសួរ Admin អំពី KHQR'));
-    if ($id('libraryPaymentChatTitle')) $id('libraryPaymentChatTitle').textContent = tx('ឆាតជាមួយ Admin');
-    if ($id('libraryPaymentChatInput')) $id('libraryPaymentChatInput').placeholder = tx('សរសេរសារ…');
-    if ($id('libraryPaymentChatSend')) $id('libraryPaymentChatSend').textContent = tx('ផ្ញើសារ');
     const settingsHeading = document.querySelector('#libraryPaymentSettingsForm h3');
     if (settingsHeading) settingsHeading.textContent = tx('ការកំណត់ KHQR');
     const labels = document.querySelectorAll('#libraryPaymentSettingsForm label .label');
@@ -403,71 +400,6 @@
     }
   }
   window.loadLibraryPaymentAdminPanel = openPaymentAdmin;
-  async function loadSupportChat() {
-    if (!state.session?.user?.id) {
-      $id('libraryPaymentChatMessages').textContent = tx('សូមចូលគណនី Houtly ជាមុនសិន។');
-      return;
-    }
-    const root = $id('libraryPaymentChatMessages');
-    root.innerHTML = '<p class="library-support-chat-empty">' + esc(tx('កំពុងផ្ទុក…')) + '</p>';
-    try {
-      const result = await api('/api/chat', { silent: true });
-      const messages = result?.data?.messages || [];
-      root.innerHTML = messages.length ? messages.map(message => {
-        const mine = message.sender_role !== 'admin';
-        return '<article class="library-support-chat-message ' + (mine ? 'is-user' : 'is-admin') + '">' +
-          '<span>' + esc(message.body || '') + '</span><small>' + esc(mine ? tx('អ្នក') : 'Admin') + (message.created_at ? ' · ' + timeAgoKm(message.created_at) : '') + '</small></article>';
-      }).join('') : '<p class="library-support-chat-empty">' + esc(tx('សួរអំពីទំនិញ ម៉ូដែល ឬការបញ្ជាទិញ')) + '</p>';
-      root.scrollTop = root.scrollHeight;
-    } catch (error) {
-      root.textContent = tx(error.message || 'មិនអាចផ្ទុកប្រវត្តិឆាតបានទេ។');
-    }
-  }
-  // General customer-to-Admin chat: header, phone bar, product page ({ about }: product title) and KHQR payments.
-  let chatBackRelease = null;
-  function closeSupportChat() {
-    setDrawer($id('libraryPaymentChatDrawer'), false);
-    const release = chatBackRelease; chatBackRelease = null; release?.();
-  }
-  async function openSupportChat({ about = '' } = {}) {
-    if (!state.session?.user?.id) {
-      toast(tx('សូមចូលគណនី Houtly ជាមុនសិន។'), 'warning');
-      openAuth();
-      return;
-    }
-    setDrawer($id('libraryPaymentChatDrawer'), true);
-    if (!chatBackRelease) chatBackRelease = overlayBackGuard(closeSupportChat);   // phone Back closes the chat
-    translateUi();
-    await loadSupportChat();
-    const input = $id('libraryPaymentChatInput');
-    if (input && about && !input.value.trim()) input.value = tx('ខ្ញុំចង់សួរអំពី៖ ') + about + '\n';
-    else if (input && !input.value.trim() && selectedBook && $id('libraryPaymentDrawer')?.classList.contains('open')) {
-      input.value = 'ខ្ញុំចង់សួរអំពីការទូទាត់ KHQR សម្រាប់សៀវភៅ «' + bookTitle(selectedBook) + '»។';
-    }
-    // Phones: the keyboard opens only when the person taps the box.
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) input?.focus();
-  }
-  window.openHoutlySupportChat = openSupportChat;
-  async function sendSupportChatMessage(event) {
-    event.preventDefault();
-    const input = $id('libraryPaymentChatInput');
-    const body = String(input?.value || '').trim();
-    if (!body) return;
-    const button = $id('libraryPaymentChatSend');
-    button.disabled = true;
-    button.textContent = tx('កំពុងផ្ញើ…');
-    try {
-      await api('/api/chat/messages', { method: 'POST', body: JSON.stringify({ body }), silent: true });
-      input.value = '';
-      await loadSupportChat();
-      toast(tx('ផ្ញើសារបានជោគជ័យ។'));
-    } catch (error) {
-      toast(tx(error.message || 'មិនអាចផ្ញើសារបានទេ។'), 'error');
-    } finally {
-      button.disabled = false;
-      button.textContent = tx('ផ្ញើសារ');
-    }
-  }
   function bind() {
     if (document.documentElement.dataset.libraryPaymentBound === '1') return;
     document.documentElement.dataset.libraryPaymentBound = '1';
@@ -497,11 +429,7 @@
     document.querySelectorAll('[data-library-payment-type]').forEach(el => el.addEventListener('click', () => setPaymentType(el.dataset.libraryPaymentType)));
     $id('libraryMembershipMonths')?.addEventListener('change', renderAmount);
     $id('libraryPaymentSubmit')?.addEventListener('click', () => void submitPayment());
-    $id('libraryPaymentChat')?.addEventListener('click', () => void openSupportChat());
-    $id('libraryPaymentChatClose')?.addEventListener('click', closeSupportChat);
-    $id('libraryPaymentChatReload')?.addEventListener('click', () => void loadSupportChat());
-    $id('libraryPaymentChatDrawer')?.addEventListener('click', e => { if (e.target === $id('libraryPaymentChatDrawer')) closeSupportChat(); });
-    $id('libraryPaymentChatForm')?.addEventListener('submit', sendSupportChatMessage);
+    $id('libraryPaymentChat')?.addEventListener('click', () => window.openHoutlySupportChat?.({ about: 'KHQR' + (selectedBook ? ' · «' + bookTitle(selectedBook) + '»' : '') }));
     $id('libraryPaymentReload')?.addEventListener('click', () => void reloadPaymentRequests());
     $id('libraryPaymentSettingsForm')?.addEventListener('submit', async e => {
       e.preventDefault();
@@ -568,7 +496,6 @@
         if ($id('adminDrawer')?.classList.contains('open')) closeLibraryAdminSettingsDrawer();
         if ($id('libraryPaymentDrawer')?.classList.contains('open')) closePaymentDrawer();
         if ($id('libraryPaymentHistoryDrawer')?.classList.contains('open')) setDrawer($id('libraryPaymentHistoryDrawer'), false);
-        if ($id('libraryPaymentChatDrawer')?.classList.contains('open')) closeSupportChat();
       }
     });
     new MutationObserver(() => translateUi()).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'data-locale'] });

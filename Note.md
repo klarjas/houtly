@@ -237,7 +237,7 @@
 | Website product page / demo scaffold | frontend/src/app/website/page.tsx and website/demo/page.tsx | product-landing.tsx, product-landing.module.css, platform-config.ts |
 | Shared stock management | Marketplace stock view | backend/inventory.js and inventory migrations |
 | Buyer/seller chat | Marketplace chat UI in app.js | backend/seller-chat.js |
-| Support chat (customer ↔ Admin) | `library-payment.js` — `openSupportChat()` / `window.openHoutlySupportChat()`; every entry point uses `data-support-chat` | backend/support-chat.js |
+| Support chat (customer ↔ Admin) | `houtly-chat.js` — `window.openHoutlySupportChat()` (Section 13.25); every entry point uses `data-support-chat` | backend/support-chat.js |
 | Storefront home (banner, newest rows, categories), product card, category page and drawer, signboard header | `houtly-signboard.js` and `houtly-signboard.css` (Sections 13.19, 13.23) | index.html `.hs-home`, `.hs-cat` |
 | Posting a product or a skin (website and Telegram) | `app.js` — `openListingTypeChooser()`, `renderProductForm(product, kind)`; `backend/post-bot.js` | `backend/server.js` `publishBotProduct()` (Section 13.20) |
 | Telegram order notifications | Marketplace account/order UI | backend/order-bot.js |
@@ -823,7 +823,7 @@ The owner approved the signboard storefront prototype for **frontend only** (pos
 | `frontend/public/marketplace/houtly-signboard.js` — `window.HoutlySignboard.syncProducts()` | Redraws newest skins from `state.products`; called by `renderProducts()` in `app.js`; markup `#hsNewList` |
 | `frontend/public/marketplace/houtly-signboard.js` — `window.HoutlySignboard.renderShelfTabs()` | Tabs above the home product shelf; called by `renderProducts()` |
 | `frontend/public/marketplace/houtly-signboard.js` — `laptop()`, `lensOf()` | Code-drawn laptop in perspective, used only by the skin category tile |
-| `frontend/public/marketplace/library-payment.js` — `window.openHoutlySupportChat({ about })`, `closeSupportChat()` | Admin support chat; phone Back closes it (`overlayBackGuard()`); asks a guest to sign in; `about` prefills the product name; uses the existing `/api/chat*` |
+| `frontend/public/marketplace/houtly-chat.js` — `window.openHoutlySupportChat({ about })` | Shop chat for customers and the Admin inbox, see Section 13.25 |
 | `frontend/public/marketplace/app.js` — `inferMarketplaceSubcategory()` | Accessories subcategory indexes corrected to match the current subcategory list |
 | `frontend/public/marketplace/app.js` — `supportChatLauncher` | Retired buyer-to-seller floating button; now always hidden |
 | Tests | `npm run check`, `npm run translation:scan`; Playwright with mocked `/api/**`: PC/phone/tablet, three languages, both themes |
@@ -869,6 +869,18 @@ Approved from a live demo («អនុញ្ញាត»). Where this section dif
 - **Footer:** no «ហាងលក់ Accessories» and no rules link (the rules stay in sign-up and the PC account menu). Phones: sign, two numbers, Telegram / ផែនទី / Facebook with names (brand colours in the light theme, white lines in dark), then «© រក្សាសិទ្ធិដោយ ហ៊ួត លី» and the short address. PC: sign, ©, ទំព័រដើម, គណនី. The back-to-top button stays above the footer on phones.
 - **Product page on phones:** no «ទីតាំង» block, the footer has it. PC keeps the «ទីតាំង» tab.
 - **Shop links (backend change within this approval, no schema change):** Admin › Brand & បដា › «Link ទំនាក់ទំនងហាង» sets Telegram, map and Facebook, stored in `site_settings.site_branding.contactLinks`, sent as `contact_telegram|map|facebook` to `PATCH /api/admin/branding`, checked by `contactLink()` (https and that service's own host only) and returned in `siteBranding.contactLinks`. Never saved = the official link; empty = the icon is hidden. Used by the footer and the PC «ទីតាំង» tab (`applyContactLinks()`, `[data-foot-telegram|map|facebook]`).
+
+## 13.25 Owner decision — shop chat in the style of 7inOne (2026-12-23)
+
+Approved from a live demo («អនុញ្ញាត»).
+
+- **Look:** the Telegram-like chat of 7inOne (`.tg-chat` rules in `style.css`, shared by `#sellerChatModal` and `#supportChat`) in the shop's pink. Houtly's own rules: block «Chat with the shop» in `houtly-signboard.css`.
+- **One entry point:** every `[data-support-chat]` calls `window.openHoutlySupportChat({ about })` in `houtly-chat.js`. A customer gets one conversation (440px panel on PC, full screen on phones). An Admin gets the customers' inbox: list with search and unread numbers, list and conversation side by side on PC, one after the other on phones (phone Back returns to the list). The Admin panel menu has «ឆាតអតិថិជន».
+- **Sending** shows the message at once (clock, then ✓); a failed message stays with «ចុចដើម្បីផ្ញើម្តងទៀត». The product or order asked about is a strip above the box and goes with the next message.
+- **New messages:** an open chat asks the server every 8 s; the number on the chat buttons is refreshed every 60 s. The customer's number is read straight from `support_conversations` (own row only), because `GET /api/chat` marks messages as read.
+- **Backend** (`support-chat.js`, no schema change): the unread numbers count up instead of staying at 1; the Telegram notice names «ឆាត».
+- **Database:** the tables come from `supabase/support_chat_archives.sql` (not in `migrations/`); the owner ran it on 2026-12-23.
+- **Text only.** Photos need a backend and database change; not decided yet. No read receipts: ✓ means sent.
 
 ## 13.22 Owner decision — home layout with banner (2026-12-21)
 
