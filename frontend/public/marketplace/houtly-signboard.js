@@ -86,7 +86,7 @@
   };
   // The Admin's picture for a sub-category (Admin › ទំព័រដើម) replaces the drawing.
   const catImage = slug => state.siteBranding?.categoryImages?.['sub:' + slug] || '';
-  const tileArt = (slug, drawn = false) => !drawn && catImage(slug)
+  const tileArt = slug => catImage(slug)
     ? `<span class="hs-cat-img"><img src="${esc(catImage(slug))}" alt="" loading="lazy" decoding="async"></span>`
     : `<svg viewBox="0 0 200 200" aria-hidden="true">${(TILE_ART[slug] || TILE_ART['other-accessories'])()}</svg>`;
   const goTo = value => `data-home-category data-category="${CATEGORY}" data-home-subcategory="${esc(value)}"`;
@@ -199,8 +199,8 @@
   /* ---------- 5. Home: category tiles and shelf tabs ---------- */
   // Tile names drop the bracket («អ៊ុតស្កុតកុំព្យូទ័រ (Computer Skins)» -> «អ៊ុតស្កុតកុំព្យូទ័រ») to stay on two lines.
   const shortName = item => item.custom ? catName(item) : esc(T(item.label).replace(/\s*[(（][^)）]*[)）]\s*$/, ''));
-  // A category the Admin added has no drawing of its own, so its picture is used.
-  const tile = item => `<button type="button" ${goTo(item.value)} title="${esc(item.custom || T(item.label))}">${tileArt(item.slug, !item.slug.startsWith('c-'))}<span>${shortName(item)}</span></button>`;
+  // The Admin's picture when there is one, otherwise the drawing.
+  const tile = item => `<button type="button" ${goTo(item.value)} title="${esc(item.custom || T(item.label))}">${tileArt(item.slug)}<span>${shortName(item)}</span></button>`;
   const categoryTiles = () => `<button type="button" class="hc-cat-all" ${goTo('all')}><span aria-hidden="true">${ic('grid', 26)}</span><span>${esc(T('ទាំងអស់'))}</span></button>` + homeCats().map(tile).join('');
   const categories = () => homeCats().map(item => ({ value: item.value, art: tileArt(item.slug), name: shortName(item) }));
   function renderTiles() {

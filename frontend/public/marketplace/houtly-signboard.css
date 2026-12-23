@@ -1076,7 +1076,7 @@ html[data-theme="colorful"] .hs-new-list .hc-img > img { mix-blend-mode: multipl
   html[data-theme] body:not(#hs) #view-home .hs-top > .hs-cats { gap: 14px; padding: 0; border: 0; border-radius: 0; background: none; }
   html[data-theme] body:not(#hs) #view-home .hs-cats .hs-small { gap: 12px; }
   html[data-theme] body:not(#hs) #view-home .hs-cats .hs-small > button { align-content: center; gap: 4px; padding: 8px; border-radius: 8px; }
-  html[data-theme] body:not(#hs) #view-home .hs-cats .hs-small svg { width: 84px; height: 84px; }
+  html[data-theme] body:not(#hs) #view-home .hs-cats .hs-small :is(svg, .hs-cat-img) { width: 84px; height: 84px; }
   html[data-theme] body:not(#hs) #view-home .hs-cats .hs-small button > span { min-height: 0; font-size: 14px; line-height: 1.5; }
   html[data-theme] body:not(#hs) #view-home .hs-top.is-pair { grid-template-columns: minmax(0, 688fr) minmax(0, 173fr) minmax(0, 499fr); }
   html[data-theme] body:not(#hs) #view-home .is-pair .home-hero-carousel { grid-column: 1 / 3; }
@@ -1516,3 +1516,4 @@ html body #supportChat.tg-chat.is-still :is(.tg-shell, .tg-list, .tg-thread) { t
 .sc-count[hidden] { display: none; }
 html body .ad-nav .sc-count:not([hidden]) { position: static; margin-left: auto; }
 html body #supportChat.tg-chat .tg-row-wrap:hover :is(.tg-l1 time, .tg-badge) { visibility: visible; }
+:is(.hs-small, .hc-cat-row) .hs-cat-img { border-radius: 8px; }
