@@ -1070,7 +1070,6 @@ html[data-theme] body:not(#hs) #view-category aside.amazon-filter-sidebar .spec-
 @media (prefers-reduced-motion: reduce) { .side-toggle svg { transition: none; } }
 
 /* ===== Home 2026-12-23: calmer categories, short rows share a line ===== */
-.hs-ask { display: none; }
 html[data-theme="colorful"] .hs-new-list .hc-photo { background: #f4f1f6; }
 html[data-theme="colorful"] .hs-new-list .hc-img > img { mix-blend-mode: multiply; }
 @media (min-width: 1024px) {
@@ -1085,10 +1084,6 @@ html[data-theme="colorful"] .hs-new-list .hc-img > img { mix-blend-mode: multipl
   html[data-theme] body:not(#hs) #view-home .is-pair #hsNewProducts { grid-column: 1; grid-row: 2; }
   html[data-theme] body:not(#hs) #view-home .is-pair #hsNewSkins { grid-column: 2 / 4; grid-row: 2; }
   html[data-theme] body:not(#hs) #view-home .is-pair .hs-new-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .hs-ask { display: flex; flex-direction: column; justify-content: center; align-items: center; align-self: start; grid-column: span var(--hs-left-over); gap: 2px; min-height: 218px; padding: 16px; border-radius: 8px; background: var(--hs-tint); text-align: center; }
-  .hs-ask b { color: var(--theme-heading); font-size: 17px; font-weight: 600; }
-  .hs-ask > span { color: var(--theme-muted); font-size: 14px; }
-  .hs-ask button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 10px; padding: 0 18px; border-radius: 8px; background: var(--theme-surface); color: var(--theme-accent); font-size: 14px; font-weight: 600; }
 }
 /* Product card on a light surface (owner 2026-12-23): no border, the photo runs to the card's edges */
 .hc { --hc-surface: #fdf9fb; border-radius: 8px; background: var(--hc-surface); }
@@ -1099,7 +1094,6 @@ html[data-theme] .hc > :is(.hc-name, .hc-cat) { padding-inline: 12px; }
 .hc > .hc-foot { padding: 0 10px 6px 12px; }
 #productGrid.is-list .hc > .hc-photo { border-radius: 8px 0 0 8px; }
 @media (max-width: 767px) { html[data-theme] .hc > :is(.hc-name, .hc-cat) { padding-inline: 10px; } .hc > .hc-foot { padding: 0 8px 4px 10px; } }
-@media (min-width: 1024px) { .hs-ask { align-self: stretch; border-radius: 8px; } }
 html[data-theme] body:not(#hs) #view-home .hs-left .home-hero-carousel, html[data-theme] body:not(#hs) #refreshSkeleton .hs-banner-sk { border-radius: 8px; }
 @media (min-width: 768px) {
   html[data-theme] body:not(#hs) #view-home .hs-cats .hs-small > button { background: #fdf9fb; }
