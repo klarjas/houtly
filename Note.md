@@ -1145,3 +1145,4 @@ Asked for with «ថែម Admin ពេញ … មានកន្លែងកំ
 - On phones (≤767px) the checkout form is edge to edge at the bottom of the screen with square corners, no space at the sides. On PC it stays a centred box.
 - Its text was made for the old dark design and could not be read on white. The colours now come from the theme; «បញ្ជាក់ការបញ្ជាទិញ» is the one pink main button. Block «Checkout form» in `houtly-signboard.css`; markup in `ensureCheckoutModal()` in `app.js`.
 - The form starts with the products being bought (`renderCheckoutItems()`): photo, name, price × number and sum; three at first, the rest behind «មើលទាំងអស់».
+- Surfaces and lines are light (owner: «ផ្ទៃនិង border ដិតពេក»): `--co-line`, `--co-pick`, `--co-tint` on `#checkoutModal`. The main button is the only strong surface.
