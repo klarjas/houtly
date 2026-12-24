@@ -107,11 +107,11 @@
     const role = person?.role || 'staff', perms = person?.role === 'staff' ? person.perms : USUAL;
     const field = (name, label, max, value = '') => `<label class="st-field"><span class="st-label">${esc(T(label))}</span><input class="st-in" type="text" name="${name}" maxlength="${max}" value="${esc(value)}" autocomplete="off" data-user-content></label>`;
     return `<form class="or-person" data-person="${esc(person?.id || '')}" novalidate>
-      <div class="or-two">${person ? '' : field('account', 'Telegram ID ឬអ៊ីមែល', 254)}${field('name', person ? 'ឈ្មោះ' : 'ឈ្មោះ (មិនចាំបាច់)', 60, person?.name)}</div>
+      <div class="or-two">${person ? '' : field('account', '@username, Telegram ID ឬអ៊ីមែល', 254)}${field('name', person ? 'ឈ្មោះ' : 'ឈ្មោះ (មិនចាំបាច់)', 60, person?.name)}</div>
       <fieldset><legend class="st-label">${esc(T('តួនាទី'))}</legend><div class="or-roles">${[['staff', 'បុគ្គលិក'], ['admin', 'Admin ពេញ']].map(([key, name]) => `<label class="or-tick"><input type="radio" name="role" value="${key}"${role === key ? ' checked' : ''}><span>${esc(T(name))}</span></label>`).join('')}</div></fieldset>
       <p class="st-info" data-for="admin"${role === 'admin' ? '' : ' hidden'}>${esc(T('ធ្វើបានគ្រប់យ៉ាង លើកលែងតែបន្ថែម ឬដកបុគ្គលិក។'))}</p>
       <fieldset data-for="staff"${role === 'staff' ? '' : ' hidden'}><legend class="st-label">${esc(T('ធីកអ្វីដែលគាត់អាចធ្វើ។'))}</legend><div class="or-perms">${TEAM_PERMS.map(perm => `<label class="or-tick"><input type="checkbox" name="perm" value="${perm}"${perms.includes(perm) ? ' checked' : ''}><span>${esc(T(PERM_NAMES[perm]))}</span></label>`).join('')}</div></fieldset>
-      ${person ? '' : `<p class="st-info">${esc(T('គាត់ត្រូវចូលគណនី Houtly ម្តងជាមុនសិន។ Telegram ID មើលក្នុង Bot ផុសទំនិញ ដោយចុច Start។'))}</p>`}
+      ${person ? '' : `<p class="st-info">${esc(T('គាត់ត្រូវចូលគណនី Houtly ម្តងជាមុនសិន។ បើប្រើ @username ត្រូវចូលដោយ Telegram។'))}</p>`}
       <div class="or-acts"><button type="button" class="or-cancel" data-person-close>${esc(T('បោះបង់'))}</button><button type="submit" class="or-next">${ic(person ? 'check' : 'plus', 18)}<span>${esc(T(person ? 'រក្សាទុក' : 'បន្ថែមបុគ្គលិក'))}</span></button></div>
     </form>`;
   }

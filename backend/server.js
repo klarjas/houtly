@@ -5080,14 +5080,32 @@ async function saveStaff(people) {
   staffCache = { at: Date.now(), list: people };
   return people;
 }
-// `account` = the Telegram ID or the e-mail of someone who already has a Houtly account.
+// Everyone whose last Telegram sign-in used this name. A name can move to another person,
+// so two matches are never guessed between. «_» is a wildcard in ilike and is escaped.
+async function profilesByUsername(username) {
+  const { data, error } = await supabase.from('profiles').select('id,telegram_id,telegram_username')
+    .ilike('telegram_username', username.replace(/_/g, '\\_')).limit(5);
+  if (error) throw error;
+  return (data || []).filter(row => String(row.telegram_username || '').toLowerCase() === username);
+}
+// `account` = the Telegram ID, @username (or t.me link) or e-mail of someone who already has a
+// Houtly account. The rights are stored on the account, never on the username.
 app.post('/api/admin/staff', authenticate, requireOwner, async (req, res) => {
-  const account = clean(req.body?.account, 254).toLowerCase(), name = clean(req.body?.name, 60);
+  let account = clean(req.body?.account, 254).toLowerCase();
+  const name = clean(req.body?.name, 60);
+  const username = /^(?:@|(?:https?:\/\/)?(?:www\.)?(?:t|telegram)\.me\/)?([a-z][a-z0-9_]{3,31})\/?(?:\?.*)?$/.exec(account)?.[1];
   try {
     let userId = null;
     if (/^\d{5,20}$/.test(account)) userId = (await supabase.from('profiles').select('id').eq('telegram_id', account).maybeSingle()).data?.id || null;
     else if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(account)) userId = (await findAuthUserByEmail(account))?.id || null;
-    else return fail(res, 400, 'សូមបញ្ចូល Telegram ID ឬអ៊ីមែល។');
+    else if (username) {
+      const found = await profilesByUsername(username);
+      if (found.length > 1) return fail(res, 409, 'មានគណនីច្រើនប្រើ username នេះ។ សូមប្រើ Telegram ID វិញ។');
+      if (!found.length) return fail(res, 404, 'រកមិនឃើញ username នេះទេ។ សូមឱ្យគាត់ចូល Houtly ដោយ Telegram ម្តងជាមុនសិន។');
+      userId = found[0].id;
+      account = `@${username}${found[0].telegram_id ? ` · ${found[0].telegram_id}` : ''}`;
+    }
+    else return fail(res, 400, 'សូមបញ្ចូល Telegram ID, @username ឬអ៊ីមែល។');
     if (!userId) return fail(res, 404, 'រកមិនឃើញគណនីនេះទេ។ សូមឱ្យគាត់ចូលគណនី Houtly ម្តងជាមុនសិន។');
     if (await isOwner(userId)) return fail(res, 409, 'គណនីនេះជាម្ចាស់ហាងរួចហើយ។');
     const people = await staffList(true);
