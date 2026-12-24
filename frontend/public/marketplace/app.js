@@ -177,7 +177,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ផ្ទៃងងឹត": { en: "Dark mode", 'zh-CN': "深色模式" },
   "ផ្ទៃភ្លឺ": { en: "Light mode", 'zh-CN': "浅色模式" },
   "គ្រឿងកុំព្យូទ័រ": { en: "Accessories", 'zh-CN': "电脑配件" },
-  "ទិញគ្រឿងកុំព្យូទ័រតាមអនឡាញ": { en: "Computer accessories online", 'zh-CN': "在线购买电脑配件" },
   "សូមបញ្ជាក់មូលហេតុដែលអ្នកចង់រាយការណ៍ ដើម្បីឱ្យអ្នកលក់អាចពិនិត្យបានត្រឹមត្រូវ។": { en: "Explain why you are reporting this so the seller can review it properly.", 'zh-CN': "请说明举报原因，以便卖家准确审核。" },
   "បានផ្ញើរបាយការណ៍ទៅអ្នកលក់រួចរាល់។": { en: "Report sent to the seller.", 'zh-CN': "举报已发送给卖家。" },
   "ប្រព័ន្ធ Login មិនទាន់ភ្ជាប់ Supabase ទេ។ សូមទាក់ទងអ្នកលក់។": { en: "Sign-in is not available yet. Please contact the seller.", 'zh-CN': "登录功能暂不可用，请联系卖家。" },
@@ -318,7 +317,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ស្កុតទើបមកដល់": { km: "ស្កុតទើបមកដល់", 'zh-CN': "新到贴皮", en: "New skins" },
   "សូមភ្ជាប់ Telegram ជាមួយគណនីនេះជាមុនសិន។": { km: "សូមភ្ជាប់ Telegram ជាមួយគណនីនេះជាមុនសិន។", 'zh-CN': "请先将 Telegram 绑定到此账户。", en: "Link Telegram to this account first." },
   "ស្កុត": { km: "ស្កុត", 'zh-CN': "贴皮", en: "Skin" },
-  "បិតស្គ្រីន ស្រោមទូរស័ព្ទ ឆ្នាំងសាក និងគ្រឿងផ្សេងៗ": { km: "បិតស្គ្រីន ស្រោមទូរស័ព្ទ ឆ្នាំងសាក និងគ្រឿងផ្សេងៗ", 'zh-CN': "贴膜、手机壳、充电器和其他配件", en: "Screen films, phone cases, chargers and more" },
   "អ៊ុតស្កុតកុំព្យូទ័រ ជាមួយរូបពិត": { km: "អ៊ុតស្កុតកុំព្យូទ័រ ជាមួយរូបពិត", 'zh-CN': "电脑贴皮，附实拍照片", en: "Laptop skins with real photos" },
   "ផុសតាម Telegram Bot": { km: "ផុសតាម Telegram Bot", 'zh-CN': "通过 Telegram 机器人发布", en: "Post with the Telegram bot" },
   "ផ្ញើរូបទៅ Bot រួចឆ្លើយឈ្មោះ និងតម្លៃ": { km: "ផ្ញើរូបទៅ Bot រួចឆ្លើយឈ្មោះ និងតម្លៃ", 'zh-CN': "把照片发给机器人，再回复名称和价格", en: "Send photos to the bot, then reply with a name and price" },
@@ -378,8 +376,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ឧ. ខ្សែសាក USB-C 65W / កាបូបដាក់ Laptop": { km: "ឧ. ខ្សែសាក USB-C 65W / កាបូបដាក់ Laptop", 'zh-CN': "例如：USB-C 65W 充电线 / 笔记本电脑包", en: "e.g. USB-C 65W charging cable / laptop bag" },
   "ត្រឡប់ទៅខាងលើ": { 'zh-CN': "返回顶部", en: "Back to top" },
   "ដំឡើងកម្មវិធី": { km: "ដំឡើងកម្មវិធី", 'zh-CN': "安装应用", en: "Install app" },
-  "សូមចុច Share រួចជ្រើស Add to Home Screen ដើម្បីដំឡើងកម្មវិធី។": { km: "សូមចុច Share រួចជ្រើស Add to Home Screen ដើម្បីដំឡើងកម្មវិធី។", 'zh-CN': "点击分享按钮，然后选择“添加到主屏幕”以安装应用。", en: "Tap Share, then choose Add to Home Screen to install the app." },
-  "សូមបើកម៉ឺនុយ Browser (⋮) ហើយជ្រើស Install app ឬ Add to Home Screen។": { km: "សូមបើកម៉ឺនុយ Browser (⋮) ហើយជ្រើស Install app ឬ Add to Home Screen។", 'zh-CN': "打开浏览器菜单 (⋮)，然后选择“安装应用”或“添加到主屏幕”。", en: "Open the browser menu (⋮), then choose Install app or Add to Home Screen." },
   "Invalid demo card settings.": { km: "ព័ត៌មានកាត Demo មិនត្រឹមត្រូវទេ។", 'zh-CN': "Demo 卡片设置无效。", en: "Invalid demo card settings." },
   "Could not save demo card settings.": { km: "មិនអាចរក្សាទុកព័ត៌មានកាត Demo បានទេ។", 'zh-CN': "无法保存 Demo 卡片设置。", en: "Could not save demo card settings." },
   "Could not update demo card image.": { km: "មិនអាចប្តូររូបភាពកាត Demo បានទេ។", 'zh-CN': "无法更新 Demo 卡片图片。", en: "Could not update demo card image." },
@@ -589,7 +585,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ទំហំអក្សរ (គោល 1440px)": { 'zh-CN': "文字大小（以短边 1440px 为基准）", en: "Font size (1440px reference)" },
   "ពណ៌": { 'zh-CN': "颜色", en: "Color" },
   "រក្សាទុក Watermark": { 'zh-CN': "保存水印", en: "Save watermark" },
-  "ប្រកាសនេះផុតរយៈពេល Renew ហើយ។": { 'zh-CN': "该帖子已超过续期期限。", en: "This post can no longer be renewed." },
   "ប្រកាសដែលបានបិទ/លក់រួច មិនអាច Renew បានទេ។": { 'zh-CN': "已售出、已出租或已关闭的帖子无法续期。", en: "Sold, rented, or closed listings cannot be renewed." },
   "តម្លៃដើម មុនបញ្ចុះ ត្រូវតែធំជាងតម្លៃលក់។": { 'zh-CN': "原价必须高于售价。", en: "The original price must be higher than the selling price." },
   "មិនអាចរក្សាទុកតម្លៃដើម មុនបញ្ចុះ បានទេ។": { 'zh-CN': "无法保存原价。", en: "Could not save the original price." },
@@ -618,7 +613,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "មិនអាចដកចេញបានទេ។": { 'zh-CN': "无法移除。", en: "Couldn't remove it." },
   "មិនអាចសម្អាតបញ្ជីបានទេ។": { 'zh-CN': "无法清空记录。", en: "Couldn't clear the list." },
   "មិនទាន់មានការជូនដំណឹងថ្មីទេ។": { 'zh-CN': "暂无新通知。", en: "No new notifications." },
-  "ក្រោយបង្កើតគណនី អ្នកនឹងបំពេញព័ត៌មានហាង។": { 'zh-CN': "创建账户后，您将填写店铺信息。", en: "After creating the account, you'll fill in your shop details." },
   "ចង់លក់? អាចបើកហាងពេលក្រោយបាន។": { 'zh-CN': "想卖东西？之后可以随时开店。", en: "Want to sell? You can open a shop later." },
   "អ្នកបានជ្រើស «អ្នកលក់» ពេលបង្កើតគណនី។": { 'zh-CN': "您在创建账户时选择了“卖家”。", en: "You chose “Seller” when creating your account." },
   "មិនទាន់ចង់បើកហាងទេ? គណនីនៅជាអ្នកទិញ ហើយអាចបើកហាងពេលក្រោយបាន។": { 'zh-CN': "还不想开店？账户将保持为买家，之后可以再开店。", en: "Not ready to open a shop? Your account stays a buyer and you can open one later." },
@@ -707,23 +701,17 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "មិនអាចចម្លងលេខសម្គាល់ទំនិញបានទេ។": { 'zh-CN': "无法复制商品 ID。", en: "Could not copy Product ID." },
   "សូមជ្រើសរើសរូបភាព Story។": { 'zh-CN': "请选择动态图片。", en: "Please select a Story image." },
   "សូមប្រើរូប JPG, PNG ឬ WEBP ដែលមានទំហំមិនលើស 20MB។": { 'zh-CN': "请使用不超过 20MB 的 JPG、PNG 或 WEBP 图片。", en: "Use a JPG, PNG, or WEBP image no larger than 20MB." },
-  "បានផុស Story ជោគជ័យ! Story នឹងបាត់ក្រោយ 24 ម៉ោង។": { 'zh-CN': "动态发布成功！动态将在 24 小时后消失。", en: "Story posted successfully! It will disappear after 24 hours." },
   "សូមជ្រើសរើសរូបភាពជាមុនសិន។": { 'zh-CN': "请先选择图片。", en: "Please select an image first." },
-  "បានផុសរូបភាពជោគជ័យ!": { 'zh-CN': "图片发布成功！", en: "Image posted successfully!" },
   "មិនមានលេខសម្គាល់ទំនិញទេ។": { 'zh-CN': "缺少商品 ID。", en: "Product ID is missing." },
   "Google Maps តំណ មិនត្រឹមត្រូវ។": { 'zh-CN': "Google Maps 链接无效。", en: "The Google Maps link is invalid." },
   "បើកផែនទី": { 'zh-CN': "打开地图", en: "Open map" },
   "បានចម្លង តំណ រួចរាល់!": { 'zh-CN': "链接已复制！", en: "Link copied!" },
-  "មិនអាចចម្លង តំណ បានទេ។": { 'zh-CN': "无法复制链接。", en: "Could not copy the link." },
   "បានរក្សាទុកប្រកាស!": { 'zh-CN': "帖子已保存！", en: "Post saved!" },
   "បានផ្ញើរបាយការណ៍ទៅអ្នកគ្រប់គ្រងរួចរាល់។": { 'zh-CN': "举报已发送给管理员。", en: "Report sent to Admin." },
   "បានផ្ញើការវាយតម្លៃរួចរាល់។": { 'zh-CN': "评价已提交。", en: "Review submitted." },
   "មិនមានព័ត៌មានហាងនេះទេ។": { 'zh-CN': "未找到该店铺信息。", en: "Shop information is unavailable." },
-  "រកមិនឃើញផលិតផលនេះទេ។": { 'zh-CN': "未找到该商品。", en: "Product not found." },
-  "រូបភាពសរុបមិនអាចលើស ១០ រូបទេ។": { 'zh-CN': "图片总数不能超过 10 张。", en: "You can upload no more than 10 images." },
   "សូមប្រើ JPG / PNG / WEBP មិនលើស ២០MB ក្នុងមួយរូប។": { 'zh-CN': "请使用 JPG、PNG 或 WEBP 图片，每张不超过 20MB。", en: "Use JPG, PNG, or WEBP images up to 20MB each." },
   "បានរក្សាទុកការកែប្រែផលិតផល។": { 'zh-CN': "商品修改已保存。", en: "Product changes saved." },
-  "ហាងរបស់អ្នកបានផ្ទៀងផ្ទាត់រួចហើយ។": { 'zh-CN': "您的店铺已通过验证。", en: "Your shop is already verified." },
   "ហាងនេះត្រូវបានបិទដោយអ្នកគ្រប់គ្រង។": { 'zh-CN': "该店铺已被管理员停用。", en: "This shop has been disabled by Admin." },
   "សូមប្រើ JPG, PNG ឬ WEBP ប៉ុណ្ណោះ។": { 'zh-CN': "仅支持 JPG、PNG 或 WEBP 格式。", en: "Only JPG, PNG, or WEBP files are allowed." },
   "រូបភាពនីមួយៗមិនអាចធំជាង 20MB បានទេ។": { 'zh-CN': "每张图片不能超过 20MB。", en: "Each image must be no larger than 20MB." },
@@ -731,10 +719,8 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "បានដកទីតាំងលំនាំដើមចេញ។": { 'zh-CN': "默认位置已移除。", en: "Default location removed." },
   "សូមជ្រើសរើសទីតាំងដល់កម្រិតភូមិជាមុនសិន។": { 'zh-CN': "请先选择到村级的位置。", en: "Please select a location down to the village level first." },
   "បានរក្សាទុកទីតាំងលំនាំដើមជោគជ័យ!": { 'zh-CN': "默认位置保存成功！", en: "Default location saved successfully!" },
-  "បានលុប ជម្រើស។": { 'zh-CN': "变体已删除。", en: "Variant deleted." },
   "បានរក្សាទុក ជម្រើស។": { 'zh-CN': "变体已保存。", en: "Variant saved." },
   "សូមបញ្ចូលឈ្មោះ ជម្រើស និងតម្លៃលក់។": { 'zh-CN': "请输入变体名称和售价。", en: "Enter the variant name and selling price." },
-  "បានបន្ថែម ជម្រើស។": { 'zh-CN': "变体已添加。", en: "Variant added." },
   "ទំនិញនេះអស់ស្តុកហើយ។": { 'zh-CN': "该商品已售罄。", en: "This product is out of stock." },
   "សូមចូលគណនី Houtly ជាមុនសិន។": { 'zh-CN': "请先登录 Houtly 账户。", en: "Please sign in to your Houtly account first." },
   "បានចាកចេញពីគណនីរួចរាល់។": { 'zh-CN': "已成功退出账户。", en: "Signed out successfully." },
@@ -754,8 +740,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "បានធ្វើបច្ចុប្បន្នភាពការបញ្ជាទិញ។": { 'zh-CN': "订单已更新。", en: "Order updated." },
   "បានរក្សាទុកព័ត៌មានហាង។": { 'zh-CN': "店铺信息已保存。", en: "Shop information saved." },
   "បានរក្សាទុក Brand ជោគជ័យ!": { 'zh-CN': "品牌保存成功！", en: "Brand saved successfully!" },
-  "បានអនុម័ត និងបង្ហោះរូបទៅ Telegram រួចរាល់។": { 'zh-CN': "已批准并将图片上传至 Telegram。", en: "Image approved and uploaded to Telegram." },
-  "បានបដិសេធរូបភាព។": { 'zh-CN': "图片已拒绝。", en: "Image rejected." },
   "បានបង្កើតផលិតផលអ្នកផ្គត់ផ្គង់ជោគជ័យ។": { 'zh-CN': "供应商商品创建成功。", en: "Supplier product created successfully." },
   "បានធ្វើបច្ចុប្បន្នភាពពាក្យស្នើសុំ។": { 'zh-CN': "申请已更新。", en: "Application updated." },
   "មិនអាចភ្ជាប់ប្រព័ន្ធបានទេ៖ ": { 'zh-CN': "系统连接失败：", en: "Could not connect to the system: " },
@@ -773,7 +757,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ទិញឥឡូវនេះ": { 'zh-CN': "立即购买", en: "Buy now" },
   "មិនបានបញ្ជាក់": { 'zh-CN': "未注明", en: "Not specified" },
   "រក្សាទុករូបភាព": { 'zh-CN': "保存图片", en: "Save image" },
-  "រក្សាទុករូបភាពជា…": { 'zh-CN': "另存图片为…", en: "Save image as…" },
   "ពង្រីករូបភាព": { 'zh-CN': "放大图片", en: "Zoom image" },
   "ចូលគណនី និងទិញទំនិញពីហាងនេះ ដើម្បីអាចវាយតម្លៃអ្នកលក់បាន។": { 'zh-CN': "请登录并购买该店铺的商品后，才能评价卖家。", en: "Sign in and purchase from this shop to review the seller." },
   "ចូលគណនី": { 'zh-CN': "登录", en: "Sign in" },
@@ -795,7 +778,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ស្តុក ": { 'zh-CN': "库存 ", en: "In stock " },
   "អស់ស្តុក": { 'zh-CN': "缺货", en: "Out of stock" },
   "កែប្រែ": { 'zh-CN': "编辑", en: "Edit" },
-  "រូបថ្មីបង្ហោះតាម Telegram ដើម។ រូបចាស់មិនត្រូវបានលុបដោយស្វ័យប្រវត្តិទេ។": { 'zh-CN': "新图片将通过原有 Telegram 流程上传。旧图片不会自动删除。", en: "New images use the existing Telegram upload flow. Old images are not automatically deleted." },
   "បង្ហាញផលិតផលនៅលើហាង": { 'zh-CN': "在店铺中显示商品", en: "Show product in shop" },
   "កំពុងផ្ទុកព័ត៌មានហាង": { 'zh-CN': "正在加载店铺信息", en: "Loading shop information" },
   "មិនទាន់មានពិន្ទុ": { 'zh-CN': "暂无评分", en: "Not rated yet" },
@@ -804,7 +786,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ស្វែងរកទំនិញក្នុងហាង": { 'zh-CN': "搜索店铺商品", en: "Search shop products" },
   "ស្វែងរកក្នុងហាងនេះ...": { 'zh-CN': "搜索此店铺...", en: "Search this shop..." },
   "មិនអាចផ្ទុកទំនិញបន្ថែមបានទេ។ សូមព្យាយាមម្តងទៀត។": { 'zh-CN': "无法加载更多商品。请重试。", en: "Could not load more products. Please try again." },
-  "អ្នកមិនទាន់រក្សាទុកទំនិញណាមួយទេ។": { 'zh-CN': "您尚未收藏任何商品。", en: "You haven't saved any products yet." },
   "មិនទាន់មានការបញ្ជាទិញ។": { 'zh-CN': "暂无订单。", en: "No orders yet." },
   "មិនទាន់មានសំណើតម្លៃ។": { 'zh-CN': "暂无报价请求。", en: "No price offers yet." },
   "ស្វែងរកប្រកាស...": { 'zh-CN': "搜索帖子...", en: "Search posts..." },
@@ -871,12 +852,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "បានបង្កើតតំណភ្ជាប់ Telegram។": { 'zh-CN': "Telegram 链接已创建。", en: "Telegram link created." },
   "បានស្នើសុំ OTP សង្គ្រោះតាម Telegram។": { 'zh-CN': "已通过 Telegram 请求恢复验证码。", en: "Recovery OTP requested via Telegram." },
   "កំពុងផ្ទុកទំនិញ...": { 'zh-CN': "正在加载商品...", en: "Loading products..." },
-  "សូមចុះឈ្មោះបង្កើតហាងជាមុនសិន។": { 'zh-CN': "请先注册并创建店铺。", en: "Please register and create a shop first." },
-  "មិនអាចផុស Story បានទេ។": { 'zh-CN': "无法发布动态。", en: "Could not post the Story." },
   "មិនអាចផុសរូបភាពបានទេ។": { 'zh-CN': "无法发布图片。", en: "Could not post the image." },
-  "មិនអាច Like បានទេ។": { 'zh-CN': "无法点赞。", en: "Could not like this." },
-  "មិនអាចផ្ទុកមតិយោបល់បានទេ។": { 'zh-CN': "无法加载评论。", en: "Could not load comments." },
-  "មិនអាចផ្ញើមតិយោបល់បានទេ។": { 'zh-CN': "无法发送评论。", en: "Could not post the comment." },
   "មិនអាចបើកព័ត៌មានប្រកាសបានទេ។": { 'zh-CN': "无法打开帖子详情。", en: "Could not open listing details." },
   "បានរក្សាទុក": { 'zh-CN': "已收藏", en: "Saved" },
   "មិនអាចរក្សាទុកបានទេ។": { 'zh-CN': "无法保存。", en: "Could not save." },
@@ -889,12 +865,8 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "មិនអាចដកទីតាំងលំនាំដើមបានទេ។": { 'zh-CN': "无法移除默认位置。", en: "Could not remove the default location." },
   "មិនអាចរក្សាទុកទីតាំងលំនាំដើមបានទេ។": { 'zh-CN': "无法保存默认位置。", en: "Could not save the default location." },
   "មិនអាចផ្ទុកទីតាំងកម្ពុជាបានទេ។": { 'zh-CN': "无法加载柬埔寨地区位置。", en: "Could not load Cambodia locations." },
-  "បានបង្ហោះប្រកាសការងារជោគជ័យ!": { 'zh-CN': "职位发布成功！", en: "Job listing published successfully!" },
-  "បានបង្ហោះអចលនទ្រព្យជោគជ័យ!": { 'zh-CN': "房产信息发布成功！", en: "Property listing published successfully!" },
   "មិនអាចបង្ហោះប្រកាសបានទេ។": { 'zh-CN': "无法发布帖子。", en: "Could not publish the listing." },
   "មិនអាចផ្ទុកផលិតផលបានទេ។": { 'zh-CN': "无法加载商品。", en: "Could not load products." },
-  " រូបក្នុង Telegram។": { 'zh-CN': " 张图片已上传至 Telegram。", en: " images uploaded to Telegram." },
-  "មិនអាចលុប ជម្រើស បានទេ។": { 'zh-CN': "无法删除变体。", en: "Could not delete the variant." },
   "មិនអាចរក្សាទុក ជម្រើស បានទេ។": { 'zh-CN': "无法保存变体。", en: "Could not save the variant." },
   "មិនអាចបន្ថែម ជម្រើស បានទេ។": { 'zh-CN': "无法添加变体。", en: "Could not add the variant." },
   "រក្សាទុកផលិតផល": { 'zh-CN': "保存商品", en: "Save product" },
@@ -934,9 +906,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "មិនអាចនាំចូលផលិតផលបានទេ។": { 'zh-CN': "无法导入商品。", en: "Could not import products." },
   "មិនអាចស្វែងរករូបបានទេ។": { 'zh-CN': "无法搜索图片。", en: "Could not search for images." },
   "មិនអាចរក្សាទុកការសម្រេចបានទេ។": { 'zh-CN': "无法保存审核决定。", en: "Could not save the decision." },
-  "ការធ្វើសមកាលកម្មស្វ័យប្រវត្តិបរាជ័យ។": { 'zh-CN': "自动同步失败。", en: "Auto Sync failed." },
-  "បានអនុម័តការផ្លាស់ប្តូរ។": { 'zh-CN': "更改已获批准。", en: "Changes approved." },
-  "បានបដិសេធការផ្លាស់ប្តូរ។": { 'zh-CN': "更改已被拒绝。", en: "Changes rejected." },
   "មិនអាចបង្កើតផលិតផលបានទេ។": { 'zh-CN': "无法创建商品。", en: "Could not create the product." },
   "ផលិតផលមានប្រវត្តិបញ្ជាទិញ ដូច្នេះបានលាក់ជំនួសការលុប។": { 'zh-CN': "该商品有订单记录，因此已隐藏而非删除。", en: "This product has order history, so it was hidden instead of deleted." },
   "បានលុបផលិតផលរួចរាល់។": { 'zh-CN': "商品已删除。", en: "Product deleted." },
@@ -979,11 +948,8 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "រកមិនឃើញទំនិញទេ": { 'zh-CN': "未找到商品", en: "No products found" },
   "សាកល្បងពាក្យស្វែងរក ឬប្រភេទផ្សេងទៀត។": { 'zh-CN': "请尝试其他搜索词或类别。", en: "Try another search term or category." },
   "បង្ហាញទំនិញទាំងអស់": { 'zh-CN': "显示所有商品", en: "Show all products" },
-  "ស្វែងរកឱកាសការងារនៅកម្ពុជា": { 'zh-CN': "在柬埔寨寻找工作机会", en: "Find job opportunities in Cambodia" },
-  "ស្វែងរកការងារ ឬក្រុមហ៊ុន...": { 'zh-CN': "搜索职位或公司...", en: "Search jobs or companies..." },
   "តម្រៀបការងារ": { 'zh-CN': "职位排序", en: "Sort jobs" },
   "មិនទាន់មានការងារបង្ហោះទេ": { 'zh-CN': "暂无职位发布", en: "No jobs posted yet" },
-  "ការងារថ្មីៗនឹងបង្ហាញនៅទីនេះ នៅពេលនិយោជកចាប់ផ្តើមប្រកាសជ្រើសរើសបុគ្គលិក។": { 'zh-CN': "雇主开始招聘后，最新职位将在此显示。", en: "New jobs will appear here when employers start posting openings." },
   "ទំព័រដើម": { 'zh-CN': "首页", en: "Home" },
   "ព័ត៌មានលម្អិត": { 'zh-CN': "详情", en: "Details" },
   "ហាង": { 'zh-CN': "店铺", en: "Shop" },
@@ -992,13 +958,10 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ចុះឈ្មោះក្លាយជាអ្នកលក់": { 'zh-CN': "注册成为卖家", en: "Register as a seller" },
   "ផលិតផលដែលអ្នកចាប់អារម្មណ៍": { 'zh-CN': "您感兴趣的商品", en: "Products you're interested in" },
   "ការទិញ និងសំណើតថ្លៃ": { 'zh-CN': "购买与议价请求", en: "Purchases & price offers" },
-  "តាមដានប្រតិបត្តិការរបស់អ្នក": { 'zh-CN': "跟踪您的交易", en: "Track your transactions" },
   "ស្ថានភាពហាង": { 'zh-CN': "店铺状态", en: "Shop status" },
   "គ្រប់គ្រងការផ្ទៀងផ្ទាត់អ្នកលក់": { 'zh-CN': "管理卖家验证", en: "Manage seller verification" },
   "ការកំណត់គណនី": { 'zh-CN': "账户设置", en: "Account settings" },
-  "ជ្រើសរើសផ្នែកដែលអ្នកចង់កែប្រែ។": { 'zh-CN': "选择您要编辑的部分。", en: "Choose the section you want to edit." },
   "ព័ត៌មានផ្ទាល់ខ្លួន": { 'zh-CN': "个人资料", en: "Personal information" },
-  "កែឈ្មោះ លេខទូរស័ព្ទ ទីតាំង និងអំពីខ្ញុំ": { 'zh-CN': "编辑姓名、电话号码、位置和个人简介", en: "Edit name, phone, location and about me" },
   "សុវត្ថិភាពគណនី": { 'zh-CN': "账户安全", en: "Account security" },
   "ភ្ជាប់ Telegram, ទទួល OTP និងប្ដូរពាក្យសម្ងាត់": { 'zh-CN': "关联 Telegram、接收验证码并更改密码", en: "Connect Telegram, receive OTP and change password" },
   "កែប្រែបាន": { 'zh-CN': "可编辑", en: "Editable" },
@@ -1041,7 +1004,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ស្នើសុំផ្ទៀងផ្ទាត់": { 'zh-CN': "申请验证", en: "Request verification" },
   "ទំនិញកំពុងលក់": { 'zh-CN': "在售商品", en: "Active listings" },
   "ចំនួនអ្នកមើល": { 'zh-CN': "浏览量", en: "Views" },
-  "លទ្ធភាព Upgrade និងពង្រីក": { 'zh-CN': "升级与扩展", en: "Upgrade & Expandability" },
   "ពិន្ទុផ្កាយមធ្យម": { 'zh-CN': "平均星级", en: "Average rating" },
   "លក់បានជោគជ័យ": { 'zh-CN': "成功销售", en: "Successful sales" },
   "ផលិតផលរបស់ខ្ញុំ": { 'zh-CN': "我的商品", en: "My products" },
@@ -1063,9 +1025,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ឈ្មោះហាង *": { 'zh-CN': "店铺名称 *", en: "Shop name *" },
   "ទីតាំងហាង": { 'zh-CN': "店铺位置", en: "Shop location" },
   "ឧ. បឹងកេងកង ភ្នំពេញ": { 'zh-CN': "例如：金边 BKK 区", en: "e.g. BKK, Phnom Penh" },
-  "ការណែនាំហាង / ណែនាំអំពីហាង": { 'zh-CN': "店铺简介 / 店铺介绍", en: "Shop bio / About the shop" },
   "សរសេរអំពីហាងរបស់អ្នក ទំនិញដែលមានលក់ សេវាកម្ម និងអ្វីដែលអតិថិជនគួរដឹង...": { 'zh-CN': "介绍您的店铺、在售商品、服务以及客户需要了解的信息...", en: "Describe your shop, products, services, and what customers should know..." },
-  "ការណែនាំនេះនឹងបង្ហាញជាសាធារណៈនៅលើទំព័រហាងរបស់អ្នក (អតិបរមា 1,000 តួអក្សរ)។": { 'zh-CN': "此简介将公开显示在您的店铺页面（最多 1,000 个字符）。", en: "This bio will be public on your shop page (maximum 1,000 characters)." },
   "រក្សាទុកព័ត៌មានហាង": { 'zh-CN': "保存店铺信息", en: "Save shop information" },
   "ផ្ទាំងគ្រប់គ្រងប្រព័ន្ធ & អ្នកលក់": { 'zh-CN': "系统与卖家管理面板", en: "System & seller dashboard" },
   "សិទ្ធិអ្នកគ្រប់គ្រង": { 'zh-CN': "管理员权限", en: "Administrator access" },
@@ -1074,10 +1034,8 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ពេលបើក អ្នកទិញ និងអ្នកលក់មិនអាចប្រើផ្សារបានទេ។": { 'zh-CN': "启用后，买家和卖家将无法使用 Marketplace。", en: "When enabled, buyers and sellers cannot use the Marketplace." },
   "សារជូនដំណឹង": { 'zh-CN': "通知消息", en: "Notice message" },
   "រក្សាទុកស្ថានភាព": { 'zh-CN': "保存状态", en: "Save status" },
-  "ការកំណត់ Brand & Hero បដា": { 'zh-CN': "品牌与主视觉横幅设置", en: "Brand & Hero Banner settings" },
   "ផ្សារអនឡាញ": { 'zh-CN': "网上商城", en: "Online marketplace" },
   "ទិញលក់ងាយៗ នៅជិតអ្នក": { 'zh-CN': "轻松买卖，就在您身边", en: "Easy buying and selling near you" },
-  "គ្រប់គ្រង Poster ខាងស្ដាំ": { 'zh-CN': "管理右侧海报", en: "Manage right-side posters" },
   "Poster ផ្ដេក ១": { 'zh-CN': "横向海报 1", en: "Horizontal poster 1" },
   "Poster ផ្ដេក ២": { 'zh-CN': "横向海报 2", en: "Horizontal poster 2" },
   "Poster បញ្ឈរ": { 'zh-CN': "竖版海报", en: "Vertical poster" },
@@ -1089,9 +1047,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ពិនិត្យបូត, ឆានែលនិងសិទ្ធិផ្ទុករូបភាព។": { 'zh-CN': "检查 Bot、频道和图片上传权限。", en: "Check the Bot, channel, and image upload permissions." },
   "ពិនិត្យស្ថានភាព": { 'zh-CN': "检查状态", en: "Check status" },
   "ចុច «ពិនិត្យស្ថានភាព» ដើម្បីពិនិត្យការភ្ជាប់ Telegram។": { 'zh-CN': "点击“检查状态”以检查 Telegram 连接。", en: "Click “Check status” to test the Telegram connection." },
-  "បញ្ជីផលិតផល ASUS ទាំងអស់រៀបជា List។ ចុចលើផលិតផលដើម្បីបើក Popup កែប្រែ។ ព័ត៌មានអ្នកផ្គត់ផ្គង់បង្ហាញតែអ្នកគ្រប់គ្រង។": { 'zh-CN': "所有 ASUS 商品以列表显示。点击商品打开编辑弹窗。供应商信息仅管理员可见。", en: "All ASUS products are listed. Select a product to open the edit popup. Supplier details are Admin-only." },
   "ផ្ទុកឡើងវិញ": { 'zh-CN': "刷新", en: "Refresh" },
-  "នាំចូលផលិតផលពីអ្នកផ្គត់ផ្គង់តាម URL": { 'zh-CN': "通过 URL 从供应商导入商品", en: "Import products from supplier URL" },
   "ស្កេនឥឡូវនេះ": { 'zh-CN': "立即扫描", en: "Scan now" },
   "ការផ្លាស់ប្តូរដែលត្រូវការអ្នកគ្រប់គ្រងពិនិត្យ": { 'zh-CN': "需要管理员审核的变更", en: "Changes requiring Admin review" },
   "កំពុងផ្ទុក...": { 'zh-CN': "加载中...", en: "Loading..." },
@@ -1108,8 +1064,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ស្វែងរករូបផលិតផលបន្ថែម": { 'zh-CN': "搜索更多商品图片", en: "Find more product images" },
   "ស្វែងរកតាមឈ្មោះផលិតផល រួចពិនិត្យម៉ូដែល និងរូបភាពមុនអនុម័ត។ រូបដែលអនុម័តនឹងបង្ហោះទៅ Telegram មុនបង្ហាញក្នុងវិចិត្រសាលរូបភាព។": { 'zh-CN': "按商品名称搜索，然后在批准前核对型号和图片。获批图片会先上传到 Telegram，再显示在图库中。", en: "Search by product name, then verify the model and image before approval. Approved images are uploaded to Telegram before appearing in the gallery." },
   "ស្វែងរកឈ្មោះផលិតផល...": { 'zh-CN': "搜索商品名称...", en: "Search product name..." },
-  "វាយឈ្មោះផលិតផលដើម្បីចាប់ផ្តើម។": { 'zh-CN': "输入商品名称以开始。", en: "Enter a product name to begin." },
-  "រូបភាពរង់ចាំអ្នកគ្រប់គ្រងអនុម័ត": { 'zh-CN': "等待管理员批准的图片", en: "Images awaiting Admin approval" },
   "គ្រប់គ្រងហាងផ្លូវការ": { 'zh-CN': "管理官方店铺", en: "Manage official shop" },
   "មើលទំព័រហាង": { 'zh-CN': "查看店铺页面", en: "View shop page" },
   "កំពុងផ្ទុកព័ត៌មានហាង...": { 'zh-CN': "正在加载店铺信息...", en: "Loading shop information..." },
@@ -1154,7 +1108,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ជ្រើសរើសផ្នែករង": { 'zh-CN': "选择子类别", en: "Select subcategory" },
   "ប្រភេទលម្អិត / Detailed Type": { 'zh-CN': "详细类型 / Detailed Type", en: "Detailed type" },
   "ជ្រើសរើសប្រភេទលម្អិត": { 'zh-CN': "选择详细类型", en: "Select detailed type" },
-  "ទីតាំងផលិតផល * (ជ្រើសរើសដល់កម្រិតភូមិ)": { 'zh-CN': "商品位置 *（请选择到村级）", en: "Product location * (select down to village level)" },
   "ជ្រើសរើសរាជធានី/ខេត្ត": { 'zh-CN': "选择首都/省", en: "Select province" },
   "ជ្រើសរើសស្រុក/ខណ្ឌ": { 'zh-CN': "选择县/区", en: "Select district" },
   "ជ្រើសរើសឃុំ/សង្កាត់": { 'zh-CN': "选择乡/分区", en: "Select commune" },
@@ -1162,29 +1115,22 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "កំណត់ទីតាំងនេះជាលំនាំដើម": { 'zh-CN': "将此位置设为默认位置", en: "Set this as the default location" },
   "Google Maps តំណ (មិនបាច់បំពេញក៏បាន)": { 'zh-CN': "Google Maps 链接（选填）", en: "Google Maps link (optional)" },
   "YouTube Video តំណ (មិនបាច់បំពេញក៏បាន)": { 'zh-CN': "YouTube 视频链接（选填）", en: "YouTube video link (optional)" },
-  "ភ្ជាប់វីដេអូ ១ ក្នុងវិចិត្រសាលរូបភាព · គាំទ្រ YouTube Video និង Shorts": { 'zh-CN': "在图库中添加 1 个视频 · 支持 YouTube 视频和 Shorts", en: "Add 1 video to the gallery · YouTube videos and Shorts supported" },
   "ប្រើរួចស្អាត": { 'zh-CN': "二手，状态良好", en: "Used, in good condition" },
   "ថ្មី ១០០%": { 'zh-CN': "全新 100%", en: "Brand new" },
   "ល្អដូចថ្មី": { 'zh-CN': "近乎全新", en: "Like new" },
-  "ការពិពណ៌នាសង្ខេប (បង្ហាញលើកាតទំនិញ) *": { 'zh-CN': "简短描述（显示在商品卡片上）*", en: "Short description (shown on product card) *" },
-  "សរសេរមួយបន្ទាត់ម្តងៗ (អតិបរមា ៣ បន្ទាត់)...": { 'zh-CN': "每行填写一条（最多 3 行）...", en: "Write one item per line (maximum 3 lines)..." },
   "ការពិពណ៌នាលម្អិត": { 'zh-CN': "详细描述", en: "Detailed description" },
   "សរសេរព័ត៌មានលម្អិតពេញលេញអំពីទំនិញ...": { 'zh-CN': "填写商品的完整详细信息...", en: "Write full details about the product..." },
-  "រូបភាពទំនិញ (អតិបរមា ១០ រូប)": { 'zh-CN': "商品图片（最多 10 张）", en: "Product images (up to 10)" },
   "ជ្រើសរើសរូបភាពផលិតផល": { 'zh-CN': "选择商品图片", en: "Choose product images" },
   "JPG / PNG / WEBP · រូបនីមួយៗមិនលើស ២០MB": { 'zh-CN': "JPG / PNG / WEBP · 每张图片不超过 20MB", en: "JPG / PNG / WEBP · Each image up to 20MB" },
   "បន្ថែមរូប": { 'zh-CN': "添加图片", en: "Add image" },
   "ចុច «កំណត់ជារូបមេ» លើរូបដែលអ្នកចង់ឲ្យបង្ហាញមុនគេ។ អាចដាក់បានអតិបរមា ១០ រូប។": { 'zh-CN': "点击“设为主图”以选择首先显示的图片。最多可上传 10 张。", en: "Click “Set as main image” to choose the first image shown. Up to 10 images allowed." },
   "រក្សាទុកទំនិញ": { 'zh-CN': "保存商品", en: "Save product" },
-  "តើអ្នកចង់បង្ហោះអ្វី?": { 'zh-CN': "您想发布什么？", en: "What would you like to post?" },
   "ជ្រើសរើសប្រភេទប្រកាស ដើម្បីបន្ត": { 'zh-CN': "选择帖子类型以继续", en: "Choose a listing type to continue" },
   "ផលិតផល": { 'zh-CN': "商品", en: "Product" },
   "ទំនិញថ្មី និងមួយទឹក": { 'zh-CN': "全新和二手商品", en: "New and used items" },
   "ការងារ": { 'zh-CN': "职位", en: "Jobs" },
-  "ជ្រើសរើសបុគ្គលិក និងប្រកាសការងារ": { 'zh-CN': "招聘员工和发布职位", en: "Recruitment and job listings" },
   "ផ្ទះ ដី ខុនដូ និងអចលនទ្រព្យផ្សេងៗ": { 'zh-CN': "房屋、土地、公寓及其他房产", en: "Houses, land, condos and other properties" },
   "បង្ហោះប្រកាសការងារ": { 'zh-CN': "发布招聘信息", en: "Post a job" },
-  "បំពេញព័ត៌មានការងារ និងលក្ខខណ្ឌជ្រើសរើស": { 'zh-CN': "填写职位信息和招聘要求", en: "Enter job details and requirements" },
   "មុខតំណែង / Job Title *": { 'zh-CN': "职位名称 / Job Title *", en: "Job title *" },
   "ក្រុមហ៊ុន / អ្នកជ្រើសរើស": { 'zh-CN': "公司 / 招聘方", en: "Company / Recruiter" },
   "ឈ្មោះក្រុមហ៊ុន": { 'zh-CN': "公司名称", en: "Company name" },
@@ -1196,7 +1142,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "កិច្ចសន្យា": { 'zh-CN': "合同制", en: "Contract" },
   "ហាត់ការ": { 'zh-CN': "实习", en: "Internship" },
   "ម៉ោងធ្វើការ": { 'zh-CN': "工作时间", en: "Work schedule" },
-  "ឧ. 8:00 ព្រឹក - 5:00 ល្ងាច": { 'zh-CN': "例如：上午 8:00 - 下午 5:00", en: "e.g. 8:00 AM - 5:00 PM" },
   "ប្រាក់ខែអប្បបរមា (USD)": { 'zh-CN': "最低薪资 (USD)", en: "Minimum salary (USD)" },
   "ប្រាក់ខែអតិបរមា (USD)": { 'zh-CN': "最高薪资 (USD)", en: "Maximum salary (USD)" },
   "របៀបបង្ហាញប្រាក់ខែ": { 'zh-CN': "薪资周期", en: "Salary period" },
@@ -1206,13 +1151,9 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "បទពិសោធន៍": { 'zh-CN': "工作经验", en: "Experience" },
   "កម្រិតសិក្សា": { 'zh-CN': "学历要求", en: "Education level" },
   "ឧ. 1-2 ឆ្នាំ / មិនទាមទារ": { 'zh-CN': "例如：1-2 年 / 不限", en: "e.g. 1–2 years / Not required" },
-  "ឧ. បរិញ្ញាបត្រ / មិនកំណត់": { 'zh-CN': "例如：学士 / 不限", en: "e.g. Bachelor's degree / Not specified" },
-  "ភ្ជាប់វីដេអូណែនាំការងារ (16:9)": { 'zh-CN': "添加职位介绍视频 (16:9)", en: "Attach a job introduction video (16:9)" },
   "ព័ត៌មានលម្អិត និងតួនាទីការងារ *": { 'zh-CN': "职位详情和工作职责 *", en: "Job details and responsibilities *" },
-  "ពិពណ៌នាអំពីតួនាទី ភារកិច្ច និងលក្ខខណ្ឌ...": { 'zh-CN': "描述职位、职责和要求...", en: "Describe the role, responsibilities and requirements..." },
   "ជំនាញដែលត្រូវការ (បំបែកដោយសញ្ញាក្បៀស)": { 'zh-CN': "所需技能（用逗号分隔）", en: "Required skills (comma-separated)" },
   "អត្ថប្រយោជន៍ (បំបែកដោយសញ្ញាក្បៀស)": { 'zh-CN': "福利待遇（用逗号分隔）", en: "Benefits (comma-separated)" },
-  "រូបភាពការងារ / រូបសញ្ញា (JPG/PNG/WEBP · អតិបរមា ១០ រូប · 20MB/រូប)": { 'zh-CN': "职位图片 / Logo（JPG/PNG/WEBP · 最多 10 张 · 每张 20MB）", en: "Job images / Logo (JPG/PNG/WEBP · up to 10 · 20MB each)" },
   "ជ្រើសរើសរូបភាពច្រើន": { 'zh-CN': "选择多张图片", en: "Select multiple images" },
   "0 / ១០ រូបបានជ្រើសរើស": { 'zh-CN': "已选择 0 / 10 张图片", en: "0 / 10 images selected" },
   "មិនទាន់មានរូបភាពទេ": { 'zh-CN': "暂无图片", en: "No images yet" },
@@ -1220,7 +1161,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "រូបទី១ ជារូបមេ · អាចប្តូររូបមេ លុបរូប និងរៀបលំដាប់បាន": { 'zh-CN': "第 1 张为主图 · 可更换主图、删除图片和调整顺序", en: "Image 1 is the main image · Change the main image, delete and reorder images" },
   "បង្ហោះការងារ": { 'zh-CN': "发布职位", en: "Post job" },
   "បង្ហោះអចលនទ្រព្យ": { 'zh-CN': "发布房产", en: "Post property" },
-  "ព័ត៌មានលក់ ជួល និងលក្ខណៈសម្បត្តិអចលនទ្រព្យ": { 'zh-CN': "填写出售、出租和房产属性信息", en: "Sale, rental and property details" },
   "ប្រភេទអចលនទ្រព្យ *": { 'zh-CN': "房产类别 *", en: "Property type *" },
   "ចំណងជើងប្រកាស *": { 'zh-CN': "帖子标题 *", en: "Listing title *" },
   "តម្លៃ (USD)": { 'zh-CN': "价格 (USD)", en: "Price (USD)" },
@@ -1229,19 +1169,15 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ទំហំ (m²)": { 'zh-CN': "面积 (m²)", en: "Area (m²)" },
   "បន្ទប់គេង": { 'zh-CN': "卧室", en: "Bedrooms" },
   "បន្ទប់ទឹក": { 'zh-CN': "浴室", en: "Bathrooms" },
-  "ទីតាំងអចលនទ្រព្យ * (ជ្រើសរើសដល់កម្រិតភូមិ)": { 'zh-CN': "房产位置 *（请选择到村级）", en: "Property location * (select down to village level)" },
   "បង្ហាញត្រឹមភូមិ": { 'zh-CN': "显示到村级", en: "Shown down to village level" },
-  "ភ្ជាប់វីដេអូណែនាំអចលនទ្រព្យ (16:9)": { 'zh-CN': "添加房产介绍视频 (16:9)", en: "Attach a property introduction video (16:9)" },
   "ការពិពណ៌នាលម្អិត *": { 'zh-CN': "详细描述 *", en: "Detailed description *" },
   "ពិពណ៌នាព័ត៌មានលម្អិត...": { 'zh-CN': "填写详细信息...", en: "Describe the details..." },
-  "រូបភាពអចលនទ្រព្យ (JPG/PNG/WEBP · អតិបរមា ១០ រូប · 20MB/រូប)": { 'zh-CN': "房产图片（JPG/PNG/WEBP · 最多 10 张 · 每张 20MB）", en: "Property images (JPG/PNG/WEBP · up to 10 · 20MB each)" },
   "ស្នើសុំតម្លៃរបស់អ្នក": { 'zh-CN': "提交您的报价", en: "Make your offer" },
   "តម្លៃដែលអ្នកចង់ទិញ (USD)": { 'zh-CN': "您的购买报价 (USD)", en: "Your offer price (USD)" },
   "សារជូនអ្នកលក់": { 'zh-CN': "给卖家的留言", en: "Message to seller" },
   "សួស្តី ខ្ញុំចាប់អារម្មណ៍លើទំនិញនេះ...": { 'zh-CN': "您好，我对这件商品感兴趣...", en: "Hello, I'm interested in this item..." },
   "ផ្ញើសំណើតម្លៃ": { 'zh-CN': "发送报价", en: "Send offer" },
   "ឆាតអ្នកទិញ និងអ្នកលក់": { 'zh-CN': "买家与卖家聊天", en: "Buyer & seller chat" },
-  "សន្ទនាផ្ទាល់ជាមួយអ្នកលក់ និងអ្នកទិញ": { 'zh-CN': "与卖家和买家直接对话", en: "Chat directly with sellers and buyers" },
   "ត្រឡប់ទៅឆាតទាំងអស់": { 'zh-CN': "返回所有聊天", en: "Back to all chats" },
   "បិទសំឡេង": { 'zh-CN': "静音", en: "Mute" },
   "បង្រួមឆាត": { 'zh-CN': "收起聊天", en: "Minimize chat" },
@@ -1335,7 +1271,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ផុសរូបភាព": { 'zh-CN': "发布图片", en: "Post an image" },
   "ប្រើរួច": { 'zh-CN': "二手", en: "Used" },
   "ប្រកាសថ្មីៗទាំងអស់": { 'zh-CN': "所有最新帖子", en: "All recent posts" },
-  "Houtly — ផ្សារទិញលក់អនឡាញនៅកម្ពុជា": { km: "Houtly — ផ្សារទិញលក់អនឡាញនៅកម្ពុជា", en: "Houtly — Cambodia Online Marketplace", 'zh-CN': "Houtly — 柬埔寨在线交易市场" },
   "ពណ៌ស្រស់": { km: "ពណ៌ស្រស់", en: "Colorful", 'zh-CN': "彩色模式" },
   "Favorite Deals": { km: "ការផ្តល់ជូនដែលអ្នកចូលចិត្ត", en: "Favorite Deals", 'zh-CN': "精选优惠" },
   "Brand Store": { km: "ហាងម៉ាកផ្លូវការ", en: "Brand Store", 'zh-CN': "品牌店铺" },
@@ -1394,9 +1329,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "គម្របហាង": { km: "រូបភាពគម្របហាង", en: "Shop cover", 'zh-CN': "店铺封面" },
   "SELLER VERIFICATION": { km: "ការផ្ទៀងផ្ទាត់អ្នកលក់", en: "SELLER VERIFICATION", 'zh-CN': "卖家认证" },
   "ពិនិត្យ និងគ្រប់គ្រងសំណើចុះឈ្មោះអ្នកលក់": { km: "ពិនិត្យ និងគ្រប់គ្រងសំណើចុះឈ្មោះអ្នកលក់", en: "Review and manage seller registration requests", 'zh-CN': "审核和管理卖家注册申请" },
-  "បែងចែកផលិតផលដែលបានផុស និងផលិតផលរង់ចាំពិនិត្យ។ បង្ហាញ ១០ ក្នុងមួយទំព័រ និងកែប្រែតាម Drawer។ ព័ត៌មានអ្នកផ្គត់ផ្គង់បង្ហាញតែអ្នកគ្រប់គ្រង។": { km: "បែងចែកផលិតផលដែលបានផុស និងផលិតផលរង់ចាំពិនិត្យ។ បង្ហាញ ១០ មុខក្នុងមួយទំព័រ និងកែតាមផ្ទាំង Drawer។ ព័ត៌មានអ្នកផ្គត់ផ្គង់បង្ហាញតែអ្នកគ្រប់គ្រងប៉ុណ្ណោះ។", en: "Separate published products from products pending review. Show 10 per page and edit in the drawer. Supplier details are Admin-only.", 'zh-CN': "区分已发布商品和待审核商品。每页显示 10 件，并通过侧边编辑面板修改。供应商信息仅管理员可见。" },
   "OpenCart Adapter": { km: "អាដាប់ទ័រ OpenCart", en: "OpenCart Adapter", 'zh-CN': "OpenCart 适配器" },
-  "ស្កេន MSI, Dell និង Lenovo រៀងរាល់ ១២ ម៉ោង។ ផ្ទៀងផ្ទាត់ ៣ ដំណាក់កាល មុន Update តម្លៃ/ស្តុក។ ផលិតផលបាត់ជាប់គ្នា ១៤ ថ្ងៃ នឹងលាក់ចេញពីហាង។": { km: "ស្កេន MSI, Dell និង Lenovo រៀងរាល់ ១២ ម៉ោង។ ផ្ទៀងផ្ទាត់ ៣ ដំណាក់កាល មុនធ្វើបច្ចុប្បន្នភាពតម្លៃ/ស្តុក។ ផលិតផលដែលបាត់ជាប់គ្នា ១៤ ថ្ងៃ នឹងត្រូវលាក់ពីហាង។", en: "Scan MSI, Dell, and Lenovo every 12 hours. Verify through three stages before updating prices or stock. Products missing for 14 consecutive days will be hidden from the shop.", 'zh-CN': "每 12 小时扫描 MSI、Dell 和 Lenovo。更新价格或库存前需经过三阶段验证。连续 14 天未找到的商品将从店铺隐藏。" },
   "Category *": { km: "ប្រភេទទំនិញ *", en: "Category *", 'zh-CN': "商品分类 *" },
   "Supplier URL (Admin only)": { km: "URL របស់អ្នកផ្គត់ផ្គង់ (សម្រាប់អ្នកគ្រប់គ្រងប៉ុណ្ណោះ)", en: "Supplier URL (Admin only)", 'zh-CN': "供应商网址（仅管理员）" },
   "Supplier Price ($)": { km: "តម្លៃអ្នកផ្គត់ផ្គង់ ($)", en: "Supplier Price ($)", 'zh-CN': "供应商价格（美元）" },
@@ -1405,7 +1338,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ផលិតផលរង់ចាំពិនិត្យ": { km: "ផលិតផលរង់ចាំពិនិត្យ", en: "Products pending review", 'zh-CN': "待审核商品" },
   "មិនមានផលិតផលរង់ចាំអ្នកគ្រប់គ្រងពិនិត្យទេ។": { en: "No products are pending Admin review.", 'zh-CN': "没有待管理员审核的商品。" },
   "កំពុងផ្ទុកផលិតផល...": { km: "កំពុងផ្ទុកផលិតផល...", en: "Loading products...", 'zh-CN': "正在加载商品..." },
-  "Houtly · ទីផ្សារទិញលក់អនឡាញទំនុកចិត្តខ្ពស់នៅកម្ពុជា": { km: "Houtly · ទីផ្សារអនឡាញដែលអាចទុកចិត្តបាននៅកម្ពុជា", en: "Houtly · Trusted online marketplace in Cambodia", 'zh-CN': "Houtly · 柬埔寨值得信赖的在线交易市场" },
   "គណនី": { km: "គណនី", en: "Account", 'zh-CN': "账户" },
   "ហាងខ្ញុំ": { km: "ហាងរបស់ខ្ញុំ", en: "My shop", 'zh-CN': "我的店铺" },
   "សារ": { km: "សារ", en: "Messages", 'zh-CN': "消息" },
@@ -1413,7 +1345,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "បន្តជាមួយ Google": { km: "បន្តជាមួយ Google", en: "Continue with Google", 'zh-CN': "使用 Google 继续" },
   "ឬ ប្រើអ៊ីមែល / លេខទូរស័ព្ទ": { km: "ឬប្រើអ៊ីមែល / លេខទូរស័ព្ទ", en: "Or use email / phone number", 'zh-CN': "或使用电子邮箱 / 手机号码" },
   "JPG, PNG ឬ WEBP · ទំហំអតិបរមា 20MB": { km: "JPG, PNG ឬ WEBP · ទំហំអតិបរមា 20MB", en: "JPG, PNG, or WEBP · Maximum size 20MB", 'zh-CN': "JPG、PNG 或 WEBP · 最大 20MB" },
-  "ប្រភព៖ DataEF / MLMUPC · Cambodia Geographical List 2025 · មិនត្រូវការលេខផ្ទះ/ផ្លូវ": { km: "ប្រភព៖ DataEF / MLMUPC · បញ្ជីភូមិសាស្ត្រកម្ពុជាឆ្នាំ ២០២៥ · មិនត្រូវការលេខផ្ទះ/ផ្លូវ", en: "Source: DataEF / MLMUPC · Cambodia Geographical List 2025 · House/street number not required", 'zh-CN': "来源：DataEF / MLMUPC · 2025 柬埔寨地理列表 · 无需填写门牌号或街道" },
   "0/140 · 1/3 ជួរ": { km: "0/140 · ជួរទី 1 ក្នុងចំណោម 3", en: "0/140 · Row 1 of 3", 'zh-CN': "0/140 · 第 1/3 行" },
   "JOB LISTING": { km: "ប្រកាសការងារ", en: "JOB LISTING", 'zh-CN': "招聘信息" },
   "ប្រភេទការងារ *": { km: "ប្រភេទការងារ *", en: "Job category *", 'zh-CN': "工作类别 *" },
@@ -1422,7 +1353,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "+ បន្ថែមរូប": { km: "+ បន្ថែមរូបភាព", en: "+ Add image", 'zh-CN': "+ 添加图片" },
   "REAL ESTATE LISTING": { km: "ប្រកាសអចលនទ្រព្យ", en: "REAL ESTATE LISTING", 'zh-CN': "房产信息" },
   "ប្រភេទលម្អិត": { km: "ប្រភេទលម្អិត", en: "Specific type", 'zh-CN': "具体类型" },
-  "ប្រភព៖ DataEF / MLMUPC · Cambodia Geographical List 2025 · បង្ហាញត្រឹមភូមិ": { km: "ប្រភព៖ DataEF / MLMUPC · បញ្ជីភូមិសាស្ត្រកម្ពុជាឆ្នាំ ២០២៥ · បង្ហាញត្រឹមកម្រិតភូមិ", en: "Source: DataEF / MLMUPC · Cambodia Geographical List 2025 · Shown down to village level", 'zh-CN': "来源：DataEF / MLMUPC · 2025 柬埔寨地理列表 · 显示至村级" },
   "PRICE OFFER": { km: "ការស្នើសុំតម្លៃ", en: "PRICE OFFER", 'zh-CN': "价格报价" },
   "កំពុងផ្ទុកសារ...": { km: "កំពុងផ្ទុកសារ...", en: "Loading messages...", 'zh-CN': "正在加载消息..." },
   "HOUTLY · SYSTEM UPDATE": { km: "HOUTLY · ការធ្វើបច្ចុប្បន្នភាពប្រព័ន្ធ", en: "HOUTLY · SYSTEM UPDATE", 'zh-CN': "HOUTLY · 系统更新" },
@@ -1456,12 +1386,10 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "គ្រប់គ្រងស្តុក": { km: "គ្រប់គ្រងស្តុក", en: "Stock Management", 'zh-CN': "库存管理" },
   "INVENTORY MANAGEMENT": { km: "គ្រប់គ្រងស្តុក", en: "INVENTORY MANAGEMENT", 'zh-CN': "库存管理" },
   "ការបន្តសុពលភាព": { km: "ការបន្តសុពលភាព", en: "Renewals", 'zh-CN': "商品续期" },
-  "តាមដានផលិតផល និងកាលបរិច្ឆេទបន្តសុពលភាព": { km: "តាមដានផលិតផល និងកាលបរិច្ឆេទបន្តសុពលភាព", en: "Track products and listing renewal dates", 'zh-CN': "跟踪商品和续期日期" },
   "បន្ថែមផលិតផល": { km: "បន្ថែមផលិតផល", en: "Add product", 'zh-CN': "添加商品" },
   "ផលិតផលសរុប": { km: "ផលិតផលសរុប", en: "Total products", 'zh-CN': "商品总数" },
   "ដល់ពេល Renew": { km: "ដល់ពេល Renew", en: "Due to renew", 'zh-CN': "待续期" },
   "ផុតសុពលភាព": { km: "ផុតសុពលភាព", en: "Expired", 'zh-CN': "已过期" },
-  "ទិន្នន័យបង្ហាញតាមហាងដែលអ្នកកំពុងគ្រប់គ្រង": { km: "ទិន្នន័យបង្ហាញតាមហាងដែលអ្នកកំពុងគ្រប់គ្រង", en: "Showing data for the shop you manage", 'zh-CN': "仅显示您所管理店铺的数据" },
   "ទិដ្ឋភាពស្តុក": { km: "ទិដ្ឋភាពស្តុក", en: "Inventory overview", 'zh-CN': "库存概览" },
   "សង្ខេបស្ថានភាពផលិតផលក្នុងហាងរបស់អ្នក": { km: "សង្ខេបស្ថានភាពផលិតផលក្នុងហាងរបស់អ្នក", en: "A summary of your shop's products", 'zh-CN': "您店铺商品状态摘要" },
   "មើលផលិតផល": { km: "មើលផលិតផល", en: "View products", 'zh-CN': "查看商品" },
@@ -1715,12 +1643,9 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ជិតផ្សារ": { 'zh-CN': "近市场", en: "Near markets" },
   "មានចំណត": { 'zh-CN': "有停车位", en: "Parking" },
   "ស្លាក": { 'zh-CN': "标签", en: "Tags" },
-  "ស្លាក (Tag) — ជួយអតិថិជនស្វែងរកឃើញ": { 'zh-CN': "标签 — 帮助买家找到您的商品", en: "Tags — help buyers find your product" },
   "វាយស្លាក ហើយចុច Enter": { 'zh-CN': "输入标签后按回车", en: "Type a tag and press Enter" },
   "បន្ថែមស្លាក": { 'zh-CN': "添加标签", en: "Add tag" },
   "ដកស្លាកចេញ": { 'zh-CN': "移除标签", en: "Remove tag" },
-  "ជ្រើសពីស្លាកដែលគេតែងស្វែងរក៖": { 'zh-CN': "从买家常搜的标签中选择：", en: "Pick from tags buyers often search:" },
-  "អាចដាក់ស្លាកបានអតិបរមា ១០។": { 'zh-CN': "最多可添加 10 个标签。", en: "You can add up to 10 tags." },
   // Home jobs box
   "ការងារថ្មីៗ": { 'zh-CN': "最新职位", en: "Latest jobs" },
   "មិនទាន់មានការងារថ្មីទេ": { 'zh-CN': "暂无新职位", en: "No new jobs yet" },
@@ -1761,7 +1686,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ការងារផ្សេងទៀត": { 'zh-CN': "其他工作", en: "More jobs" },
   "ជំនាញដែលត្រូវការ": { 'zh-CN': "所需技能", en: "Required skills" },
   "អត្ថប្រយោជន៍": { 'zh-CN': "福利", en: "Benefits" },
-  "ទិញ លក់ និងរកការងារ ក្នុងកន្លែងតែមួយ": { 'zh-CN': "买卖与求职，一站搞定", en: "Buy, sell and find jobs in one place" },
   "ភ្លេចពាក្យសម្ងាត់?": { 'zh-CN': "忘记密码？", en: "Forgot password?" },
   "ឬ": { 'zh-CN': "或", en: "or" },
   "ដំណឹង": { 'zh-CN': "通知", en: "Alerts" },
@@ -2183,20 +2107,10 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ប្ដូរ": { en: "Change", 'zh-CN': "更换" },
   "បង្កើតអ្នកនិពន្ធ": { en: "Create author", 'zh-CN': "创建作者" },
   "ទំហំដើម": { en: "Original size", 'zh-CN': "原始大小" },
-  "សូមជ្រើសឯកសារ PDF (មិនលើស 300MB)": { en: "Please choose a PDF file (up to 300MB)", 'zh-CN': "请选择 PDF 文件（不超过 300MB）" },
-  "សូមប្រើ Chrome ឬ Edge ដើម្បីផុស PDF (browser នេះមិនអាចបង្កើតរូប WEBP)។": { en: "Please use Chrome or Edge to post a PDF (this browser can't make WEBP images).", 'zh-CN': "请使用 Chrome 或 Edge 发布 PDF（此浏览器无法生成 WEBP 图片）。" },
-  "មិនអាចផុសទំព័របានទេ។": { en: "Couldn't upload the pages.", 'zh-CN': "无法上传页面。" },
-  "មិនអាចបំប្លែងទំព័របានទេ។": { en: "Couldn't convert the page.", 'zh-CN': "无法转换页面。" },
   "មិនទាន់មាន": { en: "Not added", 'zh-CN': "未添加" },
   "ចុច ឬទម្លាក់ឯកសារ .docx": { en: "Click or drop a .docx file", 'zh-CN': "点击或拖放 .docx 文件" },
-  "សូមជ្រើសឯកសារ .docx (មិនលើស 20MB)": { en: "Please choose a .docx file (max 20MB)", 'zh-CN': "请选择 .docx 文件（最大 20MB）" },
   "កំពុងរក្សាទុក…": { en: "Saving…", 'zh-CN': "正在保存…" },
   "ចប់": { en: "The end", 'zh-CN': "完" },
-  "សូមជ្រើសឯកសារ Word (.docx)។": { en: "Please choose a Word file (.docx).", 'zh-CN': "请选择 Word 文件（.docx）。" },
-  "ឯកសារធំពេក (អតិបរមា 20MB)។": { en: "The file is too large (max 20MB).", 'zh-CN': "文件过大（最大 20MB）。" },
-  "សូមជ្រើសឯកសារ Word (.docx) ប៉ុណ្ណោះ។": { en: "Please choose a Word (.docx) file only.", 'zh-CN': "请仅选择 Word（.docx）文件。" },
-  "មិនអាចអានឯកសារ Word នេះបានទេ។": { en: "Could not read this Word file.", 'zh-CN': "无法读取此 Word 文件。" },
-  "ឯកសារនេះគ្មានអត្ថបទទេ។": { en: "This file has no text.", 'zh-CN': "此文件没有文字。" },
 
   "មិនចាំបាច់": { km: "មិនចាំបាច់", en: "Optional", 'zh-CN': "选填" },
   "៣ ខែ": { km: "៣ ខែ", en: "3 months", 'zh-CN': "3 个月" },
@@ -2207,16 +2121,13 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "សូមចូលគណនី Houtly ជាមុនសិន។": { km: "សូមចូលគណនី Houtly ជាមុនសិន។", en: "Please sign in to your Houtly account first.", 'zh-CN': "请先登录您的 Houtly 账户。" },
   "ខែ": { km: "ខែ", en: "month(s)", 'zh-CN': "个月" },
 
-  "បានដាក់ស្នើបង្កាន់ដៃ។ រង់ចាំ Admin ផ្ទៀងផ្ទាត់ការទទួលប្រាក់។": { km: "បានដាក់ស្នើបង្កាន់ដៃ។ រង់ចាំ Admin ផ្ទៀងផ្ទាត់ការទទួលប្រាក់។", 'zh-CN': "收据已提交，等待管理员核实款项到账。", en: "Receipt submitted. Waiting for Admin to verify that payment was received." },
   "បញ្ចូលមូលហេតុបដិសេធ": { km: "បញ្ចូលមូលហេតុបដិសេធ", 'zh-CN': "输入拒绝原因", en: "Enter a rejection reason" },
   "មិនអាចផ្ទុកបានទេ។": { km: "មិនអាចផ្ទុកបានទេ។", 'zh-CN': "无法加载信息。", en: "Could not load the information." },
 
   "ផ្ញើសារ": { km: "ផ្ញើសារ", en: "Send message", 'zh-CN': "发送消息" },
-  "កំពុងផ្ញើ…": { km: "កំពុងផ្ញើ…", en: "Sending…", 'zh-CN': "正在发送…" },
   "មិនទាន់មានសារទេ។": { km: "មិនទាន់មានសារទេ។", en: "No messages yet.", 'zh-CN': "暂无消息。" },
   "មិនអាចផ្ទុកប្រវត្តិឆាតបានទេ។": { km: "មិនអាចផ្ទុកប្រវត្តិឆាតបានទេ។", en: "Could not load chat history.", 'zh-CN': "无法加载聊天记录。" },
   "មិនអាចផ្ញើសារបានទេ។": { km: "មិនអាចផ្ញើសារបានទេ។", en: "Could not send the message.", 'zh-CN': "无法发送消息。" },
-  "ផ្ញើសារបានជោគជ័យ។": { km: "ផ្ញើសារបានជោគជ័យ។", en: "Message sent.", 'zh-CN': "消息已发送。" },
 
   "មូលហេតុ៖": { km: "មូលហេតុ៖", en: "Reason:", 'zh-CN': "原因：" },
 
@@ -2250,9 +2161,6 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "ប្រព័ន្ធអាជីវកម្ម": { en: "Business Systems", 'zh-CN': "商业系统" },
   "ប្រព័ន្ធគ្រប់គ្រងអាជីវកម្ម": { en: "Business Management System", 'zh-CN': "业务管理系统" },
 
-
-
-
   "ចុចអានមុនដាក់ពាក្យ": { en: "Tap to read before applying", 'zh-CN': "申请前请阅读" },
   "ព័ត៌មានសុវត្ថិភាពសម្រាប់អ្នកដាក់ពាក្យ": { en: "Safety tips for applicants", 'zh-CN': "求职者安全提示" },
   "ព័ត៌មានបន្ថែម": { en: "More info", 'zh-CN': "更多信息" },
@@ -2264,7 +2172,6 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "ចុចអានមុនទិញ": { en: "Tap to read before buying", 'zh-CN': "购买前请阅读" },
   "ព័ត៌មានសុវត្ថិភាពសម្រាប់អ្នកទិញ": { en: "Safety tips for buyers", 'zh-CN': "买家安全提示" },
   "ដាក់ពាក្យឥឡូវនេះ": { en: "Apply now", 'zh-CN': "立即申请" },
-  "ឧ. រូបសញ្ញាក្រុមហ៊ុន ឬ ប័ណ្ណប្រកាសជ្រើសរើស": { en: "E.g. company logo or hiring poster", 'zh-CN': "例如：公司标志或招聘海报" },
   "រូបភាព ១ (មិនបាច់ដាក់ក៏បាន · JPG/PNG/WEBP · 20MB)": { en: "Photo (optional · JPG/PNG/WEBP · 20MB)", 'zh-CN': "图片（可选 · JPG/PNG/WEBP · 20MB）" },
   "ជ្រើសរើសរូបភាព": { en: "Choose a photo", 'zh-CN': "选择图片" },
   "+ ដាក់រូប": { en: "+ Add photo", 'zh-CN': "+ 添加图片" },
@@ -2273,7 +2180,6 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "ហាងរបស់អ្នកមិនទាន់មានផលិតផលទេ។": { en: "Your shop has no products yet.", 'zh-CN': "你的店铺还没有商品。" },
   "ដាក់លក់ផលិតផល": { en: "Sell a product", 'zh-CN': "发布商品" },
   "អំពីហាង": { en: "About the shop", 'zh-CN': "关于店铺" },
-  "មើលហាងរបស់ខ្ញុំ ដូចអ្នកទិញឃើញ": { en: "View my shop as buyers see it", 'zh-CN': "以买家视角查看我的店铺" },
   "ត្រូវបានបដិសេធ": { en: "Rejected", 'zh-CN': "已拒绝" },
   "ត្រូវបានបិទ": { en: "Blocked", 'zh-CN': "已封禁" },
   "ប្រកាសសកម្ម": { en: "Active posts", 'zh-CN': "在售帖子" },
@@ -2446,13 +2352,9 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "អាសយដ្ឋានវេបសាយអ្នកផ្គត់ផ្គង់": { en: "Supplier website address", 'zh-CN': "供应商网站地址" },
   "ជ្រើសរើសកម្មវិធីភ្ជាប់អ្នកផ្គត់ផ្គង់": { en: "Choose supplier adapter", 'zh-CN': "选择供应商适配器" },
   "supplier_key ឧ. new_supplier": { en: "supplier_key, e.g. new_supplier", 'zh-CN': "supplier_key，例如 new_supplier" },
-  "ឧ. ASUS ExpertBook B3605CCA": { en: "e.g. ASUS ExpertBook B3605CCA", 'zh-CN': "例如 ASUS ExpertBook B3605CCA" },
   "មិនទាន់មានផលិតផលដែលបានផុសទេ។": { en: "No published products yet.", 'zh-CN': "暂无已发布的商品。" },
-  "មិនមានការផ្លាស់ប្តូររង់ចាំពិនិត្យទេ។": { en: "No changes waiting for review.", 'zh-CN': "没有待审核的更改。" },
-  "មិនមានរូបភាពរង់ចាំអនុម័តទេ។": { en: "No images waiting for approval.", 'zh-CN': "没有待批准的图片。" },
   "រូបភាពមុន": { en: "Previous image", 'zh-CN': "上一张图片" },
   "រូបភាពបន្ទាប់": { en: "Next image", 'zh-CN': "下一张图片" },
-  "លទ្ធភាព Upgrade និងពង្រីក": { en: "Upgrade & Expandability", 'zh-CN': "升级与扩展" },
   "ចំនួនអ្នកមើល": { en: "Views", 'zh-CN': "浏览量" },
   "ទំព័រដើម Houtly": { en: "Houtly home", 'zh-CN': "Houtly 首页" },
   "តំណរហ័ស": { en: "Quick links", 'zh-CN': "快捷链接" },
@@ -2482,14 +2384,11 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "012 345 678 ឬ name@email.com": { en: "012 345 678 or name@email.com", 'zh-CN': "012 345 678 或 name@email.com" },
   "ឧ. ហាងទូរស័ព្ទ សុភា": { en: "e.g. Sophea Phone Shop", 'zh-CN': "例如：Sophea 手机店" },
   "ផ្ទះលេខ... ផ្លូវ... ខណ្ឌ... រាជធានី/ខេត្ត": { en: "House no... Street... District... City/Province", 'zh-CN': "门牌号... 街道... 区... 城市/省" },
-  "ឧ. iPhone 14 Pro Max 256GB": { en: "e.g. iPhone 14 Pro Max 256GB", 'zh-CN': "例如：iPhone 14 Pro Max 256GB" },
   "ជ្រើសរើសរាជធានី ឬខេត្ត": { en: "Choose city or province", 'zh-CN': "选择城市或省份" },
   "ជ្រើសរើសស្រុក ឬខណ្ឌ": { en: "Choose district", 'zh-CN': "选择区县" },
   "ជ្រើសរើសឃុំ ឬសង្កាត់": { en: "Choose commune", 'zh-CN': "选择乡镇" },
   "https://maps.app.goo.gl/... ឬ https://www.google.com/maps/...": { en: "https://maps.app.goo.gl/... or https://www.google.com/maps/...", 'zh-CN': "https://maps.app.goo.gl/... 或 https://www.google.com/maps/..." },
   "ឧ. IT Support": { en: "e.g. IT Support", 'zh-CN': "例如：IT 支持" },
-  "ឧ. Computer, Excel, Communication": { en: "e.g. Computer, Excel, Communication", 'zh-CN': "例如：电脑、Excel、沟通" },
-  "ឧ. ប្រាក់ខែបន្ថែម, ធានារ៉ាប់រង": { en: "e.g. Bonus, insurance", 'zh-CN': "例如：奖金、保险" },
   "ជ្រើសរើសរូបភាពសម្រាប់ប្រកាស": { en: "Choose images for the post", 'zh-CN': "选择帖子图片" },
   "ឧ. ផ្ទះវីឡាលក់នៅបុរី...": { en: "e.g. Villa for sale in Borey...", 'zh-CN': "例如：Borey 别墅出售..." },
   "ទំហំផ្ទៃក្រឡា": { en: "Area size", 'zh-CN': "面积" },
@@ -2635,7 +2534,6 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "តាមដានការបញ្ជាទិញតាម Telegram": { en: "Track orders on Telegram", 'zh-CN': "在 Telegram 跟踪订单" },
   "ទទួលដំណឹងភ្លាមៗ គ្រប់ពេលការបញ្ជាទិញប្តូរស្ថានភាព": { en: "Get an instant message whenever an order changes", 'zh-CN': "订单状态变化时立即通知" },
   "ភ្ជាប់ Telegram": { en: "Connect Telegram", 'zh-CN': "连接 Telegram" },
-  "ចុច → បើក Telegram → ចុច Start → រួចរាល់": { en: "Tap → Telegram opens → tap Start → done", 'zh-CN': "点击 → 打开 Telegram → 点 Start → 完成" },
   "សូមចុច Start ក្នុង Telegram ដើម្បីបញ្ចប់ការភ្ជាប់។": { en: "Tap Start in Telegram to finish connecting.", 'zh-CN': "请在 Telegram 中点 Start 完成连接。" },
   "បានភ្ជាប់ Telegram រួចរាល់": { en: "Telegram connected", 'zh-CN': "Telegram 已连接" },
   "ផ្តាច់ Telegram": { en: "Disconnect Telegram", 'zh-CN': "断开 Telegram" },
@@ -2721,7 +2619,6 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "ពិន្ទុផ្កាយមធ្យម": { en: "Average rating", 'zh-CN': "平均评分" },
   "លក់បានជោគជ័យ": { en: "Completed sales", 'zh-CN': "成交数" },
   "បន្តសុពលភាព · ៧ ថ្ងៃ": { en: "Renew · 7 days", 'zh-CN': "续期 · 7 天" },
-
 
 });
 
@@ -3116,12 +3013,6 @@ function timeAgoKm(dateStr) {
   if (days < 7) return `${days} ថ្ងៃមុន`;
   return `${Math.floor(days / 7)} សប្តាហ៍មុន`;
 }
-
-function formatViews(value) {
-  const num = Number(value || 0);
-  return num >= 1000 ? (num / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : String(num);
-}
-
 
 // Translate exact UI-owned text and accessible labels after dynamic views render.
 // User-entered product, shop, profile, and chat content is intentionally excluded.
@@ -3614,7 +3505,6 @@ const TEAM_PERMS = ['post', 'edit', 'delete', 'orders', 'chat', 'settings'];
 const can = perm => isAdmin() || (state.me?.perms || []).includes(perm);
 const PANEL_PERMS = { orders: ['orders'], products: ['post', 'edit', 'delete'], settings: ['settings'] };
 const canOpenPanel = key => isAdmin() || Boolean(PANEL_PERMS[key]?.some(can));
-const canManageProducts = () => can('post') || can('edit');
 const isSellerAccount = () => false;
 // An account that opened a shop is shown as the shop (name, logo, cover), not as a person.
 // Admins are an admin account, not a shop account (their shop is in «ផ្ទាំងគ្រប់គ្រងហាង»).
@@ -4373,26 +4263,6 @@ function productImage(p) {
   return (p.product_images || []).slice().sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0)).find((x) => x.image_url)?.image_url || '';
 }
 
-function productCardShortCaption(product = {}) {
-  let caption = productDescriptionParts(product).short;
-  const title = String(product.title || '').trim();
-  if (!caption || !title) return caption;
-
-  const normalize = value => String(value || '').normalize('NFKC').toLowerCase()
-    .replace(/[\s\p{P}\p{S}]+/gu, ' ').trim();
-  const normalizedTitle = normalize(title);
-  const leadingText = caption.slice(0, title.length);
-  const afterTitle = caption.slice(title.length);
-
-  if (normalize(leadingText) === normalizedTitle && (!afterTitle || /^[\s\-–—:|•]/u.test(afterTitle))) {
-    caption = afterTitle.replace(/^\s*(?:[-–—:|•]\s*)?/, '').trim();
-  }
-
-  return caption.split(/\r?\n/)
-    .filter(line => normalize(line) !== normalizedTitle)
-    .join('\n').trim();
-}
-
 function productDescriptionParts(product = {}) {
   const raw = String(product.description || '');
   if (/<!--\s*(?:HOUTLY:)?MORE\s*-->/.test(raw)) {
@@ -4435,44 +4305,6 @@ function normalizedProductSpecs(product = {}) {
   }
   return specs;
 }
-function supplierCaptionSpecs(product = {}) {
-  const caption = productCardShortCaption(product);
-  const aliases = {
-    brand:'brand',manufacturer:'brand',make:'brand',model:'model',productmodel:'model',series:'series',
-    cpu:'cpu',processor:'cpu',cpumodel:'cpu',processormodel:'cpu',
-    ram:'ram',memory:'ram',memoryram:'ram',ramtypecapacity:'ram',
-    ssd:'storage',storage:'storage',harddrive:'storage',hdd:'storage',storagetypecapacity:'storage',
-    display:'display',displaysize:'display',screen:'display',screensize:'display',
-    resolution:'resolution',displayresolution:'resolution',
-    gpu:'gpu',graphics:'gpu',graphicscard:'gpu',graphicsprocessor:'gpu',gpumodelvram:'gpu',
-    color:'color',colour:'color',battery:'battery',batterycapacity:'battery',
-    batterylife:'battery_life',batteryhealth:'battery_health',weight:'weight',dimensions:'dimensions',size:'size',
-    os:'os',operatingsystem:'os',warranty:'warranty',connectivity:'connectivity',
-    capacity:'capacity',power:'power',material:'material',condition:'condition',
-    voltage:'voltage',frequency:'frequency',speed:'speed',torque:'torque',mileage:'mileage',
-    fueltype:'fuel_type',transmission:'transmission',engine:'engine',year:'year',
-    gender:'gender',style:'style',fit:'fit',fabric:'material',
-    storagecapacity:'storage_capacity',camera:'camera',cameras:'camera',
-    waterresistance:'water_resistance',compatibility:'compatibility',warrantyperiod:'warranty'
-  };
-  const parsed = {};
-  const add = (rawLabel, rawValue) => {
-    const key = String(rawLabel || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-    const canonical = aliases[key];
-    const value = String(rawValue || '').replace(/^[\s:：=-]+|[\s,;]+$/g, '').trim();
-    if (canonical && value && !parsed[canonical]) parsed[canonical] = value;
-  };
-  for (const rawLine of caption.split(/\r?\n/)) {
-    const line = rawLine.replace(/^\s*[-•*]\s*/, '').trim();
-    if (!line) continue;
-    for (const part of line.split(/\s*[|｜]\s*/)) {
-      const match = part.match(/^([^:：=]+)\s*[:：=]\s*(.+)$/);
-      if (match) add(match[1], match[2]);
-    }
-  }
-  return parsed;
-}
-
 
 function productDetailSpecEntries(product = {}) {
   // Technical specifications must come from explicit structured fields only.
@@ -4579,23 +4411,6 @@ function productDetailContentParts(description = '') {
   };
 }
 
-function productGiftIcon(giftName = '') {
-  const value = String(giftName || '').toLowerCase();
-  if (/mouse\s*pad|mousepad|ម៉ៅស៍\s*ផេត|បន្ទះ\s*(?:ម៉ៅស៍|កណ្ដុរ)/.test(value)) return 'mousePad';
-  if (/cleaning\s*kit|cleaner|cleaning|សម្អាត|ដប/.test(value)) return 'cleaningBottle';
-  const wireless = /wireless|bluetooth|2\.?4\s*(?:ghz|g)|ឥតខ្សែ|គ្មានខ្សែ/.test(value);
-  const wired = /\bwired\b|usb[- ]?cable|with cable|មានខ្សែ|ខ្សែភ្ជាប់/.test(value);
-  if (/mouse|ម៉ៅស៍|កណ្ដុរ/.test(value)) return wireless === wired ? 'mouse' : wireless ? 'mouseWireless' : 'mouseWired';
-  if (/keyboard|ក្ដារចុច/.test(value)) return 'keyboard';
-  if (/headset|headphone|earphone|កាស/.test(value)) return 'headphones';
-  if (/usb|flash drive|memory stick|ថាសចល័ត/.test(value)) return 'usb';
-  if (/charger|adapter|ឆ្នាំងសាក/.test(value)) return 'charger';
-  if (/speaker|បំពងសំឡេង/.test(value)) return 'speaker';
-  if (/monitor|screen|អេក្រង់/.test(value)) return 'monitor';
-  if (/bag|backpack|កាបូប/.test(value)) return 'bag';
-  return 'package';
-}
-
 /* Right side of the specifications card: free gifts only. */
 function renderProductSpecSidePanel(product = {}, gifts = []) {
   // Only free gifts here; the "Upgrade & Expandability" panel was removed from the product page.
@@ -4660,57 +4475,6 @@ function renderProductDescriptionHtml(value = '') {
   return blocks.join('');
 }
 
-function productCardSpecs(product = {}) {
-  const specs = { ...supplierCaptionSpecs(product), ...normalizedProductSpecs(product) };
-  const entries = Object.entries(specs).filter(([key, value]) => {
-    const normalizedKey = String(key).toLowerCase().replace(/[^a-z0-9]/g, '');
-    return value !== undefined && value !== null && typeof value !== 'object' && String(value).trim() &&
-      !['googlemapurl','url','imageurl','videourl'].includes(normalizedKey) &&
-      !/^spec[0-9]+$/.test(normalizedKey);
-  });
-  const normalized = Object.fromEntries(entries.map(([key, value]) => [String(key).toLowerCase().replace(/[^a-z0-9]/g, ''), String(value).trim()]));
-  const find = keys => {
-    for (const key of keys) {
-      const value = normalized[key.replace(/[^a-z0-9]/gi, '').toLowerCase()];
-      if (value) return value;
-    }
-    return '';
-  };
-  const detailType = String(product.detail_type || product.listing_details?.detail_type || '').toLowerCase();
-  const isComputer = /laptop|desktop|computer|pc/.test(detailType) ||
-    String(product.category || '').toLowerCase() === 'computers';
-  if (isComputer) {
-    const cpu = find(['cpu_model','processor_model','cpu','processor']);
-    const ram = find(['ram_type_capacity','memory_ram','ram','memory']);
-    const storage = find(['storage_type_capacity','hard_drive','storage','ssd','hdd']);
-    const display = find(['display_size','screen_size','display','screen']);
-    const gpu = find(['gpu_model_vram','graphics_card','graphics_processor','gpu','graphics']);
-    const ramLine = [ram, storage ? 'SSD: ' + storage : ''].filter(Boolean).join(' | ');
-    return [
-      ['CPU', cpu],
-      [ram ? 'RAM' : (storage ? 'SSD' : ''), ramLine],
-      ['Display', display],
-      ['GPU', gpu]
-    ].filter(([, value]) => value).slice(0, 4);
-  }
-  const labels = {
-    brand:'Brand', manufacturer:'Brand', model:'Model', color:'Color', colour:'Color',
-    cpu:'CPU', processor:'CPU', cpumodel:'CPU', processormodel:'CPU',
-    ram:'RAM', memory:'RAM', memoryram:'RAM', ramtypecapacity:'RAM',
-    storage:'Storage', ssd:'SSD', hdd:'HDD', harddrive:'Storage', storagetypecapacity:'Storage',
-    display:'Display', displaysize:'Display', screen:'Display', screensize:'Display',
-    gpu:'GPU', graphics:'Graphics', graphicscard:'Graphics', graphicsprocessor:'Graphics', gpumodelvram:'GPU',
-    battery:'Battery', batterycapacity:'Battery', batterylife:'Battery Life', batteryhealth:'Battery Health',
-    weight:'Weight', dimensions:'Dimensions', material:'Material', size:'Size',
-    resolution:'Resolution', displayresolution:'Resolution', operatingsystem:'OS', os:'OS',
-    warranty:'Warranty', connectivity:'Connectivity', capacity:'Capacity', power:'Power'
-  };
-  return entries.map(([key, value]) => {
-    const normalizedKey = String(key).toLowerCase().replace(/[^a-z0-9]/g, '');
-    const label = labels[normalizedKey] || String(key).replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/\b\w/g, char => char.toUpperCase());
-    return [label, String(value).trim()];
-  }).filter(([label, value]) => label && value).slice(0, 4);
-}
 function specFilterValue(product, keys) {
   const specs = normalizedProductSpecs(product);
   const normalized = Object.fromEntries(Object.entries(specs).map(([key, value]) => [String(key).toLowerCase().replace(/[^a-z0-9]/g, ''), value]));
@@ -4753,20 +4517,6 @@ function productBrandOf(item) {
 function listingProvinceDistrict(item) {
   const loc = parseCambodiaLocation(item?.location);
   return { province: String(loc.province || '').trim(), district: String(loc.district || '').trim() };
-}
-function locationFilterSelectsHtml({ provinces, districts, province, district, attr }) {
-  const pp = isPhnomPenh(province);
-  const option = (value, label, count, on) => '<option value="' + esc(value) + '"' + (on ? ' selected' : '') + '>' + esc(label) + ' (' + count + ')</option>';
-  const provinceSelect = '<div class="spec-location-select"><span>រាជធានី/ខេត្ត</span><select ' + attr + '="province" aria-label="រាជធានី/ខេត្ត"><option value="">គ្រប់ទីតាំង</option>' +
-    provinces.map(([value, count]) => option(value, provinceLabel(value), count, value === province)).join('') + '</select></div>';
-  const districtSelect = province && districts.length ? '<div class="spec-location-select"><span>' + (pp ? 'ខណ្ឌ' : 'ស្រុក/ក្រុង/ខណ្ឌ') + '</span><select ' + attr + '="district" aria-label="' + (pp ? 'ខណ្ឌ' : 'ស្រុក/ក្រុង/ខណ្ឌ') + '"><option value="">' + (pp ? 'គ្រប់ខណ្ឌ' : 'គ្រប់ស្រុក/ក្រុង') + '</option>' +
-    districts.map(([value, count]) => option(value, value, count, value === district)).join('') + '</select></div>' : '';
-  return '<div class="spec-filter-field spec-location-filter"><b>' + ic('pin', 14) + ' ទីតាំង</b><div class="spec-location-selects">' + provinceSelect + districtSelect + '</div></div>';
-}
-function countValues(values) {
-  const counts = new Map();
-  values.filter(Boolean).forEach(value => counts.set(value, (counts.get(value) || 0) + 1));
-  return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0], 'km'));
 }
 // The left column of the category page and the phone's «តម្រង» drawer (owner 2026-12-23): plain lists, no boxes, no folding.
 const FILTER_SPECS = [
@@ -5833,7 +5583,6 @@ const HERO_CACHE_KEY = 'houtly.hero.images.v1';
   } catch {}
 })();
 
-
 function renderCategoryNotFound(category, subcategory='') {
  const root=$('marketplaceCategoryPage');
  const mount=$('categoryViewMount');
@@ -6440,7 +6189,6 @@ function createDetailPageContext(type, id, options = {}, cachedItem = null) {
   return { type, listingId, detailKey, requestId, options, cachedItem, isCurrent };
 }
 
-
 /* iPhone-style product detail transition. Source elements are captured before the
    route changes so the same card can be measured again when returning. */
 const PHONE_DETAIL_SLIDE = true;
@@ -6916,30 +6664,6 @@ async function openProduct(id, options = {}) {
   }
 }
 
-function extractGoogleMapEmbedUrl(rawUrl, fallbackLocation = '') {
-  const raw = String(rawUrl || '').trim();
-  const fallback = String(fallbackLocation || '').trim();
-  let query = fallback;
-  if (raw) {
-    try {
-      const url = new URL(raw);
-      const host = url.hostname.toLowerCase();
-      if (!['google.com','www.google.com','maps.google.com','maps.app.goo.gl','goo.gl'].includes(host) &&
-          !host.endsWith('.google.com')) return '';
-      const coordinateMatch = url.href.match(/@(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/);
-      if (coordinateMatch) query = coordinateMatch[1] + ',' + coordinateMatch[2];
-      else {
-        const placeMatch = url.pathname.match(/\/place\/([^/]+)/i);
-        const q = url.searchParams.get('q') || url.searchParams.get('query');
-        if (q) query = q;
-        else if (placeMatch) query = decodeURIComponent(placeMatch[1].replace(/\+/g, ' '));
-        else if (!/maps\.app\.goo\.gl|goo\.gl/.test(host)) query = url.pathname.replace(/^\/(maps\/)?/,'').replace(/\//g,' ').trim() || fallback;
-      }
-    } catch { return ''; }
-  }
-  if (!query) return '';
-  return 'https://maps.google.com/maps?q=' + encodeURIComponent(query) + '&z=16&output=embed';
-}
 // Locations are saved as "province · district · commune · village" (sometimes with an address first).
 // Show each level with its name; Phnom Penh levels are known (ខណ្ឌ / សង្កាត់), elsewhere use combined labels.
 // We only work inside Cambodia, so "Cambodia" / "កម្ពុជា" alone is not a location: show the
@@ -6973,42 +6697,12 @@ function fullLocationText(location) {
   return [provinceLabel(loc.province), withPrefix(loc.district, pp ? 'ខណ្ឌ' : 'ស្រុក'), withPrefix(loc.commune, pp ? 'សង្កាត់' : 'ឃុំ'), withPrefix(loc.village, 'ភូមិ'), loc.address].filter(Boolean).join(' ');
 }
 function isPhnomPenh(name) { return /ភ្នំពេញ|phnom\s*penh/i.test(String(name || '')); }
-// Short one-line form, e.g. "ខ្សាច់កណ្ដាល, ខេត្តកណ្ដាល" or "ខណ្ឌដូនពេញ, រាជធានីភ្នំពេញ".
-function shortLocation(location) {
-  const loc = parseCambodiaLocation(location);
-  if (!loc.district) return loc.province ? provinceLabel(loc.province) : String(location || '');
-  const district = isPhnomPenh(loc.province) && !/^ខណ្ឌ/.test(loc.district) ? 'ខណ្ឌ' + loc.district : loc.district;
-  return district + ', ' + provinceLabel(loc.province);
-}
 // Cards: province only ("រាជធានីភ្នំពេញ", "ខេត្តកណ្ដាល"); full location stays on the detail page.
 function cardLocation(location) {
   const loc = parseCambodiaLocation(normalizeKhLocation(location));
   return loc.province ? provinceLabel(loc.province) : normalizeKhLocation(location);
 }
-// Labelled rows for detail pages.
-function locationLinesHtml(location, address = '') {
-  const loc = parseCambodiaLocation(location);
-  const pp = isPhnomPenh(loc.province);
-  const rows = [
-    ['រាជធានី/ខេត្ត', loc.province],
-    [pp ? 'ខណ្ឌ' : 'ស្រុក/ក្រុង/ខណ្ឌ', loc.district],
-    [pp ? 'សង្កាត់' : 'ឃុំ/សង្កាត់', loc.commune],
-    ['ភូមិ', loc.village],
-    ['អាសយដ្ឋាន', [loc.address, address].filter(Boolean).join(', ')]
-  ].filter(([, value]) => value);
-  if (!rows.length) return '<p>' + esc(normalizeKhLocation(location)) + '</p>';
-  return '<dl class="location-lines">' + rows.map(([label, value]) => '<div><dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd></div>').join('') + '</dl>';
-}
 
-function renderDetailMapSection(item) {
-  const specs = item.specifications && typeof item.specifications === 'object' ? item.specifications : {};
-  const rawUrl = specs.google_map_url || item.google_map_url || '';
-  const location = [item.location, item.address].filter(Boolean).join(' · ');
-  if (!rawUrl) return location ? `<div class="detail-location"><div class="detail-location-heading">${ic('pin',17)} <b>ទីតាំង</b></div>${locationLinesHtml(normalizeKhLocation(item.location), item.address)}</div>` : '';
-  const embedUrl = extractGoogleMapEmbedUrl(rawUrl, location || 'Cambodia');
-  const fallbackUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(location || rawUrl || 'Cambodia');
-  return `<section class="detail-map-section"><div class="detail-location-heading">${ic('pin',17)} <b>ទីតាំង</b></div>${locationLinesHtml(normalizeKhLocation(item.location), item.address)}<div class="detail-map-frame${embedUrl ? ' has-map-embed' : ' is-error'}">${embedUrl ? `<iframe data-detail-map src="${esc(embedUrl)}" title="Google Maps location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>` : ''}<a class="detail-map-fallback" href="${esc(fallbackUrl)}" target="_blank" rel="noopener noreferrer"${embedUrl ? ' hidden' : ''}> ${ic('external-link',13)} បើកផែនទី</a></div></section>`;
-}
 // Product-page safety tips: Admin can change them (Admin › ការណែនាំសុវត្ថិភាពអ្នកទិញ); these are the defaults.
 const DEFAULT_BUYER_SAFETY_TIPS = [
   'ហាងបានផ្ទៀងផ្ទាត់ មានសុវត្ថិភាពនិងធានាត្រឹមត្រូវ',
@@ -7019,38 +6713,6 @@ const DEFAULT_BUYER_SAFETY_TIPS = [
 function buyerSafetyTips() {
   const tips = (state.siteBranding?.buyerSafetyTips || []).map(tip => String(tip || '').trim()).filter(Boolean);
   return tips.length ? tips : DEFAULT_BUYER_SAFETY_TIPS;
-}
-function renderProductDetailLocation(item, { productSafety = false } = {}) {
-  const specs = item.specifications && typeof item.specifications === 'object' ? item.specifications : {};
-  const rawUrl = specs.google_map_url || item.google_map_url || '';
-  const location = [item.location, item.address].filter(Boolean).join(' · ');
-  if (!location && !rawUrl) return '';
-  const embedUrl = extractGoogleMapEmbedUrl(rawUrl, location || 'Cambodia');
-  const fallbackUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(location || rawUrl || 'Cambodia');
-  return `<section class="detail-location-layout">
-    <div class="detail-location-main">
-      <div class="detail-location-copy">
-        <div class="detail-location-heading">${ic('pin',17)} <b>ទីតាំង</b></div>
-        ${locationLinesHtml(normalizeKhLocation(item.location), item.address)}
-      </div>
-      <div class="detail-map-frame${embedUrl ? ' has-map-embed' : ' is-error'}">
-        ${embedUrl ? `<iframe data-detail-map src="${esc(embedUrl)}" title="ផែនទីទីតាំងផលិតផល" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>` : ''}
-        <a class="detail-map-fallback" href="${esc(fallbackUrl)}" target="_blank" rel="noopener noreferrer"${embedUrl ? ' hidden' : ''}>${ic('external-link',13)} បើកផែនទី</a>
-      </div>
-    </div>
-    <aside class="buyer-safety-card" aria-label="ការណែនាំសុវត្ថិភាពអ្នកទិញ">
-      <h3>${ic('shield',17)} ការណែនាំសុវត្ថិភាពអ្នកទិញ</h3>
-      <ul>
-        ${productSafety ? buyerSafetyTips().map(tip => `
-          <li><span class="buyer-safety-icon">${ic('checkcircle',17)}</span><span>${esc(tip)}</span></li>`).join('') + `
-        ` : `
-          <li>${ic('checkcircle',14)} <span>ពិនិត្យទំនិញដោយផ្ទាល់ មុនពេលទូទាត់ប្រាក់</span></li>
-          <li>${ic('checkcircle',14)} <span>ស្នើសុំរូបភាព ឬព័ត៌មានបន្ថែម ប្រសិនបើមិនច្បាស់</span></li>
-          <li>${ic('alert',14)} <span>កុំផ្ញើប្រាក់ជាមុន ទៅគណនីដែលមិនអាចផ្ទៀងផ្ទាត់បាន</span></li>
-        `}
-      </ul>
-    </aside>
-  </section>`;
 }
 function setImageGalleryBlur(target, url) {
   if (!target || !url) return;
@@ -7198,10 +6860,6 @@ document.addEventListener('click', async event => {
   chip.classList.add('is-copied'); uxDone(chip, true); setTimeout(() => chip.classList.remove('is-copied'), 1400);
   toast('បានចម្លងកូដ ' + chip.dataset.copyPostCode);
 });
-function detailBottomActions(item, { save = true } = {}) {
-  const saved = isItemSaved(item.listing_type, item.id);
-  return `<div class="detail-bottom-actions${save ? '' : ' no-save'}">${save ? `<button type="button" ${listingSaveButtonAttrs(item)}>${ic('heart',16)} <span>${saved ? 'បានរក្សាទុក' : 'រក្សាទុក'}</span></button>` : ''}<button type="button" data-detail-action="report">${ic('flag',16)} <span>រាយការណ៍</span></button><button type="button" data-detail-action="share">${ic('share',16)} <span>ចែករំលែក</span></button>${postCodeChip(item.id)}</div>`;
-}
 
 // ===== Phone detail page (Khmer24-style), shared by products and legacy property =====
 // Photo edge to edge with back / report / save / home / share on it, 3 small photos (+N),
@@ -7373,15 +7031,6 @@ function k24DetailHtml(o) {
         ${o.barHtml || ''}
       </div>
     </div>`;
-}
-function k24PosterHtml(item) {
-  const name = item.poster?.display_name || item.company_name || 'អ្នកប្រើប្រាស់';
-  return `<section class="k24-seller">
-      <div class="k24-seller-row">
-        <span class="k24-seller-logo">${item.poster?.avatar_url ? `<img src="${esc(item.poster.avatar_url)}" alt="">` : esc(Array.from(name)[0] || '7')}</span>
-        <div class="k24-seller-copy"><small>អ្នកផុសប្រកាសនេះ</small><b>${esc(name)}</b></div>
-      </div>
-    </section>`;
 }
 function bindK24Detail(root, urls) {
   const main = root.querySelector('.k24-main');
@@ -7612,8 +7261,6 @@ function renderProductDetail(options = {}) {
           </div>` : ''}
         </div>
 
-
-
         ${sheetMenuHtml}
         <!-- PC: details, description and reviews in tabs under the buy buttons (owner 2026-12-23). -->
       <div class="product-tabs-card">
@@ -7662,8 +7309,6 @@ function renderProductDetail(options = {}) {
       </div>
       </div>
     </section>
-
-
 
     ${relatedProductsHtml(p)}
 
@@ -7903,13 +7548,6 @@ function applyProductLightboxTransform() {
   if (!image) return;
   image.style.transform = `translate3d(${state.productLightboxPanX || 0}px, ${state.productLightboxPanY || 0}px, 0) scale(${state.productLightboxZoom || 1})`;
 }
-function setProductLightboxZoom(nextZoom, resetPan = false) {
-  const zoom = Math.min(5, Math.max(1, Number(nextZoom) || 1));
-  state.productLightboxZoom = zoom;
-  if (resetPan || zoom === 1) { state.productLightboxPanX = 0; state.productLightboxPanY = 0; }
-  if (productDetailZoomController) productDetailZoomController.setZoom(zoom, resetPan);
-  else applyProductLightboxTransform();
-}
 
 function updateProductLightbox() {
   const images = (state.currentProduct?.product_images || []).filter((item) => item.image_url);
@@ -8019,7 +7657,6 @@ async function loadMoreStoreProducts() {
     renderStorefront();
   }
 }
-
 
 const STORE_CATEGORY_LABELS = {
   computers: 'កុំព្យូទ័រ (Computers)',
@@ -8169,18 +7806,6 @@ function renderStoreCatalogSidebar() {
 function storeProductsMarkup(visible) {
   if (!visible.length) return '<div class="storefront-empty"><span>' + ic('package', 30) + '</span><strong>មិនមានទំនិញដែលត្រូវនឹងការស្វែងរកទេ</strong><p>សូមសាកល្បងពាក្យស្វែងរក ឬតម្រងផ្សេង។</p></div>';
   return '<div id="storeProductGrid">' + visible.map(productCard).join('') + '</div>';
-}
-function renderStoreCategoryFilters() {
-  const categories = storeCategoryOptions();
-  const subcategories = storeSubcategoryOptions();
-  const categoryMarkup = [['all','ទាំងអស់'], ...categories].map(([key,label]) =>
-    '<button type="button" data-store-category="' + esc(key) + '" class="store-filter ' + (state.currentStoreCategory === key ? 'active' : '') + '">' + esc(label) + '</button>'
-  ).join('');
-  const subcategoryMarkup = subcategories.length ? '<div class="storefront-toolbar-chips storefront-subcategory-chips" id="storeSubcategoryFilters">' +
-    [['all','គ្រប់ផ្នែករង'], ...subcategories].map(([key,label]) =>
-      '<button type="button" data-store-subcategory="' + esc(key) + '" class="store-filter ' + (state.currentStoreSubcategory === key ? 'active' : '') + '">' + esc(label) + '</button>'
-    ).join('') + '</div>' : '';
-  return '<div class="storefront-toolbar-chips" id="storeCategoryFilters">' + categoryMarkup + '</div>' + subcategoryMarkup;
 }
 
 function renderStorefront() {
@@ -8423,10 +8048,6 @@ function syncProductSaveButtons(productId, isSaved) {
     const label = node.querySelector('span');
     if (label) label.textContent = isSaved ? 'បានរក្សាទុក' : 'រក្សាទុក';
   });
-}
-
-function syncProductDetailSaveButtons(productId, isSaved) {
-  syncProductSaveButtons(productId, isSaved);
 }
 
 async function saveAction(productId, button) {
@@ -8722,15 +8343,9 @@ const accountNoneHtml = (title, text) => `<div class="hs-none"><b>${title}</b><p
 function buyerReviewRowHtml({ order, item }) {
   return `<div class="acc-rv">${buyerItemThumb(item)}<span class="acc-rv-main"><b>${esc(item.products?.title || 'ទំនិញ')}</b><small>ទទួលបាន ${esc(fmtDate(order.updated_at || order.created_at))}${item.vendors?.store_name ? ' · ' + esc(item.vendors.store_name) : ''}</small><span class="acc-rv-stars" aria-hidden="true">${'★'.repeat(5)}</span></span><button type="button" class="acc-btn-line" data-acc-review="${esc(item.product_id || item.products?.id || '')}">វាយតម្លៃ</button></div>`;
 }
-function buyerAgainRowHtml(o) {
-  const items = (o.order_items || []).filter(i => i.fulfillment_status !== 'cancelled');
-  const first = items[0] || {};
-  return `<div class="acc-again"><span class="acc-again-imgs">${items.slice(0, 2).map(i => buyerItemThumb(i, ' is-sm')).join('')}</span><span class="acc-rv-main"><b>${esc(first.products?.title || 'ទំនិញ')}${items.length > 1 ? ' +' + (items.length - 1) : ''}</b><small>បានបញ្ចប់ ${esc(fmtDate(o.updated_at || o.created_at))} · ${money(o.total)}</small></span><button type="button" class="acc-btn-quiet2" data-acc-again="${esc(o.id)}">${ic('cart', 15)}<span>ទិញម្តងទៀត</span></button></div>`;
-}
 // Order groups on the account home («ការបញ្ជាទិញរបស់ខ្ញុំ») and the filter in «ការបញ្ជាទិញ».
 const ACCOUNT_ORDER_GROUPS = { pending: ['pending'], preparing: ['paid', 'processing'], shipped: ['shipped'], cancelled: ['cancelled'] };
 const ACCOUNT_ORDER_FILTER_LABELS = { all: 'ទាំងអស់', pending: 'រង់ចាំ', preparing: 'កំពុងរៀបចំ', shipped: 'កំពុងដឹក', cancelled: 'បានលុបចោល' };
-const orderGroupOf = status => Object.keys(ACCOUNT_ORDER_GROUPS).find(k => ACCOUNT_ORDER_GROUPS[k].includes(status)) || 'all';
 async function renderAccountOverview() {
   const [{ orders }, home] = await Promise.all([state.accountSnapshot || loadAccountSnapshot(), loadAccountHome()]);
   const list = orders || [];
@@ -9294,7 +8909,6 @@ async function renderProfileTab() {
   }
 }
 
-
 // «ហាងរបស់ខ្ញុំ»: the same shop data as the page header (logo, name, ID, store_location, phone),
 // plus status, live numbers and the three shop actions.
 function shopLogoMarkup(v) {
@@ -9579,11 +9193,6 @@ function renderMyPostsList() {
   target.querySelectorAll('[data-location-picker="edit"]').forEach(root => {
     void initCambodiaLocationPicker(root, root.querySelector('[data-location-value]')?.value || '', { province_code: root.dataset.province, district_code: root.dataset.district, commune_code: root.dataset.commune, village_code: root.dataset.village });
   });
-}
-
-function savedCard(p) {
-  if (!p) return '';
-  return `<div data-saved-card="${esc(p.id)}" class="flex gap-3 rounded-2xl border border-slate-100 bg-white p-2.5">${productImage(p) ? `<img class="h-20 w-20 shrink-0 rounded-xl object-cover" src="${esc(productImage(p))}">` : `<div class="grid h-20 w-20 place-items-center rounded-xl bg-slate-100">${ic('image', 20)}</div>`}<div class="min-w-0 flex-1"><b class="block truncate text-xs">${esc(p.title)}</b><b class="mt-1 block text-sm theme-accent-text">${money(p.price)}</b><div class="mt-2 flex gap-3"><button data-open-product="${esc(p.id)}" class="text-[10px] font-bold theme-accent-text">មើលទំនិញ</button><button data-remove-saved="${esc(p.id)}" class="text-[10px] font-bold text-rose-600">ដកចេញ</button></div></div></div>`;
 }
 
 /* --------------------------------------------------------------------------
@@ -10784,16 +10393,6 @@ const LISTING_SPEC_FIELDS = {
     others_properties: ['ប្រភេទអចលនទ្រព្យ','ទំហំ','លក្ខណៈពិសេស']
   }
 };
-function renderListingSpecFields(kind, category) {
-  const target = $('propertySpecificationFields');
-  if (!target) return;
-  const fields = LISTING_SPEC_FIELDS.properties[category] || [];
-  target.innerHTML = fields.length
-    ? '<h3 class="sm:col-span-2 text-xs font-bold text-slate-300">លក្ខណៈសម្បត្តិលម្អិត</h3>' + fields.map((label, index) =>
-        '<label><span class="label">' + esc(label) + '</span><input class="field" data-listing-spec="' + esc('spec_' + index) + '" placeholder="' + esc(label) + '"></label>'
-      ).join('')
-    : '';
-}
 
 function normalizeListingFormTaxonomy() {
   const jobLabels={it:'បច្ចេកវិទ្យាព័ត៌មាន',office:'ការិយាល័យ និងរដ្ឋបាល',sales:'លក់ និងទីផ្សារ',transport:'ដឹកជញ្ជូន',hospitality:'ភោជនីយដ្ឋាន និងសណ្ឋាគារ',construction:'សំណង់ និងវិស្វកម្ម',education:'អប់រំ',healthcare:'សុខាភិបាល',factory:'រោងចក្រ និងផលិតកម្ម',agriculture:'កសិកម្ម',services:'សម្រស់ និងសេវាកម្ម',other:'ការងារផ្សេងៗ'};
@@ -10812,14 +10411,6 @@ function normalizeListingFormTaxonomy() {
     populate('propertyCategory',LISTING_TAXONOMY.properties,'ជ្រើសរើសប្រភេទ');
 }
 normalizeListingFormTaxonomy();
-function fillTaxonomySelect(categorySelect, subSelect, detailSelect, registry) {
-  const entry = registry[categorySelect.value];
-  const setOptions = (select, placeholder, values) => {
-    select.innerHTML = '<option value="">' + placeholder + '</option>' + (values || []).map(value => '<option value="' + esc(value) + '">' + esc(value) + '</option>').join('');
-  };
-  setOptions(subSelect, 'ជ្រើសរើសផ្នែករង', entry?.children?.map(child => child.value) || entry?.subs || []);
-  setOptions(detailSelect, 'ជ្រើសរើសប្រភេទលម្អិត', entry?.details || []);
-}
 // Official Cambodia administrative geography (MEF DataEF / MLMUPC, 2025).
 let cambodiaGeoPromise = null;
 function extractCambodiaGeoRows(payload) {
@@ -11371,31 +10962,6 @@ function setProductFormKind(kind) {
   // A skin has no count and is always in stock (owner 2026-12-23).
   if (skin) { $('productStockQuantity').value = ''; $('productStock').value = '1'; if (!$('editProductId').value) $('productCondition').value = 'ថ្មី ១០០%'; }
 }
-async function openPropertyListingForm() {
-  const form = $('propertyListingForm'), modal = $('propertyFormModal');
-  if (!form || !modal) return;
-  const categorySelect = $('propertyCategory');
-  const subcategorySelect = $('propertySubcategory');
-  const detailTypeSelect = $('propertyDetailType');
-  const specificationFields = $('propertySpecificationFields');
-  const key = postingDraftStorageKey('property', form);
-  if (modal.dataset.postingDraftKey === key) { openModal('propertyFormModal'); return; }
-  if (modal.dataset.postingDraftKey && modal.dataset.postingDraftKey !== key) revokeListingAlbum('property');
-  modal.dataset.postingDraftKey = key;
-  form.reset();
-  if (categorySelect && subcategorySelect && detailTypeSelect) {
-    fillTaxonomySelect(categorySelect, subcategorySelect, detailTypeSelect, LISTING_TAXONOMY.properties);
-  }
-  if (specificationFields) specificationFields.innerHTML = '';
-  const draft = readPostingDraft('property', form);
-  if (draft) {
-    await restorePostingDraft(form, 'property', draft, { skipLocation: true });
-    showPostingDraftRestoreNotice(draft, 'property');
-  }
-  updatePostingDraftClearButton(form, 'property');
-  openModal('propertyFormModal');
-  await finishPostingFormLocation(form, draft);
-}
 /* The product name fills the rest (owner 2026-12-24, «ផុស auto»): category, type, brand, connection and colour.
    Only empty boxes and boxes it filled itself are touched; what the Admin chose is never changed. */
 const POST_GUESSES = [
@@ -11530,75 +11096,6 @@ function collectListingSpecs(form, extraFields) {
     if (value) specs[input.dataset.listingSpec] = value;
   }
   return specs;
-}
-async function submitNewListing(form, endpoint, kind) {
-  const submit = form.querySelector('button[type="submit"]');
-  if (submit?.disabled) return;
-  const original = submit?.textContent || '';
-  const data = new FormData(form);
-  const albumRoot = listingAlbumRoot(kind);
-  const albumItems = albumRoot ? (listingImageAlbums.get(albumRoot) || []) : [];
-  if (albumItems.length > 10) { toast('អាចដាក់រូបភាពបានអតិបរមា ១០ រូប។', 'error'); return; }
-  albumItems.slice(0, listingAlbumMax(albumRoot)).forEach(item => data.append('images', item.file));
-  if (!String(data.get('location') || '').trim() || !String(data.get('district_code') || '').trim()) {
-    toast('សូមជ្រើសរើសទីតាំងយ៉ាងហោចណាស់ដល់ស្រុក/ខណ្ឌ។', 'error');
-    return;
-  }
-  const listingSpecifications = collectListingSpecs(form);
-  const mapUrl = String(data.get('google_map_url') || '').trim();
-  if (mapUrl) listingSpecifications.google_map_url = mapUrl;
-  else delete listingSpecifications.google_map_url;
-  data.delete('google_map_url');
-  // Contact: phone and Telegram username (kept in specifications, shown on the detail page).
-  const phone = String(data.get('contact_phone') || '').trim();
-  const telegram = String(data.get('contact_telegram') || '').trim().replace(/^https?:\/\/(t\.me|telegram\.me)\//i, '').replace(/^@/, '');
-  data.delete('contact_phone'); data.delete('contact_telegram');
-  if (phone && !/^[+\d][\d\s\-().]{5,30}$/.test(phone)) { toast('លេខទូរស័ព្ទមិនត្រឹមត្រូវទេ។', 'error'); return; }
-  if (telegram && !/^[A-Za-z0-9_]{5,32}$/.test(telegram)) { toast('Telegram username មិនត្រឹមត្រូវទេ។', 'error'); return; }
-  if (phone) listingSpecifications.contact_phone = phone; else delete listingSpecifications.contact_phone;
-  if (telegram) listingSpecifications.contact_telegram = telegram; else delete listingSpecifications.contact_telegram;
-  data.set('specifications', JSON.stringify(listingSpecifications));
-  if (kind === 'property' && ['properties_wanted','agent_services','others_properties'].includes(String(data.get('category')))) {
-    if (!data.get('price')) data.set('price', '');
-  }
-  if (submit) { submit.disabled = true; submit.textContent = 'កំពុងបង្ហោះ...'; }
-  const uploadingPhotoItems = albumItems.length
-    ? Array.from(listingAlbumRoot(kind)?.querySelectorAll('[data-listing-image-grid] .product-album-item') || [])
-    : [];
-  try {
-    if (albumItems.length) {
-      uploadingPhotoItems.forEach(item => item.classList.add('ux-uploading'));
-      if (submit) submit.textContent = 'កំពុងបង្ហោះរូបភាព ' + albumItems.length + ' រូប · 0%';
-    }
-    const result = albumItems.length
-      ? await apiUploadWithProgress(endpoint, data, percent => {
-          if (submit) submit.textContent = percent >= 100
-            ? 'កំពុងបង្ហោះ...'
-            : 'កំពុងបង្ហោះរូបភាព ' + albumItems.length + ' រូប · ' + percent + '%';
-        })
-      : await api(endpoint, { method: 'POST', body: data });
-    revokeListingAlbum(kind);
-    clearPostingDraft(kind, form);
-    form.reset();
-    const specificationFields = $('propertySpecificationFields');
-    if (specificationFields) specificationFields.innerHTML = '';
-    const successModalId = 'propertyFormModal';
-    $(successModalId).dataset.postingDraftKey = '';
-    closeModal(successModalId);
-    state.activeListingType = 'real_estate';
-    state.productsCacheByKey?.clear();
-    state.activeCategory = 'computer_accessories'; state.activeSubcategory = 'all';
-    updateMarketplaceCategoryHeading();
-    document.querySelectorAll('[data-listing-type]').forEach((button) => button.classList.toggle('active', button.dataset.listingType === state.activeListingType));
-    document.querySelectorAll('[data-property-type]').forEach((button) => button.classList.toggle('active', button.dataset.propertyType === 'all'));
-    await loadProducts({ force: true });
-    toast('បានបង្ហោះអចលនទ្រព្យជោគជ័យ!');
-  } catch (error) {
-    toast(error.message || 'មិនអាចបង្ហោះប្រកាសបានទេ។', 'error');
-  } finally {
-    uploadingPhotoItems.forEach(item => item.classList.remove('ux-uploading'));
-    if (submit) { submit.disabled = false; submit.textContent = original; }
-  }
 }
 
 // New posts have two kinds: 'product' and 'skin' (skins have a fixed category, so the form asks less).
@@ -11818,17 +11315,10 @@ async function renderSeller() {
   }
 }
 
-
-
-
 // Products stay listed until an Admin removes them (owner decision 2026-12-23): nothing expires, nothing needs renewing.
 function productExpiry() {
   return { label: '—', date: '—', daysLeft: null, canRenew: false };
 }
-
-
-
-
 
 function sellerInventoryStatus(product) {
   const expiry = productExpiry(product);
@@ -12337,8 +11827,6 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape') { state.sellerShopEditing = ''; renderSellerShopFields(); }
   else if (event.key === 'Enter' && input.tagName === 'INPUT') { event.preventDefault(); document.querySelector('#sellerTabShop [data-si-save]')?.click(); }
 });
-
-
 
 async function loadAdminImageWatermark() {
   try {
@@ -13040,10 +12528,6 @@ function chatInboxSkeleton() {
   return '<div class="chat-sk-inbox is-real-shape" role="status" aria-label="កំពុងផ្ទុកសារ">' + widths.slice(0, count).map(([n, t]) =>
     `<div class="tg-row-wrap"><span class="tg-row"><span class="tg-av skeleton"></span><span class="tg-row-body"><span class="tg-l1"><span class="skeleton chat-sk-name" style="width:${n}%"></span><span class="skeleton chat-sk-time"></span></span><span class="tg-l2"><span class="skeleton chat-sk-text" style="width:${t}%"></span></span></span></span></div>`).join('') + '</div>';
 }
-function rememberChatInboxCount() {
-  const count = $('sellerChatInboxList')?.querySelectorAll('[data-unified-chat]').length || 0;
-  try { localStorage.setItem(CHAT_SK_COUNT_KEY, String(count || 1)); } catch {}
-}
 function rememberChatThreadShape(conversationId, messages) {
   if (!conversationId || !Array.isArray(messages)) return;
   const isOwn = msg => (typeof msg._own === 'boolean' ? msg._own : msg.sender_role === state.chatMode);
@@ -13355,21 +12839,6 @@ function resetSellerChatThread() {
   $('sellerChatMessages').innerHTML = '<p class="tg-hello">ជ្រើសរើសសន្ទនាមួយ ដើម្បីចាប់ផ្ដើម។</p>';
 }
 
-async function startListingPosterChat(item) {
-  if (!requireLogin()) return;
-  if (!item?.id || !['job','real_estate'].includes(item.listing_type)) return;
-  try {
-    const result = await api('/api/seller-chat/listing-conversations', {
-      method: 'POST',
-      body: JSON.stringify({ listing_type: item.listing_type, listing_id: item.id })
-    });
-    if (!result.data?.id) throw new Error('មិនអាចបើកសន្ទនាបានទេ។');
-    await openSellerChat(result.data.id, 'buyer', null);
-  } catch (error) {
-    toast(error.message || 'មិនអាចឆាតជាមួយអ្នកផុសបានទេ។', 'error');
-  }
-}
-
 async function startStoreChat(vendorId) {
   if (!requireLogin()) return;
   const storeId = String(vendorId || '').trim();
@@ -13382,34 +12851,6 @@ async function startStoreChat(vendorId) {
     if (!result.data?.id) throw new Error('មិនអាចបើកសន្ទនាជាមួយហាងបានទេ។');
     await openSellerChat(result.data.id, 'buyer', null);
   } catch (error) { toast(error.message || 'មិនអាចឆាតជាមួយហាងបានទេ។', 'error'); }
-}
-
-async function startBuyerSellerChat(productId) {
-  if (!requireLogin()) return;
-  const targetProduct = (state.currentProduct && String(state.currentProduct.id) === String(productId))
-    ? state.currentProduct
-    : state.products.find((x) => String(x.id) === String(productId));
-
-  try {
-    await loadUnifiedSellerChatInbox();
-    let existingId = null;
-    if (targetProduct?.vendor_id) {
-      const match = state.chatInbox.find((c) => String(c.vendor_id || c.vendor?.id) === String(targetProduct.vendor_id));
-      if (match) existingId = match.id;
-    }
-    if (existingId) {
-      await openSellerChat(existingId, 'buyer', targetProduct || null);
-      return;
-    }
-    const res = await api('/api/seller-chat/conversations', {
-      method: 'POST',
-      body: JSON.stringify({ product_id: productId, attach_product: false })
-    });
-    if (!res.data?.id) throw new Error('មិនអាចបើកសន្ទនាបានទេ។');
-    await openSellerChat(res.data.id, 'buyer', targetProduct || null);
-  } catch (error) {
-    toast(error.message, 'error');
-  }
 }
 
 function minimizeSellerChatPanel() {
@@ -14160,17 +13601,6 @@ async function renderTelegramSecurity() {
   } catch {}
 }
 
-function createProductGalleryVideoFrame(videoId, title = 'Product video', autoplay = true) {
-  const frame = document.createElement('iframe');
-  frame.className = 'product-gallery-video-frame';
-  frame.dataset.productGalleryVideo = 'true';
-  frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=' + (autoplay ? '1' : '0') + '&controls=1&rel=0&playsinline=1';
-  frame.title = title || 'Product video';
-  frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-  frame.allowFullscreen = true;
-  frame.referrerPolicy = 'strict-origin-when-cross-origin';
-  return frame;
-}
 function productGalleryVideoFrameMarkup(videoId, title = 'Product video', autoplay = false) {
   return '<iframe class="product-gallery-video-frame" data-product-gallery-video="true" src="https://www.youtube-nocookie.com/embed/' +
     encodeURIComponent(videoId) + '?autoplay=' + (autoplay ? '1' : '0') +
@@ -14193,27 +13623,6 @@ let listingVideoProgressTimer = null;
 let listingVideoSession = 0;
 let listingProductAutoSlideTimer = null;
 
-function startListingProductAutoSlide(metaHost) {
-  if (listingProductAutoSlideTimer) clearInterval(listingProductAutoSlideTimer);
-  listingProductAutoSlideTimer = null;
-  const rail = metaHost?.querySelector('.is-similar-products .home-shorts-related-list');
-  if (!rail) return;
-  const originals = Array.from(rail.children);
-  if (originals.length < 2) return;
-  const originalWidth = rail.scrollWidth;
-  originals.forEach(item => rail.appendChild(item.cloneNode(true)));
-  let paused = false;
-  rail.addEventListener('mouseenter', () => { paused = true; });
-  rail.addEventListener('mouseleave', () => { paused = false; });
-  rail.addEventListener('pointerdown', () => { paused = true; });
-  rail.addEventListener('pointerup', () => { paused = false; });
-  rail.addEventListener('pointercancel', () => { paused = false; });
-  listingProductAutoSlideTimer = setInterval(() => {
-    if (paused || !rail.isConnected || document.hidden) return;
-    rail.scrollLeft += 0.7;
-    if (rail.scrollLeft >= originalWidth) rail.scrollLeft -= originalWidth;
-  }, 25);
-}
 let listingVideoApiPromise = null;
 
 function loadYouTubeIframeApi() {
@@ -14549,21 +13958,6 @@ function openListingVideoPopup(url, title = 'វីដេអូ', meta = {}) {
     showNativeYouTubeFallback();
   });
 }
-function listingVideoButton(item) {
-  if (!item?.youtube_video_url || !youtubeVideoId(item.youtube_video_url)) return '';
-  const store = item.vendors || item.vendor || {};
-  const poster = item.poster || {};
-  const image = (Array.isArray(item.image_urls) ? item.image_urls[0] : '') || item.image_url || item.cover_url || '';
-  const price = item.price_label != null ? item.price_label : item.price;
-  const meta = {
-    storeName: store.store_name || item.store_name || 'ហាងអ្នកលក់',
-    storeAvatar: store.store_logo_url || store.logo_url || '',
-    listingId: item.id || '',
-    vendorId: item.vendor_id || store.id || '',
-    category: item.category || ''
-  };
-  return '<button type="button" class="listing-video-open" data-listing-video="' + esc(item.youtube_video_url) + '" data-listing-video-title="' + esc(item.title || 'វីដេអូប្រកាស') + '" data-video-store-name="' + esc(meta.storeName) + '" data-video-store-avatar="' + esc(meta.storeAvatar) + '" data-video-listing-id="' + esc(meta.listingId) + '" data-video-vendor-id="' + esc(meta.vendorId) + '" data-video-category="' + esc(meta.category) + '" data-video-product-title="' + esc(item.title || '') + '" data-video-product-price="' + esc(price == null ? '' : price) + '" data-video-product-image="' + esc((Array.isArray(item.image_urls) ? item.image_urls[0] : '') || item.image_url || item.cover_url || '') + '">' + ic('play',17) + '<span>មើលវីដេអូ YouTube</span></button>';
-}
 
 async function syncVendorPresence() {
   const nextId = state.session && !document.hidden && state.me?.vendor?.status === 'approved' ? String(state.me.vendor.id || '') : '';
@@ -14576,7 +13970,6 @@ async function syncVendorPresence() {
    14. Event Bindings & Bootstrapping
    -------------------------------------------------------------------------- */
 
-let homePropertiesRequestId = 0;
 let homeHighlightsRequestId = 0;
 
 // Home side blocks are refreshed every time Home is shown. Only touch the DOM when the content
@@ -14664,52 +14057,6 @@ async function loadHomeHighlights() {
     console.warn('Could not load home highlights:', error.message);
     deals.replaceChildren();
     section.hidden = true;
-  }
-}
-
-// Home: newest rooms for rent / real estate (two per row), shown under the jobs block.
-async function loadHomeProperties() {
-  const requestId = ++homePropertiesRequestId;
-  const list = $('homePropertyList');
-  if (!list) return;
-  if (!list.children.length) list.innerHTML = Array.from({ length: 6 }, () => '<div class="home-store-row is-loading"><span class="skeleton home-prop-img"></span><span class="home-store-text"><span class="skeleton" style="width:70%;height:10px"></span><span class="skeleton" style="width:40%;height:8px"></span></span></div>').join('');
-  try {
-    const res = await api('/api/marketplace/listings?type=real_estate&limit=6');
-    if (requestId !== homePropertiesRequestId) return;
-    const items = (res.data || []).filter(item => item.listing_type === 'real_estate').slice(0, 6);
-    homeSetHtml(list, items.length ? items.map(item => {
-      const amount = item.price ?? item.rent_amount ?? item.price_label;
-      const period = ({ daily: ' / ថ្ងៃ', yearly: ' / ឆ្នាំ' })[item.price_period || item.rent_period] || '';
-      const price = amount != null && amount !== '' && Number(amount) > 0 ? money(amount) + period : 'ទាក់ទងសួរតម្លៃ';
-      const img = item.image_url ? '<img src="' + esc(item.image_url) + '" alt="" loading="lazy">' : ic('home', 18);
-      const summary = String(item.short_description || item.description || item.summary || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-      const details = [item.bedrooms ? item.bedrooms + ' បន្ទប់គេង' : '', item.bathrooms ? item.bathrooms + ' បន្ទប់ទឹក' : ''].filter(Boolean).join(' · ');
-      const brief = (summary || details || cardLocation(item.location) || 'ព័ត៌មានលម្អិតអចលនទ្រព្យ').slice(0, 82);
-      return '<button type="button" class="home-store-row home-prop-row" data-home-property="' + esc(item.id) + '"><span class="home-prop-img">' + img + '</span><span class="home-store-text"><b>' + esc(item.title || 'អចលនទ្រព្យ') + '</b><span class="home-prop-summary">' + esc(brief) + '</span><span class="home-prop-price">' + esc(price) + '</span><small>' + ic('pin', 11) + ' ' + esc(cardLocation(item.location) || 'ភ្នំពេញ') + (details ? ' · ' + esc(details) : '') + '</small></span></button>';
-    }).join('') : '<div class="home-jobs-empty">' + ic('home', 22) + '<span>មិនទាន់មានអចលនទ្រព្យទេ</span></div>');
-  } catch (error) {
-    if (requestId !== homePropertiesRequestId) return;
-    console.warn('Could not load home properties:', error.message);
-    list.innerHTML = '<div class="home-jobs-empty">' + ic('home', 22) + '<span>មិនទាន់មានអចលនទ្រព្យទេ</span></div>';
-  }
-}
-
-// Home: popular stores (ranked on the server by product views), shown under the jobs block.
-async function loadHomeStores() {
-  const list = $('homeStoresList');
-  if (!list) return;
-  if (!list.children.length) list.innerHTML = Array.from({ length: 6 }, () => '<div class="home-store-row is-loading"><span class="skeleton home-store-logo"></span><span class="home-store-text"><span class="skeleton" style="width:60%;height:10px"></span><span class="skeleton" style="width:40%;height:8px"></span></span></div>').join('');
-  try {
-    const res = await api('/api/vendors/popular');
-    const stores = (res.data || []).slice(0, 6);
-    list.innerHTML = stores.length ? stores.map(store => {
-      const logo = store.store_logo_url ? '<img src="' + esc(store.store_logo_url) + '" alt="" loading="lazy">' : esc(Array.from(store.store_name || '7')[0]);
-      const meta = [store.product_count + ' ទំនិញ', cardLocation(store.store_location)].filter(Boolean).map(part => '<span>' + esc(part) + '</span>').join(' · ');
-      return '<button type="button" class="home-store-row" data-home-store="' + esc(store.id) + '"><span class="home-store-logo">' + logo + '</span><span class="home-store-text"><b>' + esc(store.store_name) + (store.verified ? '<span class="home-store-verified" title="អ្នកលក់ផ្ទៀងផ្ទាត់" aria-label="អ្នកលក់ផ្ទៀងផ្ទាត់">' + ic('checkcircle', 13) + '</span>' : '') + '</b><small>' + meta + '</small></span><span class="home-store-go" aria-hidden="true">' + ic('chevron-right', 15) + '</span></button>';
-    }).join('') : '<div class="home-jobs-empty">' + ic('store', 22) + '<span>មិនទាន់មានហាងទេ</span></div>';
-  } catch (error) {
-    console.warn('Could not load popular stores:', error.message);
-    list.innerHTML = '<div class="home-jobs-empty">' + ic('store', 22) + '<span>មិនទាន់មានហាងទេ</span></div>';
   }
 }
 
@@ -17567,7 +16914,6 @@ document.addEventListener('submit', event => {
   const form = event.target.closest?.('[data-inv-form]'); if (!form) return;
   event.preventDefault(); void submitInventoryForm(form);
 });
-
 
 async function boot() {
   renderMarketplaceTaxonomyNavigation();

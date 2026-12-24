@@ -61,9 +61,7 @@ html[data-theme] body > header.hd .header-shortcuts button {
 html body:not(.is-site-admin) > header.hd #postAdBtn,
 html body:not(.is-site-admin) > header.hd #mobilePostBtn,
 html body > header.hd .delivery-location,
-html body > header.hd .site-online-counter,
-html #view-home .home-jobs-panel,
-html #view-home .home-jobs-rail {
+html body > header.hd .site-online-counter {
   display: none;
 }
 
@@ -80,8 +78,7 @@ html[data-theme] body #view-home .home-top-sections.home-top-sections {
   padding-block: 20px 18px;
 }
 
-html[data-theme] body #view-home .home-top-sections > .home-hero-grid,
-html[data-theme] body #view-home .home-top-sections > .houtly-contact-card {
+html[data-theme] body #view-home .home-top-sections > .home-hero-grid {
   width: 100%;
   min-width: 0;
   margin: 0;
@@ -97,8 +94,6 @@ html[data-theme] body #view-home .home-hero-grid.home-hero-grid {
   align-items: stretch;
   gap: 16px;
 }
-
-html[data-theme] body #view-home .home-hero-grid > .home-model-finder { grid-area: finder; }
 
 html[data-theme] body #view-home .home-hero-grid > .home-hero-carousel {
   grid-area: hero;
@@ -145,49 +140,6 @@ html[data-theme] #view-home .home-hero-slide > img {
   object-fit: cover;
 }
 
-html[data-theme] #view-home .home-hero-copy {
-  width: min(700px, 78%);
-  box-sizing: border-box;
-  padding: clamp(24px, 4vw, 52px);
-  color: var(--theme-heading);
-  text-align: left;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--theme-page) 96%, transparent) 0%,
-    color-mix(in srgb, var(--theme-page) 88%, transparent) 62%,
-    transparent 100%
-  );
-}
-
-html[data-theme] #view-home .home-hero-copy > span {
-  display: inline-flex;
-  margin-bottom: 12px;
-  color: var(--theme-accent);
-  font-size: 10px;
-  font-weight: 650;
-  letter-spacing: 1.4px;
-}
-
-html[data-theme] #view-home .home-hero-copy h1,
-html[data-theme] #view-home .home-hero-copy h2 {
-  max-width: 620px;
-  margin: 0 0 10px;
-  color: var(--theme-heading);
-  font-size: clamp(29px, 3.5vw, 44px);
-  font-weight: 650;
-  line-height: 1.16;
-  letter-spacing: -.8px;
-  overflow-wrap: anywhere;
-}
-
-html[data-theme] #view-home .home-hero-copy p {
-  max-width: 490px;
-  margin: 0;
-  color: var(--theme-muted);
-  font-size: 13px;
-  line-height: 1.75;
-}
-
 html[data-theme] #view-home .home-hero-dots {
   display: flex;
   align-items: center;
@@ -209,202 +161,9 @@ html[data-theme] #view-home .home-hero-dots button.is-active {
 }
 
 /* Device model finder: clear, compact controls above the admin-managed carousel. */
-html[data-theme] #view-home .home-model-finder {
-  display: grid;
-  grid-template-columns: minmax(0, .85fr) minmax(110px, .45fr) minmax(0, 1.15fr);
-  align-items: center;
-  gap: 28px;
-  padding: clamp(20px, 3vw, 34px);
-  border: 1px solid var(--theme-line);
-  border-radius: 16px;
-  background: var(--theme-surface);
-  box-shadow: var(--houtly-store-shadow);
-}
-html[data-theme] #view-home .home-model-eyebrow {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--theme-accent);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.3px;
-}
-html[data-theme] #view-home .home-model-finder-copy h2 {
-  margin: 0 0 7px;
-  color: var(--theme-heading);
-  font-size: clamp(20px, 2.3vw, 28px);
-  font-weight: 700;
-  line-height: 1.25;
-}
-html[data-theme] #view-home .home-model-finder-copy p {
-  margin: 0;
-  color: var(--theme-muted);
-  font-size: 12px;
-  line-height: 1.6;
-}
-html[data-theme] #view-home .home-model-finder-visual {
-  display: grid;
-  min-width: 0;
-  min-height: 132px;
-  align-content: center;
-  justify-items: center;
-  gap: 5px;
-  color: var(--theme-accent);
-}
-html[data-theme] #view-home .home-model-finder-visual svg {
-  width: min(100%, 190px);
-  height: auto;
-  overflow: visible;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-html[data-theme] #view-home .home-model-finder-visual [data-device-illustration] { display: none; }
-html[data-theme] #view-home .home-model-finder[data-selected-device="phone"] [data-device-illustration="phone"],
-html[data-theme] #view-home .home-model-finder[data-selected-device="tablet"] [data-device-illustration="tablet"],
-html[data-theme] #view-home .home-model-finder[data-selected-device="computer"] [data-device-illustration="computer"] { display: block; }
-html[data-theme] #view-home .home-model-finder-visual .device-screen {
-  fill: var(--theme-accent-soft);
-  stroke: var(--theme-accent);
-}
-html[data-theme] #view-home .home-model-finder-visual .device-corner {
-  stroke: var(--theme-muted);
-  stroke-width: 1.1;
-  opacity: .7;
-}
-html[data-theme] #view-home .home-model-finder-visual .device-scan {
-  stroke: var(--theme-accent);
-  stroke-width: 1.2;
-  stroke-dasharray: 4 5;
-  animation: houtlyDeviceScan 2.8s ease-in-out infinite;
-}
-html[data-theme] #view-home .home-model-finder-visual > span {
-  color: var(--theme-muted);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-}
-@keyframes houtlyDeviceScan {
-  0%, 100% { opacity: .2; transform: translateY(-23px); }
-  50% { opacity: .95; transform: translateY(23px); }
-}
-html[data-theme] #view-home .home-model-finder-controls {
-  display: grid;
-  gap: 12px;
-  min-width: 0;
-}
-html[data-theme] #view-home .home-device-switch {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-html[data-theme] #view-home .home-device-option {
-  display: inline-flex;
-  min-height: 36px;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 12px;
-  border: 1px solid var(--theme-line);
-  border-radius: 9px;
-  background: transparent;
-  color: var(--theme-muted);
-  font-size: 11px;
-  font-weight: 600;
-  transition: color .16s ease, border-color .16s ease, background-color .16s ease;
-}
-html[data-theme] #view-home .home-device-option svg,
-html[data-theme] #view-home .home-model-search > svg,
-html[data-theme] #view-home .home-model-submit svg,
-html[data-theme] #view-home .houtly-facebook-link svg {
-  width: 17px;
-  height: 17px;
-  flex: 0 0 auto;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-html[data-theme] #view-home .home-device-option.is-active {
-  border-color: var(--theme-accent);
-  background: var(--theme-accent-soft);
-  color: var(--theme-accent);
-}
-html[data-theme] #view-home .home-model-search {
-  display: flex;
-  min-width: 0;
-  min-height: 48px;
-  align-items: center;
-  gap: 10px;
-  padding: 4px 5px 4px 13px;
-  border: 1px solid var(--theme-line);
-  border-radius: 12px;
-  background: var(--theme-page);
-  color: var(--theme-muted);
-}
-html[data-theme] #view-home .home-model-search:focus-within {
-  border-color: var(--theme-accent);
-  box-shadow: 0 0 0 3px var(--theme-accent-soft);
-}
-html[data-theme] #view-home .home-model-search input {
-  width: 100%;
-  min-width: 0;
-  min-height: 38px;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: var(--theme-text);
-  font: inherit;
-  font-size: 12px;
-  box-shadow: none;
-}
-html[data-theme] #view-home .home-model-search input::placeholder { color: var(--theme-muted); opacity: .85; }
-html[data-theme] #view-home .home-model-submit {
-  display: inline-flex;
-  min-height: 40px;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 0 13px;
-  border: 1px solid var(--theme-accent);
-  border-radius: 10px;
-  background: transparent;
-  color: var(--theme-accent);
-  font-size: 11px;
-  font-weight: 650;
-  transition: color .16s ease, background-color .16s ease;
-}
-html[data-theme] #view-home .home-model-submit:hover { background: var(--theme-accent-soft); }
-html[data-theme] #view-home .home-model-submit:active { background: var(--theme-accent-soft); }
-html[data-theme] #view-home .home-model-submit:focus-visible,
-html[data-theme] #view-home .home-device-option:focus-visible,
-html[data-theme] #view-home .home-model-search input:focus-visible {
-  outline: 2px solid var(--theme-accent);
-  outline-offset: 3px;
-}
-html[data-theme] #view-home .home-model-results-title {
-  margin: 8px 0 14px;
-  color: var(--theme-heading);
-  font-size: 18px;
-  font-weight: 700;
-}
-html[data-theme] #view-home .houtly-facebook-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-html[data-theme] #view-home .houtly-facebook-link svg {
-  width: 22px;
-  height: 22px;
-  fill: currentColor;
-  stroke: none;
-}
 
 /* One calm surface per section; category cells are separated by fine dividers. */
-html[data-theme] #view-home .home-categories-card,
-html[data-theme] #view-home .houtly-contact-card {
+html[data-theme] #view-home .home-categories-card {
   overflow: hidden;
   border: 1px solid var(--houtly-store-divider);
   border-radius: var(--houtly-store-radius);
@@ -412,8 +171,7 @@ html[data-theme] #view-home .houtly-contact-card {
   box-shadow: var(--houtly-store-shadow);
 }
 
-html[data-theme] #view-home .home-categories-card h2,
-html[data-theme] #view-home .houtly-contact-card h2 {
+html[data-theme] #view-home .home-categories-card h2 {
   margin: 0;
   padding: 15px 18px 12px;
   border-bottom: 1px solid var(--houtly-store-divider);
@@ -556,64 +314,6 @@ html[data-theme] #view-home .home-hl-store { display: flex; align-items: center;
 html[data-theme] #view-home .home-hl-store-img { display: grid; width: 18px; height: 18px; flex: 0 0 18px; overflow: hidden; place-items: center; border-radius: 50%; background: var(--theme-surface-raised); }
 html[data-theme] #view-home .home-hl-store-img img { width: 100%; height: 100%; object-fit: cover; }
 /* Contact details sit in one shared surface, not three nested cards. */
-html[data-theme] #view-home .houtly-contact-card {
-  padding-bottom: 8px;
-}
-
-html[data-theme] #view-home .houtly-contact-intro {
-  margin: 0;
-  padding: 13px 18px 0;
-  color: var(--theme-muted);
-  font-size: 12px;
-  line-height: 1.65;
-}
-
-html[data-theme] #view-home .houtly-contact-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0;
-  padding: 10px 10px 12px;
-}
-
-html[data-theme] #view-home .houtly-contact-item {
-  display: grid;
-  min-width: 0;
-  align-content: start;
-  gap: 6px;
-  padding: 12px 16px;
-  border: 0;
-  border-right: 1px solid var(--houtly-store-divider);
-  border-radius: 0;
-  background: transparent;
-}
-
-html[data-theme] #view-home .houtly-contact-item:last-child {
-  border-right: 0;
-}
-
-html[data-theme] #view-home .houtly-contact-item b {
-  display: block;
-  margin: 0 0 2px;
-  color: var(--theme-heading);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-html[data-theme] #view-home .houtly-contact-item p,
-html[data-theme] #view-home .houtly-contact-item a {
-  min-width: 0;
-  margin: 0;
-  color: var(--theme-text);
-  font-size: 12px;
-  line-height: 1.75;
-  overflow-wrap: anywhere;
-}
-
-html[data-theme] #view-home .houtly-contact-item a {
-  width: fit-content;
-  color: var(--theme-accent);
-  text-decoration: none;
-}
 
 /* Uniform product cards. Fixed column tracks keep 1–2 items from spanning the row. */
 html[data-theme] #view-home #productGrid:not(.hidden),
@@ -684,14 +384,6 @@ html[data-theme] #view-home #productGrid .cd:hover .cb h3 {
   color: var(--theme-accent);
 }
 
-html[data-theme] #view-home #productGrid .cd .cd-spec-line {
-  min-width: 0;
-  margin-top: 5px;
-  color: var(--theme-muted);
-  font-size: 10px;
-  line-height: 1.45;
-}
-
 html[data-theme] #view-home #productGrid .cd .pr {
   color: var(--theme-price);
   font-size: 16px;
@@ -720,18 +412,6 @@ html[data-theme] #view-home #productGrid .cd .sh {
   margin-top: 8px;
 }
 
-html[data-theme] #view-home #productGrid .cd .sp {
-  width: 25px;
-  height: 25px;
-}
-
-html[data-theme] #view-home #productGrid .cd .sn {
-  min-width: 0;
-  color: var(--theme-muted);
-  font-size: 10px;
-  font-weight: 500;
-}
-
 html[data-theme] #view-home #productGrid .cd .mt {
   display: flex;
   min-width: 0;
@@ -742,18 +422,6 @@ html[data-theme] #view-home #productGrid .cd .mt {
   color: var(--theme-muted);
   font-size: 10px;
   line-height: 1.5;
-}
-
-html[data-theme] #view-home .market-listing-header {
-  margin: 18px 0 14px;
-}
-
-html[data-theme] #view-home .market-listing-header h1,
-html[data-theme] #view-home .market-listing-header h2 {
-  color: var(--theme-heading);
-  font-size: 20px;
-  font-weight: 650;
-  letter-spacing: -.25px;
 }
 
 @media (max-width: 1023px) {
@@ -777,11 +445,6 @@ html[data-theme] #view-home .market-listing-header h2 {
 }
 
 @media (max-width: 700px) {
-  html[data-theme] #view-home .home-model-finder {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-    padding: 17px;
-  }
   html[data-theme] #view-home .home-hl-items {
     display: flex;
     overflow-x: auto;
@@ -796,7 +459,6 @@ html[data-theme] #view-home .market-listing-header h2 {
     border-right: 1px solid var(--houtly-store-divider);
   }
   html[data-theme] #view-home .home-hl-item:last-child { border-right: 0; }
-  html[data-theme] #view-home .home-model-finder-visual { display: none; }
   html[data-theme] #view-home .home-categories-grid {
     display: flex;
     gap: 0;
@@ -821,13 +483,6 @@ html[data-theme] #view-home .market-listing-header h2 {
   html[data-theme] #view-home .home-category-cell:nth-child(3n) { border-right: 1px solid var(--houtly-store-divider); }
   html[data-theme] #view-home .home-category-image { width: 42px; height: 42px; flex-basis: 42px; }
   html[data-theme] #view-home .home-category-name { font-size: 9px; }
-  html[data-theme] #view-home .home-model-finder-copy h2 { font-size: 21px; }
-  html[data-theme] #view-home .home-device-switch { gap: 6px; }
-  html[data-theme] #view-home .home-device-option { flex: 1 1 0; justify-content: center; padding-inline: 7px; }
-  html[data-theme] #view-home .home-model-search { flex-wrap: wrap; padding: 7px; }
-  html[data-theme] #view-home .home-model-search > svg { margin-left: 5px; }
-  html[data-theme] #view-home .home-model-search input { flex: 1 1 calc(100% - 42px); }
-  html[data-theme] #view-home .home-model-submit { width: 100%; }
 
   html[data-theme] body #view-home .home-top-sections.home-top-sections {
     width: calc(100% - 26px);
@@ -848,37 +503,11 @@ html[data-theme] #view-home .market-listing-header h2 {
     border-radius: 12px;
   }
 
-  html[data-theme] #view-home .home-hero-copy {
-    width: 100%;
-    padding: 20px 22px;
-  }
-
-  html[data-theme] #view-home .home-hero-copy > span {
-    margin-bottom: 8px;
-    font-size: 9px;
-  }
-
-  html[data-theme] #view-home .home-hero-copy h1,
-  html[data-theme] #view-home .home-hero-copy h2 {
-    max-width: 100%;
-    margin-bottom: 7px;
-    font-size: clamp(22px, 6vw, 28px);
-    line-height: 1.2;
-  }
-
-  html[data-theme] #view-home .home-hero-copy p {
-    max-width: 94%;
-    font-size: 11px;
-    line-height: 1.55;
-  }
-
-  html[data-theme] #view-home .home-categories-card,
-  html[data-theme] #view-home .houtly-contact-card {
+  html[data-theme] #view-home .home-categories-card {
     border-radius: 11px;
   }
 
-  html[data-theme] #view-home .home-categories-card h2,
-  html[data-theme] #view-home .houtly-contact-card h2 {
+  html[data-theme] #view-home .home-categories-card h2 {
     padding: 13px 14px 11px;
     font-size: 14px;
   }
@@ -920,31 +549,6 @@ html[data-theme] #view-home .market-listing-header h2 {
     border-right: 1px solid var(--houtly-store-divider);
   }
 
-  html[data-theme] #view-home .houtly-contact-card {
-    padding-bottom: 4px;
-  }
-
-  html[data-theme] #view-home .houtly-contact-intro {
-    padding: 11px 14px 0;
-    font-size: 11px;
-  }
-
-  html[data-theme] #view-home .houtly-contact-grid {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 6px 14px 8px;
-  }
-
-  html[data-theme] #view-home .houtly-contact-item,
-  html[data-theme] #view-home .houtly-contact-item:last-child {
-    padding: 11px 2px;
-    border-right: 0;
-    border-bottom: 1px solid var(--houtly-store-divider);
-  }
-
-  html[data-theme] #view-home .houtly-contact-item:last-child {
-    border-bottom: 0;
-  }
-
   html[data-theme] #view-home #productGrid:not(.hidden),
   html[data-theme] #view-home #skeletonGrid:not(.hidden) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -974,7 +578,6 @@ html[data-theme] #view-home .market-listing-header h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-theme] #view-home .home-model-finder-visual .device-scan { animation: none; }
 
   html[data-theme] #view-home .home-hero-slide,
   html[data-theme] #view-home .home-hero-dots button,
@@ -998,13 +601,6 @@ html[data-theme] body #view-home .home-hero-grid.home-hero-grid {
   gap: 14px;
 }
 html[data-theme] #view-home .home-highlights[hidden] { display: none; }
-html[data-theme] #view-home .home-model-finder {
-  grid-template-columns: minmax(0, 1fr) minmax(100px, .28fr) minmax(0, 1.1fr);
-  gap: 22px;
-  padding: 22px 26px;
-  border-radius: 13px;
-  box-shadow: none;
-}
 html[data-theme] #view-home .home-hero-carousel {
   height: clamp(230px, 23vw, 290px);
   min-height: 230px;
@@ -1028,52 +624,18 @@ html[data-theme] #view-home .home-hero-slide > img {
 html[data-theme] #view-home .home-hero-slide > img[src*="banner-placeholder"] {
   opacity: .12;
 }
-html[data-theme] #view-home .home-hero-copy {
-  position: relative;
-  z-index: 1;
-  width: min(760px, 78%);
-  padding: 28px clamp(24px, 4vw, 56px);
-  background: linear-gradient(90deg, var(--theme-page) 0%, color-mix(in srgb, var(--theme-page) 88%, transparent) 70%, transparent 100%);
-}
-html[data-theme] #view-home .home-hero-copy h1,
-html[data-theme] #view-home .home-hero-copy h2 { font-size: clamp(27px, 3vw, 40px); }
 html[data-theme] #view-home .home-categories-card { margin: 0; }
 html[data-theme] #view-home .home-categories-card h2 { padding: 14px 16px 11px; }
 html[data-theme] body #view-home .home-layout-shell {
   width: min(1440px, calc(100% - 32px));
   margin-inline: auto;
 }
-html[data-theme] #view-home .houtly-contact-card {
-  width: min(1440px, calc(100% - 32px));
-  margin: 22px auto 28px;
-  box-shadow: none;
-}
-html[data-theme] #view-home .home-main-content .market-listing-header { margin-top: 10px; }
 html[data-theme] #view-home #productGrid:not(.hidden) { align-items: start; }
-@media (max-width: 1023px) {
-  html[data-theme] #view-home .home-model-finder {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: 16px;
-  }
-  html[data-theme] #view-home .home-model-finder-copy { grid-column: 1 / -1; }
-}
 @media (max-width: 700px) {
   html[data-theme] body #view-home .home-top-sections.home-top-sections,
-  html[data-theme] body #view-home .home-layout-shell,
-  html[data-theme] #view-home .houtly-contact-card { width: calc(100% - 26px); }
+html[data-theme] body #view-home .home-layout-shell { width: calc(100% - 26px); }
   html[data-theme] body #view-home .home-top-sections.home-top-sections { gap: 12px; padding-block: 12px 8px; }
-  html[data-theme] #view-home .home-model-finder { grid-template-columns: minmax(0, 1fr); gap: 13px; padding: 17px; }
-  html[data-theme] #view-home .home-model-finder-copy { grid-column: auto; }
   html[data-theme] #view-home .home-hero-carousel { height: clamp(150px, 42vw, 180px); min-height: 150px; max-height: 180px; }
-  html[data-theme] #view-home .home-hero-copy {
-    width: 100%;
-    padding: 20px;
-    background: linear-gradient(90deg, var(--theme-page) 0%, color-mix(in srgb, var(--theme-page) 86%, transparent) 82%, transparent 100%);
-  }
-  html[data-theme] #view-home .home-hero-copy h1,
-  html[data-theme] #view-home .home-hero-copy h2 { font-size: clamp(22px, 6vw, 28px); }
-  html[data-theme] #view-home .home-hero-copy p { max-width: 92%; font-size: 11px; }
-  html[data-theme] #view-home .houtly-contact-card { margin-block: 18px 24px; }
 }
 
 /* Shared homepage content frame — follows the original Phsar storefront grid.
@@ -1081,8 +643,7 @@ html[data-theme] #view-home #productGrid:not(.hidden) { align-items: start; }
    1440px frame; the outer product shell contributes no extra horizontal gutters. */
 html[data-theme] body > header.hd .shell,
 html[data-theme] body #view-home .home-top-sections.home-top-sections,
-html[data-theme] body #view-home .home-layout-shell,
-html[data-theme] #view-home .houtly-contact-card {
+html[data-theme] body #view-home .home-layout-shell {
   width: min(1440px, calc(100% - 32px));
   max-width: 1440px;
   margin-inline: auto;
@@ -1111,9 +672,8 @@ html[data-theme] #view-home .home-main-content {
 
 @media (max-width: 700px) {
   html[data-theme] body > header.hd .shell,
-  html[data-theme] body #view-home .home-top-sections.home-top-sections,
-  html[data-theme] body #view-home .home-layout-shell,
-  html[data-theme] #view-home .houtly-contact-card {
+html[data-theme] body #view-home .home-top-sections.home-top-sections,
+html[data-theme] body #view-home .home-layout-shell {
     width: calc(100% - 26px);
     max-width: none;
   }

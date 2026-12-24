@@ -85,9 +85,6 @@
   }
   :is(#view-home #productGrid,#view-product .product-related-grid,#view-store #storeProductGrid) .cd .pr { font-size: 17px; }
   :is(#view-home #productGrid,#view-product .product-related-grid,#view-store #storeProductGrid) .cd .mt { font-size: 9px; }
-  #view-home .market-listing-header { gap: 8px; }
-  #view-home .market-listing-header h1,
-  #view-home .market-listing-header h2 { font-size: 17px; }
   #view-home .home-main-content .dock {
     display: flex;
     gap: 8px;
@@ -107,7 +104,6 @@
   #view-home #productGrid:not(.hidden),
   #view-home #skeletonGrid:not(.hidden) { gap: 7px; }
 }
-
 
 /* Mobile UI polish — isolated from desktop and existing application behavior. */
 @media (max-width: 700px) {
@@ -167,22 +163,6 @@
   .mobile-market-item small { font-size: 9px; line-height: 1.25; }
   .mobile-market-item.active { color: var(--mobile-accent); }
 
-  .mobile-market-nav .fab {
-    align-self: center;
-    justify-self: center;
-    display: grid;
-    width: 43px;
-    height: 43px;
-    place-items: center;
-    border: 1px solid var(--theme-border);
-    border-radius: 15px;
-    background: linear-gradient(145deg, var(--theme-accent-strong), var(--theme-brand-mid));
-    color: #FFFFFF;
-    box-shadow: var(--theme-shadow);
-  }
-
-  .mobile-market-nav .fab svg { width: 21px; height: 21px; }
-
   #view-home,
   #view-product,
   #view-store,
@@ -197,9 +177,6 @@
   }
 
   #view-home .home-main-content { min-width: 0; }
-  #view-home .market-listing-header { align-items: center; }
-  #view-home .market-listing-header h1,
-  #view-home .market-listing-header h2 { color: var(--mobile-text); }
 
   #view-home #categoryStrip {
     margin-inline: -2px;
@@ -241,41 +218,10 @@
   :is(#view-home #productGrid,#view-product .product-related-grid,#view-store #storeProductGrid) .cd .pr { color: var(--mobile-accent); }
   :is(#view-home #productGrid,#view-product .product-related-grid,#view-store #storeProductGrid) .cd .mt { color: var(--mobile-muted); }
 
-  #view-home .cat-strip,
-  #view-home .dock,
-  #view-store .storefront-tools,
-  #view-profile .account-tabs {
+  #view-home .dock {
     max-width: 100%;
     overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
-  }
-
-  #view-product .product-detail-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  #view-product .product-gallery-column,
-  #view-product .product-buybox {
-    min-width: 0;
-    position: static;
-    padding: 12px;
-    border: 1px solid var(--mobile-line);
-    border-radius: 16px;
-    background: var(--mobile-surface);
-    color: var(--mobile-text);
-    box-shadow: none;
-  }
-
-  #view-product .product-gallery-main {
-    max-height: 43svh;
-    border-radius: 12px;
-    background: var(--theme-control);
-  }
-
-  #view-product .product-gallery-main img {
-    max-height: 43svh;
-    object-fit: contain;
   }
 
   #view-product .product-gallery-thumbs {
@@ -292,33 +238,15 @@
   }
 
   #view-product .product-detail-title { color: var(--mobile-text); }
-  #view-product .product-detail-meta { color: var(--mobile-muted); }
-  #view-product .product-price-card {
-    border-color: var(--mobile-line);
-    background: var(--mobile-surface-raised);
-  }
-  #view-product .product-price-card strong { color: var(--mobile-accent); }
-
-  #view-product .product-action-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 8px;
-  }
 
   #view-product .product-buy-primary { grid-column: 1 / -1; }
 
-  #view-store .storefront-profile,
-  #view-profile .account-hero,
-  #view-profile .account-panel,
-  #view-profile .account-shortcut {
+  #view-store .storefront-profile {
     border-color: var(--mobile-line);
     background: var(--mobile-surface);
     color: var(--mobile-text);
     box-shadow: none;
   }
-
-  #view-profile .account-shortcut b,
-  #view-profile .account-page-heading h1 { color: var(--mobile-text); }
-  #view-profile .account-shortcut small { color: var(--mobile-muted); }
 
   #view-seller,
   #view-admin {
@@ -375,8 +303,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(#view-home #productGrid,#view-product .product-related-grid,#view-store #storeProductGrid) .product-card,
-  #view-product .product-gallery-main img {
+  :is(#view-home #productGrid,#view-product .product-related-grid,#view-store #storeProductGrid) .product-card {
     animation: none;
     transition: none;
   }
@@ -394,23 +321,13 @@
   }
 }
 
-
 @media(max-width:700px){
-.home-top-nav-inner{width:100%;padding:0 13px;gap:22px}.home-top-nav button{font-size:11px}
-.home-top-sections{width:100%;gap:10px;padding:10px 11px 15px}.home-hero-grid{display:block}.home-hero-carousel{height:210px;border-radius:13px}.home-hero-side{display:none}.home-hero-copy{padding:22px 34px}.home-hero-copy h1{font-size:25px}.home-hero-copy p{font-size:10px}
-.home-quick-links{justify-content:flex-start;gap:13px;padding:11px 12px;border-radius:12px}.home-quick-links button{flex:0 0 82px}.home-quick-links button>span{width:38px;height:38px}.home-quick-links button b{font-size:9px}
+.home-top-sections{width:100%;gap:10px;padding:10px 11px 15px}.home-hero-grid{display:block}.home-hero-carousel{height:210px;border-radius:13px}
 .home-categories-card{border-radius:12px}.home-categories-card h2{padding:12px 13px 10px;font-size:11px}.home-categories-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .home-category-cell{min-height:112px;padding:10px 4px;gap:7px}.home-category-cell:nth-child(5n){border-right:1px solid var(--theme-border)}.home-category-cell:nth-child(3n){border-right:0}.home-category-image{width:58px;height:58px;flex-basis:58px;font-size:26px}.home-category-name{font-size:10px}
 }
-
 
 @media(max-width:700px){.category-page-heading h1{font-size:23px}.category-page-heading p{font-size:12px}.category-page-breadcrumb{margin-bottom:12px}}
 
 /* Keep banner copy clear of the carousel arrows on phones; Khmer headlines have
    no spaces, so allow them to wrap instead of running underneath the arrows. */
-@media(max-width:700px){
-  .home-hero-copy{padding:18px 50px}
-  .home-hero-copy h1,.home-hero-copy h2{max-width:100%;font-size:clamp(18px,5.4vw,24px);overflow-wrap:anywhere;word-break:normal}
-  .home-hero-arrow{width:30px;height:38px;font-size:22px}
-  .home-hero-arrow.prev{left:8px}.home-hero-arrow.next{right:8px}
-}
