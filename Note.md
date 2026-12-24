@@ -1147,3 +1147,20 @@ Asked for with «ថែម Admin ពេញ … មានកន្លែងកំ
 - The form starts with the products being bought (`renderCheckoutItems()`): photo, name, price × number and sum; three at first, the rest behind «មើលទាំងអស់».
 - Surfaces and lines are light (owner: «ផ្ទៃនិង border ដិតពេក»): `--co-line`, `--co-pick`, `--co-tint` on `#checkoutModal`. The main button is the only strong surface.
 - After a successful order `showOrderDone()` shows the order number and the owner's delivery promise: **in the city 1 day, in the provinces 2 days at most, depending on working hours**. Change the days there and in its translations. A bank transfer also says that the payment waits for verification. Buttons: «មើលការបញ្ជាទិញ», «បន្តទិញទំនិញ».
+
+## 13.39 Owner decision — buyer's order statuses are a plain bar (2026-12-24)
+
+Owner: «គួរតែជា bar ស្អាត». In account › «បញ្ជាទិញ» the statuses (`.hs-order-filter`) have no box or filled pill: one thin line, the chosen status in the accent colour with a line under it, all five visible across a phone.
+- Each order there shows its way with small circles (22px), owner: «មាន tick circle តូចល្មម»: បានបញ្ជាទិញ → កំពុងរៀបចំ → កំពុងដឹក → បានទទួល, ✓ when done, a dot in a ring for now. `orderStepsHtml()`. Cancelled orders have no circles. The point reached sends out a soft ring (`hs-step-now`), not for a received order, and not with reduced motion.
+- «សួរ» on each order opens the shop chat with that order, see 13.40.
+- The account home has no «កំពុងដំណើរការ» section any more (owner, same day); the way of an order is only in «បញ្ជាទិញ». On phones «ការបញ្ជាទិញថ្មីៗ» is hidden there too; PC keeps it. `#accLive` now shows only the message when orders cannot be loaded.
+
+## 13.40 Owner decision — an order in the chat, and one order in full (2026-12-24)
+
+The owner showed the order card and the order page of 1688 as the form he likes; Houtly keeps its own colours and words.
+
+- **In the chat** an order is one card: «សួរអំពីការបញ្ជាទិញ» with its number, the first product's photo and name, the total, how many kinds and pieces. The message text is «ខ្ញុំចង់សួរអំពី៖ #XXXXXXXX», then «• name × n» and the product link for up to five products. The total is read from the order itself, never from the message, which the customer writes.
+- **A tap opens the order** (`houtly-order-view.js`, `HoutlyOrder.open()`): status, the way with the circles, name / phone / address, every product with price and number, total, number, date, payment, note, other products, and at the bottom «សួរ» (and «ទិញម្តងទៀត» when received or cancelled). The buyer's list of orders opens the same page. Full screen on phones, a panel on the right on PC; Back returns to the chat or the list.
+- **Shop side:** needs the right `orders`; the button is «គ្រប់គ្រងការបញ្ជាទិញ». Without it the card does not open.
+- No guarantees or refund promises are shown, because the owner has not decided any.
+- No backend change: buyer `GET /api/orders`, shop `GET /api/admin/orders`.

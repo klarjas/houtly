@@ -15,7 +15,7 @@
   let chats = null;           // Admin: list of conversations
   let current = null;         // Admin: open conversation
   let messages = null;        // messages on screen; null = loading
-  let about = null;           // { title, id? } product or order asked about, sent with the next message
+  let about = null;           // { title, id? } or { order, items } — product or order asked about, sent with the next message
   const asked = new Set();    // products already sent or taken away: the header button does not offer them again
   let kept = new Map(), keptFor = '';  // messages already seen, by conversation: reopening shows them at once
   let shopOnline = false;     // an Admin has the website open now (`shop_online` from GET /api/chat)
@@ -38,13 +38,35 @@
   const ASK = 'ខ្ញុំចង់សួរអំពី៖ ';
   const ASKS = [...new Set([ASK, ...Object.values(MARKETPLACE_UI_MESSAGES[ASK] || {})])];
   const LINK = /^https?:\/\/([^/\s]+)\/product\/([\w-]{1,64})$/;
+  // An order: its number, then for each product «• name × number» and the product's link.
+  const ORDER = /^#([0-9A-F]{8})$/, ITEM = /^• (.+) × (\d{1,4})$/, MORE = /^\+(\d{1,3})$/;
+  function linkId(line) {
+    const link = LINK.exec((line || '').trim());
+    return link && [location.host, new URL(SEO_ORIGIN).host].includes(link[1]) ? link[2] : '';
+  }
+  function readOrder(order, lines) {
+    const items = []; let more = 0;
+    for (let item; (item = ITEM.exec(lines[0] || ''));) {
+      lines.shift();
+      const id = linkId(lines[0]);
+      if (id) lines.shift();
+      items.push({ title: item[1], quantity: Number(item[2]), id });
+    }
+    if (!items.length) return null;
+    const rest = MORE.exec(lines[0] || '');
+    if (rest) { more = Number(rest[1]); lines.shift(); }
+    return { order, items, more, rest: lines.join('\n') };
+  }
+  const orderText = ask => ['#' + ask.order, ...ask.items.flatMap(item => [`• ${item.title} × ${item.quantity}`, item.id && SEO_ORIGIN + '/product/' + item.id]), ask.more && '+' + ask.more].filter(Boolean).join('\n');
   const goods = new Map();     // product id → product, or null while asking / when it is gone
   function readAsk(body) {
     const text = String(body || ''), ask = ASKS.find(words => text.startsWith(words));
     if (!ask) return null;
     const lines = text.slice(ask.length).split('\n'), title = lines[0].trim();
-    const link = LINK.exec((lines[1] || '').trim());
-    if (link && [location.host, new URL(SEO_ORIGIN).host].includes(link[1])) return { title, id: link[2], rest: lines.slice(2).join('\n') };
+    const order = ORDER.exec(title);
+    if (order) return readOrder(order[1], lines.slice(1));
+    const id = linkId(lines[1]);
+    if (id) return { title, id, rest: lines.slice(2).join('\n') };
     const known = (state.products || []).find(p => p.listing_type === 'product' && String(p.title || '').trim() === title);
     return known ? { title, id: String(known.id), rest: lines.slice(1).join('\n') } : null;
   }
@@ -62,12 +84,26 @@
     }
     return null;
   }
+  // The order as one card: first product, total and how many. The total comes from the order itself, never from
+  // the message, because a customer writes the message.
+  let askedOrders = 0;
+  function orderHtml(ask) {
+    const view = window.HoutlyOrder, order = view?.find(ask.order), first = ask.items[0], items = order ? view.itemsOf(order) : ask.items;
+    if (!order && view && (!admin || can('orders')) && Date.now() - askedOrders > 30000) {
+      askedOrders = Date.now();
+      view.load().then(() => { if (isOpen()) { if (messages) drawMessages(); if (about?.order) syncAbout(); } }).catch(() => {});
+    }
+    const p = first.id ? productOf(first) : null, photo = items[0]?.photo || (p && productImage(p));
+    const pieces = order || !ask.more ? items.reduce((sum, item) => sum + item.quantity, 0) : 0;
+    return `<button type="button" class="sc-order" data-chat-order="${esc(ask.order)}"><span class="sc-order-no"><b>សួរអំពីការបញ្ជាទិញ</b> <small data-user-content>#${esc(ask.order)}</small></span><span class="sc-item"><span class="sc-item-pic">${photo ? `<img src="${esc(photo)}" alt="">` : ''}</span><span class="sc-item-text"><span class="sc-order-name" data-user-content>${esc(items[0]?.title || first.title)}</span><span data-user-content>${order ? `<b class="sc-order-sum">${money(order.total)}</b> ` : ''}<small class="sc-item-n">${esc(view.countText(order ? items.length : items.length + ask.more, pieces))}</small></span></span></span></button>`;
+  }
   function cardHtml(ask) {
+    if (ask.order) return orderHtml(ask);
     const p = productOf(ask), photo = p && productImage(p), price = p && Number(p.display_price ?? p.price);
     return `<button type="button" class="sc-item" data-chat-product="${esc(ask.id)}"><span class="sc-item-pic">${photo ? `<img src="${esc(photo)}" alt="">` : ''}</span><span class="sc-item-text"><small>សួរអំពី</small><b data-user-content>${esc(p?.title || ask.title)}</b>${price > 0 ? `<span class="sc-item-price" data-user-content>${money(price)}</span>` : ''}</span></button>`;
   }
   function previewOf(text) {
-    return String(text || '').replace(/\nhttps?:\/\/\S*(?=\n|$)/, '');
+    return String(text || '').replace(/\nhttps?:\/\/\S*(?=\n|$)/g, '');
   }
 
   /* ---------- Drawing ---------- */
@@ -109,7 +145,7 @@
   }
   function syncAbout() {
     $id('supportChatAbout').hidden = !about;
-    $id('supportChatAboutText').innerHTML = !about ? '' : about.id ? cardHtml(about) : `<span class="sc-item-text"><small>សួរអំពី</small><b data-user-content>${esc(about.title)}</b></span>`;
+    $id('supportChatAboutText').innerHTML = !about ? '' : about.id || about.order ? cardHtml(about) : `<span class="sc-item-text"><small>សួរអំពី</small><b data-user-content>${esc(about.title)}</b></span>`;
     syncInput();
   }
   function syncInput() {
@@ -180,19 +216,27 @@
     drawRows();
   }
   // The product page's own button always brings its product; the other chat buttons do so once per product.
-  function topicOf(topic, product) {
+  function topicOf(topic, product, order) {
+    if (order?.id) {
+      const lines = (order.order_items || []).map(item => {
+        const p = item.products || {}, id = p.id || item.product_id;
+        if (p.id) goods.set(String(p.id), p);
+        return { title: [p.title, item.variant_label].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim().slice(0, 100) || T('ទំនិញ'), quantity: Number(item.quantity) || 1, id: p.id ? String(id) : '' };
+      });
+      if (lines.length) return { order: String(order.id).slice(0, 8).toUpperCase(), items: lines.slice(0, 5), more: Math.max(0, lines.length - 5) };
+    }
     const onPage = !topic && !product && $id('view-product')?.classList.contains('active') ? state.currentProduct : null;
     const item = product || (onPage && !asked.has(String(onPage.id)) ? onPage : null);
     if (item?.id && item.title) { goods.set(String(item.id), item); return { title: String(item.title).trim().slice(0, 300), id: String(item.id) }; }
     const title = String(topic || '').trim().slice(0, 300);
     return title ? { title } : null;
   }
-  function openChat({ about: topic = '', product = null } = {}) {
+  function openChat({ about: topic = '', product = null, order = null } = {}) {
     if (!uid()) { toast('សូមចូលគណនី Houtly ជាមុនសិន។', 'warning'); openAuth(); return; }
     if (!isOpen()) opener = document.activeElement;
     admin = can('chat');
     modal.classList.toggle('is-solo', !admin);
-    about = admin ? null : topicOf(topic, product);
+    about = admin ? null : topicOf(topic, product, order);
     // Admin: go back to the list while the panel is still hidden, so only the panel moves when it opens.
     if (admin) { const still = !isOpen(); modal.classList.toggle('is-still', still); closeThread(); if (still) { void modal.offsetWidth; modal.classList.remove('is-still'); } }
     if (!isOpen()) { openModal('supportChat'); releasePanel = overlayBackGuard(() => { releasePanel = null; closeChat(); }); }
@@ -214,6 +258,7 @@
     opener?.focus?.({ preventScroll: true }); opener = null;
   }
   window.openHoutlySupportChat = openChat;
+  window.closeHoutlySupportChat = () => { const was = isOpen(); closeChat(); return was; };
 
   /* ---------- Sending: the message shows at once ---------- */
   async function post(message) {
@@ -233,7 +278,7 @@
     event.preventDefault();
     const text = input.value.trim();
     if ((!text && !about) || !messages) return;
-    const body = [about && T(ASK) + about.title, about?.id && SEO_ORIGIN + '/product/' + about.id, text].filter(Boolean).join('\n');
+    const body = [about && T(ASK) + (about.order ? orderText(about) : about.title), about?.id && SEO_ORIGIN + '/product/' + about.id, text].filter(Boolean).join('\n');
     const message = { id: 'local-' + (++localId), sender_role: admin ? 'admin' : 'user', body, created_at: new Date().toISOString() };
     messages.push(message);
     dropAbout(); input.value = ''; syncInput(); if (MOUSE.matches) input.focus({ preventScroll: true });
@@ -253,6 +298,8 @@
     if (t.closest('[data-chat-about-x]')) { dropAbout(); return; }
     const item = t.closest('[data-chat-product]');
     if (item) { showProduct(item.dataset.chatProduct); return; }
+    const order = t.closest('[data-chat-order]');
+    if (order) { if (admin && !can('orders')) toast('អ្នកមិនមានសិទ្ធិធ្វើការនេះទេ។', 'warning'); else void window.HoutlyOrder?.open(order.dataset.chatOrder); return; }
     const retry = t.closest('[data-chat-retry]');
     if (retry) { const message = messages?.find(m => m.id === retry.dataset.chatRetry); if (message && !message.sending) void post(message); }
   });
@@ -261,7 +308,7 @@
     const face = event.target.closest?.('.tg-av:not(.is-logo)');
     if (face) { const holder = document.createElement('div'); holder.innerHTML = faceOf(event.target.alt, '', '', face.classList.contains('tg-av-xs') ? 'tg-av-xs' : ''); face.replaceWith(holder.firstChild); }
   }, true);
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && isOpen()) closeChat(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && isOpen() && !document.querySelector('#orderView[open]')) closeChat(); });
   PHONE.addEventListener?.('change', () => { if (isOpen()) closeChat(); });
   window.addEventListener('houtly:locale-change', () => { if (isOpen()) { drawHead(); drawMessages(); if (admin) drawRows(); } });
 
