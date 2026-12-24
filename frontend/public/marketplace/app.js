@@ -2006,6 +2006,23 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "សម្រាប់អតិថិជនរបស់ហាង Houtly": { 'zh-CN': "适用于 Houtly 的顾客", en: "For customers of the Houtly shop" },
   "បុគ្គលិក": { 'zh-CN': "员工", en: "Staff" },
   "បន្ថែមបុគ្គលិក": { 'zh-CN': "添加员工", en: "Add staff" },
+  "ព័ត៌មានដឹកជញ្ជូន និងទូទាត់": { 'zh-CN': "配送与付款信息", en: "Delivery and payment" },
+  "ជ្រើសរើសវិធីទូទាត់": { 'zh-CN': "选择付款方式", en: "Choose how to pay" },
+  "ទូទាត់ពេលទទួលទំនិញ": { 'zh-CN': "货到付款", en: "Pay on delivery" },
+  "KHQR / ផ្ទេរប្រាក់តាមធនាគារ": { 'zh-CN': "KHQR / 银行转账", en: "KHQR / bank transfer" },
+  "Bank Transfer · រង់ចាំការផ្ទៀងផ្ទាត់": { 'zh-CN': "银行转账 · 等待核实", en: "Bank Transfer · waits for verification" },
+  "បញ្ជាក់ការបញ្ជាទិញ": { 'zh-CN': "确认订单", en: "Place order" },
+  "កំពុងបញ្ជាទិញ...": { 'zh-CN': "正在下单...", en: "Placing order..." },
+  "ការបញ្ជាទិញនឹងរង់ចាំការផ្ទៀងផ្ទាត់។ ប្រព័ន្ធមិនទាន់មាន QR Code របស់អ្នកលក់ក្នុងព័ត៌មានហាងទេ។ សូមទាក់ទងអ្នកលក់ដើម្បីទទួល KHQR ឬព័ត៌មានគណនីផ្ទេរប្រាក់។": { 'zh-CN': "订单将等待核实。店铺信息中暂无收款二维码，请联系商家获取 KHQR 或转账账户。", en: "The order waits for verification. The shop has no QR code here yet. Please contact the shop for its KHQR or bank account." },
+  "លេខបញ្ជាទិញ": { 'zh-CN': "订单号", en: "Order number" },
+  "ស្ថានភាពទូទាត់កំពុងរង់ចាំការផ្ទៀងផ្ទាត់។": { 'zh-CN': "付款状态正在等待核实。", en: "Your payment is waiting for verification." },
+  "រយៈពេលដឹកជញ្ជូន": { 'zh-CN': "配送时间", en: "Delivery time" },
+  "ក្នុងក្រុង": { 'zh-CN': "市内", en: "In the city" },
+  "១ ថ្ងៃ": { 'zh-CN': "1 天", en: "1 day" },
+  "តាមបណ្តាលខេត្ត": { 'zh-CN': "各省", en: "In the provinces" },
+  "យូរបំផុត ២ ថ្ងៃ": { 'zh-CN': "最多 2 天", en: "Up to 2 days" },
+  "អាស្រ័យលើម៉ោងធ្វើការ": { 'zh-CN': "视工作时间而定", en: "Depending on working hours" },
+  "មើលការបញ្ជាទិញ": { 'zh-CN': "查看订单", en: "View my order" },
   "@username, Telegram ID ឬអ៊ីមែល": { 'zh-CN': "@username、Telegram ID 或邮箱", en: "@username, Telegram ID or e-mail" },
   "ឈ្មោះ (មិនចាំបាច់)": { 'zh-CN': "姓名（可选）", en: "Name (optional)" },
   "គាត់ត្រូវចូលគណនី Houtly ម្តងជាមុនសិន។ បើប្រើ @username ត្រូវចូលដោយ Telegram។": { 'zh-CN': "对方需先登录一次 Houtly。使用 @username 时，须用 Telegram 登录。", en: "They must sign in to Houtly once first. For @username, sign in with Telegram." },
@@ -13905,8 +13922,16 @@ function checkoutCart() {
   closeModal('cartDrawer');
   openCheckoutForItems(rows);
 }
+// What is being bought, at the top of the checkout form: the first three, the rest behind «មើលទាំងអស់».
+function renderCheckoutItems(rows, all = false) {
+  const shown = all ? rows : rows.slice(0, 3);
+  $('checkoutItems').innerHTML = shown.map(row => `<div class="co-item"><span class="co-pic">${row.image ? `<img src="${esc(row.image)}" alt="">` : ic('image', 20)}</span><span class="co-text"><b data-user-content>${esc(row.title)}</b>${row.variant_label ? `<small data-user-content>${esc(row.variant_label)}</small>` : ''}<small data-user-content>${money(row.price)} × ${Number(row.quantity) || 1}</small></span><strong data-user-content>${money(row.price * row.quantity)}</strong></div>`).join('')
+    + (shown.length < rows.length ? `<button type="button" class="co-more"><span>មើលទាំងអស់</span> <span data-user-content>(${rows.length})</span></button>` : '');
+  $('checkoutItems').querySelector('.co-more')?.addEventListener('click', () => renderCheckoutItems(rows, true));
+}
 function openCheckoutForItems(rows) {
   ensureCheckoutModal();
+  renderCheckoutItems(rows);
   state.checkoutItems = rows.map(row => ({ ...row }));
   $('checkoutTotal').textContent = money(rows.reduce((sum, row) => sum + row.price * row.quantity, 0));
   $('checkoutName').value = profileName();
@@ -13943,6 +13968,35 @@ function initCart() {
   window.addEventListener('storage', (event) => { if (event.key && event.key === cartStorageKey()) { state.cart = loadCart(); updateCartCount(); if (drawer.classList.contains('open')) renderCart(); } });
 }
 
+// After a successful order: its number and how long the delivery takes (Note.md 13.38).
+function showOrderDone(orderId, paymentMethod) {
+  $('orderDoneModal')?.remove();
+  const wrap = document.createElement('div');
+  wrap.id = 'orderDoneModal';
+  wrap.className = 'modal';
+  wrap.innerHTML = `<section class="modal-box od-box" role="dialog" aria-modal="true" aria-labelledby="orderDoneTitle">
+    <span class="od-icon">${ic('checkcircle', 48)}</span>
+    <h2 id="orderDoneTitle">បានបញ្ជាទិញជោគជ័យ!</h2>
+    ${orderId ? `<p class="od-code"><span>លេខបញ្ជាទិញ</span> <b data-user-content>#${esc(String(orderId).slice(0, 8).toUpperCase())}</b></p>` : ''}
+    ${paymentMethod === 'bank_transfer' ? '<p class="od-pay">ស្ថានភាពទូទាត់កំពុងរង់ចាំការផ្ទៀងផ្ទាត់។</p>' : ''}
+    <div class="od-ship"><b>${ic('truck', 18)}<span>រយៈពេលដឹកជញ្ជូន</span></b>
+      <p><span>ក្នុងក្រុង</span><strong>១ ថ្ងៃ</strong></p>
+      <p><span>តាមបណ្តាលខេត្ត</span><strong>យូរបំផុត ២ ថ្ងៃ</strong></p>
+      <small>អាស្រ័យលើម៉ោងធ្វើការ</small></div>
+    <button type="button" class="od-main" data-od-orders>មើលការបញ្ជាទិញ</button>
+    <button type="button" class="od-more" data-od-close>បន្តទិញទំនិញ</button>
+  </section>`;
+  document.body.appendChild(wrap);
+  const close = () => { document.removeEventListener('keydown', onKey); closeModal('orderDoneModal'); setTimeout(() => wrap.remove(), 300); };
+  const onKey = event => { if (event.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  wrap.addEventListener('click', event => {
+    if (event.target.closest('[data-od-orders]')) { close(); state.orderFilter = 'all'; state.profileTab = 'history'; void Promise.resolve(showView('profile')).then(() => renderProfileTab()); }
+    else if (event.target === wrap || event.target.closest('[data-od-close]')) close();
+  });
+  requestAnimationFrame(() => { openModal('orderDoneModal'); wrap.querySelector('.od-main').focus({ preventScroll: true }); });
+}
+
 function ensureCheckoutModal() {
   if (!$('checkoutModal')) {
     const wrap = document.createElement('div');
@@ -13951,6 +14005,7 @@ function ensureCheckoutModal() {
     wrap.innerHTML = `<section class="modal-box app-checkout-box max-w-[520px] p-6">
       <div class="mb-4 flex items-center justify-between"><h2 class="text-lg font-bold">ព័ត៌មានដឹកជញ្ជូន និងទូទាត់</h2><button type="button" class="close-btn" data-close="checkoutModal">${ic('x', 16)}</button></div>
       <form id="checkoutForm" class="space-y-3">
+        <div id="checkoutItems" class="co-items"></div>
         <div id="checkoutSavedAddr" class="checkout-addr" hidden></div>
         <input id="checkoutName" required class="field" placeholder="ឈ្មោះអ្នកទទួល">
         <input id="checkoutPhone" required class="field" placeholder="លេខទូរស័ព្ទ">
@@ -13963,7 +14018,7 @@ function ensureCheckoutModal() {
         </fieldset>
         <p id="checkoutPaymentNote" class="checkout-payment-note" hidden>ការបញ្ជាទិញនឹងរង់ចាំការផ្ទៀងផ្ទាត់។ ប្រព័ន្ធមិនទាន់មាន QR Code របស់អ្នកលក់ក្នុងព័ត៌មានហាងទេ។ សូមទាក់ទងអ្នកលក់ដើម្បីទទួល KHQR ឬព័ត៌មានគណនីផ្ទេរប្រាក់។</p>
         <div class="flex justify-between pt-2 font-bold"><span>សរុប</span><span id="checkoutTotal"></span></div>
-        <button id="checkoutSubmit" class="brand-gradient w-full rounded-full py-3 text-xs font-bold text-white">បញ្ជាក់ការបញ្ជាទិញ</button>
+        <button id="checkoutSubmit" class="w-full">បញ្ជាក់ការបញ្ជាទិញ</button>
       </form>
     </section>`;
     document.body.appendChild(wrap);
@@ -13985,7 +14040,7 @@ function ensureCheckoutModal() {
         const orderItems = fromCart
           ? state.checkoutItems.map(item => ({ product_id: item.product_id, variant_id: item.variant_id || null, quantity: item.quantity }))
           : [{ product_id: checkoutProduct.id, variant_id: checkoutVariant?.id || null, quantity: 1 }];
-        await api('/api/orders', {
+        const placed = await api('/api/orders', {
           method: 'POST',
           body: JSON.stringify({
             customer_name: $('checkoutName').value.trim(),
@@ -13998,8 +14053,9 @@ function ensureCheckoutModal() {
         });
         closeModal('checkoutModal');
         if (fromCart) { state.checkoutItems = null; saveCart([]); }
-        toast(paymentMethod === 'bank_transfer' ? 'បានទទួលការបញ្ជាទិញ។ ស្ថានភាពទូទាត់កំពុងរង់ចាំការផ្ទៀងផ្ទាត់។' : 'បានបញ្ជាទិញជោគជ័យ!');
-        await Promise.all([loadOrders(), loadProducts()]);
+        showOrderDone(placed?.data?.id, paymentMethod);
+        // The order is in: a failed refresh is not an ordering error.
+        await Promise.all([loadOrders(), loadProducts()]).catch(error => console.warn('Refresh after the order failed:', error));
       } catch (err) {
         toast(err.message, 'error');
       } finally {
@@ -14017,6 +14073,7 @@ function openCheckout(p) {
   if (!p || !isInStock((selectedVariant || p).stock, stockQuantityOf(selectedVariant || p))) { toast('ទំនិញនេះអស់ស្តុកហើយ។', 'warning'); return; }
   ensureCheckoutModal();
   state.checkoutItems = null;
+  renderCheckoutItems([{ title: p.title || '', variant_label: selectedVariant?.label || selectedVariant?.name || selectedVariant?.option_value || '', price: checkoutPrice, quantity: 1, image: productImage(p) || '' }]);
   $('checkoutTotal').textContent = money(checkoutPrice);
   $('checkoutName').value = profileName();
   $('checkoutPhone').value = state.me?.profile?.phone || '';

@@ -1139,3 +1139,11 @@ Asked for with «ថែម Admin ពេញ … មានកន្លែងកំ
 - **Screens:** `can(perm)`, `canOpenPanel(key)` in `app.js`; body classes `no-<perm>` hide `.hs-p-<perm>`. A new Admin tool needs a permission on its route first, then the class.
 - **Notices** go only to those with the right: orders to `orders`, chat to `chat`.
 - **Adding by username (2026-12-24, «អនុញ្ញាត»):** besides Telegram ID and e-mail, `POST /api/admin/staff` takes `@name`, `name` or a `t.me/name` link. It looks up `profiles.telegram_username`, so the person must have signed in with Telegram once. The rights stay on the account id, never on the username. Two accounts with the same name are refused, and the list shows the Telegram ID beside the name.
+
+## 13.38 Owner decision — checkout form (2026-12-24)
+
+- On phones (≤767px) the checkout form is edge to edge at the bottom of the screen with square corners, no space at the sides. On PC it stays a centred box.
+- Its text was made for the old dark design and could not be read on white. The colours now come from the theme; «បញ្ជាក់ការបញ្ជាទិញ» is the one pink main button. Block «Checkout form» in `houtly-signboard.css`; markup in `ensureCheckoutModal()` in `app.js`.
+- The form starts with the products being bought (`renderCheckoutItems()`): photo, name, price × number and sum; three at first, the rest behind «មើលទាំងអស់».
+- Surfaces and lines are light (owner: «ផ្ទៃនិង border ដិតពេក»): `--co-line`, `--co-pick`, `--co-tint` on `#checkoutModal`. The main button is the only strong surface.
+- After a successful order `showOrderDone()` shows the order number and the owner's delivery promise: **in the city 1 day, in the provinces 2 days at most, depending on working hours**. Change the days there and in its translations. A bank transfer also says that the payment waits for verification. Buttons: «មើលការបញ្ជាទិញ», «បន្តទិញទំនិញ».

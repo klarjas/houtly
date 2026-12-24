@@ -1932,3 +1932,59 @@ html[data-theme] body #view-admin .st .or-person input.st-in { background: var(-
 html[data-theme="dark"] .or-staff-btns .or-staff-x { color: #ff6b6b; }
 .or-staff-btns button:focus-visible, .or-tick input:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 2px; border-radius: 6px; }
 @media (max-width: 767px) { .or-two { grid-template-columns: 1fr; } .or-acts .or-next { flex: 1; } }
+
+/* ===== Checkout form (owner 2026-12-24): readable in both themes, one pink main button ===== */
+html[data-theme] body #checkoutModal h2 { color: var(--theme-heading); font-size: 18px; font-weight: 600; }
+html[data-theme] body #checkoutModal .close-btn { background: none; box-shadow: none; }
+html[data-theme] body #checkoutModal .field { border-radius: 8px; box-shadow: none; font-size: 16px; resize: none; }
+html[data-theme] body #checkoutModal legend { color: var(--theme-heading); font-size: 14px; font-weight: 600; }
+html[data-theme] body #checkoutModal .checkout-payment-options input { accent-color: var(--theme-accent); }
+html[data-theme] body #checkoutModal .checkout-payment-options b { color: var(--theme-heading); font-size: 15px; font-weight: 500; }
+html[data-theme] body #checkoutModal .checkout-payment-options small { color: var(--theme-muted); font-size: 12.5px; }
+html[data-theme] body #checkoutModal .checkout-payment-note { padding: 10px 12px; border: 0; border-radius: 8px; background: var(--theme-surface-soft); color: var(--theme-text); font-size: 13px; line-height: 1.6; }
+html[data-theme] body #checkoutModal #checkoutTotal { color: #e02020; font-size: 18px; }
+html[data-theme="dark"] body #checkoutModal #checkoutTotal { color: #ff7a7a; }
+html[data-theme] body #checkoutModal #checkoutSubmit { min-height: 48px; border: 0; border-radius: 8px; background: var(--theme-accent-strong, #e94b91); box-shadow: none; color: #fff; font-size: 15px; font-weight: 600; }
+html[data-theme] body #checkoutModal #checkoutSubmit:disabled { opacity: .6; }
+/* Light surfaces and lines (owner: «ផ្ទៃនិង border ដិតពេក») */
+html[data-theme] body #checkoutModal { --co-line: #f0eef4; --co-pick: #f7bfd6; --co-tint: #fff8fb; }
+html[data-theme="dark"] body #checkoutModal { --co-line: #333; --co-pick: #7a4259; --co-tint: #2b2629; }
+html[data-theme] body #checkoutModal :is(.field, .checkout-addr-opt, .checkout-payment-options label) { border: 1px solid var(--co-line); border-radius: 8px; background: transparent; }
+html[data-theme] body #checkoutModal .field:focus { border-color: var(--co-pick); outline: 0; box-shadow: none; }
+html[data-theme] body #checkoutModal :is(.checkout-addr-opt, .checkout-payment-options label):has(input:checked) { border-color: var(--co-pick); background: var(--co-tint); }
+html[data-theme] body #checkoutModal .checkout-payment-note { background: var(--co-tint); }
+/* The products being bought */
+.co-items { display: grid; gap: 10px; }
+.co-item { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.co-pic { display: grid; flex: none; width: 56px; height: 56px; overflow: hidden; place-items: center; border-radius: 8px; background: #fff; color: var(--theme-muted); }
+.co-pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.co-text { display: grid; flex: 1; min-width: 0; line-height: 1.5; }
+.co-text b { overflow: hidden; color: var(--theme-heading); font-size: 15px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.co-text small { color: var(--theme-muted); font-size: 13px; }
+.co-item strong { color: var(--theme-heading); font-size: 15px; font-weight: 600; }
+.co-more { min-height: 36px; border: 0; background: none; color: var(--theme-accent); font: inherit; font-size: 14px; cursor: pointer; }
+/* Phones (owner 2026-12-24): edge to edge, square corners */
+@media (max-width: 767px) {
+  html[data-theme] body #checkoutModal { padding: 0; align-items: flex-end; }
+  html[data-theme] body #checkoutModal > .modal-box { width: 100%; max-width: none; max-height: 100dvh; margin: 0; padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); border: 0; border-radius: 0; box-shadow: none; }
+}
+
+/* ===== «បានបញ្ជាទិញជោគជ័យ» with the delivery time ===== */
+html[data-theme] body #orderDoneModal > .od-box { display: grid; width: min(100%, 400px); gap: 10px; padding: 24px 20px 14px; border: 0; border-radius: 12px; box-shadow: none; text-align: center; }
+.od-icon { justify-self: center; color: #1f9d55; line-height: 0; }
+html[data-theme] body #orderDoneModal h2 { margin: 0; color: var(--theme-heading); font-size: 19px; font-weight: 600; }
+.od-box p { margin: 0; color: var(--theme-text); font-size: 14px; }
+.od-code b { color: var(--theme-heading); font-weight: 600; }
+.od-ship { display: grid; gap: 8px; margin: 6px 0; padding: 14px; border-radius: 8px; background: #fff8fb; text-align: left; }
+html[data-theme="dark"] .od-ship { background: #2b2629; }
+.od-ship > b { display: flex; align-items: center; gap: 8px; color: var(--theme-heading); font-size: 15px; font-weight: 600; }
+.od-ship > p { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
+.od-ship strong { color: var(--theme-heading); font-weight: 600; }
+.od-ship small { color: var(--theme-muted); font-size: 13px; }
+.od-main, .od-more { min-height: 48px; border: 0; border-radius: 8px; font: inherit; font-size: 15px; cursor: pointer; }
+.od-main { background: var(--theme-accent-strong, #e94b91); color: #fff; font-weight: 600; }
+.od-more { min-height: 44px; background: none; color: var(--theme-text); }
+@media (max-width: 767px) {
+  html[data-theme] body #orderDoneModal { padding: 0; align-items: flex-end; }
+  html[data-theme] body #orderDoneModal > .od-box { width: 100%; max-width: none; padding: 24px 16px calc(10px + env(safe-area-inset-bottom)); border-radius: 0; }
+}
