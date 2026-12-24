@@ -4142,8 +4142,8 @@ window.addEventListener('scroll', () => {
     saveRouteStateSnapshot();
   }, 140);
 }, { passive: true });
-// Leaving stops every request, and their errors arrive before the page is gone. They must not open the home page or
-// count as «ready», so how the page stood is noted first (capture: before the other listeners).
+// Leaving stops every request, and their errors arrive before the page is gone. They must not open the home page,
+// so how the page stood is noted first (capture: before the other listeners).
 let pageLeaving = null;
 window.addEventListener('pagehide', () => { pageLeaving = { ready: document.documentElement.classList.contains('document-refresh-ready') }; }, true);
 window.addEventListener('pageshow', event => {
@@ -5861,7 +5861,7 @@ async function loadProducts(options = {}) {
 
   const cacheKey = params.toString();
 
-  // Real data only: on a page load we wait for the server behind the spinner
+  // Real data only: on a page load we wait for the server behind the page's soft blocks
   // (no old cached list that later swaps). Results fetched moments ago in this
   // visit (home <-> category) are still current, so they show at once.
   const FRESH_MS = 60 * 1000;
@@ -5897,13 +5897,15 @@ async function loadProducts(options = {}) {
   }
   state.productsWantedKey = cacheKey;
   // A forced refresh must replace an in-flight request for the same filters too.
-  if (!options.force && state.productsPendingCacheKey === cacheKey) return;
+  if (!options.force && state.productsPendingCacheKey === cacheKey) return state.productsLoading;
 
   // Stop an older listing request as soon as a newer filter, forced refresh or route replaces it.
   state.productsAbortController?.abort();
   const controller = new AbortController();
   state.productsAbortController = controller;
   state.productsPendingCacheKey = cacheKey;
+  let loaded;
+  state.productsLoading = new Promise(done => { loaded = done; });
   const requestId = ++state.productsRequestId;
 
   const requestWithTimeout = (url) => {
@@ -6016,6 +6018,7 @@ async function loadProducts(options = {}) {
       emptyHome.classList.remove('hidden');
     }
   } finally {
+    loaded();
     // Only the newest request may change loading UI or release the pending cache key.
     if (requestId === state.productsRequestId) {
       skeleton.classList.add('hidden');
@@ -19764,30 +19767,6 @@ function bindBooksPage() {
 }
 bindBooksPage();
 
-// The page as it is seen now, kept in this tab for a refresh (Note.md 13.41). Never the books, Admin or stock.
-function saveLastPage() {
-  const root = document.documentElement, view = document.querySelector('.view.active')?.id, path = location.pathname + location.search;
-  // Left again before it was ready: the page kept from before stays for the next refresh.
-  if (!pageLeaving?.ready || (view === 'view-product' && document.querySelector('#productDetail > .pd-sk-page'))) return;
-  try { sessionStorage.removeItem('houtly.lastPage'); } catch { return; }
-  if (document.body.classList.contains('maintenance-active')) return;
-  if (!['view-home', 'view-product', 'view-profile', 'view-category'].includes(view) || /^\/(library|category\/books)\b/.test(path)) return;
-  if (view === 'view-profile' && !state.session) return;
-  try {
-    const page = root.cloneNode(false), head = document.createElement('head'), body = document.body.cloneNode(false);
-    page.classList.remove('document-refresh', 'document-refresh-ready', 'is-reload', 'route-restoring');
-    body.classList.remove('overflow-hidden');
-    head.innerHTML = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">';
-    document.querySelectorAll('head link[rel="stylesheet"], head style').forEach(node => head.append(node.cloneNode(true)));
-    document.querySelectorAll('body > header.hd, body > main, body > .mobile-market-nav').forEach(node => body.append(node.cloneNode(true)));
-    body.querySelectorAll('script, noscript, template, iframe, video, dialog, .modal, .view:not(.active)').forEach(node => node.remove());
-    page.append(head, body);
-    const html = '<!DOCTYPE html>' + page.outerHTML;
-    if (html.length < 1500000) sessionStorage.setItem('houtly.lastPage', JSON.stringify({ path, y: Math.round(scrollY), html }));
-  } catch {}  // no room in the tab's storage: the refresh shows only the spinner
-}
-window.addEventListener('pagehide', saveLastPage);
-
 async function boot() {
   renderMarketplaceTaxonomyNavigation();
   initCategoryStripMouseDrag();
@@ -19940,16 +19919,18 @@ async function boot() {
       if (productShown || !opensProduct) return;
       applyMaintenanceUI();
       productShown = openProduct(initialProductId, { preserveScroll: true, restoreScrollY: initialRouteSnapshot?.scrollY });
-      // A refresh further down the page needs its full height to open at the same place.
-      if (document.querySelector('.refresh-last') && initialRouteSnapshot?.scrollY) productShown = Promise.allSettled([productShown, listLoaded]);
-      productShown = productShown.then(finishLoading, finishLoading);
+      productShown = productShown.catch(() => {}).then(async () => {
+        // A refresh further down the page needs its full height to open at the same place.
+        if (initialRouteSnapshot?.scrollY + window.innerHeight > document.documentElement.scrollHeight) await listLoaded;
+        finishLoading();
+      });
     };
     const finishLoading = () => {
-      // The page last seen is on screen (refresh): the new one opens at the same place.
-      if (document.querySelector('.refresh-last') && initialRouteSnapshot?.scrollY && !window.scrollY) window.scrollTo(0, initialRouteSnapshot.scrollY);
+      // A refresh opens the page at the same place.
+      if (initialRouteSnapshot?.scrollY && !window.scrollY) window.scrollTo(0, initialRouteSnapshot.scrollY);
       document.documentElement.classList.add('document-refresh-ready');
       document.documentElement.classList.remove('route-restoring');
-      setTimeout(() => document.querySelector('.refresh-last')?.remove(), 400);
+      setTimeout(() => document.getElementById('refreshCover')?.replaceChildren(), 400);  // its blocks would go on shining unseen
     };
     // Under maintenance the rights come first: who may look is only known with the profile.
     await refreshSession(state.maintenanceMode ? null : openFirstProduct);
@@ -19967,7 +19948,9 @@ async function boot() {
     // Guests on a public page: account, shop and admin screens leave the page (search engines read it like a guest).
     if (!state.session && !PRIVATE_VIEWS.includes(document.querySelector('.view.active')?.id?.replace(/^view-/, ''))) window.HoutlyPrivate.detach();
     const progressLoaded = bookProgressLoad();
-    if (initialView !== 'product') await progressLoaded;
+    if (isLibraryRoute) await progressLoaded;
+    // These pages open by right: the profile must be in (a sign-in event at the same moment can have set it aside).
+    if (['admin', 'stock', 'profile'].includes(initialView) && state.session && !state.me) await loadIdentity().catch(() => null);
     state.routeAccessReady = true;
 
     // Always load the public storefront even if session restoration or profile lookup fails.
@@ -19989,15 +19972,22 @@ async function boot() {
       tasks.push(showView(initialView, { preserveScroll: true }));
     }
 
+    // Orders, chats and saved items fill in by themselves; only the account page waits for them.
+    const shownAfter = initialView === 'profile' ? tasks : [...tasks, ...(initialView === 'home' && !initialCategory && !isLibraryRoute ? [homeLoaded] : [])];
+
     if (state.session) {
       tasks.push(Promise.all([loadSaved(), loadOrdersShared(), loadUnifiedSellerChatInbox()]).catch((error) => {
         console.warn('Could not restore some account data:', error.message);
       }));
     }
 
-    if (initialView === 'home' && !initialCategory && !isLibraryRoute) tasks.push(homeLoaded);  // no skeleton after the spinner
     if (productShown) await productShown;
-    else { await Promise.allSettled(tasks); finishLoading(); }
+    else {
+      await Promise.allSettled(shownAfter);
+      // The category page may have replaced the first request for its list.
+      while (['home', 'category'].includes(initialView) && state.productsPendingCacheKey) await state.productsLoading;
+      finishLoading();
+    }
   } catch (err) {
     console.error('Boot error:', err);
     document.documentElement.classList.add('document-refresh-ready');
