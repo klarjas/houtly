@@ -8866,14 +8866,6 @@ function buyerItemThumb(item, size = '') {
   const img = productImage(p);
   return `<span class="acc-thumb${size}">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ic('package', 18)}</span>`;
 }
-// The order on its way: photo, price and the four steps.
-function accountLiveHtml(o) {
-  const items = o.order_items || [], first = items[0] || {}, at = buyerStepIndex(o.status), title = first.products?.title || '';
-  const code = '#' + String(o.id).slice(0, 8).toUpperCase();
-  return `<h3>កំពុងដំណើរការ</h3><div class="hs-live">${buyerItemThumb(first)}<div class="hs-live-main"><span class="hs-order-st">${ic(BUYER_STEPS[at][2], 16)}<span>${esc(ORDER_STATUS_LABELS[o.status][0])}</span></span><b data-user-content>${esc(title || 'ទំនិញ')}${items.length > 1 ? ' +' + (items.length - 1) : ''}</b><small>${esc(code)} · ${money(o.total)}</small></div>
-    <button type="button" class="hs-acc-btn" data-support-chat data-about="${esc((code + ' ' + title).trim())}">${ic('chat', 18)}<span>សួរអ្នកលក់</span></button>
-    ${orderStepsHtml(o.status)}</div>`;
-}
 const accountNoneHtml = (title, text) => `<div class="hs-none"><b>${title}</b><p>${text}</p><button type="button" class="hs-acc-btn" data-home-category data-category="computer_accessories" data-home-subcategory="all">មើលទំនិញ</button></div>`;
 function buyerReviewRowHtml({ order, item }) {
   return `<div class="acc-rv">${buyerItemThumb(item)}<span class="acc-rv-main"><b>${esc(item.products?.title || 'ទំនិញ')}</b><small>ទទួលបាន ${esc(fmtDate(order.updated_at || order.created_at))}${item.vendors?.store_name ? ' · ' + esc(item.vendors.store_name) : ''}</small><span class="acc-rv-stars" aria-hidden="true">${'★'.repeat(5)}</span></span><button type="button" class="acc-btn-line" data-acc-review="${esc(item.product_id || item.products?.id || '')}">វាយតម្លៃ</button></div>`;
@@ -8892,10 +8884,9 @@ async function renderAccountOverview() {
   const list = orders || [];
   syncReviewBadge(buyerReviewTodo(list, home).length);
   const put = (node, html) => { if (node && node.dataset.html !== html) { node.innerHTML = html; node.dataset.html = html; } };
-  const active = list.find(o => ['pending', 'paid', 'processing', 'shipped'].includes(o.status));
-  const recent = list.filter(o => o !== active).slice(0, 3);
+  const recent = list.slice(0, 3);
   // An order list that could not be loaded is not the same as «no orders yet».
-  put($('accLive'), active ? accountLiveHtml(active) : orders ? '' : '<div class="hs-none"><b>មិនអាចផ្ទុកការបញ្ជាទិញបានទេ</b><p>សូមពិនិត្យអ៊ីនធឺណិត រួចបើកទំព័រនេះម្ដងទៀត។</p></div>');
+  put($('accLive'), orders ? '' : '<div class="hs-none"><b>មិនអាចផ្ទុកការបញ្ជាទិញបានទេ</b><p>សូមពិនិត្យអ៊ីនធឺណិត រួចបើកទំព័រនេះម្ដងទៀត។</p></div>');
   $('accLive').hidden = !$('accLive').innerHTML;
   put($('accRecent'), recent.length ? `<div class="hs-acc-head"><h3>ការបញ្ជាទិញថ្មីៗ</h3><button type="button" class="hs-link" data-order-filter="all">មើលទាំងអស់</button></div>${recent.map(o => accountOrderRow(o)).join('')}` : '');
   $('accRecent').hidden = !recent.length;

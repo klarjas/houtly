@@ -255,12 +255,7 @@ html[data-theme] body #view-profile .hs-acc .account-role-chip { display: inline
 .hs-acc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .hs-acc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 12px; background: var(--hs-tint-2); color: var(--hs-accent); font-size: 15px; font-weight: 600; }
 .hs-acc-btn:active { background: var(--hs-press); }
-.hs-live { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; align-items: center; gap: 8px 22px; margin-top: 12px; padding: 22px 26px; border-radius: 18px 18px 18px 48px; background: var(--hs-tint); }
-html[data-theme] body #view-profile .hs-live .acc-thumb { width: 112px; height: 84px; border-radius: 12px; background: var(--theme-page); }
-html[data-theme] body #view-profile :is(.hs-live, .hs-order) .acc-thumb img { width: 100%; height: 100%; object-fit: cover; }
-.hs-live-main { display: grid; gap: 2px; }
-.hs-live-main b { color: var(--theme-heading); font-size: 17px; font-weight: 600; line-height: 1.5; }
-.hs-live-main small { color: var(--theme-muted); font-size: 14px; }
+html[data-theme] body #view-profile .hs-order .acc-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .hs-steps { --step-line: #ece9f1; display: grid; grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 10px 0 0; padding: 0; list-style: none; }
 html[data-theme="dark"] .hs-steps { --step-line: #444; }
 .hs-order > .hs-steps { width: 100%; max-width: 560px; }
@@ -339,9 +334,6 @@ html[data-theme] body #view-profile .hs-acc .acc-back { display: none; width: 44
   #view-profile.is-section-open .hs-acc-side { display: none; }
   html[data-theme] body #view-profile.is-section-open .hs-acc .acc-back { display: grid; }
   .hs-acc-tools { grid-template-columns: 1fr 1fr; }
-  .hs-live { grid-template-columns: 76px minmax(0, 1fr); gap: 10px 14px; padding: 16px 14px 18px 18px; border-radius: 16px 16px 16px 34px; }
-  html[data-theme] body #view-profile .hs-live .acc-thumb { width: 76px; height: 64px; }
-  .hs-live > .hs-acc-btn { grid-column: 1 / -1; }
   .hs-steps li { font-size: 12px; }
   .hs-order { gap: 4px 12px; }
   .hs-acc-feed { grid-template-columns: 1fr 1fr; gap: 18px 12px; }
@@ -1141,8 +1133,8 @@ html[data-theme] body:not(#hs) #view-product .product-primary-actions > button:d
 
 .hs-acc-quick { display: none; }
 /* ===== Account page in the calm home style (owner 2026-12-23): 8px corners, light surfaces ===== */
-html[data-theme] body #view-profile :is(.hs-acc-who, .hs-live, .hs-none, .hs-acc-tools button, .hs-acc-nav button, .hs-acc-edit, .hs-acc-btn) { border-radius: 8px; }
-html[data-theme] body #view-profile :is(.hs-acc-who, .hs-live, .hs-none, .hs-acc-tools button) { background: var(--hs-soft); }
+html[data-theme] body #view-profile :is(.hs-acc-who, .hs-none, .hs-acc-tools button, .hs-acc-nav button, .hs-acc-edit, .hs-acc-btn) { border-radius: 8px; }
+html[data-theme] body #view-profile :is(.hs-acc-who, .hs-none, .hs-acc-tools button) { background: var(--hs-soft); }
 html[data-theme] body #view-profile .hs-none { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; justify-items: start; gap: 2px 14px; padding: 14px 16px; text-align: left; }
 html[data-theme] body #view-profile .hs-none > b { font-size: 15px; font-weight: 600; }
 html[data-theme] body #view-profile .hs-none > p { grid-column: 1; margin: 0; font-size: 13px; line-height: 1.6; }
@@ -1182,7 +1174,6 @@ html[data-theme] body #view-profile .hs-acc h3 { font-size: 18px; }
   body.is-site-admin #view-profile .hs-acc-nav > .hs-buyer-only.hs-buyer-only.hs-buyer-only.hs-buyer-only { display: none; }
   html[data-theme] body #view-profile:not(.is-section-open) .hs-acc-main > .hs-acc-admin { order: 1; margin: 14px 0 0; }
   html[data-theme] body #view-profile:not(.is-section-open) .hs-acc-main > #accLive { order: 3; margin-top: 6px; }
-  html[data-theme] body #view-profile:not(.is-section-open) .hs-acc-main > #accLive:has(h3) { margin-top: 14px; }
   html[data-theme] body #view-profile:not(.is-section-open) .hs-acc-main > #accRecent { order: 4; margin-top: 14px; }
   html[data-theme] body #view-profile:not(.is-section-open) .hs-acc-main > .hs-acc-two { display: none; }
   html[data-theme] body #view-profile .hs-prefs { display: none; }
@@ -2003,3 +1994,5 @@ html[data-theme] body .hs-seg.hs-order-filter button:focus-visible { outline-off
 html[data-theme] body .hs-order-filter + .hs-order { border-top: 0; }
 @media (min-width: 768px) { html[data-theme] body .hs-seg.hs-order-filter button { flex: none; padding: 0 16px; font-size: 15px; } }
 @media (max-width: 380px) { html[data-theme] body .hs-seg.hs-order-filter button { padding: 0 4px; font-size: 13px; } }
+/* Phones: the account home shows no orders, «បញ្ជាទិញ» has them (owner 2026-12-24) */
+@media (max-width: 767px) { html[data-theme] body #view-profile .hs-acc-main > #accRecent { display: none; } }
