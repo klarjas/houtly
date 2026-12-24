@@ -213,7 +213,7 @@ function createTelegramPosting({ bot, send: sendMessage, edit, download, publish
 export function registerPostBotRoutes(app, { supabase, authenticate, requireAdmin, isAdmin, publishProduct }) {
   const token = () => process.env.POST_BOT_TOKEN || '';
   // One bot can have only one webhook, so this must not be the token of another Houtly bot.
-  const shared = () => [process.env.TELEGRAM_BOT_TOKEN, process.env.ORDER_BOT_TOKEN].includes(token());
+  const shared = () => [process.env.TELEGRAM_BOT_TOKEN, process.env.ORDER_BOT_TOKEN, process.env.LOGIN_BOT_TOKEN].includes(token());
   const configured = () => Boolean(token()) && !shared();
   if (token() && shared()) console.error('Post bot is off: POST_BOT_TOKEN must belong to its own bot, not the upload/login bot or the Order Bot.');
   const secret = () => createHash('sha256').update('houtly-post-bot:' + token()).digest('hex');

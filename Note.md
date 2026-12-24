@@ -1098,3 +1098,13 @@ Requested by the owner after an audit of houtly.com. Frontend only; no backend, 
 ## 13.34 No browser translation offer (owner 2026-12-24)
 
 - `index.html` carries `translate="no"`, `class="notranslate"` and `<meta name="google" content="notranslate">`: the site has its own three languages and the browser's translation box is in the way. Browsers decide for themselves whether they obey; old reports say Edge did not always. Scripts must add and remove classes on `<html>` one by one, never set `className`.
+
+## 13.35 Owner decision — a bot of its own for sign-in (2026-12-24)
+
+«bot ថ្មីសម្រាប់តែការភ្ជាប់»: customers should not see the name «Houtly Upload». Backend change to the Telegram account parts only; no table or SQL change.
+
+- **`LOGIN_BOT_TOKEN`** (optional) is the bot customers meet: the «Log in with Telegram» button, linking, one-time codes, notices and the Admin's chat notice. Without it the upload bot does this as before. With a wrong token the button falls back to the upload bot, but «Connect Bot» answers with an error.
+- **Never replace `TELEGRAM_BOT_TOKEN`:** every photo's `file_id` works only for the bot that stored it, so all photos would disappear.
+- Accounts stay the same: a person has the same Telegram ID in every bot. Messages go through the login bot first, then the upload bot for people who only ever opened that one (`sendTelegramMessage()`).
+- Before the token is set in Render, BotFather needs `/setdomain` → `houtly.com` for the new bot, or the button shows «Bot domain invalid».
+- Code: `separateLoginBot()`, `accountTelegram()`, `getTelegramBotUsername()`, `verifyTelegramWidgetPayload()` in `backend/server.js`.
