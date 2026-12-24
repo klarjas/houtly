@@ -1325,9 +1325,19 @@ html body #supportChat.tg-chat .tg-head-av .tg-dot::after { content: ""; positio
 @media (prefers-reduced-motion: reduce) { html body #supportChat.tg-chat .tg-head-av .tg-dot::after { animation: none; opacity: 0; } }
 html body #supportChat.tg-chat .sc-about { position: relative; z-index: 2; display: flex; align-items: center; gap: 8px; margin: 0 max(14px, calc((100% - 720px) / 2)) 4px; padding: 4px 4px 4px 14px; border-left: 3px solid var(--theme-accent); border-radius: 8px; background: var(--tg-panel); box-shadow: var(--tg-shadow); }
 html body #supportChat.tg-chat .sc-about[hidden] { display: none; }
-.sc-about > span { display: grid; flex: 1; min-width: 0; color: var(--tg-ink); line-height: 1.5; }
-.sc-about small { color: var(--theme-accent); font-size: 12px; }
-.sc-about b { overflow: hidden; font-size: 14px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.sc-about > div { flex: 1; min-width: 0; }
+/* The product asked about: in the strip and inside a message */
+html body #supportChat.tg-chat .sc-item { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; padding: 0; border: 0; background: none; box-shadow: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.sc-item-pic { flex: none; width: 52px; height: 52px; overflow: hidden; border-radius: 8px; background: #fff; }
+.sc-item-pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.sc-item-text { display: grid; flex: 1; min-width: 0; color: var(--tg-ink); line-height: 1.5; }
+.sc-item-text small { color: var(--theme-accent); font-size: 12px; }
+.sc-item-text b { overflow: hidden; font-size: 14px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.sc-item-price { color: #e02020; font-size: 13px; font-weight: 500; }
+html[data-theme="dark"] .sc-item-price { color: #ff7a7a; }
+html body #supportChat.tg-chat .tg-bubble.has-item { width: 260px; max-width: 100%; }
+.tg-bubble.has-item .sc-item + p { margin-top: 6px; }
+@media (hover: hover) { .sc-item:hover b { color: var(--theme-accent); } }
 html body #supportChat.tg-chat .tg-msg.is-failed .tg-bubble { text-align: left; }
 html body #supportChat.tg-chat .tg-msg.is-failed .tg-meta, .sc-retry { color: #e02020; }
 .sc-retry { display: block; clear: both; padding-top: 4px; font-size: 12px; }

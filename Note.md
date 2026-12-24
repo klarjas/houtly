@@ -885,6 +885,8 @@ Approved from a live demo («អនុញ្ញាត»).
 - **Text only.** Photos need a backend and database change; not decided yet. No read receipts: ✓ means sent.
 - 2026-12-23: Reopening must not jump. Messages already seen stay in memory (`kept`, cleared when the account changes) and show at once while the server is checked quietly; the loading blocks appear only the first time. For the Admin the inbox returns to the list before the panel slides in (`.is-still`), so only one thing moves.
 - 2026-12-23 (owner authorized this backend change): the customer's header has no words under «Houtly»; a green dot with a soft pulse on the logo shows that an Admin has the website open now. It is the real state: `GET /api/chat` answers `shop_online` from the signed-in presence in `server.js` (`isUserOnline()`), refreshed with the messages every 8 s. Never show it always on.
+- 2026-12-24 (owner): the product asked about is a card (photo, name, price) in the strip and in the message; a tap closes the chat and opens the product. The message stays plain text: «ខ្ញុំចង់សួរអំពី៖ » + name, then `https://houtly.com/product/<id>`, then the question; `readAsk()` turns the first two lines into the card, so no table changed. Older messages without a link are matched by the exact name. Product data comes from the loaded list or the search, never from `/api/products/:id`, which counts a visit. Any chat button on a product page brings that product, once per product; the page's own button always does.
+- Customer photos: the inbox shows `profiles.avatar_url` when the server sends it, otherwise (or when the photo fails) the first letter.
 
 ## 13.26 Owner decision — categories run by the Admin (2026-12-23)
 

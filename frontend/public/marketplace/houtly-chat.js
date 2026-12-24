@@ -15,7 +15,8 @@
   let chats = null;           // Admin: list of conversations
   let current = null;         // Admin: open conversation
   let messages = null;        // messages on screen; null = loading
-  let about = '';             // product or order asked about, sent with the next message
+  let about = null;           // { title, id? } product or order asked about, sent with the next message
+  const asked = new Set();    // products already sent or taken away: the header button does not offer them again
   let kept = new Map(), keptFor = '';  // messages already seen, by conversation: reopening shows them at once
   let shopOnline = false;     // an Admin has the website open now (`shop_online` from GET /api/chat)
   let turn = 0;               // answers of an earlier conversation are ignored
@@ -23,12 +24,51 @@
   let releasePanel = null, releaseThread = null;
 
   const isOpen = () => modal.classList.contains('open');
+  const photoOf = chat => chat?.profiles?.avatar_url || '';
   const nameOf = chat => chat?.profiles?.display_name || T('អតិថិជន');
   const TICK = path => `<svg class="tg-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
   const LOGO = '<span class="tg-av is-logo"><img src="/marketplace/icons/houtly-logo.webp" alt=""></span>';
   // A letter from a name is content: the page translator must leave it alone.
   const faceOf = (...args) => chatAvatarHtml(...args).replace('<span', '<span data-user-content');
   const clock = value => new Date(value).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+  /* ---------- Product in a message ----------
+     The message is plain text: «ខ្ញុំចង់សួរអំពី៖ » + name, the product's link on the next line, then the question.
+     On screen the first two lines become a card. Older messages have no link and are matched by the exact name. */
+  const ASK = 'ខ្ញុំចង់សួរអំពី៖ ';
+  const ASKS = [...new Set([ASK, ...Object.values(MARKETPLACE_UI_MESSAGES[ASK] || {})])];
+  const LINK = /^https?:\/\/([^/\s]+)\/product\/([\w-]{1,64})$/;
+  const goods = new Map();     // product id → product, or null while asking / when it is gone
+  function readAsk(body) {
+    const text = String(body || ''), ask = ASKS.find(words => text.startsWith(words));
+    if (!ask) return null;
+    const lines = text.slice(ask.length).split('\n'), title = lines[0].trim();
+    const link = LINK.exec((lines[1] || '').trim());
+    if (link && [location.host, new URL(SEO_ORIGIN).host].includes(link[1])) return { title, id: link[2], rest: lines.slice(2).join('\n') };
+    const known = (state.products || []).find(p => p.listing_type === 'product' && String(p.title || '').trim() === title);
+    return known ? { title, id: String(known.id), rest: lines.slice(1).join('\n') } : null;
+  }
+  function productOf(ask) {
+    if (goods.get(ask.id)) return goods.get(ask.id);
+    const known = (state.products || []).find(p => p.listing_type === 'product' && String(p.id) === ask.id);
+    if (known) { goods.set(ask.id, known); return known; }
+    if (!goods.has(ask.id)) {
+      goods.set(ask.id, null);
+      // Found through the search: opening `/api/products/:id` would count as a visit.
+      api('/api/products?limit=50&q=' + encodeURIComponent(ask.title.slice(0, 100)), { silent: true }).then(result => {
+        const found = (result.data || []).find(p => String(p.id) === ask.id);
+        if (found) { goods.set(ask.id, found); if (isOpen() && messages) drawMessages(); }
+      }).catch(() => goods.delete(ask.id));
+    }
+    return null;
+  }
+  function cardHtml(ask) {
+    const p = productOf(ask), photo = p && productImage(p), price = p && Number(p.display_price ?? p.price);
+    return `<button type="button" class="sc-item" data-chat-product="${esc(ask.id)}"><span class="sc-item-pic">${photo ? `<img src="${esc(photo)}" alt="">` : ''}</span><span class="sc-item-text"><small>សួរអំពី</small><b data-user-content>${esc(p?.title || ask.title)}</b>${price > 0 ? `<span class="sc-item-price" data-user-content>${money(price)}</span>` : ''}</span></button>`;
+  }
+  function previewOf(text) {
+    return String(text || '').replace(/\nhttps?:\/\/\S*(?=\n|$)/, '');
+  }
 
   /* ---------- Drawing ---------- */
   function drawMessages(toEnd = false) {
@@ -44,11 +84,12 @@
       const last = !next || next.sender_role !== m.sender_role || chatDayLabel(next.created_at) !== day;
       const chip = day && day !== lastDay ? `<div class="tg-day"><span>${esc(day)}</span></div>` : '';
       if (day) lastDay = day;
-      const avatar = own ? '' : admin ? faceOf(nameOf(current), '', current?.user_id, 'tg-av-xs') : LOGO.replace('tg-av ', 'tg-av tg-av-xs ');
+      const avatar = own ? '' : admin ? faceOf(nameOf(current), photoOf(current), current?.user_id, 'tg-av-xs') : LOGO.replace('tg-av ', 'tg-av tg-av-xs ');
       const tick = !own ? '' : m.failed ? TICK('<circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 16h.01"/>') : m.sending ? TICK('<circle cx="12" cy="12" r="7"/><path d="M12 8.5V12l2 1.5"/>') : TICK('<path d="m5 12.5 4 4L18 7.5"/>');
-      const bubble = `<p data-user-content>${esc(m.body || '').replace(/\n/g, '<br>')}</p><small class="tg-meta">${clock(m.created_at)}${tick}</small>`;
+      const ask = readAsk(m.body), text = ask ? ask.rest : m.body || '';
+      const bubble = `${text ? `<p data-user-content>${esc(text).replace(/\n/g, '<br>')}</p>` : ''}<small class="tg-meta">${clock(m.created_at)}${tick}</small>`;
       return chip + `<div class="tg-msg ${own ? 'own' : 'other'}${last ? ' is-last' : ''}${prev && prev.sender_role !== m.sender_role ? ' is-gap' : ''}${m.failed ? ' is-failed' : ''}">${avatar}${m.failed
-        ? `<button type="button" class="tg-bubble" data-chat-retry="${esc(m.id)}">${bubble}<span class="sc-retry">មិនទាន់ផ្ញើ · ចុចដើម្បីផ្ញើម្តងទៀត</span></button>` : `<div class="tg-bubble">${bubble}</div>`}</div>`;
+        ? `<button type="button" class="tg-bubble" data-chat-retry="${esc(m.id)}">${bubble}<span class="sc-retry">មិនទាន់ផ្ញើ · ចុចដើម្បីផ្ញើម្តងទៀត</span></button>` : `<div class="tg-bubble${ask ? ' has-item' : ''}">${ask ? cardHtml(ask) : ''}${bubble}</div>`}</div>`;
     }).join('') || `<p class="tg-hello">${admin ? 'មិនទាន់មានសារទេ' : 'សួរអំពីទំនិញ ម៉ូដែល ឬការបញ្ជាទិញ'}</p>`;
     if (nearEnd) box.scrollTop = box.scrollHeight;
   }
@@ -56,17 +97,21 @@
     if (!chats) { rows.innerHTML = Array.from({ length: 4 }, () => '<div class="tg-row-wrap"><span class="tg-row"><span class="tg-av skeleton"></span><span class="tg-row-body"><span class="tg-l1"><span class="skeleton chat-sk-name" style="width:45%"></span></span><span class="tg-l2"><span class="skeleton chat-sk-text" style="width:75%"></span></span></span></span></div>').join(''); return; }
     const find = $id('supportChatSearch').value.trim().toLowerCase();
     const list = chats.filter(chat => (chat.last_message_preview || chat.id === current?.id) && (!find || (nameOf(chat) + ' ' + (chat.profiles?.phone || '') + ' ' + chat.last_message_preview).toLowerCase().includes(find)));
-    rows.innerHTML = list.map(chat => `<div class="tg-row-wrap"><button type="button" class="tg-row${chat.unread_admin_count ? ' unread' : ''}${chat.id === current?.id ? ' active' : ''}" data-chat-id="${esc(chat.id)}">${faceOf(nameOf(chat), '', chat.user_id)}<span class="tg-row-body"><span class="tg-l1"><b data-user-content>${esc(nameOf(chat))}</b><time>${esc(chatDayLabel(chat.last_message_at) === 'ថ្ងៃនេះ' ? clock(chat.last_message_at) : chatListTime(chat.last_message_at))}</time></span><span class="tg-l2"><span data-user-content>${esc(chat.last_message_preview || '')}</span>${chat.unread_admin_count ? `<span class="tg-badge">${chat.unread_admin_count > 99 ? '99+' : chat.unread_admin_count}</span>` : ''}</span></span></button></div>`).join('')
+    rows.innerHTML = list.map(chat => `<div class="tg-row-wrap"><button type="button" class="tg-row${chat.unread_admin_count ? ' unread' : ''}${chat.id === current?.id ? ' active' : ''}" data-chat-id="${esc(chat.id)}">${faceOf(nameOf(chat), photoOf(chat), chat.user_id)}<span class="tg-row-body"><span class="tg-l1"><b data-user-content>${esc(nameOf(chat))}</b><time>${esc(chatDayLabel(chat.last_message_at) === 'ថ្ងៃនេះ' ? clock(chat.last_message_at) : chatListTime(chat.last_message_at))}</time></span><span class="tg-l2"><span data-user-content>${esc(previewOf(chat.last_message_preview))}</span>${chat.unread_admin_count ? `<span class="tg-badge">${chat.unread_admin_count > 99 ? '99+' : chat.unread_admin_count}</span>` : ''}</span></span></button></div>`).join('')
       || `<p class="tg-empty">${find ? 'រកមិនឃើញសន្ទនា' : 'មិនទាន់មានសារពីអតិថិជនទេ'}</p>`;
   }
   function drawHead() {
-    $id('supportChatAvatar').innerHTML = admin ? faceOf(nameOf(current), '', current?.user_id) : LOGO + (shopOnline ? `<i class="tg-dot" role="img" aria-label="${esc(T('អនឡាញ'))}" title="${esc(T('អនឡាញ'))}"></i>` : '');
+    $id('supportChatAvatar').innerHTML = admin ? faceOf(nameOf(current), photoOf(current), current?.user_id) : LOGO + (shopOnline ? `<i class="tg-dot" role="img" aria-label="${esc(T('អនឡាញ'))}" title="${esc(T('អនឡាញ'))}"></i>` : '');
     const title = $id('supportChatTitle'), sub = $id('supportChatSub'), phone = admin ? current?.profiles?.phone || '' : '';
     title.textContent = admin ? nameOf(current) : 'Houtly';
     sub.innerHTML = phone ? `<a href="tel:${esc(phone.replace(/[^\d+]/g, ''))}" data-user-content>${esc(phone)}</a>` : admin ? 'អតិថិជន' : '';
     sub.hidden = !admin;
   }
-  function syncAbout() { $id('supportChatAbout').hidden = !about; $id('supportChatAboutText').textContent = about; syncInput(); }
+  function syncAbout() {
+    $id('supportChatAbout').hidden = !about;
+    $id('supportChatAboutText').innerHTML = !about ? '' : about.id ? cardHtml(about) : `<span class="sc-item-text"><small>សួរអំពី</small><b data-user-content>${esc(about.title)}</b></span>`;
+    syncInput();
+  }
   function syncInput() {
     input.style.height = 'auto'; input.style.height = Math.min(140, input.scrollHeight) + 'px';
     send.disabled = !input.value.trim() && !about;
@@ -134,17 +179,31 @@
     modal.classList.remove('is-thread'); modal.classList.add('is-empty');
     drawRows();
   }
-  function openChat({ about: topic = '' } = {}) {
+  // The product page's own button always brings its product; the other chat buttons do so once per product.
+  function topicOf(topic, product) {
+    const onPage = !topic && !product && $id('view-product')?.classList.contains('active') ? state.currentProduct : null;
+    const item = product || (onPage && !asked.has(String(onPage.id)) ? onPage : null);
+    if (item?.id && item.title) { goods.set(String(item.id), item); return { title: String(item.title).trim().slice(0, 300), id: String(item.id) }; }
+    const title = String(topic || '').trim().slice(0, 300);
+    return title ? { title } : null;
+  }
+  function openChat({ about: topic = '', product = null } = {}) {
     if (!uid()) { toast('សូមចូលគណនី Houtly ជាមុនសិន។', 'warning'); openAuth(); return; }
     if (!isOpen()) opener = document.activeElement;
     admin = can('chat');
     modal.classList.toggle('is-solo', !admin);
-    about = admin ? '' : String(topic || '').trim().slice(0, 300);
+    about = admin ? null : topicOf(topic, product);
     // Admin: go back to the list while the panel is still hidden, so only the panel moves when it opens.
     if (admin) { const still = !isOpen(); modal.classList.toggle('is-still', still); closeThread(); if (still) { void modal.offsetWidth; modal.classList.remove('is-still'); } }
     if (!isOpen()) { openModal('supportChat'); releasePanel = overlayBackGuard(() => { releasePanel = null; closeChat(); }); }
     if (admin) void loadChats(); else openThread(null);
     syncAbout(); poll();
+  }
+  function dropAbout() { if (about?.id) asked.add(about.id); about = null; syncAbout(); }
+  function showProduct(id) {
+    const here = $id('view-product')?.classList.contains('active') && String(state.currentProduct?.id) === id;
+    closeChat();
+    if (!here) setTimeout(() => void openProduct(id), 60);  // after the panel's own Back step
   }
   function closeChat() {
     if (!isOpen()) return;
@@ -174,10 +233,10 @@
     event.preventDefault();
     const text = input.value.trim();
     if ((!text && !about) || !messages) return;
-    const body = (about ? T('ខ្ញុំចង់សួរអំពី៖ ') + about + (text ? '\n' : '') : '') + text;
+    const body = [about && T(ASK) + about.title, about?.id && SEO_ORIGIN + '/product/' + about.id, text].filter(Boolean).join('\n');
     const message = { id: 'local-' + (++localId), sender_role: admin ? 'admin' : 'user', body, created_at: new Date().toISOString() };
     messages.push(message);
-    about = ''; input.value = ''; syncAbout(); if (MOUSE.matches) input.focus({ preventScroll: true });
+    dropAbout(); input.value = ''; syncInput(); if (MOUSE.matches) input.focus({ preventScroll: true });
     void post(message);
   });
   input.addEventListener('input', syncInput);
@@ -191,10 +250,17 @@
     if (row) { const chat = chats?.find(item => item.id === row.dataset.chatId); if (chat && chat !== current) openThread(chat); return; }
     if (t.closest('[data-chat-back]')) { if (admin) closeThread(); else closeChat(); return; }
     if (t === modal || t.closest('[data-chat-close]')) { closeChat(); return; }
-    if (t.closest('[data-chat-about-x]')) { about = ''; syncAbout(); return; }
+    if (t.closest('[data-chat-about-x]')) { dropAbout(); return; }
+    const item = t.closest('[data-chat-product]');
+    if (item) { showProduct(item.dataset.chatProduct); return; }
     const retry = t.closest('[data-chat-retry]');
     if (retry) { const message = messages?.find(m => m.id === retry.dataset.chatRetry); if (message && !message.sending) void post(message); }
   });
+  // A profile photo that no longer loads becomes the letter again.
+  modal.addEventListener('error', event => {
+    const face = event.target.closest?.('.tg-av:not(.is-logo)');
+    if (face) { const holder = document.createElement('div'); holder.innerHTML = faceOf(event.target.alt, '', '', face.classList.contains('tg-av-xs') ? 'tg-av-xs' : ''); face.replaceWith(holder.firstChild); }
+  }, true);
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && isOpen()) closeChat(); });
   PHONE.addEventListener?.('change', () => { if (isOpen()) closeChat(); });
   window.addEventListener('houtly:locale-change', () => { if (isOpen()) { drawHead(); drawMessages(); if (admin) drawRows(); } });
