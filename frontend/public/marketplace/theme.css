@@ -986,16 +986,14 @@ html[data-theme="colorful"] .seller-chat-header-icon,
 html[data-theme="colorful"] .seller-chat-attach,
 html[data-theme="colorful"] .seller-chat-draft-product,
 html[data-theme="colorful"] .support-chat-bubble.admin,
-html[data-theme="colorful"] .support-chat-archive,
-html[data-theme="colorful"] .admin-chat-item {
+html[data-theme="colorful"] .support-chat-archive {
   background: var(--theme-surface-raised);
   color: var(--theme-text);
   border-color: var(--theme-border);
 }
 
 html[data-theme="colorful"] .seller-chat-inbox-item.active,
-html[data-theme="colorful"] .seller-chat-inbox-item.unread,
-html[data-theme="colorful"] .admin-chat-item.active{
+html[data-theme="colorful"] .seller-chat-inbox-item.unread{
   background: var(--theme-accent-soft);
   border-color: rgba(98,91,219,.25);
 }
@@ -1771,8 +1769,7 @@ html[data-theme] .category-tree-children button.active{
 @font-face { font-family: Ubuntu; font-weight: 451 650; font-display: swap; src: url("fonts/ubuntu-500.woff2") format("woff2"); }
 @font-face { font-family: Ubuntu; font-weight: 651 900; font-display: swap; src: url("fonts/ubuntu-700.woff2") format("woff2"); }
 html[lang] { --font-text: Ubuntu,"Kantumruy Pro","Noto Sans Khmer",sans-serif; }
-html[lang] body { font-family: var(--font-text); }
-html[lang] .book-reader { --font-text: initial; font-family: "Kantumruy Pro","Noto Sans Khmer",sans-serif; }   /* the reader keeps its own fonts */
+html[lang] body { font-family: var(--font-text); }   /* the reader keeps its own fonts */
 @media (max-width: 700px) {
   .theme-toggle { display: inline-flex; width: 36px; min-width: 36px; min-height: 36px; visibility: visible; opacity: 1; }
 }
@@ -1830,10 +1827,6 @@ html[data-theme="colorful"] .maintenance-admin-pill {
 }
 html[data-theme="colorful"] .maintenance-switch:checked { background: #2563EB; }
 html[data-theme="colorful"] .support-chat-bubble.user { background: #1E40AF; }
-html[data-theme="colorful"] .admin-chat-item.active {
-  border-color: #60A5FA;
-  background: #EFF6FF;
-}
 
 
 /* Product detail and storefront title/price colors follow the active theme. */

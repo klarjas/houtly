@@ -677,7 +677,6 @@
           <div class="category-results-bar category-toolbar" id="categoryResultsBar" hidden>
             <p class="category-result-count" id="categoryResultCount"></p>
             <div class="category-results-controls">
-              <button type="button" id="libraryPaymentHistoryOpen" class="category-filter-toggle" hidden><span data-icon="receipt" data-icon-size="15"></span><span>ប្រវត្តិបង់ប្រាក់</span></button>
               <button type="button" id="categoryFilterToggle" class="category-filter-toggle" aria-expanded="false"><span data-icon="sliders" data-icon-size="15"></span><span>តម្រង</span><b id="categoryFilterBadge" hidden></b></button>
               <label class="category-sort"><span class="category-sort-label">តម្រៀប៖</span><select id="categorySortSelect" aria-label="តម្រៀប"><option value="newest">ថ្មីបំផុត</option><option value="low">តម្លៃទាបទៅខ្ពស់</option><option value="high">តម្លៃខ្ពស់ទៅទាប</option></select></label>
             </div>
@@ -728,7 +727,6 @@
 
     <!-- Category results use the existing marketplace listing DOM while this route is active. -->
     <section class="view" id="view-category" aria-label="លទ្ធផលតាមប្រភេទ"><div id="categoryViewMount"></div></section>
-    <!-- «បណ្ណាល័យ» library page (#library): walk through a 3D library; the reader opens like a real book -->
     <section class="view" id="view-product">
       <div class="shell py-5 sm:py-7">
         <nav class="mb-4 flex items-center gap-2 text-[11px] text-slate-500">
@@ -892,82 +890,6 @@
       </div>
     </section>
   </div>
-  <!-- «សៀវភៅ» reader: only the book on screen; the bars appear on tap / mouse move -->
-  <section class="book-reader" id="bookReader" aria-label="អានសៀវភៅ" aria-hidden="true" hidden>
-    <button type="button" class="book-back" id="bookReaderBack" aria-label="ត្រឡប់ក្រោយ" title="ត្រឡប់ក្រោយ"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-    <button type="button" class="book-full" id="bookReaderFull" aria-label="ពេញអេក្រង់" title="ពេញអេក្រង់" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
-    <button type="button" class="book-peek" id="bookReaderPeek" aria-label="បង្ហាញការកំណត់" title="បង្ហាញការកំណត់"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
-    <div class="book-reader-bar">
-      <button type="button" class="book-ib" id="bookReaderClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>បិទ</span></button>
-      <b id="bookReaderTitle" data-user-content></b>
-      <div class="book-seg" id="bookReaderLangs" role="group" aria-label="ភាសាសៀវភៅ"></div>
-      <div class="book-seg" id="bookReaderSpread" role="group" aria-label="របៀបបង្ហាញ">
-        <button type="button" data-sp="single" aria-pressed="false" title="១ សន្លឹក" aria-label="១ សន្លឹក"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="16" rx="1.5"/></svg></button>
-        <button type="button" data-sp="double" aria-pressed="true" title="២ សន្លឹក" aria-label="២ សន្លឹក"><svg width="22" height="18" viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M15 6c-3-2-7-2-11-1v15c4-1 8-1 11 1 3-2 7-2 11-1V5c-4-1-8-1-11 1z"/><path d="M15 6v15"/></svg></button>
-      </div>
-      <div class="book-seg book-paper-seg" id="bookReaderPaper" role="group" aria-label="ពណ៌ក្រដាស">
-        <button type="button" data-paper="old" aria-pressed="false" title="ពណ៌សៀវភៅចាស់" aria-label="ពណ៌សៀវភៅចាស់"><i class="book-paper-dot is-old"></i></button>
-        <button type="button" data-paper="aged" aria-pressed="false" title="ពណ៌ស្ទើរចាស់" aria-label="ពណ៌ស្ទើរចាស់"><i class="book-paper-dot is-aged"></i></button>
-        <button type="button" data-paper="white" aria-pressed="true" title="ពណ៌សស្រាលៗ" aria-label="ពណ៌សស្រាលៗ"><i class="book-paper-dot is-white"></i></button>
-      </div>
-      <button type="button" class="book-ib book-mark-btn" id="bookMarkBtn" aria-pressed="false" aria-label="ហាយឡាយ" title="ហាយឡាយ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-6 6v3h3l6-6"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg></button>
-      <button type="button" class="book-ib" id="bookZoomOut" aria-label="បង្រួម" title="បង្រួម">−</button>
-      <button type="button" class="book-ib book-zl" id="bookZoomLevel" aria-label="ទំហំដើម" title="ទំហំដើម" disabled>100%</button>
-      <button type="button" class="book-ib" id="bookZoomIn" aria-label="ពង្រីក" title="ពង្រីក">+</button>
-      <div class="book-toc book-marks-menu" id="bookMarksMenu" hidden><button type="button" class="book-ib" id="bookMarksBtn" aria-expanded="false" aria-label="ហាយឡាយរបស់ខ្ញុំ" title="ហាយឡាយរបស់ខ្ញុំ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><b id="bookMarksCount"></b></button><ul id="bookMarksList" hidden></ul></div>
-      <div class="book-toc"><button type="button" class="book-ib" id="bookReaderTocBtn" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>មាតិកា</span></button><ul id="bookReaderToc" data-user-content hidden></ul></div>
-    </div>
-    <div class="book-stage" id="bookStage" data-user-content><div class="book-host" id="bookHost"></div></div>
-    <div class="book-mark-tools" id="bookMarkTools" role="group" aria-label="ហាយឡាយ" hidden>
-      <button type="button" data-mk="yellow" aria-pressed="true" title="ពណ៌លឿង" aria-label="ពណ៌លឿង"><i class="book-mk-dot is-yellow"></i></button>
-      <button type="button" data-mk="green" aria-pressed="false" title="ពណ៌បៃតង" aria-label="ពណ៌បៃតង"><i class="book-mk-dot is-green"></i></button>
-      <button type="button" data-mk="pink" aria-pressed="false" title="ពណ៌ផ្កាឈូក" aria-label="ពណ៌ផ្កាឈូក"><i class="book-mk-dot is-pink"></i></button>
-      <button type="button" data-mk="erase" aria-pressed="false" title="ជ័រលុប" aria-label="ជ័រលុប"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4.3-4.3a1 1 0 0 1 0-1.4l10-10a1 1 0 0 1 1.4 0l5.6 5.6a1 1 0 0 1 0 1.4L11 21"/><path d="M22 21H7M5 11l9 9"/></svg></button>
-      <label class="book-mk-level" title="កម្រិតច្បាស់"><span class="book-mk-level-dot" aria-hidden="true"></span><input type="range" id="bookMarkLevel" min="20" max="75" step="5" value="40" aria-label="កម្រិតច្បាស់"></label>
-      <button type="button" class="book-mk-done" id="bookMarkDone">បិទហាយឡាយ</button>
-    </div>
-    <button type="button" class="book-arrow is-prev" id="bookArrowPrev" aria-label="ទំព័រមុន" title="ទំព័រមុន"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button type="button" class="book-arrow is-next" id="bookArrowNext" aria-label="ទំព័របន្ទាប់" title="ទំព័របន្ទាប់"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    <div class="book-reader-nav">
-      <button type="button" class="book-ib" id="bookPrev" aria-label="ទំព័រមុន" title="ទំព័រមុន"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-      <input type="range" id="bookSlider" min="0" max="1000" value="0" aria-label="ទីតាំងក្នុងសៀវភៅ">
-      <output id="bookPos"></output>
-      <button type="button" class="book-ib" id="bookNext" aria-label="ទំព័របន្ទាប់" title="ទំព័របន្ទាប់"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-    </div>
-  </section>
-
-  <div hidden data-private-slot="book-post"></div>
-
-  <div class="modal cart-drawer library-payment-drawer" id="libraryPaymentDrawer" aria-hidden="true">
-    <section class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="libraryPaymentTitle">
-      <header class="cart-head"><h2 id="libraryPaymentTitle">សិទ្ធិអានសៀវភៅ</h2><button type="button" class="cart-close" id="libraryPaymentClose" aria-label="បិទ"><span data-icon="x" data-icon-size="18"></span></button></header>
-      <div class="library-payment-body">
-        <div id="libraryPaymentBook" class="library-payment-book"></div>
-        <div class="library-payment-options">
-          <button type="button" class="library-payment-option is-selected" data-library-payment-type="book"><b>ទិញសៀវភៅនេះ</b><small>បង់ម្ដង អានបានជារៀងរហូត</small></button>
-          <button type="button" class="library-payment-option" data-library-payment-type="membership"><b>សមាជិកភាពប្រចាំខែ</b><small>អានសៀវភៅ Paid ទាំងអស់ដែលមានក្នុងគម្រោង</small></button>
-        </div>
-        <label id="libraryMembershipMonthsWrap" hidden><span class="label">រយៈពេលសមាជិកភាព</span><select class="field" id="libraryMembershipMonths"><option value="1">១ ខែ</option><option value="2">២ ខែ</option><option value="3">៣ ខែ</option></select></label>
-        <div class="library-payment-amount"><span>ចំនួនត្រូវបង់</span><b id="libraryPaymentAmount">—</b></div>
-        <div class="library-payment-qr" id="libraryPaymentQr"><p>កំពុងផ្ទុក KHQR…</p></div>
-        <p class="library-payment-warning">សូមពិនិត្យឈ្មោះអ្នកទទួល KHQR នៅក្នុងកម្មវិធីធនាគារមុនបង់ប្រាក់។ រូបបង្កាន់ដៃតែមួយមុខមិនមែនជាភស្តុតាងថាប្រាក់បានចូលគណនីទេ។</p>
-        <label class="library-payment-receipt"><span>បង្ហោះបង្កាន់ដៃ (JPG / PNG / WEBP / PDF · មិនលើស 20MB)</span><input type="file" id="libraryPaymentReceipt" accept="image/jpeg,image/png,image/webp,application/pdf,.pdf"></label>
-        <button type="button" class="library-payment-submit" id="libraryPaymentSubmit">ខ្ញុំបានបង់ប្រាក់ · ដាក់ស្នើបង្កាន់ដៃ</button>
-        <button type="button" class="library-payment-chat" id="libraryPaymentChat"><span data-icon="chat" data-icon-size="17"></span> ឆាតសួរ Admin អំពី KHQR</button>
-        <p id="libraryPaymentStatus" role="status" aria-live="polite"></p>
-        <section class="library-payment-history" aria-labelledby="libraryPaymentHistoryTitle">
-          <h3 id="libraryPaymentHistoryTitle">ប្រវត្តិបង់ប្រាក់</h3>
-          <div id="libraryPaymentHistory" aria-live="polite"><p>កំពុងផ្ទុកប្រវត្តិបង់ប្រាក់…</p></div>
-        </section>
-      </div>
-    </section>
-  </div>
-  <div class="modal cart-drawer library-payment-history-drawer" id="libraryPaymentHistoryDrawer" aria-hidden="true">
-    <section class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="libraryPaymentHistoryDrawerTitle">
-      <header class="cart-head"><h2 id="libraryPaymentHistoryDrawerTitle">ប្រវត្តិបង់ប្រាក់</h2><button type="button" class="cart-close" id="libraryPaymentHistoryClose" aria-label="បិទ"><span data-icon="x" data-icon-size="18"></span></button></header>
-      <div class="library-payment-body"><div id="libraryPaymentHistoryStandalone" aria-live="polite"><p>កំពុងផ្ទុកប្រវត្តិបង់ប្រាក់…</p></div></div>
-    </section>
-  </div>
   <!-- Chat with the shop (houtly-chat.js): a customer sees one conversation, an Admin every customer -->
   <div class="modal tg-chat is-empty" id="supportChat" aria-hidden="true">
     <section class="modal-box tg-shell" role="dialog" aria-modal="true" aria-label="ឆាតជាមួយអ្នកលក់">
@@ -995,7 +917,6 @@
     </section>
   </div>
 
-  <button type="button" class="book-upload-pill" id="bookUploadPill" hidden><span class="book-upload-pill-ic" aria-hidden="true"></span><span>កំពុងផុស…</span><b>0%</b></button>
 
   <!-- Floating Chat Launcher -->
   <button id="supportChatLauncher" type="button" class="hidden" aria-label="ឆាតអ្នកទិញ និងអ្នកលក់">
@@ -1048,18 +969,6 @@
     </section>
   </div>
   <!-- «បានមើលថ្មីៗ» (recently viewed): same side panel as the cart -->
-  <div class="modal cart-drawer books-all-drawer book-cats-drawer" id="bookCatsDrawer" aria-hidden="true">
-    <section class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="bookCatsTitle">
-      <header class="cart-head"><h2 id="bookCatsTitle">ប្រភេទសៀវភៅ</h2><button type="button" class="cart-close" data-close-book-cats aria-label="បិទ"><span data-icon="x" data-icon-size="18"></span></button></header>
-      <div class="books-all-body" id="bookCatsBody"></div>
-    </section>
-  </div>
-  <div class="modal cart-drawer books-all-drawer" id="booksAllDrawer" aria-hidden="true">
-    <section class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="booksAllTitle">
-      <header class="cart-head"><h2 id="booksAllTitle"></h2><button type="button" class="cart-close" data-close-books-all aria-label="បិទ"><span data-icon="x" data-icon-size="18"></span></button></header>
-      <div class="books-all-body" id="booksAllBody"></div>
-    </section>
-  </div>
   <div class="modal cart-drawer viewed-drawer" id="viewedDrawer" aria-hidden="true">
     <section class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="viewedTitle">
       <header class="cart-head"><h2 id="viewedTitle"><span>បានមើលថ្មីៗ</span> <span id="viewedHeadCount"></span></h2><button type="button" class="cart-close" data-close-viewed aria-label="បិទ"><span data-icon="x" data-icon-size="18"></span></button></header>
@@ -1087,7 +996,6 @@
   <script src="/marketplace/i18n.js" defer></script>
   <script src="/marketplace/private-views.js" defer></script>
   <script src="/marketplace/app.js" defer></script>
-  <script src="/marketplace/library-payment.js" defer></script>
   <script src="/marketplace/houtly-signboard.js" defer></script>
   <script src="/marketplace/houtly-settings.js" defer></script>
   <script src="/marketplace/houtly-orders.js" defer></script>

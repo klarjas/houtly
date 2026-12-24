@@ -366,7 +366,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "Find accessories": { km: "ស្វែងរកគ្រឿងបន្លាស់", 'zh-CN': "查找配件", en: "Find accessories" },
   "សម្រាប់ {model}": { km: "គ្រឿងបន្លាស់សម្រាប់ {model}", 'zh-CN': "{model} 适用配件", en: "Accessories for {model}" },
   "មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។": { km: "មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។", 'zh-CN': "只有 Houtly 管理员可以发布商品。", en: "Only Houtly Admin can publish products." },
-  "មិនអាចបង្កើតសៀវភៅថ្មីនៅលើ Houtly បានទេ។ Houtly ទទួលតែផលិតផល Accessories ប៉ុណ្ណោះ។": { km: "មិនអាចបង្កើតសៀវភៅថ្មីនៅលើ Houtly បានទេ។ Houtly ទទួលតែផលិតផល Accessories ប៉ុណ្ណោះ។", 'zh-CN': "Houtly 已停止新增图书发布，只接受配件商品。", en: "New book publishing is disabled on Houtly. Houtly accepts Accessories products only." },
   "ផលិតផលត្រូវបានឆ្លើយតបដោយគ្មានលេខសម្គាល់។ សូមពិនិត្យទំព័រ Accessories ម្ដងទៀត។": { km: "ផលិតផលត្រូវបានឆ្លើយតបដោយគ្មានលេខសម្គាល់។ សូមពិនិត្យទំព័រ Accessories ម្ដងទៀត។", 'zh-CN': "保存响应未包含商品编号。请再次检查配件页面。", en: "The save response did not include a product ID. Please check the Accessories page again." },
   "ផលិតផលបានរក្សាទុករួច ប៉ុន្តែមិនបង្ហាញនៅទំព័រ Accessories ទេ ព្រោះស្ថានភាពអស់ស្តុក។ សូមប្ដូរទៅ «មានស្តុក» ដើម្បីបង្ហាញ។": { km: "ផលិតផលបានរក្សាទុករួច ប៉ុន្តែមិនបង្ហាញនៅទំព័រ Accessories ទេ ព្រោះស្ថានភាពអស់ស្តុក។ សូមប្ដូរទៅ «មានស្តុក» ដើម្បីបង្ហាញ។", 'zh-CN': "商品已保存，但因库存状态为缺货，不会显示在配件页面。请改为“有货”后再显示。", en: "The product was saved but is hidden from Accessories because it is out of stock. Set it to In stock to display it." },
   "ផលិតផលបានរក្សាទុកហើយ ប៉ុន្តែមានបញ្ហាពេលបង្ហោះ ឬរៀបចំរូបភាព។ សូមពិនិត្យផលិតផលនៅទំព័រ Accessories។": { km: "ផលិតផលបានរក្សាទុកហើយ ប៉ុន្តែមានបញ្ហាពេលបង្ហោះ ឬរៀបចំរូបភាព។ សូមពិនិត្យផលិតផលនៅទំព័រ Accessories។", 'zh-CN': "商品已保存，但上传或整理图片时发生问题。请先到配件页面检查商品。", en: "The product was saved, but there was a problem uploading or arranging its images. Check it on the Accessories page." },
@@ -396,19 +395,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ប្រភេទទាំងអស់": { 'zh-CN': "所有类型", en: "All types" },
   "Free": { 'zh-CN': "免费", en: "Free" },
   "Pay": { 'zh-CN': "付费", en: "Paid" },
-  "គ្រប់គ្រងបណ្ណាល័យ": { km: "គ្រប់គ្រងបណ្ណាល័យ", 'zh-CN': "图书馆管理", en: "Library management" },
-  "កំណត់ KHQR": { km: "កំណត់ KHQR", 'zh-CN': "KHQR 设置", en: "KHQR settings" },
-  "ស្វែងរកសំណើទូទាត់...": { km: "ស្វែងរកសំណើទូទាត់...", 'zh-CN': "搜索付款申请…", en: "Search payment requests…" },
-  "ជ្រើសរើសសំណើទូទាត់": { km: "ជ្រើសរើសសំណើទូទាត់", 'zh-CN': "选择一项付款申请", en: "Select a payment request" },
-  "ជ្រើសរើសធាតុពីបញ្ជីខាងឆ្វេង ដើម្បីមើលព័ត៌មានលម្អិត។": { km: "ជ្រើសរើសធាតុពីបញ្ជីខាងឆ្វេង ដើម្បីមើលព័ត៌មានលម្អិត។", 'zh-CN': "从左侧列表中选择一项以查看详情。", en: "Select an item from the list on the left to view its details." },
-  "ផ្នែកនេះនឹងត្រូវអនុវត្តនៅដំណាក់កាលបន្ទាប់។": { km: "ផ្នែកនេះនឹងត្រូវអនុវត្តនៅដំណាក់កាលបន្ទាប់។", 'zh-CN': "此部分将在下一阶段实施。", en: "This section will be implemented in the next phase." },
-  "គ្រប់គ្រងសៀវភៅ": { km: "គ្រប់គ្រងសៀវភៅ", 'zh-CN': "书籍管理", en: "Book management" },
-  "ចំនួនទឹកប្រាក់": { km: "ចំនួនទឹកប្រាក់", 'zh-CN': "金额", en: "Amount" },
-  "កាលបរិច្ឆេទ": { km: "កាលបរិច្ឆេទ", 'zh-CN': "日期", en: "Date" },
-  "មិនមានលទ្ធផលស្វែងរកទេ។": { km: "មិនមានលទ្ធផលស្វែងរកទេ។", 'zh-CN': "没有找到搜索结果。", en: "No matching results." },
-  "ម៉ឺនុយគ្រប់គ្រងបណ្ណាល័យ": { km: "ម៉ឺនុយគ្រប់គ្រងបណ្ណាល័យ", 'zh-CN': "图书馆管理菜单", en: "Library administration menu" },
-  "ផ្នែកបណ្ណាល័យ": { km: "ផ្នែកបណ្ណាល័យ", 'zh-CN': "图书馆部分", en: "Library sections" },
-  "ត្រឡប់ទៅបញ្ជី": { km: "ត្រឡប់ទៅបញ្ជី", 'zh-CN': "返回列表", en: "Back to list" },
   // «ស្តុក» page
   "កំពុងរក្សាទុក...": { 'zh-CN': "正在保存…", en: "Saving…" },
   "កំពុងបង្កើត...": { 'zh-CN': "正在创建…", en: "Creating…" },
@@ -688,7 +674,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   // Admin › ទំព័រដើម › ប្រភេទ
   "ឈ្មោះប្រភេទរងថ្មី": { 'zh-CN': "新子分类名称", en: "New sub-category name" },
   "ឈ្មោះថ្មី ក្នុង {name}": { 'zh-CN': "{name} 下的新名称", en: "New name in {name}" },
-  "លុបប្រភេទ": { 'zh-CN': "删除分类", en: "Delete category" },
   "កំពុងបញ្ជូនរូប…": { 'zh-CN': "正在上传图片…", en: "Sending picture…" },
   "លុប «{name}»?": { 'zh-CN': "删除「{name}」？", en: "Delete “{name}”?" },
   "មាន «{name}» រួចហើយ": { 'zh-CN': "「{name}」已存在", en: "“{name}” already exists" },
@@ -2150,28 +2135,17 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "រូបភាពក្នុងសារ": { 'zh-CN': "消息中的图片", en: "Image in message" },
   "មើលរូបភាពធំ": { 'zh-CN': "查看大图", en: "View larger image" },
   "កំពុងផ្ទុកទីតាំង…": { 'zh-CN': "正在加载地点…", en: "Loading locations…" },
-  // «សៀវភៅ» library
-  "បណ្ណាល័យ": { en: "Library", 'zh-CN': "图书馆" },
-  "បណ្ណាល័យ 3D": { en: "3D library", 'zh-CN': "3D 图书馆" },
   "ផ្សារ": { en: "Market", 'zh-CN': "市场" },
   "បញ្ជី": { en: "List", 'zh-CN': "列表" },
-  "ស្វែងរក · ដើរទៅរកសៀវភៅ": { en: "Search · walk to a book", 'zh-CN': "搜索 · 走到书前" },
   "ទុក": { en: "Save", 'zh-CN': "收藏" },
   "បានទុក": { en: "Saved", 'zh-CN': "已收藏" },
-  "ដកចេញពីបញ្ជីទុក": { en: "Remove from saved", 'zh-CN': "取消收藏" },
-  "បានទុកសៀវភៅ": { en: "Book saved", 'zh-CN': "已收藏" },
   "បានដកចេញ": { en: "Removed", 'zh-CN': "已取消收藏" },
-  "មិនទាន់មានសៀវភៅដែលបានទុកទេ។ ចុច «ទុក» លើសៀវភៅដែលអ្នកចូលចិត្ត — ទុកបានច្រើនតាមចិត្ត ហើយដកចេញវិញបាន។": { en: "No saved books yet. Tap «Save» on any book you like — save as many as you want and remove them anytime.", 'zh-CN': "还没有收藏的书。点击喜欢的书上的「收藏」——可以收藏任意多本，也可随时取消。" },
   "អាន": { en: "Read", 'zh-CN': "阅读" },
   "ឧបករណ៍នេះមិនគាំទ្រ 3D · បង្ហាញជាបញ្ជី": { en: "3D is not supported on this device · showing a list", 'zh-CN': "此设备不支持 3D · 以列表显示" },
-  "W S ឬ scroll ដើម្បីដើរ · A D ឬអូស mouse ដើម្បីបង្វិលខ្លួន · ចុចលើសៀវភៅ": { en: "W S or scroll to walk · A D or drag the mouse to turn around · click a book", 'zh-CN': "W S 或滚动鼠标行走 · A D 或拖动鼠标转身 · 点击书本" },
-  "អូសឡើង/ចុះ ដើម្បីដើរ · អូសឆ្វេង/ស្តាំ ដើម្បីងាក · ប៉ះលើសៀវភៅ": { en: "Drag up/down to walk · drag left/right to turn · tap a book", 'zh-CN': "上下拖动行走 · 左右拖动转身 · 点按书本" },
   "ច្រកចូល": { en: "Entrance", 'zh-CN': "入口" },
   "តុអាន": { en: "Reading tables", 'zh-CN': "阅读桌" },
   "គិតលុយ · ជំនួយ": { en: "Checkout · Help", 'zh-CN': "结账 · 咨询" },
   "បុគ្គលិក · ចុចដើម្បីសួរ": { en: "Staff · click to ask", 'zh-CN': "工作人员 · 点击询问" },
-  "សួស្តី! ខ្ញុំអាចជួយរកសៀវភៅបាន — វាយឈ្មោះសៀវភៅនៅប្រអប់ស្វែងរក ខ្ញុំនឹងនាំទៅ។": { en: "Hello! I can help you find a book — type its name in the search box and I will take you there.", 'zh-CN': "您好！我可以帮您找书——在搜索框输入书名，我带您过去。" },
-  "ប្រភេទ (ស្លាកលើធ្នើ)": { en: "Category (shelf sign)", 'zh-CN': "分类（书架标牌）" },
   // account home (app style)
   "ការជូនដំណឹង": { en: "Notifications", 'zh-CN': "通知" },
   "ហាងតាមដាន": { en: "Following", 'zh-CN': "关注的店铺" },
@@ -2185,250 +2159,58 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "រូបប្រវត្តិរូប": { en: "Profile photo", 'zh-CN': "头像" },
   "សំណើច្រើនពេក។ សូមរង់ចាំបន្តិច រួចសាកម្ដងទៀត។": { en: "Too many requests. Please wait a moment and try again.", 'zh-CN': "请求过多，请稍候再试。" },
   "ត្រឡប់ក្រោយ": { en: "Back", 'zh-CN': "返回" },
-  "ប្រលោមលោក": { en: "Novels", 'zh-CN': "小说" },
-  "រឿងខ្លី": { en: "Short stories", 'zh-CN': "短篇故事" },
-  "ប្រវត្តិសាស្ត្រ": { en: "History", 'zh-CN': "历史" },
-  "ធុរកិច្ច": { en: "Business", 'zh-CN': "商业" },
   "បច្ចេកវិទ្យា": { en: "Technology", 'zh-CN': "科技" },
-  "សាសនា និងវប្បធម៌": { en: "Religion & culture", 'zh-CN': "宗教与文化" },
   "សៀវភៅ": { en: "Books", 'zh-CN': "书籍" },
-  "ស្វែងរកសៀវភៅ": { en: "Search books", 'zh-CN': "搜索书籍" },
-  "ផុសសៀវភៅ": { en: "Post a book", 'zh-CN': "发布书籍" },
   "អានបន្ត": { en: "Continue reading", 'zh-CN': "继续阅读" },
-  "អានសៀវភៅ": { en: "Read book", 'zh-CN': "阅读书籍" },
-  "ភាសាសៀវភៅ": { en: "Book language", 'zh-CN': "书籍语言" },
   "ពណ៌ផ្ទៃអាន": { en: "Reading colour", 'zh-CN': "阅读背景色" },
   "ពណ៌ក្រដាសចាស់": { en: "Sepia (easy on the eyes)", 'zh-CN': "护眼米黄" },
   "ក្រដាសស": { en: "White paper", 'zh-CN': "白纸" },
   "បៃតងការពារភ្នែក": { en: "Eye-care green", 'zh-CN': "护眼绿" },
   "យប់": { en: "Night", 'zh-CN': "夜间" },
   "របៀបបង្ហាញ": { en: "Page view", 'zh-CN': "显示方式" },
-  "១ សន្លឹក": { en: "1 page", 'zh-CN': "单页" },
-  "២ សន្លឹក": { en: "2 pages", 'zh-CN': "双页" },
   "បន្ថយអក្សរ": { en: "Smaller text", 'zh-CN': "缩小文字" },
   "ពង្រីកអក្សរ": { en: "Larger text", 'zh-CN': "放大文字" },
-  "មាតិកា": { en: "Contents", 'zh-CN': "目录" },
-  "កំពុងផ្ទុក…": { en: "Loading…", 'zh-CN': "正在加载…" },
-  "ទំព័រមុន": { en: "Previous page", 'zh-CN': "上一页" },
-  "ទំព័របន្ទាប់": { en: "Next page", 'zh-CN': "下一页" },
-  "ទីតាំងក្នុងសៀវភៅ": { en: "Position in the book", 'zh-CN': "书中位置" },
-  "ផុសសៀវភៅថ្មី": { en: "Post a new book", 'zh-CN': "发布新书" },
-  "ជំហានដំបូង៖ មានតែហាងរបស់ Admin ទេដែលអាចផុសសៀវភៅ": { en: "First step: only Admin shops can post books", 'zh-CN': "第一阶段：仅管理员店铺可发布书籍" },
-  "ក្របសៀវភៅ": { en: "Cover", 'zh-CN': "封面" },
-  "ជ្រើសរូបក្រប": { en: "Choose cover", 'zh-CN': "选择封面" },
-  "ប្រើពណ៌ស្វ័យប្រវត្តិ": { en: "Use automatic colour", 'zh-CN': "使用自动颜色" },
-  "JPG / PNG / WEBP · អាចកែពេលក្រោយបាន": { en: "JPG / PNG / WEBP · can be changed later", 'zh-CN': "JPG / PNG / WEBP · 之后可修改" },
   "អ្នកនិពន្ធ": { en: "Author", 'zh-CN': "作者" },
   "ឯកសារ Word តាមភាសា": { en: "Word files by language", 'zh-CN': "按语言上传 Word 文件" },
-  "ប្រវត្តិអាន": { en: "Reading history", 'zh-CN': "阅读记录" },
-  "សៀវភៅរក្សាទុក": { en: "Saved books", 'zh-CN': "收藏的书" },
-  "សៀវភៅរបស់ខ្ញុំ": { en: "My books", 'zh-CN': "我的书" },
-  "មិនទាន់មានសៀវភៅដែលបានអានទេ។": { en: "No books read yet.", 'zh-CN': "还没有读过的书。" },
   "បង្រួម": { en: "Zoom out", 'zh-CN': "缩小" },
   "ពង្រីក": { en: "Zoom in", 'zh-CN': "放大" },
-  "សូមជ្រើសឯកសារ PDF (មិនលើស 200MB)": { en: "Please choose a PDF file (up to 200MB)", 'zh-CN': "请选择 PDF 文件（不超过 200MB）" },
-  "សៀវភៅវែងពេក (អតិបរមា ៥០០០ ទំព័រ)។": { en: "The book is too long (5,000 pages at most).", 'zh-CN': "书太长了（最多 5000 页）。" },
-  "មិនអាចផុសឯកសារបានទេ។": { en: "Couldn't upload the file.", 'zh-CN': "无法上传文件。" },
-  "មិនអាចផ្ទុកសៀវភៅបានទេ។ សូមព្យាយាមម្ដងទៀត។": { en: "Couldn't load the book. Please try again.", 'zh-CN': "无法加载书籍，请重试。" },
-  "សៀវភៅមួយ អាចមាន ១ ដល់ ៣ ភាសា។ ដាក់ PDF មួយក្នុងប្លុកនីមួយៗ (មិនលើស 200MB)។ កុំបិទផ្ទាំងនេះ រហូតដល់ផុសរួច។": { en: "A book can have 1 to 3 languages. Put one PDF in each box (up to 200MB). Keep this panel open until posting finishes.", 'zh-CN': "一本书可有 1 到 3 种语言。每个栏位放一个 PDF（不超过 200MB）。发布完成前请勿关闭此面板。" },
-  // «សៀវភៅ» popular authors & books, author picker
-  "សៀវភៅ PDF (Admin ប៉ុណ្ណោះ)": { en: "PDF book (Admin only)", 'zh-CN': "PDF 书籍（仅限管理员）" },
-  "បង្រួមចុះ": { en: "Minimize", 'zh-CN': "最小化" },
   "កំពុងផុស…": { en: "Posting…", 'zh-CN': "正在发布…" },
-  "សូមរង់ចាំ ការផុសមុននៅមិនទាន់ចប់។": { en: "Please wait, the previous posting has not finished.", 'zh-CN': "请稍候，上一次发布尚未完成。" },
-  "សៀវភៅមួយ អាចមាន ១ ដល់ ៣ ភាសា។ ដាក់ PDF មួយក្នុងប្លុកនីមួយៗ (មិនលើស 200MB)។ ពេលកំពុងផុស ចុច «បង្រួមចុះ» ដើម្បីធ្វើការងារផ្សេង — % បង្ហាញលើក្របសៀវភៅ (កុំបិទ ឬ reload ទំព័រ)។": { en: "A book can have 1 to 3 languages. Put one PDF in each box (up to 200MB). While posting, tap «Minimize» to do other work — the % shows on the book's cover (do not close or reload the page).", 'zh-CN': "一本书可有 1 到 3 种语言。每个栏位放一个 PDF（不超过 200MB）。发布时可点「最小化」去做其他事——进度百分比显示在书的封面上（请勿关闭或刷新页面）。" },
-  "ពណ៌ក្រដាស": { en: "Paper colour", 'zh-CN': "纸张颜色" },
-  "ពណ៌សៀវភៅចាស់": { en: "Old book", 'zh-CN': "旧书色" },
-  "ពណ៌ស្ទើរចាស់": { en: "Slightly aged", 'zh-CN': "微旧色" },
-  "ពណ៌សស្រាលៗ": { en: "Soft white", 'zh-CN': "柔白色" },
   "ហាយឡាយ": { en: "Highlight", 'zh-CN': "高亮" },
-  "ពណ៌លឿង": { en: "Yellow", 'zh-CN': "黄色" },
-  "ពណ៌បៃតង": { en: "Green", 'zh-CN': "绿色" },
-  "ពណ៌ផ្កាឈូក": { en: "Pink", 'zh-CN': "粉色" },
-  "ជ័រលុប": { en: "Eraser", 'zh-CN': "橡皮擦" },
-  "បិទហាយឡាយ": { en: "Done", 'zh-CN': "完成" },
-  "កម្រិតច្បាស់": { en: "Strength", 'zh-CN': "浓度" },
-  "សូមចូលគណនីដើម្បីហាយឡាយ": { en: "Sign in to highlight", 'zh-CN': "请登录后再高亮" },
-  "ហាយឡាយរបស់ខ្ញុំ": { en: "My highlights", 'zh-CN': "我的高亮" },
-  "ក្របក្នុងសៀវភៅ": { en: "Covers inside the book", 'zh-CN': "书内封面" },
   "កែប្រភេទ": { en: "Edit categories", 'zh-CN': "编辑分类" },
-  "ប្រភេទសៀវភៅ": { en: "Book categories", 'zh-CN': "图书分类" },
-  "ឈ្មោះ (ខ្មែរ)": { en: "Name (Khmer)", 'zh-CN': "名称（高棉语）" },
   "បន្ថែមប្រភេទ": { en: "Add category", 'zh-CN': "添加分类" },
-  "លុបប្រភេទ": { en: "Delete category", 'zh-CN': "删除分类" },
-  "សៀវភៅក្នុងប្រភេទនេះនឹងផ្លាស់ទៅ «ផ្សេងៗ»។": { en: "Books in this category will move to «Other».", 'zh-CN': "此分类中的图书将移至「其他」。" },
-  "បានលុបប្រភេទ": { en: "Category deleted", 'zh-CN': "分类已删除" },
-  "បានបន្ថែមប្រភេទ": { en: "Category added", 'zh-CN': "分类已添加" },
-  "សូមដាក់ឈ្មោះប្រភេទជាភាសាខ្មែរ។": { en: "Please give the category a Khmer name.", 'zh-CN': "请填写分类的高棉语名称。" },
-  "មានប្រភេទឈ្មោះនេះរួចហើយ។": { en: "A category with this name already exists.", 'zh-CN': "已有同名分类。" },
-  "មិនអាចបន្ថែមប្រភេទបានទេ។": { en: "Could not add the category.", 'zh-CN': "无法添加分类。" },
-  "មិនអាចកែប្រភេទបានទេ។": { en: "Could not edit the category.", 'zh-CN': "无法编辑分类。" },
-  "មិនអាចលុបប្រភេទបានទេ។": { en: "Could not delete the category.", 'zh-CN': "无法删除分类。" },
-  "មិនអាចលុប «ផ្សេងៗ» បានទេ។": { en: "«Other» cannot be deleted.", 'zh-CN': "无法删除「其他」。" },
-  "សូម run SQL ប្រភេទសៀវភៅជាមុនសិន។": { en: "Please run the book categories SQL first.", 'zh-CN': "请先运行图书分类 SQL。" },
-  "ប្រភេទច្រើនពេកហើយ។": { en: "Too many categories.", 'zh-CN': "分类过多。" },
-  "រកមិនឃើញប្រភេទ។": { en: "Category not found.", 'zh-CN': "未找到分类。" },
-  "ធីក ពេល PDF គ្មានក្រប — រូបនឹងបង្ហាញជាក្របពេលអាន": { en: "Tick when the PDF has no cover — the picture shows as the cover while reading", 'zh-CN': "PDF 没有封面时勾选——阅读时以图片作为封面" },
-  "ក្របមុខ": { en: "Front cover", 'zh-CN': "封面" },
-  "ក្របក្រោយ": { en: "Back cover", 'zh-CN': "封底" },
   "រើសរូប": { en: "Choose picture", 'zh-CN': "选择图片" },
   "គ្មានរូប": { en: "No picture", 'zh-CN': "无图片" },
-  "ក្របមុខ៖ បើមិនរើសរូប ប្រើរូបក្របខាងលើ · ក្របក្រោយ៖ ត្រូវរើសរូប": { en: "Front: without a picture, the cover above is used · Back: a picture is needed", 'zh-CN': "封面：未选图片时使用上方封面 · 封底：需要选择图片" },
-  "មិនអាចរក្សាទុកហាយឡាយបានទេ។": { en: "Could not save the highlights.", 'zh-CN': "无法保存高亮。" },
-  "មិនអាចផ្ទុកហាយឡាយបានទេ។": { en: "Could not load the highlights.", 'zh-CN': "无法加载高亮。" },
-  "ទំព័រនេះមានហាយឡាយច្រើនពេកហើយ": { en: "This page has too many highlights", 'zh-CN': "此页高亮过多" },
-  "ចេញពីពេញអេក្រង់": { en: "Exit full screen", 'zh-CN': "退出全屏" },
-  "កែអ្នកនិពន្ធ": { en: "Edit author", 'zh-CN': "编辑作者" },
-  "មានអ្នកនិពន្ធឈ្មោះនេះរួចហើយ។": { en: "An author with this name already exists.", 'zh-CN': "已有同名作者。" },
-  "អ្នកនិពន្ធទាំងអស់": { en: "All authors", 'zh-CN': "全部作者" },
-  "អ្នកនិពន្ធពេញនិយម": { en: "Popular authors", 'zh-CN': "热门作者" },
-  "សៀវភៅពេញនិយម": { en: "Popular books", 'zh-CN': "热门书籍" },
   "ប្ដូរ": { en: "Change", 'zh-CN': "更换" },
-  "ស្វែងរក ឬវាយឈ្មោះអ្នកនិពន្ធ": { en: "Search or type the author's name", 'zh-CN': "搜索或输入作者姓名" },
-  "បង្កើតអ្នកនិពន្ធថ្មី": { en: "New author", 'zh-CN': "新建作者" },
   "បង្កើតអ្នកនិពន្ធ": { en: "Create author", 'zh-CN': "创建作者" },
-  "ឈ្មោះអ្នកនិពន្ធ": { en: "Author's name", 'zh-CN': "作者姓名" },
-  "រូបអ្នកនិពន្ធ": { en: "Author photo", 'zh-CN': "作者照片" },
-  "ស្វែងរកអ្នកនិពន្ធដែលមានស្រាប់ ឬបង្កើតថ្មី (ឈ្មោះ + រូប)": { en: "Search existing authors or create a new one (name + photo)", 'zh-CN': "搜索已有作者或新建（姓名 + 照片）" },
-  "JPG / PNG / WEBP · រូបផ្ញើទៅ Telegram ដូចរូបក្រប": { en: "JPG / PNG / WEBP · the photo is stored in Telegram like the cover", 'zh-CN': "JPG / PNG / WEBP · 照片与封面一样存放在 Telegram" },
-  "សូមវាយឈ្មោះអ្នកនិពន្ធ។": { en: "Please type the author's name.", 'zh-CN': "请输入作者姓名。" },
-  "មិនអាចរក្សាទុកអ្នកនិពន្ធបានទេ។": { en: "Couldn't save the author.", 'zh-CN': "无法保存作者。" },
-  "រកមិនឃើញអ្នកនិពន្ធ។": { en: "Author not found.", 'zh-CN': "未找到作者。" },
-  // «សៀវភៅ» PDF books
-  "សូមរង់ចាំបន្តិច…": { en: "One moment…", 'zh-CN': "请稍候…" },
   "ទំហំដើម": { en: "Original size", 'zh-CN': "原始大小" },
-  "ឯកសារ PDF តាមភាសា": { en: "PDF file per language", 'zh-CN': "各语言的 PDF 文件" },
-  "សៀវភៅមួយ អាចមាន ១ ដល់ ៣ ភាសា។ ដាក់ PDF មួយក្នុងប្លុកនីមួយៗ។ ពេលផុស browser នេះបំប្លែងទំព័រជារូប (ប្រើ Chrome ឬ Edge) — កុំបិទផ្ទាំងនេះ រហូតដល់ផុសរួច។": { en: "A book can have 1 to 3 languages. Put one PDF in each box. When you post, this browser turns the pages into images (use Chrome or Edge) — keep this panel open until posting finishes.", 'zh-CN': "一本书可有 1 到 3 种语言。每个栏位放一个 PDF。发布时由此浏览器把页面转换成图片（请使用 Chrome 或 Edge）——发布完成前请勿关闭此面板。" },
-  "ចុច ឬទម្លាក់ឯកសារ PDF": { en: "Tap or drop a PDF file", 'zh-CN': "点击或拖放 PDF 文件" },
-  "Word ចាស់ · សូមដាក់ PDF": { en: "Old Word file · please add a PDF", 'zh-CN': "旧 Word 文件 · 请上传 PDF" },
-  "ត្រូវដាក់ PDF": { en: "Needs a PDF", 'zh-CN': "需要 PDF" },
   "សូមជ្រើសឯកសារ PDF (មិនលើស 300MB)": { en: "Please choose a PDF file (up to 300MB)", 'zh-CN': "请选择 PDF 文件（不超过 300MB）" },
-  "មិនអាចអានឯកសារ PDF នេះបានទេ។": { en: "This PDF file can't be read.", 'zh-CN': "无法读取此 PDF 文件。" },
-  "សៀវភៅវែងពេក (អតិបរមា ២០០០ ទំព័រ)។": { en: "The book is too long (2,000 pages at most).", 'zh-CN': "书太长了（最多 2000 页）。" },
   "សូមប្រើ Chrome ឬ Edge ដើម្បីផុស PDF (browser នេះមិនអាចបង្កើតរូប WEBP)។": { en: "Please use Chrome or Edge to post a PDF (this browser can't make WEBP images).", 'zh-CN': "请使用 Chrome 或 Edge 发布 PDF（此浏览器无法生成 WEBP 图片）。" },
   "មិនអាចផុសទំព័របានទេ។": { en: "Couldn't upload the pages.", 'zh-CN': "无法上传页面。" },
   "មិនអាចបំប្លែងទំព័របានទេ។": { en: "Couldn't convert the page.", 'zh-CN': "无法转换页面。" },
-  "កំពុងរក្សាទុកសៀវភៅ…": { en: "Saving the book…", 'zh-CN': "正在保存书籍…" },
-  "ចំនួនទំព័រមិនត្រឹមត្រូវ។": { en: "Invalid page count.", 'zh-CN': "页数无效。" },
-  "សៀវភៅមួយ អាចមាន ១ ដល់ ៣ ភាសា។ ដាក់ឯកសារ .docx មួយក្នុងប្លុកនីមួយៗ (Heading = ជំពូក · អតិបរមា 20MB)។": { en: "One book can have 1 to 3 languages. Put one .docx file in each block (Headings = chapters · max 20MB).", 'zh-CN': "一本书可有 1 至 3 种语言。每个区块放一个 .docx 文件（标题 = 章节 · 最大 20MB）。" },
-  "លុបសៀវភៅ": { en: "Delete book", 'zh-CN': "删除书籍" },
-  "កែសៀវភៅ": { en: "Edit book", 'zh-CN': "编辑书籍" },
-  "មិនទាន់មានសៀវភៅទេ": { en: "No books yet", 'zh-CN': "暂无书籍" },
-  "រកមិនឃើញសៀវភៅ": { en: "No books found", 'zh-CN': "未找到书籍" },
-  "ថ្មី · មិនទាន់ផុស": { en: "New · not posted yet", 'zh-CN': "新文件 · 尚未发布" },
-  "មានរួច ✓": { en: "Added ✓", 'zh-CN': "已添加 ✓" },
   "មិនទាន់មាន": { en: "Not added", 'zh-CN': "未添加" },
-  "ដកភាសានេះ": { en: "Remove this language", 'zh-CN': "移除此语言" },
-  "ប្ដូរឯកសារ": { en: "Replace file", 'zh-CN': "更换文件" },
   "ចុច ឬទម្លាក់ឯកសារ .docx": { en: "Click or drop a .docx file", 'zh-CN': "点击或拖放 .docx 文件" },
-  "ខ្ញុំបានពិនិត្យ ត្រឹមត្រូវ": { en: "I checked, it is correct", 'zh-CN': "我已确认无误" },
-  "ចំណងជើង (ភាសានេះ)": { en: "Title (this language)", 'zh-CN': "书名（此语言）" },
   "សូមជ្រើសឯកសារ .docx (មិនលើស 20MB)": { en: "Please choose a .docx file (max 20MB)", 'zh-CN': "请选择 .docx 文件（最大 20MB）" },
-  "កំពុងអានឯកសារ…": { en: "Reading the file…", 'zh-CN': "正在读取文件…" },
-  "កំពុងបង្កើតសៀវភៅ…": { en: "Creating the book…", 'zh-CN': "正在创建书籍…" },
   "កំពុងរក្សាទុក…": { en: "Saving…", 'zh-CN': "正在保存…" },
-  "បានផុសសៀវភៅ": { en: "Book posted", 'zh-CN': "书籍已发布" },
-  "លុបសៀវភៅនេះ? អ្នកអាននឹងមើលមិនឃើញវាទៀតទេ។": { en: "Delete this book? Readers will no longer see it.", 'zh-CN': "删除这本书？读者将无法再看到它。" },
-  "បានលុបសៀវភៅ": { en: "Book deleted", 'zh-CN': "书籍已删除" },
-  "មិនអនុញ្ញាតឲ្យចម្លង ឬទាញយកអត្ថបទទេ": { en: "Copying or downloading the text is not allowed", 'zh-CN': "不允许复制或下载文字" },
-  "បង្ហាញការកំណត់": { en: "Show controls", 'zh-CN': "显示控制" },
   "ចប់": { en: "The end", 'zh-CN': "完" },
-  "មិនអាចផ្ទុកបញ្ជីសៀវភៅបានទេ។": { en: "Could not load the book list.", 'zh-CN': "无法加载书籍列表。" },
-  "មិនអាចផ្ទុកទំព័រសៀវភៅបានទេ។ សូមព្យាយាមម្ដងទៀត។": { en: "Could not load the book pages. Please try again.", 'zh-CN': "无法加载书页，请重试。" },
-  "មានតែហាងរបស់ Admin ទេដែលអាចផុសសៀវភៅ។": { en: "Only Admin shops can post books.", 'zh-CN': "仅管理员店铺可发布书籍。" },
-  "មិនអាចបង្កើតសៀវភៅបានទេ។": { en: "Could not create the book.", 'zh-CN': "无法创建书籍。" },
   "សូមជ្រើសឯកសារ Word (.docx)។": { en: "Please choose a Word file (.docx).", 'zh-CN': "请选择 Word 文件（.docx）。" },
   "ឯកសារធំពេក (អតិបរមា 20MB)។": { en: "The file is too large (max 20MB).", 'zh-CN': "文件过大（最大 20MB）。" },
   "សូមជ្រើសឯកសារ Word (.docx) ប៉ុណ្ណោះ។": { en: "Please choose a Word (.docx) file only.", 'zh-CN': "请仅选择 Word（.docx）文件。" },
   "មិនអាចអានឯកសារ Word នេះបានទេ។": { en: "Could not read this Word file.", 'zh-CN': "无法读取此 Word 文件。" },
   "ឯកសារនេះគ្មានអត្ថបទទេ។": { en: "This file has no text.", 'zh-CN': "此文件没有文字。" },
-  "សៀវភៅវែងពេក។": { en: "The book is too long.", 'zh-CN': "书籍过长。" },
-  "សូមបញ្ចូលចំណងជើង។": { en: "Please enter a title.", 'zh-CN': "请输入标题。" },
-  "Book not found.": { km: "រកមិនឃើញសៀវភៅនេះទេ។", 'zh-CN': "未找到这本书。", en: "Book not found." },
 
-  "សិទ្ធិចូលអាន": { km: "សិទ្ធិចូលអាន", en: "Access", 'zh-CN': "访问权限" },
-  "Free · អានឥតគិតថ្លៃ": { km: "Free · អានឥតគិតថ្លៃ", en: "Free · Read at no cost", 'zh-CN': "免费 · 无需付费阅读" },
-  "Paid · ត្រូវបង់ប្រាក់": { km: "Paid · ត្រូវបង់ប្រាក់", en: "Paid · Payment required", 'zh-CN': "付费 · 需要付款" },
-  "តម្លៃដើម (USD)": { km: "តម្លៃដើម (USD)", en: "Original price (USD)", 'zh-CN': "原价（美元）" },
-  "តម្លៃលក់ (USD) *": { km: "តម្លៃលក់ (USD) *", en: "Sale price (USD) *", 'zh-CN': "售价（美元）*" },
   "មិនចាំបាច់": { km: "មិនចាំបាច់", en: "Optional", 'zh-CN': "选填" },
-  "គ្រប់គ្រង KHQR និងការទូទាត់": { km: "គ្រប់គ្រង KHQR និងការទូទាត់", en: "Manage KHQR and payments", 'zh-CN': "管理 KHQR 和付款" },
-  "សិទ្ធិអានសៀវភៅ": { km: "សិទ្ធិអានសៀវភៅ", en: "Book access", 'zh-CN': "图书阅读权限" },
-  "ទិញសៀវភៅនេះ": { km: "ទិញសៀវភៅនេះ", en: "Buy this book", 'zh-CN': "购买此书" },
-  "បង់ម្ដង អានបានជារៀងរហូត": { km: "បង់ម្ដង អានបានជារៀងរហូត", en: "Pay once, keep access permanently", 'zh-CN': "一次付款，永久阅读" },
-  "សមាជិកភាពប្រចាំខែ": { km: "សមាជិកភាពប្រចាំខែ", en: "Monthly membership", 'zh-CN': "月度会员" },
-  "អានសៀវភៅ Paid ទាំងអស់ដែលមានក្នុងគម្រោង": { km: "អានសៀវភៅ Paid ទាំងអស់ដែលមានក្នុងគម្រោង", en: "Read all paid books included in the plan", 'zh-CN': "阅读会员计划内的所有付费书籍" },
-  "រយៈពេលសមាជិកភាព": { km: "រយៈពេលសមាជិកភាព", en: "Membership duration", 'zh-CN': "会员期限" },
-  "១ ខែ": { km: "១ ខែ", en: "1 month", 'zh-CN': "1 个月" },
-  "២ ខែ": { km: "២ ខែ", en: "2 months", 'zh-CN': "2 个月" },
   "៣ ខែ": { km: "៣ ខែ", en: "3 months", 'zh-CN': "3 个月" },
-  "ចំនួនត្រូវបង់": { km: "ចំនួនត្រូវបង់", en: "Amount due", 'zh-CN': "应付金额" },
-  "កំពុងផ្ទុក KHQR…": { km: "កំពុងផ្ទុក KHQR…", en: "Loading KHQR…", 'zh-CN': "正在加载 KHQR…" },
-  "សូមពិនិត្យឈ្មោះអ្នកទទួល KHQR នៅក្នុងកម្មវិធីធនាគារមុនបង់ប្រាក់។ រូបបង្កាន់ដៃតែមួយមុខមិនមែនជាភស្តុតាងថាប្រាក់បានចូលគណនីទេ។": { km: "សូមពិនិត្យឈ្មោះអ្នកទទួល KHQR នៅក្នុងកម្មវិធីធនាគារមុនបង់ប្រាក់។ រូបបង្កាន់ដៃតែមួយមុខមិនមែនជាភស្តុតាងថាប្រាក់បានចូលគណនីទេ។", en: "Check the KHQR recipient name in your banking app before paying. A receipt image alone does not prove the funds reached the account.", 'zh-CN': "付款前请在银行应用中核对 KHQR 收款人姓名。仅凭收据图片不能证明款项已到账。" },
-  "បង្ហោះបង្កាន់ដៃ (JPG / PNG / WEBP / PDF · មិនលើស 20MB)": { km: "បង្ហោះបង្កាន់ដៃ (JPG / PNG / WEBP / PDF · មិនលើស 20MB)", en: "Upload receipt (JPG / PNG / WEBP / PDF · max 20MB)", 'zh-CN': "上传付款凭证（JPG / PNG / WEBP / PDF · 最大 20MB）" },
-  "ខ្ញុំបានបង់ប្រាក់ · ដាក់ស្នើបង្កាន់ដៃ": { km: "ខ្ញុំបានបង់ប្រាក់ · ដាក់ស្នើបង្កាន់ដៃ", en: "I have paid · Submit receipt", 'zh-CN': "我已付款 · 提交凭证" },
-  "ឆាតសួរ Admin អំពី KHQR": { km: "ឆាតសួរ Admin អំពី KHQR", en: "Chat with Admin about KHQR", 'zh-CN': "联系管理员咨询 KHQR" },
-  "KHQR និងការទូទាត់សៀវភៅ": { km: "KHQR និងការទូទាត់សៀវភៅ", en: "KHQR and book payments", 'zh-CN': "KHQR 和图书付款" },
-  "ការកំណត់ KHQR": { km: "ការកំណត់ KHQR", en: "KHQR settings", 'zh-CN': "KHQR 设置" },
-  "តម្លៃសមាជិកភាព ១ ខែ (USD)": { km: "តម្លៃសមាជិកភាព ១ ខែ (USD)", en: "One-month membership price (USD)", 'zh-CN': "一个月会员价格（美元）" },
-  "ឈ្មោះអ្នកទទួល KHQR": { km: "ឈ្មោះអ្នកទទួល KHQR", en: "KHQR recipient name", 'zh-CN': "KHQR 收款人姓名" },
-  "រូប KHQR សកម្ម": { km: "រូប KHQR សកម្ម", en: "Active KHQR image", 'zh-CN': "当前 KHQR 图片" },
   "រក្សាទុកការកំណត់": { km: "រក្សាទុកការកំណត់", en: "Save settings", 'zh-CN': "保存设置" },
-  "សំណើទូទាត់": { km: "សំណើទូទាត់", en: "Payment requests", 'zh-CN': "付款申请" },
   "ផ្ទុកឡើងវិញ": { km: "ផ្ទុកឡើងវិញ", en: "Refresh", 'zh-CN': "刷新" },
-  "បើកបង្កាន់ដៃ": { km: "បើកបង្កាន់ដៃ", en: "Open receipt", 'zh-CN': "打开凭证" },
   "អនុម័ត": { km: "អនុម័ត", en: "Approve", 'zh-CN': "批准" },
   "បដិសេធ": { km: "បដិសេធ", en: "Reject", 'zh-CN': "拒绝" },
-  "បានរក្សាទុក KHQR និងតម្លៃសមាជិកភាព": { km: "បានរក្សាទុក KHQR និងតម្លៃសមាជិកភាព", en: "KHQR and membership price saved", 'zh-CN': "KHQR 和会员价格已保存" },
   "សូមចូលគណនី Houtly ជាមុនសិន។": { km: "សូមចូលគណនី Houtly ជាមុនសិន។", en: "Please sign in to your Houtly account first.", 'zh-CN': "请先登录您的 Houtly 账户。" },
-  "KHQR មិនទាន់រួចរាល់ទេ។": { km: "KHQR មិនទាន់រួចរាល់ទេ។", en: "KHQR is not ready yet.", 'zh-CN': "KHQR 尚未准备就绪。" },
-  "សូមជ្រើសរើសបង្កាន់ដៃបង់ប្រាក់។": { km: "សូមជ្រើសរើសបង្កាន់ដៃបង់ប្រាក់។", en: "Please select a payment receipt.", 'zh-CN': "请选择付款凭证。" },
-  "ឯកសារមិនអាចលើស 20MB។": { km: "ឯកសារមិនអាចលើស 20MB។", en: "The file cannot exceed 20MB.", 'zh-CN': "文件不能超过 20MB。" },
-  "កំពុងដាក់ស្នើ…": { km: "កំពុងដាក់ស្នើ…", en: "Submitting…", 'zh-CN': "正在提交…" },
-  "បានដាក់ស្នើលេខ": { km: "បានដាក់ស្នើលេខ", en: "Submitted request", 'zh-CN': "已提交申请" },
-  "រង់ចាំ Admin ផ្ទៀងផ្ទាត់ការទទួលប្រាក់។": { km: "រង់ចាំ Admin ផ្ទៀងផ្ទាត់ការទទួលប្រាក់។", en: "Waiting for Admin to verify that the payment was received.", 'zh-CN': "等待管理员核实收款情况。" },
-  "មិនអាចដាក់ស្នើបានទេ។": { km: "មិនអាចដាក់ស្នើបានទេ។", en: "Could not submit the request.", 'zh-CN': "无法提交申请。" },
-  "តើបានផ្ទៀងផ្ទាត់ថាប្រាក់ចូលគណនីពិតប្រាកដហើយឬនៅ?": { km: "តើបានផ្ទៀងផ្ទាត់ថាប្រាក់ចូលគណនីពិតប្រាកដហើយឬនៅ?", en: "Have you verified that the money was actually received in the account?", 'zh-CN': "您是否已确认款项确实到账？" },
-  "បានអនុម័តសំណើ": { km: "បានអនុម័តសំណើ", en: "Request approved", 'zh-CN': "申请已批准" },
-  "បានបដិសេធសំណើ": { km: "បានបដិសេធសំណើ", en: "Request rejected", 'zh-CN': "申请已拒绝" },
-  "មិនអាចដំណើរការសំណើបានទេ។": { km: "មិនអាចដំណើរការសំណើបានទេ។", en: "Could not process the request.", 'zh-CN': "无法处理该申请。" },
-  "មិនទាន់មាន KHQR": { km: "មិនទាន់មាន KHQR", en: "No KHQR configured yet", 'zh-CN': "尚未设置 KHQR" },
-  "មិនទាន់មានសំណើទូទាត់ទេ។": { km: "មិនទាន់មានសំណើទូទាត់ទេ។", en: "There are no payment requests yet.", 'zh-CN': "暂无付款申请。" },
-  "សមាជិកភាព": { km: "សមាជិកភាព", en: "Membership", 'zh-CN': "会员" },
-  "ទិញសៀវភៅ": { km: "ទិញសៀវភៅ", en: "Book purchase", 'zh-CN': "购买图书" },
-  "KHQR កំពុងប្រើ": { km: "KHQR កំពុងប្រើ", en: "Active KHQR", 'zh-CN': "当前 KHQR" },
   "ខែ": { km: "ខែ", en: "month(s)", 'zh-CN': "个月" },
 
-  "សូមជ្រើសសៀវភៅម្តងទៀត។": { km: "សូមជ្រើសសៀវភៅម្តងទៀត។", 'zh-CN': "请重新选择图书。", en: "Please select the book again." },
   "បានដាក់ស្នើបង្កាន់ដៃ។ រង់ចាំ Admin ផ្ទៀងផ្ទាត់ការទទួលប្រាក់។": { km: "បានដាក់ស្នើបង្កាន់ដៃ។ រង់ចាំ Admin ផ្ទៀងផ្ទាត់ការទទួលប្រាក់។", 'zh-CN': "收据已提交，等待管理员核实款项到账。", en: "Receipt submitted. Waiting for Admin to verify that payment was received." },
-  "KHQR កំណែ": { km: "KHQR កំណែ", 'zh-CN': "KHQR 版本", en: "KHQR version" },
-  "មិនអាចផ្ទុក KHQR បានទេ។": { km: "មិនអាចផ្ទុក KHQR បានទេ។", 'zh-CN': "无法加载 KHQR。", en: "Could not load KHQR." },
   "បញ្ចូលមូលហេតុបដិសេធ": { km: "បញ្ចូលមូលហេតុបដិសេធ", 'zh-CN': "输入拒绝原因", en: "Enter a rejection reason" },
-  "Admin មិនទាន់ដាក់ KHQR ទេ។": { km: "Admin មិនទាន់ដាក់ KHQR ទេ។", 'zh-CN': "管理员尚未设置 KHQR。", en: "Admin has not set a KHQR yet." },
-  "សូមជ្រើសរយៈពេលសមាជិកភាព។": { km: "សូមជ្រើសរយៈពេលសមាជិកភាព។", 'zh-CN': "请选择会员期限。", en: "Please choose a membership duration." },
-  "សៀវភៅមិនត្រឹមត្រូវ។": { km: "សៀវភៅមិនត្រឹមត្រូវ។", 'zh-CN': "图书无效。", en: "Invalid book." },
-  "រកមិនឃើញសៀវភៅដែលត្រូវទិញ។": { km: "រកមិនឃើញសៀវភៅដែលត្រូវទិញ។", 'zh-CN': "未找到要购买的图书。", en: "The book to purchase was not found." },
-  "សូមដាក់បង្កាន់ដៃជា JPG, PNG, WEBP ឬ PDF មិនលើស 20MB។": { km: "សូមដាក់បង្កាន់ដៃជា JPG, PNG, WEBP ឬ PDF មិនលើស 20MB។", 'zh-CN': "请上传不超过 20MB 的 JPG、PNG、WEBP 或 PDF 收据。", en: "Upload a JPG, PNG, WEBP or PDF receipt up to 20MB." },
-  "KHQR ត្រូវបាន Admin ប្តូរថ្មី។ សូមផ្ទុក KHQR ឡើងវិញ ហើយពិនិត្យឈ្មោះអ្នកទទួលម្ដងទៀត។": { km: "KHQR ត្រូវបាន Admin ប្តូរថ្មី។ សូមផ្ទុក KHQR ឡើងវិញ ហើយពិនិត្យឈ្មោះអ្នកទទួលម្ដងទៀត។", 'zh-CN': "管理员已更换 KHQR。请重新加载并再次核对收款人姓名。", en: "Admin has changed the KHQR. Reload it and verify the recipient name again." },
-  "តម្លៃបានផ្លាស់ប្តូរ។ សូមផ្ទុកព័ត៌មានទូទាត់ឡើងវិញ ហើយពិនិត្យចំនួនប្រាក់ម្ដងទៀត។": { km: "តម្លៃបានផ្លាស់ប្តូរ។ សូមផ្ទុកព័ត៌មានទូទាត់ឡើងវិញ ហើយពិនិត្យចំនួនប្រាក់ម្ដងទៀត។", 'zh-CN': "价格已变更。请重新加载付款信息并再次核对金额。", en: "The price has changed. Reload payment details and check the amount again." },
-  "បង្កាន់ដៃនេះត្រូវបានដាក់ស្នើរួចហើយ។": { km: "បង្កាន់ដៃនេះត្រូវបានដាក់ស្នើរួចហើយ។", 'zh-CN': "此收据已提交过。", en: "This receipt has already been submitted." },
-  "គណនីនេះមានសិទ្ធិអានសៀវភៅនេះរួចហើយ។": { km: "គណនីនេះមានសិទ្ធិអានសៀវភៅនេះរួចហើយ។", 'zh-CN': "此账户已拥有本书的阅读权限。", en: "This account already has access to the book." },
   "មិនអាចផ្ទុកបានទេ។": { km: "មិនអាចផ្ទុកបានទេ។", 'zh-CN': "无法加载信息。", en: "Could not load the information." },
-  "សូមចូលគណនីដើម្បីអានសៀវភៅនេះ។": { km: "សូមចូលគណនីដើម្បីអានសៀវភៅនេះ។", 'zh-CN': "请登录后阅读此书。", en: "Please sign in to read this book." },
-  "សម័យចូលគណនីមិនត្រឹមត្រូវទេ។": { km: "សម័យចូលគណនីមិនត្រឹមត្រូវទេ។", 'zh-CN': "登录会话无效。", en: "Your sign-in session is invalid." },
-  "សៀវភៅនេះត្រូវការសមាជិកភាព ឬការទិញសៀវភៅជាមុនសិន។": { km: "សៀវភៅនេះត្រូវការសមាជិកភាព ឬការទិញសៀវភៅជាមុនសិន។", 'zh-CN': "阅读此书需要会员资格或单独购买。", en: "This book requires a membership or an individual purchase." },
-  "តម្លៃសៀវភៅមិនត្រឹមត្រូវ។": { km: "តម្លៃសៀវភៅមិនត្រឹមត្រូវ។", 'zh-CN': "图书价格无效。", en: "The book price is invalid." },
-  "សូមបញ្ចូលតម្លៃសមាជិកភាព និងឈ្មោះអ្នកទទួល KHQR។": { km: "សូមបញ្ចូលតម្លៃសមាជិកភាព និងឈ្មោះអ្នកទទួល KHQR។", 'zh-CN': "请输入会员价格和 KHQR 收款人姓名。", en: "Enter the membership price and KHQR recipient name." },
-  "មិនអាចផ្ទុកសំណើទូទាត់បានទេ។": { km: "មិនអាចផ្ទុកសំណើទូទាត់បានទេ។", 'zh-CN': "无法加载付款申请。", en: "Could not load payment requests." },
-  "មិនអាចផ្ទុកសិទ្ធិអានបានទេ។": { km: "មិនអាចផ្ទុកសិទ្ធិអានបានទេ។", 'zh-CN': "无法加载阅读权限。", en: "Could not load reading access." },
-  "មិនអាចដាក់សំណើទូទាត់បានទេ។": { km: "មិនអាចដាក់សំណើទូទាត់បានទេ។", 'zh-CN': "无法提交付款申请。", en: "Could not submit the payment request." },
-  "សំណើនេះត្រូវបានពិនិត្យរួចហើយ។": { km: "សំណើនេះត្រូវបានពិនិត្យរួចហើយ។", 'zh-CN': "此申请已审核。", en: "This request has already been reviewed." },
-  "រកមិនឃើញសំណើទូទាត់។": { km: "រកមិនឃើញសំណើទូទាត់។", 'zh-CN': "未找到付款申请。", en: "Payment request not found." },
-  "មិនអាចអនុម័តការទូទាត់បានទេ។": { km: "មិនអាចអនុម័តការទូទាត់បានទេ។", 'zh-CN': "无法批准付款。", en: "Could not approve the payment." },
-  "មិនអាចបដិសេធសំណើបានទេ។": { km: "មិនអាចបដិសេធសំណើបានទេ។", 'zh-CN': "无法拒绝申请。", en: "Could not reject the request." },
-  "សំណើមិនត្រឹមត្រូវ។": { km: "សំណើមិនត្រឹមត្រូវ។", 'zh-CN': "申请无效。", en: "Invalid request." },
 
-  "សរសេរសារអំពីការទូទាត់ KHQR…": { km: "សរសេរសារអំពីការទូទាត់ KHQR…", en: "Ask a question about KHQR payment…", 'zh-CN': "咨询 KHQR 付款问题…" },
   "ផ្ញើសារ": { km: "ផ្ញើសារ", en: "Send message", 'zh-CN': "发送消息" },
   "កំពុងផ្ញើ…": { km: "កំពុងផ្ញើ…", en: "Sending…", 'zh-CN': "正在发送…" },
   "មិនទាន់មានសារទេ។": { km: "មិនទាន់មានសារទេ។", en: "No messages yet.", 'zh-CN': "暂无消息。" },
@@ -2436,15 +2218,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "មិនអាចផ្ញើសារបានទេ។": { km: "មិនអាចផ្ញើសារបានទេ។", en: "Could not send the message.", 'zh-CN': "无法发送消息。" },
   "ផ្ញើសារបានជោគជ័យ។": { km: "ផ្ញើសារបានជោគជ័យ។", en: "Message sent.", 'zh-CN': "消息已发送。" },
 
-  "ប្រវត្តិបង់ប្រាក់": { km: "ប្រវត្តិបង់ប្រាក់", en: "Payment history", 'zh-CN': "付款记录" },
-  "កំពុងផ្ទុកប្រវត្តិបង់ប្រាក់…": { km: "កំពុងផ្ទុកប្រវត្តិបង់ប្រាក់…", en: "Loading payment history…", 'zh-CN': "正在加载付款记录…" },
-  "សូមចូលគណនី Houtly ដើម្បីមើលប្រវត្តិបង់ប្រាក់។": { km: "សូមចូលគណនី Houtly ដើម្បីមើលប្រវត្តិបង់ប្រាក់។", en: "Sign in to Houtly to view your payment history.", 'zh-CN': "请登录 Houtly 查看付款记录。" },
   "មូលហេតុ៖": { km: "មូលហេតុ៖", en: "Reason:", 'zh-CN': "原因：" },
-  "មិនទាន់មានប្រវត្តិបង់ប្រាក់ទេ។": { km: "មិនទាន់មានប្រវត្តិបង់ប្រាក់ទេ។", en: "No payment history yet.", 'zh-CN': "暂无付款记录。" },
-  "មិនអាចផ្ទុកប្រវត្តិបង់ប្រាក់បានទេ។": { km: "មិនអាចផ្ទុកប្រវត្តិបង់ប្រាក់បានទេ។", en: "Could not load payment history.", 'zh-CN': "无法加载付款记录。" },
-  "សូមបញ្ចូលមូលហេតុនៃការបដិសេធ។": { km: "សូមបញ្ចូលមូលហេតុនៃការបដិសេធ។", en: "Enter a reason for rejecting this request.", 'zh-CN': "请输入拒绝此申请的原因。" },
-  "មូលហេតុបដិសេធមិនអាចទទេបានទេ។": { km: "មូលហេតុបដិសេធមិនអាចទទេបានទេ។", en: "A rejection reason is required.", 'zh-CN': "必须填写拒绝原因。" },
-  "មានសំណើទិញសៀវភៅនេះកំពុងរង់ចាំ Admin ពិនិត្យរួចហើយ។": { km: "មានសំណើទិញសៀវភៅនេះកំពុងរង់ចាំ Admin ពិនិត្យរួចហើយ។", en: "A purchase request for this book is already awaiting Admin review.", 'zh-CN': "此书的购买申请已提交，正在等待管理员审核。" },
 
 });
 // Register the full Marketplace runtime dictionary with the shared locale gate.
@@ -2500,7 +2274,6 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "ដាក់លក់ផលិតផល": { en: "Sell a product", 'zh-CN': "发布商品" },
   "អំពីហាង": { en: "About the shop", 'zh-CN': "关于店铺" },
   "មើលហាងរបស់ខ្ញុំ ដូចអ្នកទិញឃើញ": { en: "View my shop as buyers see it", 'zh-CN': "以买家视角查看我的店铺" },
-  "កំពុងរង់ចាំការពិនិត្យ": { en: "Waiting for review", 'zh-CN': "等待审核" },
   "ត្រូវបានបដិសេធ": { en: "Rejected", 'zh-CN': "已拒绝" },
   "ត្រូវបានបិទ": { en: "Blocked", 'zh-CN': "已封禁" },
   "ប្រកាសសកម្ម": { en: "Active posts", 'zh-CN': "在售帖子" },
@@ -2985,28 +2758,13 @@ const MARKETPLACE_MESSAGE_PATTERNS = [
   [/^(\d+)ខែ$/, (m, l) => l === 'en' ? `${m[1]}mo` : `${m[1]}个月`],
   [/^(\d+)ឆ្នាំ$/, (m, l) => l === 'en' ? `${m[1]}y` : `${m[1]}年`],
   [/^(\d+) ទំព័រ$/, (m, l) => l === 'en' ? `${m[1]} pages` : `${m[1]} 页`],
-  // «សៀវភៅ» library
   [/^បានទុក (\d+)$/, (m, l) => l === 'en' ? `Saved ${m[1]}` : `已收藏 ${m[1]}`],
-  [/^អានបន្ត · (\d+)%$/, (m, l) => l === 'en' ? `Continue · ${m[1]}%` : `继续 · ${m[1]}%`],
-  [/^([\d,]+) ក្បាល$/, (m, l) => l === 'en' ? `${m[1]} ${m[1] === '1' ? 'book' : 'books'}` : `${m[1]} 本`],
-  [/^សៀវភៅទាំងអស់ ([\d,]+) ក្បាល$/, (m, l) => l === 'en' ? `All books: ${m[1]}` : `全部书籍 ${m[1]} 本`],
-  [/^([\d,]+) អ្នកអាន$/, (m, l) => l === 'en' ? `${m[1]} ${m[1] === '1' ? 'reader' : 'readers'}` : `${m[1]} 位读者`],
-  [/^បង្កើតអ្នកនិពន្ធ «(.+)»$/, (m, l) => l === 'en' ? `Create author «${m[1]}»` : `创建作者「${m[1]}」`],
   [/^បានអាន (\d+)%$/, (m, l) => l === 'en' ? `${m[1]}% read` : `已读 ${m[1]}%`],
-  [/^ជំពូក (\d+)\/(\d+) · (\d+)%$/, (m, l) => l === 'en' ? `Chapter ${m[1]}/${m[2]} · ${m[3]}%` : `第 ${m[1]}/${m[2]} 章 · ${m[3]}%`],
-  [/^✓ រកឃើញ (\d+) ជំពូក · ប្រហែល ([\d,]+) ពាក្យ$/, (m, l) => l === 'en' ? `✓ Found ${m[1]} chapters · about ${m[2]} words` : `✓ 找到 ${m[1]} 章 · 约 ${m[2]} 字词`],
-  [/^⚠ អត្ថបទហាក់ដូចជា «(.+)» មិនមែន «(.+)» ទេ។$/, (m, l) => { const n = x => (l === 'en' ? { 'ខ្មែរ': 'Khmer' } : { 'ខ្មែរ': '高棉语', English: '英语' })[x] || x; return l === 'en' ? `⚠ The text looks like “${n(m[1])}”, not “${n(m[2])}”.` : `⚠ 文本看起来是“${n(m[1])}”，不是“${n(m[2])}”。`; }],
   [/^ទំព័រ (\d+)\/(\d+)$/, (m, l) => l === 'en' ? `Page ${m[1]}/${m[2]}` : `第 ${m[1]}/${m[2]} 页`],
-  [/^ទំព័រ (\d+) · ហាយឡាយ (\d+)$/, (m, l) => l === 'en' ? `Page ${m[1]} · ${m[2]} highlight${m[2] === '1' ? '' : 's'}` : `第 ${m[1]} 页 · ${m[2]} 处高亮`],
   [/^✓ (\d+) ទំព័រ$/, (m, l) => l === 'en' ? `✓ ${m[1]} pages` : `✓ ${m[1]} 页`],
   [/^កំពុងផុស (.+) · ទំព័រ (\d+)\/(\d+)$/, (m, l) => { const n = (l === 'en' ? { 'ខ្មែរ': 'Khmer' } : { 'ខ្មែរ': '高棉语', English: '英语' })[m[1]] || m[1]; return l === 'en' ? `Posting ${n} · page ${m[2]}/${m[3]}` : `正在发布${n} · 第 ${m[2]}/${m[3]} 页`; }],
-  [/^ទំព័រមិនគ្រប់ \(([slt])\)។$/, (m, l) => l === 'en' ? `Some pages are missing (${m[1]}).` : `页面不完整（${m[1]}）。`],
   [/^កំពុងផុស (.+) · (\d+)%$/, (m, l) => { const n = (l === 'en' ? { 'ខ្មែរ': 'Khmer' } : { 'ខ្មែរ': '高棉语', English: '英语' })[m[1]] || m[1]; return l === 'en' ? `Posting ${n} · ${m[2]}%` : `正在发布${n} · ${m[2]}%`; }],
-  [/^មិនអាចផុសឯកសារបានទេ៖ (.+)$/, (m, l) => l === 'en' ? `Couldn't upload the file: ${m[1]}` : `无法上传文件：${m[1]}`],
-  [/^មិនអាចផុសទំព័របានទេ៖ (.+)$/, (m, l) => l === 'en' ? `Couldn't upload the pages: ${m[1]}` : `无法上传页面：${m[1]}`],
-  [/^មិនអាចរក្សាទុកសៀវភៅបានទេ៖ (.+)$/, (m, l) => l === 'en' ? `Couldn't save the book: ${m[1]}` : `无法保存书籍：${m[1]}`],
   [/^កំពុងផុស (.+)…$/, (m, l) => { const n = (l === 'en' ? { 'ខ្មែរ': 'Khmer' } : { 'ខ្មែរ': '高棉语', English: '英语' })[m[1]] || m[1]; return l === 'en' ? `Posting ${n}…` : `正在发布${n}…`; }],
-  [/^មិនអាចផុសឯកសារនេះបានទេ៖ (.+)$/, (m, l) => (l === 'en' ? 'Could not post this file: ' : '无法发布此文件：') + m[1]],
   [/^([\d,]+) មុខទំនិញ$/, (m, l) => l === 'en' ? m[1] + ' items' : m[1] + ' 件商品'],
   [/^(\d+) ការងារ$/, (m, l) => l === 'en' ? m[1] + ' jobs' : m[1] + ' 个工作'],
   [/^(\d+) ការផុស$/, (m, l) => l === 'en' ? m[1] + ' posts' : m[1] + ' 个帖子'],
@@ -3486,7 +3244,7 @@ installMarketplaceDynamicTranslations();
 // Names the Admin typed are translated while drawing (shopNameText), so what shows them is drawn again.
 window.addEventListener('houtly:locale-change', () => queueMicrotask(() => {
   const view = document.querySelector('.view.active')?.id;
-  if (view === 'view-category' && !state.booksPage) {
+  if (view === 'view-category') {
     const crumb = $('categoryPageBreadcrumbSub'), name = window.HoutlySignboard?.nameOfCategory?.(state.activeSubcategory);
     if (crumb && name) crumb.textContent = name;
     renderProducts();
@@ -4033,14 +3791,21 @@ function appRouteFromLocation() {
   const pathname = String(window.location.pathname || '/').replace(/\/+$/, '') || '/';
   const hashRoute = isAuthReturnHash() ? '' : String(window.location.hash || '').replace(/^#/, '');
   const legacyPath = pathname === '/marketplace/index.html' || pathname === '/marketplace';
-  if ((pathname === '/' || legacyPath) && hashRoute) return hashRoute;
+  // Old links of the removed book pages open the accessories page.
+  const oldBooks = route => {
+    if (!/^(library|category\/books)(\/|$)/.test(route)) return route;
+    window.history.replaceState(window.history.state, '', '/category/computer_accessories' + window.location.search);
+    return 'category/computer_accessories';
+  };
+  if ((pathname === '/' || legacyPath) && hashRoute) return oldBooks(hashRoute);
   const parts = pathname.split('/').filter(Boolean);
   if (!parts.length) return 'home';
   if (parts[0] === 'shop') return ['store', ...parts.slice(1)].join('/');
   if (parts[0] === 'account') return 'profile';
+  if (parts[0] === 'library' || (parts[0] === 'category' && parts[1] === 'books')) return oldBooks(parts.join('/'));
   if (['category', 'product', 'join', 'seller', 'admin', 'stock'].includes(parts[0])) return parts.join('/');
   if (legacyPath) return 'home';
-  return hashRoute || 'home';
+  return oldBooks(hashRoute) || 'home';
 }
 function appPathForRoute(route) {
   const value = String(route || 'home').replace(/^#/, '').replace(/^\/+|\/+$/g, '');
@@ -4075,7 +3840,7 @@ function saveRouteStateSnapshot() {
       version: 1, route, view, scrollY: Math.max(0, Math.round(window.scrollY || 0)),
       savedAt: Date.now()
     };
-    if (view === 'category' && !state.booksPage) {
+    if (view === 'category') {
       snapshot.category = {
         activeCategory: state.activeCategory,
         activeSubcategory: state.activeSubcategory,
@@ -4193,7 +3958,6 @@ function showView(name, options = {}) {
     restoreCategoryLayoutToHome();
   }
   const allowed = ['home', 'profile', 'seller', 'admin', 'product', 'store', 'category', 'stock'];
-  if (name !== 'category') leaveBooksPage();
   if (!allowed.includes(name)) name = 'home';
 
   if (!options.optimistic) {
@@ -4231,7 +3995,7 @@ function showView(name, options = {}) {
     void loadHomeHighlights();
   }
   const routeHash = name === 'category'
-    ? (state.booksPage ? 'category/books' : categoryRoute(state.activeCategory, state.activeSubcategory))
+    ? categoryRoute(state.activeCategory, state.activeSubcategory)
     : name === 'product'
     ? (state.currentProduct?.listing_type && ['job', 'real_estate'].includes(state.currentProduct.listing_type)
       ? 'product/' + encodeURIComponent(state.currentProduct.listing_type) + '/' + encodeURIComponent(state.currentProduct.id)
@@ -4458,7 +4222,7 @@ function syncSeoHead() {
   const priv = PRIVATE_VIEWS.includes(view) || route === 'join';
   let { title, description } = SEO_HOME;
   if (priv) title = 'Houtly';
-  else if (view === 'category' && !state.booksPage && state.activeSubcategory !== 'all') {
+  else if (view === 'category' && state.activeSubcategory !== 'all') {
     const item = resolveMarketplaceSubcategory(state.activeCategory, state.activeSubcategory);
     title = (window.HoutlySignboard?.nameOfCategory?.(state.activeSubcategory) || item?.label || state.activeSubcategory) + ' — Houtly ភ្នំពេញ';
   } else if (view === 'product' && state.currentProduct?.title) {
@@ -5073,7 +4837,7 @@ const wideCategory = window.matchMedia('(min-width: 1024px)');
 function placeCategoryPath() {
   const path = document.querySelector('#view-category .category-page-breadcrumb'), side = $('hcFilters'), page = $('marketplaceCategoryPage');
   if (!path || !side || !page) return;
-  if (wideCategory.matches && !booksPageOn()) { if (path.nextElementSibling !== side) side.before(path); }
+  if (wideCategory.matches) { if (path.nextElementSibling !== side) side.before(path); }
   else if (path.parentElement !== page) page.prepend(path);
 }
 wideCategory.addEventListener('change', placeCategoryPath);
@@ -5123,27 +4887,15 @@ async function copyProductCode(button) {
   }catch{toast('មិនអាចចម្លងលេខសម្គាល់ទំនិញបានទេ។','error')}
 }
 
-// Handle book skeletons and marketplace card image states without inline HTML event attributes.
+// Handle marketplace card image states without inline HTML event attributes.
 document.addEventListener('load', (event) => {
   const image = event.target;
-  if (image instanceof HTMLImageElement && image.matches('.book-cover.has-img > img, .books-au-ph > img, .book-ap-ph > img')) {
-    image.classList.add('is-loaded');
-    image.parentElement?.classList.add('is-loaded');
-    image.parentElement?.classList.remove('is-failed');
-    return;
-  }
   if (!(image instanceof HTMLImageElement) || !image.matches('.cd-main, .cd-secondary')) return;
   image.parentElement?.classList.add('is-loaded');
 }, true);
 
 document.addEventListener('error', (event) => {
   const image = event.target;
-  if (image instanceof HTMLImageElement && image.matches('.book-cover.has-img > img, .books-au-ph > img, .book-ap-ph > img')) {
-    image.classList.remove('is-loaded');
-    image.parentElement?.classList.remove('is-loaded');
-    image.parentElement?.classList.add('is-failed');
-    return;
-  }
   if (!(image instanceof HTMLImageElement) || !image.matches('.cd-main, .cd-secondary')) return;
   // The image server can be busy when a whole page of cards loads at once:
   // try again 3 times (after 2s, 5s, 10s) before giving up, then show a picture icon.
@@ -5649,8 +5401,6 @@ function removeCategoryFilter(button) {
 }
 
 function renderProducts() {
-  // «សៀវភៅ» page: the results area shows book covers (not listings).
-  if (booksPageOn()) { renderBooksGrid(); return; }
   const list = state.products.filter((item) => {
     if (isRetiredPosSystemListing(item)) return false;
     if (state.searchTerm && productSearchRank(item, state.searchTerm) < 0) return false;
@@ -6110,7 +5860,6 @@ function mainCategoryChipsHtml(active) {
     ? '<span class="category-subcategory-icon has-image"><img src="' + esc(images[id]) + '" alt="" loading="lazy"></span>'
     : (icon ? '<span class="category-subcategory-icon">' + icon + '</span>' : '');
   const tiles = visibleOrder.map(id => {
-    if (id === 'books') { const on = active === 'books'; return '<button type="button" class="category-subcategory-tile category-main-tile' + (on ? ' active' : '') + (images.books ? ' has-image' : '') + '" data-category-books aria-pressed="' + on + '">' + chipVisual('books', ic('book', 17)) + '<span>សៀវភៅ</span></button>'; }
       const m = MARKETPLACE_TAXONOMY[id]; if (!m) return '';
     const on = id === active;
     return '<button type="button" class="category-subcategory-tile category-main-tile' + (on ? ' active' : '') + (images[id] ? ' has-image' : '') + '" data-category="' + esc(id) + '" aria-pressed="' + on + '">' + chipVisual(id, m.icon) + '<span>' + esc(marketplaceUiText(m.label_km || m.title)) + '</span></button>';
@@ -6196,7 +5945,7 @@ document.addEventListener('click', event => {
   const id = go.dataset.catDrawerGo, sub = go.dataset.catDrawerSub || 'all';
   closeCategoryDrawer();
   // Navigate through the same category-page handler used by the home category tiles.
-  setTimeout(() => { if (id === 'books') openBooksPage(); else openCategoryPage(id, sub); }, 60);
+  setTimeout(() => openCategoryPage(id, sub), 60);
 });
 
 // Phone header is one short row since the search box opens from an icon (2026-12-21), so it no longer
@@ -6272,8 +6021,6 @@ function renderCategoryPage(category) {
  renderMarketplaceSubcategoryFilters();
 }
 function openCategoryPage(category, subcategory='all', options={}) {
- if(category==='books') return openBooksPage(options);
- leaveBooksPage();
  const selected=resolveMarketplaceSubcategory(category,subcategory);
  if(!MARKETPLACE_TAXONOMY[category] || !selected){ renderCategoryNotFound(category,subcategory); return; }
  // Another category on the open page is the same page: Back leaves it instead of walking through every choice.
@@ -12704,10 +12451,10 @@ function bindImageWatermarkControls() {
 }
 
 // ===== Admin page: one section at a time (sidebar on PC, icon tabs on phone) =====
-const ADMIN_PANEL_TITLES = { orders: 'ការបញ្ជាទិញ', products: 'គ្រប់គ្រងទំនិញ', settings: 'ការកំណត់', system: 'ស្ថានភាពប្រព័ន្ធ', moderation: 'ពិនិត្យការផុស', applications: 'ពាក្យស្នើសុំអ្នកលក់', shop: 'ហាងផ្លូវការ', safety: 'ការណែនាំសុវត្ថិភាព', 'library-payments': 'KHQR និងការទូទាត់សៀវភៅ' };
+const ADMIN_PANEL_TITLES = { orders: 'ការបញ្ជាទិញ', products: 'គ្រប់គ្រងទំនិញ', settings: 'ការកំណត់', system: 'ស្ថានភាពប្រព័ន្ធ', moderation: 'ពិនិត្យការផុស', applications: 'ពាក្យស្នើសុំអ្នកលក់', shop: 'ហាងផ្លូវការ', safety: 'ការណែនាំសុវត្ថិភាព' };
 function switchAdminPanel(key) {
-  // Panels taken out of the menu (owner 2026-12-21): posts review, seller requests, official shop, safety tips, library payments.
-  if (['moderation', 'applications', 'shop', 'safety', 'library-payments'].includes(key)) key = 'products';
+  // Panels taken out of the menu (owner 2026-12-21): posts review, seller requests, official shop, safety tips.
+  if (['moderation', 'applications', 'shop', 'safety'].includes(key)) key = 'products';
   if (!canOpenPanel(key)) key = ['orders', 'products', 'settings'].find(canOpenPanel) || 'none';
   if (!ADMIN_PANEL_TITLES[key] && isAdmin()) key = 'system';
   state.adminPanel = key;
@@ -12719,9 +12466,8 @@ function switchAdminPanel(key) {
     panel.classList.toggle('is-active', show);
   });
   document.querySelectorAll('#view-admin [data-admin-go]').forEach(b => b.classList.toggle('is-active', b.dataset.adminGo === key));
-  const title = $('adminPageTitle'); if (title) title.textContent = key === 'library-payments' ? marketplaceUiText('KHQR និងការទូទាត់សៀវភៅ') : ADMIN_PANEL_TITLES[key] || 'ផ្ទាំងអ្នកគ្រប់គ្រង';
+  const title = $('adminPageTitle'); if (title) title.textContent = ADMIN_PANEL_TITLES[key] || 'ផ្ទាំងអ្នកគ្រប់គ្រង';
   document.querySelector('#view-admin .ad-tabs [data-admin-go="' + key + '"]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
-  if (key === 'library-payments' && state.adminLoadedFor === state.session?.user?.id) window.loadLibraryPaymentAdminPanel?.();
   if (key === 'orders') window.HoutlyOrders?.open();
   if (key === 'products') void loadAdminProducts();
   if (key === 'settings') window.HoutlySettings?.open();
@@ -12734,11 +12480,6 @@ document.addEventListener('click', event => {
   if (state.adminPanel === 'settings' && imageWatermarkDirty && go.dataset.adminGo !== 'settings') {
     event.preventDefault();
     void window.HoutlySettings.leave().then(left => { if (left) go.click(); });
-    return;
-  }
-  if (go.dataset.adminGo === 'library-payments') {
-    if (isAdmin()) window.openLibraryAdminSettingsDrawer?.(go);
-    if (isAdmin() && state.adminLoadedFor !== state.session?.user?.id) void renderAdmin();
     return;
   }
   switchAdminPanel(go.dataset.adminGo);
@@ -15289,7 +15030,6 @@ function bindEvents() {
   if (homeNav) { openCategoryPage(homeNav.dataset.category); return; }
   const homeBack = e.target.closest('[data-category-home]');
   if (homeBack) { leaveCategoryPage(); return; }
-    if (e.target.closest('[data-category-books], [data-home-books]')) { openBooksPage(); return; }
   const homeProperty = e.target.closest('[data-home-property]');
   if (homeProperty) { void openMarketplaceListing('real_estate', homeProperty.dataset.homeProperty, { sourceElement: homeProperty }); return; }
   const homeProduct = e.target.closest('[data-home-product]');
@@ -15458,10 +15198,6 @@ function bindEvents() {
         routeName === productDetailTransition.sourceViewName &&
         beginProductDetailBack(routeName, true)) return;
     if (routeName === 'systems') { syncAppRoute('category/systems',{replace:true}); openCategoryPage('systems', 'all', { fromHistory: true, preserveScroll: true }); return; }
-    if (routeName === 'library' || (routeName === 'category' && routeId === 'books')) {
-      if (!(activeView === 'category' && state.booksPage)) openBooksPage({ fromHistory: true, preserveScroll: true });
-      return;
-    }
         if (routeName === 'category') {
       let categorySubroute='all'; try { categorySubroute=routeParts[2]?decodeURIComponent(routeParts[2]):'all'; } catch {}
       const resolved=resolveMarketplaceSubcategory(routeId,categorySubroute);
@@ -17832,1944 +17568,6 @@ document.addEventListener('submit', event => {
   event.preventDefault(); void submitInventoryForm(form);
 });
 
-/* --------------------------------------------------------------------------
-   «សៀវភៅ» Library — books posted by Admin shops (shop A001), read like a real book.
-   Text lives in the Telegram channel as small chunks (a few chapters each); the reader downloads
-   only the parts of the PDF being read. Pages are drawn with pdf.js (vendor/pdfjs), loaded on demand.
-   -------------------------------------------------------------------------- */
-const BOOK_LANGS = ['km', 'en', 'zh'];
-const BOOK_LANG_SHORT = { km: 'ខ្មែរ', en: 'EN', zh: '中文' };
-const BOOK_LANG_NAME = { km: 'ខ្មែរ', en: 'English', zh: '中文' };
-const BOOK_COLORS = [['#0f766e', '#115e59'], ['#1e3a8a', '#1d4ed8'], ['#9a3412', '#c2410c'], ['#3730a3', '#4f46e5'], ['#831843', '#be185d'], ['#365314', '#4d7c0f'], ['#7c2d12', '#b45309'], ['#134e4a', '#0e7490'], ['#4c1d95', '#7c3aed'], ['#1f2937', '#4b5563'], ['#7f1d1d', '#b91c1c'], ['#164e63', '#0369a1']];
-const library = { list: [], loaded: false, loading: null, q: '', shops: null, progress: {}, progressUserId: null, progressLoading: null };
-const bookStore = {
-  get(key, fallback) { try { const v = localStorage.getItem('houtly:books:' + key); return v === null ? fallback : JSON.parse(v); } catch { return fallback; } },
-  set(key, value) { try { localStorage.setItem('houtly:books:' + key, JSON.stringify(value)); } catch {} }
-};
-const bookSiteLang = () => { const l = window.SiteI18n?.locale || 'km'; return l === 'zh-CN' ? 'zh' : (l === 'en' ? 'en' : 'km'); };
-// Readers get PDF versions only (older Word versions are listed for Admin, to be replaced).
-const bookIsPdf = v => v?.format === 'pdf' && Number(v.pages) > 0;
-const bookLangs = book => (book?.versions || []).filter(bookIsPdf).map(v => v.lang).filter(l => BOOK_LANGS.includes(l));
-const bookVersion = (book, lang) => (book?.versions || []).find(v => v.lang === lang && bookIsPdf(v)) || null;
-const bookRawVersion = (book, lang) => (book?.versions || []).find(v => v.lang === lang) || null;
-// Which language to show: one picked inside this book, else the site language, else the book's first language.
-function bookPickLang(book) {
-  const langs = bookLangs(book);
-  const chosen = bookStore.get('chosen', {})[book.id];
-  if (chosen && langs.includes(chosen)) return chosen;
-  const site = bookSiteLang();
-  return langs.includes(site) ? site : langs[0];
-}
-const bookTitle = book => (bookVersion(book, bookPickLang(book)) || book.versions?.[0] || {}).title || '—';
-async function bookProgressLoad() {
-  const userId = state.session?.user?.id || null;
-  if (!userId) {
-    library.progress = {};
-    library.progressUserId = null;
-    return library.progress;
-  }
-  if (library.progressUserId === userId) return library.progress;
-  if (library.progressLoading?.userId === userId) return library.progressLoading.promise;
-
-  const task = (async () => {
-    const res = await api('/api/library/progress', { silent: true });
-    if (state.session?.user?.id !== userId) return {};
-    const progress = {};
-    for (const row of Array.isArray(res?.data) ? res.data : []) {
-      if (!row?.book_id) continue;
-      progress[row.book_id] = {
-        lang: row.lang,
-        page: Number(row.page) || 0,
-        pct: Number(row.pct) || 0,
-        at: Date.parse(row.updated_at) || 0
-      };
-    }
-    library.progress = progress;
-    library.progressUserId = userId;
-    if (state.booksPage) renderBooksGrid();
-    return progress;
-  })().catch(error => {
-    console.warn('Could not load account reading progress:', error.message);
-    return library.progress;
-  }).finally(() => {
-    if (library.progressLoading?.promise === task) library.progressLoading = null;
-  });
-  library.progressLoading = { userId, promise: task };
-  return task;
-}
-const bookProgress = () => {
-  const userId = state.session?.user?.id || null;
-  return userId && library.progressUserId === userId ? library.progress : {};
-};
-const bookColors = book => BOOK_COLORS[(Number(book?.color_index) || 0) % BOOK_COLORS.length];
-
-function bookCoverHtml(book, { extra = '', title, big = false } = {}) {
-  const [c1, c2] = bookColors(book);
-  const langs = bookLangs(book).map(l => BOOK_LANG_SHORT[l]).join(' · ');
-  const name = title ?? bookTitle(book);
-  if (book.cover_url) {
-    return '<div class="book-cover has-img' + (big ? ' is-big' : '') + '"><img src="' + esc(book.cover_url) + '" alt="" loading="lazy" decoding="async" draggable="false">' + (langs ? '<i data-user-content>' + esc(langs) + '</i>' : '') + extra + '</div>';
-  }
-  return '<div class="book-cover' + (big ? ' is-big' : '') + '" style="background:linear-gradient(160deg,' + c1 + ',' + c2 + ')">' + (langs ? '<i data-user-content>' + esc(langs) + '</i>' : '') + '<b data-user-content>' + esc(name) + '</b><small data-user-content>' + esc(book.author || '') + '</small>' + extra + '</div>';
-}
-
-async function loadLibraryBooks(force = false) {
-  if (library.loading && !force) return library.loading;
-  library.loading = (async () => {
-    const admin = isAdmin();
-    const [res] = await Promise.all([api(admin ? '/api/admin/library/books' : '/api/library/books', { silent: true }), loadBookCategories()]);
-    library.list = Array.isArray(res?.data) ? res.data : [];
-    library.loaded = true;
-    try { bookStore.set('lastCount', library.list.length); } catch {}
-    library.admin = admin;
-  })().catch(error => { library.loaded = true; library.error = error.message; throw error; })
-    .finally(() => { library.loading = null; });
-  return library.loading;
-}
-
-// «សៀវភៅ» in the category page (#category/books), like the jobs page: the same breadcrumb, category chips,
-// left «ប្រភេទ» list (phone: «តម្រង» drawer) and results area — the results are book covers.
-// Tap a book: a small sheet (cover, languages, «អាន», «ទុក»); «អាន» opens the real-book reader.
-const BOOK_CATEGORIES = { novel: 'ប្រលោមលោក', story: 'រឿងខ្លី', kids: 'កុមារ', education: 'អប់រំ', history: 'ប្រវត្តិសាស្ត្រ', business: 'ធុរកិច្ច', technology: 'បច្ចេកវិទ្យា', culture: 'សាសនា និងវប្បធម៌', other: 'ផ្សេងៗ' };
-// Categories come from the server (the Admin adds, renames and removes them, decision 2026-12-16); the list above
-// is used until they have loaded. A name shows in the site language when the Admin gave one, else in Khmer.
-function bookCats() {
-  if (library.cats?.length) return library.cats;
-  return Object.keys(BOOK_CATEGORIES).map(key => ({ key, name_km: BOOK_CATEGORIES[key] }));
-}
-function bookCategoryLabel(key) {
-  const c = bookCats().find(x => x.key === key) || bookCats().find(x => x.key === 'other') || { name_km: BOOK_CATEGORIES.other };
-  const loc = String(window.SiteI18n?.locale || 'km');
-  if (loc.startsWith('en') && c.name_en) return c.name_en;
-  if (loc.startsWith('zh') && c.name_zh) return c.name_zh;
-  return marketplaceUiText(c.name_km);
-}
-async function loadBookCategories() {
-  try { const res = await api('/api/library/categories', { silent: true }); if (Array.isArray(res?.data) && res.data.length) library.cats = res.data; } catch {}
-}
-const bookSavedIds = () => bookStore.get('saved', []);
-const booksPageOn = () => Boolean(state.booksPage) && document.querySelector('.view.active')?.id === 'view-category';
-
-function openBooksPage(options = {}) {
-  return openCategoryPage('computer_accessories', 'all', options);
-  const cat = options.cat || state.booksPage?.cat || 'all';
-    state.booksPage = { cat };
-  state.categoryUnsortedOnly = false; state.activeSpecFilters = {}; state.activeDetailType = 'all'; state.specPriceMin = ''; state.specPriceMax = '';
-  state.activeCategory = 'computer_accessories'; state.activeSubcategory = 'all'; state.searchTerm = '';
-  const root = $('marketplaceCategoryPage'); const mount = $('categoryViewMount');
-  const layout = document.querySelector('#view-home > .home-layout-shell') || mount?.querySelector('.home-layout-shell');
-  if (root && layout && mount) { mount.append(root, layout); root.hidden = false; layout.hidden = false; }
-  const view = $('view-category');
-  view?.classList.remove('is-jobs-page', 'is-subcategory-page');
-  view?.classList.add('is-books-page');
-  document.querySelector('#view-category .category-page-breadcrumb')?.removeAttribute('hidden');
-  const error = $('categoryNotFound'); if (error) error.hidden = true;
-  const crumb = $('categoryPageBreadcrumb'); if (crumb) { crumb.textContent = 'សៀវភៅ'; crumb.removeAttribute('data-category'); delete crumb.dataset.jobsCrumb; }
-  const crumbSub = $('categoryPageBreadcrumbSub'); if (crumbSub) { crumbSub.textContent = ''; crumbSub.hidden = true; }
-  const sep = $('categoryPageBreadcrumbSeparator'); if (sep) sep.hidden = true;
-  const tiles = $('categorySubcategoryTiles'); if (tiles) { tiles.innerHTML = mainCategoryChipsHtml('books'); tiles.hidden = false; }
-  const resultsBar = $('categoryResultsBar'); if (resultsBar) resultsBar.hidden = false;
-  const filters = $('hcFilters'); if (filters) { filters.innerHTML = ''; filters.dataset.html = ''; }
-  placeCategoryPath();
-  state.lastProductGridHtml = '';
-  renderBooksGrid();
-  // the PDF reader (pdf.js + its worker) loads while the reader looks at the covers
-  (window.requestIdleCallback || (f => setTimeout(f, 300)))(() => { void loadPdfJs().catch(() => {}); });
-  void showView('category', { fromHistory: true, preserveScroll: options.preserveScroll === true });
-  if (!options.fromHistory) syncAppRoute('category/books');
-  else if (appRouteFromLocation() !== 'category/books') syncAppRoute('category/books',{replace:true});
-  if (!library.loaded || library.admin !== isAdmin() || !options.fromHistory) {
-    loadLibraryBooks(true).then(renderBooksGrid).catch(renderBooksGrid);
-  }
-}
-// Leaving the books results (another category, jobs, Home): the product grid gets its own markup back.
-function leaveBooksPage() {
-  if (!state.booksPage) return;
-  state.booksPage = null;
-  const paymentHistoryButton = $('libraryPaymentHistoryOpen'); if (paymentHistoryButton) paymentHistoryButton.hidden = true;
-  $('view-category')?.classList.remove('is-books-page');
-  const grid = $('productGrid');
-  if (grid) { grid.classList.remove('books-grid', 'is-books'); grid.innerHTML = ''; delete grid.dataset.html; }
-  const sub = $('categorySubFilter'); if (sub) delete sub.dataset.booksHtml;
-  state.lastProductGridHtml = '';
-}
-function libMatches(b) {
-  const q = library.q.trim().toLowerCase();
-  return !q || ((b.versions || []).map(v => v.title).join(' ') + ' ' + (b.author || '') + ' ' + (b.shop?.store_name || '')).toLowerCase().includes(q);
-}
-function libToggleSave(id) {
-  const saved = bookSavedIds(), i = saved.indexOf(id);
-  if (i < 0) saved.unshift(id); else saved.splice(i, 1);
-  bookStore.set('saved', saved);
-  toast(i < 0 ? 'បានទុកសៀវភៅ' : 'បានដកចេញ');
-  renderBooksGrid();
-}
-// Left column: «ប្រភេទ» (ទាំងអស់ + every book category) and «សៀវភៅរបស់ខ្ញុំ» (ប្រវត្តិអាន · សៀវភៅរក្សាទុក).
-// «ប្រវត្តិអាន» uses the key «recent» (not «history», which is the «ប្រវត្តិសាស្ត្រ» book category).
-const bookHistory = () => { const P = bookProgress(); return library.list.filter(b => P[b.id] && bookLangs(b).length).sort((a, c) => (P[c.id].at || 0) - (P[a.id].at || 0)); };
-// «អ្នកនិពន្ធទាំងអស់» is a simple trigger for the existing all-authors Drawer; no inline dropdown.
-function booksAuthorSelectHtml(books) {
-  if (!books.some(b => bookAuthorKey(b) && bookLangs(b).length)) return '';
-  const allIcon = '<span class="book-ap-ph is-all"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.8M17.5 19a5 5 0 0 0-2-4"/></svg></span>';
-  return '<button type="button" class="books-author-btn" data-books-authors-open aria-haspopup="dialog">' +
-    allIcon + '<span class="books-author-name">' + esc(marketplaceUiText('អ្នកនិពន្ធទាំងអស់')) + '</span>' +
-    '<svg class="books-author-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>';
-}
-function renderBooksSidebar() {
-  const sub = $('categorySubFilter'); if (!sub || !state.booksPage) return;
-  const saved = bookSavedIds(), cat = state.booksPage.cat;
-  const books = library.list.filter(libMatches);
-  const row = (key, label, n, own) => {
-    const on = cat === key;
-    return '<button type="button" class="store-filter-link category-sub-link' + (on ? ' active' : '') + (n || key === 'all' ? '' : ' is-empty') + '" data-books-cat="' + esc(key) + '" aria-pressed="' + on + '"><span' + (own ? ' data-user-content' : '') + '>' + esc(label) + '</span><small class="chip-count">' + n + '</small></button>';
-  };
-  const authors = booksAuthorSelectHtml(books);
-  // Admin: «កែ» next to the heading opens the categories editor
-  const edit = isAdmin() ? '<button type="button" class="books-cat-edit" data-books-cats-edit aria-label="' + esc(marketplaceUiText('កែប្រភេទ')) + '" title="' + esc(marketplaceUiText('កែប្រភេទ')) + '"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>' : '';
-  const html = authors + '<h3 class="books-cat-head' + (authors ? ' books-side-cat' : '') + '"><span>ប្រភេទ</span>' + edit + '</h3>' + row('all', 'ទាំងអស់', books.length) +
-    bookCats().map(c => row(c.key, bookCategoryLabel(c.key), books.filter(b => (b.category || 'other') === c.key).length, true)).join('') +
-    '<h3 class="books-side-mine">សៀវភៅរបស់ខ្ញុំ</h3>' +
-    row('recent', 'ប្រវត្តិអាន', bookHistory().filter(libMatches).length) +
-    row('saved', 'សៀវភៅរក្សាទុក', books.filter(b => saved.includes(b.id)).length);
-  // write only when it changed (scrolling re-runs the results render)
-  if (sub.dataset.booksHtml !== html) { sub.innerHTML = html; sub.dataset.booksHtml = html; }
-  sub.hidden = false;
-}
-// The results: «អានបន្ត» row, (Admin) «ដាក់សៀវភៅ», then the covers.
-// «អ្នកនិពន្ធពេញនិយម»: authors whose books have the most readers (then the most books)
-function bookAuthorKey(b) { return b.author_id || (b.author ? 'n:' + String(b.author).trim().toLowerCase() : ''); }
-function bookTopAuthors() {
-  const map = new Map();
-  for (const b of library.list) {
-    if (!bookLangs(b).length) continue;
-    const key = bookAuthorKey(b); if (!key) continue;
-    const a = map.get(key) || { key, name: b.author, photo: b.author_photo_url || '', reads: 0, books: 0 };
-    a.reads += Number(b.read_count) || 0; a.books += 1; if (!a.photo && b.author_photo_url) a.photo = b.author_photo_url;
-    map.set(key, a);
-  }
-  return [...map.values()].sort((x, y) => y.reads - x.reads || y.books - x.books || String(x.name).localeCompare(String(y.name)));
-}
-function bookAuthorPhotoHtml(name, photo) {
-  if (photo) return '<img src="' + esc(photo) + '" alt="" loading="lazy" decoding="async" draggable="false">';
-  const initials = String(name || '?').trim().split(/\s+/).map(w => Array.from(w)[0] || '').slice(0, 2).join('');
-  return '<span class="books-au-ini" data-user-content>' + esc(initials) + '</span>';
-}
-function bookReadsLabel(n) { return marketplaceUiText(Number(n).toLocaleString('en-US') + ' អ្នកអាន'); }
-function booksRowsHtml() {
-  const authors = bookTopAuthors(), sel = state.booksPage.author || '';
-  const popular = library.list.filter(b => bookLangs(b).length && Number(b.read_count) > 0)
-    .sort((x, y) => Number(y.read_count) - Number(x.read_count)).slice(0, 60);
-  // one row that fits (up to 9 covers / 10 authors, smaller on a narrow screen, never cut); «មើលទាំងអស់» opens a drawer with all
-  const head = (key, title) => '<div class="books-row-head"><h3 class="books-row-title">' + esc(marketplaceUiText(title)) + '</h3>' +
-    '<button type="button" class="books-row-all" data-books-row-all="' + key + '" aria-haspopup="dialog">' + esc(marketplaceUiText('មើលទាំងអស់')) + '</button></div>';
-  let html = '';
-  if (authors.length) {
-    html += '<section class="books-row-block">' + head('authors', 'អ្នកនិពន្ធពេញនិយម') + '<div class="books-row is-authors">' +
-      authors.map(a => '<button type="button" class="books-au" data-books-author="' + esc(a.key) + '" aria-pressed="' + (a.key === sel) + '">' +
-        '<span class="books-au-ph">' + bookAuthorPhotoHtml(a.name, a.photo) + '</span><span class="books-au-name" data-user-content>' + esc(a.name) + '</span>' +
-        '<small>' + esc(marketplaceUiText(a.books + ' ក្បាល')) + '</small></button>').join('') + '</div></section>';
-  }
-  if (popular.length && !sel) {
-    html += '<section class="books-row-block">' + head('popular', 'សៀវភៅពេញនិយម') + '<div class="books-row is-popular">' +
-      popular.map(b => '<button type="button" class="books-pop" data-book-open="' + esc(b.id) + '" title="' + esc(bookTitle(b)) + '">' +
-        bookCoverHtml(b) +
-        '<span class="books-pop-title" data-user-content>' + esc(bookTitle(b)) + '</span>' +
-        '<span class="books-pop-reads"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>' + esc(bookReadsLabel(b.read_count)) + '</span></button>').join('') + '</div></section>';
-  }
-  return html;
-}
-// «កែប្រភេទ» (Admin, decision 2026-12-16): add, rename (Khmer, and English / 中文 if wanted) and remove categories.
-// Removing one moves its books to «ផ្សេងៗ», which cannot be removed.
-let bookCatEditing = '';
-function renderBookCats() {
-  const body = $('bookCatsBody'); if (!body) return;
-  const counts = {}; library.list.forEach(b => { const k = b.category || 'other'; counts[k] = (counts[k] || 0) + 1; });
-  const form = c => '<form class="book-cat-form" data-book-cat-form="' + esc(c?.key || '') + '">' +
-    '<input name="name_km" class="book-input" maxlength="60" required placeholder="' + esc(marketplaceUiText('ឈ្មោះ (ខ្មែរ)')) + '" value="' + esc(c?.name_km || '') + '">' +
-    '<div class="book-cat-tr"><input name="name_en" class="book-input" maxlength="60" placeholder="English" value="' + esc(c?.name_en || '') + '"><input name="name_zh" class="book-input" maxlength="60" placeholder="中文" value="' + esc(c?.name_zh || '') + '"></div>' +
-    '<div class="book-cat-acts"><button type="button" class="book-ghost" data-book-cat-cancel>' + esc(marketplaceUiText('បោះបង់')) + '</button><button type="submit" class="books-post">' + esc(marketplaceUiText(c ? 'រក្សាទុក' : 'បន្ថែម')) + '</button></div></form>';
-  body.innerHTML = '<ul class="book-cat-list">' + bookCats().map(c => bookCatEditing === c.key ? '<li class="is-editing">' + form(c) + '</li>' :
-    '<li><span class="book-cat-name"><b data-user-content>' + esc(c.name_km) + '</b>' + (c.name_en || c.name_zh ? '<small data-user-content>' + esc([c.name_en, c.name_zh].filter(Boolean).join(' · ')) + '</small>' : '') + '</span>' +
-    '<em>' + esc(marketplaceUiText((counts[c.key] || 0) + ' ក្បាល')) + '</em>' +
-    '<button type="button" class="book-cat-ic" data-book-cat-edit="' + esc(c.key) + '" aria-label="' + esc(marketplaceUiText('កែ')) + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>' +
-    (c.key === 'other' ? '<span class="book-cat-ic" aria-hidden="true"></span>' : '<button type="button" class="book-cat-ic is-danger" data-book-cat-del="' + esc(c.key) + '" aria-label="' + esc(marketplaceUiText('លុប')) + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button>') + '</li>').join('') + '</ul>' +
-    (bookCatEditing === 'new' ? '<div class="book-cat-new">' + form(null) + '</div>' : '<button type="button" class="book-cat-add" data-book-cat-add>＋ ' + esc(marketplaceUiText('បន្ថែមប្រភេទ')) + '</button>');
-  body.querySelector('.book-cat-form input')?.focus();
-}
-function openBookCats() { bookCatEditing = ''; renderBookCats(); openModal('bookCatsDrawer'); }
-function bookCatsChanged(list) {
-  if (Array.isArray(list)) library.cats = list;
-  if (state.booksPage && library.cats && !library.cats.some(c => c.key === state.booksPage.cat) && !['all', 'recent', 'saved'].includes(state.booksPage.cat)) state.booksPage.cat = 'all';
-  renderBookCats(); renderBooksGrid();
-}
-function bindBookCats() {
-  const drawer = $('bookCatsDrawer'); if (!drawer || drawer.dataset.bound) return;
-  drawer.dataset.bound = '1';
-  drawer.addEventListener('click', async e => {
-    if (e.target === drawer || e.target.closest('[data-close-book-cats]')) { closeModal('bookCatsDrawer'); return; }
-    if (e.target.closest('[data-book-cat-add]')) { bookCatEditing = 'new'; renderBookCats(); return; }
-    if (e.target.closest('[data-book-cat-cancel]')) { bookCatEditing = ''; renderBookCats(); return; }
-    const ed = e.target.closest('[data-book-cat-edit]'); if (ed) { bookCatEditing = ed.dataset.bookCatEdit; renderBookCats(); return; }
-    const del = e.target.closest('[data-book-cat-del]');
-    if (del) {
-      if (!(await appDialog({ mode: 'confirm', title: 'លុបប្រភេទ', message: 'សៀវភៅក្នុងប្រភេទនេះនឹងផ្លាស់ទៅ «ផ្សេងៗ»។', confirmLabel: 'លុប', danger: true }))) return;
-      try {
-        const res = await api('/api/admin/library/categories/' + encodeURIComponent(del.dataset.bookCatDel), { method: 'DELETE' });
-        library.list.forEach(b => { if (b.category === del.dataset.bookCatDel) b.category = 'other'; });
-        bookCatsChanged(res?.data); toast('បានលុបប្រភេទ', 'success');
-      } catch (error) { toast(error.message, 'error'); }
-    }
-  });
-  drawer.addEventListener('submit', async e => {
-    const f = e.target.closest('[data-book-cat-form]'); if (!f) return;
-    e.preventDefault();
-    const key = f.dataset.bookCatForm, body = JSON.stringify({ name_km: f.name_km.value, name_en: f.name_en.value, name_zh: f.name_zh.value });
-    try {
-      const res = key ? await api('/api/admin/library/categories/' + encodeURIComponent(key), { method: 'PATCH', body })
-        : await api('/api/admin/library/categories', { method: 'POST', body });
-      bookCatEditing = ''; bookCatsChanged(res?.data); toast(key ? 'បានរក្សាទុក' : 'បានបន្ថែមប្រភេទ', 'success');
-    } catch (error) { toast(error.message, 'error'); }
-  });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('open')) closeModal('bookCatsDrawer'); });
-}
-// «មើលទាំងអស់» opens every popular author / book in a drawer (decision 2026-12-15): from the right on PC,
-// from the bottom on a phone. Tapping an author shows that author's books; tapping a book opens it.
-function openBooksAll(kind) {
-  const body = $('booksAllBody'); if (!body) return;
-  const isAuthors = kind === 'authors' || kind === 'all-authors';
-  $('booksAllTitle').textContent = marketplaceUiText(kind === 'all-authors' ? 'អ្នកនិពន្ធទាំងអស់' : isAuthors ? 'អ្នកនិពន្ធពេញនិយម' : 'សៀវភៅពេញនិយម');
-  const sel = state.booksPage?.author || '';
-  if (isAuthors) {
-    body.innerHTML = '<div class="books-all-grid is-authors">' + bookTopAuthors().map(a => '<button type="button" class="books-all-au" data-books-all-author="' + esc(a.key) + '" aria-pressed="' + (a.key === sel) + '">' +
-      '<span class="books-au-ph">' + bookAuthorPhotoHtml(a.name, a.photo) + '</span><span class="books-all-name" data-user-content>' + esc(a.name) + '</span>' +
-      '<small>' + esc(marketplaceUiText(a.books + ' ក្បាល')) + '</small></button>').join('') + '</div>';
-  } else {
-    const popular = library.list.filter(b => bookLangs(b).length && Number(b.read_count) > 0).sort((x, y) => Number(y.read_count) - Number(x.read_count)).slice(0, 60);
-    body.innerHTML = '<div class="books-all-grid is-books">' + popular.map(b => '<button type="button" class="books-all-book" data-books-all-open="' + esc(b.id) + '" title="' + esc(bookTitle(b)) + '">' + bookCoverHtml(b) +
-      '<span class="books-all-name" data-user-content>' + esc(bookTitle(b)) + '</span>' +
-      '<small><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>' + esc(bookReadsLabel(b.read_count)) + '</small></button>').join('') + '</div>';
-  }
-  body.scrollTop = 0;
-  openModal('booksAllDrawer');
-  body.querySelectorAll('img').forEach(img => { const done = () => img.classList.add('is-loaded'); if (img.complete && img.naturalWidth) done(); else img.addEventListener('load', done, { once: true }); });
-}
-function bindBooksAllDrawer() {
-  const drawer = $('booksAllDrawer'); if (!drawer || drawer.dataset.bound) return;
-  drawer.dataset.bound = '1';
-  drawer.addEventListener('click', e => {
-    if (e.target === drawer || e.target.closest('[data-close-books-all]')) { closeModal('booksAllDrawer'); return; }
-    const au = e.target.closest('[data-books-all-author]');
-    if (au && state.booksPage) {
-      closeModal('booksAllDrawer');
-      state.booksPage.author = au.dataset.booksAllAuthor; renderBooksGrid();
-      $('productGrid')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
-      return;
-    }
-    const book = e.target.closest('[data-books-all-open]');
-    if (book) { closeModal('booksAllDrawer'); void openBook(book.dataset.booksAllOpen); }
-  });
-  drawer.addEventListener('pointerdown', e => {
-    const id = e.target.closest?.('[data-books-all-open]')?.dataset.booksAllOpen;
-    const b = id && library.list.find(x => x.id === id); if (b) bookWarm(b, bookPickLang(b));
-  });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('open')) closeModal('booksAllDrawer'); });
-}
-// «មើលទាំងអស់» only when a row has more than fits on one line (checked again when the window changes size)
-function booksRowsFit() {
-  document.querySelectorAll('#productGrid .books-row-block').forEach(block => {
-    const row = block.querySelector('.books-row'), btn = block.querySelector('[data-books-row-all]');
-    if (!row || !btn) return;
-    const items = row.children;
-    btn.hidden = items.length < 2 || items[items.length - 1].offsetTop === items[0].offsetTop;
-  });
-}
-let booksFitTimer = 0;
-window.addEventListener('resize', () => { clearTimeout(booksFitTimer); booksFitTimer = setTimeout(() => { if (state.booksPage) booksRowsFit(); }, 150); });
-// Keep real book images covered by a skeleton until the browser confirms they are decoded.
-function bookSetImageState(img) {
-  if (!(img instanceof HTMLImageElement) || !img.matches('.book-cover.has-img > img, .books-au-ph > img, .book-ap-ph > img')) return;
-  const wrap = img.parentElement;
-  if (!wrap) return;
-  if (img.complete && img.naturalWidth > 0) {
-    img.classList.add('is-loaded');
-    wrap.classList.add('is-loaded');
-    wrap.classList.remove('is-failed');
-  } else if (img.complete && img.naturalWidth === 0) {
-    img.classList.remove('is-loaded');
-    wrap.classList.remove('is-loaded');
-    wrap.classList.add('is-failed');
-  }
-}
-function bookMarkLoadedCovers(root) {
-  root.querySelectorAll('.book-cover.has-img > img, .books-au-ph > img, .book-ap-ph > img').forEach(bookSetImageState);
-}
-// Under the title (decision 2026-12-16, «A»): when it was posted, pages, readers — small icons and numbers on one line.
-function bookAgo(iso) {
-  const h = (Date.now() - Date.parse(iso || '')) / 36e5;
-  if (!Number.isFinite(h)) return '';
-  if (h < 1) return marketplaceUiText('ថ្មីៗ');
-  if (h < 24) return marketplaceUiText(Math.round(h) + 'ម៉ោង');
-  const d = h / 24;
-  if (d < 30) return marketplaceUiText(Math.round(d) + 'ថ្ងៃ');
-  if (d < 365) return marketplaceUiText(Math.round(d / 30) + 'ខែ');
-  return marketplaceUiText(Math.round(d / 365) + 'ឆ្នាំ');
-}
-const bookCompact = n => (n >= 1e6 ? (n / 1e6).toFixed(n < 1e7 ? 1 : 0) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(n < 1e4 ? 1 : 0) + 'k' : String(n)).replace('.0', '');
-function bookCardStatsHtml(b) {
-  const at = b.created_at || b.updated_at, pages = Number(bookVersion(b, bookPickLang(b))?.pages) || 0, reads = Number(b.read_count) || 0;
-  const ic = d => '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
-  return '<span class="book-card-stats">' +
-    (at ? '<span title="' + esc(String(at).slice(0, 10)) + '">' + ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>') + esc(bookAgo(at)) + '</span>' : '') +
-    (pages ? '<span title="' + esc(marketplaceUiText(pages + ' ទំព័រ')) + '">' + ic('<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/>') + pages + '</span>' : '') +
-    '<span title="' + esc(bookReadsLabel(reads)) + '">' + ic('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>') + bookCompact(reads) + '</span></span>';
-}
-// Books show in pages of BOOKS_PAGE_SIZE; «បង្ហាញបន្ថែម» under the grid adds the next page.
-const BOOKS_PAGE_SIZE = 24;
-function renderBooksGrid() {
-  if (!booksPageOn() && !state.booksPage) return;
-  const grid = $('productGrid'); if (!grid || !state.booksPage) return;
-  const P = bookProgress(), saved = bookSavedIds(), admin = isAdmin(), cat = state.booksPage.cat, author = state.booksPage.author || '';
-  const listKey = cat + '|' + author + '|' + library.q.trim();
-  if (state.booksPage.listKey !== listKey) { state.booksPage.listKey = listKey; state.booksPage.pages = 1; }
-  const list = (cat === 'recent' ? bookHistory() : library.list).filter(b => libMatches(b) && (!author || bookAuthorKey(b) === author) && (cat === 'all' || cat === 'recent' || (cat === 'saved' ? saved.includes(b.id) : (b.category || 'other') === cat)));
-  const editIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
-  let head = '';
-  // posting a book: «ប្រកាស» → «សៀវភៅ» (Admin)
-  // popular authors and books on «ទាំងអស់» (not while searching); an author chosen: only the authors row, then all of that author's books
-  if (library.loaded && cat === 'all' && !library.q.trim()) head += booksRowsHtml();
-  if (author) {
-    const name = library.list.find(b => bookAuthorKey(b) === author)?.author || '';
-    head += '<div class="books-filter-note"><span>' + esc(marketplaceUiText('អ្នកនិពន្ធ')) + (String(window.SiteI18n?.locale || 'km').startsWith('km') ? '៖ ' : ': ') + '<b data-user-content>' + esc(name) + '</b></span><button type="button" data-books-author="">' + esc(marketplaceUiText('មើលទាំងអស់')) + '</button></div>';
-  }
-  let html;
-  // while the list loads: skeleton covers (as many as last time, 6–18), never a «កំពុងផ្ទុក…» line
-  if (!library.loaded) {
-    // the two rows on «ទាំងអស់» as skeletons too: round author photos, then covers
-    const skLine = '<span class="book-sk-line"></span>';
-    if (cat === 'all' && !library.q.trim()) head += '<section class="books-row-block is-skeleton" aria-hidden="true">' + skLine + '<div class="books-row">' +
-      Array.from({ length: 6 }, () => '<span class="books-au"><span class="books-au-ph"></span>' + skLine + '</span>').join('') + '</div></section>' +
-      '<section class="books-row-block is-skeleton" aria-hidden="true">' + skLine + '<div class="books-row">' + Array.from({ length: 6 }, () => '<span class="books-pop"><span class="book-cover"></span>' + skLine + '</span>').join('') + '</div></section>';
-    html = Array.from({ length: Math.max(6, Math.min(18, Number(bookStore.get('lastCount', 12)) || 12)) }, () =>
-      '<div class="book-card is-skeleton" aria-hidden="true"><span class="book-cover"></span><span class="book-card-title"></span><span class="book-card-meta">' + skLine + '</span></div>').join('');
-  }
-  else if (!list.length) html = '<p class="books-empty">' + esc(library.error ? 'មិនអាចផ្ទុកបញ្ជីសៀវភៅបានទេ។' : cat === 'saved' ? 'មិនទាន់មានសៀវភៅដែលបានទុកទេ។ ចុច «ទុក» លើសៀវភៅដែលអ្នកចូលចិត្ត — ទុកបានច្រើនតាមចិត្ត ហើយដកចេញវិញបាន។' : cat === 'recent' ? 'មិនទាន់មានសៀវភៅដែលបានអានទេ។' : 'មិនទាន់មានសៀវភៅទេ') + '</p>';
-  else html = list.slice(0, BOOKS_PAGE_SIZE * (state.booksPage.pages || 1)).map(b => {
-    const p = P[b.id], pct = p ? Math.round(Math.min(1, p.pct || 0) * 100) : 0, sv = saved.includes(b.id);
-    const draft = b.status === 'draft' || !bookLangs(b).length;
-    const needsPdf = !bookLangs(b).length && (b.versions || []).length > 0;
-    const label = sv ? 'ដកចេញពីបញ្ជីទុក' : 'ទុក';
-    const title = bookTitle(b);
-    // reading progress: see-through track at the foot of the cover, glowing fill with a small round end
-    const bar = pct > 0 ? '<span class="book-cover-progress" title="' + esc(marketplaceUiText('បានអាន ' + pct + '%')) + '"><i style="width:' + Math.max(6, pct) + '%"></i></span>' : '';
-    return '<div class="book-card">' +
-      (admin ? '<button type="button" class="book-edit" data-book-edit="' + esc(b.id) + '" aria-label="កែសៀវភៅ" title="កែសៀវភៅ">' + editIcon + '</button>' : '') +
-      (draft ? '' : '<button type="button" class="book-save" data-book-save="' + esc(b.id) + '" aria-pressed="' + sv + '" aria-label="' + label + '" title="' + label + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="' + (sv ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>') +
-      '<button type="button" class="book-open" data-book-open="' + esc(b.id) + '" title="' + esc(title) + '"' + (draft ? ' disabled' : '') + '>' +
-      bookCoverHtml(b, { extra: bar + bookUploadBadgeHtml(b.id) }) +
-      '<span class="book-card-title" data-user-content>' + esc(title) + '</span></button>' +
-      '<span class="book-card-meta">' + (needsPdf ? '<b>ត្រូវដាក់ PDF</b> · ' : draft ? '<b>ព្រាង</b> · ' : '') + (draft ? '' : bookCardStatsHtml(b)) + '</span></div>';
-  }).join('');
-  html = head + html;
-  grid.classList.add('books-grid', 'is-books');
-  grid.classList.remove('is-list', 'is-job-list', 'job-card-grid', 'is-system-sale-category', 'hidden');
-  if (grid.dataset.html !== html) { grid.innerHTML = html; grid.dataset.html = html; }
-  bookMarkLoadedCovers(grid);
-  booksRowsFit();
-  state.lastProductGridHtml = '';
-  $('emptyHome')?.classList.add('hidden');
-  $('skeletonGrid')?.classList.add('hidden');
-  const more = $('categoryShowMore'); if (more) more.hidden = !library.loaded || list.length <= BOOKS_PAGE_SIZE * (state.booksPage.pages || 1);
-  // «សៀវភៅទាំងអស់ N ក្បាល» on «ទាំងអស់»; a category, author or search shows «N ក្បាល»
-  const count = $('categoryResultCount');
-  if (count) { const n = list.length.toLocaleString('en-US'); count.textContent = marketplaceUiText(cat === 'all' && !author && !library.q.trim() ? 'សៀវភៅទាំងអស់ ' + n + ' ក្បាល' : n + ' ក្បាល'); }
-  renderBooksSidebar();
-}
-// count this browser as a reader of the book once (for «សៀវភៅពេញនិយម»); no personal data
-function bookCountRead(book) {
-  try {
-    const counted = bookStore.get('counted', []);
-    if (counted.includes(book.id)) return;
-    let device = bookStore.get('device', '');
-    if (!/^[A-Za-z0-9_-]{8,64}$/.test(device)) { device = (crypto.randomUUID?.() || String(Math.random()).slice(2) + Date.now().toString(36)).replace(/[^A-Za-z0-9_-]/g, ''); bookStore.set('device', device); }
-    void api('/api/library/books/' + encodeURIComponent(book.id) + '/read', { method: 'POST', body: JSON.stringify({ device }), silent: true })
-      .then(res => { if (res?.data?.counted !== false) { bookStore.set('counted', [book.id, ...counted].slice(0, 500)); if (res?.data?.read_count) book.read_count = res.data.read_count; } })
-      .catch(() => {});
-  } catch {}
-}
-
-/* ---------------- reader: the original PDF (pdf.js) — one / two pages, slide, zoom ---------------- */
-const BR = {
-  book: null, lang: 'km', ver: null, doc: null, idx: 0, S: null, spread: bookStore.get('spread', 'double'),
-  release: null, token: 0, cache: new Map(), z: 1, tx: 0, ty: 0, reveal: false
-};
-let bookUiTimer = 0, bookSharpTimer = 0;
-const bookIsPhone = () => window.innerWidth < 900;
-const bookDpr = () => Math.min(2, window.devicePixelRatio || 1);
-const bookPdfUrl = (book, ver, fresh) => '/api/library/books/' + encodeURIComponent(book.id) + '/' + ver.lang + '/pdf?r=' + encodeURIComponent(ver.revision || 1) + (fresh ? '&f=' + fresh : '');
-// Open a book's PDF once (the sheet starts it, «អាន» reuses it). Only the byte ranges that pages need are downloaded.
-const bookDocs = new Map();
-// fresh: the retry asks under a new address, skipping an error a browser kept from an older server
-function bookOpenDoc(book, ver, fresh) {
-  const url = bookPdfUrl(book, ver, fresh);
-  if (!bookDocs.has(url)) {
-    const p = loadPdfJs().then(pdfjs => pdfjs.getDocument({ url, disableAutoFetch: true, disableStream: true, rangeChunkSize: 262144, worker: window.houtlyPdfWorker || undefined }).promise);
-    p.catch(() => bookDocs.delete(url));
-    bookDocs.set(url, p);
-    for (const [k, v] of bookDocs) {
-      if (bookDocs.size <= 3) break;
-      if (k === url) continue;
-      bookDocs.delete(k);
-      v.then(d => { if (d !== BR.doc) d.destroy(); }).catch(() => {});
-    }
-  }
-  return bookDocs.get(url);
-}
-function bookStartPage(book, lang) {
-  const v = bookVersion(book, lang), p = bookProgress()[book.id];
-  if (!v || !p || !(p.pct < 0.995)) return 0;
-  const total = bookLay(book, v.pages).total;
-  const n = p.lang === lang && Number.isInteger(p.page) ? p.page : Math.round((Number(p.pct) || 0) * (total - 1));
-  return Math.max(0, Math.min(total - 1, n));
-}
-// Covers inside the book (decision 2026-12-16): when the Admin ticks «ក្របមុខ» / «ក្របក្រោយ», the reader adds a
-// front cover picture before the PDF pages and a back cover picture after them. Reader pages:
-// [front] + PDF pages + [one plain page, only so the back cover stands alone on PC] + [back].
-// Highlights and the contents list keep PDF page numbers; bookPdfIndex() turns a reader page into one.
-const bookFrontUrl = b => (b?.front_cover ? b.front_image_url || b.cover_url || '' : '');
-const bookBackUrl = b => (b?.back_cover ? b.back_image_url || '' : '');
-function bookLay(book = BR.book, pdfPages = BR.doc?.numPages || BR.ver?.pages || 0) {
-  const F = bookFrontUrl(book) ? 1 : 0, back = bookBackUrl(book) ? 1 : 0;
-  const blank = back && (F + pdfPages + 1) % 2 === 1 ? 1 : 0;
-  return { F, P: pdfPages, blank, back, total: F + pdfPages + blank + back };
-}
-function bookPageKind(n) {
-  const L = bookLay();
-  if (n < L.F) return 'front';
-  if (n < L.F + L.P) return 'pdf';
-  return L.back && n === L.total - 1 ? 'back' : 'blank';
-}
-const bookPdfIndex = n => n - bookLay().F;
-const bookImages = new Map();   // cover picture URL → loaded image
-function bookLoadImage(url) {
-  if (!bookImages.has(url)) {
-    const p = new Promise((res, rej) => { const img = new Image(); img.decoding = 'async'; img.onload = () => res(img); img.onerror = rej; img.src = url; });
-    p.catch(() => bookImages.delete(url));
-    bookImages.set(url, p);
-    if (bookImages.size > 8) bookImages.delete(bookImages.keys().next().value);
-  }
-  return bookImages.get(url);
-}
-function bookWarm(book, lang) { const v = bookVersion(book, lang); if (v) void bookOpenDoc(book, v).catch(() => {}); }
-// Two pages on PC (cover alone, then 1–2, 3–4 …); one page on a phone.
-const bookTwo = () => !bookIsPhone() && BR.spread === 'double';
-const bookCount = () => bookLay().total;
-const bookNorm = i => { i = Math.max(0, Math.min(bookCount() - 1, Number(i) || 0)); return bookTwo() && i > 0 && i % 2 === 0 ? i - 1 : i; };
-const bookView = i => (bookTwo() ? (i === 0 ? [0] : [i, i + 1].filter(n => n < bookCount())) : [i]);
-const bookNextOf = i => (bookTwo() ? (i === 0 ? 1 : i + 2) : i + 1);
-const bookPrevOf = i => (bookTwo() ? (i <= 1 ? 0 : i - 2) : i - 1);
-function bookSize() {
-  // the stage's own size (not its on-screen box, which is scaled while the book glides to a new size)
-  const st = $('bookStage'), r = { width: st.clientWidth, height: st.clientHeight };
-  const ratio = Number(BR.ver?.ratio) || 1.414, two = bookTwo();
-  const H = r.height - (bookIsPhone() ? 24 : 28);
-  let ph = H, pw = ph / ratio;
-  const maxW = two ? (r.width - 120 - 2) / 2 : r.width - (bookIsPhone() ? 12 : 120);
-  if (pw > maxW) { pw = maxW; ph = pw * ratio; }
-  return { pw: Math.floor(pw), ph: Math.floor(ph) };
-}
-// One page drawn into a canvas at a CSS width (device pixels for sharp text); recent pages are kept.
-// Paper colour (decision 2026-12-15): mixed into the drawn page itself (multiply), not laid over it with CSS
-// blending, which some graphics cards drop while a page turns (the page then looked blank).
-const BOOK_PAPER = { old: '#e9d3a6', aged: '#f3e6c9', white: '#fdfbf6' };
-const bookPaperKey = () => (BOOK_PAPER[$('bookReader')?.dataset.paper] ? $('bookReader').dataset.paper : 'white');
-function bookPageCanvas(n, cssW) {
-  const px = Math.min(3200, Math.round(cssW * bookDpr()));
-  const paper = bookPaperKey(), kind = bookPageKind(n), key = n + ':' + px + ':' + paper + ':' + kind;
-  if (!BR.cache.has(key)) {
-    const doc = BR.doc;
-    // a cover picture (fills the page) or the plain page before the back cover
-    const p = kind !== 'pdf' ? (async () => {
-      const c = document.createElement('canvas'); c.width = px; c.height = Math.round(px * (Number(BR.ver?.ratio) || 1.414));
-      const ctx = c.getContext('2d', { alpha: false }); ctx.fillStyle = BOOK_PAPER[paper]; ctx.fillRect(0, 0, c.width, c.height);
-      if (kind === 'blank') return c;
-      const img = await bookLoadImage(kind === 'front' ? bookFrontUrl(BR.book) : bookBackUrl(BR.book));
-      const sc = Math.max(c.width / img.naturalWidth, c.height / img.naturalHeight);
-      ctx.drawImage(img, (c.width - img.naturalWidth * sc) / 2, (c.height - img.naturalHeight * sc) / 2, img.naturalWidth * sc, img.naturalHeight * sc);
-      return c;
-    })() : doc.getPage(bookPdfIndex(n) + 1).then(async page => {
-      const base = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: px / base.width });
-      const c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
-      const ctx = c.getContext('2d', { alpha: false }); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
-      await page.render({ canvasContext: ctx, viewport: vp }).promise;
-      ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = BOOK_PAPER[paper]; ctx.fillRect(0, 0, c.width, c.height); ctx.globalCompositeOperation = 'source-over';
-      return c;
-    });
-    p.catch(() => BR.cache.delete(key));
-    BR.cache.set(key, p);
-    // keep memory small: only pages near the one being read
-    for (const k of BR.cache.keys()) if (Math.abs(Number(k.split(':')[0]) - BR.idx) > 6 || (Number(k.split(':')[1]) > px * 1.5 && !k.startsWith(n + ':'))) BR.cache.delete(k);
-  }
-  return BR.cache.get(key);
-}
-// A page that is still loading: the cover shows the stand-in Khmer book (Angkor Wat drawing), other pages soft paper.
-// A book read before: a small picture of the pages last shown is kept in this browser (last 6 books, ~20 KB a page),
-// so coming back shows those pages softly blurred at once, and they turn sharp when the real page is drawn.
-const BOOK_SNAP_BOOKS = 6;
-function bookSnapFor(n) {
-  const snap = BR.book && bookStore.get('snap', {})[BR.book.id];
-  return snap && snap.lang === BR.lang && snap.pages ? snap.pages[n] || '' : '';
-}
-let bookSnapTimer = 0;
-function bookSnapSave() {
-  clearTimeout(bookSnapTimer);
-  bookSnapTimer = setTimeout(() => {
-    try {
-      if (!BR.book) return;
-      const pages = {};
-      for (const sheet of $('bookHost').querySelectorAll('.book-spread:not(.is-leaving) .book-sheet[data-n]')) {
-        const c = sheet.querySelector('canvas'); if (!c || !c.width) continue;
-        const k = document.createElement('canvas'); k.width = 240; k.height = Math.round(240 * c.height / c.width);
-        k.getContext('2d').drawImage(c, 0, 0, k.width, k.height);
-        pages[sheet.dataset.n] = k.toDataURL('image/jpeg', 0.6);
-      }
-      if (!Object.keys(pages).length) return;
-      const all = bookStore.get('snap', {});
-      all[BR.book.id] = { lang: BR.lang, pages, at: Date.now() };
-      const keep = Object.entries(all).sort((a, b) => b[1].at - a[1].at).slice(0, BOOK_SNAP_BOOKS);
-      bookStore.set('snap', Object.fromEntries(keep));
-    } catch {}
-  }, 800);
-}
-function bookWaitHtml(n) {
-  if (BR.book && ['back', 'blank'].includes(bookPageKind(n))) return '<span class="book-wait" aria-hidden="true"></span>';
-  if (n === 0) return '<span class="book-wait is-cover" aria-hidden="true"><span class="book-wait-note">' + esc(marketplaceUiText('សូមរង់ចាំបន្តិច…')) + '</span></span>';
-  const snap = bookSnapFor(n);
-  // the page last seen (blurred), else soft lines of text on paper
-  return snap ? '<span class="book-wait has-snap" aria-hidden="true"><img src="' + snap + '" alt=""></span>' : '<span class="book-wait is-lines" aria-hidden="true"></span>';
-}
-function bookMakeSpread(ns) {
-  const S = BR.S, spread = document.createElement('div');
-  spread.className = 'book-spread' + (ns.length === 2 ? ' is-two' : '');
-  spread.dataset.key = ns.join(','); spread.dataset.w = String(S.pw);
-  ns.forEach(n => { const d = document.createElement('div'); d.className = 'book-sheet'; d.dataset.n = n; d.style.width = S.pw + 'px'; d.style.height = S.ph + 'px'; d.innerHTML = bookWaitHtml(n); bookMarksPaint(d); spread.appendChild(d); });
-  return spread;
-}
-// Highlighter: the reader drags over lines to mark them, like a marker pen on paper. Pages are pictures
-// (scanned books have no words to select), so a mark is a stroke kept with the page, in page units (0–1),
-// and stays with the page when it is zoomed or the screen changes. Kept with the reader's account (signed in only):
-// loaded when a book opens, saved page by page a moment after drawing (GET/PUT /api/library/books/:id/highlights).
-const BOOK_MARK_COLORS = { yellow: '#ffd400', green: '#4cd07d', pink: '#ff6fb5' };
-const BOOK_MARK_MAX = 200, BOOK_MARK_NUMBERS = 600;   // per page / per stroke (the server checks the same)
-function bookMarksFor(n) { return bookPageKind(n) === 'pdf' ? BR.marks?.[BR.lang]?.[bookPdfIndex(n)] || [] : []; }
-const bookMarkPending = new Map();   // 'bookId|lang|page' → strokes
-let bookMarkTimer = 0, bookMarkWarned = false;
-function bookMarksSave(n, list) {
-  if (bookPageKind(n) !== 'pdf') return;
-  n = bookPdfIndex(n);
-  BR.marks = BR.marks || {}; BR.marks[BR.lang] = BR.marks[BR.lang] || {};
-  if (list.length) BR.marks[BR.lang][n] = list; else delete BR.marks[BR.lang][n];
-  bookMarkPending.set(BR.book.id + '|' + BR.lang + '|' + n, list);
-  clearTimeout(bookMarkTimer); bookMarkTimer = setTimeout(bookMarksFlush, 700);
-  bookMarksRenderList();
-}
-async function bookMarksFlush() {
-  clearTimeout(bookMarkTimer);
-  const jobs = [...bookMarkPending.entries()]; bookMarkPending.clear();
-  for (const [key, strokes] of jobs) {
-    const [id, lang, page] = key.split('|');
-    try { await api('/api/library/books/' + encodeURIComponent(id) + '/highlights/' + lang + '/' + page, { method: 'PUT', body: JSON.stringify({ strokes }), silent: true }); }
-    catch (error) { if (!bookMarkWarned) { bookMarkWarned = true; toast('មិនអាចរក្សាទុកហាយឡាយបានទេ។', 'error'); } }
-  }
-}
-async function bookMarksLoad() {
-  const book = BR.book; BR.marks = {}; bookMarksRenderList();
-  if (!book || !state.session) return;
-  try {
-    const res = await api('/api/library/books/' + encodeURIComponent(book.id) + '/highlights', { silent: true });
-    if (BR.book !== book) return;
-    BR.marks = res?.data || {};
-    $('bookHost').querySelectorAll('.book-spread .book-sheet[data-n]').forEach(sheet => bookMarksPaint(sheet));
-    bookMarksRenderList();
-  } catch { if (BR.book === book) toast('មិនអាចផ្ទុកហាយឡាយបានទេ។', 'error'); }
-}
-// «ហាយឡាយរបស់ខ្ញុំ»: the pages of this book (this language) that have highlights; a tap goes there.
-function bookMarksRenderList() {
-  const box = $('bookMarksMenu'); if (!box) return;
-  const pages = Object.entries(BR.marks?.[BR.lang] || {}).filter(([, l]) => l.length).sort((a, b) => a[0] - b[0]);
-  box.hidden = !pages.length;
-  $('bookMarksCount').textContent = pages.length ? String(pages.length) : '';
-  const F = bookLay().F;
-  $('bookMarksList').innerHTML = pages.map(([n, l]) => '<li><button type="button" data-book-page="' + (Number(n) + F) + '"><i class="book-mk-dot is-' + esc(l[l.length - 1].c) + '"></i>' + esc(marketplaceUiText('ទំព័រ ' + (Number(n) + 1) + ' · ហាយឡាយ ' + l.length)) + '</button></li>').join('');
-}
-function bookMarksSvg(list) {
-  const h = 1000 * (Number(BR.ver?.ratio) || 1.414);
-  // one group per colour and strength, so strokes that cross do not get darker
-  const keys = [...new Set(list.map(m => m.c + '|' + (m.o || 40)))];
-  const groups = keys.map(k => {
-    const [c, o] = k.split('|');
-    const lines = list.filter(m => m.c + '|' + (m.o || 40) === k).map(m => '<polyline points="' + m.p.map((v, i) => (i % 2 ? v * h : v * 1000).toFixed(1)).join(' ') + '"/>').join('');
-    return '<g stroke="' + (BOOK_MARK_COLORS[c] || BOOK_MARK_COLORS.yellow) + '" opacity="' + (Number(o) / 100) + '">' + lines + '</g>';
-  }).join('');
-  return '<svg class="book-marks" viewBox="0 0 1000 ' + h.toFixed(0) + '" preserveAspectRatio="none" aria-hidden="true">' + groups + '</svg>';
-}
-function bookMarksPaint(sheet, extra) {
-  sheet.querySelector('.book-marks')?.remove();
-  const list = bookMarksFor(Number(sheet.dataset.n)).concat(extra ? [extra] : []);
-  if (list.length) sheet.insertAdjacentHTML('beforeend', bookMarksSvg(list));
-}
-// Put a drawn page into its sheet. how: 'magic' (the cover appears little by little, with light passing over it), 'fade' or '' (at once).
-function bookPutCanvas(sheet, c, how) {
-  sheet.querySelector('canvas')?.remove();
-  c.classList.remove('is-magic', 'is-fade');
-  const wait = sheet.querySelector('.book-wait');
-  if (wait && how && !prefersReducedMotion()) c.classList.add(how === 'magic' ? 'is-magic' : 'is-fade');
-  sheet.appendChild(c);
-  if (!wait) return;
-  if (c.classList.contains('is-magic')) {
-    sheet.insertAdjacentHTML('beforeend', '<i class="book-glint" aria-hidden="true"></i>');
-    setTimeout(() => { if (wait.parentNode !== sheet) return; wait.remove(); sheet.querySelector('.book-glint')?.remove(); c.classList.remove('is-magic'); }, 1400);
-  } else setTimeout(() => { if (wait.parentNode === sheet) wait.remove(); c.classList.remove('is-fade'); }, c.classList.contains('is-fade') ? 850 : 0);
-}
-// What a turning leaf shows for a page: a copy of its drawing, or (not drawn yet) a copy of its waiting page.
-function bookTurnFace(c) {
-  if (!c) return null;
-  if (c.tagName === 'CANVAS') return bookCloneCanvas(c);
-  return c.querySelector('.book-wait')?.cloneNode(true) || null;
-}
-function bookCloneCanvas(c) {
-  if (!c) return null;
-  const k = document.createElement('canvas'); k.width = c.width; k.height = c.height;
-  k.getContext('2d').drawImage(c, 0, 0); return k;
-}
-// The page turn: a leaf turns around the spine and shows the next page on its back (one page: it lifts away);
-// cover ↔ inside: the cover swings open (or shut) while the book slides to the middle.
-// The new pages lie ready underneath (same shadows and spine as after the turn), so nothing jumps when the leaf lands;
-// the old pages stay on screen until the leaf is ready.
-let bookTurnEnd = null;
-function bookFinishTurn() { const f = bookTurnEnd; bookTurnEnd = null; f?.(); }
-function bookTurnAnim(spread, old, dir, filled) {
-  const host = $('bookHost'), pw = BR.S.pw, ph = BR.S.ph, n1 = old.children.length, n2 = spread.children.length, cover = n1 !== n2;
-  const oldC = [...old.querySelectorAll('.book-sheet')].map(x => x.querySelector('canvas') || x);
-  let overlay = null, timer = 0;
-  // the old pages, where they were on screen (the book is wider or narrower now when the cover opens or shuts)
-  old.classList.add('is-leaving'); old.style.left = (cover ? (n1 < n2 ? pw / 2 : -pw / 2) : 0) + 'px';
-  host.appendChild(old);
-  if (cover) spread.classList.add('is-turning');
-  const end = () => { clearTimeout(timer); overlay?.remove(); old.remove(); spread.classList.remove('is-turning'); };
-  bookTurnEnd = end;
-  // The leaf turns at once (decision 2026-12-15, owner: waiting before the turn felt stuck). A page not drawn yet
-  // shows as its skeleton (soft lines of text with a quick shine, or the blurred page last seen), never blank paper,
-  // and the real page fades in when ready.
-  Promise.race([filled, new Promise(res => setTimeout(res, 80))]).then(() => {
-    if (bookTurnEnd !== end) return;
-    // a sheet without its drawing yet stands in for it (its waiting page is copied)
-    const newC = [...spread.querySelectorAll('.book-sheet')].map(x => x.querySelector('canvas') || x);
-    const page = (c, left, side) => { const d = document.createElement('div'); d.className = 'book-sheet book-under ' + side; d.style.cssText = 'left:' + left + 'px;width:' + pw + 'px;height:' + ph + 'px'; const k = bookTurnFace(c); if (k) d.appendChild(k); const m = c?.tagName === 'CANVAS' && c.parentElement?.querySelector('.book-marks'); if (m) d.appendChild(m.cloneNode(true)); return d; };
-    const face = (c, cls) => { const f = document.createElement('div'); f.className = 'book-face ' + cls; const k = bookTurnFace(c); if (k) f.appendChild(k); const m = c?.tagName === 'CANVAS' && c.parentElement?.querySelector('.book-marks'); if (m) f.appendChild(m.cloneNode(true)); f.insertAdjacentHTML('beforeend', '<i class="book-shade"></i>'); return f; };
-    overlay = document.createElement('div'); overlay.className = 'book-turn' + (cover ? ' is-cover' : n2 === 1 ? ' is-single' : '');
-    const leaf = document.createElement('div'); leaf.className = 'book-leaf'; leaf.style.cssText = 'width:' + pw + 'px;height:' + ph + 'px';
-    // like a real page (decision 2026-12-15): lifted slowly, faster through the middle, laid down gently
-    let from = 0, to = 0, x0 = 0, x1 = 0, left = 0, ms = 1000;
-    // the front cover (page 0) and the last page alone (the back of the book) both sit in the middle when the book is shut
-    const front = (dir > 0 ? old : spread).dataset.key === '0';
-    if (cover && !front) {
-      left = pw; ms = 1150;
-      // into the last page: the right page turns over onto it, then the shut book slides to the middle; out of it: the reverse
-      if (dir > 0) { overlay.append(page(oldC[0], 0, 'is-left')); leaf.append(face(oldC[1], 'front'), face(newC[0], 'back')); to = -180; x0 = -pw / 2; }
-      else { overlay.append(page(newC[0], 0, 'is-left')); leaf.append(face(newC[1], 'front'), face(oldC[0], 'back')); from = -180; x0 = pw / 2; }
-    } else if (cover) {
-      left = pw; ms = 1150; x0 = -pw / 2;
-      if (dir > 0) { overlay.append(page(newC[1], pw, 'is-right')); leaf.append(face(oldC[0], 'front is-cover'), face(newC[0], 'back')); to = -180; }
-      else { overlay.append(page(oldC[1], pw, 'is-right')); leaf.append(face(newC[0], 'front is-cover'), face(oldC[0], 'back')); from = -180; x1 = -pw; }
-    } else if (n2 === 2) {
-      left = pw;
-      if (dir > 0) { overlay.append(page(oldC[0], 0, 'is-left')); leaf.append(face(oldC[1], 'front'), face(newC[0], 'back')); to = -180; }
-      else { overlay.append(page(oldC[1], pw, 'is-right')); leaf.append(face(newC[1], 'front'), face(oldC[0], 'back')); from = -180; }
-    } else if (dir > 0) { leaf.append(face(oldC[0], 'front')); to = -100; }
-    else { overlay.append(page(oldC[0], 0, '')); leaf.append(face(newC[0], 'front')); from = -100; }
-    leaf.style.left = left + 'px';
-    overlay.appendChild(leaf);
-    overlay.style.transform = 'translateX(' + x0 + 'px)'; leaf.style.transform = 'rotateY(' + from + 'deg)';
-    overlay.style.setProperty('--book-turn-ms', ms + 'ms');
-    host.appendChild(overlay); old.remove(); void overlay.offsetWidth;
-    overlay.classList.add('go');
-    overlay.style.transform = 'translateX(' + x1 + 'px)'; leaf.style.transform = 'rotateY(' + to + 'deg)';
-    timer = setTimeout(() => { if (bookTurnEnd === end) bookTurnEnd = null; end(); }, ms + 40);
-  });
-}
-async function bookShow(i, dir = 0) {
-  if (!BR.doc) return;
-  const token = BR.token;
-  bookFinishTurn();
-  i = bookNorm(i); BR.idx = i;
-  const ns = bookView(i), S = BR.S;
-  bookResetZoom();
-  const host = $('bookHost');
-  const old = host.querySelector('.book-spread');
-  // the stand-in shown while the book opened is kept, so the first page appears in place
-  const keep = !dir && old && old.dataset.key === ns.join(',') && old.dataset.w === String(S.pw);
-  const spread = keep ? old : bookMakeSpread(ns);
-  const turn = Boolean(dir && old && !prefersReducedMotion());
-  if (!keep) { if (!turn) old?.remove(); host.insertBefore(spread, host.firstChild); }
-  bookApplyZoom();
-  bookUpdateNav(); bookSaveProgress(); requestAnimationFrame(bookPlaceArrows);
-  const magic = BR.reveal, quiet = BR.quiet; BR.reveal = false; BR.quiet = false;
-  const t0 = performance.now();
-  const filled = Promise.all(ns.map(async n => {
-    try {
-      const c = await bookPageCanvas(n, S.pw);
-      if (token !== BR.token || BR.idx !== i) return;
-      const sheet = spread.querySelector('[data-n="' + n + '"]'); if (!sheet) return;
-      // a page that was ready (drawn ahead) appears at once; only a page that had to load fades in
-      bookPutCanvas(sheet, c, magic ? 'magic' : quiet ? '' : spread.classList.contains('is-turning') || performance.now() - t0 < 90 ? '' : 'fade');
-    } catch (error) { if (token === BR.token) toast('មិនអាចផ្ទុកទំព័រសៀវភៅបានទេ។ សូមព្យាយាមម្ដងទៀត។', 'error'); }
-  }));
-  if (turn) bookTurnAnim(spread, old, dir, filled);
-  await filled;
-  if (token !== BR.token || BR.idx !== i) return;
-  bookSnapSave();
-  // draw what comes next (and the page before) ahead of time
-  // the very next pages (both ways) at once, then one more spread forward
-  const near = [bookNextOf(i), bookPrevOf(i)].flatMap(bookView.bind(null)).filter(n => n >= 0 && n < bookCount());
-  await Promise.all(near.map(n => bookPageCanvas(n, S.pw).catch(() => {})));
-  const more = bookView(bookNextOf(bookNextOf(i))).filter(n => n >= 0 && n < bookCount());
-  for (const n of more) { if (token !== BR.token || BR.idx !== i) return; try { await bookPageCanvas(n, S.pw); } catch {} }
-}
-const bookTurn = dir => {
-  if (!BR.doc) return;
-  const n = dir > 0 ? bookNextOf(BR.idx) : bookPrevOf(BR.idx);
-  if (n < 0 || n >= bookCount()) return;
-  void bookShow(n, dir);
-};
-const bookGoTo = n => { if (BR.doc) void bookShow(n, 0); };
-// ---- zoom & move: one transform on #bookHost; centered when it fits, otherwise kept inside the screen ----
-const BOOK_ZMAX = 2.5, BOOK_ZSTEP = 1.25;
-function bookZoomLabel() { const b = $('bookZoomLevel'); if (b) { b.textContent = Math.round(BR.z * 100) + '%'; b.disabled = BR.z <= 1; } }
-function bookApplyZoom(anim) {
-  const host = $('bookHost'), spread = host.querySelector('.book-spread'), stage = $('bookStage');
-  if (!spread) return;
-  const r = { width: stage.clientWidth, height: stage.clientHeight }, w = spread.offsetWidth * BR.z, h = spread.offsetHeight * BR.z;
-  BR.tx = w <= r.width ? (r.width - w) / 2 : Math.max(r.width - w, Math.min(0, BR.tx));
-  BR.ty = h <= r.height ? (r.height - h) / 2 : Math.max(r.height - h, Math.min(0, BR.ty));
-  host.classList.toggle('anim', Boolean(anim));
-  host.style.transform = 'translate(' + BR.tx + 'px,' + BR.ty + 'px) scale(' + BR.z + ')';
-  stage.classList.toggle('can-move', BR.z > 1);
-  $('bookReader').classList.toggle('is-zoomed', BR.z > 1);
-  bookZoomLabel();
-  if (BR.mark) BR.markCursor?.();
-  clearTimeout(bookSharpTimer);
-  if (BR.z > 1.05) bookSharpTimer = setTimeout(bookSharpen, 260);
-}
-function bookZoomAt(nz, cx, cy, anim) {
-  nz = Math.max(1, Math.min(BOOK_ZMAX, nz)); if (Math.abs(nz - 1) < 0.04) nz = 1;
-  const r = $('bookStage').getBoundingClientRect();
-  const px = (cx - r.left - BR.tx) / BR.z, py = (cy - r.top - BR.ty) / BR.z;
-  BR.tx = cx - r.left - px * nz; BR.ty = cy - r.top - py * nz; BR.z = nz;
-  bookApplyZoom(anim);
-}
-function bookResetZoom() { BR.z = 1; $('bookStage')?.classList.remove('can-move'); $('bookReader')?.classList.remove('is-zoomed'); bookZoomLabel(); }
-// zoomed in: draw the shown pages again at the zoomed size, so the text stays sharp
-async function bookSharpen() {
-  const i = BR.idx, w = BR.S.pw * BR.z;
-  for (const sheet of $('bookHost').querySelectorAll('.book-spread:not(.is-leaving) .book-sheet[data-n]')) {
-    const n = Number(sheet.dataset.n), cur = sheet.querySelector('canvas');
-    if (cur && cur.width >= Math.min(3200, w * bookDpr()) * 0.95) continue;
-    try {
-      const c = await bookPageCanvas(n, w);
-      if (BR.idx !== i || !sheet.isConnected) return;
-      bookPutCanvas(sheet, c, '');
-    } catch {}
-  }
-}
-let bookProgressTimer = 0;
-function bookSaveProgress() {
-  const userId = state.session?.user?.id || null;
-  if (!userId || !BR.book || !BR.doc) return;
-  const count = bookCount(), i = BR.idx;
-  const progress = {
-    lang: BR.lang,
-    page: i,
-    pct: count > 1 ? Math.round(i / (count - 1) * 1000) / 1000 : 1,
-    at: Date.now()
-  };
-  library.progress = { ...bookProgress(), [BR.book.id]: progress };
-  library.progressUserId = userId;
-
-  window.clearTimeout(bookProgressTimer);
-  const bookId = BR.book.id;
-  bookProgressTimer = window.setTimeout(async () => {
-    bookProgressTimer = 0;
-    if (state.session?.user?.id !== userId) return;
-    try {
-      await api('/api/library/books/' + encodeURIComponent(bookId) + '/progress', {
-        method: 'PUT',
-        body: JSON.stringify({ lang: progress.lang, page: progress.page, pct: progress.pct }),
-        silent: true
-      });
-    } catch (error) {
-      if (state.session?.user?.id === userId) console.warn('Could not save account reading progress:', error.message);
-    }
-  }, 500);
-}
-function bookUpdateNav() {
-  const count = bookCount(), i = BR.idx, ns = bookView(i);
-  const slider = $('bookSlider');
-  if (slider) { slider.max = String(Math.max(0, count - 1)); if (document.activeElement !== slider) slider.value = String(i); }
-  const pos = $('bookPos');
-  if (pos) pos.textContent = i === 0 ? marketplaceUiText('ក្របសៀវភៅ') : marketplaceUiText('ទំព័រ ' + (ns[ns.length - 1] + 1) + '/' + count);
-  const atStart = i <= 0, atEnd = bookNextOf(i) >= count;
-  $('bookPrev').disabled = atStart; $('bookNext').disabled = atEnd;
-  $('bookArrowPrev').disabled = atStart; $('bookArrowNext').disabled = atEnd;
-  $('bookReaderSpread').hidden = bookIsPhone();
-  document.querySelectorAll('#bookReaderSpread [data-sp]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sp === (bookTwo() ? 'double' : 'single'))));
-}
-function bookLayout() { BR.S = bookSize(); BR.cache.clear(); }
-function bookRenderLangs() {
-  const langs = bookLangs(BR.book), seg = $('bookReaderLangs');
-  seg.hidden = langs.length < 2;
-  seg.innerHTML = langs.map(l => '<button type="button" data-book-lang="' + l + '" aria-pressed="' + (l === BR.lang) + '" data-user-content>' + BOOK_LANG_SHORT[l] + '</button>').join('');
-}
-function bookRenderToc() {
-  const list = BR.ver.toc || [];
-  $('bookReaderTocBtn').closest('.book-toc').hidden = !list.length;
-  const F = bookLay().F;
-  $('bookReaderToc').innerHTML = list.map(c => '<li><button type="button" data-book-page="' + (Number(c.p) + F) + '" data-user-content>' + esc(c.t) + '</button></li>').join('');
-}
-async function bookLoadVersion(lang, start) {
-  const token = ++BR.token;
-  BR.lang = lang; BR.ver = bookVersion(BR.book, lang);
-  $('bookReaderTitle').textContent = BR.ver.title;
-  bookRenderLangs(); bookRenderToc(); bookMarksRenderList();
-  let doc;
-  // one quiet retry (a server waking up, a slow Telegram download) before telling the reader
-  try { doc = await bookOpenDoc(BR.book, BR.ver).catch(async () => { await new Promise(r => setTimeout(r, 1500)); if (token !== BR.token) throw new Error('closed'); return bookOpenDoc(BR.book, BR.ver, Date.now().toString(36)); }); }
-  catch (error) { if (token === BR.token) { toast('មិនអាចផ្ទុកសៀវភៅបានទេ។ សូមព្យាយាមម្ដងទៀត។', 'error'); closeBook(); } return; }
-  if (token !== BR.token) return;
-  BR.doc = doc; bookLayout();
-  await bookShow(start, 0);
-}
-function bookSetLang(lang) {
-  if (!BR.book || !bookVersion(BR.book, lang)) return;
-  const frac = bookCount() > 1 ? BR.idx / (bookCount() - 1) : 0;
-  const pages = bookVersion(BR.book, lang).pages;
-  void bookLoadVersion(lang, BR.idx === 0 ? 0 : Math.round(frac * (pages - 1)));
-}
-
-const bookFullCan = () => Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled);
-const bookFullOn = () => Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-function bookFullscreen(on) {
-  try {
-    const r = $('bookReader');
-    if (on && !bookFullOn() && bookFullCan()) { const p = r.requestFullscreen ? r.requestFullscreen({ navigationUI: 'hide' }) : r.webkitRequestFullscreen?.(); p?.catch?.(() => {}); return true; }
-    else if (!on && bookFullOn()) { const p = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen?.(); p?.catch?.(() => {}); }
-  } catch {}
-  return false;
-}
-// While the screen grows into full screen (or back), the book stays where it is; once the size is final it is
-// measured once and glides (grows or shrinks) to its new place, so it never jumps.
-let bookSettleTimer = 0;
-function bookSettle(ms) {
-  clearTimeout(bookSettleTimer);
-  bookSettleTimer = setTimeout(() => { bookSettleTimer = 0; if (BR.book) bookGlideRelayout(); }, ms);
-}
-function bookGlideRelayout() {
-  const stage = $('bookStage'), before = $('bookHost').querySelector('.book-spread')?.getBoundingClientRect();
-  bookRelayout();
-  const after = $('bookHost').querySelector('.book-spread')?.getBoundingClientRect();
-  if (!before || !after || !after.height || prefersReducedMotion()) return;
-  const s = before.height / after.height, dx = before.left + before.width / 2 - (after.left + after.width / 2), dy = before.top + before.height / 2 - (after.top + after.height / 2);
-  if (Math.abs(s - 1) < 0.01 && Math.abs(dx) < 2 && Math.abs(dy) < 2) return;
-  const sr = stage.getBoundingClientRect();
-  stage.style.transition = 'none';
-  stage.style.transformOrigin = (after.left + after.width / 2 - sr.left) + 'px ' + (after.top + after.height / 2 - sr.top) + 'px';
-  stage.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
-  void stage.offsetWidth;
-  stage.style.transition = 'transform .38s cubic-bezier(.3,.7,.2,1)';
-  stage.style.transform = '';
-  setTimeout(() => { stage.style.transition = ''; stage.style.transformOrigin = ''; }, 420);
-}
-async function openBook(id) {
-  const book = library.list.find(b => b.id === id);
-  if (!book || !bookLangs(book).length) return;
-  const going = bookFullscreen(true);   // still inside the tap on «អាន», which browsers require
-  if (going) bookSettle(700);
-  BR.book = book; BR.doc = null; BR.cache.clear();
-  await bookProgressLoad();
-  if (BR.book !== book) return;
-  bookCountRead(book);
-  void bookMarksLoad();
-  const reader = $('bookReader');
-  if (bookCloseTimer) { clearTimeout(bookCloseTimer); bookCloseTimer = 0; reader.classList.remove('is-closing'); }
-  reader.hidden = false; reader.setAttribute('aria-hidden', 'false');
-  document.documentElement.classList.add('book-reading');
-  $('bookHost').innerHTML = '';
-  if (!BR.release) BR.release = overlayBackGuard(() => { BR.release = null; closeBook(); });
-  bookPeek(3000);
-  const lang = bookPickLang(book), start = bookStartPage(book, lang);
-  BR.lang = lang; BR.ver = bookVersion(book, lang); BR.S = bookSize(); BR.idx = bookNorm(start); BR.reveal = true;
-  $('bookHost').appendChild(bookMakeSpread(bookView(BR.idx))); bookApplyZoom();
-  await bookLoadVersion(lang, start);
-}
-// Leaving the book: full screen ends, then the reader fades away over the books page (0.35 s) instead of vanishing.
-let bookCloseTimer = 0;
-function closeBook() {
-  bookFullscreen(false);
-  BR.token += 1;
-  BR.book = null; BR.doc = null; BR.cache.clear(); bookResetZoom();
-  const reader = $('bookReader');
-  reader.setAttribute('aria-hidden', 'true'); reader.classList.remove('ui', 'peek');
-  document.documentElement.classList.remove('book-reading');
-  clearTimeout(bookCloseTimer);
-  const hide = () => { bookCloseTimer = 0; reader.hidden = true; reader.classList.remove('is-closing'); $('bookHost').innerHTML = ''; $('bookHost').style.transform = ''; };
-  if (prefersReducedMotion()) hide(); else { reader.classList.add('is-closing'); bookCloseTimer = setTimeout(hide, 350); }
-  $('bookReaderToc').hidden = true; $('bookReaderTocBtn').setAttribute('aria-expanded', 'false');
-  bookFinishTurn(); BR.reveal = false;
-  clearTimeout(bookSettleTimer); bookSettleTimer = 0;
-  if (bookMarkPending.size) void bookMarksFlush();
-  $('bookMarksList').hidden = true; $('bookMarksBtn').setAttribute('aria-expanded', 'false');
-  BR.mark = null; reader.classList.remove('marking'); $('bookStage').style.cursor = ''; $('bookMarkTools').hidden = true; $('bookMarkBtn').setAttribute('aria-pressed', 'false');
-  const release = BR.release; BR.release = null; release?.();
-  renderBooksGrid();
-}
-// The screen changed size (full screen on/off, window resized): the book is measured again and stays in the middle.
-// The same pages keep their drawn picture, only resized, until the sharper drawing at the new size replaces it
-// (no flash of the waiting page). Also while the book is still loading, so the stand-in is the right size too.
-function bookRelayout() {
-  if (!BR.book) return;
-  bookFinishTurn();
-  const host = $('bookHost'), S = bookSize(), ns = bookView(BR.idx), key = ns.join(',');
-  const spread = host.querySelector('.book-spread');
-  const same = spread && spread.dataset.key === key;
-  if (same && BR.S && S.pw === BR.S.pw && S.ph === BR.S.ph) { bookApplyZoom(); requestAnimationFrame(bookPlaceArrows); return; }
-  BR.S = S; BR.cache.clear(); bookResetZoom();
-  if (same) {
-    spread.dataset.w = String(S.pw);
-    spread.querySelectorAll('.book-sheet').forEach(d => { d.style.width = S.pw + 'px'; d.style.height = S.ph + 'px'; });
-  } else if (!BR.doc) {
-    host.innerHTML = ''; host.appendChild(bookMakeSpread(ns));
-  }
-  bookApplyZoom(); requestAnimationFrame(bookPlaceArrows);
-  if (BR.doc) { BR.quiet = same; void bookShow(BR.idx, 0); }
-}
-// Phone: the ‹ › buttons sit in the empty space under the page (not on it), at its left and right edges.
-function bookPlaceArrows() {
-  const reader = $('bookReader'), spread = $('bookHost')?.querySelector('.book-spread');
-  if (!reader || !spread || reader.hidden || BR.z > 1) return;
-  const r = spread.getBoundingClientRect();
-  const below = window.innerHeight - r.bottom;
-  const under = window.matchMedia('(max-width: 640px)').matches && below >= 64;
-  reader.classList.toggle('arrows-under', under);
-  if (!under) return;
-  reader.style.setProperty('--book-arrow-top', Math.round(r.bottom + Math.min(18, (below - 40) / 3)) + 'px');
-  reader.style.setProperty('--book-arrow-left', Math.round(Math.max(8, r.left)) + 'px');
-  reader.style.setProperty('--book-arrow-right', Math.round(Math.max(8, window.innerWidth - r.right)) + 'px');
-}
-// A tap shows a small see-through button; tapping it opens the full controls.
-function bookPeek(ms = 2400) {
-  const r = $('bookReader');
-  if (BR.mark) return;
-  if (r.classList.contains('ui')) { bookShowUI(); return; }
-  r.classList.add('peek');
-  clearTimeout(bookUiTimer);
-  bookUiTimer = setTimeout(() => { if (document.activeElement?.id !== 'bookReaderPeek') r.classList.remove('peek'); }, ms);
-}
-function bookShowUI(ms = 2800) {
-  const r = $('bookReader');
-  if (BR.mark) return;
-  r.classList.remove('peek');
-  r.classList.add('ui');
-  clearTimeout(bookUiTimer);
-  bookUiTimer = setTimeout(() => {
-    if (!$('bookReaderToc').hidden || !$('bookMarksList').hidden || document.activeElement?.id === 'bookSlider') return bookShowUI();
-    r.classList.remove('ui');
-  }, ms);
-}
-function bookHideUI() { clearTimeout(bookUiTimer); $('bookReader').classList.remove('ui', 'peek'); $('bookReaderToc').hidden = true; $('bookReaderTocBtn').setAttribute('aria-expanded', 'false'); $('bookMarksList').hidden = true; $('bookMarksBtn').setAttribute('aria-expanded', 'false'); }
-function bookTapToggle() { if ($('bookReader').classList.contains('ui')) bookHideUI(); else bookPeek(); }
-
-function bindBookReader() {
-  const reader = $('bookReader'); if (!reader) return;
-  $('bookReaderClose').addEventListener('click', () => closeBook());
-  $('bookReaderBack')?.addEventListener('click', e => { e.stopPropagation(); closeBook(); });
-  $('bookNext').addEventListener('click', () => bookTurn(1));
-  $('bookPrev').addEventListener('click', () => bookTurn(-1));
-  $('bookArrowNext').addEventListener('click', e => { e.stopPropagation(); bookTurn(1); });
-  $('bookArrowPrev').addEventListener('click', e => { e.stopPropagation(); bookTurn(-1); });
-  const zoomStep = f => { const r = $('bookStage').getBoundingClientRect(); bookZoomAt(BR.z * f, r.left + r.width / 2, r.top + r.height / 2, true); };
-  $('bookZoomIn').addEventListener('click', () => zoomStep(BOOK_ZSTEP));
-  $('bookZoomOut').addEventListener('click', () => zoomStep(1 / BOOK_ZSTEP));
-  $('bookZoomLevel').addEventListener('click', () => { bookResetZoom(); bookApplyZoom(true); });
-  $('bookReaderLangs').addEventListener('click', e => {
-    const b = e.target.closest('[data-book-lang]'); if (!b || !BR.book || b.dataset.bookLang === BR.lang) return;
-    const chosen = bookStore.get('chosen', {}); chosen[BR.book.id] = b.dataset.bookLang; bookStore.set('chosen', chosen);
-    bookSetLang(b.dataset.bookLang);
-  });
-  // «ពណ៌ក្រដាស»: old book / half old / soft white — a tint laid over the pages (text stays dark)
-  const paper = p => { $('bookReader').dataset.paper = p; document.querySelectorAll('#bookReaderPaper [data-paper]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.paper === p))); };
-  paper(['old', 'aged', 'white'].includes(bookStore.get('paper', 'white')) ? bookStore.get('paper', 'white') : 'white');
-  $('bookReaderPaper').addEventListener('click', e => {
-    const b = e.target.closest('[data-paper]'); if (!b || b.dataset.paper === $('bookReader').dataset.paper) return;
-    bookStore.set('paper', b.dataset.paper); paper(b.dataset.paper); bookShowUI(4000);
-    // draw the shown pages again in the new colour, in place (the old drawing stays until the new one is ready)
-    if (BR.book && BR.doc) { bookFinishTurn(); BR.cache.clear(); BR.quiet = true; void bookShow(BR.idx, 0); }
-  });
-  // full screen (no address bar): on when a book opens, ⛶ switches; browsers that cannot (iPhone) hide the button
-  $('bookReaderFull').hidden = !bookFullCan();
-  $('bookReaderFull').addEventListener('click', e => { e.stopPropagation(); bookFullscreen(!bookFullOn()); });
-  const fullSync = () => { const on = bookFullOn(), b = $('bookReaderFull'); b.classList.toggle('is-on', on); const t = marketplaceUiText(on ? 'ចេញពីពេញអេក្រង់' : 'ពេញអេក្រង់'); b.title = t; b.setAttribute('aria-label', t); };
-  // full screen on/off: measure the book again at once (the window resize wait would show it at the old size first)
-  const fullChange = () => { fullSync(); if (BR.book) bookSettle(380); };
-  document.addEventListener('fullscreenchange', fullChange); document.addEventListener('webkitfullscreenchange', fullChange);
-  $('bookReaderSpread').addEventListener('click', e => {
-    const b = e.target.closest('[data-sp]'); if (!b || b.dataset.sp === BR.spread) return;
-    BR.spread = b.dataset.sp; bookStore.set('spread', BR.spread); bookRelayout();
-  });
-  $('bookReaderTocBtn').addEventListener('click', () => {
-    const toc = $('bookReaderToc'); toc.hidden = !toc.hidden;
-    $('bookReaderTocBtn').setAttribute('aria-expanded', String(!toc.hidden)); bookShowUI(6000);
-  });
-  $('bookMarksBtn').addEventListener('click', () => {
-    const list = $('bookMarksList'); list.hidden = !list.hidden;
-    $('bookMarksBtn').setAttribute('aria-expanded', String(!list.hidden)); bookShowUI(6000);
-  });
-  $('bookMarksList').addEventListener('click', e => {
-    const b = e.target.closest('[data-book-page]'); if (!b) return;
-    $('bookMarksList').hidden = true; $('bookMarksBtn').setAttribute('aria-expanded', 'false');
-    bookGoTo(b.dataset.bookPage);
-  });
-  $('bookReaderToc').addEventListener('click', e => {
-    const b = e.target.closest('[data-book-page]'); if (!b) return;
-    $('bookReaderToc').hidden = true; $('bookReaderTocBtn').setAttribute('aria-expanded', 'false');
-    bookGoTo(b.dataset.bookPage);
-  });
-  const slider = $('bookSlider');
-  slider.addEventListener('input', () => { $('bookPos').textContent = marketplaceUiText('ទំព័រ ' + (Number(slider.value) + 1) + '/' + (bookCount() || 1)); bookShowUI(); });
-  slider.addEventListener('change', () => { bookGoTo(slider.value); slider.blur(); });
-  // No copying: no right-click, dragging, copy/cut, or save/print shortcuts while reading.
-  const block = e => { if (!BR.book) return; e.preventDefault(); toast('មិនអនុញ្ញាតឲ្យចម្លង ឬទាញយកអត្ថបទទេ', 'warning'); };
-  ['copy', 'cut', 'contextmenu', 'dragstart'].forEach(ev => reader.addEventListener(ev, block));
-  reader.addEventListener('selectstart', e => { if (BR.book) e.preventDefault(); });
-  document.addEventListener('keydown', e => {
-    if (!BR.book) return;
-    if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 's', 'p', 'u'].includes(String(e.key).toLowerCase())) { e.preventDefault(); e.stopPropagation(); toast('មិនអនុញ្ញាតឲ្យចម្លង ឬទាញយកអត្ថបទទេ', 'warning'); return; }
-    if (e.key === 'Escape') { e.preventDefault(); closeBook(); return; }
-    if (e.target.matches?.('input, select, textarea')) return;
-    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); bookTurn(1); }
-    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); bookTurn(-1); }
-    else if (e.key === '+' || e.key === '=') zoomStep(BOOK_ZSTEP);
-    else if (e.key === '-') zoomStep(1 / BOOK_ZSTEP);
-    else if (e.key === '0') { bookResetZoom(); bookApplyZoom(true); }
-    else if (e.key === 'Tab') bookShowUI(4000);
-  }, true);
-  window.addEventListener('beforeprint', () => { if (BR.book) $('bookHost').style.visibility = 'hidden'; });
-  window.addEventListener('afterprint', () => { $('bookHost').style.visibility = ''; });
-  // Gestures on the page area: swipe / drag (not zoomed) turns the page; zoomed, drag moves it;
-  // two fingers zoom; mouse wheel zooms at the pointer; double tap / double click zooms in or out; one tap shows the controls.
-  const stage = $('bookStage'), pts = new Map();
-  let gesture = null, lastTap = 0, tapTimer = 0;
-  // highlighter on: one finger / the mouse draws on the page (two fingers still zoom)
-  // While highlighting the pointer is a round tip the size of the stroke, in the chosen colour and strength
-  // (the eraser: an empty ring), so the reader always sees where the pen is.
-  const markCursor = () => {
-    if (!BR.mark) { stage.style.cursor = ''; return; }
-    const pw = (BR.S?.pw || 500) * (BR.z || 1);
-    const erase = BR.mark === 'erase';
-    const d = Math.max(12, Math.min(64, Math.round(pw * (erase ? 0.05 : 0.024)))), r = d / 2, size = d + 4, c = size / 2;
-    const color = BOOK_MARK_COLORS[BR.mark] || '#ffffff';
-    const dot = erase
-      ? '<circle cx="' + c + '" cy="' + c + '" r="' + r + '" fill="rgba(255,255,255,.35)" stroke="#2a1a0e" stroke-width="1.5"/><circle cx="' + c + '" cy="' + c + '" r="' + (r - 1.5) + '" fill="none" stroke="#fff" stroke-width="1"/>'
-      : '<circle cx="' + c + '" cy="' + c + '" r="' + r + '" fill="' + color + '" fill-opacity="' + Math.max(0.35, (BR.markLevel || 40) / 100) + '" stroke="#2a1a0e" stroke-width="1.5"/><circle cx="' + c + '" cy="' + c + '" r="1.6" fill="#2a1a0e"/>';
-    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '">' + dot + '</svg>';
-    stage.style.cursor = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '") ' + c + ' ' + c + ', crosshair';
-  };
-  BR.markCursor = markCursor;
-  const markSet = on => {
-    // highlights are kept with the reader's account, so they need to sign in first
-    if (on && !state.session) { toast('សូមចូលគណនីដើម្បីហាយឡាយ', 'warning'); bookFullscreen(false); openAuth(); return; }
-    BR.mark = on ? (BR.markColor || 'yellow') : null;
-    reader.classList.toggle('marking', Boolean(on)); $('bookMarkTools').hidden = !on;
-    $('bookMarkBtn').setAttribute('aria-pressed', String(Boolean(on)));
-    if (on) bookHideUI();
-    markCursor();
-  };
-  $('bookMarkBtn').addEventListener('click', () => markSet(!BR.mark));
-  $('bookMarkDone').addEventListener('click', () => markSet(false));
-  $('bookMarkTools').addEventListener('click', e => {
-    const b = e.target.closest('[data-mk]'); if (!b) return;
-    BR.mark = b.dataset.mk; if (b.dataset.mk !== 'erase') BR.markColor = b.dataset.mk;
-    $('bookMarkTools').querySelectorAll('[data-mk]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    markCursor();
-  });
-  const level = $('bookMarkLevel');
-  const levelShow = () => { BR.markLevel = Number(level.value); $('bookMarkTools').style.setProperty('--mk-level', String(BR.markLevel / 100)); $('bookMarkTools').style.setProperty('--mk-color', BOOK_MARK_COLORS[BR.markColor || 'yellow']); };
-  level.value = String(bookStore.get('markLevel', 40)); levelShow();
-  level.addEventListener('input', () => { bookStore.set('markLevel', Number(level.value)); levelShow(); markCursor(); });
-  $('bookMarkTools').addEventListener('click', () => levelShow());
-  let pen = null;
-  const penAt = (e, sheet) => { const r = sheet.getBoundingClientRect(); return [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))]; };
-  const erase = (e, sheet) => {
-    const [x, y] = penAt(e, sheet), n = Number(sheet.dataset.n), list = bookMarksFor(n);
-    const keep = list.filter(m => { for (let i = 0; i < m.p.length; i += 2) if (Math.abs(m.p[i] - x) < 0.025 && Math.abs(m.p[i + 1] - y) < 0.02) return false; return true; });
-    if (keep.length !== list.length) { bookMarksSave(n, keep); bookMarksPaint(sheet); }
-  };
-  stage.addEventListener('pointerdown', e => {
-    if (!BR.mark || !BR.doc || pts.size || e.isPrimary === false) return;
-    const sheet = e.target.closest('.book-spread:not(.is-leaving) .book-sheet[data-n]'); if (!sheet) return;
-    e.stopImmediatePropagation(); e.preventDefault();
-    if (bookPageKind(Number(sheet.dataset.n)) !== 'pdf') return;   // no highlights on the covers
-    stage.setPointerCapture?.(e.pointerId);
-    if (BR.mark !== 'erase' && bookMarksFor(Number(sheet.dataset.n)).length >= BOOK_MARK_MAX) { toast('ទំព័រនេះមានហាយឡាយច្រើនពេកហើយ', 'warning'); return; }
-    pen = { id: e.pointerId, sheet, m: BR.mark === 'erase' ? null : { c: BR.mark, o: BR.markLevel || 40, p: penAt(e, sheet).map(v => +v.toFixed(4)) } };
-    if (pen.m) bookMarksPaint(sheet, pen.m); else erase(e, sheet);
-  }, true);
-  stage.addEventListener('pointermove', e => {
-    if (!pen || e.pointerId !== pen.id) return;
-    e.stopImmediatePropagation();
-    if (!pen.m) { erase(e, pen.sheet); return; }
-    const [x, y] = penAt(e, pen.sheet), p = pen.m.p;
-    if (p.length >= BOOK_MARK_NUMBERS || Math.hypot(x - p[p.length - 2], y - p[p.length - 1]) < 0.004) return;
-    p.push(+x.toFixed(4), +y.toFixed(4)); bookMarksPaint(pen.sheet, pen.m);
-  }, true);
-  const penEnd = e => {
-    if (!pen || e.pointerId !== pen.id) return;
-    e.stopImmediatePropagation();
-    const { sheet, m } = pen; pen = null;
-    if (!m) return;
-    if (m.p.length === 2) m.p.push(Math.min(1, m.p[0] + 0.01), m.p[1]);   // a tap makes a small dot-mark
-    const n = Number(sheet.dataset.n); bookMarksSave(n, bookMarksFor(n).concat([m])); bookMarksPaint(sheet);
-  };
-  stage.addEventListener('pointerup', penEnd, true);
-  stage.addEventListener('pointercancel', penEnd, true);
-  stage.addEventListener('pointerdown', e => {
-    if (!BR.doc || e.target.closest('button')) return;
-    stage.setPointerCapture?.(e.pointerId);
-    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pts.size === 2) { const [a, b] = [...pts.values()]; gesture = { type: 'pinch', d: Math.hypot(a.x - b.x, a.y - b.y) || 1, z0: BR.z }; }
-    else { gesture = { type: 'one', x: e.clientX, y: e.clientY, tx0: BR.tx, ty0: BR.ty }; if (BR.z > 1) stage.classList.add('moving'); }
-  });
-  stage.addEventListener('pointermove', e => {
-    if (!pts.has(e.pointerId)) return;
-    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (gesture?.type === 'pinch' && pts.size === 2) {
-      const [a, b] = [...pts.values()];
-      bookZoomAt(gesture.z0 * Math.hypot(a.x - b.x, a.y - b.y) / gesture.d, (a.x + b.x) / 2, (a.y + b.y) / 2);
-    } else if (gesture?.type === 'one' && BR.z > 1) {
-      BR.tx = gesture.tx0 + e.clientX - gesture.x; BR.ty = gesture.ty0 + e.clientY - gesture.y; bookApplyZoom();
-    }
-  });
-  const endPointer = e => {
-    if (!pts.has(e.pointerId)) return;
-    pts.delete(e.pointerId);
-    if (gesture?.type === 'one' && !pts.size) {
-      const dx = e.clientX - gesture.x, dy = e.clientY - gesture.y;
-      if (BR.z <= 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) bookTurn(dx < 0 ? 1 : -1);
-      else if (Math.hypot(dx, dy) < 8) {
-        const now = Date.now();
-        if (now - lastTap < 300) { clearTimeout(tapTimer); lastTap = 0; bookZoomAt(BR.z > 1 ? 1 : 1.75, e.clientX, e.clientY, true); }
-        else { lastTap = now; clearTimeout(tapTimer); tapTimer = setTimeout(bookTapToggle, 300); }
-      }
-    }
-    if (gesture?.type === 'pinch' && pts.size < 2) { gesture = null; if (BR.z < 1.05) { BR.z = 1; bookApplyZoom(true); } }
-    if (!pts.size) { gesture = null; stage.classList.remove('moving'); if (BR.z <= 1) requestAnimationFrame(bookPlaceArrows); }
-  };
-  stage.addEventListener('pointerup', endPointer);
-  stage.addEventListener('pointercancel', endPointer);
-  stage.addEventListener('wheel', e => {
-    if (!BR.doc) return;
-    e.preventDefault();
-    const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
-    bookZoomAt(BR.z * Math.exp(-dy / 900), e.clientX, e.clientY);
-  }, { passive: false });
-  reader.addEventListener('mousemove', e => {
-    if (!BR.book || e.movementX * e.movementX + e.movementY * e.movementY <= 4) return;
-    if (reader.classList.contains('ui')) bookShowUI(); else bookPeek();
-  });
-  $('bookReaderPeek').addEventListener('click', () => bookShowUI(4000));
-  reader.addEventListener('focusin', e => { if (BR.book && !e.target.closest('.book-arrow, .book-back, .book-full')) bookShowUI(4000); });
-  let resizeTimer = 0, lastW = window.innerWidth, lastH = window.innerHeight;
-  window.addEventListener('resize', () => {
-    if (!BR.book) return;
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      // Ignore tiny height changes (phone address bar showing/hiding).
-      if (bookSettleTimer || Math.abs(window.innerWidth - lastW) < 2 && Math.abs(window.innerHeight - lastH) < 80) return;
-      lastW = window.innerWidth; lastH = window.innerHeight; bookRelayout();
-    }, 220);
-  });
-  window.addEventListener('houtly:locale-change', () => {
-    bookStore.set('chosen', {});
-    renderBooksGrid();
-    const lang = bookSiteLang();
-    if (BR.book && lang !== BR.lang && bookVersion(BR.book, lang)) bookSetLang(lang);
-  });
-}
-
-/* ---------------- post / edit (Admin shops only): the original PDF, uploaded in parts ---------------- */
-let bookDraft = null, bookDrawerRelease = null, pdfjsScript = null;
-const BOOK_PDF_MAX_BYTES = 200 * 1024 * 1024;
-const BOOK_MAX_PAGES = 5000;
-const BOOK_PART_BYTES = 2 * 1024 * 1024;   // one Telegram document; small, so a page needs only a small download
-function loadPdfJs() {
-  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
-  if (!pdfjsScript) {
-    pdfjsScript = new Promise((resolve, reject) => {
-      const s = document.createElement('script');
-      s.src = '/marketplace/vendor/pdfjs/pdf.min.js';
-      s.onload = () => {
-        if (!window.pdfjsLib) { reject(new Error('pdf.js')); return; }
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/marketplace/vendor/pdfjs/pdf.worker.min.js';
-        // start the worker now (its script is the big part), and reuse it for every book
-        try { window.houtlyPdfWorker = window.houtlyPdfWorker || new window.pdfjsLib.PDFWorker({ name: 'houtly-books' }); } catch {}
-        resolve(window.pdfjsLib);
-      };
-      s.onerror = () => { pdfjsScript = null; reject(new Error('pdf.js')); };
-      document.head.appendChild(s);
-    });
-  }
-  return pdfjsScript;
-}
-const bookDetectScript = text => {
-  const km = (text.match(/[ក-៿]/g) || []).length, zh = (text.match(/[一-鿿]/g) || []).length, en = (text.match(/[A-Za-z]/g) || []).length;
-  const max = Math.max(km, zh, en);
-  return max < 20 ? null : max === km ? 'km' : max === zh ? 'zh' : 'en';
-};
-const canvasBlob = (canvas, type, q) => new Promise(resolve => canvas.toBlob(resolve, type, q));
-async function bookRenderPdfPage(doc, n, width) {
-  const page = await doc.getPage(n + 1);
-  const base = page.getViewport({ scale: 1 });
-  const vp = page.getViewport({ scale: width / base.width });
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.round(vp.width); canvas.height = Math.round(vp.height);
-  const ctx = canvas.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-  await page.render({ canvasContext: ctx, viewport: vp }).promise;
-  page.cleanup();
-  return { canvas, ratio: base.height / base.width };
-}
-// Author of a book: pick one that exists (search) or create a new one (name + photo → Telegram, like the cover).
-async function loadBookAuthors(force = false) {
-  if (library.authors && !force) return library.authors;
-  try { library.authors = (await api('/api/admin/library/authors', { silent: true }))?.data || []; }
-  catch { library.authors = library.authors || []; }
-  return library.authors;
-}
-function bookAuthorBooks(id, name) { return library.list.filter(b => (id && b.author_id === id) || (!id && name && String(b.author).trim().toLowerCase() === String(name).trim().toLowerCase())).length; }
-function renderBookAuthorPick(q = null, open = false) {
-  const box = $('bookAuthorPick'), d = bookDraft; if (!box || !d) return;
-  if (q === null && (d.authorId || d.author)) {
-    box.innerHTML = '<div class="book-ap-sel"><span class="book-ap-ph">' + bookAuthorPhotoHtml(d.author, d.authorPhoto) + '</span><span class="book-ap-who"><b data-user-content>' + esc(d.author) + '</b><small>' + esc(marketplaceUiText(bookAuthorBooks(d.authorId, d.author) + ' ក្បាល')) + '</small></span>' +
-      (d.authorId ? '<button type="button" class="book-ap-change" data-ap-edit aria-label="' + esc(marketplaceUiText('កែអ្នកនិពន្ធ')) + '" title="' + esc(marketplaceUiText('កែអ្នកនិពន្ធ')) + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>' : '') +
-      '<button type="button" class="book-ap-change" data-ap-change>' + esc(marketplaceUiText('ប្ដូរ')) + '</button></div>';
-    return;
-  }
-  const text = q || '', qq = text.trim().toLowerCase();
-  const list = (library.authors || []).filter(a => !qq || a.name.toLowerCase().includes(qq)).slice(0, 30);
-  const exact = (library.authors || []).some(a => a.name.trim().toLowerCase() === qq);
-  box.innerHTML = '<div class="book-ap-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
-    '<input id="bookAuthorSearch" class="book-input" maxlength="120" autocomplete="off" placeholder="' + esc(marketplaceUiText('ស្វែងរក ឬវាយឈ្មោះអ្នកនិពន្ធ')) + '" value="' + esc(text) + '"></div>' +
-    '<div class="book-ap-list" id="bookAuthorList"' + (open ? '' : ' hidden') + ' role="listbox">' +
-    list.map(a => '<button type="button" class="book-ap-opt" role="option" data-ap-pick="' + esc(a.id) + '"><span class="book-ap-ph">' + bookAuthorPhotoHtml(a.name, a.photo_url) + '</span><span data-user-content>' + esc(a.name) + '</span><small>' + esc(marketplaceUiText(bookAuthorBooks(a.id, a.name) + ' ក្បាល')) + '</small></button>').join('') +
-    (exact ? '' : '<button type="button" class="book-ap-opt is-new" data-ap-new><span class="book-ap-ph">＋</span><span>' + esc(qq ? marketplaceUiText('បង្កើតអ្នកនិពន្ធ «' + text.trim() + '»') : marketplaceUiText('បង្កើតអ្នកនិពន្ធថ្មី')) + '</span></button>') + '</div>';
-}
-function bookAuthorNewReset() {
-  if (!bookDraft) return;
-  bookDraft.newAuthorPhoto = null; bookDraft.editAuthorId = '';
-  const save = $('bookAuthorNewSave'); if (save) save.textContent = marketplaceUiText('បង្កើតអ្នកនិពន្ធ');
-  const ph = $('bookAuthorNewPhoto'); if (ph) { ph.querySelector('img')?.remove(); ph.classList.remove('has-img'); }
-  const n = $('bookAuthorNewName'); if (n) n.value = '';
-}
-function bindBookAuthorPick() {
-  const box = $('bookAuthorPick'), form = $('bookAuthorNew'); if (!box || !form) return;
-  box.addEventListener('focusin', e => { if (e.target.id === 'bookAuthorSearch') $('bookAuthorList').hidden = false; });
-  box.addEventListener('input', e => {
-    if (e.target.id !== 'bookAuthorSearch') return;
-    const v = e.target.value, pos = e.target.selectionStart;
-    renderBookAuthorPick(v, true);
-    const i = $('bookAuthorSearch'); i.focus(); i.setSelectionRange(pos, pos);
-  });
-  box.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('bookAuthorList')?.hidden) { e.stopPropagation(); $('bookAuthorList').hidden = true; } });
-  document.addEventListener('pointerdown', e => { if (!e.target.closest?.('#bookAuthorPick')) { const l = $('bookAuthorList'); if (l) l.hidden = true; } });
-  box.addEventListener('click', e => {
-    const d = bookDraft; if (!d) return;
-    const pick = e.target.closest('[data-ap-pick]');
-    if (pick) {
-      const a = (library.authors || []).find(x => x.id === pick.dataset.apPick); if (!a) return;
-      d.authorId = a.id; d.author = a.name; d.authorPhoto = a.photo_url || ''; form.hidden = true;
-      renderBookAuthorPick(); renderBookDrawerCover(); bookSyncSave(); return;
-    }
-    if (e.target.closest('[data-ap-new]')) {
-      const typed = $('bookAuthorSearch')?.value.trim() || '';
-      $('bookAuthorList').hidden = true; form.hidden = false; bookAuthorNewReset();
-      $('bookAuthorNewName').value = typed; $('bookAuthorNewName').focus(); return;
-    }
-    if (e.target.closest('[data-ap-change]')) { form.hidden = true; bookAuthorNewReset(); renderBookAuthorPick('', true); $('bookAuthorSearch').focus(); return; }
-    // ✏️ edit the chosen author: same small form, filled in (new photo and / or name)
-    if (e.target.closest('[data-ap-edit]') && d.authorId) {
-      bookAuthorNewReset(); d.editAuthorId = d.authorId; form.hidden = false;
-      $('bookAuthorNewName').value = d.author;
-      if (d.authorPhoto) { const ph = $('bookAuthorNewPhoto'); ph.insertAdjacentHTML('afterbegin', '<img src="' + esc(d.authorPhoto) + '" alt="">'); ph.classList.add('has-img'); }
-      $('bookAuthorNewSave').textContent = marketplaceUiText('រក្សាទុក');
-      $('bookAuthorNewName').focus();
-    }
-  });
-  $('bookAuthorNewFile').addEventListener('change', e => {
-    const file = e.target.files?.[0]; e.target.value = '';
-    if (!file || !bookDraft) return;
-    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 20 * 1024 * 1024) { toast('សូមប្រើ JPG / PNG / WEBP មិនលើស 20MB។', 'error'); return; }
-    // square photo, 400 px, cut from the middle
-    const url = URL.createObjectURL(file), img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas'); c.width = 400; c.height = 400;
-      const x = c.getContext('2d'), sc = Math.max(400 / img.width, 400 / img.height);
-      x.drawImage(img, (400 - img.width * sc) / 2, (400 - img.height * sc) / 2, img.width * sc, img.height * sc);
-      URL.revokeObjectURL(url);
-      c.toBlob(blob => {
-        if (!blob || !bookDraft) return;
-        bookDraft.newAuthorPhoto = blob;
-        const ph = $('bookAuthorNewPhoto'); ph.querySelector('img')?.remove();
-        ph.insertAdjacentHTML('afterbegin', '<img src="' + c.toDataURL('image/jpeg', 0.7) + '" alt="">'); ph.classList.add('has-img');
-      }, 'image/jpeg', 0.88);
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); toast('សូមប្រើ JPG / PNG / WEBP មិនលើស 20MB។', 'error'); };
-    img.src = url;
-  });
-  $('bookAuthorNewCancel').addEventListener('click', () => { form.hidden = true; bookAuthorNewReset(); });
-  $('bookAuthorNewSave').addEventListener('click', async e => {
-    const d = bookDraft; if (!d) return;
-    const name = $('bookAuthorNewName').value.trim();
-    if (!name) { $('bookAuthorNewName').focus(); toast('សូមវាយឈ្មោះអ្នកនិពន្ធ។', 'warning'); return; }
-    const fd = new FormData(); fd.append('name', name);
-    if (d.newAuthorPhoto) fd.append('photo', d.newAuthorPhoto, 'author.jpg');
-    const editId = d.editAuthorId;
-    try {
-      const res = editId
-        ? await api('/api/admin/library/authors/' + encodeURIComponent(editId), { method: 'PATCH', body: fd })
-        : await api('/api/admin/library/authors', { method: 'POST', body: fd });
-      const a = res?.data; if (!a?.id) throw new Error('មិនអាចរក្សាទុកអ្នកនិពន្ធបានទេ។');
-      library.authors = [...(library.authors || []).filter(x => x.id !== a.id), a].sort((x, y) => x.name.localeCompare(y.name));
-      if (editId) {
-        // every book of this author shows the new name / photo at once
-        library.list.forEach(b => { if (b.author_id === a.id) { b.author = a.name; b.author_photo_url = a.photo_url || null; } });
-        renderBooksGrid(); toast('បានរក្សាទុក');
-      }
-      if (bookDraft !== d) return;
-      d.authorId = a.id; d.author = a.name; d.authorPhoto = a.photo_url || '';
-      form.hidden = true; bookAuthorNewReset(); renderBookAuthorPick(); renderBookDrawerCover(); bookSyncSave();
-    } catch (error) { toast(error.message || 'មិនអាចរក្សាទុកអ្នកនិពន្ធបានទេ។', 'error'); }
-  });
-}
-// ---- posting in the background: minimise the panel, see the % on the cover, open it again ----
-const bookUploads = new Map();   // book id → { pct 0–1, title }
-function bookUploadShow(id) {
-  const u = id && bookUploads.get(id), pct = u ? Math.round(u.pct * 100) : 0;
-  document.querySelectorAll('[data-book-uploading="' + CSS.escape(String(id || '')) + '"]').forEach(el => {
-    if (!u) { el.remove(); return; }
-    el.style.setProperty('--p', String(u.pct)); el.querySelector('b').textContent = pct + '%';
-  });
-  if (u && !document.querySelector('[data-book-uploading="' + CSS.escape(id) + '"]')) {
-    const cover = document.querySelector('.book-open[data-book-open="' + CSS.escape(id) + '"] .book-cover');
-    if (cover) { cover.insertAdjacentHTML('beforeend', bookUploadBadgeHtml(id)); }
-  }
-  const pill = $('bookUploadPill');
-  if (pill) {
-    const d = bookDraft, show = Boolean(d?.busy && d.minimized);
-    pill.hidden = !show;
-    if (show) { const cur = d.id && bookUploads.get(d.id); pill.querySelector('b').textContent = cur ? Math.round(cur.pct * 100) + '%' : '…'; }
-  }
-}
-function bookUploadBadgeHtml(id) {
-  const u = bookUploads.get(id); if (!u) return '';
-  return '<span class="book-uploading" data-book-uploading="' + esc(id) + '" style="--p:' + u.pct + '"><span class="book-uploading-ring"><i aria-hidden="true"></i><b>' + Math.round(u.pct * 100) + '%</b></span><small>' + esc(marketplaceUiText('កំពុងផុស…')) + '</small></span>';
-}
-function bookDrawerBusyUi(on) {
-  const m = $('bookDrawerMinimize'); if (m) m.hidden = !on;
-  const c = $('bookDrawerCancel'); if (c) c.hidden = on;
-  window.onbeforeunload = on ? () => true : null;   // leaving the site would stop the posting
-}
-function bookDrawerMinimize() {
-  const d = bookDraft; if (!d?.busy) return;
-  d.minimized = true;
-  const drawer = $('bookDrawer');
-  drawer.classList.remove('is-open'); $('bookDrawerScrim').classList.remove('is-open');
-  drawer.inert = true; drawer.setAttribute('aria-hidden', 'true');
-  document.documentElement.classList.remove('book-drawer-open');
-  const release = bookDrawerRelease; bookDrawerRelease = null; release?.();
-  bookUploadShow(d.id);
-}
-function bookDrawerRestore() {
-  const d = bookDraft; if (!d) return;
-  d.minimized = false;
-  const drawer = $('bookDrawer');
-  drawer.inert = false; drawer.setAttribute('aria-hidden', 'false');
-  drawer.classList.add('is-open'); $('bookDrawerScrim').classList.add('is-open');
-  document.documentElement.classList.add('book-drawer-open');
-  bookDrawerRelease = overlayBackGuard(() => { bookDrawerRelease = null; if (bookDraft?.busy) bookDrawerMinimize(); else closeBookDrawer(); });
-  bookUploadShow(d.id);
-}
-async function openBookDrawer(id) {
-  if (bookDraft?.busy) { bookDrawerRestore(); if (!bookDraft.minimized) toast('សូមរង់ចាំ ការផុសមុននៅមិនទាន់ចប់។', 'warning'); return; }
-  if (!isAdmin()) return;
-  if (!id) {
-    toast('មិនអាចបង្កើតសៀវភៅថ្មីនៅលើ Houtly បានទេ។ Houtly ទទួលតែផលិតផល Accessories ប៉ុណ្ណោះ។', 'error');
-    return;
-  }
-  const book = library.list.find(b => String(b.id) === String(id));
-  if (!book) { toast('សៀវភៅមិនត្រឹមត្រូវ។', 'error'); return; }
-  bookDraft = {
-    id: book?.id || null, accessType: book?.access_type || 'free', origAccessType: book?.access_type || 'free', originalPrice: book?.original_price == null ? '' : String(book.original_price), origOriginalPrice: book?.original_price == null ? '' : String(book.original_price), salePrice: book?.sale_price == null ? '' : String(book.sale_price), origSalePrice: book?.sale_price == null ? '' : String(book.sale_price), author: book?.author || '', origAuthor: book?.author || '', authorId: book?.author_id || '', origAuthorId: book?.author_id || '',
-    authorPhoto: book?.author_photo_url || '', category: book?.category || 'other', origCategory: book?.category || 'other',
-    color_index: book ? Number(book.color_index) || 0 : Math.floor(Math.random() * BOOK_COLORS.length),
-    coverUrl: book?.cover_url || '', coverFile: null, autoCover: null, clearCover: false, vendor_id: book?.shop?.id || '',
-    frontOn: Boolean(book?.front_cover), origFrontOn: Boolean(book?.front_cover), frontUrl: book?.front_image_url || '', frontFile: null, frontPreview: '',
-    backOn: Boolean(book?.back_cover), origBackOn: Boolean(book?.back_cover), backUrl: book?.back_image_url || '', backFile: null, backPreview: '',
-    slots: {}, removed: new Set(), busy: false
-  };
-  BOOK_LANGS.forEach(l => {
-    const v = bookRawVersion(book, l);
-    bookDraft.slots[l] = v ? { existing: true, title: v.title, origTitle: v.title, pages: bookIsPdf(v) ? v.pages : 0, word: !bookIsPdf(v) } : null;
-  });
-  $('bookAuthorNew').hidden = true; bookAuthorNewReset();
-  renderBookAuthorPick();
-  void loadBookAuthors().then(() => { if (bookDraft) renderBookAuthorPick(); });
-  $('bookCategory').innerHTML = bookCats().map(c => '<option value="' + esc(c.key) + '">' + esc(bookCategoryLabel(c.key)) + '</option>').join('');
-  $('bookCategory').value = bookDraft.category;
-  $('bookAccessType').value = bookDraft.accessType;
-  syncBookAccessOptions();
-  $('bookOriginalPrice').value = bookDraft.originalPrice;
-  $('bookSalePrice').value = bookDraft.salePrice;
-  $('bookPaidPriceFields').hidden = bookDraft.accessType !== 'paid';
-  $('bookDrawerStatus').textContent = '';
-  const shopSel = $('bookShop');
-  shopSel.disabled = Boolean(book);
-  if (book) shopSel.innerHTML = '<option value="' + esc(book.shop?.id || '') + '">' + esc((book.shop?.store_name || '') + ' · ' + (book.shop?.public_shop_id || '')) + '</option>';
-  else {
-    shopSel.innerHTML = '<option value="">' + esc(marketplaceUiText('កំពុងផ្ទុក…')) + '</option>';
-    try {
-      if (!library.shops) library.shops = (await api('/api/admin/library/shops', { silent: true }))?.data || [];
-      shopSel.innerHTML = library.shops.map(s => '<option value="' + esc(s.id) + '">' + esc(s.store_name + ' · ' + (s.public_shop_id || '')) + '</option>').join('');
-      const own = library.shops.find(s => s.public_shop_id === 'A001');
-      if (own) shopSel.value = own.id;
-      bookDraft.vendor_id = shopSel.value;
-    } catch (error) { shopSel.innerHTML = ''; $('bookDrawerStatus').textContent = marketplaceUiText(error.message); }
-  }
-  $('bookDrawerDelete').hidden = !book;
-  renderBookDrawer();
-  const drawer = $('bookDrawer');
-  drawer.inert = false; drawer.setAttribute('aria-hidden', 'false');
-  drawer.classList.add('is-open'); $('bookDrawerScrim').classList.add('is-open');
-  document.documentElement.classList.add('book-drawer-open');
-  bookDrawerRelease = overlayBackGuard(() => { bookDrawerRelease = null; if (bookDraft?.busy) bookDrawerMinimize(); else closeBookDrawer(); });
-  void loadPdfJs().catch(() => {});
-}
-function closeBookDrawer() {
-  if (bookDraft?.busy) { bookDrawerMinimize(); return; }
-  const drawer = $('bookDrawer');
-  drawer.classList.remove('is-open'); $('bookDrawerScrim').classList.remove('is-open');
-  drawer.inert = true; drawer.setAttribute('aria-hidden', 'true');
-  document.documentElement.classList.remove('book-drawer-open');
-  bookDraft = null;
-  const release = bookDrawerRelease; bookDrawerRelease = null; release?.();
-}
-function bookDraftPreview() {
-  const versions = BOOK_LANGS.filter(l => bookDraft.slots[l]).map(l => ({ lang: l, title: bookDraft.slots[l].title, format: 'pdf', pages: 1 }));
-  const cover = bookDraft.coverFile ? bookDraft.coverPreview : (bookDraft.clearCover ? '' : (bookDraft.coverUrl || bookDraft.autoCoverPreview || ''));
-  return { id: bookDraft.id || 'new', author: bookDraft.author, color_index: bookDraft.color_index, cover_url: cover, versions: versions.length ? versions : [{ lang: bookSiteLang(), title: '—', format: 'pdf', pages: 1 }] };
-}
-function renderBookDrawerCover() { $('bookCoverPreview').innerHTML = bookCoverHtml(bookDraftPreview()); renderBookInnerCovers(); }
-// «ក្របក្នុងសៀវភៅ»: a tick and a picture for the front and the back cover inside the book
-function renderBookInnerCovers() {
-  const d = bookDraft; if (!d) return;
-  const front = d.frontPreview || d.frontUrl || bookDraftPreview().cover_url || '', back = d.backPreview || d.backUrl || '';
-  const ph = url => (url ? '<img src="' + esc(url) + '" alt="">' : '<span>' + esc(marketplaceUiText('គ្មានរូប')) + '</span>');
-  $('bookFrontOn').checked = d.frontOn; $('bookBackOn').checked = d.backOn;
-  $('bookFrontPreview').innerHTML = ph(front); $('bookBackPreview').innerHTML = ph(back);
-  $('bookFrontPreview').closest('.book-ic-row').classList.toggle('is-off', !d.frontOn);
-  $('bookBackPreview').closest('.book-ic-row').classList.toggle('is-off', !d.backOn);
-  $('bookBackPreview').closest('.book-ic-row').classList.toggle('is-missing', d.backOn && !back);
-  $('bookFrontPreview').closest('.book-ic-row').classList.toggle('is-missing', d.frontOn && !front);
-}
-function renderBookDrawer() {
-  if (!bookDraft) return;
-  $('bookDrawerTitle').textContent = bookDraft.id ? 'កែសៀវភៅ' : 'ផុសសៀវភៅថ្មី';
-  $('bookDrawerSaveLabel').textContent = bookDraft.id ? 'រក្សាទុក' : 'ផុសសៀវភៅ';
-  renderBookDrawerCover();
-  const uploadIcon = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 17v-6M9 14l3-3 3 3"/></svg>';
-  $('bookSlots').innerHTML = BOOK_LANGS.map(l => {
-    const s = bookDraft.slots[l];
-    const mismatch = s && s.detected && s.detected !== l;
-    const state = !s ? 'មិនទាន់មាន' : s.file ? 'ថ្មី · មិនទាន់ផុស' : s.word ? 'Word ចាស់ · សូមដាក់ PDF' : 'មានរួច ✓';
-    return '<div class="book-slot' + (s ? ' has' : '') + (s?.word && !s.file ? ' is-old' : '') + '" data-book-slot="' + l + '">' +
-      '<div class="book-slot-head"><b data-user-content>' + BOOK_LANG_NAME[l] + '</b><span class="book-slot-state">' + esc(state) + '</span>' +
-      (s ? '<button type="button" class="book-slot-remove" data-book-remove="' + l + '">ដកភាសានេះ</button>' : '') + '</div>' +
-      '<label class="book-drop" data-book-drop="' + l + '"><input type="file" accept="application/pdf,.pdf" data-book-file="' + l + '" hidden>' + uploadIcon +
-      '<span>' + (s?.file ? '<b data-user-content>' + esc(s.file.name) + '</b> · ' : '') + esc(s ? 'ប្ដូរឯកសារ' : 'ចុច ឬទម្លាក់ឯកសារ PDF') + '</span></label>' +
-      '<div class="book-slot-result" data-book-result="' + l + '">' +
-      (s && s.pages ? '<span class="is-ok">' + esc(marketplaceUiText('✓ ' + s.pages + ' ទំព័រ')) + '</span>' : '') +
-      (mismatch ? '<span class="is-warn">' + esc('⚠ អត្ថបទហាក់ដូចជា «' + BOOK_LANG_NAME[s.detected] + '» មិនមែន «' + BOOK_LANG_NAME[l] + '» ទេ។') + '</span><label class="book-confirm"><input type="checkbox" data-book-confirm="' + l + '"' + (s.confirm ? ' checked' : '') + '> <span>ខ្ញុំបានពិនិត្យ ត្រឹមត្រូវ</span></label>' : '') +
-      '</div>' +
-      (s ? '<label class="book-field"><small>ចំណងជើង (ភាសានេះ)</small><input class="book-input" data-book-title="' + l + '" value="' + esc(s.title) + '" maxlength="160" data-user-content></label>' : '') +
-      '</div>';
-  }).join('');
-  bookSyncSave();
-}
-function syncBookAccessOptions() {
-  const selected = $('bookAccessType')?.value === 'paid' ? 'paid' : 'free';
-  document.querySelectorAll('[data-book-access-pick]').forEach(button => {
-    const active = button.dataset.bookAccessPick === selected;
-    button.classList.toggle('is-active', active);
-    button.setAttribute('aria-pressed', String(active));
-  });
-}
-function bookSyncSave() {
-  if (!bookDraft) return;
-  const filled = BOOK_LANGS.filter(l => bookDraft.slots[l]);
-  bookDraft.accessType = $('bookAccessType')?.value || bookDraft.accessType || 'free';
-  bookDraft.originalPrice = String($('bookOriginalPrice')?.value || '').trim();
-  bookDraft.salePrice = String($('bookSalePrice')?.value || '').trim();
-  const salePrice = Number(bookDraft.salePrice), originalPrice = bookDraft.originalPrice === '' ? null : Number(bookDraft.originalPrice);
-  const priceValid = bookDraft.accessType !== 'paid' || (Number.isFinite(salePrice) && salePrice > 0 && (originalPrice == null || (Number.isFinite(originalPrice) && originalPrice >= salePrice)));
-  const backReady = (!bookDraft.backOn || Boolean(bookDraft.backFile || bookDraft.backUrl)) && (!bookDraft.frontOn || Boolean(bookDraft.frontFile || bookDraft.frontUrl || bookDraftPreview().cover_url));
-  const ok = !bookDraft.busy && priceValid && backReady && (bookDraft.id || bookDraft.vendor_id) && filled.some(l => bookDraft.slots[l].file || !bookDraft.slots[l].word) && filled.every(l => {
-    const s = bookDraft.slots[l];
-    return String(s.title || '').trim() && (!s.detected || s.detected === l || s.confirm);
-  });
-  $('bookDrawerSave').disabled = !ok;
-}
-// Pick a PDF: check it here (pages, page shape, contents, language) — the pages are turned into images when posting.
-async function bookReadPdf(lang, file) {
-  const res = document.querySelector('[data-book-result="' + lang + '"]');
-  const warn = text => { if (res) res.innerHTML = '<span class="is-warn">' + esc(marketplaceUiText(text)) + '</span>'; };
-  if (!file || !(/\.pdf$/i.test(file.name) || file.type === 'application/pdf') || file.size > BOOK_PDF_MAX_BYTES) { warn('សូមជ្រើសឯកសារ PDF (មិនលើស 200MB)'); return; }
-  if (res) res.innerHTML = '<span><span class="book-spin"></span> ' + esc(marketplaceUiText('កំពុងអានឯកសារ…')) + '</span>';
-  const prev = bookDraft.slots[lang];
-  let doc = null;
-  try {
-    const pdfjs = await loadPdfJs();
-    doc = await pdfjs.getDocument({ data: await file.arrayBuffer(), worker: window.houtlyPdfWorker || undefined }).promise;
-    if (doc.numPages > BOOK_MAX_PAGES) { warn('សៀវភៅវែងពេក (អតិបរមា ៥០០០ ទំព័រ)។'); return; }
-    const first = await doc.getPage(1), base = first.getViewport({ scale: 1 });
-    // contents (PDF outline) → [{ t, p }]
-    const toc = [];
-    try {
-      const walk = async (items, depth) => {
-        for (const it of items || []) {
-          if (toc.length >= 300) return;
-          let dest = it.dest; if (typeof dest === 'string') dest = await doc.getDestination(dest);
-          if (Array.isArray(dest) && dest[0]) { const p = await doc.getPageIndex(dest[0]); if (it.title) toc.push({ t: String(it.title).trim().slice(0, 200), p }); }
-          if (depth < 1) await walk(it.items, depth + 1);
-        }
-      };
-      await walk(await doc.getOutline(), 0);
-    } catch {}
-    let sample = '';
-    for (let n = 1; n <= Math.min(3, doc.numPages); n += 1) {
-      try { sample += ' ' + (await (await doc.getPage(n)).getTextContent()).items.map(i => i.str).join(' '); } catch {}
-    }
-    let title = prev?.existing ? prev.title : '';
-    if (!title) { try { title = String((await doc.getMetadata())?.info?.Title || '').trim(); } catch {} }
-    if (!title) title = file.name.replace(/\.pdf$/i, '');
-    // first page as the cover when the book has no cover yet
-    if (!bookDraft.coverFile && !bookDraft.coverUrl && !bookDraft.autoCover) {
-      const { canvas } = await bookRenderPdfPage(doc, 0, 600);
-      const c = document.createElement('canvas'); c.width = 600; c.height = 900;
-      const x = c.getContext('2d'), s = Math.max(600 / canvas.width, 900 / canvas.height);
-      x.fillStyle = '#fff'; x.fillRect(0, 0, 600, 900);
-      x.drawImage(canvas, (600 - canvas.width * s) / 2, (900 - canvas.height * s) / 2, canvas.width * s, canvas.height * s);
-      bookDraft.autoCover = await canvasBlob(c, 'image/jpeg', 0.86);
-      bookDraft.autoCoverPreview = c.toDataURL('image/jpeg', 0.7);
-    }
-    if (!bookDraft) return;
-    bookDraft.slots[lang] = { file, title: title.slice(0, 160), origTitle: prev?.origTitle, existing: prev?.existing, pages: doc.numPages, ratio: base.height / base.width, toc, detected: bookDetectScript(sample), confirm: false };
-    bookDraft.removed.delete(lang);
-    renderBookDrawer();
-  } catch (error) {
-    warn('មិនអាចអានឯកសារ PDF នេះបានទេ។');
-  } finally {
-    try { await doc?.destroy(); } catch {}
-  }
-}
-// Posting one language: the PDF file itself, in parts of 2 MB (one Telegram document each, 3 at a time,
-// a part that fails is tried again twice), then the version with the parts in order.
-async function bookUploadPdf(bookId, lang, slot, say, onPct) {
-  const file = slot.file, total = Math.max(1, Math.ceil(file.size / BOOK_PART_BYTES)), parts = new Array(total);
-  let next = 0, done = 0;
-  const show = () => { say(total > 1 ? 'កំពុងផុស ' + BOOK_LANG_NAME[lang] + ' · ' + Math.floor(done / total * 100) + '%' : 'កំពុងផុស ' + BOOK_LANG_NAME[lang] + '…'); onPct?.(done / total); };
-  const sendPart = async i => {
-    for (let attempt = 1; ; attempt += 1) {
-      try {
-        const form = new FormData();
-        form.append('index', String(i));
-        form.append('file', file.slice(i * BOOK_PART_BYTES, Math.min(file.size, (i + 1) * BOOK_PART_BYTES)), 'part-' + i + '.bin');
-        const res = await api('/api/admin/library/books/' + encodeURIComponent(bookId) + '/versions/' + lang + '/parts', { method: 'POST', body: form, silent: true });
-        const d = res?.data; if (!d?.file_id) throw new Error('មិនអាចផុសឯកសារបានទេ។');
-        return { file_id: d.file_id, message_id: d.message_id, bytes: d.bytes };
-      } catch (error) {
-        if (attempt >= 3) throw error;
-        await new Promise(r => setTimeout(r, 1500 * attempt));
-      }
-    }
-  };
-  show();
-  await Promise.all(Array.from({ length: Math.min(3, total) }, async () => {
-    while (next < total) { const i = next++; parts[i] = await sendPart(i); done += 1; show(); }
-  }));
-  say('កំពុងរក្សាទុកសៀវភៅ…');
-  const res = await api('/api/admin/library/books/' + encodeURIComponent(bookId) + '/versions/' + lang + '/pdf', {
-    method: 'PUT', silent: true,
-    body: JSON.stringify({ title: String(slot.title || '').trim(), page_count: slot.pages, ratio: slot.ratio, toc: slot.toc || [], parts })
-  });
-  return res?.data || null;
-}
-function bookInnerCoverForm(form, d, isNew) {
-  if (isNew || d.frontOn !== d.origFrontOn) form.append('front_cover', String(d.frontOn));
-  if (isNew || d.backOn !== d.origBackOn) form.append('back_cover', String(d.backOn));
-  if (d.frontFile) form.append('front_image', d.frontFile, 'front.jpg');
-  if (d.backFile) form.append('back_image', d.backFile, 'back.jpg');
-}
-function bookInnerCoverSaved(d) {
-  d.origFrontOn = d.frontOn; d.origBackOn = d.backOn;
-  if (d.frontFile) { d.frontFile = null; d.frontUrl = d.frontPreview; }
-  if (d.backFile) { d.backFile = null; d.backUrl = d.backPreview; }
-}
-async function saveBookDraft() {
-  const d = bookDraft; if (!d || $('bookDrawerSave').disabled) return;
-  d.accessType = $('bookAccessType')?.value || 'free';
-  d.originalPrice = String($('bookOriginalPrice')?.value || '').trim();
-  d.salePrice = String($('bookSalePrice')?.value || '').trim();
-  if (d.accessType === 'paid') {
-    const sale = Number(d.salePrice), original = d.originalPrice === '' ? null : Number(d.originalPrice);
-    if (!Number.isFinite(sale) || sale <= 0 || (original != null && (!Number.isFinite(original) || original < sale))) { toast('សូមពិនិត្យតម្លៃសៀវភៅ Paid។', 'error'); return; }
-  }
-  const status = $('bookDrawerStatus');
-  const say = text => { status.textContent = marketplaceUiText(text); };
-  d.busy = true; bookSyncSave(); bookDrawerBusyUi(true);
-  const saveBtn = $('bookDrawerSave'); const busy = uxBusy(saveBtn);
-  let ok = false;
-  const wasEdit = Boolean(d.id);
-  // posting goes on while the panel is minimised: the % shows on the book's cover (and in a small pill)
-  const title0 = String(Object.values(d.slots).find(x => x?.title)?.title || '').trim();
-  const langsToSend = BOOK_LANGS.filter(l => d.slots[l]?.file);
-  const progress = (pct, lang) => {
-    if (!d.id) return;
-    const i = Math.max(0, langsToSend.indexOf(lang));
-    bookUploads.set(d.id, { pct: langsToSend.length ? (i + pct) / langsToSend.length : pct, title: title0 });
-    bookUploadShow(d.id);
-  };
-  try {
-    const author = String(d.author || '').trim(), category = $('bookCategory').value || 'other';
-    if (!d.id) {
-      say('កំពុងបង្កើតសៀវភៅ…');
-      const form = new FormData();
-      form.append('vendor_id', d.vendor_id); form.append('author', author); form.append('color_index', String(d.color_index)); form.append('category', category);
-      form.append('access_type', d.accessType); form.append('original_price', d.accessType === 'paid' ? d.originalPrice : ''); form.append('sale_price', d.accessType === 'paid' ? d.salePrice : '');
-      if (d.authorId) form.append('author_id', d.authorId);
-      const cover = d.coverFile || d.autoCover;
-      if (cover) form.append('cover', cover, 'cover.jpg');
-      bookInnerCoverForm(form, d, true);
-      const res = await api('/api/admin/library/books', { method: 'POST', body: form, silent: true });
-      d.id = res?.data?.id; if (!d.id) throw new Error('មិនអាចបង្កើតសៀវភៅបានទេ។');
-      progress(0, langsToSend[0]);
-      // the new book (draft) appears in the list, so its cover can show the %
-      void loadLibraryBooks(true).then(() => renderBooksGrid()).catch(() => {});
-      d.coverFile = null; d.autoCover = null; d.origAuthor = author; d.origAuthorId = d.authorId; d.origCategory = category; d.origAccessType = d.accessType; d.origOriginalPrice = d.originalPrice; d.origSalePrice = d.salePrice;
-      bookInnerCoverSaved(d);
-    } else if (author !== d.origAuthor || d.authorId !== d.origAuthorId || category !== d.origCategory || d.accessType !== d.origAccessType || d.originalPrice !== d.origOriginalPrice || d.salePrice !== d.origSalePrice || d.coverFile || d.clearCover || (d.autoCover && !d.coverUrl) || d.frontOn !== d.origFrontOn || d.backOn !== d.origBackOn || d.frontFile || d.backFile) {
-      say('កំពុងរក្សាទុក…');
-      const form = new FormData();
-      form.append('author', author); form.append('category', category);
-      form.append('access_type', d.accessType); form.append('original_price', d.accessType === 'paid' ? d.originalPrice : ''); form.append('sale_price', d.accessType === 'paid' ? d.salePrice : '');
-      if (d.authorId !== d.origAuthorId) form.append('author_id', d.authorId || '');
-      const cover = d.coverFile || (!d.coverUrl && !d.clearCover ? d.autoCover : null);
-      if (cover) form.append('cover', cover, 'cover.jpg');
-      else if (d.clearCover) form.append('clear_cover', 'true');
-      bookInnerCoverForm(form, d, false);
-      await api('/api/admin/library/books/' + encodeURIComponent(d.id), { method: 'PATCH', body: form, silent: true });
-      d.coverFile = null; d.autoCover = null; d.clearCover = false; d.origAuthor = author; d.origAuthorId = d.authorId; d.origCategory = category; d.origAccessType = d.accessType; d.origOriginalPrice = d.originalPrice; d.origSalePrice = d.salePrice;
-      bookInnerCoverSaved(d);
-    }
-    for (const lang of [...d.removed]) {
-      await api('/api/admin/library/books/' + encodeURIComponent(d.id) + '/versions/' + lang, { method: 'DELETE', silent: true });
-      d.removed.delete(lang);
-    }
-    for (const lang of BOOK_LANGS) {
-      const s = d.slots[lang]; if (!s) continue;
-      const title = String(s.title || '').trim();
-      if (s.file) {
-        progress(0, lang);
-        const book = await bookUploadPdf(d.id, lang, s, say, pct => progress(pct, lang));
-        const v = bookVersion(book, lang);
-        d.slots[lang] = { existing: true, title: v?.title || title, origTitle: v?.title || title, pages: v?.pages || s.pages, word: false };
-      } else if (s.existing && title !== s.origTitle) {
-        await api('/api/admin/library/books/' + encodeURIComponent(d.id) + '/versions/' + lang, { method: 'PATCH', body: JSON.stringify({ title }), silent: true });
-        s.origTitle = title;
-      }
-    }
-    ok = true;
-  } catch (error) {
-    say(error.message || 'មិនអាចរក្សាទុកបានទេ។');
-  } finally {
-    uxDone(busy, ok);
-    d.busy = false; bookDrawerBusyUi(false);
-    if (d.id) bookUploads.delete(d.id);
-    bookUploadShow(d.id);
-  }
-  try { await loadLibraryBooks(true); } catch {}
-  renderBooksGrid();
-  if (!ok && d.minimized && bookDraft === d) bookDrawerRestore();   // a problem: open the panel again to show it
-  if (ok) {
-    if (bookDraft === d) { d.minimized = false; closeBookDrawer(); }
-    toast(wasEdit ? 'បានរក្សាទុក' : 'បានផុសសៀវភៅ');
-    const card = document.querySelector('.book-open[data-book-open="' + CSS.escape(d.id) + '"]')?.closest('.book-card');
-    if (card) uxFlash(card);
-  } else if (bookDraft === d) { $('bookDrawerDelete').hidden = !d.id; renderBookDrawer(); }
-}
-async function deleteBookDraft() {
-  const d = bookDraft; if (!d?.id || d.busy) return;
-  if (!window.confirm(marketplaceUiText('លុបសៀវភៅនេះ? អ្នកអាននឹងមើលមិនឃើញវាទៀតទេ។'))) return;
-  try {
-    await api('/api/admin/library/books/' + encodeURIComponent(d.id), { method: 'DELETE' });
-    const card = document.querySelector('.book-open[data-book-open="' + CSS.escape(d.id) + '"]')?.closest('.book-card');
-    closeBookDrawer();
-    if (card) await uxRemove(card);
-    library.list = library.list.filter(b => b.id !== d.id);
-    renderBooksGrid(); toast('បានលុបសៀវភៅ');
-  } catch (error) { $('bookDrawerStatus').textContent = marketplaceUiText(error.message); }
-}
-function bindBookDrawer() {
-  if (!$('bookDrawer')) return;
-  $('bookDrawerMinimize')?.addEventListener('click', () => bookDrawerMinimize());
-  $('bookUploadPill')?.addEventListener('click', () => bookDrawerRestore());
-  ['bookDrawerClose', 'bookDrawerCancel', 'bookDrawerScrim'].forEach(id => $(id)?.addEventListener('click', () => closeBookDrawer()));
-  $('bookDrawerSave').addEventListener('click', () => void saveBookDraft());
-  $('bookDrawerDelete').addEventListener('click', () => void deleteBookDraft());
-  $('bookAccessType')?.addEventListener('change', e => { if (!bookDraft) return; bookDraft.accessType = e.target.value === 'paid' ? 'paid' : 'free'; $('bookPaidPriceFields').hidden = bookDraft.accessType !== 'paid'; syncBookAccessOptions(); bookSyncSave(); });
-  document.querySelector('.book-access-options')?.addEventListener('click', e => {
-    const option = e.target.closest('[data-book-access-pick]');
-    if (!option || !bookDraft) return;
-    const select = $('bookAccessType');
-    if (!select) return;
-    select.value = option.dataset.bookAccessPick === 'paid' ? 'paid' : 'free';
-    select.dispatchEvent(new Event('change', { bubbles: true }));
-  });
-  ['bookOriginalPrice', 'bookSalePrice'].forEach(id => $(id)?.addEventListener('input', () => bookSyncSave()));
-  $('bookShop').addEventListener('change', e => { if (bookDraft) { bookDraft.vendor_id = e.target.value; bookSyncSave(); } });
-  bindBookAuthorPick();
-  const slots = $('bookSlots');
-  slots.addEventListener('change', e => {
-    const f = e.target.closest('[data-book-file]');
-    if (f) { const file = f.files?.[0]; f.value = ''; void bookReadPdf(f.dataset.bookFile, file); return; }
-    const c = e.target.closest('[data-book-confirm]');
-    if (c && bookDraft?.slots[c.dataset.bookConfirm]) { bookDraft.slots[c.dataset.bookConfirm].confirm = c.checked; bookSyncSave(); }
-  });
-  slots.addEventListener('input', e => {
-    const t = e.target.closest('[data-book-title]');
-    if (t && bookDraft?.slots[t.dataset.bookTitle]) { bookDraft.slots[t.dataset.bookTitle].title = t.value; bookSyncSave(); renderBookDrawerCover(); }
-  });
-  slots.addEventListener('click', e => {
-    const r = e.target.closest('[data-book-remove]'); if (!r || !bookDraft) return;
-    const lang = r.dataset.bookRemove;
-    if (bookDraft.slots[lang]?.existing) bookDraft.removed.add(lang);
-    bookDraft.slots[lang] = null; renderBookDrawer();
-  });
-  slots.addEventListener('dragover', e => { const d = e.target.closest('[data-book-drop]'); if (d) { e.preventDefault(); d.classList.add('is-over'); } });
-  slots.addEventListener('dragleave', e => e.target.closest('[data-book-drop]')?.classList.remove('is-over'));
-  slots.addEventListener('drop', e => {
-    const d = e.target.closest('[data-book-drop]'); if (!d) return;
-    e.preventDefault(); d.classList.remove('is-over');
-    void bookReadPdf(d.dataset.bookDrop, e.dataTransfer?.files?.[0]);
-  });
-  // Cover: cropped to 2:3 in the browser; the server stores it in Telegram (WEBP) like other photos.
-  $('bookCoverInput').addEventListener('change', e => {
-    const file = e.target.files?.[0]; e.target.value = '';
-    if (!file || !bookDraft) return;
-    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 20 * 1024 * 1024) { toast('សូមប្រើ JPG / PNG / WEBP មិនលើស 20MB។', 'error'); return; }
-    const url = URL.createObjectURL(file), img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas'); c.width = 600; c.height = 900;
-      const x = c.getContext('2d'), s = Math.max(600 / img.width, 900 / img.height);
-      x.drawImage(img, (600 - img.width * s) / 2, (900 - img.height * s) / 2, img.width * s, img.height * s);
-      URL.revokeObjectURL(url);
-      c.toBlob(blob => {
-        if (!blob || !bookDraft) return;
-        bookDraft.coverFile = blob; bookDraft.clearCover = false;
-        bookDraft.coverPreview = c.toDataURL('image/jpeg', 0.7);
-        renderBookDrawerCover();
-      }, 'image/jpeg', 0.88);
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); toast('សូមប្រើ JPG / PNG / WEBP មិនលើស 20MB។', 'error'); };
-    img.src = url;
-  });
-  const pickInner = (which, file) => {
-    if (!file || !bookDraft) return;
-    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 20 * 1024 * 1024) { toast('សូមប្រើ JPG / PNG / WEBP មិនលើស 20MB។', 'error'); return; }
-    const url = URL.createObjectURL(file), img = new Image();
-    img.onload = () => {
-      const W = Math.min(1400, img.width), H = Math.round(W * img.height / img.width);
-      const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(img, 0, 0, W, H);
-      URL.revokeObjectURL(url);
-      c.toBlob(blob => {
-        if (!blob || !bookDraft) return;
-        bookDraft[which + 'File'] = blob; bookDraft[which + 'Preview'] = c.toDataURL('image/jpeg', 0.6); bookDraft[which + 'On'] = true;
-        renderBookInnerCovers(); bookSyncSave();
-      }, 'image/jpeg', 0.9);
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); toast('សូមប្រើ JPG / PNG / WEBP មិនលើស 20MB។', 'error'); };
-    img.src = url;
-  };
-  $('bookFrontInput').addEventListener('change', e => { const f = e.target.files?.[0]; e.target.value = ''; pickInner('front', f); });
-  $('bookBackInput').addEventListener('change', e => { const f = e.target.files?.[0]; e.target.value = ''; pickInner('back', f); });
-  $('bookFrontOn').addEventListener('change', e => { if (!bookDraft) return; bookDraft.frontOn = e.target.checked; renderBookInnerCovers(); bookSyncSave(); });
-  $('bookBackOn').addEventListener('change', e => { if (!bookDraft) return; bookDraft.backOn = e.target.checked; renderBookInnerCovers(); bookSyncSave(); });
-  $('bookCoverClear').addEventListener('click', () => { if (!bookDraft) return; bookDraft.coverFile = null; bookDraft.autoCover = null; bookDraft.autoCoverPreview = ''; bookDraft.clearCover = Boolean(bookDraft.coverUrl); bookDraft.coverUrl = ''; renderBookDrawerCover(); });
-}
-
-function bindBooksPage() {
-  // «អ្នកនិពន្ធទាំងអស់» closes the phone filter drawer first, then opens the existing authors Drawer.
-  $('view-category')?.addEventListener('click', e => {
-    if (!state.booksPage) return;
-    const allAuthors = e.target.closest('[data-books-authors-open]');
-    if (allAuthors) {
-      const onPhone = window.matchMedia('(max-width: 1023px)').matches;
-      if (onPhone && $('view-category')?.classList.contains('filter-drawer-open')) {
-        closeCategoryFilterDrawer();
-        window.setTimeout(() => {
-          if (state.booksPage && document.querySelector('.view.active')?.id === 'view-category') openBooksAll('all-authors');
-        }, prefersReducedMotion() ? 0 : DRAWER_MOTION_MS);
-      } else openBooksAll('all-authors');
-      return;
-    }
-  });
-  $('categoryShowMore')?.addEventListener('click', () => {
-    if (!state.booksPage) return;
-    state.booksPage.pages = (state.booksPage.pages || 1) + 1; renderBooksGrid();
-  });
-  const coverDone = e => { const img = e.target; if (img?.matches?.('.book-cover.has-img > img, .books-au-ph > img')) img.classList.add('is-loaded'); };
-  $('productGrid')?.addEventListener('load', coverDone, true);
-  $('productGrid')?.addEventListener('error', coverDone, true);
-  // covers, «ប្រភេទសៀវភៅ» list and «អានបន្ត» inside the category page
-  $('view-category')?.addEventListener('click', e => {
-    if (!state.booksPage) return;
-    const t = e.target;
-    const cat = t.closest('[data-books-cat]');
-    if (cat) { state.booksPage.cat = cat.dataset.booksCat; state.booksPage.author = ''; renderBooksGrid(); if (typeof closeCategoryFilterDrawer === 'function' && window.matchMedia('(max-width: 1023px)').matches) closeCategoryFilterDrawer(); return; }
-    const save = t.closest('[data-book-save]'); if (save) { libToggleSave(save.dataset.bookSave); return; }
-    const edit = t.closest('[data-book-edit]'); if (edit) { void openBookDrawer(edit.dataset.bookEdit); return; }
-    if (t.closest('[data-books-cats-edit]')) { openBookCats(); return; }
-    const rowAll = t.closest('[data-books-row-all]');
-    if (rowAll) { openBooksAll(rowAll.dataset.booksRowAll); return; }
-    const au = t.closest('[data-books-author]'); if (au) { const k = au.dataset.booksAuthor; state.booksPage.author = state.booksPage.author === k ? '' : k; renderBooksGrid(); return; }
-    const openBtn = t.closest('[data-book-open]'); if (openBtn && !openBtn.disabled) { void openBook(openBtn.dataset.bookOpen); return; }
-    const resume = t.closest('[data-book-resume]'); if (resume) { void openBook(resume.dataset.bookResume); return; }
-  });
-  $('view-category')?.addEventListener('pointerdown', e => {
-    const id = state.booksPage && e.target.closest?.('[data-book-open]')?.dataset.bookOpen;
-    const book = id && library.list.find(b => b.id === id); if (book) bookWarm(book, bookPickLang(book));
-  });
-  bindBookReader();
-  bindBookDrawer();
-  bindBooksAllDrawer();
-  bindBookCats();
-}
-bindBooksPage();
 
 async function boot() {
   renderMarketplaceTaxonomyNavigation();
@@ -19798,9 +17596,7 @@ async function boot() {
   } catch (routeError) {
     console.warn('Invalid category route encoding:', routeError);
   }
-  const isLibraryRoute = bootRouteParts[0] === 'library' || (bootRouteParts[0] === 'category' && bootRouteParts[1] === 'books');
-  const initialView = isLibraryRoute ? 'category'
-    : ['category', 'systems'].includes(bootRouteParts[0]) ? 'category'
+  const initialView = ['category', 'systems'].includes(bootRouteParts[0]) ? 'category'
     : bootRouteParts[0] === 'product' ? 'product'
     : bootRouteParts[0] === 'store' ? 'store'
     : bootRouteParts[0] === 'profile' ? 'profile'
@@ -19864,14 +17660,6 @@ async function boot() {
         const previousUserId = state.session?.user?.id || null;
         const nextUserId = sessionSnapshot?.user?.id || null;
         state.session = sessionSnapshot;
-        if (previousUserId !== nextUserId) {
-          window.clearTimeout(bookProgressTimer);
-          bookProgressTimer = 0;
-          library.progress = {};
-          library.progressUserId = null;
-          library.progressLoading = null;
-          if (state.booksPage) renderBooksGrid();
-        }
         const isGoogleOAuthSignIn = event === 'SIGNED_IN' && (() => {
           try {
             const pending = sessionStorage.getItem('houtly.googleOAuthPending') === '1';
@@ -19942,7 +17730,7 @@ async function boot() {
     // A category page does not wait for the profile either: its list is public.
     let categoryShown = null;
     const openFirstCategory = () => {
-      if (categoryShown || isLibraryRoute || bootRouteParts[0] !== 'category' || initialCategory !== 'computer_accessories') return;
+      if (categoryShown || bootRouteParts[0] !== 'category' || initialCategory !== 'computer_accessories') return;
       applyMaintenanceUI();
       openCategoryPage(initialCategory, initialCategorySubroute, { fromHistory: true, preserveScroll: true, restoreSnapshot: initialRouteSnapshot });
       categoryShown = loadProducts().catch(() => {}).then(async () => {
@@ -19970,9 +17758,7 @@ async function boot() {
     state.routeAccessReady = true;
 
     // Always load the public storefront even if session restoration or profile lookup fails.
-    const tasks = isLibraryRoute
-      ? (openBooksPage({ fromHistory: true }), [])
-      : bootRouteParts[0] === 'systems'
+    const tasks = bootRouteParts[0] === 'systems'
       ? [loadProducts()]
       : categoryShown ? [categoryShown]
       : bootRouteParts[0] === 'category'
@@ -19985,12 +17771,12 @@ async function boot() {
       openFirstProduct();
     } else if (!initialCategory && initialView === 'store' && initialStoreId) {
       tasks.push(openStorefront(initialStoreId, { preserveScroll: true }));
-    } else if (!initialCategory && !isLibraryRoute) {
+    } else if (!initialCategory) {
       tasks.push(showView(initialView, { preserveScroll: true }));
     }
 
     // Orders, chats and saved items fill in by themselves; only the account page waits for them.
-    const shownAfter = initialView === 'profile' ? tasks : [...tasks, ...(initialView === 'home' && !initialCategory && !isLibraryRoute ? [homeLoaded] : [])];
+    const shownAfter = initialView === 'profile' ? tasks : [...tasks, ...(initialView === 'home' && !initialCategory ? [homeLoaded] : [])];
 
     if (state.session) {
       tasks.push(Promise.all([loadSaved(), loadOrdersShared(), loadUnifiedSellerChatInbox()]).catch((error) => {
