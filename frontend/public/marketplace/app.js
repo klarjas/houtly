@@ -13913,8 +13913,16 @@ function checkoutCart() {
   closeModal('cartDrawer');
   openCheckoutForItems(rows);
 }
+// What is being bought, at the top of the checkout form: the first three, the rest behind «មើលទាំងអស់».
+function renderCheckoutItems(rows, all = false) {
+  const shown = all ? rows : rows.slice(0, 3);
+  $('checkoutItems').innerHTML = shown.map(row => `<div class="co-item"><span class="co-pic">${row.image ? `<img src="${esc(row.image)}" alt="">` : ic('image', 20)}</span><span class="co-text"><b data-user-content>${esc(row.title)}</b>${row.variant_label ? `<small data-user-content>${esc(row.variant_label)}</small>` : ''}<small data-user-content>${money(row.price)} × ${Number(row.quantity) || 1}</small></span><strong data-user-content>${money(row.price * row.quantity)}</strong></div>`).join('')
+    + (shown.length < rows.length ? `<button type="button" class="co-more"><span>មើលទាំងអស់</span> <span data-user-content>(${rows.length})</span></button>` : '');
+  $('checkoutItems').querySelector('.co-more')?.addEventListener('click', () => renderCheckoutItems(rows, true));
+}
 function openCheckoutForItems(rows) {
   ensureCheckoutModal();
+  renderCheckoutItems(rows);
   state.checkoutItems = rows.map(row => ({ ...row }));
   $('checkoutTotal').textContent = money(rows.reduce((sum, row) => sum + row.price * row.quantity, 0));
   $('checkoutName').value = profileName();
@@ -13959,6 +13967,7 @@ function ensureCheckoutModal() {
     wrap.innerHTML = `<section class="modal-box app-checkout-box max-w-[520px] p-6">
       <div class="mb-4 flex items-center justify-between"><h2 class="text-lg font-bold">ព័ត៌មានដឹកជញ្ជូន និងទូទាត់</h2><button type="button" class="close-btn" data-close="checkoutModal">${ic('x', 16)}</button></div>
       <form id="checkoutForm" class="space-y-3">
+        <div id="checkoutItems" class="co-items"></div>
         <div id="checkoutSavedAddr" class="checkout-addr" hidden></div>
         <input id="checkoutName" required class="field" placeholder="ឈ្មោះអ្នកទទួល">
         <input id="checkoutPhone" required class="field" placeholder="លេខទូរស័ព្ទ">
@@ -14025,6 +14034,7 @@ function openCheckout(p) {
   if (!p || !isInStock((selectedVariant || p).stock, stockQuantityOf(selectedVariant || p))) { toast('ទំនិញនេះអស់ស្តុកហើយ។', 'warning'); return; }
   ensureCheckoutModal();
   state.checkoutItems = null;
+  renderCheckoutItems([{ title: p.title || '', variant_label: selectedVariant?.label || selectedVariant?.name || selectedVariant?.option_value || '', price: checkoutPrice, quantity: 1, image: productImage(p) || '' }]);
   $('checkoutTotal').textContent = money(checkoutPrice);
   $('checkoutName').value = profileName();
   $('checkoutPhone').value = state.me?.profile?.phone || '';
