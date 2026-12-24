@@ -2004,6 +2004,38 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "សូមពិនិត្យទំនិញពេលទទួល។ បើខុស ឬខូច សូមផ្ញើរូបមកហាងឱ្យបានឆាប់។ ការធានាអនុវត្តតាមអ្វីដែលសរសេរលើទំព័រទំនិញ។ អេក្រង់ការពារ និងស្កុតដែលបិទរួច មិនអាចប្តូរបានទេ លើកលែងតែខូចពីហាង។": { 'zh-CN': "收货时请检查商品。如发错或损坏，请尽快把照片发给本店。保修以商品页面所写为准。已贴上的保护膜和贴膜不能更换，本店造成的问题除外。", en: "Check the item when you receive it. If it is wrong or damaged, send the shop a photo soon. The warranty is what the product page says. Screen protectors and skins already applied cannot be exchanged, unless the fault is the shop's." },
   "ហាងប្រើឈ្មោះ លេខទូរស័ព្ទ និងអាសយដ្ឋានរបស់អ្នក សម្រាប់ការបញ្ជាទិញ ដឹកជញ្ជូន និងទាក់ទងអ្នកប៉ុណ្ណោះ។ ហាងមិនលក់ព័ត៌មានរបស់អ្នកទេ។": { 'zh-CN': "您的姓名、电话和地址仅用于订单、配送和与您联系。本店不会出售您的信息。", en: "The shop uses your name, phone number and address only for orders, delivery and contacting you. It does not sell your information." },
   "សម្រាប់អតិថិជនរបស់ហាង Houtly": { 'zh-CN': "适用于 Houtly 的顾客", en: "For customers of the Houtly shop" },
+  "បុគ្គលិក": { 'zh-CN': "员工", en: "Staff" },
+  "បន្ថែមបុគ្គលិក": { 'zh-CN': "添加员工", en: "Add staff" },
+  "Telegram ID ឬអ៊ីមែល": { 'zh-CN': "Telegram ID 或邮箱", en: "Telegram ID or e-mail" },
+  "ឈ្មោះ (មិនចាំបាច់)": { 'zh-CN': "姓名（可选）", en: "Name (optional)" },
+  "បុគ្គលិកអាចផុស កែ លុបទំនិញ តបឆាត និងគ្រប់គ្រងការបញ្ជាទិញ។ គាត់មិនឃើញការកំណត់ និងប្រព័ន្ធទេ។": { 'zh-CN': "员工可以发布、编辑和删除商品、回复聊天并处理订单，但看不到设置和系统。", en: "Staff can post, edit and delete products, answer the chat and handle orders. They do not see settings or system." },
+  "គាត់ត្រូវចូលគណនី Houtly ម្តងជាមុនសិន។ Telegram ID មើលក្នុង Bot ផុសទំនិញ ដោយចុច Start។": { 'zh-CN': "对方需先登录一次 Houtly。在发布机器人中点击 Start 可查看 Telegram ID。", en: "They must sign in to Houtly once first. The posting bot shows their Telegram ID after Start." },
+  "មិនទាន់មានបុគ្គលិកទេ។": { 'zh-CN': "还没有员工。", en: "No staff yet." },
+  "ដកបុគ្គលិកនេះចេញ?": { 'zh-CN': "移除这位员工？", en: "Remove this person?" },
+  "គាត់នឹងលែងអាចផុស តបឆាត និងមើលការបញ្ជាទិញ។": { 'zh-CN': "对方将无法再发布、回复聊天或查看订单。", en: "They will no longer be able to post, answer the chat or see orders." },
+  "បានបន្ថែមបុគ្គលិក": { 'zh-CN': "已添加员工", en: "Staff added" },
+  "ចេញដឹក": { 'zh-CN': "发货", en: "Send out" },
+  "បោះបង់ការបញ្ជាទិញនេះ?": { 'zh-CN': "取消此订单？", en: "Cancel this order?" },
+  "ទំនិញនឹងចូលស្តុកវិញ ហើយអ្នកទិញនឹងដឹង។": { 'zh-CN': "商品将退回库存，买家会收到通知。", en: "The items go back in stock and the buyer is told." },
+  "មិនទាន់មានការបញ្ជាទិញនៅទីនេះទេ។": { 'zh-CN': "这里还没有订单。", en: "No orders here yet." },
+  "ប្តូរជា បានបង់": { 'zh-CN': "标为已付款", en: "Mark as paid" },
+  "ប្តូរជា មិនទាន់បង់": { 'zh-CN': "标为未付款", en: "Mark as unpaid" },
+  "បានកត់ថា បង់ប្រាក់រួច": { 'zh-CN': "已标记为已付款", en: "Marked as paid" },
+  "បានកត់ថា មិនទាន់បង់": { 'zh-CN': "已标记为未付款", en: "Marked as unpaid" },
+  "ស្វែងរកឈ្មោះ លេខទូរស័ព្ទ ឬលេខបញ្ជាទិញ...": { 'zh-CN': "搜索姓名、电话或订单号…", en: "Search name, phone or order number…" },
+  "ស្វែងរកការបញ្ជាទិញ": { 'zh-CN': "搜索订单", en: "Search orders" },
+  "ការបញ្ជាទិញនេះបានបោះបង់រួចហើយ។": { 'zh-CN': "此订单已取消。", en: "This order is already cancelled." },
+  "មាននរណាម្នាក់បានធ្វើជំហាននេះរួចហើយ។": { 'zh-CN': "已有人完成此步骤。", en: "Someone has already done this step." },
+  "ទំនិញចេញដំណើរហើយ មិនអាចបោះបង់បានទេ។": { 'zh-CN': "商品已发出，无法取消。", en: "The items are already on their way, so it cannot be cancelled." },
+  "ការបញ្ជាទិញនេះបានប្តូររួចហើយ។ សូមផ្ទុកឡើងវិញ។": { 'zh-CN': "此订单已更改，请重新加载。", en: "This order has changed. Please reload." },
+  "មិនអាចផ្ទុកបញ្ជីបុគ្គលិកបានទេ។": { 'zh-CN': "无法加载员工名单。", en: "Couldn't load the staff list." },
+  "សូមបញ្ចូល Telegram ID ឬអ៊ីមែល។": { 'zh-CN': "请输入 Telegram ID 或邮箱。", en: "Enter a Telegram ID or e-mail." },
+  "រកមិនឃើញគណនីនេះទេ។ សូមឱ្យគាត់ចូលគណនី Houtly ម្តងជាមុនសិន។": { 'zh-CN': "找不到该账户。请让对方先登录一次 Houtly。", en: "This account was not found. Ask them to sign in to Houtly once first." },
+  "គណនីនេះជា Admin រួចហើយ។": { 'zh-CN': "该账户已是管理员。", en: "This account is already an Admin." },
+  "គាត់មានក្នុងបញ្ជីរួចហើយ។": { 'zh-CN': "对方已在名单中。", en: "They are already on the list." },
+  "បុគ្គលិកពេញហើយ។": { 'zh-CN': "员工人数已满。", en: "The staff list is full." },
+  "មិនអាចបន្ថែមបុគ្គលិកបានទេ។": { 'zh-CN': "无法添加员工。", en: "Couldn't add staff." },
+  "មិនអាចដកបុគ្គលិកបានទេ។": { 'zh-CN': "无法移除员工。", en: "Couldn't remove staff." },
   "ខ្ញុំបានអាន និងយល់ព្រមលើ": { 'zh-CN': "我已阅读并同意", en: "I have read and agree to the" },
   "លក្ខខណ្ឌប្រើប្រាស់": { 'zh-CN': "使用条款", en: "Terms of Use" },
   "សូមអាន និងយល់ព្រមលើលក្ខខណ្ឌប្រើប្រាស់ជាមុនសិន។": { 'zh-CN': "请先阅读并同意使用条款。", en: "Please read and accept the Terms of Use first." },
@@ -3757,7 +3789,9 @@ async function apiUploadRequest(path, formData, onProgress, allowRefresh = true)
 }
 
 const isAdmin = () => state.me?.isAdmin === true || state.me?.profile?.role === 'admin';
-const canManageProducts = () => isAdmin();
+// Staff post, edit products, answer the chat and handle orders; settings, system and the staff list are the Admin's (Note.md 13.36).
+const isStaff = () => isAdmin() || state.me?.isStaff === true;
+const canManageProducts = () => isStaff();
 const isSellerAccount = () => false;
 // An account that opened a shop is shown as the shop (name, logo, cover), not as a person.
 // Admins are an admin account, not a shop account (their shop is in «ផ្ទាំងគ្រប់គ្រងហាង»).
@@ -4080,7 +4114,7 @@ function showView(name, options = {}) {
       openAuth();
       return Promise.resolve(false);
     }
-    if (name === 'admin' && !isAdmin()) {
+    if (name === 'admin' && !isStaff()) {
       if (options.fromHistory) name = 'home';
       else { toast('មុខងារនេះសម្រាប់អ្នកគ្រប់គ្រងប៉ុណ្ណោះ។', 'error'); return Promise.resolve(false); }
     }
@@ -4213,12 +4247,13 @@ function setProfileCover(target, url = '') {
 function syncHeader() {
   void loadNotices();
   // Opened straight on #admin: the page showed before the session was known, so load it now.
-  if (isAdmin() && document.querySelector('#view-admin.active') && state.adminLoadedFor !== state.session?.user?.id) void renderAdmin();
+  if (isStaff() && document.querySelector('#view-admin.active') && state.adminLoadedFor !== state.session?.user?.id) void renderAdmin();
   const logged = Boolean(state.session);
   const seller = isSellerAccount();
   const verified = isVerifiedSeller();
-  const admin = isAdmin();
+  const admin = isStaff();   // who works in the shop sees its tools
   document.body.classList.toggle('is-site-admin', admin);
+  document.body.classList.toggle('is-site-staff', admin && !isAdmin());
 
   window.HoutlySignboard?.syncMenu?.();
   // Seller chat is retired: the customer-to-Admin chat opens from the header, the phone bar and product pages.
@@ -4226,8 +4261,8 @@ function syncHeader() {
   document.body.classList.toggle('is-shop-account', Boolean(logged && shopAccount()));
   $('navName').textContent = logged ? accountDisplayName() : 'ភ្ញៀវ';
   $('menuUserName').textContent = logged ? accountDisplayName() : 'សួស្តី!';
-  $('menuUserStatus').textContent = admin ? 'អ្នកគ្រប់គ្រង' : verified ? 'អ្នកលក់ផ្ទៀងផ្ទាត់' : seller ? 'អ្នកលក់ទូទៅ · អាចផ្ទៀងផ្ទាត់ដោយស្ម័គ្រចិត្ត' : logged ? 'អ្នកទិញ' : 'មិនទាន់ចូលគណនី';
-  $('navRole').textContent = admin ? 'Admin' : seller ? 'Seller' : logged ? 'Buyer' : 'Guest';
+  $('menuUserStatus').textContent = admin && !isAdmin() ? 'បុគ្គលិក' : admin ? 'អ្នកគ្រប់គ្រង' : verified ? 'អ្នកលក់ផ្ទៀងផ្ទាត់' : seller ? 'អ្នកលក់ទូទៅ · អាចផ្ទៀងផ្ទាត់ដោយស្ម័គ្រចិត្ត' : logged ? 'អ្នកទិញ' : 'មិនទាន់ចូលគណនី';
+  $('navRole').textContent = admin ? (isAdmin() ? 'Admin' : 'Staff') : seller ? 'Seller' : logged ? 'Buyer' : 'Guest';
   setAvatar($('navAvatar'), accountAvatarUrl(), accountDisplayName());
 
   const postTriggers = [
@@ -4267,8 +4302,8 @@ function syncCartToAccount() {
 
 function applyMaintenanceUI() {
   if (state.maintenanceMode) window.HoutlyPrivate.attach('maintenance'); else window.HoutlyPrivate.detach('maintenance');
-  const adminPreview = state.maintenanceMode && isAdmin();
-  const blocked = state.maintenanceMode && !isAdmin();
+  const adminPreview = state.maintenanceMode && isStaff();
+  const blocked = state.maintenanceMode && !isStaff();
   document.body.classList.toggle('maintenance-active', blocked);
   $('maintenanceOverlay').classList.toggle('hidden', !blocked);
   $('maintenanceOverlay').setAttribute('aria-hidden', String(!blocked));
@@ -7382,7 +7417,7 @@ async function withAdminCategories(products) {
   return products.map(p => { const row = known.get(String(p.id)); return row ? { ...p, subcategory: p.subcategory || row.subcategory || '', detail_type: p.detail_type || row.detail_type || '' } : p; });
 }
 async function loadAdminProducts() {
-  const box = $('adminProdList'); if (!box || !isAdmin()) return;
+  const box = $('adminProdList'); if (!box || !isStaff()) return;
   if (!state.adminProducts) box.innerHTML = '<div class="ad-loading" role="status">' + '<span class="skeleton"></span>'.repeat(4) + '</div>';
   try { state.adminProducts = await withAdminCategories((await api('/api/admin/products')).data || []); }
   catch (error) { box.innerHTML = `<p class="ad-empty">${esc(marketplaceUiText('មិនអាចផ្ទុកទំនិញបានទេ។'))}</p>`; return; }
@@ -7413,9 +7448,9 @@ document.addEventListener('click', async event => {
   const tabBtn = event.target.closest?.('[data-admin-prod-tab]');
   if (tabBtn) { state.adminProdTab = tabBtn.dataset.adminProdTab; renderAdminProducts(); return; }
   const post = event.target.closest?.('[data-admin-prod-new]');
-  if (post && isAdmin()) { void renderProductForm(null, post.dataset.adminProdNew); return; }
+  if (post && isStaff()) { void renderProductForm(null, post.dataset.adminProdNew); return; }
   const act = event.target.closest?.('[data-admin-prod-act]');
-  if (!act || !isAdmin()) return;
+  if (!act || !isStaff()) return;
   const id = act.closest('[data-admin-prod]')?.dataset.adminProd;
   const product = (state.adminProducts || []).find(p => String(p.id) === String(id));
   if (!product) return;
@@ -8712,6 +8747,7 @@ async function renderProfile() {
   document.querySelectorAll('#profileInfoModal [data-personal-only]').forEach(node => node.classList.toggle('hidden', Boolean(shop)));
 
   const badges = [];
+  if (isStaff() && !isAdmin()) badges.push(`<span class="account-role-chip">${ic('shield', 12)} បុគ្គលិក</span>`);
   if (isAdmin()) badges.push(`<span class="account-role-chip bg-violet-50 text-violet-700">${ic('shield', 12)} អ្នកគ្រប់គ្រង</span>`);
   $('profileSellerBadge').innerHTML = badges.join('');
 
@@ -8971,7 +9007,7 @@ document.addEventListener('click', event => {
   if (adminLink) {
     const panel = adminLink.dataset.accAdmin || '';
     if (panel) state.adminPanel = panel;
-    void Promise.resolve(showView('admin')).then(() => { if (panel && isAdmin()) switchAdminPanel(panel); });
+    void Promise.resolve(showView('admin')).then(() => { if (panel && isStaff()) switchAdminPanel(panel); });
     return;
   }
   // «សម្រាប់អ្នក» feed cards: same actions as the home grid.
@@ -9302,7 +9338,7 @@ function renderProfileTabSkeleton() {
 async function renderProfileTab() {
   if (!state.session) return;
   // The Admin is the shop, not a buyer: buyer sections are hidden for them (owner decision 2026-12-21).
-  if (isAdmin() && ['history', 'saved', 'viewed', 'addresses', 'reviews'].includes(state.profileTab)) state.profileTab = 'overview';
+  if (isStaff() && ['history', 'saved', 'viewed', 'addresses', 'reviews'].includes(state.profileTab)) state.profileTab = 'overview';
   void syncAccountBadges();
   if (state.uxLastProfileTab !== state.profileTab) { state.uxLastProfileTab = state.profileTab; requestAnimationFrame(() => uxIn($('profileTabContent'))); }
   if (state.profileTab !== 'security') accSecurityHome();
@@ -12513,10 +12549,11 @@ function bindImageWatermarkControls() {
 }
 
 // ===== Admin page: one section at a time (sidebar on PC, icon tabs on phone) =====
-const ADMIN_PANEL_TITLES = { products: 'គ្រប់គ្រងទំនិញ', settings: 'ការកំណត់', system: 'ស្ថានភាពប្រព័ន្ធ', moderation: 'ពិនិត្យការផុស', applications: 'ពាក្យស្នើសុំអ្នកលក់', shop: 'ហាងផ្លូវការ', safety: 'ការណែនាំសុវត្ថិភាព', 'library-payments': 'KHQR និងការទូទាត់សៀវភៅ' };
+const ADMIN_PANEL_TITLES = { orders: 'ការបញ្ជាទិញ', products: 'គ្រប់គ្រងទំនិញ', settings: 'ការកំណត់', system: 'ស្ថានភាពប្រព័ន្ធ', moderation: 'ពិនិត្យការផុស', applications: 'ពាក្យស្នើសុំអ្នកលក់', shop: 'ហាងផ្លូវការ', safety: 'ការណែនាំសុវត្ថិភាព', 'library-payments': 'KHQR និងការទូទាត់សៀវភៅ' };
 function switchAdminPanel(key) {
   // Panels taken out of the menu (owner 2026-12-21): posts review, seller requests, official shop, safety tips, library payments.
   if (['moderation', 'applications', 'shop', 'safety', 'library-payments'].includes(key)) key = 'products';
+  if (!isAdmin() && key !== 'orders') key = 'products';
   if (!ADMIN_PANEL_TITLES[key]) key = 'system';
   state.adminPanel = key;
   document.querySelectorAll('#view-admin [data-admin-panel]').forEach(panel => {
@@ -12530,6 +12567,7 @@ function switchAdminPanel(key) {
   const title = $('adminPageTitle'); if (title) title.textContent = key === 'library-payments' ? marketplaceUiText('KHQR និងការទូទាត់សៀវភៅ') : ADMIN_PANEL_TITLES[key];
   document.querySelector('#view-admin .ad-tabs [data-admin-go="' + key + '"]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
   if (key === 'library-payments' && state.adminLoadedFor === state.session?.user?.id) window.loadLibraryPaymentAdminPanel?.();
+  if (key === 'orders') window.HoutlyOrders?.open();
   if (key === 'products') void loadAdminProducts();
   if (key === 'settings') window.HoutlySettings?.open();
   if (key === 'moderation' && !state.modLoaded) void renderModeration();
@@ -12549,7 +12587,7 @@ document.addEventListener('click', event => {
     return;
   }
   switchAdminPanel(go.dataset.adminGo);
-  if (isAdmin() && state.adminLoadedFor !== state.session?.user?.id) void renderAdmin();
+  if (isStaff() && state.adminLoadedFor !== state.session?.user?.id) void renderAdmin();
 });
 function renderAdminApplications() {
   const q = adminAppQueryKey(state.adminAppQuery);
@@ -12930,12 +12968,13 @@ document.addEventListener('keydown', event => {
 });
 
 async function renderAdmin() {
-  if (!isAdmin()) return;
+  if (!isStaff()) return;
   state.adminLoadedFor = state.session?.user?.id;
   const meName = profileName();
   if ($('adminMeName')) $('adminMeName').textContent = meName;
   document.querySelectorAll('[data-admin-me-name]').forEach(n => { n.textContent = meName; });
   switchAdminPanel(state.adminPanel || 'products');
+  if (!isAdmin()) return;  // the rest is settings and system
   api('/api/admin/moderation/reports').then(res => syncReportsBadge(res.total || 0)).catch(() => {});
   $('maintenanceToggle').checked = state.maintenanceMode;
   $('maintenanceMessageInput').value = state.maintenanceMessage;

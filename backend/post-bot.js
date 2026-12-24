@@ -292,13 +292,13 @@ export function registerPostBotRoutes(app, { supabase, authenticate, requireAdmi
       if (!callback && message?.chat?.type !== 'private') return;
       const userId = await adminByTelegram((callback || message).from?.id);
       if (callback) {
-        if (!userId) await bot('answerCallbackQuery', { callback_query_id: callback.id, text: 'មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចផុសបាន។' }).catch(() => {});
+        if (!userId) await bot('answerCallbackQuery', { callback_query_id: callback.id, text: 'មានតែ Admin និងបុគ្គលិក Houtly ប៉ុណ្ណោះដែលអាចផុសបាន។' }).catch(() => {});
         else await posting.onCallback(userId, callback);
         return;
       }
       if (!userId) {
         // Answer commands only, so a customer's album does not get ten replies.
-        if (String(message.text || '').startsWith('/')) await send(message.chat.id, `Bot នេះសម្រាប់ Admin Houtly ផុសទំនិញ។\nបើអ្នកជា Admin សូមភ្ជាប់ Telegram ក្នុង Houtly › គណនី ជាមុនសិន រួចចុច /start ម្ដងទៀត។\nTelegram ID៖ <code>${Number(message.from?.id)}</code>`);
+        if (String(message.text || '').startsWith('/')) await send(message.chat.id, `Bot នេះសម្រាប់ Admin និងបុគ្គលិក Houtly ផុសទំនិញ។\n\nបើអ្នកជាបុគ្គលិក៖ សូមចូលគណនីតាម Telegram ម្តងនៅ houtly.com រួចផ្ញើលេខខាងក្រោមទៅ Admin។\nTelegram ID៖ <code>${Number(message.from?.id)}</code>`);
         return;
       }
       await posting.onMessage(message);

@@ -137,7 +137,7 @@
   function openChat({ about: topic = '' } = {}) {
     if (!uid()) { toast('សូមចូលគណនី Houtly ជាមុនសិន។', 'warning'); openAuth(); return; }
     if (!isOpen()) opener = document.activeElement;
-    admin = isAdmin();
+    admin = isStaff();
     modal.classList.toggle('is-solo', !admin);
     about = admin ? '' : String(topic || '').trim().slice(0, 300);
     // Admin: go back to the list while the panel is still hidden, so only the panel moves when it opens.
@@ -211,7 +211,7 @@
     if (id !== countedFor) { countedFor = id; countedAt = 0; chats = null; kept.clear(); setBadge(0); if (!id) { closeChat(); return; } }
     if (!id || document.hidden || isOpen() || Date.now() - countedAt < 60000 || !state.me) return;
     countedAt = Date.now();
-    if (isAdmin()) { await loadChats(); return; }
+    if (isStaff()) { await loadChats(); return; }
     // Read-only and under the customer's own row access, so looking does not mark anything as read.
     try {
       const { data } = await state.supabase.from('support_conversations').select('unread_user_count').eq('user_id', id).eq('status', 'open');

@@ -11,7 +11,7 @@
   const same = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
   const word = value => String(value || '').replace(/›/g, ' ').replace(/\s+/g, ' ').trim();
   const imageOf = slug => state.siteBranding?.categoryImages?.['sub:' + slug] || '';
-  const TABS = [['cat', 'ប្រភេទ'], ['brand', 'ម៉ាក'], ['slide', 'Slide & Title'], ['shop', 'ហាង'], ['wm', 'Watermark']];
+  const TABS = [['cat', 'ប្រភេទ'], ['brand', 'ម៉ាក'], ['slide', 'Slide & Title'], ['shop', 'ហាង'], ['staff', 'បុគ្គលិក'], ['wm', 'Watermark']];
   // Rows of GROUPS shown in each of these two tabs.
   const TAB_GROUPS = { slide: [1, 2], shop: [0, 3, 5, 4] };
   let tab = 'cat', find = '';
@@ -92,6 +92,7 @@
     $id('adminSettingsTabs').innerHTML = TABS.map(([key, name]) => `<button type="button" role="tab" id="stTab-${key}" aria-selected="${tab === key}" aria-controls="${key === 'wm' ? 'adminImageWatermarkPanel' : 'adminSettingsList'}" tabindex="${tab === key ? 0 : -1}" data-st-tab="${key}">${esc(T(name))}</button>`).join('');
     list.hidden = tab === 'wm'; wm.hidden = tab !== 'wm';
     if (tab === 'wm') { syncImageWatermarkPreview(); syncWatermarkNumbers(); return; }
+    if (tab === 'staff') { window.HoutlyStaff.open(list); return; }
     const box = document.activeElement?.matches?.('[data-st-find]') ? document.activeElement.selectionStart : -1;
     list.innerHTML = (TAB_GROUPS[tab] ? '' : `<div class="st-top">${tab === 'brand' ? `<input class="st-in" type="search" data-st-find value="${esc(find)}" placeholder="${esc(T('ស្វែងរកម៉ាក'))}" aria-label="${esc(T('ស្វែងរកម៉ាក'))}" autocomplete="off">` : '<span></span>'}${addButton()}</div>`) + `<ul class="st-rows">${rowsHtml()}</ul>`;
     if (box >= 0) { const input = list.querySelector('[data-st-find]'); input?.focus(); input?.setSelectionRange(box, box); }

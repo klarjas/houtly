@@ -1852,3 +1852,51 @@ html[data-theme] body:not(#hs) .pd-sk .skeleton::after { background: linear-grad
   .pd-sk-info { gap: 14px; padding: 14px 16px; }
   .pd-sk-buy { display: none; }
 }
+
+/* ===== Orders and staff (houtly-orders.js, owner 2026-12-24) ===== */
+/* Staff see the shop tools, not settings, system or the editing of the form's choices. */
+body.is-site-staff .hs-owner-only, html[data-theme] body.is-site-staff:not(#hs) #productFormModal :is(.pf-keep, .pf-mfoot, [data-post-edit], [data-post-fields-edit]) { display: none; }
+html body.is-site-staff #view-admin .hs-owner-only, html body.is-site-staff #view-profile#view-profile .hs-owner-only { display: none; }
+.or-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 12px; align-items: start; }
+.or-card { display: grid; gap: 12px; padding: 14px; border-radius: 8px; background: var(--hs-soft); color: var(--theme-text); font-size: 14.5px; }
+.or-card button, .or-next { border: 0; font: inherit; cursor: pointer; }
+.or-card header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.or-card header b { color: var(--theme-heading); font-weight: 600; }
+.or-card time, .or-card small, .or-pay > span { color: var(--theme-muted); font-size: 13.5px; }
+.or-card ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.or-card li { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 10px; }
+.or-card li.is-off { opacity: .45; text-decoration: line-through; }
+.or-card li > span { display: grid; min-width: 0; }
+.or-card li b { overflow: hidden; color: var(--theme-heading); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.or-card .or-pic { width: 52px; height: 52px; overflow: hidden; place-items: center; border-radius: 6px; background: var(--theme-surface); color: var(--theme-muted); }
+.or-pic img { width: 100%; height: 100%; object-fit: cover; }
+.or-who { display: grid; gap: 4px; }
+.or-who > b { color: var(--theme-heading); font-weight: 600; overflow-wrap: anywhere; }
+.or-who :is(a, p) { display: grid; width: fit-content; max-width: 100%; margin: 0; grid-template-columns: 16px minmax(0, 1fr); align-items: start; gap: 8px; overflow-wrap: anywhere; line-height: 1.6; }
+.or-who a { min-height: 32px; align-items: center; color: var(--hs-accent); font-weight: 500; }
+.or-who svg { margin-top: 4px; }
+.or-who a svg { margin-top: 0; }
+.or-pay { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.or-pay strong { color: var(--hs-price); font-size: 17px; font-weight: 600; }
+.or-pay button { display: inline-flex; min-height: 40px; margin-left: auto; align-items: center; gap: 5px; padding: 0 4px; background: none; color: #b45309; font-size: 14px; font-weight: 500; }
+html[data-theme="dark"] .or-pay button { color: #fbbf24; }
+.or-pay button.is-paid { color: var(--theme-success, #16a34a); }
+.or-card footer { display: flex; gap: 8px; }
+.or-next { display: inline-flex; min-height: 44px; flex: 1; align-items: center; justify-content: center; gap: 8px; padding: 0 18px; border-radius: 8px; background: var(--theme-accent-strong, #e94b91); color: #fff; font-size: 15px; font-weight: 600; }
+.or-cancel { min-height: 44px; padding: 0 14px; background: none; color: #e02020; font-weight: 500; }
+html[data-theme="dark"] .or-cancel, html[data-theme="dark"] .or-staff-x { color: #ff6b6b; }
+.or-card button:disabled, .or-next:disabled { opacity: .5; cursor: default; }
+.or-card :is(button, a):focus-visible, .or-next:focus-visible, .or-staff-x:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 2px; border-radius: 8px; }
+#adminOrderList .ad-seg { max-width: 100%; }
+html body .ad-nav [data-orders-new]:not([hidden]) { position: static; margin-left: auto; }
+html body #view-admin .ad-tab { position: relative; }
+html body .ad-tab [data-orders-new]:not([hidden]) { position: absolute; top: 2px; left: calc(50% + 6px); margin: 0; }
+.or-staff-box { display: grid; max-width: 760px; gap: 10px; }
+.or-staff-add { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: 10px; }
+.or-staff-add .or-next { min-height: 46px; }
+.or-staff-name { display: grid; min-width: 0; }
+.or-staff-name > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.or-staff-name b { color: var(--theme-heading); font-weight: 600; }
+.or-staff-name small { color: var(--theme-muted); font-size: 13.5px; }
+.or-staff-x { display: grid; width: 44px; height: 44px; place-items: center; color: #e02020; }
+@media (max-width: 767px) { .or-staff-add { grid-template-columns: 1fr; } }

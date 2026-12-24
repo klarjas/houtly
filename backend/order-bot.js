@@ -4,7 +4,7 @@
 // Tables: supabase/migrations/20261207120000_order_bot.sql (order_bot_links, order_bot_link_tokens).
 import { randomBytes, createHash, timingSafeEqual } from 'node:crypto';
 
-export function registerOrderBotRoutes(app, { supabase, authenticate }) {
+export function registerOrderBotRoutes(app, { supabase, authenticate, staffIds = async () => [], workShop }) {
   const fail = (res, status, message) => res.status(status).json({ error: message });
   const clean = (value, max = 500) => String(value ?? '').trim().slice(0, max);
   const sha256 = value => createHash('sha256').update(String(value)).digest('hex');
@@ -111,7 +111,7 @@ export function registerOrderBotRoutes(app, { supabase, authenticate }) {
     completed: ['📦', 'បានបញ្ចប់'], cancelled: ['❌', 'បានបោះបង់']
   };
   const sellerButtons = (orderId, status) => {
-    const open = appUrl() ? [[{ text: '📦 បើកក្នុង Houtly', url: appUrl() + '/marketplace/index.html#seller' }]] : [];
+    const open = appUrl() ? [[{ text: '📦 បើកក្នុង Houtly', url: appUrl() + '/admin' }]] : [];
     if (status === 'pending') return [[{ text: '✅ ទទួលយក', callback_data: 'st:processing:' + orderId }, { text: '❌ បោះបង់', callback_data: 'st:cancelled:' + orderId }], ...open];
     if (status === 'processing') return [[{ text: '🚚 ដឹកជញ្ជូនឥឡូវ', callback_data: 'st:shipped:' + orderId }], ...open];
     if (status === 'shipped') return [[{ text: '📦 បញ្ចប់', callback_data: 'st:completed:' + orderId }], ...open];
@@ -139,6 +139,8 @@ export function registerOrderBotRoutes(app, { supabase, authenticate }) {
       }
       const byVendor = new Map();
       items.forEach(item => { const v = item.vendors; if (!v?.user_id) return; if (!byVendor.has(v.user_id)) byVendor.set(v.user_id, []); byVendor.get(v.user_id).push(item); });
+      // Staff work for the whole shop, so they hear of every order.
+      for (const id of await staffIds()) byVendor.set(id, items);
       for (const [userId, vendorItems] of byVendor) {
         const seller = await linkFor(userId);
         if (!seller?.notify_seller) continue;
@@ -222,7 +224,7 @@ export function registerOrderBotRoutes(app, { supabase, authenticate }) {
     }).join('\n');
   }
   async function todayText(userId) {
-    const { data: vendor } = await supabase.from('vendors').select('id').eq('user_id', userId).maybeSingle();
+    const vendor = await workShop(userId);
     if (!vendor) return 'គណនីនេះមិនមានហាងទេ។';
     const start = new Date(); start.setHours(0, 0, 0, 0);
     const { data } = await supabase.from('order_items').select('order_id,quantity,unit_price,fulfillment_status,orders!inner(created_at)').eq('vendor_id', vendor.id).gte('orders.created_at', start.toISOString());
@@ -245,10 +247,11 @@ export function registerOrderBotRoutes(app, { supabase, authenticate }) {
         const link = match && await linkByChat(callback.from?.id);
         if (!match || !link) return answer('សូមភ្ជាប់គណនីជាមុនសិន។');
         const [, status, orderId] = match;
-        const { data: vendor } = await supabase.from('vendors').select('id,status').eq('user_id', link.user_id).maybeSingle();
+        const vendor = await workShop(link.user_id);
         if (!vendor || vendor.status === 'blocked') return answer('គណនីនេះមិនមែនជាហាងទេ។');
-        const { data: own } = await supabase.from('order_items').select('id').eq('order_id', orderId).eq('vendor_id', vendor.id).limit(1);
+        const { data: own } = await supabase.from('order_items').select('id,fulfillment_status').eq('order_id', orderId).eq('vendor_id', vendor.id);
         if (!own?.length) return answer('រកមិនឃើញការបញ្ជាទិញនេះទេ។');
+        if (own.every(item => item.fulfillment_status === status)) return answer('មាននរណាម្នាក់បានធ្វើជំហាននេះរួចហើយ។');
         const { error } = await supabase.rpc('update_vendor_order_fulfillment', { p_order_id: orderId, p_vendor_id: vendor.id, p_status: status });
         if (error) return answer(clean(error.message, 180) || 'មិនអាចកែស្ថានភាពបានទេ។');
         const [icon, label] = STATUS[status];
