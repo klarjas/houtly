@@ -8773,8 +8773,8 @@ async function toggleSave(type, id, button) {
 }
 
 async function loadSavedListings() {
-  const r = await api('/api/listing-saves');
-  state.savedListings = r.data || [];
+  // Saved property posts are retired and their table is not in the database (Note.md 13.32): nothing is asked for.
+  state.savedListings = [];
   state.savedListingKeys = new Set(state.savedListings.map(item => saveKey(item.listing_type, item.id)));
   updateSavedCount();
   document.querySelectorAll('[data-save-type][data-save-id]').forEach(node => syncListingSaveButtons(node.dataset.saveType, node.dataset.saveId, state.savedListingKeys.has(saveKey(node.dataset.saveType, node.dataset.saveId))));
@@ -19896,7 +19896,6 @@ async function boot() {
             }
           }
           if (revision !== state.authRevision) return;
-          void bookProgressLoad();
           syncHeader();
           void syncVendorPresence();
           if (isGoogleOAuthSignIn) {
@@ -19947,8 +19946,6 @@ async function boot() {
     }
     // Guests on a public page: account, shop and admin screens leave the page (search engines read it like a guest).
     if (!state.session && !PRIVATE_VIEWS.includes(document.querySelector('.view.active')?.id?.replace(/^view-/, ''))) window.HoutlyPrivate.detach();
-    const progressLoaded = bookProgressLoad();
-    if (isLibraryRoute) await progressLoaded;
     // These pages open by right: the profile must be in (a sign-in event at the same moment can have set it aside).
     if (['admin', 'stock', 'profile'].includes(initialView) && state.session && !state.me) await loadIdentity().catch(() => null);
     state.routeAccessReady = true;
