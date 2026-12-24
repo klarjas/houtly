@@ -1085,4 +1085,5 @@ Requested by the owner after an audit of houtly.com. Frontend only; no backend, 
 ## 13.32 Sign-up box and database tables (2026-12-24)
 
 - **Sign-up is for customers only** (13.18): the leftover «អ្នកទិញ / អ្នកលក់» switch and its empty note are deleted from `private-views.js`, `app.js` and `style.css`. Do not bring them back. «ភ្លេចពាក្យសម្ងាត់?» and the line about an existing account show only on «ចូលគណនី» (`setAuthMode()`).
+- **No language or theme rows in the sign-in box** (owner; replaces that part of the 2026-12-22 entry in 13.22). Signed-in customers change both on the account page. Guests on phones have no control for them now.
 - **Database:** the owner ran `20261202100000_recently_viewed.sql`, `20261207140000_buyer_addresses.sql` and `20261201120000_seller_review_images.sql`; before that «បានមើល», saved addresses and review photos could not be stored. Still not in the database, on purpose, because their features are retired: `saved_listings`, `shop_follows`, `moderation_actions`, `listing_reports`.

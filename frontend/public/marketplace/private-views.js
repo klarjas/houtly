@@ -529,11 +529,6 @@
         <button type="submit" class="auth-submit" id="authSubmit">ចូលគណនី</button>
         <p class="auth-hint" id="authHint">ប្រើលេខទូរស័ព្ទ ឬអ៊ីមែលដែលភ្ជាប់ជាមួយគណនី Houtly របស់អ្នក។</p>
       </form>
-      <div class="hs-prefs">
-        <div class="hs-pref" role="group" aria-label="ភាសា"><span>ភាសា</span><div><button type="button" data-pref-lang="km" data-user-content>ខ្មែរ</button><button type="button" data-pref-lang="en" data-user-content>English</button><button type="button" data-pref-lang="zh-CN" data-user-content>中文</button></div></div>
-        <div class="hs-pref" role="group" aria-label="ពណ៌វេបសាយ"><span>ពណ៌វេបសាយ</span><div><button type="button" data-pref-theme="colorful"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>ភ្លឺ</span></button><button type="button" data-pref-theme="dark"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/></svg><span>ងងឹត</span></button></div></div>
-      </div>
-
       <!-- Telegram Password Recovery -->
       <form class="hidden mt-4 space-y-3" id="telegramRecoveryForm">
         <label class="block"><span class="label">Email គណនី Houtly</span><input class="field" id="recoveryEmail" type="email" autocomplete="email" required placeholder="name@email.com" /></label>

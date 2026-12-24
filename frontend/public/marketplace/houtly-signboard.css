@@ -831,7 +831,6 @@ html body #toastArea .toast.is-again { animation: none; }
   html[data-theme] body:not(#hs) > header.hd .hs-call-top { display: none; }
   .hs-search-toggle .hs-acc-dot { top: 2px; left: calc(50% + 6px); }
   .hs-prefs { display: grid; order: 2; gap: 4px; }
-  .modal .hs-prefs { margin-top: 18px; }
   #view-profile.is-section-open .hs-prefs { display: none; }
   .hs-pref { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; color: var(--theme-heading); font-size: 14px; font-weight: 500; }
   .hs-pref > span { white-space: nowrap; }
