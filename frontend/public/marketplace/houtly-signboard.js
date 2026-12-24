@@ -203,6 +203,7 @@
   }
   // Called by renderProducts() in app.js each time the full, unsearched product list is on hand.
   function syncProducts() {
+    syncMiniNames();
     syncCategoryButton();
     if (state.searchTerm || state.activeCategory !== CATEGORY) return;
     const items = state.products.filter(item => item.listing_type === 'product').sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
@@ -266,13 +267,19 @@
   }
 
   /* ---------- 9. Phone: search box opens from an icon ---------- */
+  const PHONE = matchMedia('(max-width: 767px)');
+  const mini = { box: document.querySelector('.hs-mini-names'), names: [], at: 0, name: '', words: '' };
   function setSearchOpen(open, focus = true) {
     const header = document.querySelector('body > header.hd');
     if (!header) return;
     header.classList.toggle('is-search-open', open);
     document.querySelectorAll('[data-search-toggle]').forEach(toggle => toggle.setAttribute('aria-expanded', String(open)));
+    // On phones the product name shown in the small box is what an empty search looks for.
+    const input = $id('searchInput');
+    if (input && open && PHONE.matches && mini.name) { mini.words ||= input.placeholder; input.placeholder = mini.name; }
+    else if (input && mini.words) { input.placeholder = mini.words; mini.words = ''; }
     // Focus inside the tap itself, or phones do not raise the keyboard.
-    if (open && focus) $id('searchInput')?.focus();
+    if (open && focus) input?.focus();
   }
   document.querySelectorAll('[data-search-toggle]').forEach(toggle => toggle.addEventListener('click', () => {
     const header = document.querySelector('body > header.hd');
@@ -280,9 +287,45 @@
     if (!header?.getClientRects().length) { void showView('home'); setSearchOpen(true); return; }
     setSearchOpen(!header.classList.contains('is-search-open'));
   }));
+  const closeSearch = () => { setSearchOpen(false); [...document.querySelectorAll('[data-search-toggle]')].find(toggle => toggle.offsetParent)?.focus({ preventScroll: true }); };
+  $id('hsSearchBack')?.addEventListener('click', closeSearch);
+  $id('searchForm')?.addEventListener('submit', () => {
+    if (!PHONE.matches) return;
+    const input = $id('searchInput');
+    if (!input.value.trim() && mini.name) input.value = mini.name;
+    setSearchOpen(false);
+  }, true);
+
+  /* Names of real products take turns in the small box (owner 2026-12-24): the old one rolls up and fades, the next comes from below. */
+  // «3311ffe», «002»: a code says nothing to a visitor.
+  const isRealName = name => /[\u1780-\u17B3]{2}|[a-z\u4e00-\u9fff]{2}/i.test(name) && (!/\d/.test(name) || /\s|[\u1780-\u17B3]/.test(name));
+  function showMiniName(name, still) {
+    const old = mini.box.querySelector('b:not(.is-out)');
+    if (old?.textContent === name) return;
+    const next = document.createElement('b');
+    next.textContent = name; next.dataset.userContent = '';
+    if (still) { mini.box.replaceChildren(next); return; }
+    next.className = 'is-in';
+    mini.box.append(next);
+    void next.offsetWidth;
+    next.className = '';
+    if (old) { old.className = 'is-out'; setTimeout(() => old.remove(), 750); }
+  }
+  function syncMiniNames() {
+    if (!mini.box) return;
+    const names = [...new Set(state.products.filter(p => p.listing_type === 'product').map(p => String(p.title || '').trim()).filter(isRealName))].slice(0, 12);
+    if (!names.length || names.join('\n') === mini.names.join('\n')) return;
+    mini.names = names;
+    mini.at = Math.max(0, names.indexOf(mini.name)); mini.name = names[mini.at];
+    showMiniName(mini.name, true);
+  }
+  setInterval(() => {
+    if (mini.names.length < 2 || document.hidden || !mini.box.offsetParent || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    mini.at = (mini.at + 1) % mini.names.length; mini.name = mini.names[mini.at];
+    showMiniName(mini.name);
+  }, 3200);
   $id('searchForm')?.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || !matchMedia('(max-width: 767px)').matches) return;
-    setSearchOpen(false); [...document.querySelectorAll('[data-search-toggle]')].find(toggle => toggle.offsetParent)?.focus();
+    if (event.key === 'Escape' && PHONE.matches) closeSearch();
   });
   /* ---------- 9b. Live search: a list opens under the box while typing (owner 2026-12-23) ---------- */
   (function liveSearch() {
@@ -364,7 +407,7 @@
     panel.addEventListener('mousedown', event => event.preventDefault());
     panel.addEventListener('click', event => {
       const pick = event.target.closest('[data-find-id]');
-      if (pick) { show(false); input.blur(); void openProduct(pick.dataset.findId); }
+      if (pick) { show(false); input.blur(); if (PHONE.matches) setSearchOpen(false); void openProduct(pick.dataset.findId); }
       else if (event.target.closest('[data-find-all]')) form.requestSubmit();
       else if (event.target.closest('[data-support-chat]')) show(false);
     });

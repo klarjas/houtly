@@ -409,6 +409,7 @@
       <div class="header-search-group order-3 flex w-full items-center gap-2 md:order-none md:ml-5 md:flex-1">
         <select class="hidden h-9 max-w-[145px] cursor-pointer bg-transparent px-3 text-[11px] font-semibold text-slate-600 outline-none sm:block" id="searchCategory" aria-label="ជ្រើសរើសប្រភេទសម្រាប់ស្វែងរក">
           <option value="all">ប្រភេទទាំងអស់</option></select>
+      <button type="button" class="hs-search-back" id="hsSearchBack" aria-label="ត្រឡប់ក្រោយ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
       <form class="flex min-w-0 flex-1 items-center" id="searchForm">
           <div class="hs-cat">
             <button type="button" class="hs-cat-btn" id="hsCategoryBtn" aria-expanded="false" aria-controls="hsCategoryMenu"><span id="hsCategoryName">ប្រភេទ</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
@@ -449,6 +450,8 @@
 
         <span class="hd-theme"><button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="ប្ដូរទៅភ្លឺ" aria-pressed="false" title="ប្ដូរទៅភ្លឺ"><span class="theme-toggle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span><span class="theme-toggle-label hdr-label">ភ្លឺ</span></button></span>
         <!-- Phone: the two shop numbers and the account; chat and search are in the bottom bar (owner decision 2026-12-22) -->
+        <!-- Phone home page: a small search box; product names take turns in it (miniSearch() in houtly-signboard.js). -->
+        <button type="button" class="hs-mini-search" data-search-toggle aria-expanded="false" aria-controls="searchForm" aria-label="ស្វែងរក"><span class="hs-mini-names" aria-hidden="true"><b>ស្វែងរក</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
         <button type="button" class="hs-search-toggle hs-account-top" data-view="profile"><span data-icon="user" data-icon-size="22"></span><span class="hs-search-toggle-label">គណនី</span><i class="hs-acc-dot" aria-hidden="true"></i></button>
 
         <!-- Notifications -->
@@ -757,6 +760,7 @@
     <button type="button" data-support-chat class="mobile-market-item" aria-label="ឆាតជាមួយអ្នកលក់"><span data-nav-icon="chat"></span><small>ឆាត</small></button>
     <button type="button" data-action="cart" class="mobile-market-item"><span data-nav-icon="cart"></span><small>កន្ត្រក</small><b class="saved-count-badge" data-cart-count hidden></b></button>
     <button type="button" data-search-toggle class="mobile-market-item" aria-expanded="false" aria-controls="searchForm"><span data-nav-icon="search"></span><small>ស្វែងរក</small></button>
+    <button type="button" data-view="profile" class="mobile-market-item hs-nav-account"><span data-nav-icon="user"></span><small>គណនី</small><i class="hs-acc-dot" aria-hidden="true"></i></button>
   </nav>
 
   <button type="button" id="backToTop" class="back-to-top" aria-label="ត្រឡប់ទៅខាងលើ" title="ត្រឡប់ទៅខាងលើ" tabindex="-1">

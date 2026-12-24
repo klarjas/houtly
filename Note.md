@@ -808,7 +808,7 @@ The owner approved the signboard storefront prototype for **frontend only** (pos
 
 ### Design rules
 
-- Header follows the physical shop sign: white board, pink block on the left that curves into a pink band below, HL badge and the sign lettering. Do not put the address in the header. The telephone numbers are not in the header; the footer has them (owner decision 2026-12-24, Section 13.43).
+- Header follows the physical shop sign: white board, pink block on the left that curves into a pink band below, HL badge and the sign lettering. Do not put the address in the header. The telephone numbers are not in the header; the footer has them (owner 2026-12-24, 13.43).
 - The site sits in one centred column (max 1440px, `--hs-frame`; owner decision 2026-12-21, same width as the page-load cover `#refreshCover`) with quiet gutters; the header is not wider than the column.
 - The header has one «ប្រភេទ» dropdown instead of a category row. The model finder is removed from the home page.
 - Home order (replaced by 13.22): newest skins + «សាកបិត» try-on, category tiles, product shelf with tabs, contact with sketch map. The banner carousel stays in the markup with `hidden`; Admin banner records are untouched.
@@ -1197,7 +1197,19 @@ After comparing a refresh with Khmer24 (its server sends the finished page), app
 | `frontend/public/marketplace/app.js` — `boot()`, `openProduct()`, `refreshSession()`, `redrawProductDetail()` | Product first, the rest after |
 | Tests | `npm run check`, `npm run translation:scan`, `npm run build`; production build with a delayed fake API: 390–1920px, both themes, guest / signed in, visit counted once |
 
-## 13.43 Owner decision — no telephone numbers in the phone header (2026-12-24)
+## 13.43 Owner decision — phone home header: a small search box, no telephone numbers (2026-12-24)
 
-- The phone header (≤767px) shows only the sign and «គណនី»: «លេខគួរដកចេញព្រោះមានខាងក្រោមហើយ». The two numbers (`.hs-tel-top`) and the «ហៅ» icon of narrow phones (`.hs-call-top`) are deleted; replaces that part of the 2026-12-22 entry in 13.22. The numbers stay in the footer, for a tap to call. PC is unchanged.
-- The bottom bar stays as it is: ទំព័រដើម, ប្រភេទ, ឆាត, កន្ត្រក, ស្វែងរក. On demos the owner turned down a heart in the header or the bar (saved items are on the account page) and chat in the header (phone pages other than home have no header, so chat would be lost there).
+Approved from live demos («អនុញ្ញាតទាំងពីរ»). Phones (≤767px) only; PC is unchanged. Replaces the header part of the 2026-12-22 entries in 13.22.
+
+- **No telephone numbers in the header:** «លេខគួរដកចេញព្រោះមានខាងក្រោមហើយ». The two numbers and the «ហៅ» icon are deleted; the footer keeps the numbers, for a tap to call.
+- **Home:** beside the sign stands a small search box (`.hs-mini-search`): light 1px border, the icon on the right, and names of real products that take turns every 3.2 s (the old one rolls up and fades, the next comes from below). Codes such as «3311ffe» or «002» are left out (`isRealName()`), at most 12 names. Reduced motion: the first name stays. Under 346px wide only the icon shows.
+- **A tap** opens the search row in the place and height of the sign: «‹», the box, «ស្វែងរក». The name shown is the placeholder, and an empty search looks for it. «‹», Escape, a chosen product or a search closes the row.
+- **Bottom bar:** on home its fifth button is «គណនី» (`.hs-nav-account`, with the unread dot), because search is above. **Every other page keeps the bar as it was, with «ស្វែងរក»** (owner: «ការ search គឺមានតែនៅទំព័រដើមទេ ទំព័រផ្សេងនៅដូចចាស់»); there it opens the home page and the search row, as before. From 640px, where the bottom bar is gone, the account icon stays in the header beside the box.
+- Turned down on the demos: a heart in the header or the bar (saved items are on the account page), chat in the header (other phone pages have no header).
+
+| Location | Purpose |
+|---|---|
+| `index.html` — `.hs-mini-search`, `#hsSearchBack`, `.hs-nav-account` | Markup |
+| `houtly-signboard.js` — `syncMiniNames()`, `showMiniName()`, `setSearchOpen()`, `closeSearch()` | Names from `state.products` (called by `syncProducts()`), opening and closing |
+| `houtly-signboard.css` — «Home on phones (owner 2026-12-24)» | Styles |
+| Tests | `npm run check`, `npm run translation:scan`; Playwright with mocked `/api/**`: 320–767px, both themes, three languages, guest / signed in |
