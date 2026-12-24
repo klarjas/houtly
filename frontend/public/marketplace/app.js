@@ -2183,6 +2183,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ស្ថានភាពការបញ្ជាទិញ": { en: "Order status", 'zh-CN': "订单状态" },
   "ប្ដូររូបប្រវត្តិរូប": { en: "Change profile photo", 'zh-CN': "更换头像" },
   "រូបប្រវត្តិរូប": { en: "Profile photo", 'zh-CN': "头像" },
+  "សំណើច្រើនពេក។ សូមរង់ចាំបន្តិច រួចសាកម្ដងទៀត។": { en: "Too many requests. Please wait a moment and try again.", 'zh-CN': "请求过多，请稍候再试。" },
   "ត្រឡប់ក្រោយ": { en: "Back", 'zh-CN': "返回" },
   "ប្រលោមលោក": { en: "Novels", 'zh-CN': "小说" },
   "រឿងខ្លី": { en: "Short stories", 'zh-CN': "短篇故事" },
@@ -3746,6 +3747,24 @@ async function api(path, options = {}) {
   try { const result = await apiRequest(path, options); uxDone(busy, true); return result; }
   catch (error) { uxDone(busy, false); throw error; }
 }
+// «Too many requests» (429): the server says when to come back. Reading waits for that and asks again by itself.
+const RATE_LIMIT_MESSAGE = 'សំណើច្រើនពេក។ សូមរង់ចាំបន្តិច រួចសាកម្ដងទៀត។';
+function rateLimitWait(response, signal) {
+  const seconds = Math.min(60, Math.max(1, Number(response.headers.get('retry-after')) || 5));
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(resolve, seconds * 1000 + Math.random() * 1500);
+    signal?.addEventListener('abort', () => { clearTimeout(timer); reject(new DOMException('Aborted', 'AbortError')); }, { once: true });
+  });
+}
+async function fetchPatiently(path, options = {}) {
+  const reading = String(options.method || 'GET').toUpperCase() === 'GET';
+  let response = await fetch(path, options);
+  for (let tries = 0; reading && response.status === 429 && tries < 2 && !options.signal?.aborted; tries++) {
+    await rateLimitWait(response, options.signal);
+    response = await fetch(path, options);
+  }
+  return response;
+}
 async function apiRequest(path, options = {}) {
   const { authToken, silent, ...fetchOptions } = options;
   const sessionAtRequest = state.session;
@@ -3759,7 +3778,7 @@ async function apiRequest(path, options = {}) {
   }
 
   const requestOptions = { ...fetchOptions, headers, cache: 'no-store' };
-  let response = await fetch(path, requestOptions);
+  let response = await fetchPatiently(path, requestOptions);
   let payload = {};
   try { payload = await response.json(); } catch {}
 
@@ -3798,6 +3817,7 @@ async function apiRequest(path, options = {}) {
   }
 
   if (response.status === 401 && requestToken) throw new Error('សម័យចូលគណនីបានផុតកំណត់ សូមចូលគណនីម្តងទៀត។');
+  if (response.status === 429 && !payload.error) throw new Error(RATE_LIMIT_MESSAGE);
   if (!response.ok) throw new Error(payload.error || `សំណើមិនជោគជ័យ (${response.status})`);
   return payload;
 }
@@ -3857,13 +3877,21 @@ function requireLogin() {
   return false;
 }
 
+let identityLoad = null;
 async function loadIdentity(sessionSnapshot = state.session, revision = state.authRevision) {
   if (!sessionSnapshot?.access_token) {
     if (revision === state.authRevision) state.me = null;
     return null;
   }
 
-  const res = await api('/api/me', { authToken: sessionSnapshot.access_token });
+  // The start of the page asks from two places at once (refreshSession, onAuthStateChange): one request serves both.
+  const token = sessionSnapshot.access_token;
+  if (identityLoad?.token !== token) {
+    const load = identityLoad = { token, promise: api('/api/me', { authToken: token }) };
+    const done = () => { if (identityLoad === load) identityLoad = null; };
+    load.promise.then(done, done);
+  }
+  const res = await identityLoad.promise;
   // Ignore a delayed profile response after the user switches accounts or signs out.
   if (revision !== state.authRevision ||
       state.session?.user?.id !== sessionSnapshot.user?.id) return null;
@@ -7059,7 +7087,7 @@ async function openProduct(id, options = {}) {
     const ratingsFor = vendor => takeDetailPrefetch('v:' + vendor) || api('/api/vendors/' + encodeURIComponent(vendor) + '/ratings').catch(error => { console.warn('Seller ratings failed:', error); return null; });
     const guessedVendor = String(cachedItem?.vendor_id || cachedItem?.vendors?.id || '');
     const earlyRatings = guessedVendor ? ratingsFor(guessedVendor) : null;
-    const ordersLoad = state.session ? loadOrders().catch(() => state.myOrders || []) : null;
+    const ordersLoad = state.session ? loadOrdersShared().catch(() => state.myOrders || []) : null;
     const productResult = (await takeDetailPrefetch('p:' + productId)) || await api('/api/products/' + encodeURIComponent(productId));
     if (!isCurrent()) return false;
 
@@ -8811,6 +8839,9 @@ async function loadSaved() {
   return r.data || [];
 }
 
+let ordersLoad = null;
+// While a page starts, two places want the orders: they share the request already on its way.
+const loadOrdersShared = () => ordersLoad ||= loadOrders().finally(() => { ordersLoad = null; });
 async function loadOrders() {
   const r = await api('/api/orders');
   state.myOrders = r.data || [];
@@ -14840,6 +14871,7 @@ function enableDragScroll(root) {
 }
 document.querySelectorAll('[data-drag-scroll]').forEach(enableDragScroll);
 
+let homeHighlightsLoad = null;
 async function loadHomeHighlights() {
   const requestId = ++homeHighlightsRequestId;
   const deals = $('homeDeals');
@@ -14868,7 +14900,9 @@ async function loadHomeHighlights() {
       '</button>';
   };
   try {
-    const res = await api('/api/products/highlights');
+    // Opening the home page asks twice within a moment (boot, showView): one answer serves both.
+    if (!homeHighlightsLoad || Date.now() - homeHighlightsLoad.at > 10_000) homeHighlightsLoad = { at: Date.now(), promise: api('/api/products/highlights') };
+    const res = await homeHighlightsLoad.promise;
     if (requestId !== homeHighlightsRequestId) return;
     const dealItems = (res.data?.deals || [])
       .filter(item => String(item?.category || '') === 'computer_accessories')
@@ -14877,6 +14911,7 @@ async function loadHomeHighlights() {
     homeSetHtml(deals, dealItems.map(tile).join(''));
     section.hidden = dealItems.length === 0;
   } catch (error) {
+    homeHighlightsLoad = null;
     if (requestId !== homeHighlightsRequestId) return;
     console.warn('Could not load home highlights:', error.message);
     deals.replaceChildren();
@@ -16711,7 +16746,10 @@ function startSitePresence() {
   if (!/^[A-Za-z0-9-]{16,80}$/.test(visitorId)) { visitorId = newId(); try { localStorage.setItem('houtly:visitor', visitorId); } catch {} }
   state.sitePresenceVisitorId = visitorId;
   state.sitePresenceTabId = newId();
-  void sendSitePresence();
+  // Signed in: refreshSession() sends it a moment later, with the account.
+  let signedIn = false;
+  try { signedIn = Object.keys(localStorage).some(name => /^sb-.+-auth-token$/.test(name)); } catch {}
+  if (!signedIn) void sendSitePresence();
   state.sitePresenceTimer = window.setInterval(() => void sendSitePresence(), 25_000);
   window.addEventListener('pagehide', () => {
     if (state.sitePresenceTimer) window.clearInterval(state.sitePresenceTimer);
@@ -19758,7 +19796,8 @@ async function boot() {
   // The whole top of the home page stays one skeleton (banner, titles, categories, lists) until its
   // data is in, so real and placeholder content never show mixed. Never longer than 10 s.
   const homeReady = () => $('view-home')?.classList.remove('home-loading');
-  const homeLoaded = loadHomeHighlights().catch(() => {}).then(homeReady);
+  // Another page loads them when the home page is opened (showView).
+  const homeLoaded = (document.documentElement.dataset.initialView === 'home' ? loadHomeHighlights().catch(() => {}) : Promise.resolve()).then(homeReady);
   setTimeout(homeReady, 10000);
   bindEvents();
   startSitePresence();
@@ -19809,6 +19848,8 @@ async function boot() {
           cache: 'no-store',
           signal: configController.signal
         });
+        // Without the settings nobody can sign in, so a full minute is waited for.
+        if (configResponse.status === 429) { window.clearTimeout(configTimeoutId); configResponse = await fetchPatiently('/api/config', { cache: 'no-store' }); }
       } finally {
         window.clearTimeout(configTimeoutId);
       }
@@ -19949,7 +19990,7 @@ async function boot() {
     }
 
     if (state.session) {
-      tasks.push(Promise.all([loadSaved(), loadOrders(), loadUnifiedSellerChatInbox()]).catch((error) => {
+      tasks.push(Promise.all([loadSaved(), loadOrdersShared(), loadUnifiedSellerChatInbox()]).catch((error) => {
         console.warn('Could not restore some account data:', error.message);
       }));
     }
