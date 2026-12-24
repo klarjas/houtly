@@ -5819,7 +5819,7 @@ async function loadProducts(options = {}) {
 
   const cacheKey = params.toString();
 
-  // Real data only: on a page load we wait for the server behind the skeleton
+  // Real data only: on a page load we wait for the server behind the spinner
   // (no old cached list that later swaps). Results fetched moments ago in this
   // visit (home <-> category) are still current, so they show at once.
   const FRESH_MS = 60 * 1000;
@@ -19666,6 +19666,28 @@ function bindBooksPage() {
 }
 bindBooksPage();
 
+// The page as it is seen now, kept in this tab for a refresh (Note.md 13.41). Never the books, Admin or stock.
+function saveLastPage() {
+  const root = document.documentElement, view = document.querySelector('.view.active')?.id, path = location.pathname + location.search;
+  try { sessionStorage.removeItem('houtly.lastPage'); } catch { return; }
+  if (!root.classList.contains('document-refresh-ready') || document.body.classList.contains('maintenance-active')) return;
+  if (!['view-home', 'view-product', 'view-profile', 'view-category'].includes(view) || /^\/(library|category\/books)\b/.test(path)) return;
+  if (view === 'view-profile' && !state.session) return;
+  try {
+    const page = root.cloneNode(false), head = document.createElement('head'), body = document.body.cloneNode(false);
+    page.classList.remove('document-refresh', 'document-refresh-ready', 'is-reload', 'route-restoring');
+    body.classList.remove('overflow-hidden');
+    head.innerHTML = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">';
+    document.querySelectorAll('head link[rel="stylesheet"], head style').forEach(node => head.append(node.cloneNode(true)));
+    document.querySelectorAll('body > header.hd, body > main, body > .mobile-market-nav').forEach(node => body.append(node.cloneNode(true)));
+    body.querySelectorAll('script, noscript, template, iframe, video, dialog, .modal, .view:not(.active)').forEach(node => node.remove());
+    page.append(head, body);
+    const html = '<!DOCTYPE html>' + page.outerHTML;
+    if (html.length < 1500000) sessionStorage.setItem('houtly.lastPage', JSON.stringify({ path, y: Math.round(scrollY), html }));
+  } catch {}  // no room in the tab's storage: the refresh shows only the spinner
+}
+window.addEventListener('pagehide', saveLastPage);
+
 async function boot() {
   renderMarketplaceTaxonomyNavigation();
   initCategoryStripMouseDrag();
@@ -19850,8 +19872,11 @@ async function boot() {
 
     if (initialView === 'home' && !initialCategory && !isLibraryRoute) tasks.push(homeLoaded);  // no skeleton after the spinner
     await Promise.allSettled(tasks);
+    // The page last seen is on screen (refresh): the new one opens at the same place.
+    if (document.querySelector('.refresh-last') && initialRouteSnapshot?.scrollY && !window.scrollY) window.scrollTo(0, initialRouteSnapshot.scrollY);
     document.documentElement.classList.add('document-refresh-ready');
     document.documentElement.classList.remove('route-restoring');
+    setTimeout(() => document.querySelector('.refresh-last')?.remove(), 400);
   } catch (err) {
     console.error('Boot error:', err);
     document.documentElement.classList.add('document-refresh-ready');

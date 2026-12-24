@@ -133,6 +133,8 @@
     /* The body is hidden until the shop's settings are known (style.css); header and bottom bar are shown before that */
     html.document-refresh:not(.document-refresh-ready) body>:is(header.hd.glass,.mobile-market-nav){z-index:99999;visibility:visible;opacity:1;pointer-events:none}
     html.document-refresh.document-refresh-ready #refreshCover{z-index:49;opacity:0;visibility:hidden;pointer-events:none}
+    .refresh-last{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none}
+    .refresh-last.is-shown{opacity:1}
     .refresh-spin{position:absolute;top:calc(var(--refresh-top,0px) + 14px);left:50%;display:grid;width:44px;height:44px;margin-left:-22px;place-items:center;border:1px solid var(--theme-border);border-radius:50%;background:var(--theme-surface)}
     .refresh-spin i{width:20px;height:20px;border:2.5px solid transparent;border-top-color:var(--theme-accent);border-right-color:var(--theme-accent);border-radius:50%;animation:refreshSpin .8s linear infinite}
     /* Phones: only the home page has the header; product, Admin and stock pages have no bottom bar (style.css) */
@@ -224,6 +226,26 @@
 
 <body class="font-khmer">
   <div id="refreshCover" role="status" aria-label="កំពុងផ្ទុក..."><span class="refresh-spin"><i></i></span></div>
+  <script>
+    (function () {
+      // A refresh shows the page as it was last seen in this tab (saveLastPage() in app.js) under the spinner, until the new one is ready.
+      // It is a picture only: a frame without scripts that cannot be pressed.
+      try {
+        var raw = sessionStorage.getItem('houtly.lastPage');
+        sessionStorage.removeItem('houtly.lastPage');
+        var last = raw && JSON.parse(raw);
+        if (!last || !document.documentElement.classList.contains('is-reload') || last.path !== location.pathname + location.search) return;
+        var frame = document.createElement('iframe');
+        frame.setAttribute('sandbox', 'allow-same-origin');
+        frame.setAttribute('aria-hidden', 'true');
+        frame.tabIndex = -1;
+        frame.className = 'refresh-last';
+        frame.onload = function () { try { frame.contentWindow.scrollTo(0, last.y); } catch (e) {} frame.classList.add('is-shown'); };
+        frame.srcdoc = last.html;
+        document.getElementById('refreshCover').prepend(frame);
+      } catch (e) {}
+    })();
+  </script>
   <!-- Shown while a product opens (renderProductDetailSkeleton() in app.js) -->
   <template id="productSkeleton">
         <div class="pd-sk">
