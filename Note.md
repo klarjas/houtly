@@ -809,7 +809,7 @@ The owner approved the signboard storefront prototype for **frontend only** (pos
 ### Design rules
 
 - Header follows the physical shop sign: white board, pink block on the left that curves into a pink band below, HL badge and the sign lettering. Do not put the address in the header. The two official telephone numbers show in the phone header only (owner decision 2026-12-22).
-- The site sits in one centred column (max 1440px, `--hs-frame`; owner decision 2026-12-21, same width as the reload skeleton `#refreshSkeleton`, which must follow the real layout) with quiet gutters; the header is not wider than the column.
+- The site sits in one centred column (max 1440px, `--hs-frame`; owner decision 2026-12-21, same width as the page-load cover `#refreshCover`) with quiet gutters; the header is not wider than the column.
 - The header has one «ប្រភេទ» dropdown instead of a category row. The model finder is removed from the home page.
 - Home order (replaced by 13.22): newest skins + «សាកបិត» try-on, category tiles, product shelf with tabs, contact with sketch map. The banner carousel stays in the markup with `hidden`; Admin banner records are untouched.
 - Corners are rounded but restrained; large panels have a bigger bottom-left curve, like the sign. Main buttons are soft and borderless.
@@ -912,13 +912,13 @@ Approved on a demo with «អនុញ្ញាតទាំងអស់», backe
 - Left column: the Admin banner (`#homeTopCarousel`, images from «Brand & បដា»; the old text overlay is hidden), then «ផលិតផលទើបមកដល់» (3 newest products that are not skins) and «ស្កុតទើបមកដល់» (3 newest skins). A row with nothing in it is hidden from customers.
 - Right column: «ប្រភេទ» (all categories). Phones and tablets stack the columns.
 - «សាកបិត» (the try-on) is removed from the home page by the owner. Do not add it back. This replaces the home order in 13.19.
-- Code: `renderNewest()` / `syncProducts()` in `houtly-signboard.js`; markup `.hs-left`, `#hsNewProducts`, `#hsNewSkins`, `.hs-cats` in `index.html`; reload skeleton follows the same layout.
+- Code: `renderNewest()` / `syncProducts()` in `houtly-signboard.js`; markup `.hs-left`, `#hsNewProducts`, `#hsNewSkins`, `.hs-cats` in `index.html`.
 - 2026-12-21: the round «+» post button is hidden; on PC Admin posts from «ប្រកាស» in the header (all widths) or the «+» beside each home row.
 - 2026-12-21: Admin edits and deletes a product from its product page (`productAdminBarHtml()` in app.js, «កែ» opens `renderProductForm(product)`, «លុប» calls `DELETE /api/products/:id`, which archives a product that has orders). The retired shop dashboard is no longer the way to do this.
 - 2026-12-21: Admin › «គ្រប់គ្រងទំនិញ» (`data-admin-panel="products"`, opens first) lists every product and skin from `GET /api/admin/products`, with tabs ទាំងអស់/ផលិតផល/ស្កុត/បានដកចេញ, search, «កែ», «លុប», «ដាក់លក់វិញ» (`PATCH /api/admin/products/:id` status active) and new-post buttons. Edit always loads the full product first (`adminEditProduct()`), so its specifications are never blanked; a product not on sale must be put back on sale before editing. The shop block (`product-seller-card` on PC, `k24-seller` on phones) is removed from the product page because Houtly is one shop; chat is an icon after the heart (`.product-chat-icon`).
 - 2026-12-21 (owner authorized this backend change): Admin › «ទំព័រដើម» edits the home page: banner title/subtitle with text sizes and height (ទាប/មធ្យម/ខ្ពស់), titles and sizes of «ផលិតផលទើបមកដល់», «ស្កុតទើបមកដល់», «ប្រភេទ», and category names, order and show/hide (header menu, tiles, shelf tabs). Banner images stay in «Brand & បដា». Stored in `site_settings` key `home_layout` (no schema change) via `PUT /api/admin/home-layout` (Admin only, validated by `cleanHomeLayout()`), returned as `homeLayout` in `/api/config` and cached in localStorage `houtly.homeLayout`. A name the Admin types is shown as written in every language (`data-user-content`); an empty field keeps the translated default. Category renames affect display only, not product data. Code: section 8 of `houtly-signboard.js`; pencil buttons `[data-hs-edit-home]` beside home headings open the editor.
 - 2026-12-21: The phone header «ដំឡើងកម្មវិធី» (download app) button and `pwa-install.js` are removed at the owner's request. The site can still be added to the home screen from the browser menu (manifest unchanged).
-- 2026-12-21: The reload skeleton header is plain (white/dark board with a thin bottom line, no pink sign edge or band) in every theme; the real colorful header keeps its pink sign. On phones the skeleton has no icon square.
+- 2026-12-21: The reload skeleton is replaced by a round spinner, see 13.41.
 - 2026-12-21: Every page, Admin (`/admin`), Stock (`/stock`) and the seller view included, uses the same 1440px frame as the home page (the full-width exception for these views is removed at the owner's request).
 - 2026-12-21: After «កែ» → «រក្សាទុក» the Admin stays where they were: on the product page it reloads with the new details (`openProduct(id, { fromHistory: true })`, no extra history step); in Admin › គ្រប់គ្រងទំនិញ the list refreshes. Only a new post made outside the Admin panel still opens the category list (`refreshAccessoriesAfterProductSave(editedId)`).
 - 2026-12-21: The round badge in the header is the Admin's «Header Logo» (Brand & បដា, `siteLogoUrl`) when one is uploaded (`.site-brand-lockup.has-custom-logo`: `.hs-badge` hidden, `#siteLogoMark` shown first, round, 52px / 44px on phones); with no upload, or if it fails to load, the drawn `houtly-badge.svg` shows. The lettering image `houtly-sign.svg` is unchanged.
@@ -1164,3 +1164,12 @@ The owner showed the order card and the order page of 1688 as the form he likes;
 - **Shop side:** needs the right `orders`; the button is «គ្រប់គ្រងការបញ្ជាទិញ». Without it the card does not open.
 - No guarantees or refund promises are shown, because the owner has not decided any.
 - No backend change: buyer `GET /api/orders`, shop `GET /api/admin/orders`.
+
+## 13.41 Owner decision — page load shows a round spinner, not a skeleton (2026-12-24)
+
+Asked for with a screenshot of the Khmer24 app. Replaces the reload skeleton.
+
+- While a page loads (refresh, or a first visit behind the splash) the real header stays and one small see-through circle (owner: «ផ្ទៃវិលបែបថ្លា») with a turning pink arc sits just under it; the page appears at once when it is ready. On phones the bottom bar stays too. Phone pages without a header (all but home) show the circle at the top; product, Admin and stock pages have no bottom bar.
+- Code: `#refreshCover`, `.refresh-spin` and its styles in `index.html`; `boot()` ends it with `document-refresh-ready` (12 s at the latest) and on the home page also waits for `loadHomeHighlights()`, so no skeleton follows the circle.
+- **A refresh keeps the page last seen** under the circle (owner, same day: «ចង់អោយទិន្នន័យធ្លាប់ឃើញនៅឃើញដដែរ») and swaps it for the new page at the same scroll place. `saveLastPage()` (app.js) stores the visible page as HTML in `sessionStorage` (`houtly.lastPage`: this tab only, read once, same address only) when the page is left; the script under `#refreshCover` shows it in a frame without scripts that cannot be pressed. Never saved: books, Admin, stock, the account when signed out, open windows, typed text, pages over 1.5 million characters. Then only the circle shows.
+- Skeletons stay for parts loaded while browsing (a product being opened: `#productSkeleton`, lists, chat).
