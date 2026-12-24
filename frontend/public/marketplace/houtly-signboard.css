@@ -1316,14 +1316,16 @@ html body #supportChat.tg-chat .tg-av.is-logo { background: #fff; }
 html body #supportChat.tg-chat .tg-badge { background: var(--theme-accent); color: #fff; }
 html body #supportChat.tg-chat .tg-send:not(:disabled) { background: var(--theme-accent); color: #fff; }
 html[data-theme="colorful"] body #supportChat.tg-chat :is(.tg-field, .tg-send:disabled) { background: var(--hs-soft); box-shadow: none; }
-html[data-theme="colorful"] body #supportChat.tg-chat .tg-msg.other .tg-bubble { background: #f4f2f7; box-shadow: none; }
+html[data-theme="colorful"] body #supportChat.tg-chat { --tg-out: #fff3f8; --tg-in: #f8f7fa; --tg-sel: #fff3f8; }
+html[data-theme="colorful"] body #supportChat.tg-chat .tg-av:not(.is-logo) { background: #fff0f6; }
+html body #supportChat.tg-chat :is(.tg-bubble, .tg-day span) { box-shadow: none; }
 html body #supportChat.tg-chat .tg-who-text a { color: inherit; }
 html body #supportChat.tg-chat .tg-head-av { position: relative; }
 html body #supportChat.tg-chat .tg-who-text small[hidden] { display: none; }
 html body #supportChat.tg-chat .tg-head-av .tg-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--tg-online); animation: sc-online 2.4s ease-out infinite; }
 @keyframes sc-online { 0% { transform: scale(1); opacity: .55; } 70%, 100% { transform: scale(2.3); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { html body #supportChat.tg-chat .tg-head-av .tg-dot::after { animation: none; opacity: 0; } }
-html body #supportChat.tg-chat .sc-about { position: relative; z-index: 2; display: flex; align-items: center; gap: 8px; margin: 0 max(14px, calc((100% - 720px) / 2)) 4px; padding: 4px 4px 4px 14px; border-left: 3px solid var(--theme-accent); border-radius: 8px; background: var(--tg-panel); box-shadow: var(--tg-shadow); }
+html body #supportChat.tg-chat .sc-about { position: relative; z-index: 2; display: flex; align-items: center; gap: 8px; margin: 0 max(14px, calc((100% - 720px) / 2)) 4px; padding: 4px 4px 4px 14px; border-left: 3px solid var(--theme-accent); border-radius: 8px; background: var(--tg-out); }
 html body #supportChat.tg-chat .sc-about[hidden] { display: none; }
 .sc-about > div { flex: 1; min-width: 0; }
 /* The product asked about: in the strip and inside a message */
