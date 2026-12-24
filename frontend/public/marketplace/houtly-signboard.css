@@ -774,8 +774,8 @@ html body #toastArea .toast.is-again { animation: none; }
 .k24-bar .k24-tab { position: relative; }
 .k24-bar .saved-count-badge:not([hidden]) { position: absolute; top: 0; left: calc(50% + 5px); }
 
-/* ===== Phone: two shop numbers and account in the header, search in the bottom bar, language and light / dark on the account page (owner decision 2026-12-22) ===== */
-.hs-prefs, .hs-tel-top { display: none; }
+/* ===== Phone: no shop numbers in the header (they are in the footer, owner 2026-12-24), language and light / dark on the account page (2026-12-22) ===== */
+.hs-prefs, .hs-mini-search, .hs-search-back, html[data-theme] body:not(#hs) > #mobileMarketNav .hs-nav-account { display: none; }
 .hd-theme { display: contents; }  /* wrapper: old rules force the button itself visible */
 @media (max-width: 767px) {
   html[data-theme] body:not(#hs) > header.hd :is(.site-language-control, .hd-theme) { display: none; }
@@ -785,10 +785,6 @@ html body #toastArea .toast.is-again { animation: none; }
   html[data-theme] body:not(#hs) > header.hd .hs-search-toggle { width: 44px; min-height: 48px; }
   html[data-theme] body:not(#hs) > header.hd .hs-search-toggle svg { width: 25px; height: 25px; }
   html[data-theme] body:not(#hs) > header.hd .hs-search-toggle-label { font-size: 11.5px; }
-  .hs-tel-top { display: grid; margin-right: 6px; }
-  .hs-tel-top a { display: grid; align-items: center; min-height: 25px; color: var(--theme-heading); font-size: 14.5px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .hs-tel-top a:focus-visible { outline: 2px solid var(--hs-accent); outline-offset: 1px; border-radius: 6px; }
-  html[data-theme] body:not(#hs) > header.hd .hs-call-top { display: none; }
   .hs-search-toggle .hs-acc-dot { top: 2px; left: calc(50% + 6px); }
   .hs-prefs { display: grid; order: 2; gap: 4px; }
   #view-profile.is-section-open .hs-prefs { display: none; }
@@ -799,13 +795,49 @@ html body #toastArea .toast.is-again { animation: none; }
   .hs-pref button[aria-pressed="true"] { background: var(--hs-tint-2); color: var(--hs-accent); }
   .hs-pref button:focus-visible { outline: 2px solid var(--hs-accent); outline-offset: 2px; }
 }
-/* Small phones: keep the numbers clear of the sign lettering; under 356px there is no room, so one call icon shows instead. */
-@media (max-width: 419px) { html[data-theme] body:not(#hs) > header.hd .hd-actions { gap: 0; margin-right: -10px; } }
-@media (max-width: 379px) { .hs-tel-top { margin-right: 0; } .hs-tel-top a { font-size: 13px; } }
-@media (max-width: 355px) {
-  html[data-theme] body:not(#hs) > header.hd .hs-tel-top { display: none; }
-  html[data-theme] body:not(#hs) > header.hd .hs-call-top { display: flex; }
+/* Home on phones (owner 2026-12-24): a small search box with product names instead of the account icon, which goes to the bottom bar in place of «ស្វែងរក». Other pages keep the bar as it was. */
+@media (max-width: 767px) {
+  html[data-theme] body:not(#hs) > header.hd .hs-mini-search { display: flex; align-items: center; gap: 7px; box-sizing: border-box; width: min(calc(100vw - 260px), 240px); height: 40px; padding: 0 11px 0 13px; border: 1px solid var(--hs-line); border-radius: 12px; background: var(--hs-field); color: var(--theme-muted); text-align: left; }
+  html[data-theme] body:not(#hs) > header.hd .hs-mini-search:active { background: var(--hs-tint); }
+  html[data-theme] body:not(#hs) > header.hd .hs-mini-search:focus-visible { outline: 2px solid var(--hs-accent); outline-offset: 2px; }
+  html[data-theme] body:not(#hs) > header.hd .hs-mini-search svg { flex: none; width: 17px; height: 17px; color: var(--hs-accent); }
+  .hs-mini-names { position: relative; flex: 1; min-width: 0; height: 24px; overflow: hidden; }
+  .hs-mini-names b { position: absolute; inset: 0; overflow: hidden; font-size: 13.5px; font-weight: 400; line-height: 24px; white-space: nowrap; text-overflow: ellipsis; transition: transform .7s cubic-bezier(.45, 0, .2, 1), opacity .7s cubic-bezier(.45, 0, .2, 1); }
+  .hs-mini-names .is-in { transform: translateY(100%); opacity: 0; }
+  .hs-mini-names .is-out { transform: translateY(-100%); opacity: 0; }
+
+  /* Open: «‹», the box and «ស្វែងរក» take the place of the sign, at the same height, so the page does not move. */
+  html[data-theme] body:not(#hs) > header.hd.is-search-open :is(.site-brand-lockup, .hd-actions) { display: none; }
+  html[data-theme] body:not(#hs) > header.hd.is-search-open::before, html[data-theme] body:not(#hs) > header.hd.is-search-open::after { display: none; }
+  html[data-theme] body:not(#hs) > header.hd.is-search-open > .shell { display: flex; flex-wrap: nowrap; box-sizing: border-box; height: 74px; padding: 0 8px 0 4px; }
+  html[data-theme] body:not(#hs) > header.hd.is-search-open .header-search-group { position: relative; gap: 0; margin: 0; }
+  .hs-search-back { display: grid; flex: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--theme-heading); }
+  .hs-search-back svg { width: 24px; height: 24px; }
+  html[data-theme] body:not(#hs) > header.hd .header-search-group #searchForm:not(#ht):not(#hv) { gap: 4px; min-height: 44px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  html[data-theme] body:not(#hs) > header.hd #searchForm #searchIcon { display: none; }
+  html[data-theme] body:not(#hs) > header.hd .header-search-group #searchForm #searchInput { width: 0; height: 44px; padding: 0 14px; border: 1px solid var(--hs-field-focus); border-radius: 12px; background: var(--hs-field); font-size: 16px; caret-color: var(--hs-accent); outline: 0; box-shadow: none; }
+  html[data-theme] body:not(#hs) > header.hd .header-search-group #searchForm #searchBtn:not(#ht) { display: flex; flex: none; width: max-content; min-width: 44px; max-width: none; height: 44px; padding: 0 6px; border-radius: 12px; font-size: 15px; font-weight: 500; }
+  html[data-theme] body:not(#hs) > header.hd #searchForm #searchBtn > svg { display: none; }
+  html[data-theme] body:not(#hs) > header.hd #searchForm #searchBtn > .hs-search-word { display: block; white-space: nowrap; }
 }
+html[data-theme="colorful"] { --hs-field-focus: #f7bfd6; }
+html[data-theme="dark"] { --hs-field-focus: #7a4259; }
+@media (max-width: 639px) {
+  html[data-theme] body:not(#hs) > header.hd .hs-account-top { display: none; }
+  html[data-theme][data-initial-view="home"] body:not(#hs) > #mobileMarketNav [data-search-toggle] { display: none; }
+  html[data-theme][data-initial-view="home"] body:not(#hs) > #mobileMarketNav .hs-nav-account { display: flex; }
+  #mobileMarketNav .hs-acc-dot { top: 5px; left: calc(50% + 6px); }
+}
+@media (max-width: 419px) { html[data-theme] body:not(#hs) > header.hd .hs-mini-search { width: calc(100vw - 236px); } }
+/* From 640px the bottom bar is gone and the header also has the account. */
+@media (min-width: 640px) and (max-width: 767px) { html[data-theme] body:not(#hs) > header.hd .hs-mini-search { width: 180px; } }
+/* No room for a name beside the sign. */
+@media (max-width: 345px) {
+  html[data-theme] body:not(#hs) > header.hd .hs-mini-search { justify-content: center; width: 44px; padding: 0; }
+  .hs-mini-names { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hs-mini-names b { transition: none; } }
+@media (max-width: 419px) { html[data-theme] body:not(#hs) > header.hd .hd-actions { gap: 0; margin-right: -10px; } }
 
 /* ===== Live search list under the search box (owner decision 2026-12-23) ===== */
 .hs-find { position: absolute; z-index: 90; top: calc(100% + 8px); right: 0; left: 0; max-height: min(480px, calc(100dvh - 240px)); overflow-y: auto; overscroll-behavior: contain; padding: 6px; border-radius: 14px; background: var(--theme-surface); box-shadow: 0 10px 28px rgb(20 24 60 / .12); }
