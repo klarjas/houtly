@@ -1056,6 +1056,7 @@ Requested by the owner after an audit of houtly.com. Frontend only; no backend, 
 ## 13.33 Category drawer and loading blocks (owner 2026-12-24)
 
 - **Category drawer:** three pictures a row (`.hc-drawer-list`), «ទំនិញទាំងអស់» on one line above; replaces the two a row of 13.23.
+- **Choosing in the drawer (owner 2026-12-25):** the category page opens behind the drawer and the drawer closes after it, so the page under it never flashes. Click handler for `[data-cat-drawer-go]` in `app.js`.
 - **Loading blocks have no line under the header, no borders and no surfaces,** in both themes (replaces the thin line of 13.22, 2026-12-21).
 - **One product skeleton:** `.pd-sk` in `index.html`, shown on a reload and cloned by `renderProductDetailSkeleton()` in `app.js` while a product opens. Its blocks stand where the real photo, title, price and details will be; on phones the photo is edge to edge and there is no header, like the real page. The old `.product-detail-skeleton*` styles are deleted.
 
