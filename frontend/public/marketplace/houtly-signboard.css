@@ -278,7 +278,6 @@ html[data-theme] body #view-profile .hs-order .acc-thumb { width: 64px; height: 
 .hs-order-side strong { color: var(--theme-heading); font-size: 15px; font-weight: 600; }
 .hs-order-st { display: inline-flex; align-items: center; gap: 6px; color: var(--hs-accent); font-size: 14px; }
 .hs-order-st.is-off { color: var(--theme-muted); }
-.hs-order-filter { margin-bottom: 14px; }
 .hs-acc-none { padding: 18px 0; color: var(--theme-muted); font-size: 14px; }
 html[data-theme] body #view-profile .hs-acc-sub { margin: 26px 0 8px; color: var(--theme-heading); font-size: 16px; font-weight: 600; }
 .hs-none { display: grid; justify-items: center; gap: 8px; padding: 38px 20px; border-radius: 18px 18px 18px 48px; background: var(--hs-tint); text-align: center; }
@@ -1988,3 +1987,14 @@ html[data-theme="dark"] .od-ship { background: #2b2629; }
   html[data-theme] body #orderDoneModal { padding: 0; align-items: flex-end; }
   html[data-theme] body #orderDoneModal > .od-box { width: 100%; max-width: none; padding: 24px 16px calc(10px + env(safe-area-inset-bottom)); border-radius: 0; }
 }
+
+/* ===== Buyer's order statuses: a plain bar, the chosen one underlined (owner 2026-12-24) ===== */
+html[data-theme] body .hs-seg.hs-order-filter { display: flex; gap: 0; width: 100%; margin: 0 0 8px; padding: 0; overflow-x: auto; border: 0; border-bottom: 1px solid var(--of-line); border-radius: 0; background: none; box-shadow: none; scrollbar-width: none; --of-line: #f0eef4; }
+html[data-theme="dark"] body .hs-seg.hs-order-filter { --of-line: #333; }
+html[data-theme] body .hs-seg.hs-order-filter::-webkit-scrollbar { display: none; }
+html[data-theme] body .hs-seg.hs-order-filter button { flex: 1 0 auto; justify-content: center; min-width: 0; min-height: 44px; padding: 0 6px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; box-shadow: none; color: var(--theme-muted); font-size: 14px; font-weight: 500; white-space: nowrap; }
+html[data-theme] body .hs-seg.hs-order-filter button[aria-pressed="true"] { border-bottom-color: var(--theme-accent); color: var(--theme-accent); }
+html[data-theme] body .hs-seg.hs-order-filter button:focus-visible { outline-offset: -2px; }
+html[data-theme] body .hs-order-filter + .hs-order { border-top: 0; }
+@media (min-width: 768px) { html[data-theme] body .hs-seg.hs-order-filter button { flex: none; padding: 0 16px; font-size: 15px; } }
+@media (max-width: 380px) { html[data-theme] body .hs-seg.hs-order-filter button { padding: 0 4px; font-size: 13px; } }

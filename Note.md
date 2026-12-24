@@ -1147,3 +1147,7 @@ Asked for with «ថែម Admin ពេញ … មានកន្លែងកំ
 - The form starts with the products being bought (`renderCheckoutItems()`): photo, name, price × number and sum; three at first, the rest behind «មើលទាំងអស់».
 - Surfaces and lines are light (owner: «ផ្ទៃនិង border ដិតពេក»): `--co-line`, `--co-pick`, `--co-tint` on `#checkoutModal`. The main button is the only strong surface.
 - After a successful order `showOrderDone()` shows the order number and the owner's delivery promise: **in the city 1 day, in the provinces 2 days at most, depending on working hours**. Change the days there and in its translations. A bank transfer also says that the payment waits for verification. Buttons: «មើលការបញ្ជាទិញ», «បន្តទិញទំនិញ».
+
+## 13.39 Owner decision — buyer's order statuses are a plain bar (2026-12-24)
+
+Owner: «គួរតែជា bar ស្អាត». In account › «បញ្ជាទិញ» the statuses (`.hs-order-filter`) have no box or filled pill: one thin line, the chosen status in the accent colour with a line under it, all five visible across a phone.
