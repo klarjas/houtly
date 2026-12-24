@@ -1330,6 +1330,13 @@ html body #supportChat.tg-chat .sc-item { display: flex; align-items: center; ga
 .sc-item-text { display: grid; flex: 1; min-width: 0; color: var(--tg-ink); line-height: 1.5; }
 .sc-item-text small { color: var(--theme-accent); font-size: 12px; }
 .sc-item-text b { overflow: hidden; font-size: 14px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.sc-order { display: grid; gap: 8px; }
+html body #supportChat.tg-chat .sc-order-no { padding: 0; border: 0; background: none; color: var(--tg-ink); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.sc-order-no small { color: var(--theme-accent); font-size: 12px; }
+.sc-order-no b { font-weight: 600; }
+.sc-item-text .sc-item-n, .sc-item-n { color: var(--tg-muted); font-size: 12.5px; }
+html body #supportChat.tg-chat .sc-about .sc-order { max-height: 34dvh; overflow-y: auto; }
+.hs-order-ask { display: inline-flex; min-height: 32px; align-items: center; gap: 5px; border: 0; background: none; color: var(--theme-accent); font: inherit; font-size: 13px; cursor: pointer; }
 .sc-item-price { color: #e02020; font-size: 13px; font-weight: 500; }
 html[data-theme="dark"] .sc-item-price { color: #ff7a7a; }
 html body #supportChat.tg-chat .tg-bubble.has-item { width: 260px; max-width: 100%; }
