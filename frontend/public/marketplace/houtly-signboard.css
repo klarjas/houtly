@@ -23,7 +23,7 @@ html[data-theme] { background: var(--hs-gutter); }
 html[data-theme] body { background: transparent; }
 html[data-theme] body::before { content: ""; position: fixed; inset: 0; z-index: -1; width: min(100%, var(--hs-frame)); margin: auto; background: var(--theme-page); }
 html[data-theme] body > :is(header.hd, main, footer) { width: 100%; max-width: var(--hs-frame); margin-inline: auto; }
-@media (min-width: 1441px) { :is(html[data-theme] body, html[data-theme] #refreshSkeleton)::before { box-shadow: -1px 0 var(--hs-line), 1px 0 var(--hs-line); } }
+@media (min-width: 1441px) { :is(html[data-theme] body, html[data-theme] #refreshCover)::before { box-shadow: -1px 0 var(--hs-line), 1px 0 var(--hs-line); } }
 
 /* ---- Header drawn like the sign ---- */
 html[data-theme] body > header.hd.glass {
@@ -194,33 +194,9 @@ html[data-theme] body:not(#hs) :is(button.brand-gradient, #authSubmit) { border:
 html[data-theme] body:not(#hs) :is(button.brand-gradient, #authSubmit):active { opacity: .8; }
 
 /* ===== Posting: two kinds (product / skin) and the Telegram bot ===== */
-@media (max-width: 640px) {
-}
 
 /* ===== Few new items: fill the row instead of leaving empty cells ===== */
-@media (min-width: 768px) {
-}
 
-/* ===== Reload skeleton (#refreshSkeleton in index.html): same column, header and home layout as the real page ===== */
-html[data-theme] #refreshSkeleton { background: var(--hs-gutter); }
-html[data-theme] #refreshSkeleton::before { content: ""; position: absolute; inset: 0; width: min(100%, var(--hs-frame)); margin: auto; background: var(--theme-page); }
-html[data-theme] #refreshSkeleton .refresh-skeleton-header {
-  /* Plain while loading: no pink sign edge or band (owner decision 2026-12-21). */
-  position: relative; box-sizing: border-box; width: 100%; max-width: var(--hs-frame); height: 88px; margin: auto; gap: 18px; padding: 0 20px 12px 78px; border: 0; background: var(--hs-board);
-}
-html[data-theme] #refreshSkeleton .skeleton { background: var(--hs-tint); }
-html[data-theme] #refreshSkeleton .refresh-skeleton-logo { width: 52px; height: 52px; flex-basis: 52px; border-radius: 50%; }
-html[data-theme] #refreshSkeleton .refresh-skeleton-search { height: 46px; border-radius: 12px; }
-html[data-theme] #refreshSkeleton .refresh-skeleton-content { position: relative; box-sizing: border-box; width: 100%; max-width: var(--hs-frame); margin: 0 auto; padding: 24px 16px; }
-#refreshSkeleton .hs-new .refresh-skeleton-section { margin: 12px 0 20px; }
-#refreshSkeleton .hs-new-item > i { height: 13px; margin-top: 8px; }
-#refreshSkeleton .hs-new-item > i:last-child { width: 45%; margin-bottom: 22px; }
-@media (max-width: 767px) {
-  html[data-theme] #refreshSkeleton .refresh-skeleton-header { height: 138px; align-items: start; padding: 14px 14px 12px 34px; }
-  #refreshSkeleton .refresh-skeleton-header .refresh-skeleton-search { position: absolute; right: 14px; bottom: 20px; left: 34px; }
-  #refreshSkeleton .refresh-skeleton-header .refresh-skeleton-action { display: none; }
-  html[data-theme] #refreshSkeleton .refresh-skeleton-content { padding: 16px 11px; }
-}
 
 /* ===== Account page (Note.md 13.21) ===== */
 html[data-theme] body #view-profile > .shell.account-shell { width: 100%; padding: 28px 16px 64px; }
@@ -343,14 +319,8 @@ html[data-theme] body #view-profile .hs-acc .acc-back { display: none; width: 44
   .hs-order { gap: 4px 12px; }
   .hs-acc-feed { grid-template-columns: 1fr 1fr; gap: 18px 12px; }
 }
-/* Reload skeleton of the same page */
-html[data-theme] #refreshSkeleton .refresh-account-layout { grid-template-columns: 290px minmax(0, 1fr); gap: 44px; }
-html[data-theme] #refreshSkeleton .refresh-account-nav { padding: 20px 18px; border-radius: 18px 18px 18px 48px; background: var(--hs-tint); }
-html[data-theme] #refreshSkeleton .refresh-account-nav i { background: var(--theme-page); }
-@media (max-width: 767px) { html[data-theme] #refreshSkeleton .refresh-account-layout { grid-template-columns: 1fr; } }
 
 /* ===== Dark theme: the same pink sign edge and band as «colorful», in a deeper pink that sits on dark (owner decision 2026-12-21, replaces the plain dark header) ===== */
-html[data-theme="dark"] #refreshSkeleton .refresh-skeleton-header, html[data-theme="dark"] #refreshSkeleton .refresh-skeleton-header:is(*) { border: 0; background: var(--hs-board); }
 /* Language button: an icon like the other header buttons (its name stays for screen readers) */
 @media (min-width: 768px) {
   html[data-theme] body:not(#hs) > header.hd .lang-switch-btn #siteLanguageShort { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -368,9 +338,6 @@ html[data-theme] body #view-home .hs-left .home-hero-slide > img { width: 100%; 
   .hs-left { gap: 22px; }
   html[data-theme] body #view-home .hs-left .home-hero-carousel { aspect-ratio: 2 / 1; border-radius: 14px 14px 14px 32px; }
 }
-html[data-theme] #refreshSkeleton .hs-banner-sk { aspect-ratio: 3 / 1; border-radius: 18px 18px 18px 48px; }
-html[data-theme] #refreshSkeleton .hs-top > .hs-cats { min-height: 760px; padding: 0; }
-@media (max-width: 767px) { html[data-theme] #refreshSkeleton .hs-banner-sk { aspect-ratio: 2 / 1; } html[data-theme] #refreshSkeleton .hs-top > .hs-cats { min-height: 360px; } }
 /* Row heads on phones: title, «+» and «មើលទាំងអស់» stay on one line */
 @media (max-width: 767px) {
   .hs-new-head { flex-wrap: nowrap; gap: 0 12px; }
@@ -491,8 +458,6 @@ html[data-theme] body > header.hd #searchForm #searchBtn { border: 0; background
   html[data-theme] body > header.hd::after { top: var(--hs-row); bottom: auto; }
   html[data-theme] body > header.hd > .shell { row-gap: 20px; padding: 6px 14px 12px; }
   html[data-theme] body > header.hd .site-brand-lockup { margin-left: var(--hs-edge); }
-  html[data-theme] #refreshSkeleton .refresh-skeleton-header { height: 75px; padding: 12px 14px 8px 34px; }
-  #refreshSkeleton .refresh-skeleton-header .refresh-skeleton-search { display: none; }
 }
 
 /* ===== Home on PC: no side gaps inside the 1440px frame; bigger category tiles with names on up to two lines (owner decision 2026-12-21) ===== */
@@ -505,10 +470,9 @@ html[data-theme] body > header.hd #searchForm #searchBtn { border: 0; background
 
 /* ===== Banner with four equal corners; category panel very light and see-through (owner decision 2026-12-21) ===== */
 html[data-theme] body #view-home .hs-left .home-hero-carousel { border-radius: 18px; }
-html[data-theme] #refreshSkeleton .hs-banner-sk { border-radius: 18px; }
 html[data-theme] body #view-home .hs-cats { background: color-mix(in srgb, var(--hs-tint) 45%, transparent); }
 @media (max-width: 767px) {
-  html[data-theme] body #view-home .hs-left .home-hero-carousel, html[data-theme] #refreshSkeleton .hs-banner-sk { border-radius: 14px; }
+  html[data-theme] body #view-home .hs-left .home-hero-carousel { border-radius: 14px; }
 }
 
 /* ===== Category pictures chosen by Admin (Admin › ការកំណត់ › ប្រភេទ) ===== */
@@ -561,8 +525,6 @@ html[data-theme] body #view-home .hs-see-all { gap: 6px; min-height: 36px; paddi
 @media (min-width: 768px) and (max-width: 1536px) {
   html[data-theme] body #view-home .hs-new-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   html[data-theme] body #view-home .hs-new-list > :nth-child(n + 6) { display: none; }
-}
-@media (max-width: 767px) {
 }
 
 /* ===== PC product page in the owner's reference look (2026-12-21) ===== */
@@ -678,10 +640,10 @@ html[data-theme] body #view-home .hs-shelf .hs-see-all { margin-left: auto; }
   /* banner, category grid, then the new items */
   .hs-top { gap: 22px; }
   .hs-top > .hs-left { display: contents; }
-  html[data-theme] body #view-home .hs-left .home-hero-carousel, html[data-theme] #refreshSkeleton .hs-banner-sk { order: 0; }
+  html[data-theme] body #view-home .hs-left .home-hero-carousel { order: 0; }
   .hs-top > .hs-cats { order: 1; }
   .hs-top .hs-new { order: 2; }
-  html[data-theme] body #view-home .hs-cats, html[data-theme] #refreshSkeleton .hs-top > .hs-cats { min-height: 0; margin: 0; padding: 0; background: none; }
+  html[data-theme] body #view-home .hs-cats { min-height: 0; margin: 0; padding: 0; background: none; }
   html[data-theme] body #view-home :is(.hs-cats, .hs-shelf) h2 { font-size: 19px; }
   .hs-shelf { margin: 24px 0 8px; }
   .hs-tiles { margin-top: 4px; }
@@ -696,7 +658,6 @@ html[data-theme] body #view-home .hs-shelf .hs-see-all { margin-left: auto; }
 @media (min-width: 768px) {
   .hc-cats-sk { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0 16px 16px; }
   .hc-cats-sk > i:nth-child(n + 7) { display: none; }
-  html[data-theme] #refreshSkeleton .hs-top > .hs-cats { min-height: 0; }
 }
 
 /* ---- Shop banner, while the Admin has no banner picture ---- */
@@ -780,8 +741,6 @@ html:not(.book-drawer-open) .book-drawer { box-shadow: none; }
 .hc-contact-info a { display: inline-flex; min-height: 40px; align-items: center; margin-right: 16px; color: var(--theme-heading); font-size: 16px; font-weight: 600; }
 .hc-contact-info p { margin: 0; color: var(--theme-text); font-size: 14px; line-height: 1.7; }
 :is(.hc-contact-links, .hc-contact-info) a:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 2px; border-radius: 8px; }
-@media (max-width: 767px) {
-}
 .hc-footer-sign { width: 112px; height: 46px; margin-bottom: 2px; }
 
 /* ---- Product page ---- */
@@ -890,8 +849,6 @@ html[data-theme="dark"] .hs-find-price b { color: #fb7185; }
   .hc-contact-links a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; color: var(--theme-heading); font-size: 15px; }
   .hc-contact-links svg { width: 22px; height: 22px; }
 }
-@media (min-width: 1100px) {
-}
 @media (max-width: 767px) {
   .hs-map text:is(.is-road, .is-near) { font-size: 19px; }
 }
@@ -929,7 +886,7 @@ html[data-theme="colorful"] .hc > .hc-photo { background: #f9f5f8; }
 html[data-theme] .hc > .hc-name { padding-inline: 12px; }
 .hc > .hc-foot { padding: 0 10px 6px 12px; }
 @media (max-width: 767px) { html[data-theme] .hc > .hc-name { padding-inline: 10px; } .hc > .hc-foot { padding: 0 8px 4px 10px; } }
-html[data-theme] body:not(#hs) #view-home .hs-left .home-hero-carousel, html[data-theme] body:not(#hs) #refreshSkeleton .hs-banner-sk { border-radius: 8px; }
+html[data-theme] body:not(#hs) #view-home .hs-left .home-hero-carousel { border-radius: 8px; }
 @media (min-width: 768px) {
   html[data-theme] body:not(#hs) #view-home .hs-cats .hs-small > button { background: #fdf9fb; }
   html[data-theme="dark"] body:not(#hs) #view-home .hs-cats .hs-small > button { background: color-mix(in srgb, var(--theme-surface-raised) 55%, var(--theme-page)); }
@@ -1108,22 +1065,6 @@ html[data-theme] { --hs-gap: 16px; }
   html body #view-product .k24-map > h2 { margin: 0; color: var(--theme-heading); font-size: 17px; font-weight: 600; }
 }
 
-/* Reload skeleton: the same blocks and gaps as the home page */
-html[data-theme] #refreshSkeleton .hc { background: none; }
-@media (min-width: 1024px) {
-  html[data-theme] body:not(#hs) #refreshSkeleton .hs-top { grid-template-columns: minmax(0, 688fr) minmax(0, 173fr) minmax(0, 499fr); gap: var(--hs-gap); align-items: stretch; }
-  html[data-theme] body:not(#hs) #refreshSkeleton .hs-top > .hs-left { display: contents; }
-  html[data-theme] body:not(#hs) #refreshSkeleton .hs-banner-sk { grid-column: 1 / 3; grid-row: 1; aspect-ratio: auto; min-height: 362px; }
-  html[data-theme] body:not(#hs) #refreshSkeleton .refresh-skeleton-content { padding: var(--hs-gap) 24px; }
-  html[data-theme] body:not(#hs) #refreshSkeleton .hc-cats-sk { gap: var(--hs-gap); padding: 0; }
-  html[data-theme] body:not(#hs) #refreshSkeleton .hc-cats-sk > i { height: 146px; aspect-ratio: auto; border-radius: 8px; }
-  html[data-theme] body:not(#hs) #refreshSkeleton .hc-cats-sk > i:nth-child(n + 7) { display: none; }
-  html[data-theme] body:not(#hs) #refreshSkeleton .refresh-skeleton-section { margin: 0 0 14px; }
-  html[data-theme] body:not(#hs) #refreshSkeleton .hs-top > .hs-cats { grid-column: 3; grid-row: 1; min-height: 0; padding: 0; background: none; }
-  html[data-theme] body:not(#hs) #refreshSkeleton .hs-left > .hs-new { grid-column: 1; grid-row: 2; }
-  html[data-theme] body:not(#hs) #refreshSkeleton .hs-left > .hs-new ~ .hs-new { grid-column: 2 / 4; }
-  html[data-theme] body:not(#hs) #refreshSkeleton .hs-new-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--hs-gap); }
-}
 
 /* Tablet: the same calm blocks; two rows of three */
 @media (min-width: 768px) and (max-width: 1023px) {
@@ -1861,8 +1802,6 @@ html[data-theme] body:not(#hs) .pd-sk .skeleton::after { background: linear-grad
 .pd-sk-specs > i { width: 60%; height: 12px; }
 @media (max-width: 767px) {
   html[data-theme] body:not(#hs) #view-product .pd-sk-page { width: 100vw; max-width: none; margin: 0 0 0 calc(50% - 50vw); padding: 0; }
-  html[data-refresh-view="product"] #refreshSkeleton .refresh-skeleton-header:is(*) { display: none; }
-  html[data-theme][data-refresh-view="product"] body:not(#hs) #refreshSkeleton .refresh-skeleton-content { padding: 0; margin: 0; }
   .pd-sk { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 0; }
   .pd-sk-photos { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .pd-sk-main { grid-column: 1; }

@@ -6609,9 +6609,8 @@ function renderProductDetailMarkup(root, markup, options = {}) {
 }
 
 function renderProductDetailSkeleton() {
-  const root = $('productDetail'), shape = document.querySelector('#refreshSkeleton .pd-sk');
+  const root = $('productDetail'), shape = $('productSkeleton')?.content.querySelector('.pd-sk');
   if (!root || !shape) return;
-  // The same blocks as on a page reload, in the place the real page will fill.
   const page = document.createElement('div');
   page.className = 'product-detail-page pd-sk-page';
   page.setAttribute('aria-busy', 'true');
@@ -19675,7 +19674,7 @@ async function boot() {
   // The whole top of the home page stays one skeleton (banner, titles, categories, lists) until its
   // data is in, so real and placeholder content never show mixed. Never longer than 10 s.
   const homeReady = () => $('view-home')?.classList.remove('home-loading');
-  void loadHomeHighlights().then(homeReady);
+  const homeLoaded = loadHomeHighlights().catch(() => {}).then(homeReady);
   setTimeout(homeReady, 10000);
   bindEvents();
   startSitePresence();
@@ -19849,6 +19848,7 @@ async function boot() {
       }));
     }
 
+    if (initialView === 'home' && !initialCategory && !isLibraryRoute) tasks.push(homeLoaded);  // no skeleton after the spinner
     await Promise.allSettled(tasks);
     document.documentElement.classList.add('document-refresh-ready');
     document.documentElement.classList.remove('route-restoring');

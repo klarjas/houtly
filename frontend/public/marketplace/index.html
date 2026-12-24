@@ -126,87 +126,23 @@
     #appSplashScreen{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;box-sizing:border-box;padding:28px;background:var(--theme-page,#F5F8FF);color:var(--theme-text,#2C3852);opacity:1;visibility:visible;transform:translate3d(0,0,0);backface-visibility:hidden;contain:paint;will-change:opacity;transition:opacity .38s cubic-bezier(.22,.61,.36,1),visibility 0s linear .38s}
     #appSplashScreen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
     html.document-refresh.is-reload #appSplashScreen{display:none}
-    #refreshSkeleton{display:none;position:fixed;inset:0;z-index:99998;overflow:hidden;background:var(--theme-page);color:var(--theme-text);opacity:1;visibility:visible;transition:opacity .2s ease,visibility .2s ease}
-    html.document-refresh #refreshSkeleton{display:block}
-    html.document-refresh.document-refresh-ready #refreshSkeleton{opacity:0;visibility:hidden;pointer-events:none}
-    #refreshSkeleton .skeleton{display:block;position:relative;overflow:hidden;background:var(--theme-surface-raised);border-radius:9px}
-    #refreshSkeleton .skeleton::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,var(--theme-accent-soft),transparent);animation:refreshSkeletonShimmer 1.35s ease-in-out infinite}
-    @keyframes refreshSkeletonShimmer{to{transform:translateX(100%)}}
-    .refresh-skeleton-header{height:72px;display:flex;align-items:center;gap:12px;padding:0 max(16px,calc((100vw - 1440px)/2));background:var(--theme-surface)}
-    .refresh-skeleton-logo{width:38px;height:38px;flex:0 0 38px;border-radius:11px}
-    .refresh-skeleton-brand{display:grid;gap:7px;width:115px;flex:0 0 115px}.refresh-skeleton-brand i:first-child{height:12px;width:78%}.refresh-skeleton-brand i:last-child{height:8px;width:58%}
-    .refresh-skeleton-search{height:38px;flex:1;border-radius:20px}.refresh-skeleton-action{height:36px;width:86px;flex:0 0 86px;border-radius:10px}
-    .refresh-skeleton-content{width:min(1440px,calc(100% - 32px));margin:22px auto}
-    .refresh-skeleton-hero{height:clamp(145px,22vw,260px);border-radius:16px}
-    .refresh-skeleton-category-row{display:flex;gap:12px;margin:22px 0}.refresh-skeleton-category-row i{height:38px;min-width:95px;flex:1;border-radius:20px}
-    .refresh-skeleton-section{display:flex;justify-content:space-between;margin:26px 0 14px}.refresh-skeleton-section i:first-child{height:17px;width:150px}.refresh-skeleton-section i:last-child{height:13px;width:72px}
-    .refresh-skeleton-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-    .refresh-skeleton-card{min-width:0;display:grid;gap:9px;padding:10px;border-radius:13px;background:var(--theme-surface)}
-    .refresh-skeleton-card>span{aspect-ratio:1.15;border-radius:9px}.refresh-skeleton-card>i{height:11px;width:88%}.refresh-skeleton-card>i:nth-of-type(2){width:58%}.refresh-skeleton-card>b{height:14px;width:42%;margin-top:3px}
-    @media(max-width:900px){.refresh-skeleton-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.refresh-skeleton-content{width:calc(100% - 24px)}}
-    @media(max-width:639px){.refresh-skeleton-header{height:58px;padding:0 12px;gap:8px}.refresh-skeleton-brand{width:76px;flex-basis:76px}.refresh-skeleton-action{width:38px;flex-basis:38px}.refresh-skeleton-content{margin:14px auto}.refresh-skeleton-hero{height:148px}.refresh-skeleton-category-row{gap:8px;margin:15px 0;overflow:hidden}.refresh-skeleton-category-row i{min-width:70px;height:32px}.refresh-skeleton-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.refresh-skeleton-card{padding:7px;gap:7px}}
-    @media(prefers-reduced-motion:reduce){#refreshSkeleton .skeleton::after{animation:none}}
-
-    #refreshSkeleton .refresh-page-skeleton{display:none}
-    html.document-refresh[data-refresh-view="home"] #refreshSkeleton [data-refresh-page="home"],
-    html.document-refresh[data-refresh-view="category"] #refreshSkeleton [data-refresh-page="category"],
-    html.document-refresh[data-refresh-view="product"] #refreshSkeleton [data-refresh-page="product"],
-    html.document-refresh[data-refresh-view="store"] #refreshSkeleton [data-refresh-page="store"],
-    html.document-refresh[data-refresh-view="profile"] #refreshSkeleton [data-refresh-page="profile"],
-    html.document-refresh[data-refresh-view="seller"] #refreshSkeleton [data-refresh-page="seller"],
-    html.document-refresh[data-refresh-view="admin"] #refreshSkeleton [data-refresh-page="admin"],
-    html.document-refresh[data-refresh-view="stock"] #refreshSkeleton [data-refresh-page="stock"]{display:block}
-    #refreshSkeleton .refresh-crumb{display:flex;gap:12px;margin:0 0 22px}
-    #refreshSkeleton .refresh-crumb i{height:12px;width:82px}
-    #refreshSkeleton .refresh-crumb i:last-child{width:125px}
-    #refreshSkeleton .refresh-category-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px}
-    #refreshSkeleton .refresh-category-sidebar{display:grid;align-content:start;gap:16px;padding:18px;background:var(--theme-surface);border-radius:12px}
-    #refreshSkeleton .refresh-category-sidebar i{height:13px;width:82%}
-    #refreshSkeleton .refresh-category-sidebar i:first-child{height:18px;width:58%;margin-bottom:8px}
-    #refreshSkeleton .refresh-category-title{display:flex;justify-content:space-between;align-items:center;margin:2px 0 18px}
-    #refreshSkeleton .refresh-category-title i:first-child{height:20px;width:180px}
-    #refreshSkeleton .refresh-category-title i:last-child{height:34px;width:120px}
-    #refreshSkeleton .refresh-category-chips{display:flex;gap:10px;margin-bottom:18px}
-    #refreshSkeleton .refresh-category-chips i{height:34px;width:100px;border-radius:18px}
-    #refreshSkeleton .refresh-store-banner{height:190px;border-radius:14px}
-    #refreshSkeleton .refresh-store-head{display:flex;align-items:center;gap:16px;margin:18px 0 24px}
-    #refreshSkeleton .refresh-store-avatar{width:76px;height:76px;border-radius:50%;flex:none}
-    #refreshSkeleton .refresh-store-head>div{display:grid;gap:10px;flex:1}
-    #refreshSkeleton .refresh-store-head>div i:first-child{height:17px;width:180px}
-    #refreshSkeleton .refresh-store-head>div i:last-child{height:11px;width:120px}
-    #refreshSkeleton .refresh-store-follow{width:110px;height:38px;border-radius:10px}
-    #refreshSkeleton .refresh-store-tabs{display:flex;gap:24px;margin:18px 0}
-    #refreshSkeleton .refresh-store-tabs i{height:14px;width:78px}
-    #refreshSkeleton .refresh-account-layout,#refreshSkeleton .refresh-dashboard-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px}
-    #refreshSkeleton .refresh-account-nav,#refreshSkeleton .refresh-dashboard-nav{display:grid;align-content:start;gap:18px;padding:18px;background:var(--theme-surface);border-radius:12px}
-    #refreshSkeleton .refresh-account-nav i,#refreshSkeleton .refresh-dashboard-nav>i:not(.refresh-dashboard-brand){height:14px;width:88%}
-    #refreshSkeleton .refresh-dashboard-brand{height:46px;width:70%;margin-bottom:12px}
-    #refreshSkeleton .refresh-account-main,#refreshSkeleton .refresh-dashboard-main{display:grid;align-content:start;gap:18px}
-    #refreshSkeleton .refresh-account-heading,#refreshSkeleton .refresh-dashboard-heading{height:22px;width:220px}
-    #refreshSkeleton .refresh-account-stats,#refreshSkeleton .refresh-dashboard-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-    #refreshSkeleton .refresh-dashboard-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
-    #refreshSkeleton .refresh-account-stats i,#refreshSkeleton .refresh-dashboard-stats i{height:94px;border-radius:12px;background:var(--theme-surface)}
-    #refreshSkeleton .refresh-account-panel,#refreshSkeleton .refresh-dashboard-panel{height:180px;border-radius:12px;background:var(--theme-surface)}
-    #refreshSkeleton .refresh-dashboard-panel{height:210px}
-    #refreshSkeleton .refresh-dashboard-table{height:320px;border-radius:12px;background:var(--theme-surface)}
-    @media(max-width:760px){
-      #refreshSkeleton .refresh-category-layout{grid-template-columns:1fr}
-      #refreshSkeleton .refresh-category-sidebar{display:none}
-      #refreshSkeleton .refresh-store-banner{height:125px}
-      #refreshSkeleton .refresh-store-avatar{width:58px;height:58px}
-      #refreshSkeleton .refresh-account-layout,#refreshSkeleton .refresh-dashboard-layout{grid-template-columns:1fr;gap:16px}
-      #refreshSkeleton .refresh-account-nav,#refreshSkeleton .refresh-dashboard-nav{display:none}
-      #refreshSkeleton .refresh-account-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-      #refreshSkeleton .refresh-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-      #refreshSkeleton .refresh-account-panel{height:130px}
+    /* Page load: the real header stays, the page below waits behind a cover with one small round spinner (Note.md 13.41) */
+    #refreshCover{display:none;position:fixed;inset:0;z-index:99998;background:var(--hs-gutter,var(--theme-page));opacity:1;visibility:visible;transition:opacity .2s ease,visibility .2s ease}
+    #refreshCover::before{content:"";position:absolute;inset:0;width:min(100%,var(--hs-frame,1440px));margin:auto;background:var(--theme-page)}
+    html.document-refresh #refreshCover{display:block}
+    /* The body is hidden until the shop's settings are known (style.css); header and bottom bar are shown before that */
+    html.document-refresh:not(.document-refresh-ready) body>:is(header.hd.glass,.mobile-market-nav){z-index:99999;visibility:visible;opacity:1;pointer-events:none}
+    html.document-refresh.document-refresh-ready #refreshCover{z-index:49;opacity:0;visibility:hidden;pointer-events:none}
+    .refresh-spin{position:absolute;top:calc(var(--refresh-top,0px) + 14px);left:50%;display:grid;width:44px;height:44px;margin-left:-22px;place-items:center;border:1px solid var(--theme-border);border-radius:50%;background:var(--theme-surface)}
+    .refresh-spin i{width:20px;height:20px;border:2.5px solid transparent;border-top-color:var(--theme-accent);border-right-color:var(--theme-accent);border-radius:50%;animation:refreshSpin .8s linear infinite}
+    /* Phones: only the home page has the header; product, Admin and stock pages have no bottom bar (style.css) */
+    @media(max-width:640px){
+      html:not([data-initial-view="home"]) .refresh-spin{top:14px}
+      html.document-refresh:not(.document-refresh-ready,[data-initial-view="home"]) body>header.hd.glass,
+      html.document-refresh:not(.document-refresh-ready):is([data-initial-view="product"],[data-initial-view="admin"],[data-initial-view="stock"]) body>.mobile-market-nav{z-index:49}
     }
-    @media(max-width:639px){
-      #refreshSkeleton .refresh-skeleton-content{margin:14px auto}
-      #refreshSkeleton .refresh-category-chips{overflow:hidden}
-      #refreshSkeleton .refresh-category-chips i{flex:0 0 78px}
-      #refreshSkeleton .refresh-store-head{gap:10px}
-      #refreshSkeleton .refresh-store-follow{width:78px}
-    }
+    @keyframes refreshSpin{to{transform:rotate(360deg)}}
+    @media(prefers-reduced-motion:reduce){.refresh-spin i{animation-duration:2.4s}}
     #appSplashScreen .splash-content{display:flex;width:min(88vw,420px);max-width:88vw;flex-direction:column;align-items:center;text-align:center;gap:14px}
     #appSplashScreen .splash-brand-mark{width:92px;height:92px;flex:0 0 92px;display:grid;place-items:center;overflow:hidden;border-radius:0;background:transparent;font-size:42px;color:var(--theme-accent,#2563EB);font-weight:800}
     #appSplashScreen .splash-brand-mark img{display:block;width:100%;height:100%;object-fit:contain}
@@ -223,8 +159,8 @@
   <script>
     (function () {
       var navigationEntry = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
-      // Every load shows the page skeleton until the page is ready (first visits too, behind the splash),
-      // so the splash fades into the skeleton instead of a blank white page (owner 2026-12-21). Reloads skip the splash.
+      // Every load shows the header and a small round spinner until the page is ready (first visits too, behind the splash).
+      // Reloads skip the splash.
       document.documentElement.classList.add('document-refresh');
       if (navigationEntry && navigationEntry.type === 'reload') document.documentElement.classList.add('is-reload');
       window.setTimeout(function () { document.documentElement.classList.add('document-refresh-ready'); }, 12000);
@@ -276,9 +212,6 @@
       document.documentElement.dataset.initialListingId = listingId;
       document.documentElement.dataset.initialStoreId = storeId;
       document.documentElement.dataset.initialCategory = categoryId;
-      document.documentElement.dataset.refreshView = initial;
-      document.documentElement.dataset.refreshKind = listingType || '';
-      document.documentElement.dataset.refreshCategory = categoryId;
       document.documentElement.classList.add('route-restoring');
       // Fail open if the application bundle is delayed or fails to initialize.
       window.__houtlyRouteRestoreSafetyTimer = window.setTimeout(function () {
@@ -290,44 +223,14 @@
 </head>
 
 <body class="font-khmer">
-  <div id="refreshSkeleton" aria-hidden="true">
-    <div class="refresh-skeleton-header"><span class="refresh-skeleton-logo skeleton"></span><span class="refresh-skeleton-brand"><i class="skeleton"></i><i class="skeleton"></i></span><span class="refresh-skeleton-search skeleton"></span><span class="refresh-skeleton-action skeleton"></span></div>
-    <div class="refresh-skeleton-content">
-      <section class="refresh-page-skeleton" data-refresh-page="home">
-        <div class="hs-top"><div class="hs-left"><div class="hs-banner-sk skeleton"></div><div class="hs-new"><div class="refresh-skeleton-section"><i class="skeleton"></i><i class="skeleton"></i></div><div class="hs-new-list"><div class="hc"><span class="hc-photo skeleton"></span><i class="skeleton"></i><i class="skeleton"></i></div><div class="hc"><span class="hc-photo skeleton"></span><i class="skeleton"></i><i class="skeleton"></i></div><div class="hc"><span class="hc-photo skeleton"></span><i class="skeleton"></i><i class="skeleton"></i></div></div></div><div class="hs-new"><div class="refresh-skeleton-section"><i class="skeleton"></i><i class="skeleton"></i></div><div class="hs-new-list"><div class="hc"><span class="hc-photo skeleton"></span><i class="skeleton"></i><i class="skeleton"></i></div><div class="hc"><span class="hc-photo skeleton"></span><i class="skeleton"></i><i class="skeleton"></i></div><div class="hc"><span class="hc-photo skeleton"></span><i class="skeleton"></i><i class="skeleton"></i></div></div></div></div><div class="hs-cats"><div class="refresh-skeleton-section"><i class="skeleton"></i><i class="skeleton"></i></div><div class="hc-cats-sk"><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></div></div></div>
-      </section>
-      <section class="refresh-page-skeleton" data-refresh-page="category">
-        <div class="refresh-crumb"><i class="skeleton"></i><i class="skeleton"></i></div>
-        <div class="refresh-category-layout">
-          <aside class="refresh-category-sidebar"><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></aside>
-          <div class="refresh-category-results"><div class="refresh-category-title"><i class="skeleton"></i><i class="skeleton"></i></div><div class="refresh-category-chips"><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></div><div class="refresh-skeleton-grid"><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div></div></div>
-        </div>
-      </section>
-      <!-- Also shown while a product opens (renderProductDetailSkeleton() in app.js) -->
-      <section class="refresh-page-skeleton" data-refresh-page="product">
+  <div id="refreshCover" role="status" aria-label="កំពុងផ្ទុក..."><span class="refresh-spin"><i></i></span></div>
+  <!-- Shown while a product opens (renderProductDetailSkeleton() in app.js) -->
+  <template id="productSkeleton">
         <div class="pd-sk">
           <div class="pd-sk-photos"><div class="pd-sk-main skeleton"></div><div class="pd-sk-thumbs"><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></div></div>
           <div class="pd-sk-info"><i class="skeleton is-title"></i><i class="skeleton is-meta"></i><i class="skeleton is-price"></i><i class="skeleton is-stock"></i><div class="pd-sk-buy"><i class="skeleton"></i><i class="skeleton"></i></div><div class="pd-sk-specs"><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></div></div>
         </div>
-      </section>
-      <section class="refresh-page-skeleton" data-refresh-page="store">
-        <div class="refresh-store-banner skeleton"></div><div class="refresh-store-head"><span class="refresh-store-avatar skeleton"></span><div><i class="skeleton"></i><i class="skeleton"></i></div><span class="refresh-store-follow skeleton"></span></div>
-        <div class="refresh-store-tabs"><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></div><div class="refresh-skeleton-grid"><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div></div>
-      </section>
-      <section class="refresh-page-skeleton" data-refresh-page="profile">
-        <div class="refresh-account-layout"><aside class="refresh-account-nav"><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></aside><div class="refresh-account-main"><i class="refresh-account-heading skeleton"></i><div class="refresh-account-stats"><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></div><div class="refresh-account-panel skeleton"></div><div class="refresh-account-panel skeleton"></div></div></div>
-      </section>
-      <section class="refresh-page-skeleton" data-refresh-page="seller">
-        <div class="refresh-dashboard-layout"><aside class="refresh-dashboard-nav"><i class="refresh-dashboard-brand skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></aside><div class="refresh-dashboard-main"><i class="refresh-dashboard-heading skeleton"></i><div class="refresh-dashboard-stats"><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></div><div class="refresh-dashboard-panel skeleton"></div><div class="refresh-dashboard-panel skeleton"></div></div></div>
-      </section>
-      <section class="refresh-page-skeleton" data-refresh-page="admin">
-        <div class="refresh-dashboard-layout"><aside class="refresh-dashboard-nav"><i class="refresh-dashboard-brand skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></aside><div class="refresh-dashboard-main"><i class="refresh-dashboard-heading skeleton"></i><div class="refresh-dashboard-stats"><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></div><div class="refresh-dashboard-panel skeleton"></div><div class="refresh-dashboard-table skeleton"></div></div></div>
-      </section>
-      <section class="refresh-page-skeleton" data-refresh-page="stock">
-        <div class="refresh-dashboard-layout"><aside class="refresh-dashboard-nav"><i class="refresh-dashboard-brand skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></aside><div class="refresh-dashboard-main"><i class="refresh-dashboard-heading skeleton"></i><div class="refresh-dashboard-stats"><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></div><div class="refresh-dashboard-table skeleton"></div></div></div>
-      </section>
-    </div>
-  </div>
+  </template>
   <div id="appSplashScreen" class="has-sign" aria-hidden="true">
     <div class="splash-content">
       <div id="appSplashLogo" class="splash-brand-mark"><img src="/marketplace/icons/houtly-logo.webp" alt="" width="92" height="92" fetchpriority="high"></div>
@@ -506,6 +409,13 @@
       </div>
     </div>
 </header>
+  <script>
+    (function () {
+      // The spinner sits just under the header; on phones the header is laid out only once the views below exist.
+      var place = function () { document.documentElement.style.setProperty('--refresh-top', Math.max(0, Math.round(document.querySelector('body > header.hd').offsetHeight)) + 'px'); };
+      place(); document.addEventListener('DOMContentLoaded', place, { once: true });
+    })();
+  </script>
 
   <!-- ========================================================================
        MAIN VIEWS
