@@ -14,6 +14,8 @@
   const TABS = [['cat', 'ប្រភេទ'], ['brand', 'ម៉ាក'], ['slide', 'Slide & Title'], ['shop', 'ហាង'], ['staff', 'បុគ្គលិក'], ['wm', 'Watermark']];
   // Rows of GROUPS shown in each of these two tabs.
   const TAB_GROUPS = { slide: [1, 2], shop: [0, 3, 5, 4] };
+  // Only the owner manages the team.
+  const shownTabs = () => TABS.filter(([key]) => key !== 'staff' || isOwner());
   let tab = 'cat', find = '';
 
   /* ---------- What the shop sells, to count and name the products ---------- */
@@ -89,7 +91,8 @@
   }
   const addButton = () => `<button type="button" class="st-link" data-st-add>${icon('plus')}<span>${esc(T(tab === 'brand' ? 'បន្ថែមម៉ាក' : 'បន្ថែមប្រភេទ'))}</span></button>`;
   function render() {
-    $id('adminSettingsTabs').innerHTML = TABS.map(([key, name]) => `<button type="button" role="tab" id="stTab-${key}" aria-selected="${tab === key}" aria-controls="${key === 'wm' ? 'adminImageWatermarkPanel' : 'adminSettingsList'}" tabindex="${tab === key ? 0 : -1}" data-st-tab="${key}">${esc(T(name))}</button>`).join('');
+    if (tab === 'staff' && !isOwner()) tab = 'cat';
+    $id('adminSettingsTabs').innerHTML = shownTabs().map(([key, name]) => `<button type="button" role="tab" id="stTab-${key}" aria-selected="${tab === key}" aria-controls="${key === 'wm' ? 'adminImageWatermarkPanel' : 'adminSettingsList'}" tabindex="${tab === key ? 0 : -1}" data-st-tab="${key}">${esc(T(name))}</button>`).join('');
     list.hidden = tab === 'wm'; wm.hidden = tab !== 'wm';
     if (tab === 'wm') { syncImageWatermarkPreview(); syncWatermarkNumbers(); return; }
     if (tab === 'staff') { window.HoutlyStaff.open(list); return; }
@@ -105,7 +108,7 @@
     return true;
   }
   async function openTab(key) {
-    if (!TABS.some(([name]) => name === key)) key = 'cat';
+    if (!shownTabs().some(([name]) => name === key)) key = 'cat';
     if (key !== tab && !await leaveWatermark()) return;
     tab = key; find = '';
     render();
@@ -115,7 +118,7 @@
     const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
     if (!step) return;
     event.preventDefault();
-    const at = TABS.findIndex(([key]) => key === tab), next = TABS[(at + step + TABS.length) % TABS.length][0];
+    const tabs = shownTabs(), at = tabs.findIndex(([key]) => key === tab), next = tabs[(at + step + tabs.length) % tabs.length][0];
     void openTab(next).then(() => $id('stTab-' + tab)?.focus());
   });
   list.addEventListener('input', event => { if (event.target.matches('[data-st-find]')) { find = event.target.value; render(); } });

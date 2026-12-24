@@ -4,7 +4,7 @@
 // Tables: supabase/migrations/20261207120000_order_bot.sql (order_bot_links, order_bot_link_tokens).
 import { randomBytes, createHash, timingSafeEqual } from 'node:crypto';
 
-export function registerOrderBotRoutes(app, { supabase, authenticate, staffIds = async () => [], workShop }) {
+export function registerOrderBotRoutes(app, { supabase, authenticate, teamWith = async () => [], workShop }) {
   const fail = (res, status, message) => res.status(status).json({ error: message });
   const clean = (value, max = 500) => String(value ?? '').trim().slice(0, max);
   const sha256 = value => createHash('sha256').update(String(value)).digest('hex');
@@ -140,7 +140,7 @@ export function registerOrderBotRoutes(app, { supabase, authenticate, staffIds =
       const byVendor = new Map();
       items.forEach(item => { const v = item.vendors; if (!v?.user_id) return; if (!byVendor.has(v.user_id)) byVendor.set(v.user_id, []); byVendor.get(v.user_id).push(item); });
       // Staff work for the whole shop, so they hear of every order.
-      for (const id of await staffIds()) byVendor.set(id, items);
+      for (const id of await teamWith('orders')) byVendor.set(id, items);
       for (const [userId, vendorItems] of byVendor) {
         const seller = await linkFor(userId);
         if (!seller?.notify_seller) continue;

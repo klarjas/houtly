@@ -1,7 +1,7 @@
 import { gzipSync, gunzipSync } from 'node:zlib';
 
 export function registerSupportChat(app, deps) {
-  const { supabase, authenticate, requireAdmin, staffIds, telegram, sendTelegramMessage, telegramStorageChatId, deleteTelegramMessage, clean, fail, isUserOnline } = deps;
+  const { supabase, authenticate, requireAdmin, teamWith, telegram, sendTelegramMessage, telegramStorageChatId, deleteTelegramMessage, clean, fail, isUserOnline } = deps;
   const archiveDays = 30;
   let archivePromise = null;
 
@@ -10,7 +10,7 @@ export function registerSupportChat(app, deps) {
   async function shopOnline() {
     if (Date.now() - adminIds.at > 5 * 60_000) {
       const { data, error } = await supabase.from('profiles').select('id').eq('role', 'admin');
-      if (!error) adminIds = { at: Date.now(), ids: [...(data || []).map(row => row.id), ...await staffIds()] };
+      if (!error) adminIds = { at: Date.now(), ids: [...(data || []).map(row => row.id), ...await teamWith('chat')] };
     }
     return adminIds.ids.some(isUserOnline);
   }
@@ -18,7 +18,7 @@ export function registerSupportChat(app, deps) {
   async function notifyAdmins(name, body) {
     try {
       const { data: admins } = await supabase.from('profiles').select('id').eq('role', 'admin');
-      const people = [...new Set([...(admins || []).map(row => row.id), ...await staffIds()])];
+      const people = [...new Set([...(admins || []).map(row => row.id), ...await teamWith('chat')])];
       if (!people.length) return;
       const { data: links } = await supabase.from('telegram_account_links')
         .select('telegram_user_id').in('user_id', people);

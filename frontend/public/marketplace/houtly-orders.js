@@ -88,46 +88,70 @@
     else if (pay) void send(order, { payment_status: order.payment_status === 'paid' ? 'unpaid' : 'paid' }, pay);
   });
   search.addEventListener('input', draw);
-  window.addEventListener('houtly:locale-change', () => { if (shown()) draw(); if (staffBox?.isConnected) drawStaff(); });
+  window.addEventListener('houtly:locale-change', () => { if (shown()) draw(); if (staffBox?.isConnected && !editing) drawStaff(); });
   window.HoutlyOrders = { open() { draw(); void load(); } };
   // New orders appear by themselves: every 20 s on this page, every minute for the number on the menu.
   setInterval(() => {
     const id = state.session?.user?.id || '';
     if (id !== owner) { owner = id; orders = null; people = null; loadedAt = 0; failed = false; tab = 'pending'; badge(); }
-    if (!id || !isStaff() || document.hidden || !$id('view-admin')?.classList.contains('active')) return;
+    if (!id || !can('orders') || document.hidden || !$id('view-admin')?.classList.contains('active')) return;
     if (Date.now() - loadedAt > (shown() ? 20000 : 60000) && !box.querySelector('button:disabled')) { loadedAt = Date.now(); void load(); }
   }, 3000);
 
-  /* ---------- Staff (Admin only) ---------- */
-  let people = null, staffBox = null;
-  function drawStaff(focus = false) {
-    const field = (name, label, type = 'text') => `<label class="st-field"><span class="st-label">${esc(T(label))}</span><input class="st-in" type="${type}" name="${name}" maxlength="${name === 'name' ? 60 : 254}" autocomplete="off" data-user-content></label>`;
-    staffBox.innerHTML = `<p class="st-info">${esc(T('បុគ្គលិកអាចផុស កែ លុបទំនិញ តបឆាត និងគ្រប់គ្រងការបញ្ជាទិញ។ គាត់មិនឃើញការកំណត់ និងប្រព័ន្ធទេ។'))}</p>
-      <form class="or-staff-add" novalidate>${field('account', 'Telegram ID ឬអ៊ីមែល')}${field('name', 'ឈ្មោះ (មិនចាំបាច់)')}<button type="submit" class="or-next">${ic('plus', 18)}<span>${esc(T('បន្ថែមបុគ្គលិក'))}</span></button></form>
-      <p class="st-info">${esc(T('គាត់ត្រូវចូលគណនី Houtly ម្តងជាមុនសិន។ Telegram ID មើលក្នុង Bot ផុសទំនិញ ដោយចុច Start។'))}</p>
-      ${!people ? '<div class="ad-loading" role="status"><span class="skeleton"></span></div>' : people.length ? `<ul class="st-rows or-staff">${people.map(person => `<li class="st-row no-grip"><span class="st-thumb"><span class="st-mono" data-user-content>${esc(Array.from(person.name || '?')[0].toUpperCase())}</span></span><span class="or-staff-name"><b data-user-content>${esc(person.name)}</b><small data-user-content>${esc(person.account || '')}</small></span><button type="button" class="or-staff-x" data-staff-remove="${esc(person.id)}" aria-label="${esc(T('លុប'))} ${esc(person.name)}" title="${esc(T('លុប'))}">${ic('trash', 18)}</button></li>`).join('')}</ul>` : `<p class="st-none">${esc(T('មិនទាន់មានបុគ្គលិកទេ។'))}</p>`}`;
-    if (focus) staffBox.querySelector('[name="account"]').focus({ preventScroll: true });
+  /* ---------- The team (owner only) ---------- */
+  const PERM_NAMES = { post: 'ផុសទំនិញ', edit: 'កែទំនិញ', delete: 'លុបទំនិញ', orders: 'គ្រប់គ្រងការបញ្ជាទិញ', chat: 'តបឆាតអតិថិជន', settings: 'កែការកំណត់ហាង' };
+  const USUAL = ['post', 'edit', 'delete', 'orders', 'chat'];
+  let people = null, staffBox = null, editing = '';   // editing = '' | 'new' | a person's id
+  const summary = person => person.role === 'admin' ? `<span class="is-admin">${esc(T('Admin ពេញ'))}</span>` : esc(person.perms.map(perm => T(PERM_NAMES[perm])).join(' · '));
+  function formHtml(person) {
+    const role = person?.role || 'staff', perms = person?.role === 'staff' ? person.perms : USUAL;
+    const field = (name, label, max, value = '') => `<label class="st-field"><span class="st-label">${esc(T(label))}</span><input class="st-in" type="text" name="${name}" maxlength="${max}" value="${esc(value)}" autocomplete="off" data-user-content></label>`;
+    return `<form class="or-person" data-person="${esc(person?.id || '')}" novalidate>
+      <div class="or-two">${person ? '' : field('account', 'Telegram ID ឬអ៊ីមែល', 254)}${field('name', person ? 'ឈ្មោះ' : 'ឈ្មោះ (មិនចាំបាច់)', 60, person?.name)}</div>
+      <fieldset><legend class="st-label">${esc(T('តួនាទី'))}</legend><div class="or-roles">${[['staff', 'បុគ្គលិក'], ['admin', 'Admin ពេញ']].map(([key, name]) => `<label class="or-tick"><input type="radio" name="role" value="${key}"${role === key ? ' checked' : ''}><span>${esc(T(name))}</span></label>`).join('')}</div></fieldset>
+      <p class="st-info" data-for="admin"${role === 'admin' ? '' : ' hidden'}>${esc(T('ធ្វើបានគ្រប់យ៉ាង លើកលែងតែបន្ថែម ឬដកបុគ្គលិក។'))}</p>
+      <fieldset data-for="staff"${role === 'staff' ? '' : ' hidden'}><legend class="st-label">${esc(T('ធីកអ្វីដែលគាត់អាចធ្វើ។'))}</legend><div class="or-perms">${TEAM_PERMS.map(perm => `<label class="or-tick"><input type="checkbox" name="perm" value="${perm}"${perms.includes(perm) ? ' checked' : ''}><span>${esc(T(PERM_NAMES[perm]))}</span></label>`).join('')}</div></fieldset>
+      ${person ? '' : `<p class="st-info">${esc(T('គាត់ត្រូវចូលគណនី Houtly ម្តងជាមុនសិន។ Telegram ID មើលក្នុង Bot ផុសទំនិញ ដោយចុច Start។'))}</p>`}
+      <div class="or-acts"><button type="button" class="or-cancel" data-person-close>${esc(T('បោះបង់'))}</button><button type="submit" class="or-next">${ic(person ? 'check' : 'plus', 18)}<span>${esc(T(person ? 'រក្សាទុក' : 'បន្ថែមបុគ្គលិក'))}</span></button></div>
+    </form>`;
+  }
+  const rowHtml = person => editing === String(person.id) ? `<li>${formHtml(person)}</li>` : `<li class="st-row no-grip" data-row="${esc(person.id)}"><span class="st-thumb"><span class="st-mono" data-user-content>${esc(Array.from(person.name || '?')[0].toUpperCase())}</span></span>
+      <span class="or-staff-name"><b data-user-content>${esc(person.name)}</b><small data-user-content>${esc(person.account || '')}</small><small>${summary(person)}</small></span>
+      <span class="or-staff-btns"><button type="button" data-staff-edit="${esc(person.id)}" aria-label="${esc(T('កែសិទ្ធិ'))} ${esc(person.name)}" title="${esc(T('កែសិទ្ធិ'))}">${ic('pencil', 18)}</button><button type="button" class="or-staff-x" data-staff-remove="${esc(person.id)}" aria-label="${esc(T('លុប'))} ${esc(person.name)}" title="${esc(T('លុប'))}">${ic('trash', 18)}</button></span></li>`;
+  function drawStaff(focus = '') {
+    staffBox.innerHTML = `${editing === 'new' ? formHtml(null) : `<div class="st-top"><span></span><button type="button" class="st-link" data-staff-new>${ic('plus', 18)}<span>${esc(T('បន្ថែមបុគ្គលិក'))}</span></button></div>`}
+      ${!people ? '<div class="ad-loading" role="status"><span class="skeleton"></span></div>' : people.length ? `<ul class="st-rows or-staff">${people.map(rowHtml).join('')}</ul>` : `<p class="st-none">${esc(T('មិនទាន់មានបុគ្គលិកទេ។'))}</p>`}`;
+    if (focus) staffBox.querySelector(focus)?.focus({ preventScroll: true });
+  }
+  async function savePerson(form) {
+    const id = form.dataset.person, before = people?.find(row => String(row.id) === id), value = name => form.elements[name]?.value.trim() || '';
+    const role = form.elements.role.value, perms = [...form.querySelectorAll('[name="perm"]:checked')].map(node => node.value), account = form.elements.account;
+    if (account && !value('account')) { account.setAttribute('aria-invalid', 'true'); account.focus(); return; }
+    if (role === 'staff' && !perms.length) { toast(T('សូមធីកសិទ្ធិយ៉ាងតិចមួយ។'), 'warning'); return; }
+    if (role === 'admin' && before?.role !== 'admin' && !await appDialog({ mode: 'confirm', title: 'ដាក់ជា Admin ពេញ?', message: 'គាត់នឹងអាចប្តូរការកំណត់ទាំងអស់ លុបទំនិញ និងបិទវេបសាយបណ្តោះអាសន្ន។', confirmLabel: 'យល់ព្រម' })) return;
+    const button = form.querySelector('[type="submit"]'); button.disabled = true;
+    try {
+      people = (await api('/api/admin/staff' + (id ? '/' + encodeURIComponent(id) : ''), { method: id ? 'PATCH' : 'POST', body: JSON.stringify({ account: value('account'), name: value('name'), role, perms }) })).data;
+      editing = ''; drawStaff(); toast(T(id ? 'បានរក្សាទុកសិទ្ធិ' : 'បានបន្ថែមបុគ្គលិក'));
+      const row = staffBox.querySelector(`[data-row="${CSS.escape(id || String(people.at(-1)?.id))}"]`); if (row) uxFlash(row);
+    } catch (error) { button.disabled = false; toast(error.message || T('មិនអាចរក្សាទុកសិទ្ធិបានទេ។'), 'error'); }
   }
   async function openStaff(root) {
-    staffBox = root.querySelector('.or-staff-box');
-    if (!staffBox) { root.innerHTML = '<div class="or-staff-box"></div>'; staffBox = root.firstElementChild; }
+    root.innerHTML = '<div class="or-staff-box"></div>'; staffBox = root.firstElementChild; editing = '';
     const here = staffBox;
-    here.addEventListener('submit', async event => {
-      event.preventDefault();
-      const form = event.target, button = form.querySelector('button'), account = form.elements.account.value.trim();
-      if (!account) { form.elements.account.setAttribute('aria-invalid', 'true'); form.elements.account.focus(); return; }
-      button.disabled = true;
-      try { people = (await api('/api/admin/staff', { method: 'POST', body: JSON.stringify({ account, name: form.elements.name.value.trim() }) })).data; drawStaff(true); toast(T('បានបន្ថែមបុគ្គលិក')); }
-      catch (error) { button.disabled = false; form.elements.account.focus(); toast(error.message || T('មិនអាចបន្ថែមបុគ្គលិកបានទេ។'), 'error'); }
-    });
+    here.addEventListener('submit', event => { event.preventDefault(); void savePerson(event.target); });
+    here.addEventListener('change', event => { if (event.target.name === 'role') event.target.form.querySelectorAll('[data-for]').forEach(part => { part.hidden = part.dataset.for !== event.target.value; }); });
     here.addEventListener('click', async event => {
-      const button = event.target.closest('[data-staff-remove]');
-      if (!button || !await appDialog({ mode: 'confirm', title: T('ដកបុគ្គលិកនេះចេញ?'), message: T('គាត់នឹងលែងអាចផុស តបឆាត និងមើលការបញ្ជាទិញ។'), confirmLabel: T('លុប'), danger: true })) return;
-      try { const next = (await api('/api/admin/staff/' + encodeURIComponent(button.dataset.staffRemove), { method: 'DELETE' })).data; await uxRemove(button.closest('.st-row')); people = next; drawStaff(); toast(T('បានដកចេញ។')); }
+      const t = event.target, edit = t.closest('[data-staff-edit]'), drop = t.closest('[data-staff-remove]');
+      if (t.closest('[data-staff-new]')) { editing = 'new'; drawStaff('[name="account"]'); return; }
+      if (t.closest('[data-person-close]')) { editing = ''; drawStaff(); return; }
+      if (edit) { editing = edit.dataset.staffEdit; drawStaff('[name="name"]'); return; }
+      if (!drop || !await appDialog({ mode: 'confirm', title: 'ដកបុគ្គលិកនេះចេញ?', message: 'គាត់នឹងលែងអាចផុស តបឆាត និងមើលការបញ្ជាទិញ។', confirmLabel: 'លុប', danger: true })) return;
+      try { const next = (await api('/api/admin/staff/' + encodeURIComponent(drop.dataset.staffRemove), { method: 'DELETE' })).data; await uxRemove(drop.closest('.st-row')); people = next; drawStaff(); toast(T('បានដកចេញ។')); }
       catch (error) { toast(error.message || T('មិនអាចដកបុគ្គលិកបានទេ។'), 'error'); }
     });
     drawStaff();
-    try { const rows = (await api('/api/admin/staff', { silent: true })).data || []; const same = JSON.stringify(rows) === JSON.stringify(people); people = rows; if (!same && here.isConnected) drawStaff(); }
+    try { const rows = (await api('/api/admin/staff', { silent: true })).data || []; const same = JSON.stringify(rows) === JSON.stringify(people); people = rows; if (!same && here.isConnected && !editing) drawStaff(); }
     catch (error) { toast(error.message || T('មិនអាចផ្ទុកបញ្ជីបុគ្គលិកបានទេ។'), 'error'); if (!people && here.isConnected) here.querySelector('.ad-loading')?.remove(); }
   }
   window.HoutlyStaff = { open(root) { if (staffBox?.isConnected && root.contains(staffBox)) { drawStaff(); return; } void openStaff(root); } };
