@@ -206,7 +206,7 @@ html[data-theme] #refreshSkeleton { background: var(--hs-gutter); }
 html[data-theme] #refreshSkeleton::before { content: ""; position: absolute; inset: 0; width: min(100%, var(--hs-frame)); margin: auto; background: var(--theme-page); }
 html[data-theme] #refreshSkeleton .refresh-skeleton-header {
   /* Plain while loading: no pink sign edge or band (owner decision 2026-12-21). */
-  position: relative; box-sizing: border-box; width: 100%; max-width: var(--hs-frame); height: 88px; margin: auto; gap: 18px; padding: 0 20px 12px 78px; border: 0; border-bottom: 1px solid var(--hs-line); background: var(--hs-board);
+  position: relative; box-sizing: border-box; width: 100%; max-width: var(--hs-frame); height: 88px; margin: auto; gap: 18px; padding: 0 20px 12px 78px; border: 0; background: var(--hs-board);
 }
 html[data-theme] #refreshSkeleton .skeleton { background: var(--hs-tint); }
 html[data-theme] #refreshSkeleton .refresh-skeleton-logo { width: 52px; height: 52px; flex-basis: 52px; border-radius: 50%; }
@@ -349,7 +349,7 @@ html[data-theme] #refreshSkeleton .refresh-account-nav i { background: var(--the
 @media (max-width: 767px) { html[data-theme] #refreshSkeleton .refresh-account-layout { grid-template-columns: 1fr; } }
 
 /* ===== Dark theme: the same pink sign edge and band as «colorful», in a deeper pink that sits on dark (owner decision 2026-12-21, replaces the plain dark header) ===== */
-html[data-theme="dark"] #refreshSkeleton .refresh-skeleton-header, html[data-theme="dark"] #refreshSkeleton .refresh-skeleton-header:is(*) { border-bottom: 1px solid var(--hs-line); background: var(--hs-board); }
+html[data-theme="dark"] #refreshSkeleton .refresh-skeleton-header, html[data-theme="dark"] #refreshSkeleton .refresh-skeleton-header:is(*) { border: 0; background: var(--hs-board); }
 /* Language button: an icon like the other header buttons (its name stays for screen readers) */
 @media (min-width: 768px) {
   html[data-theme] body:not(#hs) > header.hd .lang-switch-btn #siteLanguageShort { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -751,16 +751,16 @@ html body #view-category #libraryPaymentHistoryOpen[hidden] { display: none; }
 html[data-theme] body:not(#hs) #view-category #categoryViewMount #categorySubcategoryTiles[hidden] { display: none; }
 @media (max-width: 767px) { html body #view-category #marketplaceCategoryPage { padding-bottom: 6px; } }
 
-/* ---- Category drawer: «all goods» on one line, then picture tiles two a row like on home (owner 2026-12-23) ---- */
+/* ---- Category drawer: «all goods» on one line, then picture tiles three a row (owner 2026-12-24) ---- */
 #categoryDrawer .cart-panel { box-shadow: none; }
 #categoryDrawer .cart-head { padding: 10px 10px 10px 16px; border: 0; }
 #categoryDrawer .cart-close { width: 44px; height: 44px; color: #dc2626; }
 html[data-theme="dark"] #categoryDrawer .cart-close { color: #f87171; }
-.hc-drawer-list { display: grid; flex: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 10px; min-height: 0; padding: 0 16px calc(20px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; }
-.hc-drawer-cell { display: grid; min-width: 0; align-content: center; justify-items: center; gap: 6px; padding: 14px 8px 12px; border-radius: 8px; background: #fdf9fb; color: var(--theme-heading); font-size: 15px; font-weight: 500; text-align: center; transition: background-color .16s ease, color .16s ease; }
+.hc-drawer-list { display: grid; flex: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; gap: 10px; min-height: 0; padding: 0 16px calc(20px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; }
+.hc-drawer-cell { display: grid; min-width: 0; align-content: center; justify-items: center; gap: 6px; padding: 12px 4px 10px; border-radius: 8px; background: #fdf9fb; color: var(--theme-heading); font-size: 14px; font-weight: 500; text-align: center; transition: background-color .16s ease, color .16s ease; }
 html[data-theme="dark"] .hc-drawer-cell { background: #2f2f2f; }
-.hc-drawer-art { display: grid; width: 92px; height: 92px; place-items: center; }
-.hc-drawer-art > :is(svg, .hs-cat-img) { width: 92px; height: 92px; border-radius: 8px; }
+.hc-drawer-art { display: grid; width: 76px; height: 76px; place-items: center; }
+.hc-drawer-art > :is(svg, .hs-cat-img) { width: 76px; height: 76px; border-radius: 8px; }
 .hc-drawer-cell:first-child { display: flex; grid-column: 1 / -1; min-height: 52px; align-items: center; gap: 12px; padding: 0 16px; text-align: left; }
 .hc-drawer-cell:first-child .hc-drawer-art, .hc-drawer-cell:first-child .hc-drawer-art svg { flex: none; width: 24px; height: 24px; }
 .hc-drawer-name { display: -webkit-box; overflow: hidden; width: 100%; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.6; overflow-wrap: anywhere; }
@@ -1820,3 +1820,35 @@ html[data-theme="dark"] .st-logo-x { color: #ff6b6b; }
 /* Admin's «ប្រកាស» in the PC header looks like the other icons, in the accent colour (owner 2026-12-23) */
 html[data-theme] body:not(#hs) > header.hd .header-shortcuts #postAdBtn:not([hidden]) { color: var(--theme-accent); }
 html[data-theme] body:not(#hs) > header.hd .hd-actions .header-shortcuts #postAdBtn[hidden] { display: none; }
+
+/* ===== Product page while it loads: only soft blocks where the real ones will be, no surfaces and no borders (owner 2026-12-24) ===== */
+html[data-theme] body:not(#hs) .pd-sk .skeleton { display: block; border: 0; border-radius: 8px; background: var(--hs-tint); box-shadow: none; }
+html[data-theme] body:not(#hs) .pd-sk .skeleton::after { background: linear-gradient(90deg, transparent, var(--theme-accent-soft), transparent); }
+.pd-sk { display: grid; grid-template-columns: minmax(0, 704fr) minmax(0, 554fr); gap: 28px; padding: 0 24px; }
+.pd-sk-photos { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 12px; align-items: start; }
+.pd-sk-main { grid-column: 2; grid-row: 1; aspect-ratio: 1; }
+.pd-sk-thumbs { display: grid; gap: 12px; }
+.pd-sk-thumbs > i { aspect-ratio: 1; }
+.pd-sk-info { display: grid; align-content: start; gap: 18px; padding: 24px; }
+.pd-sk-info > i { height: 14px; }
+.pd-sk-info > .is-title { width: 80%; height: 28px; }
+.pd-sk-info > .is-meta { width: 45%; }
+.pd-sk-info > .is-price { width: 30%; height: 32px; }
+.pd-sk-info > .is-stock { width: 55%; height: 36px; }
+.pd-sk-buy { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pd-sk-buy > i { height: 48px; }
+.pd-sk-specs { display: grid; grid-template-columns: 2fr 3fr; gap: 16px 12px; margin-top: 12px; }
+.pd-sk-specs > i { width: 60%; height: 12px; }
+@media (max-width: 767px) {
+  html[data-theme] body:not(#hs) #view-product .pd-sk-page { width: 100vw; max-width: none; margin: 0 0 0 calc(50% - 50vw); padding: 0; }
+  html[data-refresh-view="product"] #refreshSkeleton .refresh-skeleton-header:is(*) { display: none; }
+  html[data-theme][data-refresh-view="product"] body:not(#hs) #refreshSkeleton .refresh-skeleton-content { padding: 0; margin: 0; }
+  .pd-sk { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 0; }
+  .pd-sk-photos { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .pd-sk-main { grid-column: 1; }
+  html[data-theme] body:not(#hs) .pd-sk .pd-sk-main { border-radius: 0; }
+  .pd-sk-thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 0 4px; }
+  .pd-sk-thumbs > i { aspect-ratio: 4 / 3; }
+  .pd-sk-info { gap: 14px; padding: 14px 16px; }
+  .pd-sk-buy { display: none; }
+}
