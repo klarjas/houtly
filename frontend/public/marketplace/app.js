@@ -8013,7 +8013,7 @@ function renderProductDetail(options = {}) {
         openModal('offerModal');
       }
       // Seller chat is retired (Note.md 13.18): product questions go to the customer-to-Admin support chat.
-      if (kind === 'chat') void window.openHoutlySupportChat?.({ about: p.title });
+      if (kind === 'chat') void window.openHoutlySupportChat?.({ product: p });
     });
   });
 
