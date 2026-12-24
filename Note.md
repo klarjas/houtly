@@ -1151,3 +1151,4 @@ Asked for with «ថែម Admin ពេញ … មានកន្លែងកំ
 ## 13.39 Owner decision — buyer's order statuses are a plain bar (2026-12-24)
 
 Owner: «គួរតែជា bar ស្អាត». In account › «បញ្ជាទិញ» the statuses (`.hs-order-filter`) have no box or filled pill: one thin line, the chosen status in the accent colour with a line under it, all five visible across a phone.
+- Each order there shows its way with small circles (22px), owner: «មាន tick circle តូចល្មម»: បានបញ្ជាទិញ → កំពុងរៀបចំ → កំពុងដឹក → បានទទួល, ✓ when done, a dot in a ring for now. `orderStepsHtml()`, also used by «កំពុងដំណើរការ» on the account home. Cancelled orders have no circles.

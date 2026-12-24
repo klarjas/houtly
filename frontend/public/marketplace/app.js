@@ -8825,10 +8825,11 @@ async function renderAccountStats() {
 }
 
 const ORDER_STATUS_ICONS = { pending: 'clock', paid: 'clock', processing: 'package', shipped: 'truck', completed: 'checkcircle', cancelled: 'xcircle' };
-function accountOrderRow(o) {
+function accountOrderRow(o, withSteps = false) {
   const items = o.order_items || [], first = items[0] || {};
   const label = (ORDER_STATUS_LABELS[o.status] || [o.status || '—'])[0];
-  return `<div class="hs-order">${buyerItemThumb(first)}<span class="hs-order-main"><b data-user-content>${esc(first.products?.title || 'ទំនិញ')}${items.length > 1 ? ' +' + (items.length - 1) : ''}</b><small>#${esc(String(o.id || '').slice(0, 8).toUpperCase())} · ${esc(fmtDate(o.created_at))}</small></span><span class="hs-order-side"><strong>${money(o.total)}</strong><span class="hs-order-st${o.status === 'cancelled' ? ' is-off' : ''}">${ic(ORDER_STATUS_ICONS[o.status] || 'clock', 16)}<span>${esc(label)}</span></span></span></div>`;
+  const steps = withSteps && ORDER_STATUS_LABELS[o.status] && o.status !== 'cancelled' ? orderStepsHtml(o.status) : '';
+  return `<div class="hs-order">${buyerItemThumb(first)}<span class="hs-order-main"><b data-user-content>${esc(first.products?.title || 'ទំនិញ')}${items.length > 1 ? ' +' + (items.length - 1) : ''}</b><small>#${esc(String(o.id || '').slice(0, 8).toUpperCase())} · ${esc(fmtDate(o.created_at))}</small></span><span class="hs-order-side"><strong>${money(o.total)}</strong>${steps && o.status !== 'paid' ? '' : `<span class="hs-order-st${o.status === 'cancelled' ? ' is-off' : ''}">${ic(ORDER_STATUS_ICONS[o.status] || 'clock', 16)}<span>${esc(label)}</span></span>`}</span>${steps}</div>`;
 }
 
 // ===== Account home (buyer): in progress · to review · buy again · new from followed shops =====
@@ -8837,6 +8838,14 @@ const buyerStepIndex = status => ({ pending: 0, paid: 0, processing: 1, shipped:
 async function loadAccountHome() {
   try { state.accountHome = (await api('/api/me/account-home')).data || {}; } catch { state.accountHome = state.accountHome || {}; }
   return state.accountHome;
+}
+// The way of an order: ✓ for what is done, a ring for what is happening now (Note.md 13.39).
+function orderStepsHtml(status) {
+  const at = buyerStepIndex(status);
+  return `<ol class="hs-steps">${BUYER_STEPS.map(([, label], i) => {
+    const done = i < at || i === 0 || status === 'completed';
+    return `<li class="${done ? 'is-on' : i === at ? 'is-now' : ''}"${i === at ? ' aria-current="step"' : ''}><i>${done ? ic('check', 13) : ''}</i><span>${label}</span></li>`;
+  }).join('')}</ol>`;
 }
 // Completed orders × shop that the buyer has not reviewed yet.
 function buyerReviewTodo(orders, home) {
@@ -8863,7 +8872,7 @@ function accountLiveHtml(o) {
   const code = '#' + String(o.id).slice(0, 8).toUpperCase();
   return `<h3>កំពុងដំណើរការ</h3><div class="hs-live">${buyerItemThumb(first)}<div class="hs-live-main"><span class="hs-order-st">${ic(BUYER_STEPS[at][2], 16)}<span>${esc(ORDER_STATUS_LABELS[o.status][0])}</span></span><b data-user-content>${esc(title || 'ទំនិញ')}${items.length > 1 ? ' +' + (items.length - 1) : ''}</b><small>${esc(code)} · ${money(o.total)}</small></div>
     <button type="button" class="hs-acc-btn" data-support-chat data-about="${esc((code + ' ' + title).trim())}">${ic('chat', 18)}<span>សួរអ្នកលក់</span></button>
-    <ol class="hs-steps">${BUYER_STEPS.map(([, label, icon], i) => `<li class="${i <= at ? 'is-on' : ''}"${i === at ? ' aria-current="step"' : ''}><i>${ic(icon, 20)}</i><span>${label}</span></li>`).join('')}</ol></div>`;
+    ${orderStepsHtml(o.status)}</div>`;
 }
 const accountNoneHtml = (title, text) => `<div class="hs-none"><b>${title}</b><p>${text}</p><button type="button" class="hs-acc-btn" data-home-category data-category="computer_accessories" data-home-subcategory="all">មើលទំនិញ</button></div>`;
 function buyerReviewRowHtml({ order, item }) {
@@ -8888,7 +8897,7 @@ async function renderAccountOverview() {
   // An order list that could not be loaded is not the same as «no orders yet».
   put($('accLive'), active ? accountLiveHtml(active) : orders ? '' : '<div class="hs-none"><b>មិនអាចផ្ទុកការបញ្ជាទិញបានទេ</b><p>សូមពិនិត្យអ៊ីនធឺណិត រួចបើកទំព័រនេះម្ដងទៀត។</p></div>');
   $('accLive').hidden = !$('accLive').innerHTML;
-  put($('accRecent'), recent.length ? `<div class="hs-acc-head"><h3>ការបញ្ជាទិញថ្មីៗ</h3><button type="button" class="hs-link" data-order-filter="all">មើលទាំងអស់</button></div>${recent.map(accountOrderRow).join('')}` : '');
+  put($('accRecent'), recent.length ? `<div class="hs-acc-head"><h3>ការបញ្ជាទិញថ្មីៗ</h3><button type="button" class="hs-link" data-order-filter="all">មើលទាំងអស់</button></div>${recent.map(o => accountOrderRow(o)).join('')}` : '');
   $('accRecent').hidden = !recent.length;
   void renderAccountAddress();
   void renderOrderBotCard();
@@ -9407,7 +9416,7 @@ async function renderProfileTab() {
       $('profileActivityCount').textContent = orders.length ? String(orders.length) : '';
       const offerHtml = offers.map(o => `<div class="hs-order is-plain"><span class="hs-order-main"><b data-user-content>${esc(o.products?.title || 'ទំនិញ')}</b><small>${esc(fmtDate(o.created_at))}</small></span><span class="hs-order-side"><strong>${money(o.offer_price)}</strong><span class="hs-order-st">${esc(o.status)}</span></span></div>`).join('');
       $('profileTabContent').innerHTML = allOrders.length || offers.length
-        ? `${chips}${orders.map(accountOrderRow).join('') || '<p class="hs-acc-none">មិនមានការបញ្ជាទិញក្នុងស្ថានភាពនេះទេ</p>'}${offerHtml ? `<h4 class="hs-acc-sub">សំណើតថ្លៃ</h4>${offerHtml}` : ''}`
+        ? `${chips}${orders.map(o => accountOrderRow(o, true)).join('') || '<p class="hs-acc-none">មិនមានការបញ្ជាទិញក្នុងស្ថានភាពនេះទេ</p>'}${offerHtml ? `<h4 class="hs-acc-sub">សំណើតថ្លៃ</h4>${offerHtml}` : ''}`
         : accountNoneHtml('មិនទាន់មានការបញ្ជាទិញ', 'ពេលអ្នកបញ្ជាទិញ ជំហានដឹកជញ្ជូននឹងបង្ហាញនៅទីនេះ។');
     } else if (state.profileTab === 'reviews') {
       await renderAccountReviewsTab();
