@@ -1446,7 +1446,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "HOUTLY PICKS": { km: "ជម្រើសពិសេសពី HOUTLY", en: "HOUTLY PICKS", 'zh-CN': "HOUTLY 精选" },
   "Marketplace highlights": { km: "ចំណុចពិសេសនៃផ្សារ", en: "Marketplace highlights", 'zh-CN': "市场亮点" },
   "Featured banners": { km: "បដាពិសេស", en: "Featured banners", 'zh-CN': "精选横幅" },
-  "Houtly — បិតស្គ្រីនទូរស័ព្ទ អ៊ុតស្កុតកុំព្យូទ័រ និងគ្រឿង Accessories ភ្នំពេញ": { en: "Houtly — phone screen protectors, computer skins and accessories in Phnom Penh", 'zh-CN': "Houtly — 金边手机贴膜、电脑贴膜及配件" },
+  "Houtly — បិតស្គ្រីនកុំព្យូទ័រ ទូរស័ព្ទ អ៊ុតស្កុត និងគ្រឿង Accessories ភ្នំពេញ": { en: "Houtly — computer and phone screen protectors, skins and accessories in Phnom Penh", 'zh-CN': "Houtly — 金边电脑和手机屏幕膜、电脑贴皮及配件" },
   "New arrivals placeholder": { km: "រូបភាពជំនួសសម្រាប់ទំនិញថ្មី", en: "New arrivals placeholder", 'zh-CN': "新品占位图" },
   "Special offers placeholder": { km: "រូបភាពជំនួសសម្រាប់ការផ្តល់ជូនពិសេស", en: "Special offers placeholder", 'zh-CN': "特惠占位图" },
   "Previous banner": { km: "បដាមុន", en: "Previous banner", 'zh-CN': "上一个横幅" },
@@ -4326,7 +4326,7 @@ function renderPayLogos() {
 }
 // Title, canonical address and robots follow the open page. The home page keeps the words written in index.html.
 const SEO_ORIGIN = 'https://houtly.com';
-const SEO_HOME = { title: 'Houtly — បិតស្គ្រីនទូរស័ព្ទ អ៊ុតស្កុតកុំព្យូទ័រ និងគ្រឿង Accessories ភ្នំពេញ', description: document.querySelector('meta[name="description"]')?.content || '' };
+const SEO_HOME = { title: 'Houtly — បិតស្គ្រីនកុំព្យូទ័រ ទូរស័ព្ទ អ៊ុតស្កុត និងគ្រឿង Accessories ភ្នំពេញ', description: document.querySelector('meta[name="description"]')?.content || '' };
 const PRIVATE_VIEWS = ['profile', 'seller', 'admin', 'stock'];
 function syncSeoHead() {
   const view = document.querySelector('.view.active')?.id?.replace(/^view-/, '') || 'home', route = appRouteFromLocation().split('/')[0];
