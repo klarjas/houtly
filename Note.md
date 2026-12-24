@@ -1108,3 +1108,21 @@ Requested by the owner after an audit of houtly.com. Frontend only; no backend, 
 - Accounts stay the same: a person has the same Telegram ID in every bot. Messages go through the login bot first, then the upload bot for people who only ever opened that one (`sendTelegramMessage()`).
 - Before the token is set in Render, BotFather needs `/setdomain` → `houtly.com` for the new bot, or the button shows «Bot domain invalid».
 - Code: `separateLoginBot()`, `accountTelegram()`, `getTelegramBotUsername()`, `verifyTelegramWidgetPayload()` in `backend/server.js`.
+
+## 13.36 Owner decision — staff, and the orders page (2026-12-24)
+
+The owner named what staff may do: «ផុសតាម bot, កែ ឬលុបទំនិញ, តបឆាត, ដំណើរការទិញ (បញ្ជាក់ ដឹក ទទួល)». Backend change included; no table or SQL change.
+
+- **Staff** post (website and Post Bot), edit and delete products, answer the shop chat and handle orders. Settings, system, brand, the form's lists and the staff list itself stay with the Admin. The server decides (`requireStaff` / `requireAdmin`); hiding buttons (`.hs-owner-only`, `body.is-site-staff`) is only for the eye.
+- **Adding:** Admin › ការកំណត់ › បុគ្គលិក, by Telegram ID or e-mail. The person must have signed in to Houtly once. Stored in `site_settings.staff` = `{ people: [{ id, name, account, added_at }] }`, at most 20. Removing works at once here (30 s if the server ever runs twice).
+- **One shop:** whatever staff or a second Admin posts belongs to the main shop (`mainShop()`: the oldest approved shop of an Admin). Before, a second Admin would have opened a second shop on the first post.
+- **Orders page:** Admin › ការបញ្ជាទិញ, for the Admin and staff. The old orders screen was in the retired shop dashboard and could not be opened. Steps ថ្មី → រៀបចំ → កំពុងដឹក → បានទទួល, with «បោះបង់» until the goods leave, and «បានបង់ / មិនទាន់បង់». Both this page and the Order Bot use `update_vendor_order_fulfillment`, so the buyer's page and the stock agree. Whoever presses second is told that the step is done.
+- **Notices:** staff who connect the Order Bot get every new order with its buttons; staff who connected the account bot get the chat notice.
+
+| Location | Purpose |
+|---|---|
+| `backend/server.js` — `staffList()`, `isStaff()`, `requireStaff()`, `mainShop()`, `workShop()`, `/api/admin/orders`, `/api/admin/staff` | Rights, one shop, orders, the staff list |
+| `frontend/public/marketplace/houtly-orders.js` — `HoutlyOrders.open()`, `HoutlyStaff.open()` | The orders page and the staff tab |
+| `app.js` — `isStaff()`; `isAdmin()` stays the owner only | Who sees which tools |
+| `houtly-signboard.css` — block «Orders and staff», `.or-*` | Styles |
+

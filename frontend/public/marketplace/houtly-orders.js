@@ -1,0 +1,134 @@
+// Admin › «ការបញ្ជាទិញ» for the Admin and staff, and the staff list in Admin › ការកំណត់ (Note.md 13.36). Loaded after app.js.
+(() => {
+  'use strict';
+  const $id = id => window.HoutlyPrivate.byId(id);
+  const box = $id('adminOrderList'), search = $id('adminOrderSearch');
+  if (!box) return;
+  const T = text => marketplaceUiText(text);
+
+  /* ---------- Orders ---------- */
+  const TABS = [['pending', 'ថ្មី'], ['processing', 'រៀបចំ'], ['shipped', 'កំពុងដឹក'], ['completed', 'បានទទួល'], ['cancelled', 'បានបោះបង់']];
+  const NEXT = { pending: ['processing', 'បញ្ជាក់', 'check'], processing: ['shipped', 'ចេញដឹក', 'truck'], shipped: ['completed', 'បានទទួល', 'check'] };
+  let orders = null, tab = 'pending', owner = '', loading = null, loadedAt = 0, failed = false;
+  // Each item has its own step; the order stands at the step of the item that is furthest behind.
+  const stepOf = order => {
+    const steps = order.order_items.map(item => item.fulfillment_status || 'pending');
+    return steps.length && steps.every(step => step === 'cancelled') ? 'cancelled' : ['pending', 'processing', 'shipped', 'completed'].find(step => steps.includes(step)) || order.status || 'pending';
+  };
+  const code = order => '#' + String(order.id).slice(0, 8).toUpperCase();
+  const when = iso => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? '' : fmtDate(iso) + ' ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); };
+  const shown = () => state.adminPanel === 'orders' && $id('view-admin')?.classList.contains('active');
+
+  function cardHtml(order) {
+    const step = stepOf(order), next = NEXT[step], paid = order.payment_status === 'paid', phone = String(order.customer_phone || '').trim();
+    const method = order.payment_method === 'bank_transfer' ? 'KHQR / ផ្ទេរប្រាក់' : 'ប្រាក់សុទ្ធពេលទទួល';
+    return `<article class="or-card" data-order="${esc(order.id)}">
+      <header><b>${esc(code(order))}</b><time>${esc(when(order.created_at))}</time></header>
+      <ul>${order.order_items.map(item => `<li${item.fulfillment_status === 'cancelled' && step !== 'cancelled' ? ' class="is-off"' : ''}><span class="or-pic">${item.image_url ? `<img src="${esc(item.image_url)}" alt="" loading="lazy">` : ic('package', 18)}</span><span><b data-user-content>${esc(item.title || T('ទំនិញ'))}</b><small>${item.variant_label ? `<span data-user-content>${esc(item.variant_label)}</span> · ` : ''}${esc(money(item.unit_price))} × ${Number(item.quantity) || 1}</small></span></li>`).join('')}</ul>
+      <div class="or-who"><b data-user-content>${esc(order.customer_name || T('អ្នកទិញ'))}</b>${phone ? `<a href="tel:${esc(phone.replace(/[^\d+]/g, ''))}">${ic('call', 16)}<span>${esc(phone)}</span></a>` : ''}${order.delivery_address ? `<p>${ic('pin', 16)}<span data-user-content>${esc(order.delivery_address)}</span></p>` : ''}${order.delivery_note ? `<p>${ic('edit', 16)}<span data-user-content>${esc(order.delivery_note)}</span></p>` : ''}</div>
+      <div class="or-pay"><strong>${esc(money(order.total))}</strong><span>${esc(T(method))}</span>${step === 'cancelled' ? '' : `<button type="button" class="${paid ? 'is-paid' : ''}" data-order-paid title="${esc(T(paid ? 'ប្តូរជា មិនទាន់បង់' : 'ប្តូរជា បានបង់'))}">${ic(paid ? 'check' : 'wallet', 16)}<span>${esc(T(paid ? 'បានបង់' : 'មិនទាន់បង់'))}</span></button>`}</div>
+      ${next ? `<footer>${['pending', 'processing'].includes(step) ? `<button type="button" class="or-cancel" data-order-step="cancelled">${esc(T('បោះបង់'))}</button>` : ''}<button type="button" class="or-next" data-order-step="${next[0]}">${ic(next[2], 18)}<span>${esc(T(next[1]))}</span></button></footer>` : ''}
+    </article>`;
+  }
+  function draw() {
+    if (!orders) {
+      box.innerHTML = failed ? `<p class="ad-empty">${esc(T('មិនអាចផ្ទុកការបញ្ជាទិញបានទេ។'))} <button type="button" class="hs-link" data-order-reload>${esc(T('ព្យាយាមម្តងទៀត'))}</button></p>` : '<div class="ad-loading" role="status">' + '<span class="skeleton"></span>'.repeat(3) + '</div>';
+      return;
+    }
+    const q = search.value.trim().toLowerCase(), digits = q.replace(/\D/g, '');
+    const found = orders.filter(order => !q || [code(order), order.customer_name, ...order.order_items.map(item => item.title)].join(' ').toLowerCase().includes(q) || (digits.length > 2 && String(order.customer_phone || '').replace(/\D/g, '').includes(digits)));
+    const groups = Object.fromEntries(TABS.map(([key]) => [key, found.filter(order => stepOf(order) === key)]));
+    // While searching, show the first step that has a match.
+    const open = q && !groups[tab].length ? TABS.find(([key]) => groups[key].length)?.[0] || tab : tab;
+    const html = `<div class="ad-seg" role="tablist">${TABS.map(([key, name]) => `<button type="button" role="tab" aria-selected="${key === open}" class="${key === open ? 'is-active' : ''}" data-order-tab="${key}">${esc(T(name))} <small>${groups[key].length}</small></button>`).join('')}</div>
+      ${groups[open].length ? `<div class="or-list">${groups[open].map(cardHtml).join('')}</div>` : `<p class="ad-empty">${esc(T('មិនទាន់មានការបញ្ជាទិញនៅទីនេះទេ។'))}</p>`}`;
+    if (box.dataset.html === html && box.childElementCount) return;
+    box.dataset.html = html; box.innerHTML = html;
+  }
+  function badge() {
+    const n = (orders || []).filter(order => stepOf(order) === 'pending').length;
+    document.querySelectorAll('[data-orders-new]').forEach(node => { node.textContent = n > 99 ? '99+' : String(n || ''); node.hidden = !n; });
+  }
+  function load() {
+    return loading ||= (async () => {
+      const id = state.session?.user?.id;
+      try {
+        const rows = (await api('/api/admin/orders', { silent: true })).data || [];
+        if (id !== state.session?.user?.id) return;
+        orders = rows.map(order => ({ ...order, order_items: order.order_items || [] })); failed = false; loadedAt = Date.now();
+      } catch (error) { failed = true; if (orders && shown()) toast(error.message || T('មិនអាចផ្ទុកការបញ្ជាទិញបានទេ។'), 'error'); }
+      if (shown()) draw();
+      badge();
+    })().finally(() => { loading = null; });
+  }
+  async function send(order, change, button) {
+    if (button.disabled) return;
+    if (change.status === 'cancelled' && !await appDialog({ mode: 'confirm', title: 'បោះបង់ការបញ្ជាទិញនេះ?', message: 'ទំនិញនឹងចូលស្តុកវិញ ហើយអ្នកទិញនឹងដឹង។', confirmLabel: 'បោះបង់ការបញ្ជាទិញ', danger: true })) return;
+    const card = button.closest('.or-card');
+    card.querySelectorAll('button').forEach(node => { node.disabled = true; });
+    try {
+      await api('/api/admin/orders/' + encodeURIComponent(order.id), { method: 'PATCH', body: JSON.stringify(change) });
+      if (change.payment_status) { order.payment_status = change.payment_status; toast(T(change.payment_status === 'paid' ? 'បានកត់ថា បង់ប្រាក់រួច' : 'បានកត់ថា មិនទាន់បង់')); }
+      if (change.status) { order.order_items.forEach(item => { if (item.fulfillment_status !== 'cancelled') item.fulfillment_status = change.status; }); await uxRemove(card); toast(`${code(order)} · ${T(TABS.find(([key]) => key === change.status)[1])}`); }
+      delete box.dataset.html; draw(); badge();
+    } catch (error) {
+      toast(error.message || T('មិនអាចធ្វើបានទេ។'), 'error');
+      // Someone else may have moved it: show how it really stands.
+      delete box.dataset.html; draw(); void load();
+    }
+  }
+  box.addEventListener('click', event => {
+    const t = event.target, pick = t.closest('[data-order-tab]');
+    if (pick) { tab = pick.dataset.orderTab; draw(); return; }
+    if (t.closest('[data-order-reload]')) { failed = false; draw(); void load(); return; }
+    const order = orders?.find(row => String(row.id) === t.closest('[data-order]')?.dataset.order);
+    if (!order) return;
+    const step = t.closest('[data-order-step]'), pay = t.closest('[data-order-paid]');
+    if (step) void send(order, { status: step.dataset.orderStep }, step);
+    else if (pay) void send(order, { payment_status: order.payment_status === 'paid' ? 'unpaid' : 'paid' }, pay);
+  });
+  search.addEventListener('input', draw);
+  window.addEventListener('houtly:locale-change', () => { if (shown()) draw(); if (staffBox?.isConnected) drawStaff(); });
+  window.HoutlyOrders = { open() { draw(); void load(); } };
+  // New orders appear by themselves: every 20 s on this page, every minute for the number on the menu.
+  setInterval(() => {
+    const id = state.session?.user?.id || '';
+    if (id !== owner) { owner = id; orders = null; people = null; loadedAt = 0; failed = false; tab = 'pending'; badge(); }
+    if (!id || !isStaff() || document.hidden || !$id('view-admin')?.classList.contains('active')) return;
+    if (Date.now() - loadedAt > (shown() ? 20000 : 60000) && !box.querySelector('button:disabled')) { loadedAt = Date.now(); void load(); }
+  }, 3000);
+
+  /* ---------- Staff (Admin only) ---------- */
+  let people = null, staffBox = null;
+  function drawStaff(focus = false) {
+    const field = (name, label, type = 'text') => `<label class="st-field"><span class="st-label">${esc(T(label))}</span><input class="st-in" type="${type}" name="${name}" maxlength="${name === 'name' ? 60 : 254}" autocomplete="off" data-user-content></label>`;
+    staffBox.innerHTML = `<p class="st-info">${esc(T('បុគ្គលិកអាចផុស កែ លុបទំនិញ តបឆាត និងគ្រប់គ្រងការបញ្ជាទិញ។ គាត់មិនឃើញការកំណត់ និងប្រព័ន្ធទេ។'))}</p>
+      <form class="or-staff-add" novalidate>${field('account', 'Telegram ID ឬអ៊ីមែល')}${field('name', 'ឈ្មោះ (មិនចាំបាច់)')}<button type="submit" class="or-next">${ic('plus', 18)}<span>${esc(T('បន្ថែមបុគ្គលិក'))}</span></button></form>
+      <p class="st-info">${esc(T('គាត់ត្រូវចូលគណនី Houtly ម្តងជាមុនសិន។ Telegram ID មើលក្នុង Bot ផុសទំនិញ ដោយចុច Start។'))}</p>
+      ${!people ? '<div class="ad-loading" role="status"><span class="skeleton"></span></div>' : people.length ? `<ul class="st-rows or-staff">${people.map(person => `<li class="st-row no-grip"><span class="st-thumb"><span class="st-mono" data-user-content>${esc(Array.from(person.name || '?')[0].toUpperCase())}</span></span><span class="or-staff-name"><b data-user-content>${esc(person.name)}</b><small data-user-content>${esc(person.account || '')}</small></span><button type="button" class="or-staff-x" data-staff-remove="${esc(person.id)}" aria-label="${esc(T('លុប'))} ${esc(person.name)}" title="${esc(T('លុប'))}">${ic('trash', 18)}</button></li>`).join('')}</ul>` : `<p class="st-none">${esc(T('មិនទាន់មានបុគ្គលិកទេ។'))}</p>`}`;
+    if (focus) staffBox.querySelector('[name="account"]').focus({ preventScroll: true });
+  }
+  async function openStaff(root) {
+    staffBox = root.querySelector('.or-staff-box');
+    if (!staffBox) { root.innerHTML = '<div class="or-staff-box"></div>'; staffBox = root.firstElementChild; }
+    const here = staffBox;
+    here.addEventListener('submit', async event => {
+      event.preventDefault();
+      const form = event.target, button = form.querySelector('button'), account = form.elements.account.value.trim();
+      if (!account) { form.elements.account.setAttribute('aria-invalid', 'true'); form.elements.account.focus(); return; }
+      button.disabled = true;
+      try { people = (await api('/api/admin/staff', { method: 'POST', body: JSON.stringify({ account, name: form.elements.name.value.trim() }) })).data; drawStaff(true); toast(T('បានបន្ថែមបុគ្គលិក')); }
+      catch (error) { button.disabled = false; form.elements.account.focus(); toast(error.message || T('មិនអាចបន្ថែមបុគ្គលិកបានទេ។'), 'error'); }
+    });
+    here.addEventListener('click', async event => {
+      const button = event.target.closest('[data-staff-remove]');
+      if (!button || !await appDialog({ mode: 'confirm', title: T('ដកបុគ្គលិកនេះចេញ?'), message: T('គាត់នឹងលែងអាចផុស តបឆាត និងមើលការបញ្ជាទិញ។'), confirmLabel: T('លុប'), danger: true })) return;
+      try { const next = (await api('/api/admin/staff/' + encodeURIComponent(button.dataset.staffRemove), { method: 'DELETE' })).data; await uxRemove(button.closest('.st-row')); people = next; drawStaff(); toast(T('បានដកចេញ។')); }
+      catch (error) { toast(error.message || T('មិនអាចដកបុគ្គលិកបានទេ។'), 'error'); }
+    });
+    drawStaff();
+    try { const rows = (await api('/api/admin/staff', { silent: true })).data || []; const same = JSON.stringify(rows) === JSON.stringify(people); people = rows; if (!same && here.isConnected) drawStaff(); }
+    catch (error) { toast(error.message || T('មិនអាចផ្ទុកបញ្ជីបុគ្គលិកបានទេ។'), 'error'); if (!people && here.isConnected) here.querySelector('.ad-loading')?.remove(); }
+  }
+  window.HoutlyStaff = { open(root) { if (staffBox?.isConnected && root.contains(staffBox)) { drawStaff(); return; } void openStaff(root); } };
+})();

@@ -226,6 +226,42 @@ async function isAdmin(userId) {
     .select('role').eq('id', userId).maybeSingle();
   return !profileError && profile?.role === 'admin';
 }
+// Staff (owner 2026-12-24): people the Admin names in «ការកំណត់ › បុគ្គលិក». They post, edit and delete products, answer the chat and
+// handle orders; settings, system and the staff list itself stay with the Admin. Kept in site_settings, which only the server can read.
+const STAFF_KEY = 'staff', MAX_STAFF = 20;
+let staffCache = { at: 0, list: [] };
+async function staffList(fresh = false) {
+  if (!fresh && Date.now() - staffCache.at < 30_000) return staffCache.list;
+  const { data, error } = await supabase.from('site_settings').select('value').eq('key', STAFF_KEY).maybeSingle();
+  if (error) { console.error('Staff list could not be read:', error.message); if (fresh) throw error; return staffCache.list; }
+  staffCache = { at: Date.now(), list: (Array.isArray(data?.value?.people) ? data.value.people : []).filter(person => person?.id) };
+  return staffCache.list;
+}
+const staffIds = async () => (await staffList()).map(person => String(person.id));
+// Everyone who may work in the shop: the Admin and the staff.
+async function isStaff(userId) { return (await staffIds()).includes(String(userId)) || isAdmin(userId); }
+async function requireStaff(req, res, nextMiddleware) {
+  if (!await isStaff(req.user.id)) return fail(res, 403, 'Staff only');
+  return nextMiddleware();
+}
+// Houtly is one shop: whoever posts, the product belongs to it, and its orders are the same list for everyone who works there.
+async function mainShop() {
+  const [{ data: roles }, { data: profiles }] = await Promise.all([
+    supabase.from('user_roles').select('user_id').eq('role', 'admin'),
+    supabase.from('profiles').select('id').eq('role', 'admin')
+  ]);
+  const ids = [...new Set([...(roles || []).map(row => row.user_id), ...(profiles || []).map(row => row.id)])];
+  if (!ids.length) return null;
+  const { data, error } = await supabase.from('vendors').select('*').in('user_id', ids).eq('status', 'approved').order('created_at', { ascending: true }).limit(1);
+  if (error) throw Object.assign(new Error('Could not load the shop'), { status: 500 });
+  return data?.[0] || null;
+}
+// The shop an account works for: its own, else the main one for the Admin and staff.
+async function workShop(userId) {
+  if ((await staffIds()).includes(String(userId))) return mainShop();
+  const { data: own } = await vendorFor(userId);
+  return own || (await isAdmin(userId) ? mainShop() : null);
+}
 async function requireAdmin(req, res, nextMiddleware) {
   if (!await isAdmin(req.user.id)) return fail(res, 403, 'Admin only');
   return nextMiddleware();
@@ -533,7 +569,7 @@ async function deleteTelegramMessage(messageId) {
   } catch (error) { console.warn('Telegram cleanup failed:', error.message); }
 }
 
-registerSupportChat(app, { supabase, authenticate, requireAdmin, telegram, sendTelegramMessage, telegramStorageChatId, deleteTelegramMessage, clean, fail, isUserOnline });
+registerSupportChat(app, { supabase, authenticate, requireAdmin: requireStaff, staffIds, telegram, sendTelegramMessage, telegramStorageChatId, deleteTelegramMessage, clean, fail, isUserOnline });
 registerProductStudioRoutes(app, { authenticate, requireAdmin });
 const mediaEncryptionKey = () => createHash('sha256').update(String(serviceKey || process.env.TELEGRAM_BOT_TOKEN || '')).digest();
 function encodeMediaToken(fileId) {
@@ -1574,7 +1610,7 @@ app.use('/api', async (req, res, nextMiddleware) => {
     const token = req.headers.authorization?.replace(/^Bearer\s+/i, '');
     if (token && supabase) {
       const { data, error } = await supabase.auth.getUser(token);
-      if (!error && data.user && await isAdmin(data.user.id)) return nextMiddleware();
+      if (!error && data.user && await isStaff(data.user.id)) return nextMiddleware();
     }
     return res.status(503).json({ error: 'ប្រព័ន្ធកំពុងអភិវឌ្ឍន៍។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។', maintenanceMode: true, maintenanceMessage: settings.maintenanceMessage });
   } catch (error) {
@@ -2286,8 +2322,8 @@ const listingText = (value, max = 5000) => clean(value, max);
 const listingObject = value => { if (value && typeof value === 'object' && !Array.isArray(value)) return value; if (typeof value === 'string') { try { const parsed = JSON.parse(value); return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {}; } catch {} } return {}; };
 const listingArray = value => { if (Array.isArray(value)) return value; if (typeof value === 'string') { try { const parsed = JSON.parse(value); return Array.isArray(parsed) ? parsed : []; } catch {} } return []; };
 // Owner My Posts APIs are retired; customer orders and Admin product management remain active.
-const orderBot = registerOrderBotRoutes(app, { supabase, authenticate });
-registerPostBotRoutes(app, { supabase, authenticate, requireAdmin, isAdmin, publishProduct: publishBotProduct });
+const orderBot = registerOrderBotRoutes(app, { supabase, authenticate, staffIds, workShop });
+registerPostBotRoutes(app, { supabase, authenticate, requireAdmin: requireStaff, isAdmin: isStaff, publishProduct: publishBotProduct });
 registerAccountHomeRoutes(app, { supabase, authenticate, productMaxAgeMs: PRODUCT_PUBLIC_MAX_AGE_MS, mediaProxyUrl });
 registerModerationRoutes(app, { supabase, authenticate, requireAdmin, mediaProxyUrl, deleteTelegramMessage, notifyUser: orderBot.notifyUser });
 registerInventoryRoutes(app, { supabase, authenticate, upload, uploadToTelegram, imageUploadError, deleteTelegramMessage, mediaProxyUrl, clean, fail });
@@ -2297,7 +2333,7 @@ app.post('/api/real-estate', authenticate, (_req, res) => fail(res, 410, 'Real-e
 // Store hierarchical product taxonomy outside the legacy product record and image workflow.
 app.put('/api/products/:id/listing-details', authenticate, async (req, res) => {
   if (!db(res)) return;
-  const admin = await isAdmin(req.user.id);
+  const admin = await isStaff(req.user.id);
   if (!admin) return fail(res, 403, 'Only Houtly administrators can edit product details.');
   let productQuery = supabase.from('products').select('id,vendor_id').eq('id', req.params.id);
   const { data: product, error: productError } = await productQuery.maybeSingle();
@@ -3455,9 +3491,10 @@ app.get('/api/me', authenticate, async (req, res) => {
     vendorFor(req.user.id),
     isAdmin(req.user.id)
   ]);
+  const staff = !admin && (await staffIds()).includes(String(req.user.id));
   const normalized = profile ? { ...withoutStorageFields(profile), role: admin ? 'admin' : profile.role, avatar_url: normalizeMediaUrl(profile.avatar_url) || mediaProxyUrl(profile.avatar_file_id) || publicMediaUrl(profile.avatar_path), cover_url: normalizeMediaUrl(profile.cover_url) || mediaProxyUrl(profile.cover_file_id) || publicMediaUrl(profile.cover_path) } : null;
   const safeVendor = vendor ? { ...publicVendor(vendor), verification_docs: verificationDocsStatus(vendor) } : null;
-  res.json({ data: { user: { id: req.user.id, email: req.user.email, phone: req.user.phone || null }, profile: normalized, vendor: safeVendor, isAdmin: admin } });
+  res.json({ data: { user: { id: req.user.id, email: req.user.email, phone: req.user.phone || null }, profile: normalized, vendor: safeVendor, isAdmin: admin, isStaff: staff } });
 });
 app.patch('/api/me', authenticate, async (req, res) => {
   const patch = {};
@@ -3617,7 +3654,12 @@ app.get('/api/vendor/products', authenticate, async (req, res) => {
 async function adminStore(userId) {
   const { data: existing, error: lookupError } = await vendorFor(userId);
   if (lookupError) throw Object.assign(new Error('Could not load admin store'), { status: 500 });
-  if (existing?.status === 'approved') return existing;
+  const staff = (await staffIds()).includes(String(userId));
+  if (existing?.status === 'approved' && !staff) return existing;
+  // A second Admin or a member of staff posts for the shop that is there; no second shop is opened.
+  const main = await mainShop();
+  if (main) return main;
+  if (staff) throw Object.assign(new Error('The shop is not ready yet.'), { status: 409 });
   const { data, error } = existing
     ? await supabase.from('vendors').update({ status: 'approved' }).eq('id', existing.id).select().single()
     : await supabase.from('vendors').insert({
@@ -3632,7 +3674,7 @@ async function adminStore(userId) {
 // A product or skin sent to the Post Bot (post-bot.js). Photos are stored first, so a failed post never shows on the website.
 async function publishBotProduct(userId, { title, price, originalPrice, description, category, subcategory, files, onPhoto }) {
   const refuse = message => { throw Object.assign(new Error(message), { userMessage: message }); };
-  if (!await isAdmin(userId)) refuse('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចផុសបាន។');
+  if (!await isStaff(userId)) refuse('មានតែ Admin និងបុគ្គលិក Houtly ប៉ុណ្ណោះដែលអាចផុសបាន។');
   if (await postingBlocked(supabase, userId)) refuse(POSTING_BLOCKED_MESSAGE);
   if (!files.length || files.some(file => imageUploadError(file))) refuse('រូបមិនត្រឹមត្រូវទេ។ សូមផ្ញើរូប JPG, PNG ឬ WEBP ថ្មី។');
   const vendor = await adminStore(userId), uploaded = [];
@@ -3675,7 +3717,7 @@ app.post('/api/products', authenticate, async (req, res) => {
   if (!applyStockQuantity(stockFields, req.body)) return fail(res, 400, 'Invalid stock quantity');
   if (title.length < 2 || !Number.isFinite(price) || price < 0) return fail(res, 400, 'Invalid title or price');
 
-  const admin = await isAdmin(req.user.id);
+  const admin = await isStaff(req.user.id);
   if (!admin) return fail(res, 403, 'Only Houtly administrators can publish products.');
   let vendor;
   try { vendor = await adminStore(req.user.id); }
@@ -3698,7 +3740,7 @@ app.post('/api/products', authenticate, async (req, res) => {
 });
 app.patch('/api/products/:id', authenticate, async (req, res) => {
   const { data: vendor } = await vendorFor(req.user.id);
-  const admin = await isAdmin(req.user.id);
+  const admin = await isStaff(req.user.id);
   const { data: existing } = await supabase.from('products').select('id,vendor_id,status,price,renewed_at,updated_at,created_at').eq('id', req.params.id).maybeSingle();
   if (!existing) return fail(res, 404, 'Product not found');
   if (!admin) return fail(res, 403, 'Only Houtly administrators can manage products.');
@@ -3793,7 +3835,7 @@ app.post('/api/admin/system-sale/products/:id/cover-image', authenticate, requir
 });
 
 app.delete('/api/products/:id', authenticate, async (req, res) => {
-  const [{ data: vendor }, admin] = await Promise.all([vendorFor(req.user.id), isAdmin(req.user.id)]);
+  const [{ data: vendor }, admin] = await Promise.all([vendorFor(req.user.id), isStaff(req.user.id)]);
   const { data: product } = await supabase.from('products').select('id,vendor_id,product_images(id,telegram_message_id),product_gift_images(telegram_message_id)').eq('id', req.params.id).maybeSingle();
   if (!product) return fail(res, 404, 'Product not found');
   if (!admin) return fail(res, 403, 'Only Houtly administrators can manage products.');
@@ -3810,7 +3852,7 @@ app.delete('/api/products/:id', authenticate, async (req, res) => {
   res.json({ success: true, archived: false });
 });
 app.post('/api/products/:id/images', authenticate, upload.array('images', 10), async (req, res) => {
-  const admin = await isAdmin(req.user.id);
+  const admin = await isStaff(req.user.id);
   const { data: vendor } = await vendorFor(req.user.id);
   if (!admin) return fail(res, 403, 'Only Houtly administrators can manage product images.');
   let productQuery = supabase.from('products').select('id').eq('id', req.params.id);
@@ -3851,7 +3893,7 @@ app.post('/api/products/:id/images', authenticate, upload.array('images', 10), a
 });
 
 app.patch('/api/products/:id/images/order', authenticate, async (req, res) => {
-  const admin = await isAdmin(req.user.id);
+  const admin = await isStaff(req.user.id);
   const { data: vendor } = await vendorFor(req.user.id);
   if (!admin && (!vendor || vendor.status === 'blocked')) return fail(res, 403, 'Active vendor account required');
   // Houtly is one shop: an Admin may order the photos of any product, as with uploads (owner-approved 2026-12-21).
@@ -3873,7 +3915,7 @@ app.patch('/api/products/:id/images/order', authenticate, async (req, res) => {
 });
 
 app.delete('/api/products/:id/images/:imageId', authenticate, async (req, res) => {
-  const admin = await isAdmin(req.user.id);
+  const admin = await isStaff(req.user.id);
   const { data: vendor } = await vendorFor(req.user.id);
   if (!admin && (!vendor || vendor.status === 'blocked')) return fail(res, 403, 'Active vendor account required');
   let productQuery = supabase.from('products').select('id').eq('id', req.params.id);
@@ -4957,49 +4999,88 @@ app.delete('/api/admin/supplier-products/:id/variants/:variantId', authenticate,
   res.json({ success: true });
 });
 
-app.get('/api/admin/products', authenticate, requireAdmin, async (_req, res) => {
+app.get('/api/admin/products', authenticate, requireStaff, async (_req, res) => {
   const { data, error } = await supabase.from('products').select('*,vendors(store_name,status),product_images(id,file_id,image_url,sort_order)').order('created_at', { ascending: false });
   if (error) return fail(res, 500, 'Could not load products');
   res.json({ data: (data || []).map(publicProduct) });
 });
-app.patch('/api/admin/products/:id', authenticate, requireAdmin, async (req, res) => {
+app.patch('/api/admin/products/:id', authenticate, requireStaff, async (req, res) => {
   const status = clean(req.body.status, 20);
   if (!['active','pending','rejected','archived','sold'].includes(status)) return fail(res, 400, 'Invalid product status');
   const { data, error } = await supabase.from('products').update({ status, updated_at: new Date().toISOString() }).eq('id', req.params.id).select().single();
   if (error) return fail(res, 400, 'Could not update product');
   res.json({ data });
 });
-app.get('/api/admin/orders', authenticate, requireAdmin, async (_req, res) => {
+app.get('/api/admin/orders', authenticate, requireStaff, async (_req, res) => {
   const { data, error } = await supabase.from('orders')
-    .select('*,profiles(display_name),order_items(quantity,unit_price,products(title),vendors(store_name))')
-    .order('created_at', { ascending: false }).limit(200);
-  if (error) return fail(res, 500, 'Could not load orders');
-  res.json({ data: data || [] });
+    .select('id,status,total,customer_name,customer_phone,delivery_address,delivery_note,payment_method,payment_status,created_at,order_items(id,quantity,unit_price,variant_label,fulfillment_status,product_id,vendor_id,products(title,product_images(id,file_id,image_url,sort_order)))')
+    .order('created_at', { ascending: false }).limit(300);
+  if (error) { console.error('Orders could not be loaded:', error.message); return fail(res, 500, 'មិនអាចផ្ទុកការបញ្ជាទិញបានទេ។'); }
+  res.set('Cache-Control', 'no-store');
+  res.json({ data: (data || []).map(order => ({ ...order, order_items: (order.order_items || []).map(({ products, ...item }) => {
+    const photo = [...(products?.product_images || [])].sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0))[0];
+    return { ...item, title: products?.title || '', image_url: photo ? (photo.file_id ? mediaProxyUrl(photo.file_id) : normalizeMediaUrl(photo.image_url)) : null };
+  }) })) });
 });
-app.patch('/api/admin/orders/:id', authenticate, requireAdmin, async (req, res) => {
-  const status = clean(req.body.status, 20);
+// One step of an order (`status`) or its payment (`payment_status`). The steps go through the database function the Order Bot uses,
+// so the buyer's page, the stock and both bots always agree.
+app.patch('/api/admin/orders/:id', authenticate, requireStaff, async (req, res) => {
+  const status = req.body.status === undefined ? undefined : clean(req.body.status, 20);
   const payment_status = req.body.payment_status === undefined ? undefined : clean(req.body.payment_status, 30);
-  if (!['pending','paid','processing','shipped','completed','cancelled'].includes(status)) return fail(res, 400, 'Invalid order status');
+  if (status === undefined && payment_status === undefined) return fail(res, 400, 'Nothing to update');
+  if (status !== undefined && !['processing','shipped','completed','cancelled'].includes(status)) return fail(res, 400, 'Invalid order status');
   if (payment_status !== undefined && !['unpaid','pending_verification','paid','refunded'].includes(payment_status)) return fail(res, 400, 'Invalid payment status');
-  if (status === 'cancelled') {
-    const { error: cancelError } = await supabase.rpc('admin_cancel_marketplace_order', {
-      p_order_id: req.params.id,
-      p_payment_status: payment_status ?? null
-    });
-    if (cancelError) return fail(res, 400, cancelError.message || 'Could not cancel order');
-  } else {
-    // Cancelling already returned the stock, so reopening would sell stock that is no longer reserved.
-    const { data: current, error: currentError } = await supabase.from('orders').select('status').eq('id', req.params.id).maybeSingle();
-    if (currentError || !current) return fail(res, 404, 'Order not found');
-    if (current.status === 'cancelled') return fail(res, 409, 'A cancelled order cannot be reopened');
-    const patch = { status, updated_at: new Date().toISOString() };
-    if (payment_status !== undefined) patch.payment_status = payment_status;
-    const { error: updateError } = await supabase.from('orders').update(patch).eq('id', req.params.id);
-    if (updateError) return fail(res, 400, 'Could not update order');
+  const { data: items, error: itemsError } = await supabase.from('order_items').select('vendor_id,fulfillment_status').eq('order_id', req.params.id);
+  if (itemsError || !items?.length) return fail(res, 404, 'Order not found');
+  if (status !== undefined) {
+    // Two people may press at once: whoever is late is told instead of moving the order back.
+    if (items.every(item => item.fulfillment_status === 'cancelled')) return fail(res, 409, 'ការបញ្ជាទិញនេះបានបោះបង់រួចហើយ។');
+    if (items.every(item => (item.fulfillment_status || 'pending') === status)) return fail(res, 409, 'មាននរណាម្នាក់បានធ្វើជំហាននេះរួចហើយ។');
+    if (status === 'cancelled' && items.some(item => ['shipped','completed'].includes(item.fulfillment_status))) return fail(res, 409, 'ទំនិញចេញដំណើរហើយ មិនអាចបោះបង់បានទេ។');
+    for (const vendorId of new Set(items.filter(item => item.fulfillment_status !== 'cancelled').map(item => item.vendor_id))) {
+      const { error } = await supabase.rpc('update_vendor_order_fulfillment', { p_order_id: req.params.id, p_vendor_id: vendorId, p_status: status });
+      if (error) { console.error('Order step failed:', error.message); return fail(res, 409, 'ការបញ្ជាទិញនេះបានប្តូររួចហើយ។ សូមផ្ទុកឡើងវិញ។'); }
+    }
   }
-  const { data, error } = await supabase.from('orders').select('*').eq('id', req.params.id).single();
-  if (error) return fail(res, 400, 'Could not load updated order');
-  res.json({ data });
+  if (payment_status !== undefined) {
+    const { error } = await supabase.from('orders').update({ payment_status, updated_at: new Date().toISOString() }).eq('id', req.params.id);
+    if (error) return fail(res, 400, 'Could not update order');
+  }
+  res.json({ data: { id: req.params.id, ...(status ? { status } : {}), ...(payment_status ? { payment_status } : {}) } });
+  if (status) void orderBot.notifyOrderStatus(req.params.id, status);
+});
+
+// The staff list, for the Admin only.
+app.get('/api/admin/staff', authenticate, requireAdmin, async (_req, res) => {
+  try { res.set('Cache-Control', 'no-store'); res.json({ data: await staffList(true) }); }
+  catch { fail(res, 500, 'មិនអាចផ្ទុកបញ្ជីបុគ្គលិកបានទេ។'); }
+});
+async function saveStaff(people) {
+  const { error } = await supabase.from('site_settings').upsert({ key: STAFF_KEY, value: { people }, updated_at: new Date().toISOString() }, { onConflict: 'key' });
+  if (error) throw error;
+  staffCache = { at: Date.now(), list: people };
+  return people;
+}
+// `account` = the Telegram ID or the e-mail of someone who already has a Houtly account.
+app.post('/api/admin/staff', authenticate, requireAdmin, async (req, res) => {
+  const account = clean(req.body?.account, 254).toLowerCase(), name = clean(req.body?.name, 60);
+  try {
+    let userId = null;
+    if (/^\d{5,20}$/.test(account)) userId = (await supabase.from('profiles').select('id').eq('telegram_id', account).maybeSingle()).data?.id || null;
+    else if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(account)) userId = (await findAuthUserByEmail(account))?.id || null;
+    else return fail(res, 400, 'សូមបញ្ចូល Telegram ID ឬអ៊ីមែល។');
+    if (!userId) return fail(res, 404, 'រកមិនឃើញគណនីនេះទេ។ សូមឱ្យគាត់ចូលគណនី Houtly ម្តងជាមុនសិន។');
+    if (await isAdmin(userId)) return fail(res, 409, 'គណនីនេះជា Admin រួចហើយ។');
+    const people = await staffList(true);
+    if (people.some(person => String(person.id) === String(userId))) return fail(res, 409, 'គាត់មានក្នុងបញ្ជីរួចហើយ។');
+    if (people.length >= MAX_STAFF) return fail(res, 400, 'បុគ្គលិកពេញហើយ។');
+    const { data: profile } = await supabase.from('profiles').select('display_name').eq('id', userId).maybeSingle();
+    res.status(201).json({ data: await saveStaff([...people, { id: userId, name: name || clean(profile?.display_name, 60) || account, account, added_at: new Date().toISOString() }]) });
+  } catch (error) { console.error('Staff could not be added:', error.message); fail(res, 500, 'មិនអាចបន្ថែមបុគ្គលិកបានទេ។'); }
+});
+app.delete('/api/admin/staff/:id', authenticate, requireAdmin, async (req, res) => {
+  try { res.json({ data: await saveStaff((await staffList(true)).filter(person => String(person.id) !== req.params.id)) }); }
+  catch (error) { console.error('Staff could not be removed:', error.message); fail(res, 500, 'មិនអាចដកបុគ្គលិកបានទេ។'); }
 });
 
 // Return JSON for unknown API paths instead of Next.js HTML 404 pages. This
