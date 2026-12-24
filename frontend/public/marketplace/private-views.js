@@ -505,14 +505,6 @@
         <button class="auth-tab" data-auth-mode="register">បង្កើតគណនី</button>
       </div>
 
-      <div class="auth-role-block hidden" id="authRoleWrap" aria-hidden="true">
-        <div class="auth-role-picker" role="group" aria-label="ប្រភេទគណនី">
-          <button type="button" class="auth-role-option is-active" data-auth-role="buyer" aria-pressed="true"><span data-icon="bag" data-icon-size="16"></span><span>អ្នកទិញ</span></button>
-          <button type="button" class="auth-role-option" data-auth-role="seller" aria-pressed="false"><span data-icon="store" data-icon-size="16"></span><span>អ្នកលក់</span></button>
-        </div>
-        <p class="auth-role-hint" id="authRoleHint" role="note"></p>
-      </div>
-
       <form class="auth-form" id="authForm">
         <div class="auth-social">
           <button class="google-login-button auth-google" id="googleLoginBtn" type="button">
@@ -529,9 +521,9 @@
           </div>
         </div>
         <div class="auth-divider"><span>ឬ</span></div>
-        <label class="hidden block" id="authNameWrap"><span class="label">ឈ្មោះពេញ</span><input class="field" id="authName" placeholder="ឈ្មោះរបស់អ្នក" /></label>
-        <label class="block"><span class="label">លេខទូរស័ព្ទ ឬ អ៊ីមែល</span><input class="field" id="authIdentity" placeholder="012 345 678 ឬ name@email.com" required /></label>
-        <label class="block"><span class="auth-label-row"><span class="label">ពាក្យសម្ងាត់</span><button class="auth-forgot" id="forgotPasswordBtn" type="button" title="ភ្លេចពាក្យសម្ងាត់? សង្គ្រោះតាម Telegram">ភ្លេចពាក្យសម្ងាត់?</button></span><input class="field" id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="បញ្ចូលពាក្យសម្ងាត់" required /></label>
+        <label class="hidden block" id="authNameWrap"><span class="label">ឈ្មោះពេញ</span><input class="field" id="authName" title="" placeholder="ឈ្មោះរបស់អ្នក" /></label>
+        <label class="block"><span class="label">លេខទូរស័ព្ទ ឬ អ៊ីមែល</span><input class="field" id="authIdentity" title="" placeholder="012 345 678 ឬ name@email.com" required /></label>
+        <label class="block"><span class="auth-label-row"><span class="label">ពាក្យសម្ងាត់</span><button class="auth-forgot" id="forgotPasswordBtn" type="button" title="ភ្លេចពាក្យសម្ងាត់? សង្គ្រោះតាម Telegram">ភ្លេចពាក្យសម្ងាត់?</button></span><input class="field" id="authPassword" title="" type="password" autocomplete="current-password" minlength="6" placeholder="បញ្ចូលពាក្យសម្ងាត់" required /></label>
         <label class="hidden block" id="authOtpWrap"><span class="label">លេខកូដផ្ទៀងផ្ទាត់ SMS</span><input class="field" id="authOtp" inputmode="numeric" maxlength="8" placeholder="បញ្ចូលលេខកូដ SMS" type="text" /></label>
         <label class="auth-agree hidden" id="authAgreeWrap"><input type="checkbox" id="authAgree" /><span class="auth-agree-box" aria-hidden="true"></span><span><span>ខ្ញុំបានអាន និងយល់ព្រមលើ</span> <button type="button" class="auth-agree-link" data-open-rules>ច្បាប់ការប្រើប្រាស់ Houtly</button></span></label>
         <button type="submit" class="auth-submit" id="authSubmit">ចូលគណនី</button>

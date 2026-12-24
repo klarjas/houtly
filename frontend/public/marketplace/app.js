@@ -4269,7 +4269,6 @@ function syncHeader() {
     accountAction.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (logged ? 'M9 21H5V3h4M15 16l4-4-4-4M19 12H9' : 'M15 3h4v18h-4M10 16l4-4-4-4M14 12H4') + '"/></svg><span>' + (logged ? 'ចាកចេញ' : 'ចូលគណនី') + '</span>';
     accountAction.dataset.action = logged ? 'logout' : 'login';
   }
-  continueSellerSignup();
   syncCartToAccount();
 }
 function syncCartToAccount() {
@@ -14118,8 +14117,6 @@ window.onHoutlyTelegramLogin = identity => { void completeTelegramLogin(identity
 window.onHoutlyTelegramLink = identity => { void completeTelegramLink(identity); }
 
 // Houtly is a single-store shop: every public sign-up is a customer account.
-function setSignupRole() { state.signupRole = 'buyer'; }
-function continueSellerSignup() {}
 
 // Creating an account needs «ខ្ញុំយល់ព្រមលើច្បាប់ការប្រើប្រាស់».
 function syncAuthAgree() {
@@ -14220,10 +14217,9 @@ function setAuthMode(mode) {
   $('authPassword').setAttribute('autocomplete', reg ? 'new-password' : 'current-password');
   $('authTitle').textContent = reg ? 'បង្កើតគណនី Houtly' : 'សូមស្វាគមន៍មកកាន់ Houtly';
   $('authSubmit').textContent = reg ? 'បង្កើតគណនី' : 'ចូលគណនី';
-  $('authRoleWrap')?.classList.toggle('hidden', !reg);
+  $('forgotPasswordBtn').hidden = $('authHint').hidden = reg;  // both are about an account that exists
   $('authAgreeWrap')?.classList.toggle('hidden', !reg);
   syncAuthAgree();
-  setSignupRole(reg ? (state.signupRole || 'buyer') : 'buyer');
   document.querySelectorAll('[data-auth-mode]').forEach((b) => {
     const active = b.dataset.authMode === mode;
     b.classList.toggle('active', active);
@@ -15438,7 +15434,6 @@ function bindEvents() {
 
   // Auth Form
   document.querySelectorAll('[data-auth-mode]').forEach((b) => b.addEventListener('click', () => setAuthMode(b.dataset.authMode)));
-  document.querySelectorAll('[data-auth-role]').forEach(button => button.addEventListener('click', () => setSignupRole(button.dataset.authRole)));
   $('googleLoginBtn').addEventListener('click', async () => {
     if (authNeedsAgreement()) return;
     const button = $('googleLoginBtn');
