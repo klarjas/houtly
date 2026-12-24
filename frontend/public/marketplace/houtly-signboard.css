@@ -1968,3 +1968,23 @@ html[data-theme] body #checkoutModal .checkout-payment-note { background: var(--
   html[data-theme] body #checkoutModal { padding: 0; align-items: flex-end; }
   html[data-theme] body #checkoutModal > .modal-box { width: 100%; max-width: none; max-height: 100dvh; margin: 0; padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); border: 0; border-radius: 0; box-shadow: none; }
 }
+
+/* ===== «បានបញ្ជាទិញជោគជ័យ» with the delivery time ===== */
+html[data-theme] body #orderDoneModal > .od-box { display: grid; width: min(100%, 400px); gap: 10px; padding: 24px 20px 14px; border: 0; border-radius: 12px; box-shadow: none; text-align: center; }
+.od-icon { justify-self: center; color: #1f9d55; line-height: 0; }
+html[data-theme] body #orderDoneModal h2 { margin: 0; color: var(--theme-heading); font-size: 19px; font-weight: 600; }
+.od-box p { margin: 0; color: var(--theme-text); font-size: 14px; }
+.od-code b { color: var(--theme-heading); font-weight: 600; }
+.od-ship { display: grid; gap: 8px; margin: 6px 0; padding: 14px; border-radius: 8px; background: #fff8fb; text-align: left; }
+html[data-theme="dark"] .od-ship { background: #2b2629; }
+.od-ship > b { display: flex; align-items: center; gap: 8px; color: var(--theme-heading); font-size: 15px; font-weight: 600; }
+.od-ship > p { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
+.od-ship strong { color: var(--theme-heading); font-weight: 600; }
+.od-ship small { color: var(--theme-muted); font-size: 13px; }
+.od-main, .od-more { min-height: 48px; border: 0; border-radius: 8px; font: inherit; font-size: 15px; cursor: pointer; }
+.od-main { background: var(--theme-accent-strong, #e94b91); color: #fff; font-weight: 600; }
+.od-more { min-height: 44px; background: none; color: var(--theme-text); }
+@media (max-width: 767px) {
+  html[data-theme] body #orderDoneModal { padding: 0; align-items: flex-end; }
+  html[data-theme] body #orderDoneModal > .od-box { width: 100%; max-width: none; padding: 24px 16px calc(10px + env(safe-area-inset-bottom)); border-radius: 0; }
+}
