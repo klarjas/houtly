@@ -1815,8 +1815,10 @@ html[data-theme] body:not(#hs) > header.hd .header-shortcuts #postAdBtn:not([hid
 html[data-theme] body:not(#hs) > header.hd .hd-actions .header-shortcuts #postAdBtn[hidden] { display: none; }
 
 /* ===== Product page while it loads: only soft blocks where the real ones will be, no surfaces and no borders (owner 2026-12-24) ===== */
-html[data-theme] body:not(#hs) .pd-sk .skeleton { display: block; border: 0; border-radius: 8px; background: var(--hs-tint); box-shadow: none; }
-html[data-theme] body:not(#hs) .pd-sk .skeleton::after { background: linear-gradient(90deg, transparent, var(--theme-accent-soft), transparent); }
+html[data-theme="colorful"] { --hs-sk: #f6eff3; --hs-sk-shine: #fdf9fb; }
+html[data-theme="dark"] { --hs-sk: #2a2a2a; --hs-sk-shine: #363033; }
+html[data-theme] body:not(#hs) .pd-sk .skeleton { display: block; border: 0; border-radius: 8px; background: var(--hs-sk); box-shadow: none; }
+html[data-theme] body:not(#hs) .pd-sk .skeleton::after { background: linear-gradient(90deg, transparent, var(--hs-sk-shine), transparent); }
 .pd-sk { display: grid; grid-template-columns: minmax(0, 704fr) minmax(0, 554fr); gap: 28px; padding: 0 24px; }
 .pd-sk-photos { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 12px; align-items: start; }
 .pd-sk-main { grid-column: 2; grid-row: 1; aspect-ratio: 1; }

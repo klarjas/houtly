@@ -126,26 +126,19 @@
     #appSplashScreen{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;box-sizing:border-box;padding:28px;background:var(--theme-page,#F5F8FF);color:var(--theme-text,#2C3852);opacity:1;visibility:visible;transform:translate3d(0,0,0);backface-visibility:hidden;contain:paint;will-change:opacity;transition:opacity .38s cubic-bezier(.22,.61,.36,1),visibility 0s linear .38s}
     #appSplashScreen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
     html.document-refresh.is-reload #appSplashScreen{display:none}
-    /* Page load: the real header stays, the page below waits behind a cover with one small round spinner (Note.md 13.41) */
+    /* Page load: the real header stays, the page below waits behind a cover with soft blocks in the shape of the page (Note.md 13.41) */
     #refreshCover{display:none;position:fixed;inset:0;z-index:99998;background:var(--hs-gutter,var(--theme-page));opacity:1;visibility:visible;transition:opacity .2s ease,visibility .2s ease}
     #refreshCover::before{content:"";position:absolute;inset:0;width:min(100%,var(--hs-frame,1440px));margin:auto;background:var(--theme-page)}
     html.document-refresh #refreshCover{display:block}
     /* The body is hidden until the shop's settings are known (style.css); header and bottom bar are shown before that */
     html.document-refresh:not(.document-refresh-ready) body>:is(header.hd.glass,.mobile-market-nav){z-index:99999;visibility:visible;opacity:1;pointer-events:none}
     html.document-refresh.document-refresh-ready #refreshCover{z-index:49;opacity:0;visibility:hidden;pointer-events:none}
-    .refresh-last{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none}
-    .refresh-last.is-shown{opacity:1}
-    .refresh-spin{position:absolute;top:calc(var(--refresh-top,0px) + 14px);left:50%;display:grid;width:44px;height:44px;margin-left:-22px;place-items:center;border-radius:50%;background:rgb(255 255 255/.35);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-    html[data-theme="dark"] .refresh-spin{background:rgb(0 0 0/.3)}
-    .refresh-spin i{width:24px;height:24px;border:3px solid transparent;border-top-color:var(--theme-accent);border-right-color:var(--theme-accent);border-radius:50%;animation:refreshSpin .8s linear infinite}
     /* Phones: only the home page has the header; product, Admin and stock pages have no bottom bar (style.css) */
     @media(max-width:640px){
-      html:not([data-initial-view="home"]) .refresh-spin{top:14px}
       html.document-refresh:not(.document-refresh-ready,[data-initial-view="home"]) body>header.hd.glass,
       html.document-refresh:not(.document-refresh-ready):is([data-initial-view="product"],[data-initial-view="admin"],[data-initial-view="stock"]) body>.mobile-market-nav{z-index:49}
     }
-    /* A product with no last page to show: its soft blocks (.pd-sk) stand where the product will be, without the circle */
-    #refreshCover.has-blocks .refresh-spin{display:none}
+    /* A product: its soft blocks (.pd-sk) stand where the product will be */
     #refreshCover>.pd-sk{position:absolute;top:calc(var(--refresh-top,0px) + 28px);right:0;left:0;box-sizing:border-box;width:min(100%,var(--hs-frame,1440px));margin-inline:auto}
     @media(min-width:768px){#refreshCover>.pd-sk{padding-inline:40px}}
     @media(max-width:640px){#refreshCover>.pd-sk{top:0}}
@@ -157,6 +150,54 @@
       #refreshCover .pd-sk-thumbs{grid-template-columns:repeat(auto-fill,60px)}
       #refreshCover .pd-now .pd-sk-info{margin-top:105px}
     }
+    /* The other pages: blocks where the real ones will be. Sizes copy the pages: when one of them moves, change it here too. */
+    #refreshCover>.rs{position:absolute;top:var(--refresh-top,0px);right:0;left:0;box-sizing:border-box;width:min(100%,var(--hs-frame,1440px));margin-inline:auto;padding:24px 11px 0}
+    .rs i{position:relative;display:block;overflow:hidden;border-radius:6px;background:var(--hs-sk)}
+    .rs i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--hs-sk-shine),transparent);transform:translateX(-100%);animation:rsShine 1.4s ease-in-out infinite}
+    @keyframes rsShine{to{transform:translateX(100%)}}
+    @media(prefers-reduced-motion:reduce){.rs i::after{animation:none}}
+    .rs-head{display:flex;align-items:center;justify-content:space-between;margin:34px 0 20px}
+    .rs-head>i{width:150px;height:18px}.rs-head>i+i{width:72px;height:13px}
+    .rs-tile{display:grid;align-content:start;justify-items:center;gap:12px}.rs-tile>i+i{height:11px}
+    .rs-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
+    .rs-card{display:grid;gap:10px}.rs-card>i{width:86%;height:13px}.rs-card>i:first-child{width:auto;height:auto;aspect-ratio:1}.rs-card>i:last-child{width:38%;height:15px}
+    .rs-wide{display:none}
+    .rs-banner{aspect-ratio:2/1}
+    .rs-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 10px}.rs-cats .rs-tile{height:102px}.rs-cats .rs-tile>i{width:52px;height:52px;border-radius:12px}.rs-cats .rs-tile>i+i{width:74%;height:11px;border-radius:6px}
+    .rs-back{width:92px;height:15px;margin:-8px 0 20px}
+    .rs-row{display:flex;gap:20px;overflow:hidden;padding-bottom:18px}.rs-row .rs-tile>i{width:42px;height:42px;border-radius:10px}.rs-row .rs-tile>i+i{width:64px;height:11px;border-radius:6px}
+    .rs-bar{margin:22px 0 16px}.rs-bar>i{width:190px;height:14px}.rs-bar>i+i{width:62px;height:16px}
+    .rs-me{display:grid;grid-template-columns:60px 1fr repeat(3,22px);align-items:center;gap:18px;padding:12px 14px;border-radius:8px;background:var(--hs-soft)}
+    .rs-me>i{height:22px;border-radius:50%}.rs-me>i:first-child{height:60px}.rs-me>div{display:grid;gap:10px;margin-left:-6px}.rs-me>div>i{width:110px;height:15px}.rs-me>div>i+i{width:84px;height:11px}
+    .rs-menu{display:grid;grid-template-columns:repeat(3,1fr);gap:35px 0;margin-top:6px;padding:16px 0 18px;border-radius:8px;background:var(--hs-soft)}.rs-menu .rs-tile>i{width:24px;height:24px;border-radius:7px}.rs-menu .rs-tile>i+i{width:62px;height:11px;border-radius:6px}
+    .rs-side>i{width:78%;height:14px;margin-bottom:22px}.rs-side>i:first-child{width:50%;height:18px}
+    .rs-line{height:64px;margin-bottom:12px}
+    @media(max-width:640px){
+      #refreshCover>.rs:not(.is-home){top:0}
+      #refreshCover>.rs.is-account{padding-top:14px}.is-account>.rs-main>.rs-head{margin:20px 0 18px}.is-account>.rs-main>.rs-head>i+i{display:none}
+    }
+    @media(min-width:768px){
+      #refreshCover>.rs{padding:16px 24px 0}#refreshCover>.rs:not(.is-home){padding-inline:16px}
+      .rs-head{margin:16px 0 14px;height:26px}
+      .rs-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+      .is-home>.rs-cards{grid-template-columns:repeat(5,minmax(0,1fr))}
+      .rs-top{display:grid;grid-template-columns:minmax(0,829fr) minmax(0,473fr);gap:16px;height:291px}.rs-top>.rs-banner{aspect-ratio:auto;height:100%}.rs-top .rs-head{margin-top:0}
+      .rs-cats{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:16px;height:calc(100% - 54px)}.rs-cats .rs-tile{display:grid;height:auto;align-content:center;border-radius:8px;background:var(--hs-soft)}.rs-cats .rs-tile:nth-child(n + 7){display:none}
+      .rs-back{height:14px;margin:4px 0 22px}.rs-row{display:none}.rs-bar{height:auto;margin:22px 0}
+      #refreshCover>.rs.is-account,#refreshCover>.rs.is-panel{display:grid;grid-template-columns:250px minmax(0,1fr);gap:44px;padding-top:28px}
+      .is-account>.rs-side,.is-panel>.rs-side{display:block}.is-account>.rs-main>:is(.rs-me,.rs-menu){display:none}
+      .rs-block{display:block;height:101px;margin-bottom:38px}.is-account>.rs-main>.rs-head{margin-top:0}
+      .rs .rs-side>.rs-photo{width:64px;height:64px;margin:16px 0 58px;border-radius:50%}
+    }
+    @media(min-width:1024px){
+      .rs-top{height:362px}
+      #refreshCover>.rs.is-category{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px}.is-category>.rs-side{display:block}.is-category .rs-back{display:none}.is-category .rs-bar{margin:12px 0 31px}
+      .is-category .rs-cards{grid-template-columns:repeat(5,minmax(0,1fr))}
+      #refreshCover>.rs.is-account{grid-template-columns:290px minmax(0,1fr)}.is-account .rs-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+    }
+    @media(min-width:768px) and (max-width:1023px){.is-account .rs-card:nth-child(n + 7){display:none}}
+    @media(min-width:768px) and (max-width:1536px){.is-home>.rs-cards>.rs-card:nth-child(n + 11){display:none}}
+    @media(min-width:1537px){.is-home>.rs-cards{grid-template-columns:repeat(6,minmax(0,1fr))}}
     /* The product itself in that first moment (#productPreview): sizes and places of the real page */
     .pd-now p{margin:0}
     .pd-now img{display:block;width:100%;height:100%;object-fit:contain}
@@ -189,8 +230,6 @@
       .pd-now-price em{font-size:13px}
       .pd-now-price{gap:8px}
     }
-    @keyframes refreshSpin{to{transform:rotate(360deg)}}
-    @media(prefers-reduced-motion:reduce){.refresh-spin i{animation-duration:2.4s}}
     #appSplashScreen .splash-content{display:flex;width:min(88vw,420px);max-width:88vw;flex-direction:column;align-items:center;text-align:center;gap:14px}
     #appSplashScreen .splash-brand-mark{width:92px;height:92px;flex:0 0 92px;display:grid;place-items:center;overflow:hidden;border-radius:0;background:transparent;font-size:42px;color:var(--theme-accent,#2563EB);font-weight:800}
     #appSplashScreen .splash-brand-mark img{display:block;width:100%;height:100%;object-fit:contain}
@@ -207,7 +246,7 @@
   <script>
     (function () {
       var navigationEntry = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
-      // Every load shows the header and a small round spinner until the page is ready (first visits too, behind the splash).
+      // Every load shows the header and soft blocks in the shape of the page until it is ready (first visits too, behind the splash).
       // Reloads skip the splash.
       document.documentElement.classList.add('document-refresh');
       if (navigationEntry && navigationEntry.type === 'reload') document.documentElement.classList.add('is-reload');
@@ -282,7 +321,7 @@
 </head>
 
 <body class="font-khmer">
-  <div id="refreshCover" role="status" aria-label="កំពុងផ្ទុក..."><span class="refresh-spin"><i></i></span></div>
+  <div id="refreshCover" role="status" aria-label="កំពុងផ្ទុក..."></div>
   <!-- Shown while a product opens (renderProductDetailSkeleton() in app.js) -->
   <template id="productSkeleton">
         <div class="pd-sk">
@@ -293,34 +332,34 @@
   <!-- product:preview -->
   <script>
     (function () {
-      // A refresh shows the page as it was last seen in this tab (saveLastPage() in app.js) under the spinner, until the new one is ready.
-      // It is a picture only: a frame without scripts that cannot be pressed. It stays stored until a newer page is kept, so refreshing twice shows it again.
-      // A product with no page to show (a link, a new tab) gets its photo, name and price when the server could write them
-      // into the page (#productPreview, src/lib/product-preview.ts), else the product's soft blocks. Never an empty page.
+      // Every load shows soft blocks in the shape of the page, under the real header, until it is ready (owner 2026-12-24).
+      // A product gets its photo, name and price when the server could write them into the page
+      // (#productPreview, src/lib/product-preview.ts), else its own blocks. Never an empty page.
       var root = document.documentElement, cover = document.getElementById('refreshCover'), preview = document.getElementById('productPreview');
       var early = window.__houtlyProduct;
       if (early && preview && preview.dataset.vendor) {
         early.vendor = preview.dataset.vendor;
         early.ratings = fetch('/api/vendors/' + encodeURIComponent(early.vendor) + '/ratings', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
       }
-      var blocks = function () {
-        if (root.dataset.initialView !== 'product') return;
-        cover.append((preview || document.getElementById('productSkeleton')).content.cloneNode(true));
-        cover.classList.add('has-blocks');
+      var many = function (n, html) { return Array(n + 1).join(html); };
+      var tiles = function (n) { return many(n, '<div class="rs-tile"><i></i><i></i></div>'); };
+      var cards = function (n) { return '<div class="rs-cards">' + many(n, '<div class="rs-card"><i></i><i></i><i></i></div>') + '</div>'; };
+      var head = '<div class="rs-head"><i></i><i></i></div>', side = '<div class="rs-side rs-wide">' + many(11, '<i></i>') + '</div>';
+      var shapes = {
+        home: ['is-home', '<div class="rs-top"><i class="rs-banner"></i><div>' + head + '<div class="rs-cats">' + tiles(8) + '</div></div></div>' + head + cards(12)],
+        category: ['is-category', side + '<div><i class="rs-back"></i><div class="rs-row">' + tiles(6) + '</div><div class="rs-head rs-bar"><i></i><i></i></div>' + cards(10) + '</div>'],
+        profile: ['is-account', '<div class="rs-side rs-wide"><i class="rs-photo"></i>' + many(10, '<i></i>') + '</div><div class="rs-main"><div class="rs-me"><i></i><div><i></i><i></i></div><i></i><i></i><i></i></div><div class="rs-menu">' + tiles(9) + '</div><i class="rs-block rs-wide"></i>' + head + cards(8) + '</div>'],
+        panel: ['is-panel', side + '<div>' + head + many(8, '<i class="rs-line"></i>') + '</div>']
       };
-      try {
-        var raw = sessionStorage.getItem('houtly.lastPage');
-        var last = raw && JSON.parse(raw);
-        if (!last || !root.classList.contains('is-reload') || last.path !== location.pathname + location.search) { blocks(); return; }
-        var frame = document.createElement('iframe');
-        frame.setAttribute('sandbox', 'allow-same-origin');
-        frame.setAttribute('aria-hidden', 'true');
-        frame.tabIndex = -1;
-        frame.className = 'refresh-last';
-        frame.onload = function () { try { frame.contentWindow.scrollTo(0, last.y); } catch (e) {} frame.classList.add('is-shown'); };
-        frame.srcdoc = last.html;
-        cover.prepend(frame);
-      } catch (e) { blocks(); }
+      var view = root.dataset.initialView;
+      if (view === 'product') cover.append((preview || document.getElementById('productSkeleton')).content.cloneNode(true));
+      else {
+        var shape = shapes[view] || shapes.panel, page = document.createElement('div');
+        page.className = 'rs ' + shape[0];
+        page.setAttribute('aria-hidden', 'true');
+        page.innerHTML = shape[1];
+        cover.append(page);
+      }
     })();
   </script>
   <div id="appSplashScreen" class="has-sign" aria-hidden="true">
@@ -504,7 +543,7 @@
 </header>
   <script>
     (function () {
-      // The spinner sits just under the header; on phones the header is laid out only once the views below exist.
+      // The blocks start just under the header; on phones the header is laid out only once the views below exist.
       var place = function () { document.documentElement.style.setProperty('--refresh-top', Math.max(0, Math.round(document.querySelector('body > header.hd').offsetHeight)) + 'px'); };
       place(); document.addEventListener('DOMContentLoaded', place, { once: true });
     })();
