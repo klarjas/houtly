@@ -2042,3 +2042,12 @@ html[data-theme] body:not(#fa):not(#fb):not(#fc) :is(input:not([type="checkbox"]
 html[data-theme] body:not(#fa):not(#fb):not(#fc) :is(select:focus, .field[aria-expanded="true"]):not([aria-invalid="true"], .is-invalid, #bookReader *) { border-color: var(--hs-field-focus); box-shadow: none; }
 /* Boxes whose line belongs to the frame around the input */
 html[data-theme] body:not(#fa):not(#fb):not(#fc) :is(#searchForm, .ad-search, .inv-search-box, .seller-search):focus-within { border-color: var(--hs-field-focus); box-shadow: none; }
+
+/* One width for «ប្រភេទ» in the search box, whatever name it shows (owner 2026-12-25). */
+@media (min-width: 768px) {
+  html[data-theme] body:not(#hs) > header.hd #searchForm .hs-cat-btn { justify-content: space-between; width: 152px; }
+}
+/* Phone pages without the header: the search row opens over the top of the page that is open (owner 2026-12-25). */
+@media (max-width: 767px) {
+  html[data-theme] body:not(#hs):not(:has(#view-home.active)) > header.hd.is-search-open { position: fixed; z-index: 60; top: 0; right: 0; left: 0; }
+}

@@ -12209,7 +12209,7 @@ html body #view-product .job-detail-skeleton .sk-job-thumb{flex:0 0 auto;width:7
    pages). Other pages - product, shop, account… - start at the very top, so nothing jumps when a
    page swaps from its loading placeholder to the content. */
 @media (max-width:640px){
-  html body:not(:has(#view-home.active)) > header.hd{display:none!important}
+  html body:not(:has(#view-home.active)) > header.hd:not(.is-search-open){display:none!important}
   html body #view-product.active > .shell{padding-top:0!important}
   html body #view-product.active > .shell > nav:first-child{display:none!important}
   /* Loading placeholder laid out like the phone product page: photo edge to edge at the top. */

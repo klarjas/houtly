@@ -5952,7 +5952,11 @@ async function loadProducts(options = {}) {
       for (let offset = 0; offset < 5000; offset += pageSize) {
         const pageParams = new URLSearchParams(params);
         pageParams.set('offset', String(offset));
-        const page = await requestWithTimeout('/api/marketplace/listings?' + pageParams.toString());
+        const url = '/api/marketplace/listings?' + pageParams.toString();
+        // The first page of a category was already asked for by the start script (index.html); it is used once.
+        const early = window.__houtlyList?.url === url && Date.now() - window.__houtlyList.at < 20000 ? window.__houtlyList.data : null;
+        if (early) window.__houtlyList = null;
+        const page = (early && await early) || await requestWithTimeout(url);
         ensureCurrentRequest();
         const rows = Array.isArray(page.data) ? page.data : [];
         loadedListings.push(...rows);
@@ -19930,10 +19934,25 @@ async function boot() {
       if (initialRouteSnapshot?.scrollY && !window.scrollY) window.scrollTo(0, initialRouteSnapshot.scrollY);
       document.documentElement.classList.add('document-refresh-ready');
       document.documentElement.classList.remove('route-restoring');
+      // The home skeleton takes its banner height from here next time (index.html).
+      const banner = document.querySelector('#view-home.active .hs-left .home-hero-carousel')?.offsetHeight;
+      if (banner > 100) try { localStorage.setItem('houtly.homeTop', JSON.stringify([window.innerWidth, banner])); } catch {}
+      window.HoutlySignboard?.syncCategoryButton?.();
       setTimeout(() => document.getElementById('refreshCover')?.replaceChildren(), 400);  // its blocks would go on shining unseen
     };
+    // A category page does not wait for the profile either: its list is public.
+    let categoryShown = null;
+    const openFirstCategory = () => {
+      if (categoryShown || isLibraryRoute || bootRouteParts[0] !== 'category' || initialCategory !== 'computer_accessories') return;
+      applyMaintenanceUI();
+      openCategoryPage(initialCategory, initialCategorySubroute, { fromHistory: true, preserveScroll: true, restoreSnapshot: initialRouteSnapshot });
+      categoryShown = loadProducts().catch(() => {}).then(async () => {
+        while (state.productsPendingCacheKey) await state.productsLoading;
+        finishLoading();
+      });
+    };
     // Under maintenance the rights come first: who may look is only known with the profile.
-    await refreshSession(state.maintenanceMode ? null : openFirstProduct);
+    await refreshSession(state.maintenanceMode ? null : () => { openFirstProduct(); openFirstCategory(); });
     if (authReturn) {
       // The client has read the address by now: take the sign-in data out of it.
       const params = new URLSearchParams(window.location.search);
@@ -19958,6 +19977,7 @@ async function boot() {
       ? (openBooksPage({ fromHistory: true }), [])
       : bootRouteParts[0] === 'systems'
       ? [loadProducts()]
+      : categoryShown ? [categoryShown]
       : bootRouteParts[0] === 'category'
         ? (openCategoryPage(initialCategory || '__missing__', initialCategorySubroute, { fromHistory: true, preserveScroll: true, restoreSnapshot: initialRouteSnapshot }), [loadProducts()])
         : [loadProducts()];

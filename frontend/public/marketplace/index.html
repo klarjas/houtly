@@ -162,6 +162,7 @@
     .rs-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
     .rs-card{display:grid;gap:10px}.rs-card>i{width:86%;height:13px}.rs-card>i:first-child{width:auto;height:auto;aspect-ratio:1}.rs-card>i:last-child{width:38%;height:15px}
     .rs-wide{display:none}
+    .rs-pair>.rs-head+.rs-head,:is(.rs-new,.rs-narrow) .rs-card:nth-child(n + 3){display:none}
     .rs-banner{aspect-ratio:2/1}
     .rs-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 10px}.rs-cats .rs-tile{height:102px}.rs-cats .rs-tile>i{width:52px;height:52px;border-radius:12px}.rs-cats .rs-tile>i+i{width:74%;height:11px;border-radius:6px}
     .rs-back{width:92px;height:15px;margin:-8px 0 20px}
@@ -181,6 +182,7 @@
       .rs-head{margin:16px 0 14px;height:26px}
       .rs-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
       .is-home>.rs-cards{grid-template-columns:repeat(5,minmax(0,1fr))}
+      :is(.rs-new,.rs-narrow) .rs-card:nth-child(n + 3){display:grid}
       .rs-top{display:grid;grid-template-columns:minmax(0,829fr) minmax(0,473fr);gap:16px;height:291px}.rs-top>.rs-banner{aspect-ratio:auto;height:100%}.rs-top .rs-head{margin-top:0}
       .rs-cats{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:16px;height:calc(100% - 54px)}.rs-cats .rs-tile{display:grid;height:auto;align-content:center;border-radius:8px;background:var(--hs-soft)}.rs-cats .rs-tile:nth-child(n + 7){display:none}
       .rs-back{height:14px;margin:4px 0 22px}.rs-row{display:none}.rs-bar{height:auto;margin:22px 0}
@@ -190,12 +192,13 @@
       .rs .rs-side>.rs-photo{width:64px;height:64px;margin:16px 0 58px;border-radius:50%}
     }
     @media(min-width:1024px){
-      .rs-top{height:362px}
+      .rs-top{height:320px}
+      .rs-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.rs-pair>.rs-head+.rs-head{display:flex}.rs-new>.rs-cards{grid-template-columns:repeat(6,minmax(0,1fr))}.rs-narrow{display:none}
       #refreshCover>.rs.is-category{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px}.is-category>.rs-side{display:block}.is-category .rs-back{display:none}.is-category .rs-bar{margin:12px 0 31px}
       .is-category .rs-cards{grid-template-columns:repeat(5,minmax(0,1fr))}
       #refreshCover>.rs.is-account{grid-template-columns:290px minmax(0,1fr)}.is-account .rs-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
     }
-    @media(min-width:768px) and (max-width:1023px){.is-account .rs-card:nth-child(n + 7){display:none}}
+    @media(min-width:768px) and (max-width:1023px){.is-account .rs-card:nth-child(n + 7),.rs-new .rs-card:nth-child(n + 4){display:none}}
     @media(min-width:768px) and (max-width:1536px){.is-home>.rs-cards>.rs-card:nth-child(n + 11){display:none}}
     @media(min-width:1537px){.is-home>.rs-cards{grid-template-columns:repeat(6,minmax(0,1fr))}}
     /* The product itself in that first moment (#productPreview): sizes and places of the real page */
@@ -311,6 +314,11 @@
         } catch (e) {}
         window.__houtlyProduct = { id: productId, at: Date.now(), product: fetch('/api/products/' + encodeURIComponent(productId), { headers: headers, cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) };
       }
+      // So is the product list of a category page; loadProducts() in app.js takes this answer.
+      if (initial === 'category' && window.fetch && /^\/category\/computer_accessories(\/|$)/.test(location.pathname)) {
+        var list = '/api/marketplace/listings?limit=50&type=product&category=computer_accessories&offset=0';
+        window.__houtlyList = { url: list, at: Date.now(), data: fetch(list, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) };
+      }
       // Fail open if the application bundle is delayed or fails to initialize.
       window.__houtlyRouteRestoreSafetyTimer = window.setTimeout(function () {
         document.documentElement.classList.remove('route-restoring');
@@ -346,7 +354,7 @@
       var cards = function (n) { return '<div class="rs-cards">' + many(n, '<div class="rs-card"><i></i><i></i><i></i></div>') + '</div>'; };
       var head = '<div class="rs-head"><i></i><i></i></div>', side = '<div class="rs-side rs-wide">' + many(11, '<i></i>') + '</div>';
       var shapes = {
-        home: ['is-home', '<div class="rs-top"><i class="rs-banner"></i><div>' + head + '<div class="rs-cats">' + tiles(8) + '</div></div></div>' + head + cards(12)],
+        home: ['is-home', '<div class="rs-top"><i class="rs-banner"></i><div>' + head + '<div class="rs-cats">' + tiles(8) + '</div></div></div><div class="rs-pair">' + head + head + '</div><div class="rs-new">' + cards(6) + '</div><div class="rs-narrow">' + head + cards(3) + '</div>' + head + cards(12)],
         category: ['is-category', side + '<div><i class="rs-back"></i><div class="rs-row">' + tiles(6) + '</div><div class="rs-head rs-bar"><i></i><i></i></div>' + cards(10) + '</div>'],
         profile: ['is-account', '<div class="rs-side rs-wide"><i class="rs-photo"></i>' + many(10, '<i></i>') + '</div><div class="rs-main"><div class="rs-me"><i></i><div><i></i><i></i></div><i></i><i></i><i></i></div><div class="rs-menu">' + tiles(9) + '</div><i class="rs-block rs-wide"></i>' + head + cards(8) + '</div>'],
         panel: ['is-panel', side + '<div>' + head + many(8, '<i class="rs-line"></i>') + '</div>']
@@ -358,6 +366,8 @@
         page.className = 'rs ' + shape[0];
         page.setAttribute('aria-hidden', 'true');
         page.innerHTML = shape[1];
+        // The banner is as tall as the category panel beside it: the height seen last time at this width is used.
+        if (view === 'home' && innerWidth >= 768) try { var kept = JSON.parse(localStorage.getItem('houtly.homeTop')); if (kept && kept[0] === innerWidth) page.querySelector('.rs-top').style.height = kept[1] + 'px'; } catch (e) {}
         cover.append(page);
       }
     })();
@@ -452,6 +462,7 @@
       <form class="flex min-w-0 flex-1 items-center" id="searchForm">
           <div class="hs-cat">
             <button type="button" class="hs-cat-btn" id="hsCategoryBtn" aria-expanded="false" aria-controls="hsCategoryMenu"><span id="hsCategoryName">ប្រភេទ</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+            <script>try{var kept=JSON.parse(sessionStorage.getItem('houtly.catName'));if(kept&&kept[0]===location.pathname)document.getElementById('hsCategoryName').textContent=kept[1]}catch(e){}</script>
             <nav class="hs-cat-menu" id="hsCategoryMenu" aria-label="ប្រភេទ"></nav>
           </div>
   
