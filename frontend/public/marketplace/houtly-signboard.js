@@ -412,6 +412,17 @@
     else { const select = $id('siteLanguageSelect'); select.value = pick.dataset.prefLang; select.dispatchEvent(new Event('change')); }
     syncPrefs();
   });
+  // Footer on phones: «ភាសា» pushes its three choices open below it; the page follows so they are never under the bottom bar.
+  const footLang = $id('hsFootLang'), footLangs = $id('hsFootLangs');
+  function openFootLang(open) {
+    footLang.setAttribute('aria-expanded', String(open));
+    if (!open) return;
+    const until = performance.now() + 320;
+    const follow = now => { footLangs.scrollIntoView({ block: 'nearest', behavior: 'instant' }); if (now < until) requestAnimationFrame(follow); };
+    requestAnimationFrame(follow);
+  }
+  footLang?.addEventListener('click', () => openFootLang(footLang.getAttribute('aria-expanded') !== 'true'));
+  footLangs?.addEventListener('click', event => { if (event.target.closest('[data-pref-lang]')) { footLang.focus({ preventScroll: true }); openFootLang(false); } });
   window.addEventListener('houtly:locale-change', () => { syncPrefs(); syncCategoryButton(); });
   new MutationObserver(syncPrefs).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   syncPrefs();
