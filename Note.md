@@ -1177,3 +1177,22 @@ Asked for with a screenshot of the Khmer24 app. Replaces the reload skeleton.
   - It shows as soon as the product itself is in (`productReady` in `boot()`), not after the shop list, orders, chats and saved items. «ទំនិញស្រដៀងគ្នា» joins when the list arrives (`relatedProductsHtml()`, `bindRelatedProducts()`, `addRelatedProducts()` in `app.js`). Only a refresh further down the page also waits for the list, to open at the same place.
   - The page last seen stays stored until a newer finished page takes its place, so refreshing again before the page is ready still shows it, on every page that keeps one. `pageLeaving` (`app.js`) notes how the page stood when it was left: requests stopped by leaving must not open home or count as «ready».
   - With no page to show (a link, a new tab) the cover holds the product's soft blocks (`#productSkeleton` cloned into `#refreshCover.has-blocks`) without the circle. Other pages keep the circle.
+
+## 13.42 Owner decision — the product is in the first page the server sends (2026-12-24)
+
+After comparing a refresh with Khmer24 (its server sends the finished page), approved with «អនុញ្ញាត PR ថ្មី». Product pages only; no `backend/`, table or SQL change. Extends 13.41.
+
+- **First picture:** for `/product/:id` the server writes the product's photos, name and price into the page (`<template id="productPreview">` at `<!-- product:preview -->`), shown in `#refreshCover` until the real page is ready. It cannot be pressed. A refresh that has a page last seen still shows that one. The splash of a first visit is unchanged.
+- **Source:** the shop list `/api/marketplace/listings`, kept in memory by `productPreview()`. Never `/api/products/:id`: that one counts a visit. A price is written only while the list is at most 30 s old; older (up to 1 hour) gives photo and name with a soft block for the price. The page waits at most 0.6 s for the list, then goes out with the soft blocks as before. Sold-out products are not in the list, so they get the soft blocks.
+- **Asked at once:** the start script in `index.html` requests the product (and its ratings, when the shop is known) before the app script, settings and account (`window.__houtlyProduct` → `detailPrefetch`), once per visit, with the kept sign-in so the shop's own visits stay uncounted.
+- **Nothing waits for the profile:** `refreshSession(onSession)` lets `boot()` open the product as soon as it is known who is signed in. Ratings that come later are added by `redrawProductDetail()`, which keeps the chosen number and tab. Under maintenance the profile still comes first.
+- **Scroll place** also survives a second refresh before the page is ready (`saveRouteStateSnapshot()`).
+- The sizes in `.pd-now*` (`index.html`) copy the real product page: when that page's photo, title or price moves, change them too.
+
+| Location | Purpose |
+|---|---|
+| `frontend/src/lib/product-preview.ts` — `productPreview()` | Reads and keeps the list, writes the first picture |
+| `frontend/src/app/storefront/[...path]/route.ts` | Puts it into product addresses |
+| `frontend/public/marketplace/index.html` — start script, `#refreshCover` script, `.pd-now*` | Early request, first picture and its styles |
+| `frontend/public/marketplace/app.js` — `boot()`, `openProduct()`, `refreshSession()`, `redrawProductDetail()` | Product first, the rest after |
+| Tests | `npm run check`, `npm run translation:scan`, `npm run build`; production build with a delayed fake API: 390–1920px, both themes, guest / signed in, visit counted once |

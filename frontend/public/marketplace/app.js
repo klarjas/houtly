@@ -3888,12 +3888,14 @@ function withTimeout(promise, timeoutMs, message) {
   });
 }
 
-async function refreshSession() {
+// onSession runs as soon as it is known who is signed in, before the profile is loaded.
+async function refreshSession(onSession) {
   if (!state.supabase) {
     state.session = null; state.chatInboxLoaded = false;
     state.me = null;
     syncHeader();
     applyMaintenanceUI();
+    onSession?.();
     return false;
   }
 
@@ -3923,6 +3925,7 @@ async function refreshSession() {
   // is not invalidated by this follow-up session refresh.
   const revision = state.authRevision;
   const sessionSnapshot = state.session;
+  onSession?.();
 
   if (sessionSnapshot) {
     try {
@@ -4037,6 +4040,8 @@ function readRouteStateSnapshot(routeHash = appRouteFromLocation()) {
 function saveRouteStateSnapshot() {
   try {
     const route = appRouteFromLocation();
+    // Left again before it was ready: the place kept from before still counts (the page itself stands at the top then).
+    if (pageLeaving && !pageLeaving.ready && JSON.parse(sessionStorage.getItem(ROUTE_STATE_SNAPSHOT_KEY) || 'null')?.route === route) return;
     const view = document.querySelector('.view.active')?.id?.replace(/^view-/, '') || 'home';
     const snapshot = {
       version: 1, route, view, scrollY: Math.max(0, Math.round(window.scrollY || 0)),
@@ -6978,6 +6983,14 @@ async function openMarketplaceListing(type, id, options = {}) {
 // Start loading a product (and its seller's ratings) as soon as the pointer rests on or presses its
 // card, so the detail page is often ready by the time the click lands. Entries live 20 seconds.
 const detailPrefetch = new Map();
+// A page load asked for its product (and the ratings, when the shop was known) before this script was here: index.html.
+{
+  const early = window.__houtlyProduct;
+  if (early) {
+    detailPrefetch.set('p:' + early.id, { at: early.at, promise: early.product });
+    if (early.vendor) detailPrefetch.set('v:' + early.vendor, { at: early.at, promise: early.ratings });
+  }
+}
 function takeDetailPrefetch(key) {
   const entry = detailPrefetch.get(key);
   if (!entry) return null;
@@ -7064,9 +7077,13 @@ async function openProduct(id, options = {}) {
 
     // Resolve the vendor from the fresh product response, not from a possibly stale card.
     const vendorId = fetched.vendor_id || fetched.vendors?.id || null;
-    let trust = null;
+    // The product does not wait for the ratings: those not in yet are added when they arrive (below).
+    let trust = null, lateTrust = null;
     if (vendorId) {
-      trust = await (earlyRatings && String(vendorId) === guessedVendor ? earlyRatings : ratingsFor(vendorId));
+      const load = earlyRatings && String(vendorId) === guessedVendor ? earlyRatings : ratingsFor(vendorId);
+      const late = {};
+      trust = remembered ? await load : await Promise.race([load, new Promise(done => setTimeout(done, 50, late))]);
+      if (trust === late) { trust = null; lateTrust = load; }
       if (!isCurrent()) return false;
     }
 
@@ -7091,6 +7108,13 @@ async function openProduct(id, options = {}) {
     while (productDetailMemory.size > 40) productDetailMemory.delete(productDetailMemory.keys().next().value);
     if (!unchanged) renderProductDetail();
     if (options.restoreScrollY != null) restoreRouteScroll({ scrollY: options.restoreScrollY });
+    lateTrust?.then(result => {
+      if (!result?.data || !isCurrent() || state.detailHydratedKey !== detailKey) return;
+      state.currentVendor = { ...state.currentVendor, ...result.data, id: state.currentVendor?.id || result.data.id };
+      productDetailMemory.set(productId, { product: merged, vendor: state.currentVendor });
+      // Without reviews the page already says so.
+      if (result.data.reviews?.length || Number(result.data.review_count)) redrawProductDetail();
+    }).catch(() => {});
     // When the order history arrives and makes this buyer able to review the seller, show the form.
     ordersLoad?.then(() => {
       if (!isCurrent() || state.detailHydratedKey !== detailKey) return;
@@ -7612,6 +7636,16 @@ function bindK24StickyHeader() {
   };
   if (!k24StickyBound) { k24StickyBound = true; window.addEventListener('scroll', update, { passive: true }); }
   update();
+}
+// Draws the page again for something that came later, and keeps the chosen number and the open tab.
+function redrawProductDetail() {
+  const root = $('productDetail'), y = window.scrollY;
+  const qty = root.querySelector('[data-product-qty-value]')?.textContent;
+  const tab = root.querySelector('[data-product-tab][aria-selected="true"]')?.dataset.productTab;
+  renderProductDetail({ isBackgroundHydration: true });
+  if (qty) root.querySelectorAll('[data-product-qty-value]').forEach(node => { node.textContent = qty; });
+  if (tab && tab !== 'info') root.querySelector(`[data-product-tab="${tab}"]`)?.click();
+  if (window.scrollY !== y) window.scrollTo({ top: y, behavior: 'instant' });
 }
 function relatedProductsHtml(p) {
   const related = state.products.filter((item) => String(item.id) !== String(p.id) && (item.category === p.category || String(item.vendor_id) === String(p.vendor_id))).slice(0, 6);
@@ -19857,7 +19891,27 @@ async function boot() {
       console.warn('Supabase public configuration is missing; account login is unavailable.');
     }
 
-    await refreshSession();
+    // The product shows as soon as it is in; the profile, shop list, orders, chats and saved items follow by themselves (Note.md 13.41, 13.42).
+    const opensProduct = initialView === 'product' && !initialCategory && !initialListingType && Boolean(initialProductId);
+    let productShown = null, listArrived;
+    const listLoaded = new Promise(done => { listArrived = done; });
+    const openFirstProduct = () => {
+      if (productShown || !opensProduct) return;
+      applyMaintenanceUI();
+      productShown = openProduct(initialProductId, { preserveScroll: true, restoreScrollY: initialRouteSnapshot?.scrollY });
+      // A refresh further down the page needs its full height to open at the same place.
+      if (document.querySelector('.refresh-last') && initialRouteSnapshot?.scrollY) productShown = Promise.allSettled([productShown, listLoaded]);
+      productShown = productShown.then(finishLoading, finishLoading);
+    };
+    const finishLoading = () => {
+      // The page last seen is on screen (refresh): the new one opens at the same place.
+      if (document.querySelector('.refresh-last') && initialRouteSnapshot?.scrollY && !window.scrollY) window.scrollTo(0, initialRouteSnapshot.scrollY);
+      document.documentElement.classList.add('document-refresh-ready');
+      document.documentElement.classList.remove('route-restoring');
+      setTimeout(() => document.querySelector('.refresh-last')?.remove(), 400);
+    };
+    // Under maintenance the rights come first: who may look is only known with the profile.
+    await refreshSession(state.maintenanceMode ? null : openFirstProduct);
     if (authReturn) {
       // The client has read the address by now: take the sign-in data out of it.
       const params = new URLSearchParams(window.location.search);
@@ -19875,7 +19929,6 @@ async function boot() {
     if (initialView !== 'product') await progressLoaded;
     state.routeAccessReady = true;
 
-    let productReady = null;
     // Always load the public storefront even if session restoration or profile lookup fails.
     const tasks = isLibraryRoute
       ? (openBooksPage({ fromHistory: true }), [])
@@ -19887,11 +19940,8 @@ async function boot() {
     if (!initialCategory && initialView === 'product' && initialListingType && initialListingId) {
       tasks.push(openMarketplaceListing(initialListingType, initialListingId, { preserveScroll: true, restoreScrollY: initialRouteSnapshot?.scrollY }));
     } else if (!initialCategory && initialView === 'product' && initialProductId) {
-      // The product shows as soon as it is in; the shop list, orders, chats and saved items follow by themselves (Note.md 13.41).
-      const listLoaded = tasks[0].then(addRelatedProducts, () => {});
-      productReady = openProduct(initialProductId, { preserveScroll: true, restoreScrollY: initialRouteSnapshot?.scrollY });
-      // A refresh further down the page needs its full height to open at the same place.
-      if (document.querySelector('.refresh-last') && initialRouteSnapshot?.scrollY) productReady = Promise.allSettled([productReady, listLoaded]);
+      void tasks[0].catch(() => {}).then(addRelatedProducts).finally(listArrived);
+      openFirstProduct();
     } else if (!initialCategory && initialView === 'store' && initialStoreId) {
       tasks.push(openStorefront(initialStoreId, { preserveScroll: true }));
     } else if (!initialCategory && !isLibraryRoute) {
@@ -19905,12 +19955,8 @@ async function boot() {
     }
 
     if (initialView === 'home' && !initialCategory && !isLibraryRoute) tasks.push(homeLoaded);  // no skeleton after the spinner
-    await Promise.allSettled(productReady ? [productReady] : tasks);
-    // The page last seen is on screen (refresh): the new one opens at the same place.
-    if (document.querySelector('.refresh-last') && initialRouteSnapshot?.scrollY && !window.scrollY) window.scrollTo(0, initialRouteSnapshot.scrollY);
-    document.documentElement.classList.add('document-refresh-ready');
-    document.documentElement.classList.remove('route-restoring');
-    setTimeout(() => document.querySelector('.refresh-last')?.remove(), 400);
+    if (productShown) await productShown;
+    else { await Promise.allSettled(tasks); finishLoading(); }
   } catch (err) {
     console.error('Boot error:', err);
     document.documentElement.classList.add('document-refresh-ready');
