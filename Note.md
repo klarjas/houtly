@@ -1135,4 +1135,4 @@ Asked for with «ថែម Admin ពេញ … មានកន្លែងកំ
 - **Server:** `can(userId, perm)` and `requirePerm(...)` guard every route; system, maintenance and retired tools stay `requireAdmin`. Whoever has only `post` can send the photos and details of a new product for one hour (`canFill()`), never touch older ones.
 - **Screens:** `can(perm)`, `canOpenPanel(key)` in `app.js`; body classes `no-<perm>` hide `.hs-p-<perm>`. A new Admin tool needs a permission on its route first, then the class.
 - **Notices** go only to those with the right: orders to `orders`, chat to `chat`.
-
+- **Adding by username (2026-12-24, «អនុញ្ញាត»):** besides Telegram ID and e-mail, `POST /api/admin/staff` takes `@name`, `name` or a `t.me/name` link. It looks up `profiles.telegram_username`, so the person must have signed in with Telegram once. The rights stay on the account id, never on the username. Two accounts with the same name are refused, and the list shows the Telegram ID beside the name.
