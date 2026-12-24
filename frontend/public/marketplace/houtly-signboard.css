@@ -831,7 +831,6 @@ html body #toastArea .toast.is-again { animation: none; }
   html[data-theme] body:not(#hs) > header.hd .hs-call-top { display: none; }
   .hs-search-toggle .hs-acc-dot { top: 2px; left: calc(50% + 6px); }
   .hs-prefs { display: grid; order: 2; gap: 4px; }
-  .modal .hs-prefs { margin-top: 18px; }
   #view-profile.is-section-open .hs-prefs { display: none; }
   .hs-pref { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; color: var(--theme-heading); font-size: 14px; font-weight: 500; }
   .hs-pref > span { white-space: nowrap; }
@@ -1754,7 +1753,7 @@ html[data-theme] body:not(#hs) > .hs-foot { padding: 0; border: 0; color: var(--
 .hs-foot-sky { aspect-ratio: 48 / 7; margin-bottom: -1px; background: var(--foot); -webkit-mask: url("/marketplace/icons/houtly-skyline.webp") center / 100% 100% no-repeat; mask: url("/marketplace/icons/houtly-skyline.webp") center / 100% 100% no-repeat; }
 html[data-theme] body:not(#hs) > .hs-foot { background: linear-gradient(var(--foot) 0 0) 0 100% / 100% calc(100% - var(--foot-sky) + 1px) no-repeat; --foot-sky: calc(min(100vw, var(--hs-frame)) * 7 / 48); }
 html[data-theme] body:not(#hs) > .hs-foot > .shell > p { margin: 0; color: var(--foot-ink); }
-.hs-foot-cols { display: none; }
+.hs-foot-cols, .hs-foot-lang { display: none; }
 .hs-foot-pay { display: flex; align-items: center; gap: 10px; font-size: 14px; }
 .hs-foot-pay[hidden] { display: none; }
 .hs-foot-pay > span { white-space: nowrap; }
@@ -1793,7 +1792,17 @@ html[data-theme] body:not(#hs) > .hs-foot > .shell > p { margin: 0; color: var(-
   html[data-theme] body:not(#hs) > .hs-foot > .shell > .hs-foot-pay { grid-column: 1 / -1; grid-row: 3; font-size: 12px; }
   .hs-foot-pay > div { gap: 6px; }
   .hs-foot-pay img { width: 36px; height: 22px; }
+  html[data-theme] body:not(#hs) > .hs-foot > .shell > .hs-foot-lang { display: block; grid-column: 1 / -1; grid-row: 4; }
+  .hs-foot-lang button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; border: 0; background: none; color: var(--foot-ink); font-size: 13px; }
+  .hs-foot-lang svg { width: 19px; height: 19px; }
+  #hsFootLangs { display: grid; grid-template-rows: 0fr; visibility: hidden; scroll-margin-bottom: 84px; transition: grid-template-rows .24s ease, visibility .24s; }
+  #hsFootLangs > div { display: flex; gap: 24px; min-height: 0; overflow: hidden; }
+  #hsFootLang[aria-expanded="true"] + #hsFootLangs { grid-template-rows: 1fr; visibility: visible; }
+  #hsFootLangs button { font-size: 14px; }
+  .hs-foot-lang button[aria-pressed="true"], #hsFootLang[aria-expanded="true"] { color: var(--hs-accent); }
+  .hs-foot-lang button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; border-radius: 6px; }
 }
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) { #hsFootLangs { transition: none; } }
 /* Admin › ការកំណត់ › ហាង › ធនាគារដែលទទួលយក */
 .st-size { display: grid; gap: 2px; margin: 0 0 14px; font-size: 14.5px; }
 .st-size b { color: var(--theme-heading); font-weight: 600; }

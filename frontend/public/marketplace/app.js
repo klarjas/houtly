@@ -1990,45 +1990,30 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ផលិតផលអ្នកផ្គត់ផ្គង់": { 'zh-CN': "供应商商品", en: "Supplier products" },
   "កូដ": { 'zh-CN': "编号", en: "Code" },
   "ចម្លងកូដផុស": { 'zh-CN': "复制帖子编号", en: "Copy post code" },
+  "គណនីរបស់អ្នក": { 'zh-CN': "您的账户", en: "Your account" },
+  "ប្រើឈ្មោះ និងលេខទូរស័ព្ទពិត ហើយកុំប្រាប់ពាក្យសម្ងាត់ដល់អ្នកដទៃ។ ហាងអាចបិទគណនីដែលបញ្ជាទិញលេង ឬប្រើពាក្យប្រមាថ។": { 'zh-CN': "请使用真实姓名和电话，不要把密码告诉他人。恶意下单或辱骂他人的账户，本店可以关闭。", en: "Use your real name and phone number, and never share your password. The shop may close accounts that place fake orders or use abusive language." },
+  "ទំនិញ និងតម្លៃ": { 'zh-CN': "商品与价格", en: "Products and prices" },
+  "តម្លៃគិតជាដុល្លារ (USD)។ តម្លៃ និងស្តុកអាចប្តូរបាន។ ពណ៌លើអេក្រង់អាចខុសពីទំនិញពិតបន្តិច។": { 'zh-CN': "价格以美元 (USD) 计算。价格和库存可能变动。屏幕上的颜色可能与实物略有差异。", en: "Prices are in US dollars (USD). Prices and stock can change. Colours on screen may differ slightly from the real item." },
+  "ជ្រើសឱ្យត្រូវម៉ូដែល": { 'zh-CN': "选对型号", en: "Choose the right model" },
+  "មុនបញ្ជាទិញអេក្រង់ការពារ ស្កុត ស្រោម ឬឆ្នាំងសាក សូមពិនិត្យម៉ូដែល និងទំហំឧបករណ៍របស់អ្នក។ បើមិនច្បាស់ សូមសួរហាងតាមឆាត។": { 'zh-CN': "订购保护膜、贴膜、保护套或充电器前，请核对您设备的型号和尺寸。不确定时，请通过聊天咨询本店。", en: "Before ordering a screen protector, skin, sleeve or charger, check the model and size of your device. If you are not sure, ask the shop in chat." },
+  "ហាងពិនិត្យស្តុកមុនរៀបចំទំនិញ។ បើអស់ស្តុក ឬតម្លៃខុស ហាងនឹងទាក់ទងអ្នក។ ចង់កែ ឬបោះបង់ សូមប្រាប់ហាងមុនពេលទំនិញចេញដំណើរ។": { 'zh-CN': "备货前本店会核对库存。如缺货或价格有误，本店会联系您。如需修改或取消，请在发货前告知本店。", en: "The shop checks stock before preparing your order and will contact you if an item is sold out or its price is wrong. To change or cancel, tell the shop before the order is sent." },
+  "បង់ពេលទទួលទំនិញ ឬតាម KHQR / ផ្ទេរប្រាក់។ សូមពិនិត្យឈ្មោះអ្នកទទួលមុនផ្ទេរ។ ហាងមិនដែលសុំពាក្យសម្ងាត់ ឬលេខកូដ OTP របស់អ្នកទេ។": { 'zh-CN': "可货到付款，或使用 KHQR / 银行转账。转账前请核对收款人姓名。本店绝不会索要您的密码或验证码。", en: "Pay on delivery, or by KHQR / bank transfer. Check the recipient's name before you transfer. The shop never asks for your password or OTP code." },
+  "ការដឹកជញ្ជូន": { 'zh-CN': "配送", en: "Delivery" },
+  "សូមដាក់អាសយដ្ឋាន និងលេខទូរស័ព្ទឱ្យត្រឹមត្រូវ។ ថ្លៃដឹក និងពេលវេលាអាស្រ័យលើទីតាំង ហាងនឹងប្រាប់អ្នកមុនផ្ញើ។": { 'zh-CN': "请填写正确的地址和电话。运费和时间视地点而定，本店会在发货前告知您。", en: "Give the correct address and phone number. The delivery fee and time depend on your location; the shop will tell you before sending." },
+  "ពេលទទួល និងការធានា": { 'zh-CN': "收货与保修", en: "Receiving and warranty" },
+  "សូមពិនិត្យទំនិញពេលទទួល។ បើខុស ឬខូច សូមផ្ញើរូបមកហាងឱ្យបានឆាប់។ ការធានាអនុវត្តតាមអ្វីដែលសរសេរលើទំព័រទំនិញ។ អេក្រង់ការពារ និងស្កុតដែលបិទរួច មិនអាចប្តូរបានទេ លើកលែងតែខូចពីហាង។": { 'zh-CN': "收货时请检查商品。如发错或损坏，请尽快把照片发给本店。保修以商品页面所写为准。已贴上的保护膜和贴膜不能更换，本店造成的问题除外。", en: "Check the item when you receive it. If it is wrong or damaged, send the shop a photo soon. The warranty is what the product page says. Screen protectors and skins already applied cannot be exchanged, unless the fault is the shop's." },
+  "ហាងប្រើឈ្មោះ លេខទូរស័ព្ទ និងអាសយដ្ឋានរបស់អ្នក សម្រាប់ការបញ្ជាទិញ ដឹកជញ្ជូន និងទាក់ទងអ្នកប៉ុណ្ណោះ។ ហាងមិនលក់ព័ត៌មានរបស់អ្នកទេ។": { 'zh-CN': "您的姓名、电话和地址仅用于订单、配送和与您联系。本店不会出售您的信息。", en: "The shop uses your name, phone number and address only for orders, delivery and contacting you. It does not sell your information." },
+  "សម្រាប់អតិថិជនរបស់ហាង Houtly": { 'zh-CN': "适用于 Houtly 的顾客", en: "For customers of the Houtly shop" },
   "ខ្ញុំបានអាន និងយល់ព្រមលើ": { 'zh-CN': "我已阅读并同意", en: "I have read and agree to the" },
-  "ច្បាប់ការប្រើប្រាស់ Houtly": { 'zh-CN': "Houtly 使用规则", en: "Houtly Terms of Use" },
-  "ច្បាប់ការប្រើប្រាស់": { 'zh-CN': "使用规则", en: "Terms of Use" },
-  "សូមអាន និងយល់ព្រមលើច្បាប់ការប្រើប្រាស់ជាមុនសិន។": { 'zh-CN': "请先阅读并同意使用规则。", en: "Please read and accept the Terms of Use first." },
-  "សូមអានមុនបង្កើតគណនី និងមុនផុស": { 'zh-CN': "创建账户和发帖前请阅读", en: "Please read before creating an account and posting" },
-  "ព័ត៌មានពិត": { 'zh-CN': "真实信息", en: "Real information" },
-  "ឈ្មោះ តម្លៃ ស្ថានភាព និងរូបភាពទំនិញ ត្រូវតែពិត។ ប្រើរូបថតផ្ទាល់របស់ទំនិញ។": { 'zh-CN': "名称、价格、状况和图片必须真实。请使用商品的实拍照片。", en: "Name, price, condition and photos must be real. Use your own photos of the item." },
-  "ទំនិញ និងសេវាហាមឃាត់": { 'zh-CN': "违禁物品和服务", en: "Prohibited items and services" },
-  "ហាមផុស ឬលក់៖": { 'zh-CN': "禁止发布或销售：", en: "Do not post or sell:" },
-  "គ្រឿងញៀន": { 'zh-CN': "毒品", en: "Drugs" },
-  "អាវុធ / គ្រឿងផ្ទុះ": { 'zh-CN': "武器 / 爆炸物", en: "Weapons / explosives" },
-  "ឯកសារក្លែង": { 'zh-CN': "伪造证件", en: "Forged documents" },
-  "ទំនិញលួច / ក្លែងក្លាយ": { 'zh-CN': "赃物 / 假冒商品", en: "Stolen / counterfeit goods" },
-  "សត្វព្រៃការពារ": { 'zh-CN': "受保护野生动物", en: "Protected wildlife" },
-  "ថ្នាំគ្មានច្បាប់": { 'zh-CN': "无证药品", en: "Unlicensed medicine" },
-  "ល្បែងស៊ីសង": { 'zh-CN': "赌博", en: "Gambling" },
-  "សេវាផ្លូវភេទ": { 'zh-CN': "色情服务", en: "Sexual services" },
-  "រូបភាព និងពាក្យសម្តីសមរម្យ": { 'zh-CN': "得体的图片和言辞", en: "Appropriate photos and words" },
-  "គ្មានរូបអាសអាភាស ហិង្សា ឬពាក្យជេរប្រមាថ រើសអើង។": { 'zh-CN': "禁止色情、暴力图片以及辱骂或歧视言论。", en: "No explicit or violent images, insults or discrimination." },
-  "គ្មាន Spam": { 'zh-CN': "禁止垃圾信息", en: "No spam" },
-  "មិនផុសស្ទួន មិនផុសខុសប្រភេទ មិនដាក់តំណបោកប្រាស់។": { 'zh-CN': "禁止重复发帖、错误分类或诈骗链接。", en: "No duplicate posts, wrong categories or scam links." },
-  "ទិញលក់ដោយស្មោះត្រង់": { 'zh-CN': "诚信交易", en: "Trade honestly" },
-  "មិនបោកប្រាស់ មិនសុំប្រាក់កក់មុនដោយគ្មានទំនិញ។ គោរពការបញ្ជាទិញ និងអ្នកទិញ។": { 'zh-CN': "禁止诈骗，无货不得收取订金。尊重订单和买家。", en: "No scams, no deposits without goods. Respect orders and buyers." },
+  "លក្ខខណ្ឌប្រើប្រាស់": { 'zh-CN': "使用条款", en: "Terms of Use" },
+  "សូមអាន និងយល់ព្រមលើលក្ខខណ្ឌប្រើប្រាស់ជាមុនសិន។": { 'zh-CN': "请先阅读并同意使用条款。", en: "Please read and accept the Terms of Use first." },
   "ឯកជនភាព": { 'zh-CN': "隐私", en: "Privacy" },
-  "មិនផុសព័ត៌មានផ្ទាល់ខ្លួនរបស់អ្នកដទៃ ដោយគ្មានការអនុញ្ញាត។": { 'zh-CN': "未经许可不得发布他人的个人信息。", en: "Do not post other people's personal information without permission." },
-  "បើបំពានច្បាប់": { 'zh-CN': "违反规则时", en: "If you break the rules" },
-  "អ្នកលក់នឹងលុបការផុស ហើយផ្ញើសារជូនដំណឹងប្រាប់មូលហេតុ។": { en: "The seller will delete the post and send you a notice with the reason.", 'zh-CN': "卖家将删除帖子并通知您原因。" },
-  "លើកទី 1": { 'zh-CN': "第 1 次", en: "1st time" },
-  "លើកទី 2": { 'zh-CN': "第 2 次", en: "2nd time" },
-  "លើកទី 3": { 'zh-CN': "第 3 次", en: "3rd time" },
-  "លុប + ព្រមាន": { 'zh-CN': "删除 + 警告", en: "Deleted + warning" },
-  "លុប + ព្រមានចុងក្រោយ": { 'zh-CN': "删除 + 最后警告", en: "Deleted + final warning" },
-  "បិទហាង / គណនី": { 'zh-CN': "关闭店铺 / 账户", en: "Shop / account closed" },
   "មានសំណួរ? សួរអ្នកលក់តាមឆាត": { en: "Questions? Ask the seller in chat", 'zh-CN': "有疑问？请通过聊天咨询卖家" },
   "ខ្ញុំយល់ព្រម": { 'zh-CN': "我同意", en: "I agree" },
   "យល់ហើយ": { 'zh-CN': "知道了", en: "Got it" },
   "ការផុសរបស់អ្នកត្រូវបានលុប": { 'zh-CN': "您的帖子已被删除", en: "Your post was removed" },
   "ហាង/គណនីរបស់អ្នកត្រូវបានបិទ": { 'zh-CN': "您的店铺/账户已被关闭", en: "Your shop/account was closed" },
-  "អានច្បាប់ការប្រើប្រាស់": { 'zh-CN': "阅读使用规则", en: "Read the Terms of Use" },
+  "អានលក្ខខណ្ឌប្រើប្រាស់": { 'zh-CN': "阅读使用条款", en: "Read the Terms of Use" },
   "ឈប់តាមដាន": { 'zh-CN': "取消关注", en: "Unfollow" },
   "តម្រង": { 'zh-CN': "筛选", en: "Filters" },
   "មើលលទ្ធផល": { 'zh-CN': "查看结果", en: "Show results" },
@@ -4269,7 +4254,6 @@ function syncHeader() {
     accountAction.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (logged ? 'M9 21H5V3h4M15 16l4-4-4-4M19 12H9' : 'M15 3h4v18h-4M10 16l4-4-4-4M14 12H4') + '"/></svg><span>' + (logged ? 'ចាកចេញ' : 'ចូលគណនី') + '</span>';
     accountAction.dataset.action = logged ? 'logout' : 'login';
   }
-  continueSellerSignup();
   syncCartToAccount();
 }
 function syncCartToAccount() {
@@ -14118,10 +14102,8 @@ window.onHoutlyTelegramLogin = identity => { void completeTelegramLogin(identity
 window.onHoutlyTelegramLink = identity => { void completeTelegramLink(identity); }
 
 // Houtly is a single-store shop: every public sign-up is a customer account.
-function setSignupRole() { state.signupRole = 'buyer'; }
-function continueSellerSignup() {}
 
-// Creating an account needs «ខ្ញុំយល់ព្រមលើច្បាប់ការប្រើប្រាស់».
+// Creating an account needs «ខ្ញុំយល់ព្រមលើលក្ខខណ្ឌប្រើប្រាស់».
 function syncAuthAgree() {
   const reg = state.authMode === 'register';
   const ok = !reg || Boolean($('authAgree')?.checked);
@@ -14132,30 +14114,30 @@ function authNeedsAgreement() {
   if (state.authMode !== 'register' || $('authAgree')?.checked) return false;
   const wrap = $('authAgreeWrap');
   if (wrap) { wrap.classList.remove('ux-fail'); void wrap.offsetWidth; wrap.classList.add('ux-fail'); setTimeout(() => wrap.classList.remove('ux-fail'), 600); }
-  toast('សូមអាន និងយល់ព្រមលើច្បាប់ការប្រើប្រាស់ជាមុនសិន។', 'warning');
+  toast('សូមអាន និងយល់ព្រមលើលក្ខខណ្ឌប្រើប្រាស់ជាមុនសិន។', 'warning');
   return true;
 }
 document.addEventListener('change', event => { if (event.target.id === 'authAgree') syncAuthAgree(); });
 
-// «ច្បាប់ការប្រើប្រាស់ Houtly»: read before creating an account; also linked in the footer and in notices.
-const SITE_RULES = [
-  ['ព័ត៌មានពិត', 'ឈ្មោះ តម្លៃ ស្ថានភាព និងរូបភាពទំនិញ ត្រូវតែពិត។ ប្រើរូបថតផ្ទាល់របស់ទំនិញ។'],
-  ['ទំនិញ និងសេវាហាមឃាត់', 'ហាមផុស ឬលក់៖', ['គ្រឿងញៀន', 'អាវុធ / គ្រឿងផ្ទុះ', 'ឯកសារក្លែង', 'ទំនិញលួច / ក្លែងក្លាយ', 'សត្វព្រៃការពារ', 'ថ្នាំគ្មានច្បាប់', 'ល្បែងស៊ីសង', 'សេវាផ្លូវភេទ']],
-  ['រូបភាព និងពាក្យសម្តីសមរម្យ', 'គ្មានរូបអាសអាភាស ហិង្សា ឬពាក្យជេរប្រមាថ រើសអើង។'],
-  ['គ្មាន Spam', 'មិនផុសស្ទួន មិនផុសខុសប្រភេទ មិនដាក់តំណបោកប្រាស់។'],
-  ['ទិញលក់ដោយស្មោះត្រង់', 'មិនបោកប្រាស់ មិនសុំប្រាក់កក់មុនដោយគ្មានទំនិញ។ គោរពការបញ្ជាទិញ និងអ្នកទិញ។'],
-  ['ឯកជនភាព', 'មិនផុសព័ត៌មានផ្ទាល់ខ្លួនរបស់អ្នកដទៃ ដោយគ្មានការអនុញ្ញាត។']
+// «លក្ខខណ្ឌប្រើប្រាស់ Houtly»: read before creating an account; also linked in the footer and in notices.
+const SITE_TERMS = [
+  ['គណនីរបស់អ្នក', 'ប្រើឈ្មោះ និងលេខទូរស័ព្ទពិត ហើយកុំប្រាប់ពាក្យសម្ងាត់ដល់អ្នកដទៃ។ ហាងអាចបិទគណនីដែលបញ្ជាទិញលេង ឬប្រើពាក្យប្រមាថ។'],
+  ['ទំនិញ និងតម្លៃ', 'តម្លៃគិតជាដុល្លារ (USD)។ តម្លៃ និងស្តុកអាចប្តូរបាន។ ពណ៌លើអេក្រង់អាចខុសពីទំនិញពិតបន្តិច។'],
+  ['ជ្រើសឱ្យត្រូវម៉ូដែល', 'មុនបញ្ជាទិញអេក្រង់ការពារ ស្កុត ស្រោម ឬឆ្នាំងសាក សូមពិនិត្យម៉ូដែល និងទំហំឧបករណ៍របស់អ្នក។ បើមិនច្បាស់ សូមសួរហាងតាមឆាត។'],
+  ['ការបញ្ជាទិញ', 'ហាងពិនិត្យស្តុកមុនរៀបចំទំនិញ។ បើអស់ស្តុក ឬតម្លៃខុស ហាងនឹងទាក់ទងអ្នក។ ចង់កែ ឬបោះបង់ សូមប្រាប់ហាងមុនពេលទំនិញចេញដំណើរ។'],
+  ['ការទូទាត់', 'បង់ពេលទទួលទំនិញ ឬតាម KHQR / ផ្ទេរប្រាក់។ សូមពិនិត្យឈ្មោះអ្នកទទួលមុនផ្ទេរ។ ហាងមិនដែលសុំពាក្យសម្ងាត់ ឬលេខកូដ OTP របស់អ្នកទេ។'],
+  ['ការដឹកជញ្ជូន', 'សូមដាក់អាសយដ្ឋាន និងលេខទូរស័ព្ទឱ្យត្រឹមត្រូវ។ ថ្លៃដឹក និងពេលវេលាអាស្រ័យលើទីតាំង ហាងនឹងប្រាប់អ្នកមុនផ្ញើ។'],
+  ['ពេលទទួល និងការធានា', 'សូមពិនិត្យទំនិញពេលទទួល។ បើខុស ឬខូច សូមផ្ញើរូបមកហាងឱ្យបានឆាប់។ ការធានាអនុវត្តតាមអ្វីដែលសរសេរលើទំព័រទំនិញ។ អេក្រង់ការពារ និងស្កុតដែលបិទរួច មិនអាចប្តូរបានទេ លើកលែងតែខូចពីហាង។'],
+  ['ឯកជនភាព', 'ហាងប្រើឈ្មោះ លេខទូរស័ព្ទ និងអាសយដ្ឋានរបស់អ្នក សម្រាប់ការបញ្ជាទិញ ដឹកជញ្ជូន និងទាក់ទងអ្នកប៉ុណ្ណោះ។ ហាងមិនលក់ព័ត៌មានរបស់អ្នកទេ។']
 ];
 function openRules({ agree = false } = {}) {
   let sheet = $('rulesSheet');
   if (!sheet) { sheet = document.createElement('div'); sheet.id = 'rulesSheet'; sheet.className = 'rules-sheet'; sheet.hidden = true; document.body.appendChild(sheet); }
   sheet.innerHTML = `<div class="rules-dim" data-rules-close></div>
     <section class="rules-box" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
-      <header class="rules-head"><span class="rules-icon">${ic('shield', 20)}</span><span class="rules-title"><b id="rulesTitle">ច្បាប់ការប្រើប្រាស់ Houtly</b><small>សូមអានមុនបង្កើតគណនី និងមុនផុស</small></span><button type="button" class="rules-x" data-rules-close aria-label="បិទ" title="បិទ">${ic('x', 18)}</button></header>
+      <header class="rules-head"><span class="rules-icon">${ic('shield', 22)}</span><span class="rules-title"><b id="rulesTitle">លក្ខខណ្ឌប្រើប្រាស់</b><small>សម្រាប់អតិថិជនរបស់ហាង Houtly</small></span><button type="button" class="rules-x" data-rules-close aria-label="បិទ" title="បិទ">${ic('x', 18)}</button></header>
       <div class="rules-body">
-        ${SITE_RULES.map(([title, text, banned], i) => `<div class="rules-row"><span class="rules-n">${i + 1}</span><span><b>${esc(title)}</b><p>${esc(text)}</p>${banned ? `<span class="rules-ban">${banned.map(x => `<span>✕ <span>${esc(x)}</span></span>`).join('')}</span>` : ''}</span></div>`).join('')}
-        <div class="rules-row is-warn"><span class="rules-n">!</span><span><b>បើបំពានច្បាប់</b><p>អ្នកលក់នឹងលុបការផុស ហើយផ្ញើសារជូនដំណឹងប្រាប់មូលហេតុ។</p>
-          <span class="rules-steps"><span><b>លើកទី 1</b>លុប + ព្រមាន</span><span><b>លើកទី 2</b>លុប + ព្រមានចុងក្រោយ</span><span class="is-red"><b>លើកទី 3</b>បិទហាង / គណនី</span></span></span></div>
+        ${SITE_TERMS.map(([title, text], i) => `<div class="rules-row"><span class="rules-n">${i + 1}</span><span><b>${esc(title)}</b><p>${esc(text)}</p></span></div>`).join('')}
       </div>
       <footer class="rules-foot"><small>មានសំណួរ? សួរអ្នកលក់តាមឆាត</small><button type="button" class="rules-ok" data-rules-agree>${agree ? 'ខ្ញុំយល់ព្រម' : 'យល់ហើយ'}</button></footer>
     </section>`;
@@ -14201,7 +14183,7 @@ function renderNotices() {
         <span>មូលហេតុ៖ ${esc(g.reason_label || g.reason)}</span>
         ${g.note ? `<span class="ntc-note">📝 ${esc(g.note)}</span>` : ''}
         <span class="ntc-strike${g.blocked ? ' is-red' : ''}">${g.blocked ? '⛔ បំពានច្បាប់ ' + max + ' ដង · សូមទាក់ទងអ្នកលក់' : '⚠️ ការព្រមាន ' + g.strike + '/' + max + ' · បើបំពានដល់ ' + max + ' ដង ហាងនឹងត្រូវបិទ'}</span>
-        <small>${esc(fmtDate(g.created_at))} · <button type="button" class="ntc-link" data-open-rules>អានច្បាប់ការប្រើប្រាស់</button></small>
+        <small>${esc(fmtDate(g.created_at))} · <button type="button" class="ntc-link" data-open-rules>អានលក្ខខណ្ឌប្រើប្រាស់</button></small>
       </span></div>`).join('');
   const unread = (state.notices || []).some(n => !n.read_at);
   document.body.classList.toggle('has-unread-notices', unread);
@@ -14220,10 +14202,9 @@ function setAuthMode(mode) {
   $('authPassword').setAttribute('autocomplete', reg ? 'new-password' : 'current-password');
   $('authTitle').textContent = reg ? 'បង្កើតគណនី Houtly' : 'សូមស្វាគមន៍មកកាន់ Houtly';
   $('authSubmit').textContent = reg ? 'បង្កើតគណនី' : 'ចូលគណនី';
-  $('authRoleWrap')?.classList.toggle('hidden', !reg);
+  $('forgotPasswordBtn').hidden = $('authHint').hidden = reg;  // both are about an account that exists
   $('authAgreeWrap')?.classList.toggle('hidden', !reg);
   syncAuthAgree();
-  setSignupRole(reg ? (state.signupRole || 'buyer') : 'buyer');
   document.querySelectorAll('[data-auth-mode]').forEach((b) => {
     const active = b.dataset.authMode === mode;
     b.classList.toggle('active', active);
@@ -15438,7 +15419,6 @@ function bindEvents() {
 
   // Auth Form
   document.querySelectorAll('[data-auth-mode]').forEach((b) => b.addEventListener('click', () => setAuthMode(b.dataset.authMode)));
-  document.querySelectorAll('[data-auth-role]').forEach(button => button.addEventListener('click', () => setSignupRole(button.dataset.authRole)));
   $('googleLoginBtn').addEventListener('click', async () => {
     if (authNeedsAgreement()) return;
     const button = $('googleLoginBtn');

@@ -45,7 +45,7 @@
               <hr>
               <button type="button" data-open-profile-modal="telegramSecurityModal"><span data-icon="shield" data-icon-size="21"></span><span>សុវត្ថិភាព</span></button>
               <button type="button" class="hs-buyer-only" data-support-chat><span data-icon="chat" data-icon-size="21"></span><span>ឆាតជាមួយអ្នកលក់</span></button>
-              <button type="button" class="hs-acc-pc" data-open-rules><span data-icon="help" data-icon-size="21"></span><span>ច្បាប់ការប្រើប្រាស់</span></button>
+              <button type="button" class="hs-acc-pc" data-open-rules><span data-icon="help" data-icon-size="21"></span><span>លក្ខខណ្ឌប្រើប្រាស់</span></button>
               <button type="button" class="hs-acc-out" data-action="logout"><span data-icon="logout" data-icon-size="21"></span><span>ចាកចេញ</span></button>
             </nav>
             <div class="hs-prefs">
@@ -505,14 +505,6 @@
         <button class="auth-tab" data-auth-mode="register">បង្កើតគណនី</button>
       </div>
 
-      <div class="auth-role-block hidden" id="authRoleWrap" aria-hidden="true">
-        <div class="auth-role-picker" role="group" aria-label="ប្រភេទគណនី">
-          <button type="button" class="auth-role-option is-active" data-auth-role="buyer" aria-pressed="true"><span data-icon="bag" data-icon-size="16"></span><span>អ្នកទិញ</span></button>
-          <button type="button" class="auth-role-option" data-auth-role="seller" aria-pressed="false"><span data-icon="store" data-icon-size="16"></span><span>អ្នកលក់</span></button>
-        </div>
-        <p class="auth-role-hint" id="authRoleHint" role="note"></p>
-      </div>
-
       <form class="auth-form" id="authForm">
         <div class="auth-social">
           <button class="google-login-button auth-google" id="googleLoginBtn" type="button">
@@ -529,19 +521,14 @@
           </div>
         </div>
         <div class="auth-divider"><span>ឬ</span></div>
-        <label class="hidden block" id="authNameWrap"><span class="label">ឈ្មោះពេញ</span><input class="field" id="authName" placeholder="ឈ្មោះរបស់អ្នក" /></label>
-        <label class="block"><span class="label">លេខទូរស័ព្ទ ឬ អ៊ីមែល</span><input class="field" id="authIdentity" placeholder="012 345 678 ឬ name@email.com" required /></label>
-        <label class="block"><span class="auth-label-row"><span class="label">ពាក្យសម្ងាត់</span><button class="auth-forgot" id="forgotPasswordBtn" type="button" title="ភ្លេចពាក្យសម្ងាត់? សង្គ្រោះតាម Telegram">ភ្លេចពាក្យសម្ងាត់?</button></span><input class="field" id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="បញ្ចូលពាក្យសម្ងាត់" required /></label>
+        <label class="hidden block" id="authNameWrap"><span class="label">ឈ្មោះពេញ</span><input class="field" id="authName" title="" placeholder="ឈ្មោះរបស់អ្នក" /></label>
+        <label class="block"><span class="label">លេខទូរស័ព្ទ ឬ អ៊ីមែល</span><input class="field" id="authIdentity" title="" placeholder="012 345 678 ឬ name@email.com" required /></label>
+        <label class="block"><span class="auth-label-row"><span class="label">ពាក្យសម្ងាត់</span><button class="auth-forgot" id="forgotPasswordBtn" type="button" title="ភ្លេចពាក្យសម្ងាត់? សង្គ្រោះតាម Telegram">ភ្លេចពាក្យសម្ងាត់?</button></span><input class="field" id="authPassword" title="" type="password" autocomplete="current-password" minlength="6" placeholder="បញ្ចូលពាក្យសម្ងាត់" required /></label>
         <label class="hidden block" id="authOtpWrap"><span class="label">លេខកូដផ្ទៀងផ្ទាត់ SMS</span><input class="field" id="authOtp" inputmode="numeric" maxlength="8" placeholder="បញ្ចូលលេខកូដ SMS" type="text" /></label>
-        <label class="auth-agree hidden" id="authAgreeWrap"><input type="checkbox" id="authAgree" /><span class="auth-agree-box" aria-hidden="true"></span><span><span>ខ្ញុំបានអាន និងយល់ព្រមលើ</span> <button type="button" class="auth-agree-link" data-open-rules>ច្បាប់ការប្រើប្រាស់ Houtly</button></span></label>
+        <label class="auth-agree hidden" id="authAgreeWrap"><input type="checkbox" id="authAgree" /><span class="auth-agree-box" aria-hidden="true"></span><span><span>ខ្ញុំបានអាន និងយល់ព្រមលើ</span> <button type="button" class="auth-agree-link" data-open-rules>លក្ខខណ្ឌប្រើប្រាស់</button></span></label>
         <button type="submit" class="auth-submit" id="authSubmit">ចូលគណនី</button>
         <p class="auth-hint" id="authHint">ប្រើលេខទូរស័ព្ទ ឬអ៊ីមែលដែលភ្ជាប់ជាមួយគណនី Houtly របស់អ្នក។</p>
       </form>
-      <div class="hs-prefs">
-        <div class="hs-pref" role="group" aria-label="ភាសា"><span>ភាសា</span><div><button type="button" data-pref-lang="km" data-user-content>ខ្មែរ</button><button type="button" data-pref-lang="en" data-user-content>English</button><button type="button" data-pref-lang="zh-CN" data-user-content>中文</button></div></div>
-        <div class="hs-pref" role="group" aria-label="ពណ៌វេបសាយ"><span>ពណ៌វេបសាយ</span><div><button type="button" data-pref-theme="colorful"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>ភ្លឺ</span></button><button type="button" data-pref-theme="dark"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/></svg><span>ងងឹត</span></button></div></div>
-      </div>
-
       <!-- Telegram Password Recovery -->
       <form class="hidden mt-4 space-y-3" id="telegramRecoveryForm">
         <label class="block"><span class="label">Email គណនី Houtly</span><input class="field" id="recoveryEmail" type="email" autocomplete="email" required placeholder="name@email.com" /></label>
