@@ -231,9 +231,9 @@ async function requireAdmin(req, res, nextMiddleware) {
   return nextMiddleware();
 }
 
-async function telegramDiagnosticCall(method, body) {
+async function telegramDiagnosticCall(method, body, call = telegram) {
   try {
-    const result = await telegram(method, {
+    const result = await call(method, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(body || {})
@@ -258,12 +258,20 @@ function assertTelegramStorageConfig() {
   assertTelegramBotConfig();
   if (!telegramStorageChatId()) throw new Error('Missing TELEGRAM_STORAGE_CHAT_ID environment variable.');
 }
-async function telegram(method, payload) {
+// The bot customers meet: sign-in, linking an account, one-time codes and notices. Optional: without LOGIN_BOT_TOKEN the upload bot does it all.
+// Photos always stay with TELEGRAM_BOT_TOKEN, because a Telegram file_id works only for the bot that stored it.
+const separateLoginBot = () => {
+  const token = String(process.env.LOGIN_BOT_TOKEN || '').trim();
+  return token && ![process.env.TELEGRAM_BOT_TOKEN, process.env.ORDER_BOT_TOKEN, process.env.POST_BOT_TOKEN].includes(token) ? token : '';
+};
+if (process.env.LOGIN_BOT_TOKEN && !separateLoginBot()) console.error('Login bot is off: LOGIN_BOT_TOKEN must belong to its own bot, not the upload, order or post bot.');
+const accountTelegram = (method, payload) => telegram(method, payload, separateLoginBot() || process.env.TELEGRAM_BOT_TOKEN);
+async function telegram(method, payload, token = process.env.TELEGRAM_BOT_TOKEN) {
   assertTelegramBotConfig();
   const init = { ...(payload || {}) };
   if (!init.signal) init.signal = AbortSignal.timeout(init.body instanceof FormData ? 90_000 : 30_000);
   let response;
-  try { response = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/${method}`, init); }
+  try { response = await fetch(`https://api.telegram.org/bot${token}/${method}`, init); }
   catch (error) {
     if (error?.name === 'TimeoutError' || error?.name === 'AbortError') throw new Error(`Telegram API ${method} timed out. Please try again.`);
     throw error;
@@ -293,15 +301,17 @@ async function getTelegramBotUsername() {
   try {
     // Prefer the username actually returned for the configured token. An
     // optional environment override is only a fallback if Telegram is unavailable.
-    const response = await fetch(
-      `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/getMe`,
-      { method: 'POST', signal: AbortSignal.timeout(3500) }
-    );
-    const payload = await response.json().catch(() => null);
-    if (!response.ok || !payload?.ok) {
-      throw new Error(clean(payload?.description || `Telegram HTTP ${response.status}`, 200));
-    }
-    const username = clean(payload.result?.username, 80);
+    const nameOf = async token => {
+      const response = await fetch(`https://api.telegram.org/bot${token}/getMe`, { method: 'POST', signal: AbortSignal.timeout(3500) });
+      const payload = await response.json().catch(() => null);
+      if (!response.ok || !payload?.ok) throw new Error(clean(payload?.description || `Telegram HTTP ${response.status}`, 200));
+      return clean(payload.result?.username, 80);
+    };
+    // A wrong LOGIN_BOT_TOKEN must not take the sign-in button away: the upload bot still works for it.
+    const own = separateLoginBot();
+    const username = own
+      ? await nameOf(own).catch(error => { console.error('Login bot is not available, using the upload bot:', clean(error.message, 200)); return nameOf(process.env.TELEGRAM_BOT_TOKEN); })
+      : await nameOf(process.env.TELEGRAM_BOT_TOKEN);
     telegramBotUsernameCache = {
       value: /^[A-Za-z0-9_]{5,32}$/.test(username) ? username : fallback,
       expiresAt: Date.now() + 5 * 60 * 1000
@@ -523,7 +533,7 @@ async function deleteTelegramMessage(messageId) {
   } catch (error) { console.warn('Telegram cleanup failed:', error.message); }
 }
 
-registerSupportChat(app, { supabase, authenticate, requireAdmin, telegram, telegramStorageChatId, deleteTelegramMessage, clean, fail, isUserOnline });
+registerSupportChat(app, { supabase, authenticate, requireAdmin, telegram, sendTelegramMessage, telegramStorageChatId, deleteTelegramMessage, clean, fail, isUserOnline });
 registerProductStudioRoutes(app, { authenticate, requireAdmin });
 const mediaEncryptionKey = () => createHash('sha256').update(String(serviceKey || process.env.TELEGRAM_BOT_TOKEN || '')).digest();
 function encodeMediaToken(fileId) {
@@ -1033,7 +1043,7 @@ app.get('/api/admin/telegram/diagnostics', authenticate, requireAdmin, async (_r
   }
 
   const webhookCheck = botConfigured
-    ? await telegramDiagnosticCall('getWebhookInfo')
+    ? await telegramDiagnosticCall('getWebhookInfo', {}, accountTelegram)
     : { ok: false, error: 'Bot token is not configured.' };
   const expectedWebhook = urlConfigured ? publicUrl + '/api/telegram/webhook' : '';
   const webhook = webhookCheck.ok ? {
@@ -1050,6 +1060,7 @@ app.get('/api/admin/telegram/diagnostics', authenticate, requireAdmin, async (_r
   const telegramWidgetBot = {
     ok: Boolean(widgetBotUsername),
     username: widgetBotUsername,
+    separate: Boolean(separateLoginBot()),
     error: widgetBotUsername ? null : 'Telegram Bot username is unavailable. Check TELEGRAM_BOT_TOKEN / TELEGRAM_BOT_USERNAME.'
   };
   const database = { ok: Boolean(supabase), error: supabase ? null : 'Supabase service role is not configured.' };
@@ -2609,10 +2620,13 @@ function verifyTelegramWidgetPayload(body) {
     .sort(([a],[b]) => a < b ? -1 : a > b ? 1 : 0)
     .map(([key,value]) => key + '=' + String(value))
     .join('\n');
-  const secretKey = createHash('sha256').update(process.env.TELEGRAM_BOT_TOKEN).digest();
-  const expectedHash = createHmac('sha256', secretKey).update(dataCheckString, 'utf8').digest();
+  // Signed by the bot whose button was pressed: the login bot, or the upload bot (a page opened before the change, or the fallback above).
   const suppliedHash = Buffer.from(receivedHash, 'hex');
-  if (suppliedHash.length !== expectedHash.length || !timingSafeEqual(suppliedHash, expectedHash)) {
+  const signedBy = token => {
+    const expectedHash = createHmac('sha256', createHash('sha256').update(token).digest()).update(dataCheckString, 'utf8').digest();
+    return suppliedHash.length === expectedHash.length && timingSafeEqual(suppliedHash, expectedHash);
+  };
+  if (![separateLoginBot(), process.env.TELEGRAM_BOT_TOKEN].filter(Boolean).some(signedBy)) {
     throw new Error('Telegram signature verification failed.');
   }
 
@@ -2734,11 +2748,15 @@ function telegramWebhookSecret(req) {
     timingSafeEqual(Buffer.from(supplied), Buffer.from(expected)));
 }
 async function sendTelegramMessage(chatId, text) {
-  return telegram('sendMessage', {
+  const payload = {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ chat_id: chatId, text, disable_web_page_preview: true })
-  });
+  };
+  if (!separateLoginBot()) return telegram('sendMessage', payload);
+  // People who connected before the login bot existed have only the upload bot's chat open.
+  try { return await accountTelegram('sendMessage', payload); }
+  catch (error) { return telegram('sendMessage', payload).catch(() => { throw error; }); }
 }
 async function ensureTelegramWebhook(req) {
   const secret = process.env.TELEGRAM_WEBHOOK_SECRET || '';
@@ -2747,7 +2765,7 @@ async function ensureTelegramWebhook(req) {
   }
   const baseUrl = clean(process.env.PUBLIC_APP_URL || `${req.protocol}://${req.get('host')}`, 500).replace(/\/$/, '');
   if (!/^https:\/\//i.test(baseUrl)) throw new Error('Telegram webhook requires an HTTPS PUBLIC_APP_URL.');
-  await telegram('setWebhook', {
+  await accountTelegram('setWebhook', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
@@ -2771,7 +2789,7 @@ app.post('/api/me/telegram/connect', authenticate, async (req, res) => {
   try {
     if (!process.env.TELEGRAM_BOT_TOKEN) return fail(res, 503, 'Telegram Bot មិនទាន់កំណត់នៅ Render ទេ។');
     await ensureTelegramWebhook(req);
-    const bot = await telegram('getMe', { method: 'POST' });
+    const bot = await accountTelegram('getMe', { method: 'POST' });
     if (!bot?.username) throw new Error('Telegram Bot មិនមាន username ទេ។');
     const token = randomBytes(32).toString('base64url');
     const expiresAt = new Date(Date.now() + 10 * 60 * 1000).toISOString();
@@ -3091,7 +3109,7 @@ app.post('/api/auth/telegram/login/start', telegramLoginLimiter, async (req, res
   try {
     if (!process.env.TELEGRAM_BOT_TOKEN) return fail(res, 503, 'Telegram Bot មិនទាន់កំណត់នៅ Render ទេ។');
     await ensureTelegramWebhook(req);
-    const bot = await telegram('getMe', { method: 'POST' });
+    const bot = await accountTelegram('getMe', { method: 'POST' });
     if (!bot?.username) throw new Error('Telegram Bot មិនមាន username ទេ។');
     const token = randomBytes(32).toString('base64url');
     const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString();
@@ -3321,7 +3339,7 @@ app.post('/api/auth/telegram/admin-bootstrap', adminBootstrapLimiter, async (req
     if (!targetUser || !await isAdmin(targetUser.id)) {
       return fail(res, 404, 'មិនអាចផ្ទៀងផ្ទាត់គណនី Admin នេះបានទេ។');
     }
-    const bot = await telegram('getMe', { method: 'POST' });
+    const bot = await accountTelegram('getMe', { method: 'POST' });
     if (!bot?.username) throw new Error('Telegram Bot មិនមាន username ទេ។');
     const token = randomBytes(32).toString('base64url');
     const expiresAt = new Date(Date.now() + 10 * 60 * 1000).toISOString();

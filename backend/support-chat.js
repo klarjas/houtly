@@ -1,7 +1,7 @@
 import { gzipSync, gunzipSync } from 'node:zlib';
 
 export function registerSupportChat(app, deps) {
-  const { supabase, authenticate, requireAdmin, telegram, telegramStorageChatId, deleteTelegramMessage, clean, fail, isUserOnline } = deps;
+  const { supabase, authenticate, requireAdmin, telegram, sendTelegramMessage, telegramStorageChatId, deleteTelegramMessage, clean, fail, isUserOnline } = deps;
   const archiveDays = 30;
   let archivePromise = null;
 
@@ -21,14 +21,9 @@ export function registerSupportChat(app, deps) {
       if (!admins?.length) return;
       const { data: links } = await supabase.from('telegram_account_links')
         .select('telegram_user_id').in('user_id', admins.map(x => x.id));
-      await Promise.allSettled((links || []).map(link => telegram('sendMessage', {
-        method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          chat_id: String(link.telegram_user_id),
-          text: 'Houtly · សារថ្មីពី ' + clean(name, 80) + '\n' + clean(body, 220) +
-            '\n\nសូមចូលគេហទំព័រ ហើយចុច «ឆាត» ដើម្បីឆ្លើយតប។'
-        })
-      })));
+      await Promise.allSettled((links || []).map(link => sendTelegramMessage(String(link.telegram_user_id),
+        'Houtly · សារថ្មីពី ' + clean(name, 80) + '\n' + clean(body, 220) +
+          '\n\nសូមចូលគេហទំព័រ ហើយចុច «ឆាត» ដើម្បីឆ្លើយតប។')));
     } catch (error) { console.warn('Support chat notification failed:', clean(error.message, 200)); }
   }
 

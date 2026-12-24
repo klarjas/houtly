@@ -67,6 +67,7 @@ Set these environment variables in Render. Never commit real secrets to GitHub.
 | `TELEGRAM_WEBHOOK_SECRET` | Random 32–256 character secret used to authenticate Telegram webhook updates |
 | `ADMIN_TELEGRAM_BOOTSTRAP_KEY` | Temporary bootstrap key for first-time Admin Telegram linking; remove after Admin has linked Telegram |
 | `PUBLIC_APP_URL` | Optional public HTTPS base URL; if omitted, the backend uses the incoming Render host |
+| `LOGIN_BOT_TOKEN` | Optional bot of its own for Telegram sign-in, account linking and one-time codes; run `/setdomain` for it in BotFather first |
 | `TELEGRAM_BOT_USERNAME` | Optional public bot username for Telegram Login Widget; if omitted, backend resolves it with getMe |
 | `AUTO_APPROVE_PRODUCTS` | Keep `false` so admins review new products |
 
