@@ -144,6 +144,11 @@
       html.document-refresh:not(.document-refresh-ready,[data-initial-view="home"]) body>header.hd.glass,
       html.document-refresh:not(.document-refresh-ready):is([data-initial-view="product"],[data-initial-view="admin"],[data-initial-view="stock"]) body>.mobile-market-nav{z-index:49}
     }
+    /* A product with no last page to show: its soft blocks (.pd-sk) stand where the product will be, without the circle */
+    #refreshCover.has-blocks .refresh-spin{display:none}
+    #refreshCover>.pd-sk{position:absolute;top:calc(var(--refresh-top,0px) + 28px);right:0;left:0;box-sizing:border-box;width:min(100%,var(--hs-frame,1440px));margin-inline:auto}
+    @media(min-width:768px){#refreshCover>.pd-sk{padding-inline:40px}}
+    @media(max-width:640px){#refreshCover>.pd-sk{top:0}}
     @keyframes refreshSpin{to{transform:rotate(360deg)}}
     @media(prefers-reduced-motion:reduce){.refresh-spin i{animation-duration:2.4s}}
     #appSplashScreen .splash-content{display:flex;width:min(88vw,420px);max-width:88vw;flex-direction:column;align-items:center;text-align:center;gap:14px}
@@ -227,26 +232,6 @@
 
 <body class="font-khmer">
   <div id="refreshCover" role="status" aria-label="កំពុងផ្ទុក..."><span class="refresh-spin"><i></i></span></div>
-  <script>
-    (function () {
-      // A refresh shows the page as it was last seen in this tab (saveLastPage() in app.js) under the spinner, until the new one is ready.
-      // It is a picture only: a frame without scripts that cannot be pressed.
-      try {
-        var raw = sessionStorage.getItem('houtly.lastPage');
-        sessionStorage.removeItem('houtly.lastPage');
-        var last = raw && JSON.parse(raw);
-        if (!last || !document.documentElement.classList.contains('is-reload') || last.path !== location.pathname + location.search) return;
-        var frame = document.createElement('iframe');
-        frame.setAttribute('sandbox', 'allow-same-origin');
-        frame.setAttribute('aria-hidden', 'true');
-        frame.tabIndex = -1;
-        frame.className = 'refresh-last';
-        frame.onload = function () { try { frame.contentWindow.scrollTo(0, last.y); } catch (e) {} frame.classList.add('is-shown'); };
-        frame.srcdoc = last.html;
-        document.getElementById('refreshCover').prepend(frame);
-      } catch (e) {}
-    })();
-  </script>
   <!-- Shown while a product opens (renderProductDetailSkeleton() in app.js) -->
   <template id="productSkeleton">
         <div class="pd-sk">
@@ -254,6 +239,32 @@
           <div class="pd-sk-info"><i class="skeleton is-title"></i><i class="skeleton is-meta"></i><i class="skeleton is-price"></i><i class="skeleton is-stock"></i><div class="pd-sk-buy"><i class="skeleton"></i><i class="skeleton"></i></div><div class="pd-sk-specs"><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></div></div>
         </div>
   </template>
+  <script>
+    (function () {
+      // A refresh shows the page as it was last seen in this tab (saveLastPage() in app.js) under the spinner, until the new one is ready.
+      // It is a picture only: a frame without scripts that cannot be pressed. It stays stored until a newer page is kept, so refreshing twice shows it again.
+      // A product with no page to show (a link, a new tab) gets the product's soft blocks instead of an empty page.
+      var root = document.documentElement, cover = document.getElementById('refreshCover');
+      var blocks = function () {
+        if (root.dataset.initialView !== 'product') return;
+        cover.append(document.getElementById('productSkeleton').content.cloneNode(true));
+        cover.classList.add('has-blocks');
+      };
+      try {
+        var raw = sessionStorage.getItem('houtly.lastPage');
+        var last = raw && JSON.parse(raw);
+        if (!last || !root.classList.contains('is-reload') || last.path !== location.pathname + location.search) { blocks(); return; }
+        var frame = document.createElement('iframe');
+        frame.setAttribute('sandbox', 'allow-same-origin');
+        frame.setAttribute('aria-hidden', 'true');
+        frame.tabIndex = -1;
+        frame.className = 'refresh-last';
+        frame.onload = function () { try { frame.contentWindow.scrollTo(0, last.y); } catch (e) {} frame.classList.add('is-shown'); };
+        frame.srcdoc = last.html;
+        cover.prepend(frame);
+      } catch (e) { blocks(); }
+    })();
+  </script>
   <div id="appSplashScreen" class="has-sign" aria-hidden="true">
     <div class="splash-content">
       <div id="appSplashLogo" class="splash-brand-mark"><img src="/marketplace/icons/houtly-logo.webp" alt="" width="92" height="92" fetchpriority="high"></div>

@@ -4109,6 +4109,15 @@ window.addEventListener('scroll', () => {
     saveRouteStateSnapshot();
   }, 140);
 }, { passive: true });
+// Leaving stops every request, and their errors arrive before the page is gone. They must not open the home page or
+// count as «ready», so how the page stood is noted first (capture: before the other listeners).
+let pageLeaving = null;
+window.addEventListener('pagehide', () => { pageLeaving = { ready: document.documentElement.classList.contains('document-refresh-ready') }; }, true);
+window.addEventListener('pageshow', event => {
+  pageLeaving = null;
+  // Back from the browser's memory while a product was still opening: ask for it again.
+  if (event.persisted && document.querySelector('#view-product.active .pd-sk-page') && state.currentProduct?.id) void openProduct(state.currentProduct.id, { fromHistory: true });
+});
 window.addEventListener('pagehide', saveRouteStateSnapshot);
 document.addEventListener('input', event => {
   if (event.target?.closest?.('#view-category')) {
@@ -7090,7 +7099,7 @@ async function openProduct(id, options = {}) {
     });
     return true;
   } catch (error) {
-    if (!isCurrent()) return false;
+    if (!isCurrent() || pageLeaving) return false;
     console.error('Could not load complete product detail:', error);
     toast(error.message || 'មិនអាចផ្ទុកព័ត៌មានទំនិញបានទេ។', 'error');
     state.detailHydratedKey = null;
@@ -7604,6 +7613,31 @@ function bindK24StickyHeader() {
   if (!k24StickyBound) { k24StickyBound = true; window.addEventListener('scroll', update, { passive: true }); }
   update();
 }
+function relatedProductsHtml(p) {
+  const related = state.products.filter((item) => String(item.id) !== String(p.id) && (item.category === p.category || String(item.vendor_id) === String(p.vendor_id))).slice(0, 6);
+  return related.length ? `<section class="product-related-section"><h2>ទំនិញស្រដៀងគ្នា</h2><div class="product-related-grid">${related.map(productCard).join('')}</div></section>` : '';
+}
+function bindRelatedProducts() {
+  $('productDetail').querySelector('.product-related-grid')?.addEventListener('click', (e) => {
+    const save = e.target.closest('[data-action="save"]');
+    if (save) { e.preventDefault(); e.stopPropagation(); Promise.resolve(saveAction(save.dataset.id, save)); return; }
+    const view = e.target.closest('[data-action="view"]');
+    if (view) { void openProduct(view.dataset.id, { sourceElement: view }); return; }
+    const store = e.target.closest('[data-action="store"]');
+    if (store) void openStorefront(store.dataset.vendorId);
+  });
+}
+// A page load shows the product before the shop list is in: «ទំនិញស្រដៀងគ្នា» joins it then, the rest is not drawn again.
+function addRelatedProducts() {
+  const page = $('productDetail')?.querySelector('.product-detail-page:not(.pd-sk-page)');
+  if (!page || !state.detailHydratedKey || !state.currentProduct || page.querySelector('.product-related-section')) return;
+  const html = relatedProductsHtml(state.currentProduct);
+  if (!html) return;
+  const bar = page.querySelector(':scope > .product-mobile-actions');
+  if (bar) bar.insertAdjacentHTML('beforebegin', html); else page.insertAdjacentHTML('beforeend', html);
+  bindRelatedProducts();
+}
+
 function renderProductDetail(options = {}) {
   syncSeoHead();
   const root = $('productDetail');
@@ -7644,7 +7678,6 @@ function renderProductDetail(options = {}) {
   const stockLabel = inStock ? 'មានស្តុក' : 'អស់ស្តុក';  // buyers never see how many are left (owner 2026-12-23)
   const categoryName = shownCategoryName(p) || 'ទំនិញ';
   const qtyHtml = p.category !== 'vehicles' && inStock ? `<b>ចំនួន</b><div class="product-qty" role="group" aria-label="ចំនួន"><button type="button" data-product-qty="-1" aria-label="បន្ថយ">−</button><output data-product-qty-value aria-live="polite">1</output><button type="button" data-product-qty="1" aria-label="បន្ថែម">+</button></div>` : '';
-  const related = state.products.filter((item) => String(item.id) !== String(p.id) && (item.category === p.category || String(item.vendor_id) === String(p.vendor_id))).slice(0, 6);
 
   const galleryHtml = galleryCount
     ? `<div class="product-gallery-stage ${state.productGalleryVideoActive && hasVideo ? 'is-video' : ''}">${activeImage ? `<img id="productMainImage" src="${esc(activeImage.image_url)}" alt="${esc(p.title)}" data-gallery-zoom>` : ic('image', 48)}<button type="button" class="product-gallery-zoom" data-gallery-zoom-button aria-label="ពង្រីករូបភាព" title="ពង្រីករូបភាព">${ic('maximize', 17)}</button>${galleryCount > 1 ? `<button type="button" class="product-gallery-arrow prev" data-gallery-step="-1" aria-label="រូបភាពមុន">${ic('chevronLeft', 18)}</button><button type="button" class="product-gallery-arrow next" data-gallery-step="1" aria-label="រូបភាពបន្ទាប់">${ic('chevronRight', 18)}</button>` : ''}<span class="product-gallery-counter">${state.productGalleryVideoActive && hasVideo ? galleryCount : state.productGalleryIndex + 1} / ${galleryCount}</span></div><div class="product-gallery-thumbs" id="productGalleryThumbs">${images.map((im, i) => `<button type="button" class="product-gallery-thumb ${!state.productGalleryVideoActive && i === state.productGalleryIndex ? 'active' : ''}" data-image="${i}"><img src="${esc(im.image_url)}" alt=""></button>`).join('')}${hasVideo ? `<button type="button" class="product-gallery-thumb product-gallery-video-thumb ${state.productGalleryVideoActive ? 'active' : ''}" data-gallery-video aria-label="មើលវីដេអូ YouTube"><img src="https://img.youtube.com/vi/${videoId}/hqdefault.jpg" alt="YouTube video"><span>${ic('play',18)}</span></button>` : ''}</div>`
@@ -7816,7 +7849,7 @@ function renderProductDetail(options = {}) {
 
 
 
-    ${related.length ? `<section class="product-related-section"><h2>ទំនិញស្រដៀងគ្នា</h2><div class="product-related-grid">${related.map(productCard).join('')}</div></section>` : ''}
+    ${relatedProductsHtml(p)}
 
     <div class="product-mobile-actions">
       <button type="button" data-product-action="chat">${ic('chat', 16)}<span>ឆាត</span></button>
@@ -8040,14 +8073,7 @@ function renderProductDetail(options = {}) {
     });
   });
 
-  $('productDetail').querySelector('.product-related-grid')?.addEventListener('click', (e) => {
-    const save = e.target.closest('[data-action="save"]');
-    if (save) { e.preventDefault(); e.stopPropagation(); Promise.resolve(saveAction(save.dataset.id, save)); return; }
-    const view = e.target.closest('[data-action="view"]');
-    if (view) { void openProduct(view.dataset.id, { sourceElement: view }); return; }
-    const store = e.target.closest('[data-action="store"]');
-    if (store) void openStorefront(store.dataset.vendorId);
-  });
+  bindRelatedProducts();
   if (typeof refreshProductStoreCount === 'function') void refreshProductStoreCount(v.id);
 }
 
@@ -19669,8 +19695,10 @@ bindBooksPage();
 // The page as it is seen now, kept in this tab for a refresh (Note.md 13.41). Never the books, Admin or stock.
 function saveLastPage() {
   const root = document.documentElement, view = document.querySelector('.view.active')?.id, path = location.pathname + location.search;
+  // Left again before it was ready: the page kept from before stays for the next refresh.
+  if (!pageLeaving?.ready || (view === 'view-product' && document.querySelector('#productDetail > .pd-sk-page'))) return;
   try { sessionStorage.removeItem('houtly.lastPage'); } catch { return; }
-  if (!root.classList.contains('document-refresh-ready') || document.body.classList.contains('maintenance-active')) return;
+  if (document.body.classList.contains('maintenance-active')) return;
   if (!['view-home', 'view-product', 'view-profile', 'view-category'].includes(view) || /^\/(library|category\/books)\b/.test(path)) return;
   if (view === 'view-profile' && !state.session) return;
   try {
@@ -19843,9 +19871,11 @@ async function boot() {
     }
     // Guests on a public page: account, shop and admin screens leave the page (search engines read it like a guest).
     if (!state.session && !PRIVATE_VIEWS.includes(document.querySelector('.view.active')?.id?.replace(/^view-/, ''))) window.HoutlyPrivate.detach();
-    await bookProgressLoad();
+    const progressLoaded = bookProgressLoad();
+    if (initialView !== 'product') await progressLoaded;
     state.routeAccessReady = true;
 
+    let productReady = null;
     // Always load the public storefront even if session restoration or profile lookup fails.
     const tasks = isLibraryRoute
       ? (openBooksPage({ fromHistory: true }), [])
@@ -19857,7 +19887,11 @@ async function boot() {
     if (!initialCategory && initialView === 'product' && initialListingType && initialListingId) {
       tasks.push(openMarketplaceListing(initialListingType, initialListingId, { preserveScroll: true, restoreScrollY: initialRouteSnapshot?.scrollY }));
     } else if (!initialCategory && initialView === 'product' && initialProductId) {
-      tasks.push(openProduct(initialProductId, { preserveScroll: true, restoreScrollY: initialRouteSnapshot?.scrollY }));
+      // The product shows as soon as it is in; the shop list, orders, chats and saved items follow by themselves (Note.md 13.41).
+      const listLoaded = tasks[0].then(addRelatedProducts, () => {});
+      productReady = openProduct(initialProductId, { preserveScroll: true, restoreScrollY: initialRouteSnapshot?.scrollY });
+      // A refresh further down the page needs its full height to open at the same place.
+      if (document.querySelector('.refresh-last') && initialRouteSnapshot?.scrollY) productReady = Promise.allSettled([productReady, listLoaded]);
     } else if (!initialCategory && initialView === 'store' && initialStoreId) {
       tasks.push(openStorefront(initialStoreId, { preserveScroll: true }));
     } else if (!initialCategory && !isLibraryRoute) {
@@ -19871,7 +19905,7 @@ async function boot() {
     }
 
     if (initialView === 'home' && !initialCategory && !isLibraryRoute) tasks.push(homeLoaded);  // no skeleton after the spinner
-    await Promise.allSettled(tasks);
+    await Promise.allSettled(productReady ? [productReady] : tasks);
     // The page last seen is on screen (refresh): the new one opens at the same place.
     if (document.querySelector('.refresh-last') && initialRouteSnapshot?.scrollY && !window.scrollY) window.scrollTo(0, initialRouteSnapshot.scrollY);
     document.documentElement.classList.add('document-refresh-ready');
