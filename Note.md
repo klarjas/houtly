@@ -1135,6 +1135,7 @@ Last word of the same day («ចង់កែប្រើ skeleton ពេល refr
 - **A product** shows its photo, name and price from the server when it can (13.42), else its blocks (`#productSkeleton`). «ទំនិញស្រដៀងគ្នា» joins when the list arrives (`addRelatedProducts()`).
 - The blocks stay until that page itself is ready, 12 s at the latest, so no second skeleton follows: the product alone, the list on home and category (`state.productsLoading`), the profile for account, Admin and stock. Orders, chats, saved items and reading progress are not waited for (the account page waits for its orders).
 - A refresh opens the page at the same scroll place, also when refreshed again before it was ready. `pageLeaving` notes how the page stood when it was left: requests stopped by leaving must not open home.
+- **No late header or icons (owner 2026-12-25):** on phones the header of a loading home page shows from the first picture (the header rule in `style.css` waits for `document-refresh-ready`), and the bottom bar icons are written in `index.html`; `initNavIcons()` draws the same ones again, so change both together.
 - Code: `#refreshCover`, `.rs*` and the script `shapes` in `index.html`; colours `--hs-sk`, `--hs-sk-shine` in `houtly-signboard.css`; `boot()` ends it with `document-refresh-ready`. The sizes copy the real pages: when a page's layout changes, change its shape too.
 
 ## 13.42 Owner decision — the product is in the first page the server sends (2026-12-24)
