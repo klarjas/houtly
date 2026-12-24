@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "check": "node --check server.js && node --check product-studio.js && node --check shopping-assistant.js && node --check my-posts.js && node --check seller-chat.js && node --check support-chat.js && node --check order-bot.js && node --check moderation.js"
+    "check": "node --check server.js && node --check product-studio.js && node --check shopping-assistant.js && node --check support-chat.js && node --check order-bot.js && node --check moderation.js && node --check account-home.js && node --check inventory.js && node --check post-bot.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.0",

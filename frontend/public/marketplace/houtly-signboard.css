@@ -105,13 +105,9 @@ html[data-theme] .hs-new-head h2 { margin-right: auto; }
 .hs-sk.is-short { width: 55%; }
 .hs-empty { grid-column: 1 / -1; align-self: center; color: var(--theme-muted); text-align: center; }
 
-
 /* ---- Home: categories and the product shelf ---- */
 .hs-cats { padding: 20px 22px 24px; border-radius: 18px 18px 18px 48px; background: var(--hs-tint); }
 .hs-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
-.hs-big { display: grid; grid-template-rows: 1fr auto; gap: 8px; padding: 18px; border-radius: 16px 16px 16px 36px; background: var(--theme-page); text-align: left; }
-.hs-big svg { width: min(290px, 100%); margin: auto; }
-.hs-big b { color: var(--theme-heading); font-size: 18px; font-weight: 600; line-height: 1.55; }
 .hs-small { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); }
 .hs-small button { display: grid; align-content: center; justify-items: center; gap: 6px; padding: 14px 6px; border-bottom: 1px solid var(--hs-line); color: var(--theme-text); font-size: 14px; line-height: 1.55; text-align: center; }
 .hs-small button:nth-last-child(-n + 3) { border: 0; }
@@ -142,11 +138,9 @@ html[data-theme] body:not(#hs) #view-product .product-detail-page .product-prima
 html[data-theme] body:not(#hs) #view-product .product-variant-options button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--hs-gutter); color: var(--theme-text); font-size: 14px; box-shadow: none; }
 html[data-theme] body:not(#hs) #view-product .product-variant-options button.is-selected { background: var(--hs-tint-2); color: var(--hs-accent); font-weight: 600; }
 
-
 /* ---- Support chat ---- */
 
 /* ---- Footer ---- */
-.hs-footer-badge { flex: none; width: 36px; height: 36px; }
 html[data-theme] body > footer :is(b, p, button) { font-size: 13px; }
 
 @media (max-width: 1023px) {
@@ -178,8 +172,6 @@ html[data-theme] body:not(#hs) #floatingPostBtn, html[data-theme] body:not(#hs) 
   .hs-new-list { display: flex; gap: 12px; margin-inline: -11px; padding-inline: 11px; overflow-x: auto; overscroll-behavior-x: contain; scroll-padding: 11px; scroll-snap-type: x proximity; scrollbar-width: none; }
   .hs-cats { padding: 16px 11px 18px; margin-inline: -11px; border-radius: 0; }
   .hs-tiles { gap: 12px; }
-  .hs-big { padding: 14px; border-radius: 16px 16px 16px 34px; }
-  .hs-big b { font-size: 15px; }
   .hs-small { display: flex; gap: 6px; margin-inline: -11px; padding-inline: 11px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
   .hs-small button { flex: 0 0 104px; align-content: start; border: 0; scroll-snap-align: start; }
   /* Flat bottom bar with labels */
@@ -196,7 +188,6 @@ html[data-theme] body:not(#hs) :is(button.brand-gradient, #authSubmit):active { 
 /* ===== Posting: two kinds (product / skin) and the Telegram bot ===== */
 
 /* ===== Few new items: fill the row instead of leaving empty cells ===== */
-
 
 /* ===== Account page (Note.md 13.21) ===== */
 html[data-theme] body #view-profile > .shell.account-shell { width: 100%; padding: 28px 16px 64px; }
@@ -289,7 +280,6 @@ html[data-theme] body #view-profile .hs-acc .acc-panel-head h3 { flex: none; }
 html[data-theme] body #view-profile .hs-acc .acc-panel-count:not(:empty) { padding: 0 8px; border-radius: 11px; background: var(--hs-tint-2); color: var(--hs-accent); font-size: 13px; line-height: 22px; }
 html[data-theme] body #view-profile .hs-acc .acc-panel-body { padding-top: 4px; }
 html[data-theme] body #view-profile .hs-acc .acc-back { display: none; width: 44px; height: 44px; margin-left: -10px; border: 0; color: var(--theme-heading); }
-@media (min-width: 1100px) { html[data-theme] body #view-profile .hs-acc .acc-saved-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 1050px) {
   .hs-acc { grid-template-columns: 250px minmax(0, 1fr); gap: 28px; }
   .hs-acc-two { grid-template-columns: 1fr; gap: 28px; }
@@ -329,8 +319,7 @@ html[data-theme] body #view-profile .hs-acc .acc-back { display: none; width: 44
 /* ===== Home: banner, newest products, newest skins; categories on the right (owner decision 2026-12-21) ===== */
 .hs-left { display: grid; gap: 26px; min-width: 0; }
 .hs-left > [hidden] { display: none; }
-html[data-theme] body #view-home .hs-left .home-hero-carousel { grid-area: auto; order: -1; position: relative; width: 100%; height: auto; min-height: 0; max-height: none; aspect-ratio: 3 / 1; margin: 0; overflow: hidden; border: 0; border-radius: 18px 18px 18px 48px; background: var(--hs-tint); box-shadow: none; }
-html[data-theme] body #view-home .hs-left .home-hero-copy { display: none; }   /* the Admin's banner image carries its own words */
+html[data-theme] body #view-home .hs-left .home-hero-carousel { grid-area: auto; order: -1; position: relative; width: 100%; height: auto; min-height: 0; max-height: none; aspect-ratio: 3 / 1; margin: 0; overflow: hidden; border: 0; border-radius: 18px 18px 18px 48px; background: var(--hs-tint); box-shadow: none; }   /* the Admin's banner image carries its own words */
 html[data-theme] body #view-home .hs-left .home-hero-slide > img { width: 100%; height: 100%; object-fit: cover; }
 .hs-small button:nth-last-child(-n + 3) { border: 0; }
 @media (max-width: 1023px) { .hs-cats { order: 2; } }
@@ -345,7 +334,6 @@ html[data-theme] body #view-home .hs-left .home-hero-slide > img { width: 100%; 
   .hs-new-head .hs-link { flex: none; }
 }
 
-
 /* Admin › គ្រប់គ្រងទំនិញ */
 html body #view-admin .ad-prod-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
 html body #view-admin .ad-prod-tools .ad-search { flex: 1 1 260px; margin: 0; }
@@ -359,7 +347,6 @@ html body #view-admin .ad-prod-row .ad-danger-line { border-color: var(--theme-d
 html body #view-admin .ad-empty { padding: 32px 0; color: var(--theme-muted); text-align: center; font-size: 13.5px; }
 @media (max-width: 640px) {
   html body #view-admin .ad-prod-row .ad-row-acts .ad-line, html body #view-admin .ad-prod-row .ad-danger-line { height: 36px; padding: 0 10px; }
-  html body #view-admin .ad-prod-del-label { display: none; }
 }
 
 /* Product page: the shop block is gone (Houtly is one shop), so chat sits as an icon after the heart. */
@@ -388,7 +375,6 @@ html[data-theme] body #view-home[data-hs-banner="tall"] .hs-left .home-hero-caro
   .hs-banner-text b { font-size: max(16px, calc(var(--hs-banner-title, 36px) * .55)); }
   .hs-banner-text span { font-size: max(11px, calc(var(--hs-banner-sub, 16px) * .8)); }
 }
-
 
 /* Header badge: the Admin's «Header Logo» (Brand & បដា) replaces the drawn badge when uploaded. */
 html[data-theme] body > header.hd .site-brand-lockup.has-custom-logo > .hs-badge { display: none; }
@@ -653,12 +639,6 @@ html[data-theme] body #view-home .hs-shelf .hs-see-all { margin-left: auto; }
   .hs-small :is(svg, .hs-cat-img) { width: 62px; height: 62px; }
   .hs-small button > span:last-child { display: -webkit-box; overflow: hidden; width: 100%; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.6; }
 }
-.hc-cats-sk { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 10px; }
-.hc-cats-sk > i { aspect-ratio: 1; border-radius: 14px; }
-@media (min-width: 768px) {
-  .hc-cats-sk { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0 16px 16px; }
-  .hc-cats-sk > i:nth-child(n + 7) { display: none; }
-}
 
 /* ---- Shop banner, while the Admin has no banner picture ---- */
 .hc-shop-banner { position: absolute; inset: 0; z-index: 3; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; padding-left: 5%; overflow: hidden; background: #fde3ed; color: #252c8e; }
@@ -667,7 +647,6 @@ html[data-theme] body #view-home .hs-shelf .hs-see-all { margin-left: auto; }
 .hc-shop-banner button:focus-visible { outline: 2px solid #c4246b; outline-offset: 2px; }
 .hc-shop-banner svg { display: block; width: 100%; height: 100%; min-height: 0; max-height: 100%; }
 html[data-theme] body #view-home .is-shop-banner > :is(.home-hero-slide, .home-hero-dots, .hs-banner-text) { display: none; }
-html[data-theme] body #view-home .is-shop-banner > .home-hero-admin { z-index: 4; }
 
 /* ---- Category page: title, icon grid, and only its own types inside a category ---- */
 html[data-theme] body #view-category .hc-title { margin: 0 0 10px; color: var(--theme-heading); font-size: clamp(19px, 2vw, 25px); font-weight: 600; line-height: 1.5; }
@@ -1089,7 +1068,6 @@ html[data-theme] { --hs-gap: 16px; }
   html body #view-product .k24-map { margin: 0; padding: 16px; background: var(--theme-surface); }
   html body #view-product .k24-map > h2 { margin: 0; color: var(--theme-heading); font-size: 17px; font-weight: 600; }
 }
-
 
 /* Tablet: the same calm blocks; two rows of three */
 @media (min-width: 768px) and (max-width: 1023px) {
