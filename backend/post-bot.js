@@ -31,7 +31,7 @@ export function parseCaption(caption) {
   return { title: title.slice(0, 90), price, original: second && second !== first ? Math.max(first, second) : null, description: lines.join('\n').slice(0, 2000) };
 }
 
-function createTelegramPosting({ bot, send, edit, download, publish, appUrl, albumWaitMs = 1500, editEveryMs = 800 }) {
+function createTelegramPosting({ bot, send: sendMessage, edit, download, publish, appUrl, albumWaitMs = 1500, editEveryMs = 800 }) {
   const drafts = new Map();   // Telegram chat id -> draft
   let serial = 0;
   const current = chatId => {
@@ -40,6 +40,19 @@ function createTelegramPosting({ bot, send, edit, download, publish, appUrl, alb
     return draft || null;
   };
   function drop(chatId) { clearTimeout(drafts.get(chatId)?.timer); drafts.delete(chatId); }
+  // The chat stays tidy: questions and answers are remembered here and deleted once the summary holds everything.
+  const talk = new Map();   // Telegram chat id -> message ids
+  const remember = (chatId, id) => { if (id) talk.set(chatId, [...(talk.get(chatId) || []), id].slice(-100)); };
+  const remove = (chatId, ids) => ids.length ? bot('deleteMessages', { chat_id: chatId, message_ids: ids.slice(0, 100) }).catch(() => {}) : null;
+  const tidy = async chatId => { const ids = talk.get(chatId) || []; talk.delete(chatId); await remove(chatId, ids); };
+  const send = async (chatId, text, buttons) => { const sent = await sendMessage(chatId, text, buttons); remember(chatId, sent?.message_id); return sent; };
+  const MORE = { text: '➕ ផុសបន្ថែម', callback_data: 'post:new:more' };
+  // The summary carries the main photo. An image sent as a file cannot be shown that way, so the next real photo is used, or text only.
+  async function summary(chatId, text, draft) {
+    const buttons = [[button(draft, '✅ ផុស', 'ok')], cancel(draft)], main = [...draft.photos].sort((a, b) => a.order - b.order).find(photo => !photo.file);
+    if (main) try { return await bot('sendPhoto', { chat_id: chatId, photo: main.id, caption: text, parse_mode: 'HTML', reply_markup: { inline_keyboard: buttons } }); } catch (error) { console.error('Post bot photo summary failed:', error.message); }
+    return sendMessage(chatId, text, buttons);
+  }
   const button = (draft, text, action) => ({ text, callback_data: `post:${draft.id}:${action}` });
   const cancel = draft => [button(draft, '✖️ បោះបង់', 'no')];
   const HOW = '📸 <b>ផុសទំនិញតាម Telegram</b>\nផ្ញើរូបពិតរបស់ទំនិញមកទីនេះ (១ ដល់ ១០ រូប)។ បន្ទាប់មក Bot នឹងសួរប្រភេទ ឈ្មោះ និងតម្លៃ។\n\nចង់លឿន៖ សរសេរក្រោមរូប\nបន្ទាត់ទី១ ឈ្មោះ\nបន្ទាត់ទី២ តម្លៃលក់ ឧ. 12$\nបន្ទាត់ទី៣ តម្លៃដើម ឧ. 15$ (បើបញ្ចុះតម្លៃ)\nបន្ទាត់បន្ទាប់ ការពិពណ៌នា';
@@ -53,12 +66,17 @@ function createTelegramPosting({ bot, send, edit, download, publish, appUrl, alb
     if (draft.step === 'price') return send(chatId, 'សរសេរតម្លៃលក់ជាដុល្លារ ឧ. 12 ឬ 12.50', [cancel(draft)]);
     if (draft.step === 'original') return send(chatId, `មានបញ្ចុះតម្លៃទេ? សរសេរតម្លៃដើម (ខ្ពស់ជាង $${draft.price}) ឬចុចរំលង៖`, [[button(draft, 'រំលង · គ្មានបញ្ចុះតម្លៃ', 'full')], cancel(draft)]);
     if (draft.step === 'description') return send(chatId, 'សរសេរការពិពណ៌នា ឬចុចរំលង៖', [[button(draft, 'រំលង', 'skip')], cancel(draft)]);
-    return send(chatId, `<b>ពិនិត្យមុនផុស</b>\n${draft.kind === 'skin' ? '💻 ស្កុត' : '📦 ' + esc(draft.subcategory)}\n<b>${esc(draft.title)}</b>\n${priceLine(draft)}\nរូប ${draft.photos.length}${draft.description ? '\n\n' + esc(draft.description) : ''}`,
-      [[button(draft, '✅ ផុស', 'ok')], cancel(draft)]);
+    // A caption holds 1024 characters.
+    const about = draft.description && draft.description.length > 600 ? draft.description.slice(0, 600) + '…' : draft.description;
+    const old = draft.card, card = await summary(chatId, `<b>ពិនិត្យមុនផុស</b>\n${draft.kind === 'skin' ? '💻 ស្កុត' : '📦 ' + esc(draft.subcategory)}\n<b>${esc(draft.title)}</b>\n${priceLine(draft)}\nរូប ${draft.photos.length}${about ? '\n\n' + esc(about) : ''}`, draft);
+    draft.card = card?.message_id;
+    if (old) await remove(chatId, [old]);
+    await tidy(chatId);
   }
 
   // While publishing, the summary message itself shows how far it is. Edits are spaced out (Telegram limits them) and never stop the post.
-  function progress(chatId, messageId, draft) {
+  function progress(chatId, message, draft) {
+    const messageId = message?.message_id, photo = Boolean(message?.photo);
     const total = draft.photos.length * 2 + 1;
     let last = 0, busy = Promise.resolve(), closed = false;
     const show = (done, label, force) => {
@@ -66,31 +84,39 @@ function createTelegramPosting({ bot, send, edit, download, publish, appUrl, alb
       last = Date.now();
       const full = Math.round(done / total * 10);
       const text = `⏳ <b>កំពុងផុស… ${Math.round(done / total * 100)}%</b>\n${'▰'.repeat(full)}${'▱'.repeat(10 - full)}\n${label}\n\n${esc(draft.title)}`;
-      busy = busy.then(() => edit(chatId, messageId, text)).catch(() => {});
+      busy = busy.then(() => edit(chatId, messageId, text, null, photo)).catch(() => {});
       void bot('sendChatAction', { chat_id: chatId, action: 'upload_photo' }).catch(() => {});
     };
     // The last word replaces the bar; if that message is gone, it is sent as a new one.
     const finish = async (text, buttons) => {
       closed = true;
       await busy;
-      if (messageId) try { return await edit(chatId, messageId, text, buttons); } catch {}
-      return send(chatId, text, buttons);
+      if (messageId) try { return await edit(chatId, messageId, text, buttons, photo); } catch {}
+      return sendMessage(chatId, text, buttons);
     };
     return { show, finish, total };
   }
 
+  // The person's photos stay in the chat after a cancel, so they can be sent again.
+  async function cancelled(chatId, draft, text = 'បានបោះបង់ការផុស។') {
+    drop(chatId);
+    await tidy(chatId);
+    if (draft?.card) await remove(chatId, [draft.card]);
+    await send(chatId, text, [[MORE]]);
+  }
+
   const photoOf = message => {
-    if (message.photo?.length) { const best = message.photo[message.photo.length - 1]; return { id: best.file_id, size: best.file_size || 0 }; }
-    return /^image\/(jpeg|png|webp)$/.test(message.document?.mime_type || '') ? { id: message.document.file_id, size: message.document.file_size || 0 } : null;
+    if (message.photo?.length) { const best = message.photo[message.photo.length - 1]; return { id: best.file_id, size: best.file_size || 0, file: false }; }
+    return /^image\/(jpeg|png|webp)$/.test(message.document?.mime_type || '') ? { id: message.document.file_id, size: message.document.file_size || 0, file: true } : null;
   };
 
-  // Returns true when the message was handled; otherwise the webhook sends the instructions.
   async function onMessage(message) {
     const chatId = message.chat.id, photo = photoOf(message), text = String(message.text || '').trim();
     const command = /^\/(post|cancel)\b/.exec(text)?.[1];
-    if (!photo && !command && (!current(chatId) || !text || text.startsWith('/'))) return false;
-    if (command === 'post') { if (!current(chatId)?.publishing) drop(chatId); await send(chatId, HOW); return true; }
-    if (command === 'cancel') { const had = current(chatId); if (had?.publishing) return true; drop(chatId); await send(chatId, had ? 'បានបោះបង់ការផុស។' : 'មិនមានការផុសកំពុងរង់ចាំទេ។'); return true; }
+    if (!photo) remember(chatId, message.message_id);
+    if (!photo && !command && (!current(chatId) || !text || text.startsWith('/'))) { await send(chatId, HOW); return; }
+    if (command === 'post') { const had = current(chatId); if (had && !had.publishing) { drop(chatId); if (had.card) await remove(chatId, [had.card]); } await send(chatId, HOW); return true; }
+    if (command === 'cancel') { const had = current(chatId); if (had?.publishing) return true; await cancelled(chatId, had, had ? undefined : 'មិនមានការផុសកំពុងរង់ចាំទេ។'); return true; }
     if (photo) {
       let draft = current(chatId);
       if (draft?.publishing) { await send(chatId, 'កំពុងផុសទំនិញមុន។ សូមរង់ចាំបន្តិច រួចផ្ញើរូបម្ដងទៀត។'); return true; }
@@ -99,7 +125,7 @@ function createTelegramPosting({ bot, send, edit, download, publish, appUrl, alb
       if (!draft.photos.length) void bot('sendChatAction', { chat_id: chatId, action: 'typing' }).catch(() => {});
       if (photo.size > MAX_PHOTO_BYTES) draft.note = 'រូបដែលធំជាង ២០MB មិនត្រូវបានយកទេ។';
       else if (draft.photos.length >= MAX_PHOTOS) draft.note = `យកបានតែ ${MAX_PHOTOS} រូបដំបូង។`;
-      else draft.photos.push({ id: photo.id, order: message.message_id });
+      else draft.photos.push({ id: photo.id, file: photo.file, order: message.message_id });
       if (message.caption && !draft.title) {
         const parsed = parseCaption(message.caption);
         draft.title = parsed.title.length >= 2 ? parsed.title : '';
@@ -141,10 +167,11 @@ function createTelegramPosting({ bot, send, edit, download, publish, appUrl, alb
     if (!match) return false;
     const chatId = callback.from?.id, [, id, action] = match, draft = current(chatId);
     const answer = text => bot('answerCallbackQuery', { callback_query_id: callback.id, ...(text ? { text } : {}) }).catch(() => {});
+    if (id === 'new') { await answer(); if (!draft) await send(chatId, '📸 ផ្ញើរូបទំនិញបន្ទាប់មក (១ ដល់ ១០ រូប)។ អាចសរសេរឈ្មោះ និងតម្លៃក្រោមរូបបាន។'); else if (!draft.publishing) await next(chatId, draft); return true; }
     if (!draft || draft.id !== id) { await answer('ការផុសនេះផុតកំណត់ហើយ។ សូមផ្ញើរូបម្ដងទៀត។'); return true; }
     if (draft.publishing) { await answer('កំពុងផុស…'); return true; }
     draft.touched = Date.now();
-    if (action === 'no') { drop(chatId); await answer(); await send(chatId, 'បានបោះបង់ការផុស។'); return true; }
+    if (action === 'no') { await answer(); await cancelled(chatId, draft); return true; }
     if (action === 'product') { draft.kind = 'product'; draft.subcategory = ''; }
     else if (action === 'skin') { draft.kind = 'skin'; draft.subcategory = SKIN; }
     else if (/^t\d+$/.test(action) && PRODUCT_TYPES[action.slice(1)]) { draft.kind = 'product'; draft.subcategory = PRODUCT_TYPES[action.slice(1)]; }
@@ -154,7 +181,7 @@ function createTelegramPosting({ bot, send, edit, download, publish, appUrl, alb
       if (draft.step !== 'confirm') { await answer(); await next(chatId, draft); return true; }
       draft.publishing = true;
       await answer('កំពុងផុស…');
-      const count = draft.photos.length, bar = progress(chatId, callback.message?.message_id, draft);
+      const count = draft.photos.length, bar = progress(chatId, callback.message, draft);
       try {
         bar.show(0, `ទាញយករូប 0/${count}`, true);
         const files = [];
@@ -165,7 +192,10 @@ function createTelegramPosting({ bot, send, edit, download, publish, appUrl, alb
         });
         drop(chatId);
         const url = appUrl();
-        await bar.finish(`✅ <b>បានផុសរួច</b>\n<b>${esc(draft.title)}</b>\n${priceLine(draft)}\nរូប ${count}`, url ? [[{ text: 'មើលក្នុង Houtly', url: `${url}/product/${product.id}` }]] : undefined);
+        await bar.finish(`✅ <b>បានផុសរួច</b>\n<b>${esc(draft.title)}</b>\n${priceLine(draft)}\nរូប ${count}`, [...(url ? [[{ text: 'មើលក្នុង Houtly', url: `${url}/product/${product.id}` }]] : []), [MORE]]);
+        // Only the posted card stays; the photos are on the website now.
+        talk.set(chatId, [...(talk.get(chatId) || []), ...draft.photos.map(photo => photo.order)]);
+        await tidy(chatId);
       } catch (error) {
         draft.publishing = false;
         console.error('Telegram posting failed:', error.message);
@@ -177,7 +207,7 @@ function createTelegramPosting({ bot, send, edit, download, publish, appUrl, alb
     await next(chatId, draft);
     return true;
   }
-  return { onMessage, onCallback, HOW };
+  return { onMessage, onCallback };
 }
 
 export function registerPostBotRoutes(app, { supabase, authenticate, requireAdmin, isAdmin, publishProduct }) {
@@ -202,8 +232,8 @@ export function registerPostBotRoutes(app, { supabase, authenticate, requireAdmi
     chat_id: chatId, text, parse_mode: 'HTML', disable_web_page_preview: true,
     ...(buttons ? { reply_markup: { inline_keyboard: buttons } } : {})
   });
-  const edit = (chatId, messageId, text, buttons) => bot('editMessageText', {
-    chat_id: chatId, message_id: messageId, text, parse_mode: 'HTML', disable_web_page_preview: true,
+  const edit = (chatId, messageId, text, buttons, photo) => bot(photo ? 'editMessageCaption' : 'editMessageText', {
+    chat_id: chatId, message_id: messageId, parse_mode: 'HTML', ...(photo ? { caption: text } : { text, disable_web_page_preview: true }),
     reply_markup: { inline_keyboard: buttons || [] }
   });
   // Fetched with this bot's token, then stored through the normal upload pipeline.
@@ -271,7 +301,7 @@ export function registerPostBotRoutes(app, { supabase, authenticate, requireAdmi
         if (String(message.text || '').startsWith('/')) await send(message.chat.id, `Bot នេះសម្រាប់ Admin Houtly ផុសទំនិញ។\nបើអ្នកជា Admin សូមភ្ជាប់ Telegram ក្នុង Houtly › គណនី ជាមុនសិន រួចចុច /start ម្ដងទៀត។\nTelegram ID៖ <code>${Number(message.from?.id)}</code>`);
         return;
       }
-      if (!await posting.onMessage(message)) await send(message.chat.id, posting.HOW);
+      await posting.onMessage(message);
     } catch (error) { console.error('Post bot webhook failed:', error.message); }
   });
 }
