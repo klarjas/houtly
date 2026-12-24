@@ -1854,9 +1854,14 @@ html[data-theme] body:not(#hs) .pd-sk .skeleton::after { background: linear-grad
 }
 
 /* ===== Orders and staff (houtly-orders.js, owner 2026-12-24) ===== */
-/* Staff see the shop tools, not settings, system or the editing of the form's choices. */
-body.is-site-staff .hs-owner-only, html[data-theme] body.is-site-staff:not(#hs) #productFormModal :is(.pf-keep, .pf-mfoot, [data-post-edit], [data-post-fields-edit]) { display: none; }
-html body.is-site-staff #view-admin .hs-owner-only, html body.is-site-staff #view-profile#view-profile .hs-owner-only { display: none; }
+/* What a member of the team may not do is not shown (the server refuses it as well). */
+html body.is-site-staff :is(#view-admin#view-admin, #view-profile#view-profile) .hs-owner-only,
+html body.no-orders :is(#view-admin#view-admin, #view-profile#view-profile) .hs-p-orders,
+html body.no-products :is(#view-admin#view-admin, #view-profile#view-profile) .hs-p-products,
+html body.no-post :is(#view-admin#view-admin, #view-profile#view-profile) .hs-p-post,
+html body.no-chat :is(#view-admin#view-admin, #view-profile#view-profile) .hs-p-chat,
+html body.no-settings :is(#view-admin#view-admin, #view-profile#view-profile) .hs-p-settings,
+html[data-theme] body.is-site-staff.no-settings:not(#hs) #productFormModal :is(.pf-keep, .pf-mfoot, [data-post-edit], [data-post-fields-edit]) { display: none; }
 .or-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 12px; align-items: start; }
 .or-card { display: grid; gap: 12px; padding: 14px; border-radius: 8px; background: var(--hs-soft); color: var(--theme-text); font-size: 14.5px; }
 .or-card button, .or-next { border: 0; font: inherit; cursor: pointer; }
@@ -1891,12 +1896,27 @@ html[data-theme="dark"] .or-cancel, html[data-theme="dark"] .or-staff-x { color:
 html body .ad-nav [data-orders-new]:not([hidden]) { position: static; margin-left: auto; }
 html body #view-admin .ad-tab { position: relative; }
 html body .ad-tab [data-orders-new]:not([hidden]) { position: absolute; top: 2px; left: calc(50% + 6px); margin: 0; }
-.or-staff-box { display: grid; max-width: 760px; gap: 10px; }
-.or-staff-add { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: 10px; }
-.or-staff-add .or-next { min-height: 46px; }
-.or-staff-name { display: grid; min-width: 0; }
-.or-staff-name > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.or-staff-name b { color: var(--theme-heading); font-weight: 600; }
-.or-staff-name small { color: var(--theme-muted); font-size: 13.5px; }
-.or-staff-x { display: grid; width: 44px; height: 44px; place-items: center; color: #e02020; }
-@media (max-width: 767px) { .or-staff-add { grid-template-columns: 1fr; } }
+.or-staff-box { display: grid; max-width: 760px; gap: 12px; }
+.or-person { display: grid; gap: 14px; padding: 14px; border-radius: 8px; background: var(--hs-soft); }
+.or-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+html[data-theme] body #view-admin .st .or-person input.st-in { background: var(--theme-surface); }
+.or-roles { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.or-perms { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0 14px; }
+.or-person fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.or-tick { display: flex; min-height: 44px; align-items: center; gap: 10px; color: var(--theme-heading); font-size: 15px; cursor: pointer; }
+.or-tick input { flex: none; width: 19px; height: 19px; margin: 0; accent-color: var(--theme-accent-strong, #e94b91); }
+.or-person .st-info { margin: 0; }
+.or-acts { display: flex; justify-content: flex-end; gap: 8px; }
+.or-acts .or-next { flex: none; }
+.or-acts .or-cancel { border: 0; font: inherit; font-weight: 500; cursor: pointer; color: var(--theme-muted); }
+.or-staff .st-row { height: auto; min-height: 72px; grid-template-columns: 52px minmax(0, 1fr) auto; }
+.or-staff-name { display: grid; min-width: 0; gap: 1px; padding: 8px 0; }
+.or-staff-name b { color: var(--theme-heading); font-weight: 600; overflow-wrap: anywhere; }
+.or-staff-name small { color: var(--theme-muted); font-size: 13.5px; line-height: 1.55; overflow-wrap: anywhere; }
+.or-staff-name .is-admin { color: var(--hs-accent); }
+.or-staff-btns { display: flex; }
+.or-staff-btns button { display: grid; width: 44px; height: 44px; place-items: center; color: var(--theme-accent); }
+.or-staff-btns .or-staff-x { color: #e02020; }
+html[data-theme="dark"] .or-staff-btns .or-staff-x { color: #ff6b6b; }
+.or-staff-btns button:focus-visible, .or-tick input:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 2px; border-radius: 6px; }
+@media (max-width: 767px) { .or-two { grid-template-columns: 1fr; } .or-acts .or-next { flex: 1; } }

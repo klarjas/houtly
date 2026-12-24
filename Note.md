@@ -1126,3 +1126,13 @@ The owner named what staff may do: «ផុសតាម bot, កែ ឬលុប
 | `app.js` — `isStaff()`; `isAdmin()` stays the owner only | Who sees which tools |
 | `houtly-signboard.css` — block «Orders and staff», `.or-*` | Styles |
 
+## 13.37 Owner decision — full Admins and rights per person (2026-12-24)
+
+Asked for with «ថែម Admin ពេញ … មានកន្លែងកំណត់ permission». Extends 13.36; where they differ, this section applies. No table or SQL change.
+
+- **Owner:** the account named in the database (`user_roles`, or `profiles.role`). Only the owner sees and changes «បុគ្គលិក» (`isOwner()`, `requireOwner`), so nobody can raise themselves or remove others.
+- **Admin ពេញ** (`role: 'admin'` in the list): everything except the team. **បុគ្គលិក** (`role: 'staff'`): only what is ticked in `perms`: `post`, `edit`, `delete`, `orders`, `chat`, `settings`. New staff start with all but `settings`. An older entry without `perms` counts the same way.
+- **Server:** `can(userId, perm)` and `requirePerm(...)` guard every route; system, maintenance and retired tools stay `requireAdmin`. Whoever has only `post` can send the photos and details of a new product for one hour (`canFill()`), never touch older ones.
+- **Screens:** `can(perm)`, `canOpenPanel(key)` in `app.js`; body classes `no-<perm>` hide `.hs-p-<perm>`. A new Admin tool needs a permission on its route first, then the class.
+- **Notices** go only to those with the right: orders to `orders`, chat to `chat`.
+

@@ -2008,7 +2008,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "បន្ថែមបុគ្គលិក": { 'zh-CN': "添加员工", en: "Add staff" },
   "Telegram ID ឬអ៊ីមែល": { 'zh-CN': "Telegram ID 或邮箱", en: "Telegram ID or e-mail" },
   "ឈ្មោះ (មិនចាំបាច់)": { 'zh-CN': "姓名（可选）", en: "Name (optional)" },
-  "បុគ្គលិកអាចផុស កែ លុបទំនិញ តបឆាត និងគ្រប់គ្រងការបញ្ជាទិញ។ គាត់មិនឃើញការកំណត់ និងប្រព័ន្ធទេ។": { 'zh-CN': "员工可以发布、编辑和删除商品、回复聊天并处理订单，但看不到设置和系统。", en: "Staff can post, edit and delete products, answer the chat and handle orders. They do not see settings or system." },
   "គាត់ត្រូវចូលគណនី Houtly ម្តងជាមុនសិន។ Telegram ID មើលក្នុង Bot ផុសទំនិញ ដោយចុច Start។": { 'zh-CN': "对方需先登录一次 Houtly。在发布机器人中点击 Start 可查看 Telegram ID。", en: "They must sign in to Houtly once first. The posting bot shows their Telegram ID after Start." },
   "មិនទាន់មានបុគ្គលិកទេ។": { 'zh-CN': "还没有员工。", en: "No staff yet." },
   "ដកបុគ្គលិកនេះចេញ?": { 'zh-CN': "移除这位员工？", en: "Remove this person?" },
@@ -2031,11 +2030,26 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "មិនអាចផ្ទុកបញ្ជីបុគ្គលិកបានទេ។": { 'zh-CN': "无法加载员工名单。", en: "Couldn't load the staff list." },
   "សូមបញ្ចូល Telegram ID ឬអ៊ីមែល។": { 'zh-CN': "请输入 Telegram ID 或邮箱。", en: "Enter a Telegram ID or e-mail." },
   "រកមិនឃើញគណនីនេះទេ។ សូមឱ្យគាត់ចូលគណនី Houtly ម្តងជាមុនសិន។": { 'zh-CN': "找不到该账户。请让对方先登录一次 Houtly。", en: "This account was not found. Ask them to sign in to Houtly once first." },
-  "គណនីនេះជា Admin រួចហើយ។": { 'zh-CN': "该账户已是管理员。", en: "This account is already an Admin." },
   "គាត់មានក្នុងបញ្ជីរួចហើយ។": { 'zh-CN': "对方已在名单中。", en: "They are already on the list." },
   "បុគ្គលិកពេញហើយ។": { 'zh-CN': "员工人数已满。", en: "The staff list is full." },
   "មិនអាចបន្ថែមបុគ្គលិកបានទេ។": { 'zh-CN': "无法添加员工。", en: "Couldn't add staff." },
   "មិនអាចដកបុគ្គលិកបានទេ។": { 'zh-CN': "无法移除员工。", en: "Couldn't remove staff." },
+  "Admin ពេញ": { 'zh-CN': "完整管理员", en: "Full Admin" },
+  "ផុសទំនិញ": { 'zh-CN': "发布商品", en: "Post products" },
+  "គ្រប់គ្រងការបញ្ជាទិញ": { 'zh-CN': "处理订单", en: "Handle orders" },
+  "តបឆាតអតិថិជន": { 'zh-CN': "回复顾客聊天", en: "Answer the chat" },
+  "កែការកំណត់ហាង": { 'zh-CN': "修改店铺设置", en: "Change shop settings" },
+  "ធ្វើបានគ្រប់យ៉ាង លើកលែងតែបន្ថែម ឬដកបុគ្គលិក។": { 'zh-CN': "除添加或移除员工外，可执行所有操作。", en: "Can do everything except add or remove staff." },
+  "ធីកអ្វីដែលគាត់អាចធ្វើ។": { 'zh-CN': "勾选对方可以执行的操作。", en: "Tick what they may do." },
+  "ដាក់ជា Admin ពេញ?": { 'zh-CN': "设为完整管理员？", en: "Make this person a full Admin?" },
+  "គាត់នឹងអាចប្តូរការកំណត់ទាំងអស់ លុបទំនិញ និងបិទវេបសាយបណ្តោះអាសន្ន។": { 'zh-CN': "对方将可以更改所有设置、删除商品并暂时关闭网站。", en: "They will be able to change every setting, delete products and put the site in maintenance." },
+  "បានរក្សាទុកសិទ្ធិ": { 'zh-CN': "权限已保存", en: "Rights saved" },
+  "កែសិទ្ធិ": { 'zh-CN': "编辑权限", en: "Edit rights" },
+  "សូមធីកសិទ្ធិយ៉ាងតិចមួយ។": { 'zh-CN': "请至少勾选一项权限。", en: "Tick at least one right." },
+  "អ្នកមិនមានសិទ្ធិធ្វើការនេះទេ។": { 'zh-CN': "您没有权限执行此操作。", en: "You are not allowed to do this." },
+  "មានតែម្ចាស់ហាងទេដែលអាចកែបុគ្គលិក។": { 'zh-CN': "只有店主可以管理员工。", en: "Only the shop owner can manage staff." },
+  "គណនីនេះជាម្ចាស់ហាងរួចហើយ។": { 'zh-CN': "该账户已是店主。", en: "This account is already the shop owner." },
+  "គាត់លែងមានក្នុងបញ្ជីហើយ។": { 'zh-CN': "对方已不在名单中。", en: "They are no longer on the list." },
   "ខ្ញុំបានអាន និងយល់ព្រមលើ": { 'zh-CN': "我已阅读并同意", en: "I have read and agree to the" },
   "លក្ខខណ្ឌប្រើប្រាស់": { 'zh-CN': "使用条款", en: "Terms of Use" },
   "សូមអាន និងយល់ព្រមលើលក្ខខណ្ឌប្រើប្រាស់ជាមុនសិន។": { 'zh-CN': "请先阅读并同意使用条款。", en: "Please read and accept the Terms of Use first." },
@@ -3789,9 +3803,14 @@ async function apiUploadRequest(path, formData, onProgress, allowRefresh = true)
 }
 
 const isAdmin = () => state.me?.isAdmin === true || state.me?.profile?.role === 'admin';
-// Staff post, edit products, answer the chat and handle orders; settings, system and the staff list are the Admin's (Note.md 13.36).
+// The team (Note.md 13.36, 13.37): the owner, full Admins, and staff with the rights the owner ticked. The server checks every request again.
 const isStaff = () => isAdmin() || state.me?.isStaff === true;
-const canManageProducts = () => isStaff();
+const isOwner = () => state.me?.isOwner === true;
+const TEAM_PERMS = ['post', 'edit', 'delete', 'orders', 'chat', 'settings'];
+const can = perm => isAdmin() || (state.me?.perms || []).includes(perm);
+const PANEL_PERMS = { orders: ['orders'], products: ['post', 'edit', 'delete'], settings: ['settings'] };
+const canOpenPanel = key => isAdmin() || Boolean(PANEL_PERMS[key]?.some(can));
+const canManageProducts = () => can('post') || can('edit');
 const isSellerAccount = () => false;
 // An account that opened a shop is shown as the shop (name, logo, cover), not as a person.
 // Admins are an admin account, not a shop account (their shop is in «ផ្ទាំងគ្រប់គ្រងហាង»).
@@ -4254,6 +4273,9 @@ function syncHeader() {
   const admin = isStaff();   // who works in the shop sees its tools
   document.body.classList.toggle('is-site-admin', admin);
   document.body.classList.toggle('is-site-staff', admin && !isAdmin());
+  TEAM_PERMS.forEach(perm => document.body.classList.toggle('no-' + perm, admin && !can(perm)));
+  document.body.classList.toggle('no-products', admin && !canOpenPanel('products'));
+  const mayPost = can('post');
 
   window.HoutlySignboard?.syncMenu?.();
   // Seller chat is retired: the customer-to-Admin chat opens from the header, the phone bar and product pages.
@@ -4273,9 +4295,9 @@ function syncHeader() {
   ];
   postTriggers.forEach(element => {
     if (!element) return;
-    element.hidden = !admin;
-    if ('disabled' in element) element.disabled = !admin;
-    element.classList.toggle('hidden', !admin);
+    element.hidden = !mayPost;
+    if ('disabled' in element) element.disabled = !mayPost;
+    element.classList.toggle('hidden', !mayPost);
   });
 
   const menu = $('profileMenu');
@@ -7417,7 +7439,7 @@ async function withAdminCategories(products) {
   return products.map(p => { const row = known.get(String(p.id)); return row ? { ...p, subcategory: p.subcategory || row.subcategory || '', detail_type: p.detail_type || row.detail_type || '' } : p; });
 }
 async function loadAdminProducts() {
-  const box = $('adminProdList'); if (!box || !isStaff()) return;
+  const box = $('adminProdList'); if (!box || !canOpenPanel('products')) return;
   if (!state.adminProducts) box.innerHTML = '<div class="ad-loading" role="status">' + '<span class="skeleton"></span>'.repeat(4) + '</div>';
   try { state.adminProducts = await withAdminCategories((await api('/api/admin/products')).data || []); }
   catch (error) { box.innerHTML = `<p class="ad-empty">${esc(marketplaceUiText('មិនអាចផ្ទុកទំនិញបានទេ។'))}</p>`; return; }
@@ -7436,11 +7458,11 @@ function renderAdminProducts() {
   const t = marketplaceUiText;
   box.innerHTML = `<div class="ad-seg" role="tablist">${Object.keys(groups).map(k => `<button type="button" role="tab" aria-selected="${k === tab}" class="${k === tab ? 'is-active' : ''}" data-admin-prod-tab="${k}">${esc(t(labels[k]))} <small>${groups[k].length}</small></button>`).join('')}</div>
     ${rows.length ? rows.map(p => `<div class="ad-row ad-prod-row" data-admin-prod="${esc(p.id)}">
-      <button type="button" class="ad-prod-open" data-admin-prod-act="edit" ${p.status === 'archived' ? 'disabled' : ''}><span class="ad-thumb">${thumb(p) ? `<img src="${esc(thumb(p))}" alt="" loading="lazy" decoding="async">` : ic('package', 18)}</span>
+      <button type="button" class="ad-prod-open" data-admin-prod-act="edit" ${p.status === 'archived' || !can('edit') ? 'disabled' : ''}><span class="ad-thumb">${thumb(p) ? `<img src="${esc(thumb(p))}" alt="" loading="lazy" decoding="async">` : ic('package', 18)}</span>
       <span class="ad-row-main"><b>${esc(p.title || '')}</b><small>${esc(money(p.price))} · ${esc(t(isSkinProduct(p) ? 'ស្កុត' : 'ផលិតផល'))} ${p.status === 'active' ? '' : `· <span class="ad-state is-${esc(p.status)}">${esc(t(ADMIN_PRODUCT_STATUS[p.status] || p.status))}</span>`}</small></span></button>
       <span class="ad-row-acts">${p.status === 'archived'
-        ? `<button type="button" data-admin-prod-act="restore" aria-label="${esc(t('ដាក់លក់វិញ'))}" title="${esc(t('ដាក់លក់វិញ'))}">${ic('refresh', 18)}</button>`
-        : `<button type="button" data-admin-prod-act="edit" aria-label="${esc(t('កែ'))}" title="${esc(t('កែ'))}">${ic('pencil', 18)}</button><button type="button" class="is-delete" data-admin-prod-act="delete" aria-label="${esc(t('លុប'))}" title="${esc(t('លុប'))}">${ic('trash', 18)}</button>`}</span>
+        ? !can('edit') ? '' : `<button type="button" data-admin-prod-act="restore" aria-label="${esc(t('ដាក់លក់វិញ'))}" title="${esc(t('ដាក់លក់វិញ'))}">${ic('refresh', 18)}</button>`
+        : (can('edit') ? `<button type="button" data-admin-prod-act="edit" aria-label="${esc(t('កែ'))}" title="${esc(t('កែ'))}">${ic('pencil', 18)}</button>` : '') + (can('delete') ? `<button type="button" class="is-delete" data-admin-prod-act="delete" aria-label="${esc(t('លុប'))}" title="${esc(t('លុប'))}">${ic('trash', 18)}</button>` : '')}</span>
     </div>`).join('') : `<p class="ad-empty">${esc(t(q ? 'រកមិនឃើញទំនិញទេ។' : 'មិនទាន់មានទំនិញនៅទីនេះទេ។'))}</p>`}`;
 }
 document.addEventListener('input', event => { if (event.target?.id === 'adminProdSearch') renderAdminProducts(); });
@@ -7448,7 +7470,7 @@ document.addEventListener('click', async event => {
   const tabBtn = event.target.closest?.('[data-admin-prod-tab]');
   if (tabBtn) { state.adminProdTab = tabBtn.dataset.adminProdTab; renderAdminProducts(); return; }
   const post = event.target.closest?.('[data-admin-prod-new]');
-  if (post && isStaff()) { void renderProductForm(null, post.dataset.adminProdNew); return; }
+  if (post && can('post')) { void renderProductForm(null, post.dataset.adminProdNew); return; }
   const act = event.target.closest?.('[data-admin-prod-act]');
   if (!act || !isStaff()) return;
   const id = act.closest('[data-admin-prod]')?.dataset.adminProd;
@@ -11702,7 +11724,7 @@ async function submitNewListing(form, endpoint, kind) {
 // New posts have two kinds: 'product' and 'skin' (skins have a fixed category, so the form asks less).
 async function renderProductForm(product = null, kind = 'product') {
   if (!requireLogin()) return;
-  if (!canManageProducts()) { toast('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។', 'error'); return; }
+  if (!can(product ? 'edit' : 'post')) { toast('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។', 'error'); return; }
   const form = $('productForm'), modal = $('productFormModal');
   const draftKey = postingDraftStorageKey('product', form, product?.id || (kind === 'skin' ? 'new-skin' : 'new'));
   if (modal.dataset.postingDraftKey === draftKey) { openModal('productFormModal'); return; }
@@ -12553,8 +12575,8 @@ const ADMIN_PANEL_TITLES = { orders: 'ការបញ្ជាទិញ', produc
 function switchAdminPanel(key) {
   // Panels taken out of the menu (owner 2026-12-21): posts review, seller requests, official shop, safety tips, library payments.
   if (['moderation', 'applications', 'shop', 'safety', 'library-payments'].includes(key)) key = 'products';
-  if (!isAdmin() && key !== 'orders') key = 'products';
-  if (!ADMIN_PANEL_TITLES[key]) key = 'system';
+  if (!canOpenPanel(key)) key = ['orders', 'products', 'settings'].find(canOpenPanel) || 'none';
+  if (!ADMIN_PANEL_TITLES[key] && isAdmin()) key = 'system';
   state.adminPanel = key;
   document.querySelectorAll('#view-admin [data-admin-panel]').forEach(panel => {
     const show = panel.dataset.adminPanel === key;
@@ -12564,7 +12586,7 @@ function switchAdminPanel(key) {
     panel.classList.toggle('is-active', show);
   });
   document.querySelectorAll('#view-admin [data-admin-go]').forEach(b => b.classList.toggle('is-active', b.dataset.adminGo === key));
-  const title = $('adminPageTitle'); if (title) title.textContent = key === 'library-payments' ? marketplaceUiText('KHQR និងការទូទាត់សៀវភៅ') : ADMIN_PANEL_TITLES[key];
+  const title = $('adminPageTitle'); if (title) title.textContent = key === 'library-payments' ? marketplaceUiText('KHQR និងការទូទាត់សៀវភៅ') : ADMIN_PANEL_TITLES[key] || 'ផ្ទាំងអ្នកគ្រប់គ្រង';
   document.querySelector('#view-admin .ad-tabs [data-admin-go="' + key + '"]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
   if (key === 'library-payments' && state.adminLoadedFor === state.session?.user?.id) window.loadLibraryPaymentAdminPanel?.();
   if (key === 'orders') window.HoutlyOrders?.open();
@@ -12974,7 +12996,8 @@ async function renderAdmin() {
   if ($('adminMeName')) $('adminMeName').textContent = meName;
   document.querySelectorAll('[data-admin-me-name]').forEach(n => { n.textContent = meName; });
   switchAdminPanel(state.adminPanel || 'products');
-  if (!isAdmin()) return;  // the rest is settings and system
+  if (can('settings')) loadAdminImageWatermark();
+  if (!isAdmin()) return;  // the rest is system and retired panels
   api('/api/admin/moderation/reports').then(res => syncReportsBadge(res.total || 0)).catch(() => {});
   $('maintenanceToggle').checked = state.maintenanceMode;
   $('maintenanceMessageInput').value = state.maintenanceMessage;
@@ -15325,7 +15348,7 @@ function bindEvents() {
 
   $('postAdBtn').addEventListener('click', () => {
     if (!requireLogin()) return;
-    if (!canManageProducts()) { toast('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។', 'error'); return; }
+    if (!can('post')) { toast('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។', 'error'); return; }
     void renderProductForm();
   });
   $('mobilePostBtn').addEventListener('click', () => $('postAdBtn').click());
@@ -15395,7 +15418,7 @@ function bindEvents() {
     if (a === 'open-chat') void openSellerChatInbox();
     if (a === 'post-ad') {
       if (!requireLogin()) return;
-      if (!canManageProducts()) { toast('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។', 'error'); return; }
+      if (!can('post')) { toast('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។', 'error'); return; }
       void renderProductForm();
     }
     if (a === 'cart' && b.closest('#mobileMarketNav')) openCart();

@@ -32,9 +32,9 @@
             </section>
             <nav class="hs-acc-nav" aria-label="ម៉ឺនុយគណនី">
               <button type="button" class="hs-acc-first" data-profile-tab="overview"><span data-icon="home" data-icon-size="21"></span><span>ទិដ្ឋភាពទូទៅ</span></button>
-              <button type="button" class="hs-admin-only hs-acc-pc" data-acc-admin="orders"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M9 5.500H6a1.500 1.500 0 0 0-1.500 1.500v12A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500V7A1.500 1.500 0 0 0 18 5.500h-3M8.500 12h7M8.500 16h4.500"/></svg><span>ការបញ្ជាទិញ</span></button>
-              <button type="button" class="hs-admin-only hs-acc-pc" data-acc-admin="products"><span data-icon="package" data-icon-size="21"></span><span>គ្រប់គ្រងទំនិញ</span></button>
-              <button type="button" class="hs-admin-only hs-owner-only hs-acc-pc" data-acc-admin="settings"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>ការកំណត់</span></button>
+              <button type="button" class="hs-p-orders hs-admin-only hs-acc-pc" data-acc-admin="orders"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M9 5.500H6a1.500 1.500 0 0 0-1.500 1.500v12A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500V7A1.500 1.500 0 0 0 18 5.500h-3M8.500 12h7M8.500 16h4.500"/></svg><span>ការបញ្ជាទិញ</span></button>
+              <button type="button" class="hs-p-products hs-admin-only hs-acc-pc" data-acc-admin="products"><span data-icon="package" data-icon-size="21"></span><span>គ្រប់គ្រងទំនិញ</span></button>
+              <button type="button" class="hs-p-settings hs-admin-only hs-acc-pc" data-acc-admin="settings"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>ការកំណត់</span></button>
               <button type="button" class="hs-admin-only hs-acc-pc" data-acc-admin=""><span data-icon="settings" data-icon-size="21"></span><span>ផ្ទាំងអ្នកគ្រប់គ្រង</span></button>
               <button type="button" class="hs-buyer-only" data-profile-tab="history"><span data-icon="package" data-icon-size="21"></span><span>បញ្ជាទិញ</span><b class="hs-acc-n" id="accOrdersBadge" hidden></b></button>
               <button type="button" class="hs-buyer-only" data-profile-tab="saved"><span data-icon="heart" data-icon-size="21"></span><span>រក្សាទុក</span><b class="hs-acc-n" id="accSavedBadge" hidden></b></button>
@@ -58,12 +58,12 @@
             <section class="hs-acc-home hs-acc-admin hs-admin-only" aria-labelledby="accAdminTitle">
               <h3 id="accAdminTitle">គ្រប់គ្រងហាង</h3>
               <div class="hs-acc-tools">
-                <button type="button" data-acc-post="skin"><span data-icon="laptop" data-icon-size="25"></span><span>ផុសស្កុត</span></button>
-                <button type="button" data-acc-post="product"><span data-icon="package" data-icon-size="25"></span><span>ផុសផលិតផល</span></button>
+                <button type="button" class="hs-p-post" data-acc-post="skin"><span data-icon="laptop" data-icon-size="25"></span><span>ផុសស្កុត</span></button>
+                <button type="button" class="hs-p-post" data-acc-post="product"><span data-icon="package" data-icon-size="25"></span><span>ផុសផលិតផល</span></button>
                 <button type="button" data-team-stock hidden><span data-icon="archive" data-icon-size="25"></span><span>គ្រប់គ្រងស្តុក</span></button>
-                <button type="button" data-acc-admin="orders"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M9 5.500H6a1.500 1.500 0 0 0-1.500 1.500v12A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500V7A1.500 1.500 0 0 0 18 5.500h-3M8.500 12h7M8.500 16h4.500"/></svg><span>ការបញ្ជាទិញ</span></button>
-                <button type="button" data-acc-admin="products"><span data-icon="layers" data-icon-size="25"></span><span>គ្រប់គ្រងទំនិញ</span></button>
-                <button type="button" class="hs-owner-only" data-acc-admin="settings"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>ការកំណត់</span></button>
+                <button type="button" class="hs-p-orders" data-acc-admin="orders"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M9 5.500H6a1.500 1.500 0 0 0-1.500 1.500v12A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500V7A1.500 1.500 0 0 0 18 5.500h-3M8.500 12h7M8.500 16h4.500"/></svg><span>ការបញ្ជាទិញ</span></button>
+                <button type="button" class="hs-p-products" data-acc-admin="products"><span data-icon="layers" data-icon-size="25"></span><span>គ្រប់គ្រងទំនិញ</span></button>
+                <button type="button" class="hs-p-settings" data-acc-admin="settings"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>ការកំណត់</span></button>
                 <button type="button" data-acc-admin><span data-icon="settings" data-icon-size="25"></span><span>ផ្ទាំងអ្នកគ្រប់គ្រង</span></button>
               </div>
             </section>
@@ -358,22 +358,22 @@
           <aside class="ad-side" aria-label="ម៉ឺនុយអ្នកគ្រប់គ្រង">
             <div class="ad-me"><span class="ad-me-icon"><span data-icon="shield" data-icon-size="17"></span></span><div><b>អ្នកគ្រប់គ្រង</b><small id="adminMeName"></small></div></div>
             <p class="ad-grp">ហាង</p>
-            <button type="button" class="ad-nav" data-admin-go="orders"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M9 5.500H6a1.500 1.500 0 0 0-1.500 1.500v12A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500V7A1.500 1.500 0 0 0 18 5.500h-3M8.500 12h7M8.500 16h4.500"/></svg><span>ការបញ្ជាទិញ</span><b class="saved-count-badge sc-count" data-orders-new hidden></b></button>
-            <button type="button" class="ad-nav" data-support-chat><span data-icon="chat" data-icon-size="17"></span><span>ឆាតអតិថិជន</span></button>
-            <button type="button" class="ad-nav" data-admin-go="products"><span data-icon="package" data-icon-size="17"></span><span>គ្រប់គ្រងទំនិញ</span></button>
+            <button type="button" class="hs-p-orders ad-nav" data-admin-go="orders"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M9 5.500H6a1.500 1.500 0 0 0-1.500 1.500v12A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500V7A1.500 1.500 0 0 0 18 5.500h-3M8.500 12h7M8.500 16h4.500"/></svg><span>ការបញ្ជាទិញ</span><b class="saved-count-badge sc-count" data-orders-new hidden></b></button>
+            <button type="button" class="ad-nav hs-p-chat" data-support-chat><span data-icon="chat" data-icon-size="17"></span><span>ឆាតអតិថិជន</span></button>
+            <button type="button" class="hs-p-products ad-nav" data-admin-go="products"><span data-icon="package" data-icon-size="17"></span><span>គ្រប់គ្រងទំនិញ</span></button>
             <p class="ad-grp hs-owner-only">ប្រព័ន្ធ</p>
             <button type="button" class="ad-nav hs-owner-only" data-admin-go="system"><span data-icon="activity" data-icon-size="17"></span><span>ស្ថានភាពប្រព័ន្ធ</span><i class="ad-dot" id="adminSystemDot" hidden></i></button>
-            <p class="ad-grp hs-owner-only">គេហទំព័រ</p>
-            <button type="button" class="ad-nav hs-owner-only" data-admin-go="settings"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>ការកំណត់</span></button>
+            <p class="ad-grp hs-p-settings">គេហទំព័រ</p>
+            <button type="button" class="hs-p-settings ad-nav" data-admin-go="settings"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>ការកំណត់</span></button>
           </aside>
           <div class="ad-main">
             <div class="ad-phead"><span class="ad-me-icon"><span data-icon="shield" data-icon-size="17"></span></span><div><b>ផ្ទាំងអ្នកគ្រប់គ្រង</b><small data-admin-me-name></small></div></div>
             <nav class="ad-tabs" aria-label="ផ្នែក">
-              <button type="button" class="ad-tab" data-admin-go="orders"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M9 5.500H6a1.500 1.500 0 0 0-1.500 1.500v12A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500V7A1.500 1.500 0 0 0 18 5.500h-3M8.500 12h7M8.500 16h4.500"/></svg><span>បញ្ជាទិញ</span><b class="saved-count-badge sc-count" data-orders-new hidden></b></button>
-              <button type="button" class="ad-tab" data-admin-go="products"><span data-icon="package" data-icon-size="17"></span><span>ទំនិញ</span></button>
-              <button type="button" class="ad-tab" data-support-chat><span data-icon="chat" data-icon-size="17"></span><span>ឆាត</span></button>
+              <button type="button" class="hs-p-orders ad-tab" data-admin-go="orders"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M9 5.500H6a1.500 1.500 0 0 0-1.500 1.500v12A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500V7A1.500 1.500 0 0 0 18 5.500h-3M8.500 12h7M8.500 16h4.500"/></svg><span>បញ្ជាទិញ</span><b class="saved-count-badge sc-count" data-orders-new hidden></b></button>
+              <button type="button" class="hs-p-products ad-tab" data-admin-go="products"><span data-icon="package" data-icon-size="17"></span><span>ទំនិញ</span></button>
+              <button type="button" class="ad-tab hs-p-chat" data-support-chat><span data-icon="chat" data-icon-size="17"></span><span>ឆាត</span></button>
               <button type="button" class="ad-tab hs-owner-only" data-admin-go="system"><span data-icon="activity" data-icon-size="17"></span><span>ប្រព័ន្ធ</span></button>
-              <button type="button" class="ad-tab hs-owner-only" data-admin-go="settings"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>ការកំណត់</span></button>
+              <button type="button" class="hs-p-settings ad-tab" data-admin-go="settings"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>ការកំណត់</span></button>
             </nav>
             <header class="ad-bar"><h1 id="adminPageTitle">គ្រប់គ្រងទំនិញ</h1></header>
             <section class="admin-section-panel" data-admin-panel="orders" hidden>
@@ -383,8 +383,8 @@
             <section class="admin-section-panel" data-admin-panel="products" hidden>
               <div class="ad-prod-tools">
                 <label class="ad-search"><span data-icon="search" data-icon-size="18"></span><input id="adminProdSearch" type="search" autocomplete="off" placeholder="ស្វែងរកឈ្មោះ ឬកូដទំនិញ..." aria-label="ស្វែងរកទំនិញ"></label>
-                <button type="button" class="ad-line" data-admin-prod-new="product"><span data-icon="plus" data-icon-size="15"></span><span>ផលិតផល</span></button>
-                <button type="button" class="ad-line" data-admin-prod-new="skin"><span data-icon="plus" data-icon-size="15"></span><span>ស្កុត</span></button>
+                <button type="button" class="hs-p-post ad-line" data-admin-prod-new="product"><span data-icon="plus" data-icon-size="15"></span><span>ផលិតផល</span></button>
+                <button type="button" class="hs-p-post ad-line" data-admin-prod-new="skin"><span data-icon="plus" data-icon-size="15"></span><span>ស្កុត</span></button>
               </div>
               <div id="adminProdList"></div>
             </section>
