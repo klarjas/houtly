@@ -808,7 +808,7 @@ The owner approved the signboard storefront prototype for **frontend only** (pos
 
 ### Design rules
 
-- Header follows the physical shop sign: white board, pink block on the left that curves into a pink band below, HL badge and the sign lettering. Do not put the address in the header. The two official telephone numbers show in the phone header only (owner decision 2026-12-22).
+- Header follows the physical shop sign: white board, pink block on the left that curves into a pink band below, HL badge and the sign lettering. Do not put the address in the header. The telephone numbers are not in the header; the footer has them (owner decision 2026-12-24, Section 13.43).
 - The site sits in one centred column (max 1440px, `--hs-frame`; owner decision 2026-12-21, same width as the page-load cover `#refreshCover`) with quiet gutters; the header is not wider than the column.
 - The header has one «ប្រភេទ» dropdown instead of a category row. The model finder is removed from the home page.
 - Home order (replaced by 13.22): newest skins + «សាកបិត» try-on, category tiles, product shelf with tabs, contact with sketch map. The banner carousel stays in the markup with `hidden`; Admin banner records are untouched.
@@ -1196,3 +1196,8 @@ After comparing a refresh with Khmer24 (its server sends the finished page), app
 | `frontend/public/marketplace/index.html` — start script, `#refreshCover` script, `.pd-now*` | Early request, first picture and its styles |
 | `frontend/public/marketplace/app.js` — `boot()`, `openProduct()`, `refreshSession()`, `redrawProductDetail()` | Product first, the rest after |
 | Tests | `npm run check`, `npm run translation:scan`, `npm run build`; production build with a delayed fake API: 390–1920px, both themes, guest / signed in, visit counted once |
+
+## 13.43 Owner decision — no telephone numbers in the phone header (2026-12-24)
+
+- The phone header (≤767px) shows only the sign and «គណនី»: «លេខគួរដកចេញព្រោះមានខាងក្រោមហើយ». The two numbers (`.hs-tel-top`) and the «ហៅ» icon of narrow phones (`.hs-call-top`) are deleted; replaces that part of the 2026-12-22 entry in 13.22. The numbers stay in the footer, for a tap to call. PC is unchanged.
+- The bottom bar stays as it is: ទំព័រដើម, ប្រភេទ, ឆាត, កន្ត្រក, ស្វែងរក. On demos the owner turned down a heart in the header or the bar (saved items are on the account page) and chat in the header (phone pages other than home have no header, so chat would be lost there).
