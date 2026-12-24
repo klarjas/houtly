@@ -2031,3 +2031,12 @@ html[data-theme] body .hs-ov .ov-more h3 { margin: 0 0 10px; color: var(--theme-
 .ov-foot button { display: inline-flex; min-height: 46px; flex: 1; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; background: var(--ov-page); color: var(--theme-heading); font-size: 15px; font-weight: 600; }
 .hs-ov .ov-foot .ov-main { background: var(--theme-accent-strong, #e94b91); color: #fff; }
 @media (prefers-reduced-motion: reduce) { .hs-ov, .hs-ov::backdrop { transition: none; } }
+
+/* ===== Typing boxes: one light line while in use, everywhere (owner 2026-12-24: «border ដិតច្រើនណាស់ពេលចុចសរសេរ») =====
+   No outline, ring or strong pink; the text cursor is pink. Boxes with a mistake stay red. The book reader is not touched. Rule in Note.md, Section 4. */
+html[data-theme="colorful"] { --hs-field-focus: #f7bfd6; }
+html[data-theme="dark"] { --hs-field-focus: #7a4259; }
+html[data-theme] body:not(#fa):not(#fb):not(#fc) :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="button"], [type="submit"]), textarea):is(:focus, :focus-visible):not([aria-invalid="true"], .is-invalid, #bookReader *) { outline: 0; border-color: var(--hs-field-focus); box-shadow: none; caret-color: var(--theme-accent); }
+html[data-theme] body:not(#fa):not(#fb):not(#fc) :is(select:focus, .field[aria-expanded="true"]):not([aria-invalid="true"], .is-invalid, #bookReader *) { border-color: var(--hs-field-focus); box-shadow: none; }
+/* Boxes whose line belongs to the frame around the input */
+html[data-theme] body:not(#fa):not(#fb):not(#fc) :is(#searchForm, .ad-search, .inv-search-box, .seller-search):focus-within { border-color: var(--hs-field-focus); box-shadow: none; }
