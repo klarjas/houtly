@@ -269,6 +269,10 @@ html[data-theme="dark"] .hs-steps { --step-line: #444; }
 .hs-steps .is-now i { border-color: var(--theme-accent); }
 .hs-steps .is-now i::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--theme-accent); }
 .hs-steps li:is(.is-on, .is-now) + :is(.is-on, .is-now)::before { background: var(--theme-accent); }
+/* The point an order has reached sends out a soft ring; a received order is still */
+.hs-steps [aria-current="step"]:not(:last-child) i::before { content: ""; position: absolute; inset: -2px; border-radius: 50%; animation: hs-step-now 2s ease-out infinite; }
+@keyframes hs-step-now { 0% { box-shadow: 0 0 0 0 var(--theme-accent); opacity: .5; } 75%, 100% { box-shadow: 0 0 0 10px var(--theme-accent); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hs-steps [aria-current="step"] i::before { animation: none; opacity: 0; } }
 .hs-order { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 4px 18px; padding: 12px 0; border-top: 1px solid var(--hs-line); }
 .hs-order.is-plain { grid-template-columns: minmax(0, 1fr) auto; }
 html[data-theme] body #view-profile .hs-order .acc-thumb { width: 64px; height: 56px; border-radius: 10px; background: var(--hs-tint); }
