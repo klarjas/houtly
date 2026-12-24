@@ -3612,7 +3612,7 @@ async function adminStore(userId) {
   return data;
 }
 // A product or skin sent to the Post Bot (post-bot.js). Photos are stored first, so a failed post never shows on the website.
-async function publishBotProduct(userId, { title, price, description, category, subcategory, files }) {
+async function publishBotProduct(userId, { title, price, originalPrice, description, category, subcategory, files, onPhoto }) {
   const refuse = message => { throw Object.assign(new Error(message), { userMessage: message }); };
   if (!await isAdmin(userId)) refuse('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចផុសបាន។');
   if (await postingBlocked(supabase, userId)) refuse(POSTING_BLOCKED_MESSAGE);
@@ -3620,11 +3620,15 @@ async function publishBotProduct(userId, { title, price, description, category, 
   const vendor = await adminStore(userId), uploaded = [];
   let productId = null;
   try {
-    for (const file of files) uploaded.push(await uploadToTelegram(file));
-    const { data: product, error } = await supabase.from('products').insert({
+    for (const file of files) { uploaded.push(await uploadToTelegram(file)); onPhoto?.(uploaded.length); }
+    const row = {
       vendor_id: vendor.id, title: clean(title, 160), description: description ? clean(description, 4900) + '\n<!--HOUTLY:MORE-->\n' : '',
       category, price, stock: 1, location: 'ភ្នំពេញ', condition: 'ថ្មី ១០០%', status: 'active', renewed_at: new Date().toISOString()
-    }).select('id').single();
+    };
+    const original = originalPriceFor(originalPrice, price);
+    if (productOriginalPriceReady && original) row.original_price = original;
+    let { data: product, error } = await supabase.from('products').insert(row).select('id').single();
+    if (error && row.original_price && isMissingOriginalPrice(error)) { productOriginalPriceReady = false; delete row.original_price; ({ data: product, error } = await supabase.from('products').insert(row).select('id').single()); }
     if (error) throw error;
     productId = product.id;
     const { error: detailsError } = await supabase.from('product_listing_details').upsert({
