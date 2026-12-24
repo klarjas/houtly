@@ -5692,9 +5692,11 @@ document.addEventListener('click', event => {
   const go = t.closest('[data-cat-drawer-go]');
   if (!go) return;
   const id = go.dataset.catDrawerGo, sub = go.dataset.catDrawerSub || 'all';
-  closeCategoryDrawer();
-  // Navigate through the same category-page handler used by the home category tiles.
-  setTimeout(() => openCategoryPage(id, sub), 60);
+  const release = categoryDrawerRelease; categoryDrawerRelease = null;
+  if (!release) return;  // a second tap while the page is opening
+  release();
+  // The page opens behind the panel and the panel leaves after it, so the old page never shows in between.
+  setTimeout(() => { openCategoryPage(id, sub); requestAnimationFrame(() => closeModal('categoryDrawer')); }, 60);
 });
 
 // Phone header is one short row since the search box opens from an icon (2026-12-21), so it no longer
