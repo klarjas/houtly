@@ -16,7 +16,6 @@ import { registerPostBotRoutes } from './post-bot.js';
 import { registerAccountHomeRoutes } from './account-home.js';
 import { registerModerationRoutes, postingBlocked } from './moderation.js';
 import { registerInventoryRoutes } from './inventory.js';
-import { registerLibraryRoutes } from './library.js';
 import { randomUUID, randomBytes, randomInt, createHash, createHmac, timingSafeEqual, createCipheriv, createDecipheriv } from 'node:crypto';
 import { lookup } from 'node:dns/promises';
 import { isIP } from 'node:net';
@@ -39,19 +38,13 @@ app.set('trust proxy', 1);
 app.use(helmet({ contentSecurityPolicy: false, crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' } }));
 app.use(cors({ origin: process.env.FRONTEND_ORIGIN ? process.env.FRONTEND_ORIGIN.split(',').map(v => v.trim()) : true }));
 app.use(express.json({ limit: '1mb' }));
-// «សៀវភៅ» PDF reading: pdf.js asks for the file in 256 KB ranges, many per page (scanned books more), so these
-// requests have their own, higher limit instead of the general 120 a minute (which a reader used up in a few pages).
-const LIBRARY_PDF_PATH = /^\/library\/books\/[^/]+\/[a-z]{2}\/pdf$/;
-// Admin posting a book sends many 2 MB parts (signed in, Admin only), so they do not count either.
-const LIBRARY_PART_PATH = /^\/admin\/library\/books\/[^/]+\/versions\/[a-z]{2}\/parts$/;
 // Photos have their own limit too (telegramMediaRateLimit): a page full of them must not use up the visitor's requests.
 const MEDIA_PATH = /^\/media\/(?:image|telegram|download)\//;
 // Every visit reaches Render through Cloudflare, so the nearest forwarded address can be Cloudflare's own, shared by many
 // visitors. Cloudflare writes the visitor's address itself (a sent one is replaced); requests inside the server have none.
 const visitorKey = req => ipKeyGenerator(String(req.headers['cf-connecting-ip'] || req.ip || ''));
 // One signed-in page load is about 15 requests; phones of one mobile network can share an address.
-app.use('/api', rateLimit({ windowMs: 60_000, limit: 300, standardHeaders: 'draft-8', legacyHeaders: false, keyGenerator: visitorKey, skip: req => MEDIA_PATH.test(req.path) || LIBRARY_PDF_PATH.test(req.path) || LIBRARY_PART_PATH.test(req.path) }));
-app.use('/api', rateLimit({ windowMs: 60_000, limit: 1500, standardHeaders: 'draft-8', legacyHeaders: false, keyGenerator: visitorKey, skip: req => !LIBRARY_PDF_PATH.test(req.path) }));
+app.use('/api', rateLimit({ windowMs: 60_000, limit: 300, standardHeaders: 'draft-8', legacyHeaders: false, keyGenerator: visitorKey, skip: req => MEDIA_PATH.test(req.path) }));
 
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 20 * 1024 * 1024, files: 10 } });
 const fail = (res, status, message) => res.status(status).json({ error: message });
@@ -658,7 +651,6 @@ function publicProduct(product) {
   };
 }
 // Buyer-to-seller chat is retired for Houtly single-store commerce; customer support chat remains active.
-registerLibraryRoutes(app, { supabase, authenticate, requireAdmin, upload, telegram, telegramStorageChatId, assertTelegramStorageConfig, uploadToTelegram, downloadTelegramDocumentBuffer, mediaProxyUrl, clean, fail });
 registerShoppingAssistant(app, { supabase, clean, fail, ratingsFor, publicProduct, productPublicMaxAgeMs: PRODUCT_PUBLIC_MAX_AGE_MS });
 
 async function fetchTelegramWithRetry(url, options, stage, maxAttempts = 3) {

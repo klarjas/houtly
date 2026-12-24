@@ -676,7 +676,6 @@ html[data-theme] body #view-category .hc-title { margin: 0 0 10px; color: var(--
 .hc-category-nav { margin-bottom: 14px; }
 @media (max-width: 767px) { .hc-category-nav { margin-bottom: 0; } }
 .hc-category-nav[hidden] { display: none; }
-#view-category.is-books-page :is(.hc-category-nav, .hc-title, .hc-back) { display: none; }
 .hc-cat-row { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(84px, 1fr); gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
 .hc-cat-row > * { display: grid; align-content: start; justify-items: center; gap: 4px; padding: 8px 2px; border-radius: 14px; color: var(--theme-text); font-size: 13px; line-height: 1.6; text-align: center; }
 .hc-cat-row :is(svg, .hs-cat-img) { width: 48px; height: 48px; }
@@ -703,9 +702,6 @@ html[data-theme] body #view-category #categoryFilterBadge:not([hidden]) { displa
 /* ---- Filters: brand, colour and «fits» as chips, discount as a switch ---- */
 /* Categories are chosen from the icon grid or the drawer, so the sidebar holds filters only. */
 html body #view-category:not(.is-books-page) aside.amazon-filter-sidebar #categorySubFilter:not([hidden]) { display: none; }
-
-/* the refund list button belongs to the retired books page */
-html body #view-category #libraryPaymentHistoryOpen[hidden] { display: none; }
 @media (max-width: 640px) {
   html body #view-category.filter-drawer-open aside.amazon-filter-sidebar > .hc-sort-group { order: 1; margin-top: 4px; }
 }
@@ -729,9 +725,6 @@ html[data-theme="dark"] .hc-drawer-cell { background: #2f2f2f; }
 .hc-drawer-go { color: var(--hs-accent); font-size: 18px; }
 .hc-drawer-cell:active { opacity: .7; }
 .hc-drawer-cell[aria-current], html[data-theme="dark"] .hc-drawer-cell[aria-current] { background: var(--theme-accent-soft); color: var(--hs-accent); font-weight: 600; }
-
-/* the closed book-posting panel must not shade the right edge of every page */
-html:not(.book-drawer-open) .book-drawer { box-shadow: none; }
 
 /* ---- Find us: no surface; phone, map and Facebook with their own icons ---- */
 .hc-contact-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 6px 0; }

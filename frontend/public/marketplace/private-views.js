@@ -461,36 +461,6 @@
         </div>
 
             </section>
-            <section class="admin-section-panel" data-admin-panel="library-payments" hidden>
-              <section id="adminLibraryPaymentPanel">
-                <div class="admin-chat-detail-content">
-                  <div class="admin-chat-detail-placeholder" id="libraryAdminDetailEmpty">
-                    <span data-icon="receipt" data-icon-size="28"></span>
-                    <b>ជ្រើសរើសសំណើទូទាត់</b>
-                    <small>ជ្រើសរើសធាតុពីបញ្ជីខាងឆ្វេង ដើម្បីមើលព័ត៌មានលម្អិត។</small>
-                  </div>
-                  <div id="libraryPaymentDetail" hidden></div>
-                  <section class="admin-chat-future-panel" id="libraryAdminBooksPanel" hidden>
-                    <span data-icon="book-open" data-icon-size="28"></span><h3>គ្រប់គ្រងសៀវភៅ</h3><p>ផ្នែកនេះនឹងត្រូវអនុវត្តនៅដំណាក់កាលបន្ទាប់។</p>
-                  </section>
-                  <section class="admin-chat-future-panel" id="libraryAdminUsersPanel" hidden>
-                    <span data-icon="users" data-icon-size="28"></span><h3>អ្នកប្រើប្រាស់</h3><p>ផ្នែកនេះនឹងត្រូវអនុវត្តនៅដំណាក់កាលបន្ទាប់។</p>
-                  </section>
-                  <section id="libraryAdminKhqrPanel" hidden>
-                    <div class="library-payment-admin-page-head"><h2 id="libraryPaymentAdminTitle">កំណត់ KHQR និងការទូទាត់</h2></div>
-                    <form id="libraryPaymentSettingsForm" class="library-payment-admin-form">
-                      <h3>ការកំណត់ KHQR</h3>
-                      <label><span class="label">តម្លៃសមាជិកភាព ១ ខែ (USD)</span><input class="field" id="libraryMonthlyPrice" type="number" min="0.01" step="0.01" required></label>
-                      <label><span class="label">ឈ្មោះអ្នកទទួល KHQR</span><input class="field" id="libraryKhqrRecipient" maxlength="120" required></label>
-                      <label><span class="label">រូប KHQR សកម្ម</span><input class="field" id="libraryKhqrFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
-                      <div id="libraryKhqrCurrent" class="library-payment-qr"></div>
-                      <button class="library-payment-submit" type="submit">រក្សាទុកការកំណត់</button>
-                    </form>
-                  </section>
-                  <p id="libraryPaymentAdminStatus" role="status" aria-live="polite"></p>
-                </div>
-              </section>
-            </section>
           </div>
         </div>
       </div>
@@ -663,80 +633,6 @@
           <button id="productSaveButton" class="pf-save" type="submit"><span>រក្សាទុក</span></button>
         </div>
       </form>
-    </section>
-  </div>
-` },
-    'book-post': { group: 'account', html: String.raw`
-<!-- «សៀវភៅ» post / edit (Admin shops only) -->
-  <div class="book-drawer-scrim" id="bookDrawerScrim"></div>
-  <aside class="book-drawer" id="bookDrawer" aria-label="ផុសសៀវភៅ" aria-hidden="true" inert>
-    <div class="book-drawer-head"><b id="bookDrawerTitle">ផុសសៀវភៅថ្មី</b><button type="button" class="book-x" id="bookDrawerClose" aria-label="បិទ">×</button></div>
-    <div class="book-drawer-body">
-      <label class="book-field"><span>ហាង</span><select id="bookShop" class="book-input" data-native-select data-user-content></select><small>ជំហានដំបូង៖ មានតែហាងរបស់ Admin ទេដែលអាចផុសសៀវភៅ</small></label>
-      <div class="book-field"><span>ក្របសៀវភៅ</span>
-        <div class="book-cover-edit"><div id="bookCoverPreview"></div><div class="book-cover-btns"><label class="book-ghost"><input type="file" id="bookCoverInput" accept="image/jpeg,image/png,image/webp" hidden><span>ជ្រើសរូបក្រប</span></label><button type="button" class="book-ghost" id="bookCoverClear">ប្រើពណ៌ស្វ័យប្រវត្តិ</button></div></div>
-        <small>JPG / PNG / WEBP · អាចកែពេលក្រោយបាន</small></div>
-      <div class="book-field"><span>ក្របក្នុងសៀវភៅ</span><small>ធីក ពេល PDF គ្មានក្រប — រូបនឹងបង្ហាញជាក្របពេលអាន</small>
-        <div class="book-ic">
-          <div class="book-ic-row"><label class="book-ic-tick"><input type="checkbox" id="bookFrontOn"><span>ក្របមុខ</span></label><div class="book-ic-ph" id="bookFrontPreview"></div><label class="book-ghost book-ic-pick"><input type="file" id="bookFrontInput" accept="image/jpeg,image/png,image/webp" hidden><span>រើសរូប</span></label></div>
-          <div class="book-ic-row"><label class="book-ic-tick"><input type="checkbox" id="bookBackOn"><span>ក្របក្រោយ</span></label><div class="book-ic-ph" id="bookBackPreview"></div><label class="book-ghost book-ic-pick"><input type="file" id="bookBackInput" accept="image/jpeg,image/png,image/webp" hidden><span>រើសរូប</span></label></div>
-        </div>
-        <small>ក្របមុខ៖ បើមិនរើសរូប ប្រើរូបក្របខាងលើ · ក្របក្រោយ៖ ត្រូវរើសរូប</small></div>
-      <div class="book-field"><span>អ្នកនិពន្ធ</span><small>ស្វែងរកអ្នកនិពន្ធដែលមានស្រាប់ ឬបង្កើតថ្មី (ឈ្មោះ + រូប)</small>
-        <div class="book-ap" id="bookAuthorPick"></div>
-        <div class="book-an" id="bookAuthorNew" hidden>
-          <div class="book-an-row"><label class="book-an-photo" id="bookAuthorNewPhoto"><input type="file" id="bookAuthorNewFile" accept="image/jpeg,image/png,image/webp" hidden><span><b aria-hidden="true">＋</b><em>រូបអ្នកនិពន្ធ</em></span></label>
-            <input id="bookAuthorNewName" class="book-input" maxlength="120" placeholder="ឈ្មោះអ្នកនិពន្ធ"></div>
-          <small>JPG / PNG / WEBP · រូបផ្ញើទៅ Telegram ដូចរូបក្រប</small>
-          <div class="book-an-acts"><button type="button" class="book-ghost" id="bookAuthorNewCancel">បោះបង់</button><button type="button" class="books-post" id="bookAuthorNewSave">បង្កើតអ្នកនិពន្ធ</button></div>
-        </div></div>
-      <label class="book-field"><span>ប្រភេទ (ស្លាកលើធ្នើ)</span><select id="bookCategory" class="book-input" data-native-select></select></label>
-      <section class="book-field book-pricing-fields">
-        <span>សិទ្ធិចូលអាន</span>
-        <div class="book-access-options" role="group" aria-label="សិទ្ធិចូលអាន">
-          <button type="button" class="book-access-option is-active" data-book-access-pick="free" aria-pressed="true">Free · អានឥតគិតថ្លៃ</button>
-          <button type="button" class="book-access-option" data-book-access-pick="paid" aria-pressed="false">Paid · ត្រូវបង់ប្រាក់</button>
-        </div>
-        <select id="bookAccessType" class="book-input book-access-native" aria-hidden="true" tabindex="-1" hidden><option value="free">Free · អានឥតគិតថ្លៃ</option><option value="paid">Paid · ត្រូវបង់ប្រាក់</option></select>
-        <button type="button" class="book-access-admin-open" id="bookAccessAdminOpen">⚙️ កំណត់ KHQR និងការទូទាត់</button>
-        <div class="book-price-row" id="bookPaidPriceFields" hidden>
-          <label><small>តម្លៃដើម (USD)</small><input class="book-input" id="bookOriginalPrice" type="number" min="0" step="0.01" placeholder="មិនចាំបាច់"></label>
-          <label><small>តម្លៃលក់ (USD) *</small><input class="book-input" id="bookSalePrice" type="number" min="0" step="0.01" placeholder="0.00"></label>
-        </div>
-      </section>
-      <div class="book-field"><span>ឯកសារ PDF តាមភាសា <em>*</em></span>
-        <small>សៀវភៅមួយ អាចមាន ១ ដល់ ៣ ភាសា។ ដាក់ PDF មួយក្នុងប្លុកនីមួយៗ (មិនលើស 200MB)។ ពេលកំពុងផុស ចុច «បង្រួមចុះ» ដើម្បីធ្វើការងារផ្សេង — % បង្ហាញលើក្របសៀវភៅ (កុំបិទ ឬ reload ទំព័រ)។</small>
-        <div class="book-slots" id="bookSlots"></div></div>
-      <p class="book-drawer-status" id="bookDrawerStatus" role="status"></p>
-    </div>
-    <div class="book-drawer-foot"><button type="button" class="book-delete" id="bookDrawerDelete" hidden>លុបសៀវភៅ</button><button type="button" class="book-ghost" id="bookDrawerCancel">បោះបង់</button><button type="button" class="book-ghost" id="bookDrawerMinimize" hidden>បង្រួមចុះ</button><button type="button" class="books-post" id="bookDrawerSave" disabled><span id="bookDrawerSaveLabel">ផុសសៀវភៅ</span></button></div>
-  </aside>
-
-
-  <div class="modal cart-drawer library-admin-settings-drawer admin-chat-drawer" id="adminDrawer" aria-hidden="true" inert>
-    <section class="cart-panel admin-chat-panel" role="dialog" aria-modal="true" aria-labelledby="libraryAdminSettingsTitle">
-      <header class="admin-chat-head">
-        <div class="admin-chat-heading"><span data-icon="shield" data-icon-size="18"></span><div><h2 id="libraryAdminSettingsTitle">គ្រប់គ្រងបណ្ណាល័យ</h2></div></div>
-        <div class="admin-chat-head-actions">
-          <button type="button" class="admin-chat-back" id="libraryAdminSettingsBack" aria-label="ត្រឡប់ទៅបញ្ជី">← បញ្ជី</button>
-          <button type="button" class="cart-close" id="libraryAdminSettingsClose" aria-label="បិទ"><span data-icon="x" data-icon-size="18"></span></button>
-        </div>
-      </header>
-      <div class="admin-chat-layout">
-        <aside class="admin-chat-list-col" aria-label="ម៉ឺនុយគ្រប់គ្រងបណ្ណាល័យ">
-          <nav class="admin-chat-tabs" aria-label="ផ្នែកបណ្ណាល័យ">
-            <button type="button" class="admin-chat-tab is-active" data-library-admin-tab="requests"><span data-icon="receipt" data-icon-size="17"></span><span>សំណើទូទាត់</span></button>
-            <button type="button" class="admin-chat-tab" data-library-admin-tab="books"><span data-icon="book-open" data-icon-size="17"></span><span>សៀវភៅ</span></button>
-            <button type="button" class="admin-chat-tab" data-library-admin-tab="users"><span data-icon="users" data-icon-size="17"></span><span>អ្នកប្រើប្រាស់</span></button>
-            <button type="button" class="admin-chat-tab" data-library-admin-tab="khqr"><span data-icon="qr-code" data-icon-size="17"></span><span>កំណត់ KHQR</span></button>
-          </nav>
-          <label class="admin-chat-search" id="libraryAdminSearchWrap"><span data-icon="search" data-icon-size="17"></span><input id="libraryAdminSearch" type="search" autocomplete="off" placeholder="ស្វែងរកសំណើទូទាត់..." aria-label="ស្វែងរកសំណើទូទាត់"></label>
-          <div class="admin-chat-list" id="libraryPaymentRequests" aria-live="polite"><p class="admin-chat-empty">កំពុងផ្ទុកសំណើទូទាត់…</p></div>
-        </aside>
-        <section class="admin-chat-detail-col" aria-label="ព័ត៌មានលម្អិត">
-          <div class="admin-chat-detail-mount" id="libraryAdminSettingsMount"></div>
-        </section>
-      </div>
     </section>
   </div>
 ` },
