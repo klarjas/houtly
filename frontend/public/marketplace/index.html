@@ -130,7 +130,7 @@
     #refreshSkeleton .skeleton{display:block;position:relative;overflow:hidden;background:var(--theme-surface-raised);border-radius:9px}
     #refreshSkeleton .skeleton::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,var(--theme-accent-soft),transparent);animation:refreshSkeletonShimmer 1.35s ease-in-out infinite}
     @keyframes refreshSkeletonShimmer{to{transform:translateX(100%)}}
-    .refresh-skeleton-header{height:72px;display:flex;align-items:center;gap:12px;padding:0 max(16px,calc((100vw - 1440px)/2));border-bottom:1px solid var(--theme-border);background:var(--theme-surface)}
+    .refresh-skeleton-header{height:72px;display:flex;align-items:center;gap:12px;padding:0 max(16px,calc((100vw - 1440px)/2));background:var(--theme-surface)}
     .refresh-skeleton-logo{width:38px;height:38px;flex:0 0 38px;border-radius:11px}
     .refresh-skeleton-brand{display:grid;gap:7px;width:115px;flex:0 0 115px}.refresh-skeleton-brand i:first-child{height:12px;width:78%}.refresh-skeleton-brand i:last-child{height:8px;width:58%}
     .refresh-skeleton-search{height:38px;flex:1;border-radius:20px}.refresh-skeleton-action{height:36px;width:86px;flex:0 0 86px;border-radius:10px}
@@ -166,19 +166,6 @@
     #refreshSkeleton .refresh-category-title i:last-child{height:34px;width:120px}
     #refreshSkeleton .refresh-category-chips{display:flex;gap:10px;margin-bottom:18px}
     #refreshSkeleton .refresh-category-chips i{height:34px;width:100px;border-radius:18px}
-    #refreshSkeleton .refresh-product-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:34px}
-    #refreshSkeleton .refresh-product-main{aspect-ratio:1.15;border-radius:14px}
-    #refreshSkeleton .refresh-product-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
-    #refreshSkeleton .refresh-product-thumbs i{aspect-ratio:1;border-radius:8px}
-    #refreshSkeleton .refresh-product-info{display:grid;align-content:start;gap:16px;padding:8px 0}
-    #refreshSkeleton .refresh-product-info>i{height:14px;width:90%}
-    #refreshSkeleton .refresh-product-info>i:nth-child(2){width:56%}
-    #refreshSkeleton .refresh-product-info>i:nth-child(3){width:36%}
-    #refreshSkeleton .refresh-product-price{height:38px;width:45%;margin:8px 0}
-    #refreshSkeleton .refresh-product-actions{display:flex;gap:12px;margin-top:8px}
-    #refreshSkeleton .refresh-product-actions i{height:44px;flex:1;border-radius:10px}
-    #refreshSkeleton .refresh-product-lower{margin-top:36px;display:grid;gap:16px}
-    #refreshSkeleton .refresh-product-lower>i{height:16px;width:160px}
     #refreshSkeleton .refresh-store-banner{height:190px;border-radius:14px}
     #refreshSkeleton .refresh-store-head{display:flex;align-items:center;gap:16px;margin:18px 0 24px}
     #refreshSkeleton .refresh-store-avatar{width:76px;height:76px;border-radius:50%;flex:none}
@@ -203,8 +190,6 @@
     @media(max-width:760px){
       #refreshSkeleton .refresh-category-layout{grid-template-columns:1fr}
       #refreshSkeleton .refresh-category-sidebar{display:none}
-      #refreshSkeleton .refresh-product-layout{grid-template-columns:1fr;gap:18px}
-      #refreshSkeleton .refresh-product-main{aspect-ratio:1.35}
       #refreshSkeleton .refresh-store-banner{height:125px}
       #refreshSkeleton .refresh-store-avatar{width:58px;height:58px}
       #refreshSkeleton .refresh-account-layout,#refreshSkeleton .refresh-dashboard-layout{grid-template-columns:1fr;gap:16px}
@@ -219,7 +204,6 @@
       #refreshSkeleton .refresh-category-chips i{flex:0 0 78px}
       #refreshSkeleton .refresh-store-head{gap:10px}
       #refreshSkeleton .refresh-store-follow{width:78px}
-      #refreshSkeleton .refresh-product-info{gap:12px}
     }
     #appSplashScreen .splash-content{display:flex;width:min(88vw,420px);max-width:88vw;flex-direction:column;align-items:center;text-align:center;gap:14px}
     #appSplashScreen .splash-brand-mark{width:92px;height:92px;flex:0 0 92px;display:grid;place-items:center;overflow:hidden;border-radius:0;background:transparent;font-size:42px;color:var(--theme-accent,#2563EB);font-weight:800}
@@ -317,10 +301,12 @@
           <div class="refresh-category-results"><div class="refresh-category-title"><i class="skeleton"></i><i class="skeleton"></i></div><div class="refresh-category-chips"><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></div><div class="refresh-skeleton-grid"><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><i class="skeleton"></i><b class="skeleton"></b></div></div></div>
         </div>
       </section>
+      <!-- Also shown while a product opens (renderProductDetailSkeleton() in app.js) -->
       <section class="refresh-page-skeleton" data-refresh-page="product">
-        <div class="refresh-crumb"><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></div>
-        <div class="refresh-product-layout"><div class="refresh-product-gallery"><div class="refresh-product-main skeleton"></div><div class="refresh-product-thumbs"><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></div></div><div class="refresh-product-info"><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><div class="refresh-product-price skeleton"></div><i class="skeleton"></i><i class="skeleton"></i><div class="refresh-product-actions"><i class="skeleton"></i><i class="skeleton"></i></div></div></div>
-        <div class="refresh-product-lower"><i class="skeleton"></i><i class="skeleton"></i><div class="refresh-skeleton-grid"><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><b class="skeleton"></b></div><div class="refresh-skeleton-card"><span class="skeleton"></span><i class="skeleton"></i><b class="skeleton"></b></div></div></div>
+        <div class="pd-sk">
+          <div class="pd-sk-photos"><div class="pd-sk-main skeleton"></div><div class="pd-sk-thumbs"><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></div></div>
+          <div class="pd-sk-info"><i class="skeleton is-title"></i><i class="skeleton is-meta"></i><i class="skeleton is-price"></i><i class="skeleton is-stock"></i><div class="pd-sk-buy"><i class="skeleton"></i><i class="skeleton"></i></div><div class="pd-sk-specs"><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></div></div>
+        </div>
       </section>
       <section class="refresh-page-skeleton" data-refresh-page="store">
         <div class="refresh-store-banner skeleton"></div><div class="refresh-store-head"><span class="refresh-store-avatar skeleton"></span><div><i class="skeleton"></i><i class="skeleton"></i></div><span class="refresh-store-follow skeleton"></span></div>

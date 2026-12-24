@@ -567,7 +567,6 @@ html[data-theme] #view-product .product-safety-note,
 html[data-theme] #view-product .product-reviews,
 html[data-theme] #view-product .product-related-section,
 html[data-theme] #view-product .product-review-form,
-html[data-theme] #view-product .product-detail-skeleton-panel,
 html[data-theme] #view-product .listing-poster-detail {
   color: var(--theme-text);
 }
@@ -728,13 +727,6 @@ html[data-theme="dark"] #view-product .text-slate-500,
 html[data-theme="dark"] #view-product .text-slate-600,
 html[data-theme="dark"] #view-product .text-slate-400 {
   color: var(--theme-muted);
-}
-html[data-theme] #view-product .product-detail-skeleton-page .skeleton,
-html[data-theme] #view-product .product-detail-skeleton-page [class*="skeleton"] {
-  background-color: var(--theme-surface-raised);
-}
-html[data-theme] #view-product .product-detail-skeleton-page .skeleton::after {
-  background: linear-gradient(90deg,transparent,color-mix(in srgb,var(--theme-heading) 15%,transparent),transparent);
 }
 
 
@@ -1623,8 +1615,6 @@ html[data-theme="colorful"] #telegramLoginWidgetWrap .telegram-login-label,
 html[data-theme="colorful"] .telegram-widget-panel>p {
   color: var(--theme-muted);
 }
-
-
 
 /* Canonical category and subcategory navigation */
 html[data-theme] .marketplace-category-page {

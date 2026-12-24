@@ -1088,3 +1088,9 @@ Requested by the owner after an audit of houtly.com. Frontend only; no backend, 
 - **No language or theme rows in the sign-in box** (owner; replaces that part of the 2026-12-22 entry in 13.22). Signed-in customers change both on the account page. Guests on phones change the language in the footer: «ភាសា» (icon and text) pushes ខ្មែរ / English / 中文 open below it (`#hsFootLang`, `openFootLang()` in `houtly-signboard.js`).
 - **«លក្ខខណ្ឌប្រើប្រាស់»** replaces the marketplace posting rules «ច្បាប់ការប្រើប្រាស់»: eight points about buying from the shop (`SITE_TERMS`, `openRules()` in `app.js`): account, prices, right model, orders, payment, delivery, receiving and warranty, privacy. The owner answers for what they promise; do not add days, fees or refunds he has not stated.
 - **Database:** the owner ran `20261202100000_recently_viewed.sql`, `20261207140000_buyer_addresses.sql` and `20261201120000_seller_review_images.sql`; before that «បានមើល», saved addresses and review photos could not be stored. Still not in the database, on purpose, because their features are retired: `saved_listings`, `shop_follows`, `moderation_actions`, `listing_reports`.
+
+## 13.33 Category drawer and loading blocks (owner 2026-12-24)
+
+- **Category drawer:** three pictures a row (`.hc-drawer-list`), «ទំនិញទាំងអស់» on one line above; replaces the two a row of 13.23.
+- **Loading blocks have no line under the header, no borders and no surfaces,** in both themes (replaces the thin line of 13.22, 2026-12-21).
+- **One product skeleton:** `.pd-sk` in `index.html`, shown on a reload and cloned by `renderProductDetailSkeleton()` in `app.js` while a product opens. Its blocks stand where the real photo, title, price and details will be; on phones the photo is edge to edge and there is no header, like the real page. The old `.product-detail-skeleton*` styles are deleted.
