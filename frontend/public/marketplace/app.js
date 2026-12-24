@@ -2006,6 +2006,14 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "សម្រាប់អតិថិជនរបស់ហាង Houtly": { 'zh-CN': "适用于 Houtly 的顾客", en: "For customers of the Houtly shop" },
   "បុគ្គលិក": { 'zh-CN': "员工", en: "Staff" },
   "បន្ថែមបុគ្គលិក": { 'zh-CN': "添加员工", en: "Add staff" },
+  "ព័ត៌មានដឹកជញ្ជូន និងទូទាត់": { 'zh-CN': "配送与付款信息", en: "Delivery and payment" },
+  "ជ្រើសរើសវិធីទូទាត់": { 'zh-CN': "选择付款方式", en: "Choose how to pay" },
+  "ទូទាត់ពេលទទួលទំនិញ": { 'zh-CN': "货到付款", en: "Pay on delivery" },
+  "KHQR / ផ្ទេរប្រាក់តាមធនាគារ": { 'zh-CN': "KHQR / 银行转账", en: "KHQR / bank transfer" },
+  "Bank Transfer · រង់ចាំការផ្ទៀងផ្ទាត់": { 'zh-CN': "银行转账 · 等待核实", en: "Bank Transfer · waits for verification" },
+  "បញ្ជាក់ការបញ្ជាទិញ": { 'zh-CN': "确认订单", en: "Place order" },
+  "កំពុងបញ្ជាទិញ...": { 'zh-CN': "正在下单...", en: "Placing order..." },
+  "ការបញ្ជាទិញនឹងរង់ចាំការផ្ទៀងផ្ទាត់។ ប្រព័ន្ធមិនទាន់មាន QR Code របស់អ្នកលក់ក្នុងព័ត៌មានហាងទេ។ សូមទាក់ទងអ្នកលក់ដើម្បីទទួល KHQR ឬព័ត៌មានគណនីផ្ទេរប្រាក់។": { 'zh-CN': "订单将等待核实。店铺信息中暂无收款二维码，请联系商家获取 KHQR 或转账账户。", en: "The order waits for verification. The shop has no QR code here yet. Please contact the shop for its KHQR or bank account." },
   "@username, Telegram ID ឬអ៊ីមែល": { 'zh-CN': "@username、Telegram ID 或邮箱", en: "@username, Telegram ID or e-mail" },
   "ឈ្មោះ (មិនចាំបាច់)": { 'zh-CN': "姓名（可选）", en: "Name (optional)" },
   "គាត់ត្រូវចូលគណនី Houtly ម្តងជាមុនសិន។ បើប្រើ @username ត្រូវចូលដោយ Telegram។": { 'zh-CN': "对方需先登录一次 Houtly。使用 @username 时，须用 Telegram 登录。", en: "They must sign in to Houtly once first. For @username, sign in with Telegram." },
@@ -13963,7 +13971,7 @@ function ensureCheckoutModal() {
         </fieldset>
         <p id="checkoutPaymentNote" class="checkout-payment-note" hidden>ការបញ្ជាទិញនឹងរង់ចាំការផ្ទៀងផ្ទាត់។ ប្រព័ន្ធមិនទាន់មាន QR Code របស់អ្នកលក់ក្នុងព័ត៌មានហាងទេ។ សូមទាក់ទងអ្នកលក់ដើម្បីទទួល KHQR ឬព័ត៌មានគណនីផ្ទេរប្រាក់។</p>
         <div class="flex justify-between pt-2 font-bold"><span>សរុប</span><span id="checkoutTotal"></span></div>
-        <button id="checkoutSubmit" class="brand-gradient w-full rounded-full py-3 text-xs font-bold text-white">បញ្ជាក់ការបញ្ជាទិញ</button>
+        <button id="checkoutSubmit" class="w-full">បញ្ជាក់ការបញ្ជាទិញ</button>
       </form>
     </section>`;
     document.body.appendChild(wrap);
