@@ -1202,7 +1202,7 @@ Approved from live demos («អនុញ្ញាតទាំងពីរ»). Ph
 - **No telephone numbers in the header:** «លេខគួរដកចេញព្រោះមានខាងក្រោមហើយ». The two numbers and the «ហៅ» icon are deleted; the footer keeps the numbers, for a tap to call.
 - **Home:** beside the sign stands a small search box (`.hs-mini-search`): light 1px border, the icon on the right, and names of real products that take turns every 3.2 s (the old one rolls up and fades, the next comes from below). Codes such as «3311ffe» or «002» are left out (`isRealName()`), at most 12 names. Reduced motion: the first name stays. Under 346px wide only the icon shows.
 - **A tap** opens the search row in the place and height of the sign: «‹», the box, «ស្វែងរក». The name shown is the placeholder, and an empty search looks for it. «‹», Escape, a chosen product or a search closes the row.
-- **Bottom bar:** on home its fifth button is «គណនី» (`.hs-nav-account`, with the unread dot), because search is above. **Every other page keeps the bar as it was, with «ស្វែងរក»** (owner: «ការ search គឺមានតែនៅទំព័រដើមទេ ទំព័រផ្សេងនៅដូចចាស់»); there it opens the home page and the search row, as before. From 640px, where the bottom bar is gone, the account icon stays in the header beside the box.
+- **Bottom bar:** on home its fifth button is «គណនី» (`.hs-nav-account`, with the unread dot), because search is above. **Every other page keeps the bar as it was, with «ស្វែងរក»** (owner: «ការ search គឺមានតែនៅទំព័រដើមទេ ទំព័រផ្សេងនៅដូចចាស់»); there it opens the search row over the page that is open (13.45; before, it went to the home page). From 640px, where the bottom bar is gone, the account icon stays in the header beside the box.
 - Turned down on the demos: a heart in the header or the bar (saved items are on the account page), chat in the header (other phone pages have no header).
 
 | Location | Purpose |
@@ -1219,3 +1219,19 @@ Reported as «សំណើមិនជោគជ័យ (429)» on refresh; approv
 - **Server (`backend/server.js`):** 300 requests a minute per visitor for `/api` (was 120). Photos (`MEDIA_PATH`) no longer count there; they keep their own 600. `visitorKey()` tells visitors apart by Cloudflare's `CF-Connecting-IP`, because the nearest forwarded address on Render can be a proxy shared by many. Sign-in, code and Telegram limits are unchanged.
 - **Site (`app.js`):** a read that gets 429 waits as long as the server asks (`Retry-After`, at most a minute), then asks again by itself (`fetchPatiently()`), the settings included, so a page is never left empty or signed out. A save is not repeated: it shows a plain message in the visitor's language.
 - **One request instead of two** while a page starts: `/api/me` (`identityLoad`), orders (`loadOrdersShared()`), highlights (`homeHighlightsLoad`), online count. Do not add a request to every page load without need: signed in, a page takes 13–16.
+
+## 13.45 Owner decision — category page: search stays, one button width, faster refresh (2026-12-25)
+
+Owner: «បញ្ហាកន្លែងប្រភេទ រីករួមពេល refresh … ចុច icon search ហេតុរត់ទៅទំព័រដើម»; approved with «អនុញ្ញាតទាំងអស់». Frontend only; no backend, table or SQL change.
+
+- **Search on phones:** on every page the «ស្វែងរក» button of the bottom bar opens the search row over the page that is open and never leaves it. «‹» and Escape close it where the visitor was; another bottom-bar button or Back (with an empty box) closes it too. Submitting still opens the category page with the results.
+- **«ប្រភេទ» in the search box (≥768px):** always 152px; a long name ends with «…». On a refresh the name from before shows at once (`sessionStorage` `houtly.catName`, per address).
+- **Category page load:** the start script asks for the product list at once (`window.__houtlyList`, used once by `loadProducts()`), and `boot()` opens the category when the sign-in is known, without waiting for the profile.
+- **Home skeleton:** two heads over the newest rows (side by side from 1024px, one under the other below), then the shop heading. The banner height is the one seen last time at this width (`localStorage` `houtly.homeTop`), else 320px from 1024px: it follows the category panel beside it.
+
+| Location | Purpose |
+|---|---|
+| `houtly-signboard.js` — `setSearchOpen()`, `dropSearch()`, `syncCategoryButton()` | Search row and category button |
+| `app.js` — `boot()` `openFirstCategory()`, `loadProducts()` | Early category list |
+| `index.html` — start script, `shapes` | Early request, home skeleton |
+| Tests | `npm run check`, `npm run translation:scan`, `npm run build`; Playwright with mocked `/api/**`: 320–1920px, both themes, three languages, guest / signed in |

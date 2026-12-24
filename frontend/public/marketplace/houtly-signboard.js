@@ -159,7 +159,10 @@
     const value = openCategory(), name = $id('hsCategoryName');
     if (!name) return;
     const item = value && homeCats({ withHidden: true }).find(cat => cat.value === value), html = item ? catName(item) : esc(T('ប្រភេទ'));
+    // While a category page is still opening, the name from before the refresh stays.
+    if (!item && /^\/category\/[^/]+\/[^/]+/.test(location.pathname) && !document.documentElement.classList.contains('document-refresh-ready')) return;
     if (name.dataset.html !== html) { name.innerHTML = html; name.dataset.html = html; }
+    try { sessionStorage.setItem('houtly.catName', JSON.stringify([location.pathname, name.textContent])); } catch {}
     document.querySelectorAll('#hsCategoryMenu [data-home-subcategory]').forEach(button => button.setAttribute('aria-current', String(button.dataset.homeSubcategory === (value || (document.querySelector('#view-category.active') ? 'all' : ''))))); 
   }
   function toggleCategoryMenu(open) {
@@ -283,12 +286,15 @@
   }
   document.querySelectorAll('[data-search-toggle]').forEach(toggle => toggle.addEventListener('click', () => {
     const header = document.querySelector('body > header.hd');
-    // Pages without the header on phones (account): go to the home page and search there.
-    if (!header?.getClientRects().length) { void showView('home'); setSearchOpen(true); return; }
-    setSearchOpen(!header.classList.contains('is-search-open'));
+    // Pages without the header on phones show only the search row, over the page that is open (owner 2026-12-25).
+    if (header) setSearchOpen(!header.classList.contains('is-search-open'));
   }));
   const closeSearch = () => { setSearchOpen(false); [...document.querySelectorAll('[data-search-toggle]')].find(toggle => toggle.offsetParent)?.focus({ preventScroll: true }); };
   $id('hsSearchBack')?.addEventListener('click', closeSearch);
+  // The row belongs to the page it was opened on: another page, or Back, closes it.
+  const dropSearch = () => { if (PHONE.matches && !$id('searchInput')?.value) setSearchOpen(false); };
+  window.addEventListener('popstate', dropSearch);
+  document.addEventListener('click', event => { if (event.target.closest('#mobileMarketNav > :not([data-search-toggle])')) setSearchOpen(false); }, true);
   $id('searchForm')?.addEventListener('submit', () => {
     if (!PHONE.matches) return;
     const input = $id('searchInput');
