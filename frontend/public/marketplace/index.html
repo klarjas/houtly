@@ -149,6 +149,46 @@
     #refreshCover>.pd-sk{position:absolute;top:calc(var(--refresh-top,0px) + 28px);right:0;left:0;box-sizing:border-box;width:min(100%,var(--hs-frame,1440px));margin-inline:auto}
     @media(min-width:768px){#refreshCover>.pd-sk{padding-inline:40px}}
     @media(max-width:640px){#refreshCover>.pd-sk{top:0}}
+    /* Between a phone and a wide screen the real page has one column: photo, small photos, then the details */
+    @media(min-width:768px) and (max-width:1023px){
+      #refreshCover>.pd-sk{grid-template-columns:minmax(0,1fr);gap:28px}
+      #refreshCover .pd-sk-photos{grid-template-columns:minmax(0,1fr)}
+      #refreshCover .pd-sk-main{grid-column:1}
+      #refreshCover .pd-sk-thumbs{grid-template-columns:repeat(auto-fill,60px)}
+      #refreshCover .pd-now .pd-sk-info{margin-top:105px}
+    }
+    /* The product itself in that first moment (#productPreview): sizes and places of the real page */
+    .pd-now p{margin:0}
+    .pd-now img{display:block;width:100%;height:100%;object-fit:contain}
+    .pd-now .pd-sk-main{overflow:hidden;border-radius:8px;background:var(--hs-soft)}
+    .pd-now .pd-sk-thumbs>img{aspect-ratio:1;border-radius:8px;object-fit:cover}
+    .pd-now-title{color:var(--theme-heading);font:600 24px/1.4 var(--font-text);overflow-wrap:anywhere}
+    .pd-now-price{display:flex;align-items:center;gap:12px;font-family:var(--font-text)}
+    .pd-now-price b{color:var(--hs-price);font-size:30px;font-weight:700;line-height:33px}
+    .pd-now-price s{color:var(--theme-muted);font-size:17px}
+    .pd-now-price em{color:var(--hs-off);font-style:normal;font-weight:600}
+    @media(min-width:768px){
+      .pd-now .pd-sk-info{gap:0;padding:22px 24px;border-radius:8px;background:var(--hs-soft)}
+      .pd-now .is-crumbs{width:45%;margin:3px 0 23px}
+      .pd-now .is-meta{margin:19px 0 34px}
+      .pd-now .is-price,.pd-now-price{height:33px}
+      .pd-now .is-stock{margin:22px 0}
+      .pd-now .pd-sk-thumbs{align-content:start}
+    }
+    @media(min-width:1024px){.pd-now .pd-sk-thumbs{gap:10px;padding:4px 5px}}
+    @media(max-width:767px){
+      .pd-now .pd-sk-info{gap:8px;background:var(--theme-surface)}
+      html body #refreshCover .pd-now .is-crumbs.skeleton{display:none}
+      .pd-now .pd-sk-thumbs{display:flex;overflow:hidden}
+      .pd-now .pd-sk-main{border-radius:0}
+      .pd-now .pd-sk-main img,.pd-now .pd-sk-thumbs>img{object-fit:cover}
+      .pd-now .pd-sk-thumbs>img{flex:none;width:29.05vw;height:auto;aspect-ratio:4/3;border-radius:6px}
+      .pd-now-title{color:var(--theme-text);font-size:20px;font-weight:700}
+      .pd-now-price b{font-size:24px;line-height:41px}
+      .pd-now-price s{font-size:14px}
+      .pd-now-price em{font-size:13px}
+      .pd-now-price{gap:8px}
+    }
     @keyframes refreshSpin{to{transform:rotate(360deg)}}
     @media(prefers-reduced-motion:reduce){.refresh-spin i{animation-duration:2.4s}}
     #appSplashScreen .splash-content{display:flex;width:min(88vw,420px);max-width:88vw;flex-direction:column;align-items:center;text-align:center;gap:14px}
@@ -221,6 +261,17 @@
       document.documentElement.dataset.initialStoreId = storeId;
       document.documentElement.dataset.initialCategory = categoryId;
       document.documentElement.classList.add('route-restoring');
+      // The product is asked for at once, not after the settings and the account; openProduct() in app.js takes this answer.
+      // The kept sign-in goes with it, so the shop's own visits are still not counted.
+      if (initial === 'product' && productId && !listingType && window.fetch) {
+        var headers = {};
+        try {
+          var key = Object.keys(localStorage).find(function (name) { return /^sb-.+-auth-token$/.test(name); });
+          var token = key && JSON.parse(localStorage.getItem(key)).access_token;
+          if (token) headers.Authorization = 'Bearer ' + token;
+        } catch (e) {}
+        window.__houtlyProduct = { id: productId, at: Date.now(), product: fetch('/api/products/' + encodeURIComponent(productId), { headers: headers, cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) };
+      }
       // Fail open if the application bundle is delayed or fails to initialize.
       window.__houtlyRouteRestoreSafetyTimer = window.setTimeout(function () {
         document.documentElement.classList.remove('route-restoring');
@@ -239,15 +290,22 @@
           <div class="pd-sk-info"><i class="skeleton is-title"></i><i class="skeleton is-meta"></i><i class="skeleton is-price"></i><i class="skeleton is-stock"></i><div class="pd-sk-buy"><i class="skeleton"></i><i class="skeleton"></i></div><div class="pd-sk-specs"><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></div></div>
         </div>
   </template>
+  <!-- product:preview -->
   <script>
     (function () {
       // A refresh shows the page as it was last seen in this tab (saveLastPage() in app.js) under the spinner, until the new one is ready.
       // It is a picture only: a frame without scripts that cannot be pressed. It stays stored until a newer page is kept, so refreshing twice shows it again.
-      // A product with no page to show (a link, a new tab) gets the product's soft blocks instead of an empty page.
-      var root = document.documentElement, cover = document.getElementById('refreshCover');
+      // A product with no page to show (a link, a new tab) gets its photo, name and price when the server could write them
+      // into the page (#productPreview, src/lib/product-preview.ts), else the product's soft blocks. Never an empty page.
+      var root = document.documentElement, cover = document.getElementById('refreshCover'), preview = document.getElementById('productPreview');
+      var early = window.__houtlyProduct;
+      if (early && preview && preview.dataset.vendor) {
+        early.vendor = preview.dataset.vendor;
+        early.ratings = fetch('/api/vendors/' + encodeURIComponent(early.vendor) + '/ratings', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      }
       var blocks = function () {
         if (root.dataset.initialView !== 'product') return;
-        cover.append(document.getElementById('productSkeleton').content.cloneNode(true));
+        cover.append((preview || document.getElementById('productSkeleton')).content.cloneNode(true));
         cover.classList.add('has-blocks');
       };
       try {
