@@ -135,8 +135,9 @@
     html.document-refresh.document-refresh-ready #refreshCover{z-index:49;opacity:0;visibility:hidden;pointer-events:none}
     .refresh-last{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none}
     .refresh-last.is-shown{opacity:1}
-    .refresh-spin{position:absolute;top:calc(var(--refresh-top,0px) + 14px);left:50%;display:grid;width:44px;height:44px;margin-left:-22px;place-items:center;border:1px solid var(--theme-border);border-radius:50%;background:var(--theme-surface)}
-    .refresh-spin i{width:20px;height:20px;border:2.5px solid transparent;border-top-color:var(--theme-accent);border-right-color:var(--theme-accent);border-radius:50%;animation:refreshSpin .8s linear infinite}
+    .refresh-spin{position:absolute;top:calc(var(--refresh-top,0px) + 14px);left:50%;display:grid;width:44px;height:44px;margin-left:-22px;place-items:center;border-radius:50%;background:rgb(255 255 255/.35);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+    html[data-theme="dark"] .refresh-spin{background:rgb(0 0 0/.3)}
+    .refresh-spin i{width:24px;height:24px;border:3px solid transparent;border-top-color:var(--theme-accent);border-right-color:var(--theme-accent);border-radius:50%;animation:refreshSpin .8s linear infinite}
     /* Phones: only the home page has the header; product, Admin and stock pages have no bottom bar (style.css) */
     @media(max-width:640px){
       html:not([data-initial-view="home"]) .refresh-spin{top:14px}
