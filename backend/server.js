@@ -2,7 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
-import rateLimit from 'express-rate-limit';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import multer from 'multer';
 import sharp from 'sharp';
 import next from 'next';
@@ -44,8 +44,14 @@ app.use(express.json({ limit: '1mb' }));
 const LIBRARY_PDF_PATH = /^\/library\/books\/[^/]+\/[a-z]{2}\/pdf$/;
 // Admin posting a book sends many 2 MB parts (signed in, Admin only), so they do not count either.
 const LIBRARY_PART_PATH = /^\/admin\/library\/books\/[^/]+\/versions\/[a-z]{2}\/parts$/;
-app.use('/api', rateLimit({ windowMs: 60_000, limit: 120, standardHeaders: 'draft-8', legacyHeaders: false, skip: req => req.path.startsWith('/media/telegram/') || LIBRARY_PDF_PATH.test(req.path) || LIBRARY_PART_PATH.test(req.path) }));
-app.use('/api', rateLimit({ windowMs: 60_000, limit: 1500, standardHeaders: 'draft-8', legacyHeaders: false, skip: req => !LIBRARY_PDF_PATH.test(req.path) }));
+// Photos have their own limit too (telegramMediaRateLimit): a page full of them must not use up the visitor's requests.
+const MEDIA_PATH = /^\/media\/(?:image|telegram|download)\//;
+// Every visit reaches Render through Cloudflare, so the nearest forwarded address can be Cloudflare's own, shared by many
+// visitors. Cloudflare writes the visitor's address itself (a sent one is replaced); requests inside the server have none.
+const visitorKey = req => ipKeyGenerator(String(req.headers['cf-connecting-ip'] || req.ip || ''));
+// One signed-in page load is about 15 requests; phones of one mobile network can share an address.
+app.use('/api', rateLimit({ windowMs: 60_000, limit: 300, standardHeaders: 'draft-8', legacyHeaders: false, keyGenerator: visitorKey, skip: req => MEDIA_PATH.test(req.path) || LIBRARY_PDF_PATH.test(req.path) || LIBRARY_PART_PATH.test(req.path) }));
+app.use('/api', rateLimit({ windowMs: 60_000, limit: 1500, standardHeaders: 'draft-8', legacyHeaders: false, keyGenerator: visitorKey, skip: req => !LIBRARY_PDF_PATH.test(req.path) }));
 
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 20 * 1024 * 1024, files: 10 } });
 const fail = (res, status, message) => res.status(status).json({ error: message });
@@ -1639,7 +1645,7 @@ app.use('/api', async (req, res, nextMiddleware) => {
 });
 
 // Image traffic is isolated from the normal API budget so catalogue grids do not consume the API quota.
-const telegramMediaRateLimit = rateLimit({ windowMs: 60_000, limit: 600, standardHeaders: 'draft-8', legacyHeaders: false });
+const telegramMediaRateLimit = rateLimit({ windowMs: 60_000, limit: 600, standardHeaders: 'draft-8', legacyHeaders: false, keyGenerator: visitorKey });
 // Permanent backend media URLs; Telegram file paths are cached briefly and refreshed when stale.
 // Cambodia official village-level location dataset stored as a Telegram document.
 const CAMBODIA_GEO_SETTING_KEY = 'cambodia_geo_locations';

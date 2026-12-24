@@ -1214,3 +1214,11 @@ Approved from live demos («អនុញ្ញាតទាំងពីរ»). Ph
 | `houtly-signboard.js` — `syncMiniNames()`, `showMiniName()`, `setSearchOpen()`, `closeSearch()` | Names from `state.products` (called by `syncProducts()`), opening and closing |
 | `houtly-signboard.css` — «Home on phones (owner 2026-12-24)» | Styles |
 | Tests | `npm run check`, `npm run translation:scan`; Playwright with mocked `/api/**`: 320–767px, both themes, three languages, guest / signed in |
+
+## 13.44 Too many requests (429) — limits and quiet waiting (owner 2026-12-24)
+
+Reported as «សំណើមិនជោគជ័យ (429)» on refresh; approved with «អនុញ្ញាតទាំងពីរ រួម backend». No table or SQL change.
+
+- **Server (`backend/server.js`):** 300 requests a minute per visitor for `/api` (was 120). Photos (`MEDIA_PATH`) no longer count there; they keep their own 600. `visitorKey()` tells visitors apart by Cloudflare's `CF-Connecting-IP`, because the nearest forwarded address on Render can be a proxy shared by many. Sign-in, code and Telegram limits are unchanged.
+- **Site (`app.js`):** a read that gets 429 waits as long as the server asks (`Retry-After`, at most a minute), then asks again by itself (`fetchPatiently()`), the settings included, so a page is never left empty or signed out. A save is not repeated: it shows a plain message in the visitor's language.
+- **One request instead of two** while a page starts: `/api/me` (`identityLoad`), orders (`loadOrdersShared()`), highlights (`homeHighlightsLoad`), online count. Do not add a request to every page load without need: signed in, a page takes 13–16.
