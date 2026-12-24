@@ -2025,6 +2025,11 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "មើលការបញ្ជាទិញ": { 'zh-CN': "查看订单", en: "View my order" },
   "សួរ": { 'zh-CN': "咨询", en: "Ask" },
   "សួរអំពីការបញ្ជាទិញ": { 'zh-CN': "咨询订单", en: "Asking about order" },
+  "ដុំ": { 'zh-CN': "个", en: "pcs" },
+  "ស្ថានភាពទូទាត់": { 'zh-CN': "付款状态", en: "Payment status" },
+  "ចំណាំ": { 'zh-CN': "备注", en: "Note" },
+  "ទំនិញផ្សេងទៀត": { 'zh-CN': "更多商品", en: "More products" },
+  "រកមិនឃើញការបញ្ជាទិញនេះទេ។": { 'zh-CN': "找不到此订单。", en: "This order was not found." },
   "@username, Telegram ID ឬអ៊ីមែល": { 'zh-CN': "@username、Telegram ID 或邮箱", en: "@username, Telegram ID or e-mail" },
   "ឈ្មោះ (មិនចាំបាច់)": { 'zh-CN': "姓名（可选）", en: "Name (optional)" },
   "គាត់ត្រូវចូលគណនី Houtly ម្តងជាមុនសិន។ បើប្រើ @username ត្រូវចូលដោយ Telegram។": { 'zh-CN': "对方需先登录一次 Houtly。使用 @username 时，须用 Telegram 登录。", en: "They must sign in to Houtly once first. For @username, sign in with Telegram." },
@@ -8832,7 +8837,7 @@ function accountOrderRow(o, withSteps = false) {
   const label = (ORDER_STATUS_LABELS[o.status] || [o.status || '—'])[0];
   const ask = withSteps ? `<button type="button" class="hs-order-ask" data-order-ask="${esc(o.id)}">${ic('chat', 16)}<span>សួរ</span></button>` : '';
   const steps = withSteps && ORDER_STATUS_LABELS[o.status] && o.status !== 'cancelled' ? orderStepsHtml(o.status) : '';
-  return `<div class="hs-order">${buyerItemThumb(first)}<span class="hs-order-main"><b data-user-content>${esc(first.products?.title || 'ទំនិញ')}${items.length > 1 ? ' +' + (items.length - 1) : ''}</b><small>#${esc(String(o.id || '').slice(0, 8).toUpperCase())} · ${esc(fmtDate(o.created_at))}</small></span><span class="hs-order-side"><strong>${money(o.total)}</strong>${steps && o.status !== 'paid' ? '' : `<span class="hs-order-st${o.status === 'cancelled' ? ' is-off' : ''}">${ic(ORDER_STATUS_ICONS[o.status] || 'clock', 16)}<span>${esc(label)}</span></span>`}${ask}</span>${steps}</div>`;
+  return `<div class="hs-order" data-order-open="${esc(o.id)}">${buyerItemThumb(first)}<button type="button" class="hs-order-main"><b data-user-content>${esc(first.products?.title || 'ទំនិញ')}${items.length > 1 ? ' +' + (items.length - 1) : ''}</b><small>#${esc(String(o.id || '').slice(0, 8).toUpperCase())} · ${esc(fmtDate(o.created_at))}</small></button><span class="hs-order-side"><strong>${money(o.total)}</strong>${steps && o.status !== 'paid' ? '' : `<span class="hs-order-st${o.status === 'cancelled' ? ' is-off' : ''}">${ic(ORDER_STATUS_ICONS[o.status] || 'clock', 16)}<span>${esc(label)}</span></span>`}${ask}</span>${steps}</div>`;
 }
 
 // ===== Account home (buyer): in progress · to review · buy again · new from followed shops =====
@@ -9050,6 +9055,8 @@ document.addEventListener('click', event => {
     if ($('accSheet')?.open) leaveAccSheet(chat); else chat();
     return;
   }
+  const openOrder = t.closest?.('[data-order-open]');
+  if (openOrder) { void window.HoutlyOrder?.open(openOrder.dataset.orderOpen); return; }
   const go = t.closest?.('#view-profile [data-acc-go]');
   if (go) { state.profileTab = go.dataset.accGo; void renderProfileTab(); if (!ACC_PHONE.matches) window.scrollTo({ top: 0 }); return; }
   const post = t.closest?.('#view-profile [data-acc-post]');

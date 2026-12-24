@@ -84,11 +84,18 @@
     }
     return null;
   }
+  // The order as one card: first product, total and how many. The total comes from the order itself, never from
+  // the message, because a customer writes the message.
+  let askedOrders = 0;
   function orderHtml(ask) {
-    return `<div class="sc-order"><button type="button" class="sc-order-no" data-chat-order><small>សួរអំពីការបញ្ជាទិញ</small> <b data-user-content>#${esc(ask.order)}</b></button>${ask.items.map(item => {
-      const p = item.id ? productOf(item) : null, photo = p && productImage(p), tag = item.id ? 'button' : 'div';
-      return `<${tag} ${item.id ? `type="button" data-chat-product="${esc(item.id)}"` : ''} class="sc-item"><span class="sc-item-pic">${photo ? `<img src="${esc(photo)}" alt="">` : ''}</span><span class="sc-item-text"><b data-user-content>${esc(item.title)}</b><small class="sc-item-n" data-user-content>× ${item.quantity}</small></span></${tag}>`;
-    }).join('')}${ask.more ? `<small class="sc-item-n" data-user-content>+${ask.more}</small>` : ''}</div>`;
+    const view = window.HoutlyOrder, order = view?.find(ask.order), first = ask.items[0], items = order ? view.itemsOf(order) : ask.items;
+    if (!order && view && (!admin || can('orders')) && Date.now() - askedOrders > 30000) {
+      askedOrders = Date.now();
+      view.load().then(() => { if (isOpen()) { if (messages) drawMessages(); if (about?.order) syncAbout(); } }).catch(() => {});
+    }
+    const p = first.id ? productOf(first) : null, photo = items[0]?.photo || (p && productImage(p));
+    const pieces = order || !ask.more ? items.reduce((sum, item) => sum + item.quantity, 0) : 0;
+    return `<button type="button" class="sc-order" data-chat-order="${esc(ask.order)}"><span class="sc-order-no"><b>សួរអំពីការបញ្ជាទិញ</b> <small data-user-content>#${esc(ask.order)}</small></span><span class="sc-item"><span class="sc-item-pic">${photo ? `<img src="${esc(photo)}" alt="">` : ''}</span><span class="sc-item-text"><span class="sc-order-name" data-user-content>${esc(items[0]?.title || first.title)}</span><span data-user-content>${order ? `<b class="sc-order-sum">${money(order.total)}</b> ` : ''}<small class="sc-item-n">${esc(view.countText(order ? items.length : items.length + ask.more, pieces))}</small></span></span></span></button>`;
   }
   function cardHtml(ask) {
     if (ask.order) return orderHtml(ask);
@@ -242,15 +249,6 @@
     closeChat();
     if (!here) setTimeout(() => void openProduct(id), 60);  // after the panel's own Back step
   }
-  function showOrders() {
-    if (admin && !can('orders')) return;
-    const shop = admin;
-    closeChat();
-    setTimeout(() => {
-      if (shop) state.adminPanel = 'orders'; else { state.orderFilter = 'all'; state.profileTab = 'history'; }
-      void Promise.resolve(showView(shop ? 'admin' : 'profile')).then(() => { if (shop) switchAdminPanel('orders'); else void renderProfileTab(); });
-    }, 60);
-  }
   function closeChat() {
     if (!isOpen()) return;
     clearTimeout(pollTimer);
@@ -260,6 +258,7 @@
     opener?.focus?.({ preventScroll: true }); opener = null;
   }
   window.openHoutlySupportChat = openChat;
+  window.closeHoutlySupportChat = () => { const was = isOpen(); closeChat(); return was; };
 
   /* ---------- Sending: the message shows at once ---------- */
   async function post(message) {
@@ -299,7 +298,8 @@
     if (t.closest('[data-chat-about-x]')) { dropAbout(); return; }
     const item = t.closest('[data-chat-product]');
     if (item) { showProduct(item.dataset.chatProduct); return; }
-    if (t.closest('[data-chat-order]')) { showOrders(); return; }
+    const order = t.closest('[data-chat-order]');
+    if (order) { if (admin && !can('orders')) toast('អ្នកមិនមានសិទ្ធិធ្វើការនេះទេ។', 'warning'); else void window.HoutlyOrder?.open(order.dataset.chatOrder); return; }
     const retry = t.closest('[data-chat-retry]');
     if (retry) { const message = messages?.find(m => m.id === retry.dataset.chatRetry); if (message && !message.sending) void post(message); }
   });
@@ -308,7 +308,7 @@
     const face = event.target.closest?.('.tg-av:not(.is-logo)');
     if (face) { const holder = document.createElement('div'); holder.innerHTML = faceOf(event.target.alt, '', '', face.classList.contains('tg-av-xs') ? 'tg-av-xs' : ''); face.replaceWith(holder.firstChild); }
   }, true);
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && isOpen()) closeChat(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && isOpen() && !document.querySelector('#orderView[open]')) closeChat(); });
   PHONE.addEventListener?.('change', () => { if (isOpen()) closeChat(); });
   window.addEventListener('houtly:locale-change', () => { if (isOpen()) { drawHead(); drawMessages(); if (admin) drawRows(); } });
 
