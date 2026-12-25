@@ -17005,6 +17005,7 @@ async function boot() {
       state.supabase.auth.onAuthStateChange((event, session) => {
         const revision = ++state.authRevision;
         const sessionSnapshot = session || null;
+        document.documentElement.classList.toggle('hs-member', Boolean(sessionSnapshot));
         const previousUserId = state.session?.user?.id || null;
         const nextUserId = sessionSnapshot?.user?.id || null;
         state.session = sessionSnapshot;
