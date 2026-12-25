@@ -4217,7 +4217,6 @@ async function renderAppSplashScreen() {
   screen.style.backgroundPosition = 'center';
   screen.classList.toggle('has-sign', window.houtlySplashUsesSign(b, b.splashTitle || b.siteTitle || 'Houtly'));
   if ($('appSplashTitle')) $('appSplashTitle').textContent = b.splashTitle || b.siteTitle || 'Houtly';
-  if ($('appSplashSubtitle')) $('appSplashSubtitle').textContent = b.splashSubtitle || b.siteSubtitle || '';
   const logo = $('appSplashLogo');
   if (logo) {
     const source = new URL(logoUrl || DEFAULT_BRAND_LOGO, location.href).href;
@@ -4282,6 +4281,12 @@ function productDescriptionParts(product = {}) {
   const boundary = Math.max(clipped.lastIndexOf(' '), clipped.lastIndexOf('\n'));
   const short = (boundary > 80 ? clipped.slice(0, boundary) : clipped).replace(/[\s,;:|\-–—]+$/u, '') + '…';
   return { short, full: raw };
+}
+
+// Skins have one description (owner 2026-12-25): the short text is joined in front, unless the long one already holds it.
+function oneDescription(short, full) {
+  const flat = value => String(value || '').replace(/…$/, '').replace(/\s+/g, ' ').trim();
+  return flat(full).includes(flat(short)) ? String(full || '') : [short, full].filter(value => String(value || '').trim()).join('\n\n');
 }
 
 function normalizedProductSpecs(product = {}) {
@@ -7134,7 +7139,8 @@ function renderProductDetail(options = {}) {
 
   const descriptions = productDescriptionParts(p);
   const shortCaptionContent = productDetailContentParts(descriptions.short);
-  const detailContent = productDetailContentParts(descriptions.full || descriptions.short);
+  const skin = isSkinProduct(p);
+  const detailContent = productDetailContentParts(skin ? oneDescription(descriptions.short, descriptions.full) : descriptions.full || descriptions.short);
   detailContent.promotions = [...new Set([...shortCaptionContent.promotions, ...detailContent.promotions])];
   detailContent.freeGifts = [...new Set([...shortCaptionContent.freeGifts, ...detailContent.freeGifts])];
   const images = (p.product_images || []).filter((i) => i.image_url);
@@ -7192,7 +7198,7 @@ function renderProductDetail(options = {}) {
   const narrativeLine = String(detailContent.narrative || '').split(/\n/).map(line => line.trim()).find(Boolean) || '';
   const locationLine = [p.location, p.address].filter(Boolean).join(' · ');
   const sheetRows = [
-    ['spec', 'sliders', 'លក្ខណៈបច្ចេកទេស', specEntries.slice(0, 3).map(([, value]) => value).join(' · ') || (detailContent.freeGifts.length ? detailContent.freeGifts.slice(0, 2).join(' · ') : '')],
+    skin ? null : ['spec', 'sliders', 'លក្ខណៈបច្ចេកទេស', specEntries.slice(0, 3).map(([, value]) => value).join(' · ') || (detailContent.freeGifts.length ? detailContent.freeGifts.slice(0, 2).join(' · ') : '')],
     ['desc', 'file', 'ការពិពណ៌នា', narrativeLine],
     detailContent.warranty.length ? ['warranty', 'shield-check', 'ការធានា', detailContent.warranty.join(' · ')] : null,
     (locationLine || (p.specifications && p.specifications.google_map_url) || p.google_map_url) ? ['location', 'pin', 'ទីតាំង', locationLine] : null,
@@ -7204,7 +7210,7 @@ function renderProductDetail(options = {}) {
   const k24Saved = isItemSaved('product', p.id);
   const k24Phone = String(vendorRecord.contact_phone || p.specifications?.contact_phone || '').trim();
   const k24Old = !selectedVariant && discountPercent(p.original_price, effectivePrice) ? money(p.original_price) : '';
-  const k24Lines = [
+  const k24Lines = skin ? [] : [
     ['ប្រភេទ', esc(categoryName)],
     productTypeOf(p) ? ['ប្រភេទរង', esc(productTypeOf(p))] : null,
     ...specEntries.map(([key, value]) => [esc(key), esc(value)]),
@@ -7216,7 +7222,7 @@ function renderProductDetail(options = {}) {
     images: images.map(im => im.image_url),
     title: p.title,
     meta: categoryName,
-    descTitle: 'ព័ត៌មានទំនិញ',
+    descTitle: skin ? 'ការពិពណ៌នា' : 'ព័ត៌មានទំនិញ',
     placeholderHtml: `<span class="hc-art">${productArt(p)}</span>`,
     qtyHtml: qtyHtml && `<div class="hc-qty">${qtyHtml}</div>`,
     priceHtml: `<b>${money(effectivePrice)}</b>${k24Old ? `<s>${k24Old}</s><em class="hc-off">−${discountPercent(p.original_price, effectivePrice)}%</em>` : ''}`,
@@ -7237,11 +7243,6 @@ function renderProductDetail(options = {}) {
     <section class="product-hero-grid">
       <div class="product-gallery-col">
         <div class="product-detail-gallery">${galleryHtml}</div>
-        ${contactOnly ? '' : `<ul class="product-trust-row" aria-label="Houtly">
-            <li>${ic('shield-check', 26)}<span><b>សុវត្ថិភាព</b><small>ការទិញ</small></span></li>
-            <li>${ic('truck', 26)}<span><b>ដឹកជញ្ជូនលឿន</b><small>ទូទាំងប្រទេស</small></span></li>
-            <li>${ic('headphones', 26)}<span><b>ជំនួយអតិថិជន</b><small>010 33 33 38</small></span></li>
-          </ul>`}
       </div>
       <div class="product-detail-info">
 
@@ -7271,16 +7272,21 @@ function renderProductDetail(options = {}) {
           </div>` : ''}
         </div>
 
+        ${contactOnly ? '' : `<ul class="product-trust-row" aria-label="Houtly">
+          <li>${ic('shield-check', 26)}<span><b>សុវត្ថិភាព</b><small>ការទិញ</small></span></li>
+          <li>${ic('truck', 26)}<span><b>ដឹកជញ្ជូនលឿន</b><small>ទូទាំងប្រទេស</small></span></li>
+          <li>${ic('headphones', 26)}<span><b>ជំនួយអតិថិជន</b><small>010 33 33 38</small></span></li>
+        </ul>`}
         ${sheetMenuHtml}
         <!-- PC: details, description and reviews in tabs under the buy buttons (owner 2026-12-23). -->
       <div class="product-tabs-card">
         <div class="product-tabs" role="tablist" aria-label="ព័ត៌មានទំនិញ">
-          <button type="button" role="tab" id="productTabInfo" aria-controls="productPanelInfo" aria-selected="true" data-product-tab="info">${ic('sliders', 18)} ព័ត៌មានទំនិញ</button>
-          <button type="button" role="tab" id="productTabDesc" aria-controls="productPanelDesc" aria-selected="false" tabindex="-1" data-product-tab="desc">${ic('file', 18)} ការពិពណ៌នា</button>
+          ${skin ? '' : `<button type="button" role="tab" id="productTabInfo" aria-controls="productPanelInfo" aria-selected="true" data-product-tab="info">${ic('sliders', 18)} ព័ត៌មានទំនិញ</button>`}
+          <button type="button" role="tab" id="productTabDesc" aria-controls="productPanelDesc" aria-selected="${skin}" ${skin ? '' : 'tabindex="-1"'} data-product-tab="desc">${ic('file', 18)} ការពិពណ៌នា</button>
           <button type="button" role="tab" id="productTabReviews" aria-controls="productPanelReviews" aria-selected="false" tabindex="-1" data-product-tab="reviews">${ic('star', 18)} ការវាយតម្លៃ</button>
           <button type="button" role="tab" id="productTabPlace" aria-controls="productPanelPlace" aria-selected="false" tabindex="-1" data-product-tab="place">${ic('pin', 18)} ទីតាំង</button>
         </div>
-        <div class="product-tab-panel" role="tabpanel" id="productPanelInfo" aria-labelledby="productTabInfo">
+        ${skin ? '' : `<div class="product-tab-panel" role="tabpanel" id="productPanelInfo" aria-labelledby="productTabInfo">
         <article class="product-detail-description">
             <section class="product-spec-section">
               <h2>${ic('sliders', 18)} លក្ខណៈបច្ចេកទេស</h2>
@@ -7295,13 +7301,14 @@ function renderProductDetail(options = {}) {
               </div>
             </section>
           </article>
-        </div>
-        <div class="product-tab-panel" role="tabpanel" id="productPanelDesc" aria-labelledby="productTabDesc" hidden>
+        </div>`}
+        <div class="product-tab-panel" role="tabpanel" id="productPanelDesc" aria-labelledby="productTabDesc" ${skin ? '' : 'hidden'}>
           <article class="product-detail-description">
             <section class="product-description-copy">
               <h2>${ic('file', 18)} ការពិពណ៌នា</h2>
               <div class="product-full-description product-narrative-description">${renderProductDescriptionHtml(detailContent.narrative || 'មិនទាន់មានការពិពណ៌នាលម្អិតទេ។')}</div>
             </section>
+            ${skin ? renderProductSpecSidePanel(p, detailContent.freeGifts) : ''}
 
             ${detailContent.warranty.length ? `<section class="product-warranty-section">
               <h2>${ic('shield-check', 18)} ការធានា</h2>
@@ -11000,6 +11007,14 @@ function showPostingDraftRestoreNotice(draft, kind) {
   }
 }
 
+// One «ពិពណ៌នា» box on the skin form; anything in the short box moves into it.
+function syncSkinDescription() {
+  const short = $('productShortDesc'), full = $('productDescription'), skin = isSkinForm();
+  if (skin && short.value.trim()) { full.value = oneDescription(short.value, full.value); short.value = ''; }
+  short.closest('label').hidden = skin;
+  full.closest('label').querySelector('.label').textContent = marketplaceUiText(skin ? 'ពិពណ៌នា' : 'ពិពណ៌នាលម្អិត');
+}
+
 // Post or edit form: Accessories or a skin (owner 2026-12-23). Switching keeps the photos, name and price.
 function setProductFormKind(kind) {
   const modal = $('productFormModal'), form = $('productForm'), skin = kind === 'skin', was = isSkinForm();
@@ -11021,6 +11036,7 @@ function setProductFormKind(kind) {
     $('productSubcategory').value = skin ? PRODUCT_SKIN_SUBCATEGORY : '';
     renderProductTypeOptions('computer_accessories', '');
   }
+  syncSkinDescription();
   // A skin has no count and is always in stock (owner 2026-12-23).
   if (skin) { $('productStockQuantity').value = ''; $('productStock').value = '1'; if (!$('editProductId').value) $('productCondition').value = 'ថ្មី ១០០%'; }
 }
@@ -11243,6 +11259,7 @@ async function renderProductForm(product = null, kind = 'product') {
     updateShortDescriptionCounter();
     updateProductYoutubePreview();
   }
+  syncSkinDescription();
   updatePostingDraftClearButton(form, 'product');
   openModal('productFormModal');
   await finishPostingFormLocation(form, draft, product?.location || '');
@@ -14922,7 +14939,8 @@ function bindEvents() {
   };
   $('productForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const another = e.submitter?.id === 'productSaveNext';
+    // Enter sends the form through the first button, hidden while editing: an edit is always a plain save.
+    const another = !$('editProductId').value && e.submitter?.id === 'productSaveNext';
     const saveButton = $(another ? 'productSaveNext' : 'productSaveButton'), otherButton = $(another ? 'productSaveButton' : 'productSaveNext');
     if (saveButton?.disabled || otherButton.disabled) return;
     const id = $('editProductId').value;
