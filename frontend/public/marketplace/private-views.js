@@ -504,6 +504,7 @@
         <label class="block"><span class="auth-label-row"><span class="label">ពាក្យសម្ងាត់</span><button class="auth-forgot" id="forgotPasswordBtn" type="button" title="ភ្លេចពាក្យសម្ងាត់? សង្គ្រោះតាម Telegram">ភ្លេចពាក្យសម្ងាត់?</button></span><input class="field" id="authPassword" title="" type="password" autocomplete="current-password" minlength="6" placeholder="បញ្ចូលពាក្យសម្ងាត់" required /></label>
         <label class="hidden block" id="authOtpWrap"><span class="label">លេខកូដផ្ទៀងផ្ទាត់ SMS</span><input class="field" id="authOtp" inputmode="numeric" maxlength="8" placeholder="បញ្ចូលលេខកូដ SMS" type="text" /></label>
         <label class="auth-agree hidden" id="authAgreeWrap"><input type="checkbox" id="authAgree" /><span class="auth-agree-box" aria-hidden="true"></span><span><span>ខ្ញុំបានអាន និងយល់ព្រមលើ</span> <button type="button" class="auth-agree-link" data-open-rules>លក្ខខណ្ឌប្រើប្រាស់</button></span></label>
+        <div id="authCaptcha"></div>
         <button type="submit" class="auth-submit" id="authSubmit">ចូលគណនី</button>
         <p class="auth-hint" id="authHint">ប្រើលេខទូរស័ព្ទ ឬអ៊ីមែលដែលភ្ជាប់ជាមួយគណនី Houtly របស់អ្នក។</p>
       </form>

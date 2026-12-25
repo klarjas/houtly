@@ -1241,3 +1241,12 @@ Approved («អនុញ្ញាតទាំង៤»). Where 13.34 or earlier l
 ## 13.50 Owner decision — bigger category pictures on wide screens (2026-12-25)
 
 Approved («អនុញ្ញាត»). From 1024px the home «ប្រភេទ» tiles show the picture in a box up to 112 × 92px (was 84px), tile padding 4px, and an uploaded picture is drawn at 1.2× inside it so its empty margin is cut; the panel and banner keep their height. A picture without a margin loses a little at the sides. Below 1024px nothing changes. CSS only (`houtly-signboard.css`).
+
+## 13.51 Owner decision — robot check on Email sign-in (2026-12-25)
+
+Asked with «ចង់ដាក់ i'm not Bot», approved («អនុញ្ញាត»). Frontend only; no backend, table or SQL change.
+
+- Cloudflare Turnstile stands above the button of the sign-in form (sign in and create account with Email and password). Google and Telegram sign-in have none. The script is loaded only when the form opens (`mountAuthCaptcha()` in `app.js`); each token is used once.
+- Supabase Auth checks the token, and only while **Authentication › Attack Protection › CAPTCHA** is on (provider Turnstile). The site key is in `app.js`; the **secret key is entered by the owner in Supabase and is never in the repository or chat**.
+- **Order:** deploy the site first, then switch CAPTCHA on. To undo, switch it off in Supabase first.
+- The widget's domains are set in Cloudflare (`houtly.com`); on another address the check fails.
