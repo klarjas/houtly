@@ -1456,9 +1456,33 @@ app.get('/api/site/favicon', async (_req,res)=>{
 app.get('/api/site/splash', async (_req,res)=>{
   try{if(!supabase)return fail(res,503,'Splash image is unavailable.');const {data,error}=await supabase.from('site_settings').select('value').eq('key','site_branding').maybeSingle();if(error)throw error;const value=data?.value||{};const fileId=clean(value.splashScreenFileId,2048);if(!fileId)return res.status(404).end();return await streamTelegramFile(fileId,res,clean(value.splashScreenMimeType,80)||'image/png','inline',_req.query?.v?'public, max-age=31536000, immutable':'public, max-age=300, stale-while-revalidate=3600')}catch(error){console.error('Splash image proxy failed:',error.message);return fail(res,502,'Could not load splash image.')}
 });
+// Home-screen icon: the logo raised over a glossy light pink ground (owner 2026-12-25). Drawn at 512px, then sized.
+const APP_ICON_GROUND = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFF3F7"/><stop offset=".55" stop-color="#FDE0EA"/><stop offset="1" stop-color="#F8C3D6"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+<radialGradient id="r" cx=".5" cy=".47" r=".45"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect width="512" height="512" fill="url(#g)"/><rect width="512" height="512" fill="url(#r)"/>
+<path d="M0 0H512V190C390 258 130 262 0 214Z" fill="url(#s)"/></svg>`);
+async function renderAppIcon(source, size) {
+  const clear = { r: 0, g: 0, b: 0, alpha: 0 };
+  const side = Math.round(512 * 0.78), edge = Math.round((512 - side) / 2), room = 40;
+  // Cut the picture's own clear border first, so every logo gets the same margin.
+  const trimmed = await sharp(source, { limitInputPixels: 40_000_000 }).trim().png().toBuffer();
+  const logo = await sharp(trimmed).resize(side, side, { fit: 'contain', background: clear })
+    .ensureAlpha().modulate({ saturation: 1.1, brightness: 1.02 }).sharpen().png().toBuffer();
+  // The shadow has the logo's own shape.
+  const wide = await sharp(logo).extend({ top: room, bottom: room, left: room, right: room, background: clear }).png().toBuffer();
+  const alpha = await sharp(wide).extractChannel(3).blur(9).linear(0.5, 0).raw().toBuffer({ resolveWithObject: true });
+  const { width, height } = alpha.info;
+  const shadow = await sharp({ create: { width, height, channels: 3, background: '#8a3355' } })
+    .joinChannel(alpha.data, { raw: { width, height, channels: 1 } }).png().toBuffer();
+  const full = await sharp(APP_ICON_GROUND)
+    .composite([{ input: shadow, left: edge - room, top: edge - room + 12 }, { input: logo, left: edge, top: edge - 4 }])
+    .flatten({ background: '#FDE0EA' }).png().toBuffer();
+  return size === 512 ? full : sharp(full).resize(size, size).png().toBuffer();
+}
 async function sendPwaIcon(size, res) {
   const branding = await getSiteBranding({ includeStorage: true });
-  const background = branding.splashBackgroundColor || '#171A21';
   const fallbackSvg = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M96 144h320v48H96zm0 88h320v48H96zm0 88h192v48H96z" fill="#66C0F4"/><circle cx="368" cy="344" r="56" fill="#BEEE11"/></svg>');
   let source = fallbackSvg;
   if (branding.faviconFileId) {
@@ -1469,13 +1493,7 @@ async function sendPwaIcon(size, res) {
       console.warn('Could not load custom PWA icon; using the default icon:', error.message);
     }
   }
-  const icon = await sharp(source, { limitInputPixels: 40_000_000 })
-    .resize(Math.round(size * 0.78), Math.round(size * 0.78), { fit: 'contain' })
-    .png()
-    .toBuffer();
-  const png = await sharp({
-    create: { width: size, height: size, channels: 4, background }
-  }).composite([{ input: icon, gravity: 'center' }]).png().toBuffer();
+  const png = await renderAppIcon(source, size);
   res.set('Cache-Control', 'public, max-age=31536000, immutable');
   res.type('image/png').send(png);
 }
@@ -1489,7 +1507,7 @@ app.get('/api/app-icon-512.png', async (_req, res) => {
 });
 app.get('/api/app-manifest.webmanifest', async (_req,res)=>{
   const branding=await getSiteBranding({ includeStorage: true });
-  const version=encodeURIComponent(branding.faviconVersion || '1');
+  const version=encodeURIComponent((branding.faviconVersion || '1') + '-pink');  // change the suffix when the icon's look changes
   const icons=[
     {src:'/api/app-icon-192.png?v='+version,sizes:'192x192',type:'image/png',purpose:'any'},
     {src:'/api/app-icon-512.png?v='+version,sizes:'512x512',type:'image/png',purpose:'any'},
