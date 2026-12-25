@@ -390,6 +390,9 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "មើលទាំងអស់": { 'zh-CN': "查看全部", en: "View all" },
   "ម៉ាស៊ីនរបស់អ្នក": { 'zh-CN': "您的设备", en: "Your device" },
   "ប្រភេទស្គ្រីន": { 'zh-CN': "贴膜类型", en: "Film type" },
+  "គុណភាព": { 'zh-CN': "质量", en: "Quality" },
+  "ធម្មតា": { 'zh-CN': "普通", en: "Standard" },
+  "ល្អ (Premium)": { 'zh-CN': "优质", en: "Premium" },
   "ការកាត់": { 'zh-CN': "裁切方式", en: "Cut" },
   "ទំហំ (អ៊ីញ)": { 'zh-CN': "尺寸（英寸）", en: "Size (inches)" },
   "ទំហំស្រាប់": { 'zh-CN': "现成尺寸", en: "Ready size" },
@@ -698,6 +701,9 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "មើលទាំងអស់": { 'zh-CN': "查看全部", en: "View all" },
   "ម៉ាស៊ីនរបស់អ្នក": { 'zh-CN': "您的设备", en: "Your device" },
   "ប្រភេទស្គ្រីន": { 'zh-CN': "贴膜类型", en: "Film type" },
+  "គុណភាព": { 'zh-CN': "质量", en: "Quality" },
+  "ធម្មតា": { 'zh-CN': "普通", en: "Standard" },
+  "ល្អ (Premium)": { 'zh-CN': "优质", en: "Premium" },
   "ការកាត់": { 'zh-CN': "裁切方式", en: "Cut" },
   "ទំហំ (អ៊ីញ)": { 'zh-CN': "尺寸（英寸）", en: "Size (inches)" },
   "ទំហំស្រាប់": { 'zh-CN': "现成尺寸", en: "Ready size" },
@@ -5181,8 +5187,8 @@ const screenSubcategory = () => getMarketplaceSubcategories('computer_accessorie
 const shelfCardCount = grid => grid.querySelectorAll(':scope > :not(.hs-screen)').length;
 let screenBlock = null;
 /* The screen page never hides a film: what the buyer picks moves to the top, the rest is slightly blurred (owner 2026-12-26). */
-const emptyScreenPick = () => ({ film: new Set(), cut: new Set(), size: new Set(), brand: '', model: '' });
-const SCREEN_GROUPS = [['film', 'screen_film', 'ប្រភេទស្គ្រីន'], ['cut', 'screen_cut', 'ការកាត់'], ['size', 'screen_size', 'ទំហំ (អ៊ីញ)']];
+const emptyScreenPick = () => ({ film: new Set(), quality: new Set(), cut: new Set(), size: new Set(), brand: '', model: '' });
+const SCREEN_GROUPS = [['film', 'screen_film', 'ប្រភេទស្គ្រីន'], ['quality', 'screen_quality', 'គុណភាព'], ['cut', 'screen_cut', 'ការកាត់'], ['size', 'screen_size', 'ទំហំ (អ៊ីញ)']];
 const screenValues = (item, key) => String(item.specifications?.[key] || item.listing_details?.specifications?.[key] || '').split(',').map(value => value.trim()).filter(Boolean);
 const screenMachine = model => { const [brand, ...rest] = model.split(' '); return { brand, model: rest.join(' ') }; };
 const isScreenItem = item => item.listing_type === 'product' && inferMarketplaceSubcategory(item) === screenSubcategory();
@@ -5212,7 +5218,7 @@ function screenScore(item) {
   return score;
 }
 // Words we chose are translated; sizes, machines and film names stay as the seller wrote them.
-const screenWord = value => ['ទំហំស្រាប់', 'កាត់តាមតម្រូវ'].includes(value) ? esc(marketplaceUiText(value)) : `<span data-user-content>${esc(value)}</span>`;
+const screenWord = value => ['ទំហំស្រាប់', 'កាត់តាមតម្រូវ', 'ធម្មតា', 'ល្អ (Premium)'].includes(value) ? esc(marketplaceUiText(value)) : `<span data-user-content>${esc(value)}</span>`;
 function screenFilterHtml() {
   const button = (group, value, count, kid) => `<li><button type="button" class="hf-link${kid || ''}" data-screen-pick="${group.name}" data-value="${esc(value)}" aria-pressed="${group.on(value)}">${screenWord(value)}<small>(${count})</small></button></li>`;
   return screenChoices().groups.map(group => `<section><h3>${esc(marketplaceUiText(group.title))}</h3><ul>` + group.options.map(([value, count]) => button(group, value, count)
