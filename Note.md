@@ -1237,3 +1237,7 @@ Approved («អនុញ្ញាតទាំង៤»). Where 13.34 or earlier l
 - **Skin product page:** no «ព័ត៌មានទំនិញ» (no specs table, tab or sheet row, no code row on phones). PC opens on «ការពិពណ៌នា»; free gifts stand under it.
 - **PC product page, every product:** the service row (safety, delivery, support) is in the right panel between the buy buttons and the tabs, not under the photo; icons stand above the words from 768 to 1239px.
 - **Enter while editing a product:** saves and closes like «រក្សាទុក»; it is «រក្សាទុក ហើយផុសមួយទៀត» only for a new post (owner 2026-12-25).
+
+## 13.50 Owner decision — bigger category pictures on wide screens (2026-12-25)
+
+Approved («អនុញ្ញាត»). From 1024px the home «ប្រភេទ» tiles show the picture in a box up to 112 × 92px (was 84px), tile padding 4px, and an uploaded picture is drawn at 1.2× inside it so its empty margin is cut; the panel and banner keep their height. A picture without a margin loses a little at the sides. Below 1024px nothing changes. CSS only (`houtly-signboard.css`).

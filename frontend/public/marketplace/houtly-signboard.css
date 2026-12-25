@@ -2034,3 +2034,10 @@ html[data-theme] body:not(#fa):not(#fb):not(#fc) :is(#searchForm, .ad-search, .i
 @media (max-width: 767px) {
   html[data-theme] body:not(#hs):not(:has(#view-home.active)) > header.hd.is-search-open { position: fixed; z-index: 60; top: 0; right: 0; left: 0; }
 }
+
+/* Home categories on wide screens: bigger pictures without a taller panel (owner 2026-12-25) */
+@media (min-width: 1024px) {
+  html[data-theme] body:not(#hs):not(#hp) #view-home .hs-cats .hs-small > button { padding: 4px; }
+  html[data-theme] body:not(#hs):not(#hp) #view-home .hs-cats .hs-small > button > :is(svg, .hs-cat-img) { width: 100%; max-width: 112px; height: 92px; }
+  html[data-theme] body:not(#hs):not(#hp) #view-home .hs-cats .hs-small > button > .hs-cat-img > img { object-fit: contain; transform: scale(1.2); }
+}
