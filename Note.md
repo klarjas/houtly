@@ -1218,3 +1218,12 @@ After a security check, approved with «អនុញ្ញាត backend». No t
 
 - Orders (`POST /api/orders`): 5 in an hour and 20 in a day. Customer chat messages (`POST /api/chat/messages`): 20 in a minute. Wrong one-time codes: 10 in 24 hours, counted apart for account recovery and for a signed-in password change.
 - Only successful orders and messages count. The counts are in server memory (`accountLimit()`, `otpWrong()` in `backend/server.js`), so a restart or deploy starts them again and it assumes one server instance.
+
+## 13.48 Owner decision — similar goods, most viewed, discounts first (2026-12-25)
+
+Approved («អនុញ្ញាតទាំង៣»). Where 13.22, 13.34 or earlier lines differ, this section applies.
+
+- **«ទំនិញស្រដៀងគ្នា»:** only goods of the same sub-category (skins show skins). With none, the section is hidden.
+- **Home «ទំនិញក្នុងហាង»:** most viewed first (`view_count`), ties newest first. Category pages and search stay newest first.
+- **Home rows:** «ទំនិញបញ្ចុះតម្លៃ» (every kind, biggest percentage first, hidden when none, no «មើលទាំងអស់») stands before «ស្កុតទើបមកដល់»; it replaces «ផលិតផលទើបមកដល់» and the old «បញ្ចុះតម្លៃ» block. The ids `hsNewProducts…` and the Admin's `products` title setting belong to this row now.
+
