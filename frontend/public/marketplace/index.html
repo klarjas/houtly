@@ -126,6 +126,8 @@
     #appSplashScreen{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;box-sizing:border-box;padding:28px;background:var(--theme-page,#F5F8FF);color:var(--theme-text,#2C3852);opacity:1;visibility:visible;transform:translate3d(0,0,0);backface-visibility:hidden;contain:paint;will-change:opacity;transition:opacity .38s cubic-bezier(.22,.61,.36,1),visibility 0s linear .38s}
     #appSplashScreen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
     html.document-refresh.is-reload #appSplashScreen{display:none}
+    /* The installed app has the phone's own opening screen with the logo; no second one. */
+    @media (display-mode:standalone){#appSplashScreen{display:none}}
     /* Page load: the real header stays, the page below waits behind a cover with soft blocks in the shape of the page (Note.md 13.41) */
     #refreshCover{display:none;position:fixed;inset:0;z-index:99998;background:var(--hs-gutter,var(--theme-page));opacity:1;visibility:visible;transition:opacity .2s ease,visibility .2s ease}
     #refreshCover::before{content:"";position:absolute;inset:0;width:min(100%,var(--hs-frame,1440px));margin:auto;background:var(--theme-page)}

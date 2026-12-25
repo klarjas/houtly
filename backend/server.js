@@ -1465,7 +1465,7 @@ const APP_ICON_GROUND = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" wid
 <path d="M0 0H512V190C390 258 130 262 0 214Z" fill="url(#s)"/></svg>`);
 async function renderAppIcon(source, size) {
   const clear = { r: 0, g: 0, b: 0, alpha: 0 };
-  const side = Math.round(512 * 0.78), edge = Math.round((512 - side) / 2), room = 40;
+  const side = Math.round(512 * 0.72), edge = Math.round((512 - side) / 2), room = 40;
   // Cut the picture's own clear border first, so every logo gets the same margin.
   const trimmed = await sharp(source, { limitInputPixels: 40_000_000 }).trim().png().toBuffer();
   const logo = await sharp(trimmed).resize(side, side, { fit: 'contain', background: clear })
@@ -1481,7 +1481,7 @@ async function renderAppIcon(source, size) {
     .flatten({ background: '#FDE0EA' }).png().toBuffer();
   return size === 512 ? full : sharp(full).resize(size, size).png().toBuffer();
 }
-async function sendPwaIcon(size, res) {
+async function sendPwaIcon(size, res, rounded) {
   const branding = await getSiteBranding({ includeStorage: true });
   const fallbackSvg = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M96 144h320v48H96zm0 88h320v48H96zm0 88h192v48H96z" fill="#66C0F4"/><circle cx="368" cy="344" r="56" fill="#BEEE11"/></svg>');
   let source = fallbackSvg;
@@ -1493,28 +1493,35 @@ async function sendPwaIcon(size, res) {
       console.warn('Could not load custom PWA icon; using the default icon:', error.message);
     }
   }
-  const png = await renderAppIcon(source, size);
+  let png = await renderAppIcon(source, size);
+  // The opening screen shows this icon as it is, so it has its own round corners. The maskable one stays square.
+  if (rounded) {
+    const mask = Buffer.from(`<svg width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${Math.round(size * 0.23)}"/></svg>`);
+    png = await sharp(png).ensureAlpha().composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer();
+  }
   res.set('Cache-Control', 'public, max-age=31536000, immutable');
   res.type('image/png').send(png);
 }
-app.get('/api/app-icon-192.png', async (_req, res) => {
-  try { return await sendPwaIcon(192, res); }
+app.get('/api/app-icon-192.png', async (req, res) => {
+  try { return await sendPwaIcon(192, res, req.query.shape === 'round'); }
   catch (error) { console.error('PWA 192px icon generation failed:', error.message); return fail(res, 500, 'Could not generate PWA icon.'); }
 });
-app.get('/api/app-icon-512.png', async (_req, res) => {
-  try { return await sendPwaIcon(512, res); }
+app.get('/api/app-icon-512.png', async (req, res) => {
+  try { return await sendPwaIcon(512, res, req.query.shape === 'round'); }
   catch (error) { console.error('PWA 512px icon generation failed:', error.message); return fail(res, 500, 'Could not generate PWA icon.'); }
 });
+// The installed app opens on white, like the shop's pages; a colour the Admin chose instead of the old dark default is kept.
+const appOpeningColor = (color) => (!color || color.toUpperCase() === '#171A21' ? '#FFFFFF' : color);
 app.get('/api/app-manifest.webmanifest', async (_req,res)=>{
   const branding=await getSiteBranding({ includeStorage: true });
-  const version=encodeURIComponent((branding.faviconVersion || '1') + '-pink');  // change the suffix when the icon's look changes
+  const version=encodeURIComponent((branding.faviconVersion || '1') + '-pink2');  // change the suffix when the icon's look changes
   const icons=[
-    {src:'/api/app-icon-192.png?v='+version,sizes:'192x192',type:'image/png',purpose:'any'},
-    {src:'/api/app-icon-512.png?v='+version,sizes:'512x512',type:'image/png',purpose:'any'},
+    {src:'/api/app-icon-192.png?shape=round&v='+version,sizes:'192x192',type:'image/png',purpose:'any'},
+    {src:'/api/app-icon-512.png?shape=round&v='+version,sizes:'512x512',type:'image/png',purpose:'any'},
     {src:'/api/app-icon-512.png?v='+version,sizes:'512x512',type:'image/png',purpose:'maskable'},
   ];
   res.set('Cache-Control','no-store');
-  res.type('application/manifest+json').json({id:'/marketplace/',name:branding.siteTitle,short_name:branding.pwaShortName||branding.siteTitle,description:branding.siteSubtitle,start_url:'/',scope:'/',display:'standalone',orientation:'any',background_color:branding.splashBackgroundColor,theme_color:branding.pwaThemeColor,icons});
+  res.type('application/manifest+json').json({id:'/marketplace/',name:branding.siteTitle,short_name:branding.pwaShortName||branding.siteTitle,description:branding.siteSubtitle,start_url:'/',scope:'/',display:'standalone',orientation:'any',background_color:appOpeningColor(branding.splashBackgroundColor),theme_color:branding.pwaThemeColor,icons});
 });
 app.post('/api/admin/favicon', authenticate, requirePerm('settings'), upload.single('file'), async (req,res)=>{
   let uploaded=null;
