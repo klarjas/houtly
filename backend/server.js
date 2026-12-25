@@ -1458,7 +1458,7 @@ app.get('/api/site/splash', async (_req,res)=>{
 });
 async function sendPwaIcon(size, res) {
   const branding = await getSiteBranding({ includeStorage: true });
-  const background = branding.splashBackgroundColor || '#171A21';
+  const background = '#FDE4EC';  // light pink, the owner's choice for the home-screen icon
   const fallbackSvg = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M96 144h320v48H96zm0 88h320v48H96zm0 88h192v48H96z" fill="#66C0F4"/><circle cx="368" cy="344" r="56" fill="#BEEE11"/></svg>');
   let source = fallbackSvg;
   if (branding.faviconFileId) {
@@ -1469,8 +1469,10 @@ async function sendPwaIcon(size, res) {
       console.warn('Could not load custom PWA icon; using the default icon:', error.message);
     }
   }
-  const icon = await sharp(source, { limitInputPixels: 40_000_000 })
-    .resize(Math.round(size * 0.78), Math.round(size * 0.78), { fit: 'contain' })
+  // Cut the picture's own clear border first, so every logo gets the same margin.
+  const trimmed = await sharp(source, { limitInputPixels: 40_000_000 }).trim().png().toBuffer();
+  const icon = await sharp(trimmed)
+    .resize(Math.round(size * 0.7), Math.round(size * 0.7), { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
     .png()
     .toBuffer();
   const png = await sharp({
@@ -1489,7 +1491,7 @@ app.get('/api/app-icon-512.png', async (_req, res) => {
 });
 app.get('/api/app-manifest.webmanifest', async (_req,res)=>{
   const branding=await getSiteBranding({ includeStorage: true });
-  const version=encodeURIComponent(branding.faviconVersion || '1');
+  const version=encodeURIComponent((branding.faviconVersion || '1') + '-pink');  // change the suffix when the icon's look changes
   const icons=[
     {src:'/api/app-icon-192.png?v='+version,sizes:'192x192',type:'image/png',purpose:'any'},
     {src:'/api/app-icon-512.png?v='+version,sizes:'512x512',type:'image/png',purpose:'any'},
