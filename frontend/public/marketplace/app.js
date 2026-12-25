@@ -8249,7 +8249,7 @@ function accountLoading(on) {
   }
   view.classList.toggle('is-loading', Boolean(on && box));
   window.clearTimeout(state.accountLoadingTimer);
-  if (on) state.accountLoadingTimer = window.setTimeout(() => accountLoading(false), 12000);
+  if (on) state.accountLoadingTimer = window.setTimeout(() => accountLoading(false), 4000);
 }
 async function renderProfile() {
   if (!requireLogin()) return;
@@ -8264,7 +8264,7 @@ async function renderProfile() {
 async function fillProfile() {
   await refreshSession();
   if (isStaff()) accountLoading(false);
-  await renderTelegramSecurity();
+  void renderTelegramSecurity();  // for «សុវត្ថិភាព»; the page does not wait for it
 
   const p = state.me.profile || {};
   $('profileName').value = p.display_name || '';
@@ -8390,7 +8390,10 @@ async function renderAccountOverview() {
   $('accLive').hidden = !$('accLive').innerHTML;
   put($('accRecent'), recent.length ? `<div class="hs-acc-head"><h3>ការបញ្ជាទិញថ្មីៗ</h3><button type="button" class="hs-link" data-order-filter="all">មើលទាំងអស់</button></div>${recent.map(o => accountOrderRow(o)).join('')}` : '');
   $('accRecent').hidden = !recent.length;
-  await Promise.allSettled([renderAccountAddress(), renderOrderBotCard(), renderAccountFeed(home)]);
+  // Each of these fills its own place when it arrives; the page does not wait for them (Note.md 13.41).
+  void renderAccountAddress();
+  void renderOrderBotCard();
+  void renderAccountFeed(home);
 }
 async function renderAccountAddress() {
   const root = $('accAddress'); if (!root) return;
