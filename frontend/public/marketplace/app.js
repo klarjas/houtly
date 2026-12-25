@@ -8233,9 +8233,37 @@ async function loadOffers() {
   return r.data || [];
 }
 
+// The first opening of the account page shows blocks in its shape until its own data is in (Note.md 13.41).
+// Not for the Admin and staff, whose page has another shape.
+function accountLoading(on) {
+  const view = $('view-profile');
+  if (!view) return;
+  let box = view.querySelector(':scope > #accSkeleton');
+  const shape = window.__houtlyShapes?.profile;
+  if (on && !box && shape) {
+    box = document.createElement('div');
+    box.id = 'accSkeleton';
+    box.setAttribute('aria-hidden', 'true');
+    box.innerHTML = `<div class="rs ${shape[0]}">${shape[1]}</div>`;
+    view.prepend(box);
+  }
+  view.classList.toggle('is-loading', Boolean(on && box));
+  window.clearTimeout(state.accountLoadingTimer);
+  if (on) state.accountLoadingTimer = window.setTimeout(() => accountLoading(false), 12000);
+}
 async function renderProfile() {
   if (!requireLogin()) return;
+  const user = state.session.user.id;
+  const first = state.accountShownFor !== user && (state.profileTab || 'overview') === 'overview' && !(state.me && isStaff());
+  if (first) accountLoading(true);
+  try {
+    await fillProfile();
+    state.accountShownFor = user;
+  } finally { accountLoading(false); }
+}
+async function fillProfile() {
   await refreshSession();
+  if (isStaff()) accountLoading(false);
   await renderTelegramSecurity();
 
   const p = state.me.profile || {};
@@ -8362,9 +8390,7 @@ async function renderAccountOverview() {
   $('accLive').hidden = !$('accLive').innerHTML;
   put($('accRecent'), recent.length ? `<div class="hs-acc-head"><h3>ការបញ្ជាទិញថ្មីៗ</h3><button type="button" class="hs-link" data-order-filter="all">មើលទាំងអស់</button></div>${recent.map(o => accountOrderRow(o)).join('')}` : '');
   $('accRecent').hidden = !recent.length;
-  void renderAccountAddress();
-  void renderOrderBotCard();
-  void renderAccountFeed(home);
+  await Promise.allSettled([renderAccountAddress(), renderOrderBotCard(), renderAccountFeed(home)]);
 }
 async function renderAccountAddress() {
   const root = $('accAddress'); if (!root) return;

@@ -154,6 +154,10 @@
     #refreshCover>.rs{position:absolute;top:var(--refresh-top,0px);right:0;left:0;box-sizing:border-box;width:min(100%,var(--hs-frame,1440px));margin-inline:auto;padding:24px 11px 0}
     .rs i{position:relative;display:block;overflow:hidden;border-radius:6px;background:var(--hs-sk)}
     .rs i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--hs-sk-shine),transparent);transform:translateX(-100%);animation:rsShine 1.4s ease-in-out infinite}
+    /* The same account blocks inside the page, while it opens without a reload */
+    #accSkeleton>.rs{box-sizing:border-box;width:min(100%,var(--hs-frame,1440px));margin-inline:auto;padding:14px 11px 0}
+    #accSkeleton,#view-profile.is-loading>:not(#accSkeleton){display:none}
+    #view-profile.is-loading>#accSkeleton{display:block}
     @keyframes rsShine{to{transform:translateX(100%)}}
     @media(prefers-reduced-motion:reduce){.rs i::after{animation:none}}
     .rs-head{display:flex;align-items:center;justify-content:space-between;margin:34px 0 20px}
@@ -175,10 +179,10 @@
     .rs-line{height:64px;margin-bottom:12px}
     @media(max-width:640px){
       #refreshCover>.rs:not(.is-home){top:0}
-      #refreshCover>.rs.is-account{padding-top:14px}.is-account>.rs-main>.rs-head{margin:20px 0 18px}.is-account>.rs-main>.rs-head>i+i{display:none}
+      :is(#refreshCover,#accSkeleton)>.rs.is-account{padding-top:14px}.is-account>.rs-main>.rs-head{margin:20px 0 18px}.is-account>.rs-main>.rs-head>i+i{display:none}
     }
     @media(min-width:768px){
-      #refreshCover>.rs{padding:16px 24px 0}#refreshCover>.rs:not(.is-home){padding-inline:16px}
+      #refreshCover>.rs{padding:16px 24px 0}#refreshCover>.rs:not(.is-home){padding-inline:16px}#accSkeleton>.rs{padding-inline:16px}
       .rs-head{margin:16px 0 14px;height:26px}
       .rs-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
       .is-home>.rs-cards{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -186,17 +190,21 @@
       .rs-top{display:grid;grid-template-columns:minmax(0,829fr) minmax(0,473fr);gap:16px;height:291px}.rs-top>.rs-banner{aspect-ratio:auto;height:100%}.rs-top .rs-head{margin-top:0}
       .rs-cats{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:16px;height:calc(100% - 54px)}.rs-cats .rs-tile{display:grid;height:auto;align-content:center;border-radius:8px;background:var(--hs-soft)}.rs-cats .rs-tile:nth-child(n + 7){display:none}
       .rs-back{height:14px;margin:4px 0 22px}.rs-row{display:none}.rs-bar{height:auto;margin:22px 0}
-      #refreshCover>.rs.is-account,#refreshCover>.rs.is-panel{display:grid;grid-template-columns:250px minmax(0,1fr);gap:44px;padding-top:28px}
+      :is(#refreshCover,#accSkeleton)>.rs.is-account,#refreshCover>.rs.is-panel{display:grid;grid-template-columns:250px minmax(0,1fr);gap:44px;padding-top:28px}
       .is-account>.rs-side,.is-panel>.rs-side{display:block}.is-account>.rs-main>:is(.rs-me,.rs-menu){display:none}
       .rs-block{display:block;height:101px;margin-bottom:38px}.is-account>.rs-main>.rs-head{margin-top:0}
       .rs .rs-side>.rs-photo{width:64px;height:64px;margin:16px 0 58px;border-radius:50%}
     }
+    .rs-id{padding:18px;border-radius:8px;background:var(--hs-soft)}.rs-id>div{display:flex;align-items:center;gap:14px}.rs-id>div>i{width:72px;height:72px;border-radius:50%}.rs-id span,.rs-two span{display:grid;gap:10px}.rs-id span>i{width:104px;height:15px}.rs-id span>i+i{width:136px;height:11px}.rs-id>i{height:44px;margin-top:14px;border-radius:8px}
+    .rs-nav{margin-top:12px}.rs-nav p{display:flex;align-items:center;gap:18px;height:50px;margin:0;padding-inline:15px}.rs-nav p>i{width:18px;height:18px;border-radius:5px}.rs-nav p>i+i{width:92px;height:12px}.rs-nav hr{margin:8px 14px;border:0;border-top:1px solid var(--hs-line)}
+    .rs-two p{display:flex;align-items:center;gap:16px;margin:14px 0 0;padding:16px 8px 0;border-top:1px solid var(--hs-line)}.rs-two p>i{width:20px;height:20px;border-radius:6px}.rs-two p span>i{width:180px;height:13px}.rs-two p span>i+i{width:130px;height:10px}.rs-two p>span+i{width:72px;height:32px;margin-left:auto;border-radius:8px}.rs-two .rs-h{width:90px;height:18px}
+    @media(min-width:1051px){.is-account .rs-two{display:grid;grid-template-columns:1fr 1fr;gap:38px;margin-bottom:38px}}
     @media(min-width:1024px){
       .rs-top{height:320px}
       .rs-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.rs-pair>.rs-head+.rs-head{display:flex}.rs-new>.rs-cards{grid-template-columns:repeat(6,minmax(0,1fr))}.rs-narrow{display:none}
       #refreshCover>.rs.is-category{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px}.is-category>.rs-side{display:block}.is-category .rs-back{display:none}.is-category .rs-bar{margin:12px 0 31px}
       .is-category .rs-cards{grid-template-columns:repeat(5,minmax(0,1fr))}
-      #refreshCover>.rs.is-account{grid-template-columns:290px minmax(0,1fr)}.is-account .rs-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+      :is(#refreshCover,#accSkeleton)>.rs.is-account{grid-template-columns:290px minmax(0,1fr)}.is-account .rs-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
     }
     @media(min-width:768px) and (max-width:1023px){.is-account .rs-card:nth-child(n + 7),.rs-new .rs-card:nth-child(n + 4){display:none}}
     @media(min-width:768px) and (max-width:1536px){.is-home>.rs-cards>.rs-card:nth-child(n + 11){display:none}}
@@ -356,9 +364,10 @@
       var shapes = {
         home: ['is-home', '<div class="rs-top"><i class="rs-banner"></i><div>' + head + '<div class="rs-cats">' + tiles(8) + '</div></div></div><div class="rs-pair">' + head + head + '</div><div class="rs-new">' + cards(6) + '</div><div class="rs-narrow">' + head + cards(3) + '</div>' + head + cards(12)],
         category: ['is-category', side + '<div><i class="rs-back"></i><div class="rs-row">' + tiles(6) + '</div><div class="rs-head rs-bar"><i></i><i></i></div>' + cards(10) + '</div>'],
-        profile: ['is-account', '<div class="rs-side rs-wide"><i class="rs-photo"></i>' + many(10, '<i></i>') + '</div><div class="rs-main"><div class="rs-me"><i></i><div><i></i><i></i></div><i></i><i></i><i></i></div><div class="rs-menu">' + tiles(9) + '</div><i class="rs-block rs-wide"></i>' + head + cards(8) + '</div>'],
+        profile: ['is-account', '<div class="rs-side rs-wide"><div class="rs-id"><div><i></i><span><i></i><i></i></span></div><i></i></div><div class="rs-nav">' + many(6, '<p><i></i><i></i></p>') + '<hr>' + many(4, '<p><i></i><i></i></p>') + '</div></div><div class="rs-main"><div class="rs-me"><i></i><div><i></i><i></i></div><i></i><i></i><i></i></div><div class="rs-menu">' + tiles(9) + '</div><div class="rs-two rs-wide">' + many(2, '<div><i class="rs-h"></i><p><i></i><span><i></i><i></i></span><i></i></p></div>') + '</div>' + head + cards(8) + '</div>'],
         panel: ['is-panel', side + '<div>' + head + many(8, '<i class="rs-line"></i>') + '</div>']
       };
+      window.__houtlyShapes = shapes; // the account page uses its shape again while it opens inside the site
       var view = root.dataset.initialView;
       if (view === 'product') cover.append((preview || document.getElementById('productSkeleton')).content.cloneNode(true));
       else {
