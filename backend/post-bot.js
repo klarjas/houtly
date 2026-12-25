@@ -25,7 +25,7 @@ const GOODS = [
 const DEVICES = [['📱 Phone', 'ទូរស័ព្ទ'], ['📲 Tablet', 'Tablet'], ['💻 Laptop', 'Laptop']];
 const CUTS = ['ទំហំស្រាប់', 'កាត់តាមតម្រូវ'];
 const SIZES = ['13.3"', '14"', '15.6"', '16"', '17.3"'];
-const FILMS = ['ថ្លា (Clear)', 'Matte', 'Privacy Screen'];
+const FILMS = ['ថ្លា (Clear)', 'Matte', 'Privacy Screen', 'Glass'];
 const QUALITIES = ['ធម្មតា', 'ល្អ (Premium)'];
 
 // The website's category list as the Admin left it (Note.md 13.26): renamed, added and removed categories and their types.
@@ -91,8 +91,8 @@ export function createTelegramPosting({ bot, send: sendMessage, edit, download, 
   const HOW = '📸 <b>ផុសទំនិញតាម Telegram</b>\nផ្ញើរូបពិតរបស់ទំនិញមកទីនេះ (១ ដល់ ១០ រូប)។ បន្ទាប់មក Bot នឹងសួរថាជាផលិតផល អ៊ុតតួ ឬ Screen រួចសួរឈ្មោះ និងតម្លៃ។\n\nចង់លឿន៖ សរសេរក្រោមរូប\nបន្ទាត់ទី១ ឈ្មោះ\nបន្ទាត់ទី២ តម្លៃលក់ ឧ. 12$\nបន្ទាត់ទី៣ តម្លៃដើម ឧ. 15$ (បើបញ្ចុះតម្លៃ)\nបន្ទាត់បន្ទាប់ ការពិពណ៌នា';
 
   // The choices made so far, so «ត្រឡប់ក្រោយ» can undo one.
-  const CHOICES = ['kind', 'subcategory', 'typeName', 'kidName', 'types', 'device', 'cut', 'size', 'film', 'quality'];
-  const EMPTY = { kind: '', subcategory: '', typeName: null, kidName: null, types: null, device: '', cut: '', size: null, film: '', quality: null };
+  const CHOICES = ['kind', 'subcategory', 'typeName', 'kidName', 'types', 'device', 'film', 'quality', 'cuts', 'cutDone', 'sizes', 'sizeDone', 'models'];
+  const EMPTY = { kind: '', subcategory: '', typeName: null, kidName: null, types: null, device: '', film: '', quality: null, cuts: [], cutDone: false, sizes: [], sizeDone: false, models: null };
   const snapshot = draft => Object.fromEntries(CHOICES.map(key => [key, draft[key]]));
   const stepOf = draft => {
     if (!draft.kind) return 'kind';
@@ -103,19 +103,31 @@ export function createTelegramPosting({ bot, send: sendMessage, edit, download, 
     }
     if (draft.kind === 'screen') {
       if (!draft.device) return 'device';
-      if (!draft.cut) return 'cut';
-      if (draft.size === null) return 'size';
       if (!draft.film) return 'film';
       if (draft.quality === null) return 'quality';
+      if (!draft.cutDone) return 'cut';
+      // A film cut to fit goes on any machine; ready ones are listed by size and model.
+      if (draft.cuts.includes(CUTS[0])) {
+        if (draft.device === 'Laptop' && !draft.sizeDone) return 'size';
+        if (draft.models === null) return 'models';
+      }
     }
     return !draft.title ? 'title' : !draft.price ? 'price' : draft.original === null ? 'original' : draft.description === null ? 'description' : 'confirm';
   };
   // What the post will be filed under, as the summary shows it.
   const placeOf = draft => draft.kind === 'skin' ? '💻 អ៊ុតតួ'
-    : draft.kind === 'screen' ? '📱 Screen › ' + [DEVICES.find(([, value]) => value === draft.device)?.[0].slice(3), draft.cut, draft.size, draft.film, draft.quality].filter(Boolean).join(' › ')
+    : draft.kind === 'screen' ? '📱 Screen › ' + [DEVICES.find(([, value]) => value === draft.device)?.[0].slice(3), draft.film, draft.quality, draft.cuts.join(' + '), draft.sizes.join(', '), draft.models?.join(', ')].filter(Boolean).join(' › ')
       : '📦 ' + [draft.label, draft.typeName, draft.kidName].filter(Boolean).join(' › ');
   const nav = draft => [...(draft.history.length ? [button(draft, '↩️ ត្រឡប់ក្រោយ', 'back')] : []), ...cancel(draft)];
   const choose = (draft, text, actions, extra = []) => send(draft.chatId, text, grid([...actions.map(([label, action]) => button(draft, label, action)), ...extra, ...nav(draft)]));
+  // Several may be ticked: ready and cut to fit, or many laptop sizes.
+  const ticks = draft => {
+    const cut = draft.step === 'cut', chosen = cut ? draft.cuts : draft.sizes;
+    const list = cut ? CUTS : [...SIZES, ...chosen.filter(size => !SIZES.includes(size))];
+    return [cut ? 'ទំហំស្រាប់ ឬកាត់តាមតម្រូវ? (ធីកបានទាំងពីរ)' : 'ធីកទំហំ Laptop ដែលមាន ឬវាយទំហំផ្សេង៖',
+      grid([...list.map((label, index) => button(draft, (chosen.includes(label) ? '✅ ' : '') + label, (cut ? 'm' : 's') + index)), button(draft, '➡️ បន្ត', cut ? 'cutdone' : 'sizedone'), ...nav(draft)])];
+  };
+  const toggle = (list, value) => list.includes(value) ? list.filter(item => item !== value) : [...list, value];
   // While one detail is being changed from the summary, «ត្រឡប់ក្រោយ» keeps the old one.
   const keep = draft => draft.before ? [button(draft, '↩️ ត្រឡប់ក្រោយ', 'keep')] : [];
 
@@ -130,8 +142,8 @@ export function createTelegramPosting({ bot, send: sendMessage, edit, download, 
     if (draft.step === 'type') return choose(draft, esc(draft.label) + '\nជ្រើសប្រភេទរង៖', draft.types.map((type, index) => [type.name, 'y' + index]), [button(draft, '⏭ រំលង', 'skiptype')]);
     if (draft.step === 'kid') return choose(draft, esc(draft.label + ' › ' + draft.typeName) + '\nជ្រើសប្រភេទរង៖', (draft.types.find(type => type.name === draft.typeName)?.kids || []).map((name, index) => [name, 'k' + index]), [button(draft, '⏭ រំលង', 'skipkid')]);
     if (draft.step === 'device') return choose(draft, '📱 Screen\nសម្រាប់ឧបករណ៍អ្វី?', DEVICES.map(([label], index) => [label, 'd' + index]));
-    if (draft.step === 'cut') return choose(draft, 'ទំហំស្រាប់ ឬកាត់តាមតម្រូវ?', CUTS.map((label, index) => [label, 'm' + index]));
-    if (draft.step === 'size') return choose(draft, 'ជ្រើសទំហំ Laptop ឬវាយទំហំខ្លួនឯង៖', SIZES.map((label, index) => [label, 's' + index]));
+    if (draft.step === 'cut' || draft.step === 'size') { const [text, buttons] = ticks(draft); return send(chatId, text, buttons); }
+    if (draft.step === 'models') return send(chatId, `វាយម៉ូដែលដែលមានស្គ្រីនស្រាប់ បំបែកដោយសញ្ញាក្បៀស\nឧ. ${draft.device === 'Laptop' ? 'MacBook Air 13, MacBook Pro 14' : draft.device === 'Tablet' ? 'iPad Air, iPad Pro' : 'iPhone 13, iPhone 14, Samsung S24'}`, grid([button(draft, '⏭ រំលង', 'skipmodels'), ...nav(draft)]));
     if (draft.step === 'film') return choose(draft, 'ជ្រើសប្រភេទស្គ្រីន៖', FILMS.map((label, index) => [label, 'f' + index]));
     if (draft.step === 'quality') return choose(draft, 'ជ្រើសគុណភាព៖', QUALITIES.map((label, index) => [label, 'q' + index]), [button(draft, '⏭ រំលង', 'skipquality')]);
     const stop = [...keep(draft), ...cancel(draft)];
@@ -264,9 +276,14 @@ export function createTelegramPosting({ bot, send: sendMessage, edit, download, 
     if (!draft || draft.publishing) return true;
     draft.touched = Date.now();
     if (draft.step === 'size') {
-      if (text.length > 30) { await send(chatId, 'ទំហំវែងពេក។ សូមសរសេរម្ដងទៀត។'); return true; }
+      const size = text.replace(/\s+/g, ' ');
+      if (size.length > 30 || draft.sizes.length >= 20) { await send(chatId, 'ទំហំវែង ឬច្រើនពេក។ សូមសរសេរម្ដងទៀត។'); return true; }
+      if (!draft.sizes.includes(size)) draft.sizes = [...draft.sizes, size];
+    } else if (draft.step === 'models') {
+      const models = [...new Set(text.split(/[,;\n、，]+/).map(item => item.replace(/\s+/g, ' ').trim()).filter(Boolean))];
+      if (!models.length || models.length > 40 || models.some(item => item.length > 40)) { await send(chatId, 'សូមវាយម៉ូដែលបំបែកដោយសញ្ញាក្បៀស (មិនលើស ៤០)។'); return true; }
       draft.history.push(snapshot(draft));
-      draft.size = text.replace(/\s+/g, ' ');
+      draft.models = models;
     } else if (draft.step === 'title') {
       if (text.length < 2 || text.length > 90) { await send(chatId, 'ឈ្មោះត្រូវមាន 2 ដល់ 90 តួអក្សរ។ សូមសរសេរម្ដងទៀត។'); return true; }
       draft.title = text.replace(/\s+/g, ' ');
@@ -311,8 +328,19 @@ export function createTelegramPosting({ bot, send: sendMessage, edit, download, 
     else if (action === 'skiptype') pick('type', { typeName: '', kidName: '' });
     else if (action === 'skipkid') pick('kid', { kidName: '' });
     else if (/^d\d+$/.test(action)) pick('device', at(DEVICES) && { device: at(DEVICES)[1] });
-    else if (/^m\d+$/.test(action)) pick('cut', at(CUTS) && { cut: at(CUTS), ...(draft.device === 'Laptop' && at(CUTS) === CUTS[0] ? {} : { size: '' }) });
-    else if (/^s\d+$/.test(action)) pick('size', at(SIZES) && { size: at(SIZES) });
+    else if (/^[ms]\d+$/.test(action)) {
+      // A tick changes the question in place; «បន្ត» moves on.
+      const cut = action[0] === 'm', list = cut ? CUTS : [...SIZES, ...draft.sizes.filter(size => !SIZES.includes(size))];
+      if (stepOf(draft) !== (cut ? 'cut' : 'size') || !at(list)) return true;
+      draft[cut ? 'cuts' : 'sizes'] = toggle(draft[cut ? 'cuts' : 'sizes'], at(list));
+      await edit(chatId, callback.message?.message_id, ...ticks(draft)).catch(() => {});
+      return true;
+    } else if (action === 'cutdone' || action === 'sizedone') {
+      const cut = action === 'cutdone';
+      if (stepOf(draft) !== (cut ? 'cut' : 'size')) return true;
+      if (!(cut ? draft.cuts : draft.sizes).length) { await send(chatId, 'សូមធីកយ៉ាងតិច ១ មុនចុច «បន្ត»។'); return true; }
+      pick(cut ? 'cut' : 'size', cut ? { cutDone: true } : { sizeDone: true });
+    } else if (action === 'skipmodels') pick('models', { models: [] });
     else if (/^f\d+$/.test(action)) pick('film', at(FILMS) && { film: at(FILMS) });
     else if (/^q\d+$/.test(action)) pick('quality', at(QUALITIES) && { quality: at(QUALITIES) });
     else if (action === 'skipquality') pick('quality', { quality: '' });
@@ -335,11 +363,15 @@ export function createTelegramPosting({ bot, send: sendMessage, edit, download, 
         const files = [];
         for (const photo of draft.photos.sort((a, b) => a.order - b.order)) { files.push(await download(photo.id)); bar.show(files.length, `ទាញយករូប ${files.length}/${count}`); }
         // The product page shows these lines, so buyers see which film this is.
-        const film = draft.kind === 'screen' ? [draft.size && 'ទំហំ៖ ' + draft.size, draft.film && 'ប្រភេទស្គ្រីន៖ ' + draft.film, draft.quality && 'គុណភាព៖ ' + draft.quality].filter(Boolean) : [];
+        const screen = draft.kind === 'screen' ? Object.fromEntries(Object.entries({
+          screen_film: draft.film, screen_quality: draft.quality, screen_cut: draft.cuts.join(', '), screen_size: draft.sizes.join(', '), screen_models: (draft.models || []).join(', ')
+        }).filter(([, value]) => value)) : null;
+        const lines = [['ប្រភេទស្គ្រីន', 'screen_film'], ['គុណភាព', 'screen_quality'], ['ការកាត់', 'screen_cut'], ['ទំហំ', 'screen_size'], ['ម៉ូដែល', 'screen_models']].filter(([, key]) => screen?.[key]).map(([label, key]) => label + '៖ ' + screen[key]);
+        const fits = screen && [screen.screen_models, screen.screen_size].filter(Boolean).join(', ');
         const product = await publish(userId, {
-          title: draft.title, price: draft.price, originalPrice: draft.original || null, description: [draft.description, film.join('\n')].filter(Boolean).join('\n\n'), category: CATEGORY, subcategory: draft.subcategory, files,
-          detailType: draft.kind === 'screen' ? draft.device + ' › ' + draft.cut : [draft.typeName, draft.kidName].filter(Boolean).join(' › '),
-          specifications: draft.size ? { compatibility: draft.size } : {},
+          title: draft.title, price: draft.price, originalPrice: draft.original || null, description: [draft.description, lines.join('\n')].filter(Boolean).join('\n\n'), category: CATEGORY, subcategory: draft.subcategory, files,
+          detailType: screen ? draft.device : [draft.typeName, draft.kidName].filter(Boolean).join(' › '),
+          specifications: screen ? { ...screen, ...(fits ? { compatibility: fits } : {}) } : {},
           onPhoto: stored => bar.show(count + stored, stored < count ? `រក្សាទុករូប ${stored}/${count}` : 'កំពុងដាក់លើវេបសាយ', stored === count)
         });
         drop(chatId);
