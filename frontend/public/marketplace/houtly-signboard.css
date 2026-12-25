@@ -1022,8 +1022,9 @@ html[data-theme] { --hs-gap: 16px; }
 /* Service row in the right panel, between the buy buttons and the tabs (owner 2026-12-25); the photo follows while the right side is read (owner 2026-12-23) */
 .product-gallery-col { min-width: 0; }
 @media (min-width: 768px) {
-  html[data-theme] body:not(#hs):not(#hp) #view-product .product-detail-page:not(.job-detail-page):not(.property-detail-page):not(.is-contact-only) .product-detail-info > .product-trust-row { order: 29; flex: none; margin: 18px 0 0; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 8px; padding: 14px 0; border: 0; background: none; }
+  html[data-theme] body:not(#hs):not(#hp) #view-product .product-detail-page:not(.job-detail-page):not(.property-detail-page):not(.is-contact-only) .product-detail-info > .product-trust-row { order: 29; flex: none; margin: 18px 0 0; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 8px; padding: 14px 0 0; border: 0; background: none; }
   html[data-theme] body:not(#hs):not(#hp) #view-product .product-detail-info > .product-trust-row li { padding: 0; }
+  html[data-theme] body:not(#hs):not(#hp) #view-product .product-detail-page:not(.job-detail-page):not(.property-detail-page):not(.is-contact-only) .product-trust-row ~ .product-tabs-card { margin-top: 4px; }
 }
 @media (min-width: 1024px) {
   html[data-theme] body:not(#hs):not(#hp) #view-product .product-detail-page:not(.job-detail-page):not(.property-detail-page):not(.is-contact-only) .product-gallery-col { position: sticky; top: 104px; align-self: start; }
