@@ -152,6 +152,7 @@ function composeProductDescription(short, full) {
   return head ? head + PRODUCT_DESC_SEPARATOR + body : body;
 }
 const MARKETPLACE_UI_MESSAGES = Object.freeze({
+  "មិនទាន់ផ្ទៀងផ្ទាត់ថាមិនមែនជា Bot ទេ។ សូមសាកម្ដងទៀត។": { en: "The robot check did not pass. Please try again.", 'zh-CN': "人机验证未通过，请重试。" },
   "បញ្ជាទិញញឹកញាប់ពេក។ សូមរង់ចាំ ឬទាក់ទងហាងតាមលេខ 010 33 33 38។": { en: "Too many orders. Please wait, or call the shop on 010 33 33 38.", 'zh-CN': "下单过于频繁。请稍候，或致电店铺 010 33 33 38。" },
   "ផ្ញើសារញឹកញាប់ពេក។ សូមរង់ចាំមួយនាទី។": { en: "Too many messages. Please wait a minute.", 'zh-CN': "消息发送过于频繁，请等待一分钟。" },
   "វាយលេខកូដខុសច្រើនពេក។ សូមព្យាយាមម្ដងទៀតក្រោយ ២៤ ម៉ោង។": { en: "Too many wrong codes. Please try again after 24 hours.", 'zh-CN': "验证码错误次数过多，请在 24 小时后重试。" },
@@ -13459,9 +13460,52 @@ function openCheckout(p) {
   openModal('checkoutModal');
 }
 
+// «I'm not a robot» on Email sign-in and sign-up (owner 2026-12-25): Cloudflare Turnstile, checked by Supabase Auth
+// when its CAPTCHA protection is on. The site key is public; the secret key is kept in Supabase only.
+const TURNSTILE_SITE_KEY = '0x4AAAAAAHBTx4aAGvw3H7QM';
+const authCaptcha = { id: null, token: '', failed: false, waiting: [] };
+function settleAuthCaptcha(token) {
+  authCaptcha.token = token;
+  authCaptcha.waiting.splice(0).forEach(done => done(token));
+}
+function mountAuthCaptcha() {
+  const box = $('authCaptcha');
+  if (!box || authCaptcha.id !== null) return;
+  if (!window.turnstile) {
+    if ($('turnstileScript')) return;
+    authCaptcha.failed = false;
+    const script = document.createElement('script');
+    script.id = 'turnstileScript';
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async = true;
+    script.onload = mountAuthCaptcha;
+    script.onerror = () => { script.remove(); authCaptcha.failed = true; settleAuthCaptcha(''); };
+    document.head.append(script);
+    return;
+  }
+  authCaptcha.id = window.turnstile.render(box, {
+    sitekey: TURNSTILE_SITE_KEY, size: 'flexible', language: 'auto',
+    theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
+    callback: token => { authCaptcha.failed = false; settleAuthCaptcha(token); },
+    'expired-callback': () => { authCaptcha.token = ''; },
+    'error-callback': () => { authCaptcha.failed = true; settleAuthCaptcha(''); return true; }
+  });
+}
+// Waits a little for a check that is still running; with no token Supabase decides.
+function authCaptchaToken() {
+  if (authCaptcha.token || authCaptcha.failed) return Promise.resolve(authCaptcha.token);
+  return new Promise(resolve => { authCaptcha.waiting.push(resolve); setTimeout(() => resolve(''), 8000); });
+}
+// A token works once.
+function resetAuthCaptcha() {
+  authCaptcha.token = '';
+  if (authCaptcha.id !== null) { authCaptcha.failed = false; window.turnstile?.reset(authCaptcha.id); }
+}
+
 function openAuth(mode = 'login') {
   setAuthMode(mode);
   openModal('authModal');
+  mountAuthCaptcha();
   mountTelegramLoginWidget();
 }
 
@@ -14767,13 +14811,15 @@ function bindEvents() {
       }
 
       const isRegister = state.authMode === 'register';
+      const captchaToken = await authCaptchaToken();
+      const captcha = captchaToken ? { captchaToken } : {};
       const res = isRegister
         ? await state.supabase.auth.signUp(isEmail
-            ? { email: identity, password, options: { data: { display_name: $('authName').value.trim() } } }
-            : { phone: identity, password })
+            ? { email: identity, password, options: { data: { display_name: $('authName').value.trim() }, ...captcha } }
+            : { phone: identity, password, options: captcha })
         : await state.supabase.auth.signInWithPassword(isEmail
-            ? { email: identity, password }
-            : { phone: identity, password });
+            ? { email: identity, password, options: captcha }
+            : { phone: identity, password, options: captcha });
 
       if (res.error) throw res.error;
 
@@ -14816,8 +14862,9 @@ function bindEvents() {
       else toast('បានចូលគណនី ប៉ុន្តែព័ត៌មានប្រវត្តិរូបមិនទាន់អាចទាញបានទេ។', 'warning');
       void syncVendorPresence();
     } catch (err) {
-      toast(err.message || 'មិនអាចចូលគណនីបានទេ។', 'error');
+      toast(/captcha/i.test(err.message || '') ? 'មិនទាន់ផ្ទៀងផ្ទាត់ថាមិនមែនជា Bot ទេ។ សូមសាកម្ដងទៀត។' : err.message || 'មិនអាចចូលគណនីបានទេ។', 'error');
     } finally {
+      resetAuthCaptcha();
       $('authSubmit').disabled = false;
     }
   });
