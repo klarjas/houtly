@@ -1142,6 +1142,7 @@ Last word of the same day («ចង់កែប្រើ skeleton ពេល refr
 - **No late header or icons (owner 2026-12-25):** on phones the header of a loading home page shows from the first picture (the header rule in `style.css` waits for `document-refresh-ready`), and the bottom bar icons are written in `index.html`; `initNavIcons()` draws the same ones again, so change both together.
 - Code: `#refreshCover`, `.rs*` and the script `shapes` in `index.html`; colours `--hs-sk`, `--hs-sk-shine` in `houtly-signboard.css`; `boot()` ends it with `document-refresh-ready`. The sizes copy the real pages: when a page's layout changes, change its shape too.
 - **Account page (owner 2026-12-25):** its blocks have the page's shape (profile and menu, Telegram beside «ដឹកទៅ», four cards). A buyer who first opens it from another page sees the same blocks inside the page (`accountLoading()` in `app.js`, `#accSkeleton`, the shape from `window.__houtlyShapes`) for 4 seconds at most; not for the Admin and staff.
+- **Photo caching (owner 2026-12-25, backend change within this approval):** `/api/media/image/…` is sent with `max-age=31536000, immutable` (it was one day), so a device does not ask again for a photo it has. A changed photo must always get a new file id, hence a new address; a deleted photo can stay on devices that already have it.
 
 ## 13.42 Owner decision — the product is in the first page the server sends (2026-12-24)
 

@@ -1947,7 +1947,9 @@ app.get(['/api/media/image/:mediaId', '/api/media/telegram/:fileId'], telegramMe
     const safeAudioMimes = new Set(['audio/webm','audio/ogg','audio/mp4','audio/mpeg','audio/wav','audio/x-wav']);
     const safeImageMimes = new Set(['image/jpeg','image/png','image/webp']);
     const safeMime = safeAudioMimes.has(requestedMime) || safeImageMimes.has(requestedMime) ? requestedMime : 'application/octet-stream';
-    return await streamTelegramFile(fileId, res, safeMime);
+    // The address is made from the Telegram file id and a file never changes (a new photo gets a new address),
+    // so a device keeps it for a year instead of asking again every day (Note.md 13.41).
+    return await streamTelegramFile(fileId, res, safeMime, 'inline', 'public, max-age=31536000, immutable');
   } catch (error) {
     console.error('Telegram media proxy error:', error.message);
     return fail(res, 502, 'Could not load this image. Please try again.');
