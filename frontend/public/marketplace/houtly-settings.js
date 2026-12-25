@@ -194,7 +194,7 @@
       fields: [{ kind: 'banners', key: 'hero', label: 'រូប Slide (រហូតដល់ 3)' }, text('title', 'អក្សរធំលើ Slide', 'ទុកទទេ ដើម្បីមិនបង្ហាញ', 80), text('subtitle', 'អក្សរតូចលើ Slide', '', 160), { kind: 'choice', key: 'height', label: 'កម្ពស់ Slide', options: [['short', 'ទាប'], ['medium', 'មធ្យម'], ['tall', 'ខ្ពស់']] }],
       read: () => ({ hero: heroUrls(), title: banner().title || '', subtitle: banner().subtitle || '', height: banner().height || 'medium' }) },
     { title: 'Title ផ្នែក', icon: 'edit', note: () => T('ទុកទទេ ដើម្បីប្រើឈ្មោះដើម'),
-      fields: [['products', 'ទំនិញបញ្ចុះតម្លៃ'], ['skins', 'ស្កុតទើបមកដល់'], ['categories', 'ប្រភេទផលិតផល'], ['shelf', 'ទំនិញក្នុងហាង']].map(([key, label]) => text(key, label, label, 60)),
+      fields: [['products', 'ផលិតផលបញ្ចុះតម្លៃ'], ['skins', 'ស្កុតទើបមកដល់'], ['categories', 'ប្រភេទផលិតផល'], ['shelf', 'ទំនិញក្នុងហាង']].map(([key, label]) => text(key, label, label, 60)),
       read: () => Object.fromEntries(['products', 'skins', 'categories', 'shelf'].map(key => [key, sectionTitle(key)])) },
     { title: 'Link ទំនាក់ទំនង', icon: 'send', note: () => fill('{n} link', { n: Object.values(state.siteBranding.contactLinks || {}).filter(Boolean).length }),
       fields: [text('contact_telegram', 'Telegram', 'https://t.me/...', 300, 'url'), text('contact_map', 'ផែនទី (Google Maps)', 'https://maps.app.goo.gl/...', 300, 'url'), text('contact_facebook', 'Facebook', 'https://facebook.com/...', 300, 'url')],

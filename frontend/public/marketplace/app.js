@@ -318,7 +318,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "អូសអក្សរលើរូប ដើម្បីដាក់ទីតាំង។ Watermark ដាក់តែលើរូបដែលអតិថិជនទាញយក។": { km: "អូសអក្សរលើរូប ដើម្បីដាក់ទីតាំង។ Watermark ដាក់តែលើរូបដែលអតិថិជនទាញយក។", 'zh-CN': "在图片上拖动文字以定位。水印只加在顾客下载的图片上。", en: "Drag the text on the picture to place it. The watermark is only added to pictures customers download." },
   "ឧ. Xiaomi": { km: "ឧ. Xiaomi", 'zh-CN': "例如 Xiaomi", en: "e.g. Xiaomi" },
   "ឧ. ស្រោមការពារ": { km: "ឧ. ស្រោមការពារ", 'zh-CN': "例如 保护套", en: "e.g. Case" },
-  "ទំនិញបញ្ចុះតម្លៃ": { km: "ទំនិញបញ្ចុះតម្លៃ", 'zh-CN': "折扣商品", en: "Discounted products" },
+  "ផលិតផលបញ្ចុះតម្លៃ": { km: "ផលិតផលបញ្ចុះតម្លៃ", 'zh-CN': "折扣商品", en: "Discounted products" },
   "ស្កុតទើបមកដល់": { km: "ស្កុតទើបមកដល់", 'zh-CN': "新到贴皮", en: "New skins" },
   "សូមភ្ជាប់ Telegram ជាមួយគណនីនេះជាមុនសិន។": { km: "សូមភ្ជាប់ Telegram ជាមួយគណនីនេះជាមុនសិន។", 'zh-CN': "请先将 Telegram 绑定到此账户。", en: "Link Telegram to this account first." },
   "ស្កុត": { km: "ស្កុត", 'zh-CN': "贴皮", en: "Skin" },
