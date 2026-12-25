@@ -8726,12 +8726,28 @@ function accMiniHtml({ type, id, title, image, price, product = null, from, inSt
   return `<div class="hs-mini" data-mini="${key}"><button type="button" class="hs-mini-open" data-mini-open aria-label="មើល ${esc(title || '')}"></button>
     <span class="hs-mini-img">${image ? `<img src="${esc(image)}" alt="" loading="lazy">` : known || product ? productArt(known || product) : ic('image', 20)}</span>
     <span class="hs-mini-main"><b data-user-content>${esc(title || '')}</b><span>${esc(label) || '&nbsp;'}</span><strong>${esc(price || '')}</strong></span>
-    <span class="hs-mini-acts">${type === 'product' ? `<button type="button" class="hs-mini-cart" data-mini-cart aria-label="បញ្ចូលកន្ត្រក" title="បញ្ចូលកន្ត្រក"${inStock ? '' : ' disabled'}>${ic('cart', 18)}</button>` : ''}<button type="button" class="hs-mini-x" data-mini-remove="${from}" aria-label="ដកចេញ" title="ដកចេញ">${ic('x', 16)}</button></span></div>`;
+    <span class="hs-mini-acts">${type === 'product' && from === 'viewed' ? accMiniHeartHtml(id) : ''}${type === 'product' ? `<button type="button" class="hs-mini-cart" data-mini-cart aria-label="បញ្ចូលកន្ត្រក" title="បញ្ចូលកន្ត្រក"${inStock ? '' : ' disabled'}>${ic('cart', 18)}</button>` : ''}<button type="button" class="hs-mini-x" data-mini-remove="${from}" aria-label="ដកចេញ" title="ដកចេញ">${ic('x', 16)}</button></span></div>`;
+}
+// Save or unsave from «បានមើល» (phones only; Note.md 13.24).
+function accMiniHeartHtml(id) {
+  const saved = isItemSaved('product', id);
+  const label = saved ? 'ដកចេញពីបញ្ជីរក្សាទុក' : 'រក្សាទុក';
+  return `<button type="button" class="hs-mini-heart${saved ? ' is-on' : ''}" data-mini-save aria-pressed="${saved}" aria-label="${label}" title="${label}">${ic('heart', 18)}</button>`;
+}
+function syncAccMiniHearts(root = document) {
+  root.querySelectorAll('.hs-mini [data-mini-save]').forEach(button => {
+    const saved = isItemSaved('product', button.closest('.hs-mini').dataset.mini.split(':')[1]);
+    const label = saved ? 'ដកចេញពីបញ្ជីរក្សាទុក' : 'រក្សាទុក';
+    button.classList.toggle('is-on', saved);
+    button.setAttribute('aria-pressed', String(saved));
+    button.setAttribute('aria-label', label);
+    button.title = label;
+  });
 }
 // Photos already on screen stay as they are when the same list comes back from the server.
 function putAccMini(root, rows, none) {
   const keys = [...root.querySelectorAll('.hs-mini')].map(row => row.dataset.mini).join();
-  if (rows.length && keys === rows.map(row => row.type + ':' + row.id).join()) return;
+  if (rows.length && keys === rows.map(row => row.type + ':' + row.id).join()) { syncAccMiniHearts(root); return; }
   root.innerHTML = rows.length ? `<div class="hs-acc-mini">${rows.map(accMiniHtml).join('')}</div>` : none;
 }
 const accSavedNone = () => accountNoneHtml('មិនទាន់រក្សាទុកទំនិញ', 'ចុចបេះដូងលើទំនិញ ដើម្បីទុកមើលពេលក្រោយ។');
@@ -8800,6 +8816,13 @@ async function accMiniAction(event) {
     const options = product ? (product.product_variants || product.variants || []).length : viewed ? viewed.has_variants : true;
     // Options are chosen on the product page; so is a product whose options are not known here.
     if (options) leaveAccSheet(() => void openProduct(id)); else addToCart(product || viewed.product);
+    return true;
+  }
+  if (event.target.closest('[data-mini-save]')) {
+    const saving = toggleSave('product', id);  // the state changes at once, the server answers later
+    syncAccMiniHearts();
+    await saving.catch(() => {});
+    syncAccMiniHearts();
     return true;
   }
   const remove = event.target.closest('[data-mini-remove]');

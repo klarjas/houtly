@@ -1206,8 +1206,25 @@ html[data-theme] body #view-profile :is(.hs-acc-sheet, .acc-panel) #accSecurityB
 }
 .hs-acc-clear[hidden] { display: none; }
 @media (hover: hover) { .hs-mini:has(.hs-mini-open:hover) .hs-mini-main b { color: var(--hs-accent); } .hs-mini-acts button:not(:disabled):hover svg { transform: scale(1.15); } }
-@media (max-width: 374px) { .hs-mini { grid-template-columns: 48px minmax(0, 1fr); } .hs-mini-img { width: 48px; height: 48px; } }
-@media (max-width: 339px) { .hs-acc-mini { grid-template-columns: 1fr; } }
+/* Phones: one product in a row, larger photo and icons; heart in «បានមើល» (owner 2026-12-25) */
+@media (min-width: 768px) { .hs-mini-acts .hs-mini-heart { display: none; } }
+@media (max-width: 767px) {
+  .hs-acc-mini { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .hs-mini { grid-template-columns: 88px minmax(0, 1fr); gap: 14px; padding: 10px; }
+  .hs-mini-img { width: 88px; height: 88px; }
+  .hs-mini-main { align-self: stretch; align-content: space-between; font-size: 13px; }
+  .hs-mini-main b { font-size: 15.5px; }
+  .hs-mini-main strong { padding-right: 104px; font-size: 17px; line-height: 32px; }
+  .hs-mini:has(.hs-mini-heart) .hs-mini-main strong { padding-right: 148px; }
+  .hs-mini-acts { right: 6px; bottom: 6px; }
+  .hs-mini-acts button { width: 48px; height: 44px; }
+  .hs-mini-acts :is(.hs-mini-heart, .hs-mini-cart) { color: var(--hs-accent); }
+  .hs-mini-acts :is(.hs-mini-heart, .hs-mini-cart) svg { width: 27px; height: 27px; }
+  .hs-mini-acts .hs-mini-heart.is-on svg { fill: currentColor; }
+  .hs-mini-acts .hs-mini-x svg { width: 20px; height: 20px; }
+  .hs-mini-sk { height: 108px; }
+}
+@media (max-width: 374px) { .hs-mini { grid-template-columns: 72px minmax(0, 1fr); gap: 10px; } .hs-mini-img { width: 72px; height: 72px; } .hs-mini-acts { right: 2px; } .hs-mini-acts button { width: 40px; } .hs-mini:has(.hs-mini-heart) .hs-mini-main strong { padding-right: 114px; font-size: 16px; } }
 
 /* ===== Footer on phones: sign, numbers and named contact icons; © and street below (owner 2026-12-23) ===== */
 .hs-foot-links, .hs-foot-info, .hs-foot-street { display: none; }
