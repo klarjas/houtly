@@ -1456,16 +1456,13 @@ app.get('/api/site/favicon', async (_req,res)=>{
 app.get('/api/site/splash', async (_req,res)=>{
   try{if(!supabase)return fail(res,503,'Splash image is unavailable.');const {data,error}=await supabase.from('site_settings').select('value').eq('key','site_branding').maybeSingle();if(error)throw error;const value=data?.value||{};const fileId=clean(value.splashScreenFileId,2048);if(!fileId)return res.status(404).end();return await streamTelegramFile(fileId,res,clean(value.splashScreenMimeType,80)||'image/png','inline',_req.query?.v?'public, max-age=31536000, immutable':'public, max-age=300, stale-while-revalidate=3600')}catch(error){console.error('Splash image proxy failed:',error.message);return fail(res,502,'Could not load splash image.')}
 });
-// Home-screen icon: the logo raised over a glossy light pink ground (owner 2026-12-25). Drawn at 512px, then sized.
+// Home-screen icon: the logo raised over a soft pink glow that fades to white, so the opening screen shows no square (owner 2026-12-25). Drawn at 512px, then sized.
 const APP_ICON_GROUND = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFF3F7"/><stop offset=".55" stop-color="#FDE0EA"/><stop offset="1" stop-color="#F8C3D6"/></linearGradient>
-<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
-<radialGradient id="r" cx=".5" cy=".47" r=".45"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
-<rect width="512" height="512" fill="url(#g)"/><rect width="512" height="512" fill="url(#r)"/>
-<path d="M0 0H512V190C390 258 130 262 0 214Z" fill="url(#s)"/></svg>`);
+<defs><radialGradient id="g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F9CBDC"/><stop offset=".62" stop-color="#FCE0EA"/><stop offset=".98" stop-color="#FFFFFF"/></radialGradient></defs>
+<rect width="512" height="512" fill="#fff"/><rect width="512" height="512" fill="url(#g)"/></svg>`);
 async function renderAppIcon(source, size) {
   const clear = { r: 0, g: 0, b: 0, alpha: 0 };
-  const side = Math.round(512 * 0.72), edge = Math.round((512 - side) / 2), room = 40;
+  const side = Math.round(512 * 0.64), edge = Math.round((512 - side) / 2), room = 40;
   // Cut the picture's own clear border first, so every logo gets the same margin.
   const trimmed = await sharp(source, { limitInputPixels: 40_000_000 }).trim().png().toBuffer();
   const logo = await sharp(trimmed).resize(side, side, { fit: 'contain', background: clear })
@@ -1478,7 +1475,7 @@ async function renderAppIcon(source, size) {
     .joinChannel(alpha.data, { raw: { width, height, channels: 1 } }).png().toBuffer();
   const full = await sharp(APP_ICON_GROUND)
     .composite([{ input: shadow, left: edge - room, top: edge - room + 12 }, { input: logo, left: edge, top: edge - 4 }])
-    .flatten({ background: '#FDE0EA' }).png().toBuffer();
+    .flatten({ background: '#FFFFFF' }).png().toBuffer();
   return size === 512 ? full : sharp(full).resize(size, size).png().toBuffer();
 }
 async function sendPwaIcon(size, res, rounded) {
@@ -1514,7 +1511,7 @@ app.get('/api/app-icon-512.png', async (req, res) => {
 const appOpeningColor = (color) => (!color || color.toUpperCase() === '#171A21' ? '#FFFFFF' : color);
 app.get('/api/app-manifest.webmanifest', async (_req,res)=>{
   const branding=await getSiteBranding({ includeStorage: true });
-  const version=encodeURIComponent((branding.faviconVersion || '1') + '-pink2');  // change the suffix when the icon's look changes
+  const version=encodeURIComponent((branding.faviconVersion || '1') + '-pink3');  // change the suffix when the icon's look changes
   const icons=[
     {src:'/api/app-icon-192.png?shape=round&v='+version,sizes:'192x192',type:'image/png',purpose:'any'},
     {src:'/api/app-icon-512.png?shape=round&v='+version,sizes:'512x512',type:'image/png',purpose:'any'},
