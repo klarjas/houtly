@@ -1496,7 +1496,7 @@ app.get('/api/app-manifest.webmanifest', async (_req,res)=>{
     {src:'/api/app-icon-512.png?v='+version,sizes:'512x512',type:'image/png',purpose:'maskable'},
   ];
   res.set('Cache-Control','no-store');
-  res.type('application/manifest+json').json({id:'/marketplace/',name:branding.siteTitle,short_name:branding.pwaShortName||branding.siteTitle,description:branding.siteSubtitle,start_url:'/marketplace/index.html',scope:'/marketplace/',display:'standalone',orientation:'any',background_color:branding.splashBackgroundColor,theme_color:branding.pwaThemeColor,icons});
+  res.type('application/manifest+json').json({id:'/marketplace/',name:branding.siteTitle,short_name:branding.pwaShortName||branding.siteTitle,description:branding.siteSubtitle,start_url:'/',scope:'/',display:'standalone',orientation:'any',background_color:branding.splashBackgroundColor,theme_color:branding.pwaThemeColor,icons});
 });
 app.post('/api/admin/favicon', authenticate, requirePerm('settings'), upload.single('file'), async (req,res)=>{
   let uploaded=null;
