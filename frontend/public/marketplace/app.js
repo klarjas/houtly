@@ -152,6 +152,7 @@ function composeProductDescription(short, full) {
   return head ? head + PRODUCT_DESC_SEPARATOR + body : body;
 }
 const MARKETPLACE_UI_MESSAGES = Object.freeze({
+  "ព័ត៌មានទំនិញបានរក្សាទុកហើយ ប៉ុន្តែរូបភាពមិនទាន់ចូលគ្រប់។ សូមចុច «រក្សាទុក» ម្ដងទៀត។": { en: "The details are saved, but not all photos are in. Press Save again.", 'zh-CN': "商品信息已保存，但图片尚未全部上传。请再次点击保存。" },
   "មិនទាន់ផ្ទៀងផ្ទាត់ថាមិនមែនជា Bot ទេ។ សូមសាកម្ដងទៀត។": { en: "The robot check did not pass. Please try again.", 'zh-CN': "人机验证未通过，请重试。" },
   "បញ្ជាទិញញឹកញាប់ពេក។ សូមរង់ចាំ ឬទាក់ទងហាងតាមលេខ 010 33 33 38។": { en: "Too many orders. Please wait, or call the shop on 010 33 33 38.", 'zh-CN': "下单过于频繁。请稍候，或致电店铺 010 33 33 38。" },
   "ផ្ញើសារញឹកញាប់ពេក។ សូមរង់ចាំមួយនាទី។": { en: "Too many messages. Please wait a minute.", 'zh-CN': "消息发送过于频繁，请等待一分钟。" },
@@ -370,7 +371,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។": { km: "មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។", 'zh-CN': "只有 Houtly 管理员可以发布商品。", en: "Only Houtly Admin can publish products." },
   "ផលិតផលត្រូវបានឆ្លើយតបដោយគ្មានលេខសម្គាល់។ សូមពិនិត្យទំព័រ Accessories ម្ដងទៀត។": { km: "ផលិតផលត្រូវបានឆ្លើយតបដោយគ្មានលេខសម្គាល់។ សូមពិនិត្យទំព័រ Accessories ម្ដងទៀត។", 'zh-CN': "保存响应未包含商品编号。请再次检查配件页面。", en: "The save response did not include a product ID. Please check the Accessories page again." },
   "ផលិតផលបានរក្សាទុករួច ប៉ុន្តែមិនបង្ហាញនៅទំព័រ Accessories ទេ ព្រោះស្ថានភាពអស់ស្តុក។ សូមប្ដូរទៅ «មានស្តុក» ដើម្បីបង្ហាញ។": { km: "ផលិតផលបានរក្សាទុករួច ប៉ុន្តែមិនបង្ហាញនៅទំព័រ Accessories ទេ ព្រោះស្ថានភាពអស់ស្តុក។ សូមប្ដូរទៅ «មានស្តុក» ដើម្បីបង្ហាញ។", 'zh-CN': "商品已保存，但因库存状态为缺货，不会显示在配件页面。请改为“有货”后再显示。", en: "The product was saved but is hidden from Accessories because it is out of stock. Set it to In stock to display it." },
-  "ផលិតផលបានរក្សាទុកហើយ ប៉ុន្តែមានបញ្ហាពេលបង្ហោះ ឬរៀបចំរូបភាព។ សូមពិនិត្យផលិតផលនៅទំព័រ Accessories។": { km: "ផលិតផលបានរក្សាទុកហើយ ប៉ុន្តែមានបញ្ហាពេលបង្ហោះ ឬរៀបចំរូបភាព។ សូមពិនិត្យផលិតផលនៅទំព័រ Accessories។", 'zh-CN': "商品已保存，但上传或整理图片时发生问题。请先到配件页面检查商品。", en: "The product was saved, but there was a problem uploading or arranging its images. Check it on the Accessories page." },
   "HOUTLY ADMIN": { km: "អ្នកគ្រប់គ្រង HOUTLY", 'zh-CN': "HOUTLY 管理员", en: "HOUTLY ADMIN" },
   "HOUTLY STORE": { km: "ហាង HOUTLY", 'zh-CN': "HOUTLY 商店", en: "HOUTLY STORE" },
   "ព័ត៌មានមូលដ្ឋាន": { km: "ព័ត៌មានមូលដ្ឋាន", 'zh-CN': "基本信息", en: "Basic information" },
@@ -15017,6 +15017,7 @@ function bindEvents() {
     const originalSaveButtonHTML = saveButton?.innerHTML || '';
     let saveSucceeded = false;
     let productSaved = false;
+    let savedId = '';
     let uploadingPhotoItems = [];
     if (saveButton) {
       saveButton.disabled = otherButton.disabled = true;
@@ -15031,15 +15032,22 @@ function bindEvents() {
       const productId = r.data?.id;
       if (!productId) throw new Error('ផលិតផលត្រូវបានឆ្លើយតបដោយគ្មានលេខសម្គាល់។ សូមពិនិត្យទំព័រ Accessories ម្ដងទៀត។');
       productSaved = true;
+      savedId = productId;
       // The server keeps original_price only when it saved it; say so instead of failing silently.
       if (payload.original_price && r.data && Object.prototype.hasOwnProperty.call(r.data, 'original_price') && Number(r.data.original_price) !== payload.original_price) toast('មិនអាចរក្សាទុកតម្លៃដើម មុនបញ្ចុះ បានទេ។', 'error');
-      const existingProduct = id ? state.sellerProductCache.find((item) => String(item.id) === String(id)) : null;
+      const cached = () => (state.sellerProductCache || []).find((item) => String(item.id) === String(productId));
       const keepIds = new Set(existingImages.map((item) => String(item.id)));
-      for (const oldImage of (existingProduct?.product_images || [])) {
-        if (oldImage.id && !keepIds.has(String(oldImage.id))) {
-          await api('/api/products/' + encodeURIComponent(productId) + '/images/' + encodeURIComponent(oldImage.id), { method: 'DELETE' });
+      const removedImages = (cached()?.product_images || []).filter((image) => image.id && !keepIds.has(String(image.id)));
+      const removeOldImages = async () => {
+        for (const image of removedImages.splice(0)) {
+          await api('/api/products/' + encodeURIComponent(productId) + '/images/' + encodeURIComponent(image.id), { method: 'DELETE' });
+          const entry = cached();
+          if (entry) entry.product_images = entry.product_images.filter((item) => String(item.id) !== String(image.id));
         }
-      }
+      };
+      // Old photos go only after the new ones are in, so a failed upload loses nothing.
+      // A product holds 10 at most: when both do not fit, room is made first.
+      if ((cached()?.product_images || []).length + newImages.length > 10) await removeOldImages();
       let uploadedImages = [];
       const uploadStatus = $('productUploadStatus');
       const uploadLabel = $('productUploadLabel');
@@ -15062,7 +15070,15 @@ function bindEvents() {
           }
         );
         uploadedImages = uploaded.data || [];
+        // They are saved now: another try must not send them again.
+        newImages.forEach((item, index) => {
+          const image = uploadedImages[index], at = state.selectedProductImages.indexOf(item);
+          if (image && at >= 0) state.selectedProductImages[at] = { kind: 'existing', id: image.id, image_url: image.image_url };
+        });
+        if (!cached()) state.sellerProductCache = [{ id: productId, product_images: [] }, ...(state.sellerProductCache || [])];
+        cached().product_images = [...(cached().product_images || []), ...uploadedImages];
       }
+      await removeOldImages();
       if (uploadStatus) uploadStatus.hidden = true;
       const uploadedByFile = new Map(newImages.map((item, index) => [item, uploadedImages[index]]));
       const orderedIds = selectedImages.map((item) => item.kind === 'existing' ? item.id : uploadedByFile.get(item)?.id).filter(Boolean);
@@ -15099,14 +15115,16 @@ function bindEvents() {
       }
     } catch (err) {
       if (productSaved) {
-        postedInARow = false;
-        resetProductFormAfterSave();
-        try { await refreshAccessoriesAfterProductSave(id); }
-        catch (refreshError) { console.warn('Saved product refresh failed:', refreshError.message); }
-        saveSucceeded = true;
-        // Say what failed, so the cause can be fixed (the server's own reason).
+        // The words and price are saved; the form stays with its photos so «រក្សាទុក» can try again.
+        $('editProductId').value = savedId;
+        clearPostingDraft('product', $('productForm'));
+        $('productFormModal').dataset.postingDraftKey = '';  // closed and opened again, it loads what is saved
+        postedInARow = true;  // closing the form refreshes the lists behind it
+        productDetailMemory.delete(String(savedId));
+        state.productsCacheByKey?.clear();
+        renderProductImageAlbum();
         console.warn('Product saved, but a photo step failed:', err.message);
-        toast(marketplaceUiText('ផលិតផលបានរក្សាទុកហើយ ប៉ុន្តែមានបញ្ហាពេលបង្ហោះ ឬរៀបចំរូបភាព។ សូមពិនិត្យផលិតផលនៅទំព័រ Accessories។') + (err.message ? ' (' + err.message + ')' : ''), 'warning');
+        toast(marketplaceUiText('ព័ត៌មានទំនិញបានរក្សាទុកហើយ ប៉ុន្តែរូបភាពមិនទាន់ចូលគ្រប់។ សូមចុច «រក្សាទុក» ម្ដងទៀត។') + (err.message ? ' (' + err.message + ')' : ''), 'warning');
         if (Number(payload.stock) === 0 || payload.stock_quantity === 0) {
           toast('ផលិតផលបានរក្សាទុករួច ប៉ុន្តែមិនបង្ហាញនៅទំព័រ Accessories ទេ ព្រោះស្ថានភាពអស់ស្តុក។ សូមប្ដូរទៅ «មានស្តុក» ដើម្បីបង្ហាញ។', 'warning');
         }

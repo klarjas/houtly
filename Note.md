@@ -1250,3 +1250,10 @@ Asked with «ចង់ដាក់ i'm not Bot», approved («អនុញ្ញ
 - Supabase Auth checks the token, and only while **Authentication › Attack Protection › CAPTCHA** is on (provider Turnstile). The site key is in `app.js`; the **secret key is entered by the owner in Supabase and is never in the repository or chat**.
 - **Order:** deploy the site first, then switch CAPTCHA on. To undo, switch it off in Supabase first.
 - The widget's domains are set in Cloudflare (`houtly.com`); on another address the check fails.
+
+## 13.52 Owner decision — a failed photo upload keeps the form (2026-12-25)
+
+Approved («អនុញ្ញាត»). Frontend only; no backend, table or SQL change.
+
+- Removed photos are deleted **after** the new ones are uploaded (before only when both together would pass 10), so a failed upload loses no photo.
+- When a photo step fails, the details stay saved and the form stays open with the chosen photos and the server's reason; «រក្សាទុក» tries again. Photos already uploaded are not sent twice; a new post becomes an edit of the product just made.
