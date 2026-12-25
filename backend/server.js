@@ -2380,7 +2380,7 @@ const listingObject = value => { if (value && typeof value === 'object' && !Arra
 const listingArray = value => { if (Array.isArray(value)) return value; if (typeof value === 'string') { try { const parsed = JSON.parse(value); return Array.isArray(parsed) ? parsed : []; } catch {} } return []; };
 // Owner My Posts APIs are retired; customer orders and Admin product management remain active.
 const orderBot = registerOrderBotRoutes(app, { supabase, authenticate, teamWith, workShop });
-registerPostBotRoutes(app, { supabase, authenticate, requireAdmin: requirePerm('post'), isAdmin: userId => can(userId, 'post'), publishProduct: publishBotProduct });
+registerPostBotRoutes(app, { supabase, authenticate, requireAdmin: requirePerm('post'), isAdmin: userId => can(userId, 'post'), publishProduct: publishBotProduct, homeCategories: async () => (await getHomeLayout()).categories, shop: { get: (...args) => botShop.get(...args), setPrice: (...args) => botShop.setPrice(...args), setStock: (...args) => botShop.setStock(...args), remove: (...args) => botShop.remove(...args) } });
 registerAccountHomeRoutes(app, { supabase, authenticate, productMaxAgeMs: PRODUCT_PUBLIC_MAX_AGE_MS, mediaProxyUrl });
 registerModerationRoutes(app, { supabase, authenticate, requireAdmin, mediaProxyUrl, deleteTelegramMessage, notifyUser: orderBot.notifyUser });
 registerInventoryRoutes(app, { supabase, authenticate, upload, uploadToTelegram, imageUploadError, deleteTelegramMessage, mediaProxyUrl, clean, fail });
@@ -3735,7 +3735,7 @@ async function adminStore(userId) {
   return data;
 }
 // A product or skin sent to the Post Bot (post-bot.js). Photos are stored first, so a failed post never shows on the website.
-async function publishBotProduct(userId, { title, price, originalPrice, description, category, subcategory, files, onPhoto }) {
+async function publishBotProduct(userId, { title, price, originalPrice, description, category, subcategory, detailType = '', specifications = {}, files, onPhoto }) {
   const refuse = message => { throw Object.assign(new Error(message), { userMessage: message }); };
   if (!await can(userId, 'post')) refuse('មានតែ Admin និងបុគ្គលិក Houtly ប៉ុណ្ណោះដែលអាចផុសបាន។');
   if (await postingBlocked(supabase, userId)) refuse(POSTING_BLOCKED_MESSAGE);
@@ -3755,7 +3755,7 @@ async function publishBotProduct(userId, { title, price, originalPrice, descript
     if (error) throw error;
     productId = product.id;
     const { error: detailsError } = await supabase.from('product_listing_details').upsert({
-      product_id: productId, category, subcategory, detail_type: '', specifications: {}, updated_at: new Date().toISOString()
+      product_id: productId, category, subcategory, detail_type: clean(detailType, 120), specifications, updated_at: new Date().toISOString()
     }, { onConflict: 'product_id' });
     if (detailsError) throw detailsError;
     const { error: imagesError } = await supabase.from('product_images').insert(uploaded.map((item, index) => ({
@@ -3902,18 +3902,51 @@ app.delete('/api/products/:id', authenticate, async (req, res) => {
   const { data: product } = await supabase.from('products').select('id,vendor_id,product_images(id,telegram_message_id),product_gift_images(telegram_message_id)').eq('id', req.params.id).maybeSingle();
   if (!product) return fail(res, 404, 'Product not found');
   if (!admin) return fail(res, 403, 'Only Houtly administrators can manage products.');
+  try { return res.json({ success: true, ...await removeProduct(product) }); }
+  catch (error) { return fail(res, 500, error.message); }
+});
+// A product with orders is only taken off the shop, so the order history stays. Used by the website and the Post Bot.
+async function removeProduct(product) {
   const { count: soldCount } = await supabase.from('order_items').select('id', { count: 'exact', head: true }).eq('product_id', product.id);
   if ((soldCount || 0) > 0) {
     const { error } = await supabase.from('products').update({ status: 'archived', updated_at: new Date().toISOString() }).eq('id', product.id);
-    if (error) return fail(res, 500, 'Could not archive product with order history');
-    return res.json({ success: true, archived: true });
+    if (error) throw new Error('Could not archive product with order history');
+    return { archived: true };
   }
   const { error } = await supabase.from('products').delete().eq('id', product.id);
-  if (error) return fail(res, 500, 'Could not delete product');
+  if (error) throw new Error('Could not delete product');
   for (const img of product.product_images || []) await deleteTelegramMessage(img.telegram_message_id);
   for (const giftImage of product.product_gift_images || []) await deleteTelegramMessage(giftImage.telegram_message_id);
-  res.json({ success: true, archived: false });
-});
+  return { archived: false };
+}
+// The buttons under a posted card in the Post Bot: the same rights as on the website, checked on every press.
+const botRight = async (userId, perm) => { if (!await can(userId, perm)) throw Object.assign(new Error('Post bot: no right to ' + perm), { userMessage: 'អ្នកគ្មានសិទ្ធិធ្វើការនេះទេ។' }); };
+async function botProduct(id) {
+  const { data, error } = await supabase.from('products').select('*,product_images(id,telegram_message_id),product_gift_images(telegram_message_id)').eq('id', id).maybeSingle();
+  if (error) throw new Error('Post bot product lookup failed: ' + error.message);
+  return data && data.status !== 'archived' ? data : null;
+}
+async function botPatch(userId, id, change) {
+  await botRight(userId, 'edit');
+  const product = await botProduct(id);
+  if (!product) throw Object.assign(new Error('Post bot: product gone'), { userMessage: 'ទំនិញនេះមិនមានលើវេបសាយទៀតទេ។' });
+  const patch = { ...change(product), updated_at: new Date().toISOString() };
+  const { data, error } = await supabase.from('products').update(patch).eq('id', id).select('*').single();
+  if (error) throw new Error('Post bot product update failed: ' + error.message);
+  return data;
+}
+const botShop = {
+  get: (_userId, id) => botProduct(id),
+  setPrice: (userId, id, price) => botPatch(userId, id, product => ({ price, ...(Number(product.original_price) && Number(product.original_price) <= price ? { original_price: null } : {}) })),
+  // «In stock» again also clears a count that had run down to 0, or the product would stay sold out.
+  setStock: (userId, id, stock) => botPatch(userId, id, product => ({ stock, ...(stock && product.stock_quantity === 0 ? { stock_quantity: null } : {}) })),
+  async remove(userId, id) {
+    await botRight(userId, 'delete');
+    const product = await botProduct(id);
+    if (!product) throw Object.assign(new Error('Post bot: product gone'), { userMessage: 'ទំនិញនេះមិនមានលើវេបសាយទៀតទេ។' });
+    return removeProduct(product);
+  }
+};
 app.post('/api/products/:id/images', authenticate, upload.array('images', 10), async (req, res) => {
   const admin = await canFill(req.user.id, req.params.id);
   const { data: vendor } = await vendorFor(req.user.id);

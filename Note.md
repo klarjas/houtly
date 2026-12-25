@@ -796,7 +796,7 @@ The owner approved the signboard storefront prototype for **frontend only** (pos
 - Admin posts are either **ផលិតផល** (product) or **ស្កុត** (computer skin). A skin has a fixed category and subcategory, so its form hides category, location, condition and tags. Both kinds are ordinary `products` rows; no new table or column.
 - The owner asked for posting through Telegram with its **own new bot** (the Post Bot), not the Order Bot and not the upload/login bot. Never reuse another bot's token: one bot has one webhook, and the server turns the Post Bot off if the token is shared.
 - The bot recognises the Admin by the Telegram ID already linked to the Houtly account (`profiles.telegram_id`); only `isAdmin()` can post, checked on every message and again on publish. The upload bot still stores the photos.
-- Bot flow: photos (1–10) → kind → product type → name → price in USD → price before the discount or skip (owner 2026-12-24; must be higher, saved as `original_price`) → description or skip → summary → «ផុស». A caption may hold name, price, old price and description on separate lines; with a price in it nothing more is asked. While publishing, the summary message turns into a progress bar with the photo count, then into «បានផុសរួច» or the error with «សាកម្ដងទៀត» (`progress()`). The summary carries the main photo (owner 2026-12-24) and is the only message that stays: `tidy()` deletes questions and answers once the summary shows, and the Admin's own photos once the post is on the website. After a cancel the photos stay. «➕ ផុសបន្ថែម» is under every posted card. Commands: `/post`, `/cancel`.
+- Bot flow (kinds, types and buttons: **13.53**): photos (1–10) → kind → type → name → price in USD → price before the discount or skip (owner 2026-12-24; must be higher, saved as `original_price`) → description or skip → summary → «ផុស». A caption may hold name, price, old price and description on separate lines; with a price in it nothing more is asked. While publishing, the summary message turns into a progress bar with the photo count, then into «បានផុសរួច» or the error with «សាកម្ដងទៀត» (`progress()`). The summary carries the main photo (owner 2026-12-24) and is the only message that stays: `tidy()` deletes questions and answers once the summary shows, and the Admin's own photos once the post is on the website. After a cancel the photos stay. «➕ ផុសបន្ថែម» is under every posted card. Commands: `/post`, `/cancel`.
 - Nothing is published before the Admin presses «ផុស». Photos go through `uploadToTelegram()` like website photos. If a step fails, the new product row and stored photos are removed.
 - Drafts live in server memory for 30 minutes; a restart loses them. This assumes one backend instance.
 - No migration. One new environment variable: `POST_BOT_TOKEN`. The webhook secret is derived from the token. `PUBLIC_APP_URL` sets the webhook at start; without it, the first Admin who opens the post chooser sets it.
@@ -805,7 +805,7 @@ The owner approved the signboard storefront prototype for **frontend only** (pos
 |---|---|
 | `frontend/public/marketplace/app.js` — `renderProductForm(product, kind)` | Product form; `kind` is `product` or `skin`, stored in `#productFormModal[data-kind]`; each kind has its own draft; fields hidden for skins carry `data-not-skin` |
 | `frontend/public/marketplace/app.js` — `openListingTypeChooser()`, `#postViaTelegram` | Chooser with both kinds; the Telegram row shows only when the Post Bot is configured; it opens the bot, or the account's Telegram linking when not linked yet |
-| `backend/post-bot.js` — `registerPostBotRoutes()`, `createTelegramPosting()` (`onMessage()`, `onCallback()`), `parsePrice()`, `parseCaption()` | Bot setup, webhook and conversation; its product type list must match `MARKETPLACE_TAXONOMY.computer_accessories.subs` |
+| `backend/post-bot.js` — `registerPostBotRoutes()`, `createTelegramPosting()` (`onMessage()`, `onCallback()`), `parsePrice()`, `parseCaption()` | Bot setup, webhook and conversation; its `GOODS` list and `SCREEN` / `SKIN` values must match `MARKETPLACE_TAXONOMY.computer_accessories` |
 | `backend/server.js` — `publishBotProduct()`, `adminStore()` | Publishes the bot post; `adminStore()` is shared with `POST /api/products` |
 | Tests | `npm run check`; real server with fake Telegram and Supabase responses: album, caption, wrong price, double tap, failure and retry, customer refused |
 
@@ -859,7 +859,7 @@ Approved on a demo with «អនុញ្ញាតទាំងអស់», backe
 - **Add:** a category (slug `c-…`), types under it and types under a type. Three levels in all, no more (category › type › type).
 - «ត្រឡប់ទៅលំនាំដើម» keeps the categories the Admin added.
 - Storage: no new table or column. `site_settings.home_layout.categories[]` = `{ slug, label, hidden, removed?, name?, types?: [{ name, kids[] }] }`. `name` is what products save and never changes; a new name goes in `label`. No `types` = the built-in `SUBCATEGORY_TYPES`. A product keeps its type in `detail_type` as «Bluetooth» or «Bluetooth › Mechanical».
-- The Telegram posting bot (`backend/post-bot.js`) still offers the built-in list only.
+- The Telegram posting bot reads this list too (13.53).
 
 | Location | Purpose |
 |---|---|
@@ -1224,7 +1224,7 @@ After a security check, approved with «អនុញ្ញាត backend». No t
 Approved («អនុញ្ញាតទាំង៣»). Where 13.22, 13.34 or earlier lines differ, this section applies.
 
 - **«ទំនិញស្រដៀងគ្នា»:** only goods of the same sub-category (skins show skins). With none, the section is hidden.
-- **Home «ទំនិញក្នុងហាង»:** most viewed first (`view_count`), ties newest first. Category pages and search stay newest first.
+- **Home «ទំនិញក្នុងហាង»:** (screen films have their own block, 13.53) most viewed first (`view_count`), ties newest first. Category pages and search stay newest first.
 - **Home rows:** «ទំនិញបញ្ចុះតម្លៃ» (every kind, biggest percentage first, hidden when none, no «មើលទាំងអស់») stands before «ស្កុតទើបមកដល់»; it replaces «ផលិតផលទើបមកដល់» and the old «បញ្ចុះតម្លៃ» block. The ids `hsNewProducts…` and the Admin's `products` title setting belong to this row now.
 
 
@@ -1257,3 +1257,25 @@ Approved («អនុញ្ញាត»). Frontend only; no backend, table or SQL
 
 - Removed photos are deleted **after** the new ones are uploaded (before only when both together would pass 10), so a failed upload loses no photo.
 - When a photo step fails, the details stay saved and the form stays open with the chosen photos and the server's reason; «រក្សាទុក» tries again. Photos already uploaded are not sent twice; a new post becomes an edit of the product just made.
+
+## 13.53 Owner decision — Post Bot in three groups; «Screen» block on the home page (2026-12-26)
+
+Approved from a clickable bot prototype and home-page pictures: «អនុញ្ញាត bot backend កែក្នុងវេបសាយផង». Backend change included; no table, column or SQL change.
+
+**Post Bot**
+
+- After the photos: «📦 ផលិតផល», «💻 អ៊ុតតួ», «📱 Screen». All keyboards are two buttons a row (a single last one takes the row).
+- **ផលិតផល:** category (the site's list with the Admin's names, additions and removals from `home_layout`; the screen category is not in it) → type → type under it, each skippable → name → price → old price → description.
+- **អ៊ុតតួ** (computer skin, same thing as អ៊ុតស្កុត; saved in the skin sub-category): name → one price typed by the seller for that machine size (no size table) → old price → description.
+- **Screen:** Phone / Tablet / Laptop → «ទំហំស្រាប់» or «កាត់តាមតម្រូវ» → (Laptop, ready size) 13.3"–17.3" or typed → film: ថ្លា / Matte / Privacy → quality: ធម្មតា / ល្អ, skippable → name → price… The size, film and quality are added to the end of the description; `detail_type` = «Laptop › ទំហំស្រាប់» (device value `ទូរស័ព្ទ`, `Tablet` or `Laptop`). The film and quality names (`FILMS`, `QUALITIES`) are first examples; the owner has not confirmed them.
+- «↩️ ត្រឡប់ក្រោយ» undoes one choice. The summary changes name, price, description or type alone before «✅ ផុស».
+- The posted card changes the price, sets sold out / in stock, or deletes (asks again; a product with orders is archived, `removeProduct()` shared with `DELETE /api/products/:id`). `botShop` in `server.js` checks the `edit` or `delete` right on every press; posting still needs `post`.
+- Drafts and a waiting price change are still lost on a restart (13.20).
+
+**Home page**
+
+- Screen films (sub-category `phone-screen-protectors`) leave «ទំនិញក្នុងហាង» and show in a «Screen» block: chips Phone, Tablet, Laptop (same words in every language) open the category page on that type; «មើលទាំងអស់» opens the category. Newest first, one row.
+- PC (≥1024px): the block is a child of `#productGrid` (`grid-column: 4 / -1`, first row: 3 cards of 6, 2 of 5); the other goods flow around and under it. Narrower: above the shelf heading. No screen goods, a search or the category page: no block. See `placeScreenBlock()` in `app.js`; count shelf cards with `shelfCardCount()`, not `children.length`.
+- The category's built-in types are now `ទូរស័ព្ទ`, `Tablet`, `Laptop`. Its name «បិតស្គ្រីនទូរស័ព្ទ និង Tablet» is unchanged (products save it).
+- The discount row is now «ផលិតផលបញ្ចុះតម្លៃ» and holds products only: no skins, no screen films (owner 2026-12-26; replaces «every kind» in 13.48). «ស្កុតទើបមកដល់» holds skins only, as before. A title the Admin typed for this row still wins. The loading skeleton has no Screen shape, because whether there are films is not known before the list arrives.
+- Tests: `npm run check`; the whole bot conversation against a fake Telegram and shop; the home page in a browser with made-up products at 1700, 1280, 820 and 390px. Not tested against real Telegram or the real database.

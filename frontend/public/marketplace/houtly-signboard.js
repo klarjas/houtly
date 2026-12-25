@@ -1,5 +1,5 @@
 /* Houtly signboard storefront (2026-12-21): header category menu, home banner rows
-   «ទំនិញបញ្ចុះតម្លៃ» and «ស្កុតទើបមកដល់», category tiles and shop map.
+   «ផលិតផលបញ្ចុះតម្លៃ» and «ស្កុតទើបមកដល់», category tiles and shop map.
    Loaded after app.js and reuses its session, state, api, icons and translations.
    Admin › «ទំព័រដើម» edits the banner words and height, section titles and sizes, and category names, order and
    visibility (PUT /api/admin/home-layout, read back from /api/config as homeLayout). */
@@ -211,9 +211,10 @@
     if (state.searchTerm || state.activeCategory !== CATEGORY) return;
     const items = state.products.filter(item => item.listing_type === 'product').sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
     const isSkin = item => inferMarketplaceSubcategory(item) === subValue(SKINS);
-    // Discounts: every kind of goods, the biggest cut first.
+    // Discounts: products only, without skins and screen films (owner 2026-12-26); the biggest cut first.
+    const isProduct = item => !isSkin(item) && inferMarketplaceSubcategory(item) !== screenSubcategory();
     const cut = item => Number(item.original_price) > Number(item.price) ? 1 - Number(item.price) / Number(item.original_price) : 0;
-    newest = { deals: items.filter(item => cut(item) > 0).sort((a, b) => cut(b) - cut(a)).slice(0, 6), skins: items.filter(isSkin).slice(0, 6) };
+    newest = { deals: items.filter(item => isProduct(item) && cut(item) > 0).sort((a, b) => cut(b) - cut(a)).slice(0, 6), skins: items.filter(isSkin).slice(0, 6) };
     renderNewest();
     if ($id('hsTiles')?.childElementCount) { renderTiles(); renderCategoryMenu(); }
   }

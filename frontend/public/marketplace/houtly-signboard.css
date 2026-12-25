@@ -481,6 +481,30 @@ html[data-theme] body #view-home #hsShelfTitle.has-size { font-size: var(--hs-si
   html[data-theme] body #view-home :is(#productGrid, #skeletonGrid):not(.hidden) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 
+/* ===== Home «Screen» block (owner 2026-12-26, Note.md 13.53) ===== */
+.hs-screen { position: relative; min-width: 0; margin: 28px 0 0; }
+.hs-screen-head .hs-shelf-title { flex: none; }
+.hs-screen-head { display: flex; align-items: center; gap: 8px 12px; min-width: 0; margin-bottom: 12px; }
+html[data-theme] body .hs-screen-head h2 { margin: 0; white-space: nowrap; color: var(--theme-heading); font-size: 20px; font-weight: 600; line-height: 1.45; }
+.hs-screen-types { display: flex; gap: 6px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+html[data-theme] body .hs-screen-types button { flex: none; min-height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--theme-accent-soft); color: var(--theme-text); font-size: 13px; }
+html[data-theme] body .hs-screen-head .hs-screen-all { flex: none; margin-left: auto; min-height: 28px; padding: 0; border: 0; background: none; color: var(--theme-accent); font-size: 14px; font-weight: 600; }
+@media (hover: hover) { html[data-theme] body .hs-screen-types button:hover { color: var(--theme-accent); } }
+.hs-screen-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 639px) { .hs-screen-list > :nth-child(n + 3) { display: none; } }
+@media (min-width: 640px) { .hs-screen-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+/* PC: right of the first shelf row (3 cards of 6, 2 of 5); its heading stands level with the shelf's. */
+@media (min-width: 1024px) {
+  .hs-screen { grid-column: 4 / -1; grid-row: 1; margin: 0; }
+  .hs-screen::before { content: ""; position: absolute; top: -48px; bottom: 0; left: -8px; width: 1px; background: var(--hs-line); }
+  .hs-screen-head { position: absolute; right: 0; bottom: 100%; left: 0; }
+}
+@media (min-width: 1024px) and (max-width: 1536px) {
+  .hs-screen-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hs-screen-list > :nth-child(n + 3) { display: none; }
+}
+#view-category .hs-screen { display: none; }
+
 /* Avatar menu: the Admin has no «គណនីរបស់ខ្ញុំ» (they use «អ្នកគ្រប់គ្រង»); buyers keep it (owner 2026-12-21). */
 body.is-site-admin #profileMenu .menu-action.hs-buyer-only { display: none; }
 
