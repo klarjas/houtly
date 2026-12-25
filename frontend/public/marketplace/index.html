@@ -252,8 +252,6 @@
       // Every load shows the header and soft blocks in the shape of the page until it is ready (first visits too, behind the splash).
       // Reloads skip the splash.
       document.documentElement.classList.add('document-refresh');
-      // A kept sign-in: the phone header leaves the language button to the account page. app.js keeps this up to date.
-      try { if (Object.keys(localStorage).some(function (name) { return /^sb-.+-auth-token$/.test(name); })) document.documentElement.classList.add('hs-member'); } catch (e) {}
       if (navigationEntry && navigationEntry.type === 'reload') document.documentElement.classList.add('is-reload');
       window.setTimeout(function () { document.documentElement.classList.add('document-refresh-ready'); }, 12000);
       var allowed = ['home', 'profile', 'admin', 'product', 'category', 'stock'];

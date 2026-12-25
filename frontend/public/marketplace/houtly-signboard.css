@@ -751,10 +751,6 @@ html body #toastArea .toast.is-again { animation: none; }
 .hd-theme { display: contents; }  /* wrapper: old rules force the button itself visible */
 @media (max-width: 767px) {
   html[data-theme] body:not(#hs) > header.hd :is(.site-language-control, .hd-theme) { display: none; }
-  /* Guests have no account page: their language button stands beside the search box. */
-  html[data-theme]:not(.hs-member) body:not(#hs) > header.hd .site-language-control { display: flex; }
-  html[data-theme] body:not(#hs) > header.hd .lang-switch-btn { min-width: 34px; padding: 0; }
-  html[data-theme] body:not(#hs) > header.hd #siteLanguageShort { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   html[data-theme] body:not(#hs) > #mobileMarketNav [data-search-toggle][aria-expanded="true"] { color: var(--hs-accent); }
   html[data-theme] body:not(#hs) > #mobileMarketNav:has([data-search-toggle][aria-expanded="true"]) .mobile-market-item.active { color: var(--theme-muted); }
   .hs-search-toggle { position: relative; }
@@ -811,14 +807,6 @@ html[data-theme="dark"] { --hs-field-focus: #7a4259; }
 @media (max-width: 345px) {
   html[data-theme] body:not(#hs) > header.hd .hs-mini-search { justify-content: center; width: 44px; padding: 0; }
   .hs-mini-names { display: none; }
-}
-/* Guests: room for the language button, so it never covers the shop sign. */
-@media (max-width: 639px) { html[data-theme]:not(.hs-member) body:not(#hs) > header.hd .hs-mini-search { width: min(calc(100vw - 296px), 240px); } }
-@media (max-width: 419px) { html[data-theme]:not(.hs-member) body:not(#hs) > header.hd .hs-mini-search { width: calc(100vw - 272px); } }
-@media (min-width: 640px) and (max-width: 767px) { html[data-theme]:not(.hs-member) body:not(#hs) > header.hd .hs-mini-search { width: 120px; } }
-@media (max-width: 374px) {
-  html[data-theme]:not(.hs-member) body:not(#hs) > header.hd .hs-mini-search { justify-content: center; width: 44px; padding: 0; }
-  html[data-theme]:not(.hs-member) body:not(#hs) > header.hd .hs-mini-search > :not(svg) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .hs-mini-names b { transition: none; } }
 @media (max-width: 419px) { html[data-theme] body:not(#hs) > header.hd .hd-actions { gap: 0; margin-right: -10px; } }
