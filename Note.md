@@ -1227,3 +1227,12 @@ Approved («អនុញ្ញាតទាំង៣»). Where 13.22, 13.34 or ea
 - **Home «ទំនិញក្នុងហាង»:** most viewed first (`view_count`), ties newest first. Category pages and search stay newest first.
 - **Home rows:** «ទំនិញបញ្ចុះតម្លៃ» (every kind, biggest percentage first, hidden when none, no «មើលទាំងអស់») stands before «ស្កុតទើបមកដល់»; it replaces «ផលិតផលទើបមកដល់» and the old «បញ្ចុះតម្លៃ» block. The ids `hsNewProducts…` and the Admin's `products` title setting belong to this row now.
 
+
+## 13.49 Owner decision — skins: one description; opening screen; service row (2026-12-25)
+
+Approved («អនុញ្ញាតទាំង៤»). Where 13.34 or earlier lines differ, this section applies. Frontend only; no backend, table or SQL change.
+
+- **Opening screen:** no subtitle under the shop name (the Admin's splash subtitle is not shown there either).
+- **Skin form:** one box «ពិពណ៌នា». Text in the short box is joined in front of the long one (`oneDescription()`, `syncSkinDescription()`); saving a skin writes one description without the `HOUTLY:MORE` marker. Old skins change only when saved. Accessories keep both boxes.
+- **Skin product page:** no «ព័ត៌មានទំនិញ» (no specs table, tab or sheet row, no code row on phones). PC opens on «ការពិពណ៌នា»; free gifts stand under it.
+- **PC product page, every product:** the service row (safety, delivery, support) is at the foot of the right panel, not under the photo; icons stand above the words from 768 to 1239px.

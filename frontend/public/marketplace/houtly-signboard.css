@@ -1007,7 +1007,7 @@ html[data-theme] { --hs-gap: 16px; }
 @media (max-width: 767px) { .product-tabs-card { display: none; } }
 @media (min-width: 768px) {
   html[data-theme] body:not(#hs):not(#hp) #view-product .product-detail-page:not(.job-detail-page):not(.property-detail-page):not(.is-contact-only) .product-hero-grid > .product-detail-info { contain: none; overflow: visible; padding-bottom: 22px; }
-  html[data-theme] body:not(#hs):not(#hp) #view-product .product-detail-page:not(.job-detail-page):not(.property-detail-page):not(.is-contact-only) .product-tabs-card { order: 30; margin-top: 18px; }
+  html[data-theme] body:not(#hs):not(#hp) #view-product .product-detail-page:not(.job-detail-page):not(.property-detail-page):not(.is-contact-only) .product-tabs-card { order: 30; margin-top: 18px; margin-bottom: var(--hs-gap); }
   html[data-theme] body:not(#hs):not(#hp) #view-product .product-detail-page:not(.job-detail-page):not(.property-detail-page):not(.is-contact-only) .product-tabs-card .product-tabs { gap: 0; margin-bottom: 8px; background: none; }
   html[data-theme] body:not(#hs):not(#hp) #view-product .product-detail-page:not(.job-detail-page):not(.property-detail-page):not(.is-contact-only) .product-tabs-card .product-tabs button { padding: 0 12px; background: none; white-space: nowrap; }
   html[data-theme] body:not(#hs):not(#hp) #view-product .product-detail-page:not(.job-detail-page):not(.property-detail-page):not(.is-contact-only) .product-tabs-card :is(.product-detail-description, .product-spec-section, .product-description-copy) { margin: 0; padding: 0; border: 0; background: none; }
@@ -1019,17 +1019,19 @@ html[data-theme] { --hs-gap: 16px; }
   html[data-theme] body:not(#hs):not(#hp) #view-product .product-detail-page:not(.job-detail-page):not(.property-detail-page):not(.is-contact-only) .product-related-section { margin: 0; padding: 0 24px var(--hs-gap); }
 }
 
-/* Service row under the photo: fills the left side and keeps both columns close in height; the photo follows while the right side is read (owner 2026-12-23) */
+/* Service row at the foot of the right panel (owner 2026-12-25); the photo follows while the right side is read (owner 2026-12-23) */
 .product-gallery-col { min-width: 0; }
 @media (min-width: 768px) {
-  html[data-theme] body:not(#hs):not(#hp) #view-product .product-detail-page:not(.job-detail-page):not(.property-detail-page):not(.is-contact-only) .product-gallery-col > .product-trust-row { margin: var(--hs-gap) 0 0; padding: 14px 8px; border: 0; border-radius: 8px; background: var(--hs-soft); }
+  html[data-theme] body:not(#hs):not(#hp) #view-product .product-detail-page:not(.job-detail-page):not(.property-detail-page):not(.is-contact-only) .product-detail-info > .product-trust-row { order: 31; flex: none; margin: auto 0 0; padding: 14px 8px; border: 0; border-radius: 8px; background: var(--hs-soft); }
 }
 @media (min-width: 1024px) {
   html[data-theme] body:not(#hs):not(#hp) #view-product .product-detail-page:not(.job-detail-page):not(.property-detail-page):not(.is-contact-only) .product-gallery-col { position: sticky; top: 104px; align-self: start; }
-  html[data-theme] body:not(#hs):not(#hp) #view-product .product-detail-page:not(.job-detail-page):not(.property-detail-page):not(.is-contact-only) .product-gallery-col > .product-trust-row { margin-left: calc(var(--g-thumb, 72px) + 10px + 12px); }
 }
 @media (max-width: 767px) { .product-gallery-col { display: contents; } }
 
+@media (min-width: 768px) and (max-width: 1239px) {
+  html[data-theme] body:not(#hs):not(#hp) #view-product .product-detail-info > .product-trust-row li { flex-direction: column; gap: 6px; padding: 0 4px; text-align: center; }
+}
 /* Price block (owner 2026-12-23): category and code, price, then quantity with the stock state beside it; no dividers, stock count or date */
 @media (min-width: 768px) {
   html[data-theme] body:not(#hs):not(#hp) #view-product .product-detail-page:not(.job-detail-page):not(.property-detail-page):not(.is-contact-only) .product-posted-date { padding-bottom: 0; border: 0; }

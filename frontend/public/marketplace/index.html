@@ -386,7 +386,6 @@
       <div id="appSplashLogo" class="splash-brand-mark"><img src="/marketplace/icons/houtly-logo.webp" alt="" width="92" height="92" fetchpriority="high"></div>
       <img class="splash-sign" src="/marketplace/icons/houtly-sign.svg" alt="" width="190" height="77" fetchpriority="high">
       <div id="appSplashTitle" class="splash-title">Houtly</div>
-      <div id="appSplashSubtitle" class="splash-subtitle">ហាងលក់គ្រឿងកុំព្យូទ័រ</div>
     </div>
   </div>
   <script>
@@ -395,7 +394,6 @@
       var screen = document.getElementById('appSplashScreen');
       var logo = document.getElementById('appSplashLogo');
       var title = document.getElementById('appSplashTitle');
-      var subtitle = document.getElementById('appSplashSubtitle');
       var safeUrl = function (value) { return String(value || '').replace(/["\\]/g, ''); };
       var hasCustomSplashBackground = b.splashBackgroundColor && b.splashBackgroundColor.toLowerCase() !== '#171a21';
       if (hasCustomSplashBackground) screen.style.backgroundColor = b.splashBackgroundColor;
@@ -403,7 +401,6 @@
       else if (hasCustomSplashBackground) screen.style.color = '#FFFFFF';
       if (b.splashScreenUrl) screen.style.backgroundImage = 'linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)),url("' + safeUrl(b.splashScreenUrl) + '")';
       if (title) title.textContent = b.splashTitle || b.title || 'Houtly';
-      if (subtitle) subtitle.textContent = b.splashSubtitle || b.subtitle || '';
       // Shop lettering under the logo; a different title, custom colour or background picture from the Admin uses plain text.
       window.houtlySplashUsesSign = function (brand, name) {
         var bg = String(brand.splashBackgroundColor || '').toLowerCase();
