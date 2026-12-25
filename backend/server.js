@@ -46,6 +46,22 @@ const visitorKey = req => ipKeyGenerator(String(req.headers['cf-connecting-ip'] 
 // One signed-in page load is about 15 requests; phones of one mobile network can share an address.
 app.use('/api', rateLimit({ windowMs: 60_000, limit: 300, standardHeaders: 'draft-8', legacyHeaders: false, keyGenerator: visitorKey, skip: req => MEDIA_PATH.test(req.path) }));
 
+// Per account, kept in memory, so a restart starts the count again (owner 2026-12-25, Note.md 13.47).
+// Only requests that succeed are counted.
+const accountLimit = (windowMs, limit, error) => rateLimit({ windowMs, limit, standardHeaders: false, legacyHeaders: false,
+  skipFailedRequests: true, keyGenerator: req => String(req.user.id), message: { error } });
+const ORDERS_TOO_OFTEN = 'បញ្ជាទិញញឹកញាប់ពេក។ សូមរង់ចាំ ឬទាក់ទងហាងតាមលេខ 010 33 33 38។';
+const orderLimits = [accountLimit(60 * 60 * 1000, 5, ORDERS_TOO_OFTEN), accountLimit(24 * 60 * 60 * 1000, 20, ORDERS_TOO_OFTEN)];
+const chatLimit = accountLimit(60 * 1000, 20, 'ផ្ញើសារញឹកញាប់ពេក។ សូមរង់ចាំមួយនាទី។');
+// Wrong one-time codes in the last 24 hours. Asking for a new code does not clear them.
+const OTP_TOO_MANY = 'វាយលេខកូដខុសច្រើនពេក។ សូមព្យាយាមម្ដងទៀតក្រោយ ២៤ ម៉ោង។';
+const otpWrongTimes = new Map();
+function otpWrong(key) {
+  const recent = (otpWrongTimes.get(key) || []).filter(time => Date.now() - time < 24 * 60 * 60 * 1000);
+  otpWrongTimes.set(key, recent);
+  return recent;
+}
+
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 20 * 1024 * 1024, files: 10 } });
 const fail = (res, status, message) => res.status(status).json({ error: message });
 // Stock is an availability flag: in stock (1) until the seller marks it out of stock (0).
@@ -587,7 +603,7 @@ async function deleteTelegramMessage(messageId) {
   } catch (error) { console.warn('Telegram cleanup failed:', error.message); }
 }
 
-registerSupportChat(app, { supabase, authenticate, requireAdmin: requirePerm('chat'), teamWith, telegram, sendTelegramMessage, telegramStorageChatId, deleteTelegramMessage, clean, fail, isUserOnline });
+registerSupportChat(app, { chatLimit, supabase, authenticate, requireAdmin: requirePerm('chat'), teamWith, telegram, sendTelegramMessage, telegramStorageChatId, deleteTelegramMessage, clean, fail, isUserOnline });
 registerProductStudioRoutes(app, { authenticate, requireAdmin });
 const mediaEncryptionKey = () => createHash('sha256').update(String(serviceKey || process.env.TELEGRAM_BOT_TOKEN || '')).digest();
 function encodeMediaToken(fileId) {
@@ -3465,7 +3481,10 @@ app.post('/api/auth/telegram/recovery/confirm', recoveryOtpLimiter, async (req, 
       (otp.locked_until && new Date(otp.locked_until).getTime() > Date.now())) {
       return fail(res, 400, 'OTP មិនត្រឹមត្រូវ ឬផុតកំណត់។');
     }
+    const wrong = otpWrong('recovery:' + link.user_id);
+    if (wrong.length >= 10) return fail(res, 429, OTP_TOO_MANY);
     if (sha256(code) !== otp.otp_hash) {
+      wrong.push(Date.now());
       await recordTelegramPasswordOtpFailure(link.user_id);
       return fail(res, 400, 'OTP មិនត្រឹមត្រូវ។');
     }
@@ -3499,7 +3518,10 @@ app.post('/api/me/telegram/change-password', authenticate, telegramOtpLimiter, a
       (otp.locked_until && new Date(otp.locked_until).getTime() > Date.now())) {
       return fail(res, 400, 'OTP ផុតកំណត់ ឬមិនត្រឹមត្រូវ។ សូមស្នើកូដថ្មី។');
     }
+    const wrong = otpWrong('change:' + req.user.id);
+    if (wrong.length >= 10) return fail(res, 429, OTP_TOO_MANY);
     if (sha256(code) !== otp.otp_hash) {
+      wrong.push(Date.now());
       await recordTelegramPasswordOtpFailure(req.user.id);
       return fail(res, 400, 'OTP មិនត្រឹមត្រូវ។');
     }
@@ -4307,7 +4329,7 @@ app.get('/api/vendor/overview', authenticate, requireVendor, async (req, res) =>
 });
 
 // Checkout uses one atomic Postgres function; never trust prices sent by the browser.
-app.post('/api/orders', authenticate, async (req, res) => {
+app.post('/api/orders', authenticate, ...orderLimits, async (req, res) => {
   const items = Array.isArray(req.body.items) ? req.body.items.map(item => ({
     product_id: clean(item.product_id, 60),
     variant_id: item.variant_id ? clean(item.variant_id, 60) : null,
