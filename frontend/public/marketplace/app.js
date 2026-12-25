@@ -393,6 +393,14 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "គុណភាព": { 'zh-CN': "质量", en: "Quality" },
   "ធម្មតា": { 'zh-CN': "普通", en: "Standard" },
   "ល្អ (Premium)": { 'zh-CN': "优质", en: "Premium" },
+  "ឧបករណ៍": { 'zh-CN': "设备", en: "Device" },
+  "ផុស Screen": { 'zh-CN': "发布屏幕膜", en: "Post a screen film" },
+  "ទំហំផ្សេង": { 'zh-CN': "其他尺寸", en: "Other size" },
+  "ម៉ូដែលដែលមានស្រាប់": { 'zh-CN': "现货型号", en: "Models in stock" },
+  "ឧ. បិទស្គ្រីន Laptop Matte": { 'zh-CN': "例如：笔记本磨砂屏幕膜", en: "e.g. Laptop matte screen film" },
+  "សូមជ្រើសប្រភេទស្គ្រីន។": { 'zh-CN': "请选择贴膜类型。", en: "Choose the film type." },
+  "សូមធីកការកាត់ យ៉ាងតិច ១។": { 'zh-CN': "请至少勾选一种裁切方式。", en: "Tick at least one cut." },
+  "សូមធីកទំហំ Laptop យ៉ាងតិច ១។": { 'zh-CN': "请至少勾选一个笔记本尺寸。", en: "Tick at least one laptop size." },
   "ការកាត់": { 'zh-CN': "裁切方式", en: "Cut" },
   "ទំហំ (អ៊ីញ)": { 'zh-CN': "尺寸（英寸）", en: "Size (inches)" },
   "ទំហំស្រាប់": { 'zh-CN': "现成尺寸", en: "Ready size" },
@@ -704,6 +712,14 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "គុណភាព": { 'zh-CN': "质量", en: "Quality" },
   "ធម្មតា": { 'zh-CN': "普通", en: "Standard" },
   "ល្អ (Premium)": { 'zh-CN': "优质", en: "Premium" },
+  "ឧបករណ៍": { 'zh-CN': "设备", en: "Device" },
+  "ផុស Screen": { 'zh-CN': "发布屏幕膜", en: "Post a screen film" },
+  "ទំហំផ្សេង": { 'zh-CN': "其他尺寸", en: "Other size" },
+  "ម៉ូដែលដែលមានស្រាប់": { 'zh-CN': "现货型号", en: "Models in stock" },
+  "ឧ. បិទស្គ្រីន Laptop Matte": { 'zh-CN': "例如：笔记本磨砂屏幕膜", en: "e.g. Laptop matte screen film" },
+  "សូមជ្រើសប្រភេទស្គ្រីន។": { 'zh-CN': "请选择贴膜类型。", en: "Choose the film type." },
+  "សូមធីកការកាត់ យ៉ាងតិច ១។": { 'zh-CN': "请至少勾选一种裁切方式。", en: "Tick at least one cut." },
+  "សូមធីកទំហំ Laptop យ៉ាងតិច ១។": { 'zh-CN': "请至少勾选一个笔记本尺寸。", en: "Tick at least one laptop size." },
   "ការកាត់": { 'zh-CN': "裁切方式", en: "Cut" },
   "ទំហំ (អ៊ីញ)": { 'zh-CN': "尺寸（英寸）", en: "Size (inches)" },
   "ទំហំស្រាប់": { 'zh-CN': "现成尺寸", en: "Ready size" },
@@ -10068,6 +10084,7 @@ const isProductOfType = (item, wanted) => {
 
 const PRODUCT_SKIN_SUBCATEGORY = 'អ៊ុតស្កុតកុំព្យូទ័រ (Computer Skins)';
 const isSkinForm = () => $('productFormModal').dataset.form === 'skin';
+const isScreenForm = () => $('productFormModal').dataset.form === 'screen';
 function renderProductTaxonomy(category) {
   const entry = LISTING_TAXONOMY.marketplace[category];
   const setOptions = (select, placeholder, values) => {
@@ -10912,8 +10929,10 @@ function postingDraftOwnerId() {
   return String(state.session?.user?.id || state.me?.id || 'guest');
 }
 function postingDraftEntityId(kind, form) {
-  return kind === 'product' ? String(form?.querySelector('#editProductId')?.value || ($('productFormModal').dataset.kind === 'skin' ? 'new-skin' : 'new')) : 'new';
+  return kind === 'product' ? String(form?.querySelector('#editProductId')?.value || newPostKey($('productFormModal').dataset.kind)) : 'new';
 }
+// Each kind of new post keeps its own draft.
+const newPostKey = kind => kind === 'skin' || kind === 'screen' ? 'new-' + kind : 'new';
 function postingDraftStorageKey(kind, form, entityIdOverride = null) {
   const entityId = entityIdOverride == null ? postingDraftEntityId(kind, form) : String(entityIdOverride || 'new');
   return 'houtly:posting-draft:v1:' + encodeURIComponent(postingDraftOwnerId()) + ':' +
@@ -11153,17 +11172,58 @@ function showPostingDraftRestoreNotice(draft, kind) {
   }
 }
 
-// One «ពិពណ៌នា» box on the skin form; anything in the short box moves into it.
+// One «ពិពណ៌នា» box on the skin and screen forms; anything in the short box moves into it.
 function syncSkinDescription() {
-  const short = $('productShortDesc'), full = $('productDescription'), skin = isSkinForm();
+  const short = $('productShortDesc'), full = $('productDescription'), skin = isSkinForm() || isScreenForm();
   if (skin && short.value.trim()) { full.value = oneDescription(short.value, full.value); short.value = ''; }
   short.closest('label').hidden = skin;
   full.closest('label').querySelector('.label').textContent = marketplaceUiText(skin ? 'ពិពណ៌នា' : 'ពិពណ៌នាលម្អិត');
 }
 
+/* The screen form (owner 2026-12-26): the same facts the Post Bot records, in the same words. */
+const SCREEN_LINES = [['ប្រភេទស្គ្រីន', 'screen_film'], ['គុណភាព', 'screen_quality'], ['ការកាត់', 'screen_cut'], ['ទំហំ', 'screen_size'], ['ម៉ូដែល', 'screen_models']];
+const screenTicks = name => [...$('productForm').querySelectorAll(`[data-screen-${name}]`)];
+const listOf = text => [...new Set(String(text || '').split(/[,;\n、，]+/).map(value => value.trim()).filter(Boolean))];
+// Sizes and models are asked for ready films only; other sizes than Laptop's are not listed.
+function syncScreenFields() {
+  const ready = screenTicks('cut')[0].checked;
+  $('productForm').querySelector('[data-screen-sizes]').hidden = !(ready && $('pfScreenDevice').value === 'Laptop');
+  $('productForm').querySelector('[data-screen-models]').hidden = !ready;
+}
+function fillScreenForm(product) {
+  const saved = { ...(product.specifications || {}), ...(product.listing_details?.specifications || {}) };
+  const device = typeRoot(product.detail_type || product.listing_details?.detail_type) || productTypeOf(product);
+  if (['ទូរស័ព្ទ', 'Tablet', 'Laptop'].includes(device)) $('pfScreenDevice').value = device;
+  const choose = (id, value) => { if (!value) return; const select = $(id); if (![...select.options].some(option => option.value === value)) select.add(new Option(value, value)); select.value = value; };
+  choose('pfScreenFilm', saved.screen_film); choose('pfScreenQuality', saved.screen_quality);
+  const cuts = listOf(saved.screen_cut), sizes = listOf(saved.screen_size);
+  screenTicks('cut').forEach(input => { input.checked = cuts.includes(input.value); });
+  screenTicks('size').forEach(input => { input.checked = sizes.includes(input.value); });
+  $('pfScreenOtherSize').value = sizes.filter(size => !screenTicks('size').some(input => input.value === size)).join(', ');
+  $('pfScreenModels').value = saved.screen_models || '';
+  // The lines written under the description come from these fields; they are written again on saving.
+  const written = new RegExp('^(' + SCREEN_LINES.map(([label]) => label).join('|') + ')៖ ');
+  ['productShortDesc', 'productDescription'].forEach(id => { $(id).value = $(id).value.split('\n').filter(line => !written.test(line.trim())).join('\n').trim(); });
+  syncScreenFields();
+}
+// What is saved for a film, or the reason it cannot be saved yet.
+function screenFormData() {
+  const device = $('pfScreenDevice').value, film = $('pfScreenFilm').value;
+  const cuts = screenTicks('cut').filter(input => input.checked).map(input => input.value);
+  const ready = cuts.includes('ទំហំស្រាប់');
+  const sizes = ready && device === 'Laptop' ? [...new Set([...screenTicks('size').filter(input => input.checked).map(input => input.value), ...listOf($('pfScreenOtherSize').value)])] : [];
+  const models = ready ? listOf($('pfScreenModels').value) : [];
+  if (!film) return { error: 'សូមជ្រើសប្រភេទស្គ្រីន។' };
+  if (!cuts.length) return { error: 'សូមធីកការកាត់ យ៉ាងតិច ១។' };
+  if (ready && device === 'Laptop' && !sizes.length) return { error: 'សូមធីកទំហំ Laptop យ៉ាងតិច ១។' };
+  const specs = { screen_film: film, screen_quality: $('pfScreenQuality').value, screen_cut: cuts.join(', '), screen_size: sizes.join(', '), screen_models: models.join(', ') };
+  specs.compatibility = [specs.screen_models, specs.screen_size].filter(Boolean).join(', ');
+  return { device, specs, lines: SCREEN_LINES.filter(([, key]) => specs[key]).map(([label, key]) => label + '៖ ' + specs[key]).join('\n') };
+}
+
 // Post or edit form: Accessories or a skin (owner 2026-12-23). Switching keeps the photos, name and price.
 function setProductFormKind(kind) {
-  const modal = $('productFormModal'), form = $('productForm'), skin = kind === 'skin', was = isSkinForm();
+  const modal = $('productFormModal'), form = $('productForm'), skin = kind === 'skin', screen = kind === 'screen', was = isSkinForm() || isScreenForm();
   modal.dataset.form = kind;
   postFieldsEditing = false; postListEditing = '';
   if (!$('editProductId').value && modal.dataset.kind !== kind) {
@@ -11175,14 +11235,20 @@ function setProductFormKind(kind) {
     modal.dataset.postingDraftKey = postingDraftStorageKey('product', form);
   }
   $('productKind').querySelectorAll('[data-product-kind]').forEach(button => button.setAttribute('aria-checked', String(button.dataset.productKind === kind)));
-  $('productTitle').placeholder = marketplaceUiText(skin ? 'ឧ. ស្កុតក្រមា MacBook Air 13"' : 'ឧ. ខ្សែសាក USB-C 65W');
-  if (skin || was) {
+  $('productTitle').placeholder = marketplaceUiText(skin ? 'ឧ. ស្កុតក្រមា MacBook Air 13"' : screen ? 'ឧ. បិទស្គ្រីន Laptop Matte' : 'ឧ. ខ្សែសាក USB-C 65W');
+  if (skin || screen || was) {
     $('productSpecificationFields').innerHTML = '';
     renderProductTaxonomy('computer_accessories');
-    $('productSubcategory').value = skin ? PRODUCT_SKIN_SUBCATEGORY : '';
+    const fixed = skin ? PRODUCT_SKIN_SUBCATEGORY : screen ? screenSubcategory() : '';
+    // A category the Admin deleted is not offered, but a film still belongs to it.
+    if (fixed && ![...$('productSubcategory').options].some(option => option.value === fixed)) $('productSubcategory').add(new Option(fixed, fixed));
+    $('productSubcategory').value = fixed;
     renderProductTypeOptions('computer_accessories', '');
   }
   syncSkinDescription();
+  syncScreenFields();
+  // A film is a service: no count, always on offer.
+  if (screen) { $('productStockQuantity').value = ''; $('productStock').value = '1'; if (!$('editProductId').value) $('productCondition').value = 'ថ្មី ១០០%'; }
   // A skin has no count and is always in stock (owner 2026-12-23).
   if (skin) { $('productStockQuantity').value = ''; $('productStock').value = '1'; if (!$('editProductId').value) $('productCondition').value = 'ថ្មី ១០០%'; }
 }
@@ -11278,7 +11344,7 @@ function markPostAuto() {
 }
 function fillPostFromTitle() {
   const form = $('productForm'), title = $('productTitle').value.trim();
-  if ($('productCategory').value !== 'computer_accessories' || form.dataset.restoringPostingDraft === 'true') return;
+  if ($('productCategory').value !== 'computer_accessories' || form.dataset.restoringPostingDraft === 'true' || isScreenForm()) return;
   const put = (key, value) => {
     const input = postAutoInput(key);
     if (!input || input.value === value || input.value && input.value !== postAuto[key]) return false;
@@ -11327,12 +11393,12 @@ async function renderProductForm(product = null, kind = 'product') {
   if (!requireLogin()) return;
   if (!can(product ? 'edit' : 'post')) { toast('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។', 'error'); return; }
   const form = $('productForm'), modal = $('productFormModal');
-  const draftKey = postingDraftStorageKey('product', form, product?.id || (kind === 'skin' ? 'new-skin' : 'new'));
+  const draftKey = postingDraftStorageKey('product', form, product?.id || newPostKey(kind));
   if (modal.dataset.postingDraftKey === draftKey) { openModal('productFormModal'); return; }
   modal.dataset.postingDraftKey = draftKey;
   const editedSub = product ? product.subcategory || product.listing_details?.subcategory || ownMarketplaceSubcategory(product) : '';
   modal.dataset.kind = product ? 'edit' : kind;
-  modal.dataset.form = product ? (editedSub === PRODUCT_SKIN_SUBCATEGORY ? 'skin' : 'product') : kind;
+  modal.dataset.form = product ? (editedSub === PRODUCT_SKIN_SUBCATEGORY ? 'skin' : editedSub && editedSub === screenSubcategory() ? 'screen' : 'product') : kind;
   postFieldsEditing = false; postListEditing = ''; postAuto = {}; markPostAuto();
   revokeProductImagePreviews();
   state.selectedProductImages = [];
@@ -11377,7 +11443,7 @@ async function renderProductForm(product = null, kind = 'product') {
   $('productCategoryRow').hidden = accessories; $('productKind').hidden = !accessories;
   $('productSaveNext').hidden = Boolean(product); $('postViaTelegram').hidden = true;
   if (!product) void api('/api/admin/post-bot', { silent: true }).then(({ data }) => { state.postBot = data; $('postViaTelegram').hidden = !data?.configured || Boolean($('editProductId').value); }).catch(() => {});
-  if (isSkinForm()) setProductFormKind('skin');
+  if (isSkinForm() || isScreenForm()) setProductFormKind($('productFormModal').dataset.form);
   else { renderProductTaxonomy($('productCategory').value); if (accessories) setProductFormKind('product'); }
   if (product) {
     // Restore the saved sub-category and type when editing.
@@ -11395,6 +11461,7 @@ async function renderProductForm(product = null, kind = 'product') {
       if (value == null || typeof value === 'object' || !String(value).trim() || /^spec_|^google_map_url$/.test(key) || $('productSpecificationFields').querySelector('[data-listing-spec="' + CSS.escape(key) + '"]')) return;
       $('productSpecificationFields').insertAdjacentHTML('beforeend', '<input type="hidden" data-listing-spec="' + esc(key) + '" value="' + esc(String(value)) + '">');
     });
+    if (isScreenForm()) fillScreenForm(product);
   }
   const draft = readPostingDraft('product', form);
   if (draft) {
@@ -11406,6 +11473,7 @@ async function renderProductForm(product = null, kind = 'product') {
     updateProductYoutubePreview();
   }
   syncSkinDescription();
+  syncScreenFields();
   updatePostingDraftClearButton(form, 'product');
   openModal('productFormModal');
   await finishPostingFormLocation(form, draft, product?.location || '');
@@ -14838,12 +14906,13 @@ function bindEvents() {
   });
   $('productKind').addEventListener('click', event => {
     const kind = event.target.closest('[data-product-kind]')?.dataset.productKind;
-    if (!kind || (kind === 'skin') === isSkinForm()) return;
+    if (!kind || kind === $('productFormModal').dataset.form) return;
     postAuto.kindChosen = true; postAuto.kind = false;
     setProductFormKind(kind);
-    if (kind !== 'skin') fillPostFromTitle();
+    if (kind === 'product') fillPostFromTitle();
     schedulePostingDraftSave($('productForm'), 'product');
   });
+  $('productForm').addEventListener('change', event => { if (event.target.matches('[data-screen-cut], #pfScreenDevice')) syncScreenFields(); });
   $('productCategory').addEventListener('change', () => { renderProductTaxonomy($('productCategory').value); });
   $('productDetailType').addEventListener('change', () => renderProductSpecFields($('productCategory').value));
   $('productSubcategory').addEventListener('change', () => renderProductTypeOptions($('productCategory').value, ''));
@@ -15133,8 +15202,10 @@ function bindEvents() {
     if (newImages.some((item) => !allowed.has(item.file.type) || item.file.size > 20 * 1024 * 1024)) {
       toast('សូមប្រើ JPG / PNG / WEBP ហើយរូបនីមួយៗមិនលើស ២០MB។', 'error'); return;
     }
+    const film = isScreenForm() ? screenFormData() : null;
+    if (film?.error) { toast(film.error, 'error'); return; }
     const shortDesc = $('productShortDesc').value.trim();
-    const fullDesc = $('productDescription').value.trim();
+    const fullDesc = [$('productDescription').value.trim(), film?.lines].filter(Boolean).join('\n\n');
     const productLocation = $('productLocation').value.trim() || 'ភ្នំពេញ';
     { const op = $('productOriginalPrice')?.value, sell = Number($('productPrice').value);
       if (op !== undefined && op !== '' && Number(op) > 0 && !(Number(op) > sell)) { toast('តម្លៃដើម មុនបញ្ចុះ ត្រូវតែធំជាងតម្លៃលក់។', 'error'); $('productOriginalPrice')?.focus(); return; } }
@@ -15227,8 +15298,8 @@ function bindEvents() {
           body: JSON.stringify({
             category: payload.category,
             subcategory: $('productSubcategory').value,
-            detail_type: $('productDetailType').value,
-            specifications: {...collectListingSpecs($('productForm')), ...($('productForm').elements.google_map_url?.value.trim() ? {google_map_url:$('productForm').elements.google_map_url.value.trim()} : {})},
+            detail_type: film ? film.device : $('productDetailType').value,
+            specifications: {...collectListingSpecs($('productForm')), ...film?.specs, ...($('productForm').elements.google_map_url?.value.trim() ? {google_map_url:$('productForm').elements.google_map_url.value.trim()} : {})},
             province_code: $('productProvinceCode').value,
             district_code: $('productDistrictCode').value,
             commune_code: $('productCommuneCode').value,

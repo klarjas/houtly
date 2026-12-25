@@ -59,6 +59,7 @@
               <h3 id="accAdminTitle">គ្រប់គ្រងហាង</h3>
               <div class="hs-acc-tools">
                 <button type="button" class="hs-p-post" data-acc-post="skin"><span data-icon="laptop" data-icon-size="25"></span><span>ផុសស្កុត</span></button>
+                <button type="button" class="hs-p-post" data-acc-post="screen"><span data-icon="plus" data-icon-size="25"></span><span>ផុស Screen</span></button>
                 <button type="button" class="hs-p-post" data-acc-post="product"><span data-icon="package" data-icon-size="25"></span><span>ផុសផលិតផល</span></button>
                 <button type="button" data-team-stock hidden><span data-icon="archive" data-icon-size="25"></span><span>គ្រប់គ្រងស្តុក</span></button>
                 <button type="button" class="hs-p-orders" data-acc-admin="orders"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M9 5.500H6a1.500 1.500 0 0 0-1.500 1.500v12A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500V7A1.500 1.500 0 0 0 18 5.500h-3M8.500 12h7M8.500 16h4.500"/></svg><span>ការបញ្ជាទិញ</span></button>
@@ -384,6 +385,7 @@
               <div class="ad-prod-tools">
                 <label class="ad-search"><span data-icon="search" data-icon-size="18"></span><input id="adminProdSearch" type="search" autocomplete="off" placeholder="ស្វែងរកឈ្មោះ ឬកូដទំនិញ..." aria-label="ស្វែងរកទំនិញ"></label>
                 <button type="button" class="hs-p-post ad-line" data-admin-prod-new="product"><span data-icon="plus" data-icon-size="15"></span><span>ផលិតផល</span></button>
+                <button type="button" class="hs-p-post ad-line" data-admin-prod-new="screen"><span data-icon="plus" data-icon-size="15"></span><span>Screen</span></button>
                 <button type="button" class="hs-p-post ad-line" data-admin-prod-new="skin"><span data-icon="plus" data-icon-size="15"></span><span>ស្កុត</span></button>
               </div>
               <div id="adminProdList"></div>
@@ -586,6 +588,7 @@
         <div class="pf-seg" id="productKind" role="radiogroup" aria-label="ប្រភេទ">
           <button type="button" role="radio" aria-checked="true" data-product-kind="product">គ្រឿងកុំព្យូទ័រ</button>
           <button type="button" role="radio" aria-checked="false" data-product-kind="skin">ស្កុត</button>
+          <button type="button" role="radio" aria-checked="false" data-product-kind="screen">Screen</button>
         </div>
         <button class="pf-close" data-close="productFormModal" type="button" aria-label="បិទ" title="បិទ"><span data-icon="x" data-icon-size="20"></span></button>
       </header>
@@ -611,6 +614,15 @@
             <label class="pf-f" data-not-skin><span class="label">ប្រភេទរង <i aria-hidden="true">*</i></span><select class="field" id="productSubcategory" required><option value="">ជ្រើសរើស</option></select></label>
             <label class="pf-f" data-not-skin><span class="label">ប្រភេទលម្អិត</span><select class="field" id="productDetailType"><option value="">ជ្រើសរើស</option></select></label>
             <div class="pf-wide pf-specs" id="productSpecificationFields"></div>
+            <!-- A screen film: what the Post Bot also asks (Note.md 13.55). -->
+            <div class="pf-grid pf-wide" data-screen-only>
+              <label class="pf-f"><span class="label">ឧបករណ៍ <i aria-hidden="true">*</i></span><select class="field" id="pfScreenDevice"><option value="ទូរស័ព្ទ">Phone</option><option value="Tablet">Tablet</option><option value="Laptop">Laptop</option></select></label>
+              <label class="pf-f"><span class="label">ប្រភេទស្គ្រីន <i aria-hidden="true">*</i></span><select class="field" id="pfScreenFilm"><option value="">ជ្រើសរើស</option><option value="ថ្លា (Clear)">ថ្លា (Clear)</option><option value="Matte">Matte</option><option value="Privacy Screen">Privacy Screen</option><option value="Glass">Glass</option></select></label>
+              <label class="pf-f"><span class="label">គុណភាព</span><select class="field" id="pfScreenQuality"><option value="">ជ្រើសរើស</option><option value="ធម្មតា">ធម្មតា</option><option value="ល្អ (Premium)">ល្អ (Premium)</option></select></label>
+              <fieldset class="pf-ticks"><legend class="label">ការកាត់ <i aria-hidden="true">*</i></legend><label class="pf-tick"><input type="checkbox" id="pfScreenCut0" data-screen-cut value="ទំហំស្រាប់"><span>ទំហំស្រាប់</span></label><label class="pf-tick"><input type="checkbox" id="pfScreenCut1" data-screen-cut value="កាត់តាមតម្រូវ"><span>កាត់តាមតម្រូវ</span></label></fieldset>
+              <fieldset class="pf-ticks pf-wide" data-screen-sizes><legend class="label">ទំហំ (អ៊ីញ)</legend><label class="pf-tick"><input type="checkbox" id="pfScreenSize0" data-screen-size value="13.3&quot;"><span>13.3&quot;</span></label><label class="pf-tick"><input type="checkbox" id="pfScreenSize1" data-screen-size value="14&quot;"><span>14&quot;</span></label><label class="pf-tick"><input type="checkbox" id="pfScreenSize2" data-screen-size value="15.6&quot;"><span>15.6&quot;</span></label><label class="pf-tick"><input type="checkbox" id="pfScreenSize3" data-screen-size value="16&quot;"><span>16&quot;</span></label><label class="pf-tick"><input type="checkbox" id="pfScreenSize4" data-screen-size value="17.3&quot;"><span>17.3&quot;</span></label><input class="field" id="pfScreenOtherSize" maxlength="60" placeholder="ទំហំផ្សេង" aria-label="ទំហំផ្សេង"></fieldset>
+              <label class="pf-f pf-wide" data-screen-models><span class="label">ម៉ូដែលដែលមានស្រាប់</span><input class="field" id="pfScreenModels" maxlength="600" placeholder="iPhone 13, iPhone 14, Samsung S24"></label>
+            </div>
             <!-- Houtly is one shop: no location picker; products keep «ភ្នំពេញ» (owner 2026-12-22) -->
             <input type="hidden" id="productLocation" value="ភ្នំពេញ" />
             <input type="hidden" id="productProvinceCode" />

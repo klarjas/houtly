@@ -803,7 +803,7 @@ The owner approved the signboard storefront prototype for **frontend only** (pos
 
 | Location | Purpose; caller / route; related files and tests |
 |---|---|
-| `frontend/public/marketplace/app.js` — `renderProductForm(product, kind)` | Product form; `kind` is `product` or `skin`, stored in `#productFormModal[data-kind]`; each kind has its own draft; fields hidden for skins carry `data-not-skin` |
+| `frontend/public/marketplace/app.js` — `renderProductForm(product, kind)` | Product form; `kind` is `product`, `skin` or `screen` (13.55), stored in `#productFormModal[data-kind]`; each kind has its own draft; fields hidden for skins carry `data-not-skin` |
 | `frontend/public/marketplace/app.js` — `openListingTypeChooser()`, `#postViaTelegram` | Chooser with both kinds; the Telegram row shows only when the Post Bot is configured; it opens the bot, or the account's Telegram linking when not linked yet |
 | `backend/post-bot.js` — `registerPostBotRoutes()`, `createTelegramPosting()` (`onMessage()`, `onCallback()`), `parsePrice()`, `parseCaption()` | Bot setup, webhook and conversation; its `GOODS` list and `SCREEN` / `SKIN` values must match `MARKETPLACE_TAXONOMY.computer_accessories` |
 | `backend/server.js` — `publishBotProduct()`, `adminStore()` | Publishes the bot post; `adminStore()` is shared with `POST /api/products` |
@@ -1287,7 +1287,19 @@ Approved on a clickable demo («អនុញ្ញាត»). Backend change incl
 - **Category page of screen films:** every film shows. Device (Phone / Tablet / Laptop, device first), machine brand and model, film type, quality, cut and size do not filter: matches move to the top, the others are slightly blurred (clear on hover). Picks sit in the left column; below 1024px they are also chips above the films. `screenChoices()`, `screenScore()`, `markScreenMatches()` in `app.js`. Price, discount and condition still filter as everywhere.
 - **One post per film type** on a device; it lists the cuts, sizes and models it covers. Sizes are not repeated as separate cards, and nothing is added under the card.
 - **Post Bot, Screen:** device → film (ថ្លា, Matte, Privacy, **Glass**) → quality (skippable) → cut (ready and / or cut to fit, ticked) → for ready ones: Laptop sizes (ticked or typed) and machine models typed with commas, «ម៉ាក ម៉ូដែល» (the first word is the brand; skippable) → name → price. One price per post.
-- Stored in `product_listing_details`: `detail_type` = the device; `specifications.screen_film|screen_quality|screen_cut|screen_size|screen_models` (comma-separated) and `compatibility`. `GET /api/marketplace/listings` sends `specifications` for films; the web edit form keeps these keys (`PUT …/listing-details`). They cannot be edited on the web: change them by posting again.
+- Stored in `product_listing_details`: `detail_type` = the device; `specifications.screen_film|screen_quality|screen_cut|screen_size|screen_models` (comma-separated) and `compatibility`. `GET /api/marketplace/listings` sends `specifications` for films; the web edit form keeps these keys (`PUT …/listing-details`). Since 13.55 the web form edits them.
 - Fixed on the way: a long category name no longer pushes the filter button off a phone screen.
 - Tests: `npm run check`, the bot conversation against a fake Telegram, the page with made-up films at 1440 and 390px. Not tested against real Telegram or the database.
 
+
+## 13.55 Owner decision — screen films are posted and edited on the website (2026-12-26)
+
+Approved («អនុញ្ញាត»). Backend change included; no table, column or SQL change.
+
+- The post form has a third kind, «Screen» (`data-form="screen"`), beside Accessories and Skin; also «ផុស Screen» on the account page and «Screen» in Admin › products.
+- Fields: device (Phone / Tablet / Laptop), film type*, quality, cut* (ready and / or cut to fit), Laptop sizes (ticked or typed; required for ready Laptop films), models in stock (ready films), name, price, old price, photos, description. No stock count; the category is the screen category.
+- It stores what the Post Bot stores (13.54) and writes the same lines under the description. Editing a film opens this form filled in; those lines are removed from the description box and written again on saving. `syncScreenFields()`, `fillScreenForm()`, `screenFormData()` in `app.js`.
+- `PUT /api/products/:id/listing-details`: a request with `screen_film` replaces the film's details (a cleared value stays cleared); a request without it keeps them only while the product stays in its category.
+- Tests: `npm run check`, `npm run translation:scan`, `npm run build`, a new post and an edit with a mocked API at 1440 (colorful) and 390px (dark). Not tested against the real database.
+
+**Tick boxes (owner 2026-12-26, «ល្អយកបែបហ្នឹងទាំងអស់»):** every checkbox on the site is a 20px round box with the mark in its middle and no press effect (`style.css`, replacing the old blue square with its splash; the category filter in `category-page.css`). Switches keep their own look. In the Screen form each choice is a soft borderless button holding the box.
