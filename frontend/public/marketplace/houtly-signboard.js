@@ -1,5 +1,5 @@
 /* Houtly signboard storefront (2026-12-21): header category menu, home banner rows
-   «ផលិតផលទើបមកដល់» and «ស្កុតទើបមកដល់», category tiles and shop map.
+   «ទំនិញបញ្ចុះតម្លៃ» and «ស្កុតទើបមកដល់», category tiles and shop map.
    Loaded after app.js and reuses its session, state, api, icons and translations.
    Admin › «ទំព័រដើម» edits the banner words and height, section titles and sizes, and category names, order and
    visibility (PUT /api/admin/home-layout, read back from /api/config as homeLayout). */
@@ -187,16 +187,16 @@
 
   /* ---------- 4. Home: newest products and skins ---------- */
   let newest = null;     // null = still loading
-  // Two rows of up to six: newest products (not skins) and newest skins. An empty row is hidden from customers.
+  // Two rows of up to six: discounted products and newest skins. An empty row is hidden from customers.
   function renderNewest() {
-    const rows = [['hsNewProductList', 'hsNewProducts', 'hsNewProductAll', newest?.products, 'all'], ['hsNewList', 'hsNewSkins', 'hsNewSkinAll', newest?.skins, subValue(SKINS)]];
+    const rows = [['hsNewProductList', 'hsNewProducts', '', newest?.deals], ['hsNewList', 'hsNewSkins', 'hsNewSkinAll', newest?.skins, subValue(SKINS)]];
     // Two blocks of three side by side on PC (owner 2026-12-23); when only one kind has goods it takes the whole line.
-    const pair = Boolean(newest?.products.length && newest.skins.length);
+    const pair = Boolean(newest?.deals.length && newest.skins.length);
     document.querySelector('#view-home .hs-top')?.classList.toggle('is-pair', pair);
     rows.forEach(([listId, sectionId, allId, items, sub]) => {
       const list = $id(listId);
       if (!list) return;
-      $id(allId).dataset.homeSubcategory = sub;
+      if (allId) $id(allId).dataset.homeSubcategory = sub;
       list.setAttribute('aria-busy', String(newest === null));
       $id(sectionId).hidden = newest !== null && !items.length;
       homeSetHtml(list, newest === null
@@ -211,7 +211,9 @@
     if (state.searchTerm || state.activeCategory !== CATEGORY) return;
     const items = state.products.filter(item => item.listing_type === 'product').sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
     const isSkin = item => inferMarketplaceSubcategory(item) === subValue(SKINS);
-    newest = { products: items.filter(item => !isSkin(item)).slice(0, 6), skins: items.filter(isSkin).slice(0, 6) };
+    // Discounts: every kind of goods, the biggest cut first.
+    const cut = item => Number(item.original_price) > Number(item.price) ? 1 - Number(item.price) / Number(item.original_price) : 0;
+    newest = { deals: items.filter(item => cut(item) > 0).sort((a, b) => cut(b) - cut(a)).slice(0, 6), skins: items.filter(isSkin).slice(0, 6) };
     renderNewest();
     if ($id('hsTiles')?.childElementCount) { renderTiles(); renderCategoryMenu(); }
   }

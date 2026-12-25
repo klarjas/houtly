@@ -316,7 +316,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "អូសអក្សរលើរូប ដើម្បីដាក់ទីតាំង។ Watermark ដាក់តែលើរូបដែលអតិថិជនទាញយក។": { km: "អូសអក្សរលើរូប ដើម្បីដាក់ទីតាំង។ Watermark ដាក់តែលើរូបដែលអតិថិជនទាញយក។", 'zh-CN': "在图片上拖动文字以定位。水印只加在顾客下载的图片上。", en: "Drag the text on the picture to place it. The watermark is only added to pictures customers download." },
   "ឧ. Xiaomi": { km: "ឧ. Xiaomi", 'zh-CN': "例如 Xiaomi", en: "e.g. Xiaomi" },
   "ឧ. ស្រោមការពារ": { km: "ឧ. ស្រោមការពារ", 'zh-CN': "例如 保护套", en: "e.g. Case" },
-  "ផលិតផលទើបមកដល់": { km: "ផលិតផលទើបមកដល់", 'zh-CN': "新到商品", en: "New products" },
+  "ទំនិញបញ្ចុះតម្លៃ": { km: "ទំនិញបញ្ចុះតម្លៃ", 'zh-CN': "折扣商品", en: "Discounted products" },
   "ស្កុតទើបមកដល់": { km: "ស្កុតទើបមកដល់", 'zh-CN': "新到贴皮", en: "New skins" },
   "សូមភ្ជាប់ Telegram ជាមួយគណនីនេះជាមុនសិន។": { km: "សូមភ្ជាប់ Telegram ជាមួយគណនីនេះជាមុនសិន។", 'zh-CN': "请先将 Telegram 绑定到此账户。", en: "Link Telegram to this account first." },
   "ស្កុត": { km: "ស្កុត", 'zh-CN': "贴皮", en: "Skin" },
@@ -3884,9 +3884,6 @@ function showView(name, options = {}) {
   });
   document.documentElement.dataset.initialView = name;
   syncHomeHeader(true);
-  if (name === 'home' && previousView !== 'home') {
-    void loadHomeHighlights();
-  }
   const routeHash = name === 'category'
     ? categoryRoute(state.activeCategory, state.activeSubcategory)
     : name === 'product'
@@ -5212,6 +5209,11 @@ function renderProducts() {
     if (state.searchTerm) {
       const closer = productSearchRank(a, state.searchTerm) - productSearchRank(b, state.searchTerm);
       if (closer) return closer;
+    }
+    // The home shelf shows the most viewed first; category pages and search stay newest first (Note.md 13.48).
+    if (!state.searchTerm && document.querySelector('.view.active')?.id !== 'view-category') {
+      const seen = (Number(b.view_count) || 0) - (Number(a.view_count) || 0);
+      if (seen) return seen;
     }
     return new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime();
   });
@@ -7084,7 +7086,10 @@ function redrawProductDetail() {
   if (window.scrollY !== y) window.scrollTo({ top: y, behavior: 'instant' });
 }
 function relatedProductsHtml(p) {
-  const related = state.products.filter((item) => String(item.id) !== String(p.id) && (item.category === p.category || String(item.vendor_id) === String(p.vendor_id))).slice(0, 6);
+  // Only goods of the same kind: a skin shows skins, a bag shows bags; nothing else fills the space (Note.md 13.48).
+  const self = state.products.find((item) => String(item.id) === String(p.id)) || { ...p, subcategory: p.subcategory || p.listing_details?.subcategory };
+  const kind = inferMarketplaceSubcategory(self);
+  const related = kind ? state.products.filter((item) => String(item.id) !== String(p.id) && item.category === self.category && inferMarketplaceSubcategory(item) === kind).slice(0, 6) : [];
   return related.length ? `<section class="product-related-section"><h2>ទំនិញស្រដៀងគ្នា</h2><div class="product-related-grid">${related.map(productCard).join('')}</div></section>` : '';
 }
 function bindRelatedProducts() {
@@ -14027,7 +14032,6 @@ async function syncVendorPresence() {
    14. Event Bindings & Bootstrapping
    -------------------------------------------------------------------------- */
 
-let homeHighlightsRequestId = 0;
 
 // Home side blocks are refreshed every time Home is shown. Only touch the DOM when the content
 // really changed, so the photos do not blink (reload) when coming back to Home.
@@ -14068,54 +14072,6 @@ function enableDragScroll(root) {
   root.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
 }
 document.querySelectorAll('[data-drag-scroll]').forEach(enableDragScroll);
-
-let homeHighlightsLoad = null;
-async function loadHomeHighlights() {
-  const requestId = ++homeHighlightsRequestId;
-  const deals = $('homeDeals');
-  const section = deals?.closest('.home-highlights');
-  if (!deals || !section) return;
-
-  // Keep the homepage compact while loading and when no discounted items exist.
-  section.hidden = true;
-  const shortText = (value, max = 72) => {
-    const clean = String(value || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-    return clean.length > max ? clean.slice(0, max).trimEnd() + '…' : clean;
-  };
-  const tile = item => {
-    const off = discountPercent(item.original_price, item.price);
-    const store = item.store || item.shop || item.vendor || item.seller || {};
-    const storeName = item.store_name || item.shop_name || store.store_name || store.name || item.seller_name || 'ហាង';
-    const storeImage = item.store_logo_url || item.shop_logo_url || store.store_logo_url || store.logo_url || item.vendors?.store_logo_url || item.vendor?.store_logo_url || '';
-    const summary = shortText(item.short_description || item.description || item.summary || item.title, 66);
-    const storeMark = storeImage ? '<img src="' + esc(storeImage) + '" alt="" loading="lazy">' : ic('store', 11);
-    return '<button type="button" class="home-hl-item" data-home-product="' + esc(item.id) + '" title="' + esc(item.title || '') + '">' +
-      '<span class="home-hl-img">' + (item.image_url ? '<img src="' + esc(item.image_url) + '" alt="" loading="lazy">' : ic('image', 18)) + (off ? '<em class="home-hl-off">-' + off + '%</em>' : '') + '</span>' +
-      '<b class="home-hl-name">' + esc(item.title || 'ទំនិញបញ្ចុះតម្លៃ') + '</b>' +
-      '<span class="home-hl-summary">' + esc(summary) + '</span>' +
-      '<span class="home-hl-store"><span class="home-hl-store-img">' + storeMark + '</span><span>' + esc(storeName) + '</span></span>' +
-      '<span class="home-hl-prices"><b class="home-hl-price">' + esc(money(item.price)) + '</b>' + (off ? '<s>' + esc(money(item.original_price)) + '</s>' : '') + '</span>' +
-      '</button>';
-  };
-  try {
-    // Opening the home page asks twice within a moment (boot, showView): one answer serves both.
-    if (!homeHighlightsLoad || Date.now() - homeHighlightsLoad.at > 10_000) homeHighlightsLoad = { at: Date.now(), promise: api('/api/products/highlights') };
-    const res = await homeHighlightsLoad.promise;
-    if (requestId !== homeHighlightsRequestId) return;
-    const dealItems = (res.data?.deals || [])
-      .filter(item => String(item?.category || '') === 'computer_accessories')
-      .filter(item => discountPercent(item.original_price, item.price) > 0)
-      .slice(0, 5);
-    homeSetHtml(deals, dealItems.map(tile).join(''));
-    section.hidden = dealItems.length === 0;
-  } catch (error) {
-    homeHighlightsLoad = null;
-    if (requestId !== homeHighlightsRequestId) return;
-    console.warn('Could not load home highlights:', error.message);
-    deals.replaceChildren();
-    section.hidden = true;
-  }
-}
 
 function initHomeTopCarousel() {
   const root = $('homeTopCarousel');
@@ -14944,7 +14900,6 @@ function bindEvents() {
       const onThisProduct = editedId && $('view-product')?.classList.contains('active') && String(state.currentProduct?.id || '') === String(editedId);
       if (onThisProduct) await openProduct(editedId, { fromHistory: true });
       else if (!onAdmin) await loadProducts({ force: true });
-      void loadHomeHighlights();
       return;
     }
     state.products = [];
@@ -14964,7 +14919,6 @@ function bindEvents() {
     document.querySelectorAll('[data-price-filter]').forEach(input => { input.value = ''; });
     document.querySelectorAll('[data-location-filter]').forEach(input => { input.value = ''; });
     await openCategoryPage('computer_accessories', 'all');
-    await loadHomeHighlights();
   };
   $('productForm').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -16981,7 +16935,7 @@ async function boot() {
   // data is in, so real and placeholder content never show mixed. Never longer than 10 s.
   const homeReady = () => $('view-home')?.classList.remove('home-loading');
   // Another page loads them when the home page is opened (showView).
-  const homeLoaded = (document.documentElement.dataset.initialView === 'home' ? loadHomeHighlights().catch(() => {}) : Promise.resolve()).then(homeReady);
+  const homeLoaded = Promise.resolve().then(homeReady);
   setTimeout(homeReady, 10000);
   bindEvents();
   startSitePresence();
