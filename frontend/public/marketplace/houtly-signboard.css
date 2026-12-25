@@ -1379,8 +1379,7 @@ html[data-theme] body #productFormModal.pf .pf-box { display: grid; width: min(9
 #productFormModal.pf [hidden], #productFormModal.pf:is([data-form="skin"], [data-form="screen"]) [data-not-skin], #productFormModal.pf:not([data-form="screen"]) [data-screen-only], #productFormModal.pf[data-form="screen"] #productSpecificationFields { display: none; }
 .pf-ticks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .pf-ticks legend { float: left; width: 100%; padding: 0; }
-.pf-tick { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; margin: 0; cursor: pointer; }
-.pf-tick input { width: 18px; height: 18px; accent-color: var(--theme-accent); }
+.pf-tick { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; margin: 0; padding: 0 14px; border-radius: 8px; background: var(--pf-in); color: var(--theme-heading); font-size: 15px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 html[data-theme] body #productFormModal.pf .pf-ticks .field { flex: 1 1 140px; }
 .pf-head { display: flex; align-items: center; gap: 20px; padding: 14px 14px 12px 24px; }
 html[data-theme] body #productFormModal.pf .pf-head h2 { flex: 1; margin: 0; color: var(--theme-heading); font-size: 20px; font-weight: 600; }

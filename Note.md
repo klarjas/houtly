@@ -1301,3 +1301,5 @@ Approved («អនុញ្ញាត»). Backend change included; no table, colu
 - It stores what the Post Bot stores (13.54) and writes the same lines under the description. Editing a film opens this form filled in; those lines are removed from the description box and written again on saving. `syncScreenFields()`, `fillScreenForm()`, `screenFormData()` in `app.js`.
 - `PUT /api/products/:id/listing-details`: a request with `screen_film` replaces the film's details (a cleared value stays cleared); a request without it keeps them only while the product stays in its category.
 - Tests: `npm run check`, `npm run translation:scan`, `npm run build`, a new post and an edit with a mocked API at 1440 (colorful) and 390px (dark). Not tested against the real database.
+
+**Tick boxes (owner 2026-12-26, «ល្អយកបែបហ្នឹងទាំងអស់»):** every checkbox on the site is a 20px round box with the mark in its middle and no press effect (`style.css`, replacing the old blue square with its splash; the category filter in `category-page.css`). Switches keep their own look. In the Screen form each choice is a soft borderless button holding the box.
