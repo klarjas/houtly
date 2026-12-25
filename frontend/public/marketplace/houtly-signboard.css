@@ -274,6 +274,7 @@ html[data-theme] body #view-profile #accOrderBot .acc-tg-unlink { height: 44px; 
 .hs-acc-feed { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 18px; margin-top: 14px; }
 html[data-theme] body #view-profile .hs-acc .saved-item { padding: 10px 0; border: 0; border-radius: 0; background: none; }
 .hs-acc-row-sk { height: 60px; margin-top: 8px; border-radius: 12px; }
+.hs-acc-card-sk { aspect-ratio: 1; border-radius: 8px; }
 html[data-theme] body #view-profile .hs-acc .acc-panel { padding: 0; }
 html[data-theme] body #view-profile .hs-acc .acc-panel-head { gap: 10px; padding: 0 0 12px; border: 0; }
 html[data-theme] body #view-profile .hs-acc .acc-panel-head h3 { flex: none; }

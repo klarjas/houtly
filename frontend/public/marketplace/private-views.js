@@ -70,12 +70,12 @@
             <section class="hs-acc-home hs-buyer-only" id="accLive" aria-live="polite" hidden></section>
             <section class="hs-acc-home hs-buyer-only" id="accRecent" hidden></section>
             <div class="hs-acc-home hs-acc-two">
-              <section class="hs-acc-tgbox"><h3>Telegram</h3><div class="acc-tg" id="accOrderBot" hidden></div></section>
+              <section class="hs-acc-tgbox"><h3>Telegram</h3><div class="acc-tg" id="accOrderBot"><div class="skeleton hs-acc-row-sk" aria-hidden="true"></div></div></section>
               <section class="hs-buyer-only"><h3>ដឹកទៅ</h3><div id="accAddress"><div class="skeleton hs-acc-row-sk" aria-hidden="true"></div></div></section>
             </div>
             <section class="hs-acc-home hs-acc-feed-wrap hs-buyer-only" aria-labelledby="accFeedTitle">
               <h3 id="accFeedTitle">សម្រាប់អ្នក</h3>
-              <div class="hs-acc-feed" id="accFeed"></div>
+              <div class="hs-acc-feed" id="accFeed"><span class="skeleton hs-acc-card-sk" aria-hidden="true"></span><span class="skeleton hs-acc-card-sk" aria-hidden="true"></span><span class="skeleton hs-acc-card-sk" aria-hidden="true"></span><span class="skeleton hs-acc-card-sk" aria-hidden="true"></span></div>
             </section>
             <section class="acc-panel">
               <div class="acc-panel-head">
