@@ -14939,7 +14939,8 @@ function bindEvents() {
   };
   $('productForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const another = e.submitter?.id === 'productSaveNext';
+    // Enter sends the form through the first button, hidden while editing: an edit is always a plain save.
+    const another = !$('editProductId').value && e.submitter?.id === 'productSaveNext';
     const saveButton = $(another ? 'productSaveNext' : 'productSaveButton'), otherButton = $(another ? 'productSaveButton' : 'productSaveNext');
     if (saveButton?.disabled || otherButton.disabled) return;
     const id = $('editProductId').value;
