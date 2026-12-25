@@ -5156,6 +5156,36 @@ function removeCategoryFilter(button) {
   renderProducts();
 }
 
+/* Home: screen films stand in their own «Screen» block, not in the shelf (owner 2026-12-26, Note.md 13.53).
+   On PC it takes the right of the shelf's first row and the other goods flow around and under it; on narrower screens it sits above the shelf. */
+const SCREEN_TYPES = [['Phone', 'ទូរស័ព្ទ'], ['Tablet', 'Tablet'], ['Laptop', 'Laptop']];
+const SCREEN_WIDE = window.matchMedia('(min-width: 1024px)');
+SCREEN_WIDE.addEventListener('change', () => { if (state.products.length) renderProducts(); });
+const screenSubcategory = () => getMarketplaceSubcategories('computer_accessories').find(item => item.slug === 'phone-screen-protectors')?.value || '';
+const shelfCardCount = grid => grid.querySelectorAll(':scope > :not(.hs-screen)').length;
+let screenBlock = null;
+function placeScreenBlock(items, subcategory, shelfCount) {
+  if (!items.length) { screenBlock?.remove(); return; }
+  if (!screenBlock) {
+    screenBlock = document.createElement('section');
+    screenBlock.className = 'hs-screen';
+    screenBlock.setAttribute('aria-label', 'Screen');
+    screenBlock.addEventListener('click', event => {
+      const link = event.target.closest('[data-screen-type], [data-screen-all]');
+      if (link) { event.stopPropagation(); openCategoryPage('computer_accessories', screenSubcategory(), { detailType: link.dataset.screenType }); return; }
+      // Inside the shelf grid, the grid's own handler already takes the card clicks.
+      if (screenBlock.parentElement !== $('productGrid')) onProductCardClick(event);
+    });
+  }
+  const html = '<div class="hs-screen-head"><div class="hs-shelf-title"><h2>Screen</h2></div>'
+    + '<div class="hs-screen-types" data-user-content>' + SCREEN_TYPES.map(([label, type]) => `<button type="button" data-screen-type="${esc(type)}">${label}</button>`).join('') + '</div>'
+    + `<button type="button" class="hs-screen-all" data-screen-all>${esc(marketplaceUiText('មើលទាំងអស់'))} ›</button></div>`
+    + '<div class="hs-screen-list">' + items.slice(0, 3).map(marketplaceCard).join('') + '</div>';
+  if (screenBlock.dataset.subcategory !== subcategory || screenBlock.lastHtml !== html) { screenBlock.innerHTML = html; screenBlock.lastHtml = html; screenBlock.dataset.subcategory = subcategory; }
+  const grid = $('productGrid'), shelf = grid.parentElement.querySelector(':scope > .hs-shelf');
+  if (SCREEN_WIDE.matches && shelfCount) { if (screenBlock.parentElement !== grid) grid.append(screenBlock); }
+  else if (shelf && shelf.previousElementSibling !== screenBlock) shelf.before(screenBlock);
+}
 function renderProducts() {
   const list = state.products.filter((item) => {
     if (isRetiredPosSystemListing(item)) return false;
@@ -5233,8 +5263,13 @@ function renderProducts() {
     state.productFilterSignature = filterSignature;
     if (!state.restoreCategoryVisibleCount) state.categoryVisibleCount = PRODUCT_PAGE_SIZE;
   }
-  const visibleList = list.slice(0, state.categoryVisibleCount || PRODUCT_PAGE_SIZE);
-  state.productListTotal = list.length;
+  const screenValue = screenSubcategory();
+  const splitScreen = !inCategoryView && !state.searchTerm && state.activeSubcategory === 'all' && state.activeDetailType === 'all' && !adminRemoved.has(screenValue);
+  const isScreen = item => item.listing_type === 'product' && inferMarketplaceSubcategory(item) === screenValue;
+  const screenItems = splitScreen ? list.filter(isScreen).sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0)) : [];
+  const shelfList = screenItems.length ? list.filter(item => !isScreen(item)) : list;
+  const visibleList = shelfList.slice(0, state.categoryVisibleCount || PRODUCT_PAGE_SIZE);
+  state.productListTotal = shelfList.length;
   const moreButton = $('categoryShowMore');
   if (moreButton) moreButton.hidden = true;
   $('productGrid').classList.toggle('is-system-sale-category', Boolean(inCategoryView && state.activeCategory === 'systems'));
@@ -5252,6 +5287,7 @@ function renderProducts() {
     }
     state.lastProductGridHtml = productGridHtml;
   }
+  placeScreenBlock(screenItems, screenValue, shelfList.length);
   updateProductGridFooter();
   window.HoutlySignboard?.syncProducts();
   const categoryCount=$('categoryResultCount');
@@ -5267,7 +5303,7 @@ function renderProducts() {
   const filterDone = document.querySelector('#view-category .filter-drawer-done');
   if (filterDone) filterDone.textContent = `មើល ${list.length} មុខ`;
   $('emptyHome').classList.toggle('hidden', list.length > 0);
-  $('productGrid').classList.toggle('hidden', list.length === 0);
+  $('productGrid').classList.toggle('hidden', shelfList.length === 0);
 
   $('skeletonGrid').classList.add('hidden');
   
@@ -5277,7 +5313,7 @@ function renderProducts() {
    the home feed, fetch the next page from the server when the loaded list runs out. */
 function updateProductGridFooter() {
   const grid = $('productGrid');
-  const shown = grid && !grid.classList.contains('hidden') ? grid.children.length : 0;
+  const shown = grid && !grid.classList.contains('hidden') ? shelfCardCount(grid) : 0;
   const total = state.productListTotal || 0;
   const end = $('productGridEnd');
   if (end) end.hidden = !(shown > PRODUCT_PAGE_SIZE && shown >= total && !state.listingsHasMore && !state.listingsLoadingMore);
@@ -5288,7 +5324,7 @@ function updateProductGridFooter() {
 async function showMoreProducts() {
   const grid = $('productGrid');
   if (!grid || grid.classList.contains('hidden') || !$('skeletonGrid')?.classList.contains('hidden')) return;
-  const shown = grid.children.length;
+  const shown = shelfCardCount(grid);
   if (shown < (state.productListTotal || 0)) {
     state.categoryVisibleCount = shown + PRODUCT_PAGE_SIZE;
     renderProducts();
@@ -5311,7 +5347,7 @@ async function showMoreProducts() {
     if (fresh.length) {
       state.products = [...state.products, ...fresh];
       state.productsCacheByKey?.set(key, { savedAt: Date.now(), data: state.products, hasMore: state.listingsHasMore, nextOffset: state.listingsNextOffset });
-      state.categoryVisibleCount = grid.children.length + PRODUCT_PAGE_SIZE;
+      state.categoryVisibleCount = shelfCardCount(grid) + PRODUCT_PAGE_SIZE;
       renderProducts();
     }
   } catch (error) {
@@ -5357,6 +5393,21 @@ function setSelectedMarketplaceCard(type, id) {
         : action.dataset.action === 'view-listing' && String(action.dataset.type || '') === targetType);
     card.classList.toggle('is-selected', Boolean(matches));
   });
+}
+
+function onProductCardClick(e) {
+  const copyId=e.target.closest('[data-copy-product-code]');
+  if(copyId){e.preventDefault();e.stopPropagation();void copyProductCode(copyId);return;}
+  const listingHeart = e.target.closest('[data-action="save-listing"]');
+  if (listingHeart) { e.preventDefault(); e.stopPropagation(); void toggleSave(listingHeart.dataset.saveType, listingHeart.dataset.saveId, listingHeart).catch(() => {}); return; }
+  const otherListing = e.target.closest('[data-action="view-listing"]');
+  if (otherListing) { openMarketplaceListing(otherListing.dataset.type, otherListing.dataset.id, { sourceElement: otherListing }); return; }
+  const heart = e.target.closest('[data-action="save"]');
+  if (heart) { e.preventDefault(); e.stopPropagation(); Promise.resolve(saveAction(heart.dataset.id, heart)); return; }
+  const store = e.target.closest('[data-action="store"]');
+  if (store) { e.preventDefault(); e.stopPropagation(); void openStorefront(store.dataset.vendorId); return; }
+  const view = e.target.closest('[data-action="view"]');
+  if (view) void openProduct(view.dataset.id, { sourceElement: view });
 }
 
 async function loadProducts(options = {}) {
@@ -5787,7 +5838,7 @@ function openCategoryPage(category, subcategory='all', options={}) {
  if(!MARKETPLACE_TAXONOMY[category] || !selected){ renderCategoryNotFound(category,subcategory); return; }
  // Another category on the open page is the same page: Back leaves it instead of walking through every choice.
  const samePage=document.querySelector('.view.active')?.id==='view-category';
- state.categoryUnsortedOnly=false; state.activeSpecFilters={}; state.activeDetailType='all'; state.specPriceMin=''; state.specPriceMax=''; state.activeLocation=''; state.activeLocationDistrict=''; state.categoryVisibleCount=CATEGORY_PAGE_SIZE;
+ state.categoryUnsortedOnly=false; state.activeSpecFilters={}; state.activeDetailType=options.detailType||'all'; state.specPriceMin=''; state.specPriceMax=''; state.activeLocation=''; state.activeLocationDistrict=''; state.categoryVisibleCount=CATEGORY_PAGE_SIZE;
  state.activeCategory=category; state.activeSubcategory=selected.value;
   state.activeCondition='all'; state.categoryStatus='all'; state.activePriceType='all'; state.activeListingType=category==='property'?'real_estate':'product'; state.searchTerm='';
  const restoredCategoryState = restoreCategoryRouteState(options.restoreSnapshot, category, selected.value);
@@ -9811,7 +9862,7 @@ const SUBCATEGORY_TYPES = {
   },
   computer_accessories: {
     // Keys are the MARKETPLACE_TAXONOMY names. Shown as chips inside each category (owner 2026-12-22).
-    "បិតស្គ្រីនទូរស័ព្ទ និង Tablet": ['ទូរស័ព្ទ', 'Tablet'],
+    "បិតស្គ្រីនទូរស័ព្ទ និង Tablet": ['ទូរស័ព្ទ', 'Tablet', 'Laptop'],
     'គ្រឿងបន្លាស់ទូរស័ព្ទ': ['Case & Cover', 'Phone Holder'],
     'កាបូប Laptop': ['Backpack', 'Messenger Bag', 'Sleeve', 'Hard Case'],
     'Keyboard': ['Cable', 'Bluetooth', 'Wireless 2.4G'],
@@ -9890,7 +9941,7 @@ const subcategoryTypeKids = (category, subcategory, type) => category === 'compu
 // Saved type, or a careful guess from the title for products posted before types existed.
 const CONNECTION_GUESSES = [[/bluetooth|ប៊្លូធូស/, 'Bluetooth'], [/2\.4\s*g|wireless|ឥតខ្សែ/, 'Wireless 2.4G'], [/\b(usb|wired|cable)\b|មានខ្សែ/, 'Cable']];
 const PRODUCT_TYPE_GUESSES = {
-  "បិតស្គ្រីនទូរស័ព្ទ និង Tablet": [[/\b(ipad|tablet|tab)\b/, 'Tablet'], [/\b(iphone|galaxy|redmi|oppo|vivo|phone)\b|ទូរស័ព្ទ/, 'ទូរស័ព្ទ']],
+  "បិតស្គ្រីនទូរស័ព្ទ និង Tablet": [[/\b(laptop|macbook)\b/, 'Laptop'], [/\b(ipad|tablet|tab)\b/, 'Tablet'], [/\b(iphone|galaxy|redmi|oppo|vivo|phone)\b|ទូរស័ព្ទ/, 'ទូរស័ព្ទ']],
   'គ្រឿងបន្លាស់ទូរស័ព្ទ': [[/\b(holder|stand)\b/, 'Phone Holder'], [/\b(case|cover)\b|ស្រោម/, 'Case & Cover']],
   'កាបូប Laptop': [[/backpack|ស្ពាយក្រោយ/, 'Backpack'], [/messenger|shoulder/, 'Messenger Bag'], [/sleeve/, 'Sleeve'], [/hard\s*case/, 'Hard Case']],
   'Keyboard': CONNECTION_GUESSES,
@@ -9919,7 +9970,10 @@ function productTypeOf(item, subcategory = inferMarketplaceSubcategory(item)) {
   return saved;
 }
 // `wanted` is a type or «type › type under it».
-const isProductOfType = (item, wanted) => wanted.includes(TYPE_MARK) ? String(item?.detail_type || item?.listing_details?.detail_type || '').trim() === wanted : productTypeOf(item) === wanted;
+const isProductOfType = (item, wanted) => {
+  const saved = String(item?.detail_type || item?.listing_details?.detail_type || '').trim();
+  return wanted.includes(TYPE_MARK) ? saved === wanted : productTypeOf(item) === wanted || typeRoot(saved) === wanted;
+};
 
 const PRODUCT_SKIN_SUBCATEGORY = 'អ៊ុតស្កុតកុំព្យូទ័រ (Computer Skins)';
 const isSkinForm = () => $('productFormModal').dataset.form === 'skin';
@@ -14592,20 +14646,7 @@ function bindEvents() {
   bindProductDetailTransitionNavigation();
 
   // Product Grid Delegation
-  $('productGrid').addEventListener('click', (e) => {
-    const copyId=e.target.closest('[data-copy-product-code]');
-    if(copyId){e.preventDefault();e.stopPropagation();void copyProductCode(copyId);return;}
-    const listingHeart = e.target.closest('[data-action="save-listing"]');
-    if (listingHeart) { e.preventDefault(); e.stopPropagation(); void toggleSave(listingHeart.dataset.saveType, listingHeart.dataset.saveId, listingHeart).catch(() => {}); return; }
-    const otherListing = e.target.closest('[data-action="view-listing"]');
-    if (otherListing) { openMarketplaceListing(otherListing.dataset.type, otherListing.dataset.id, { sourceElement: otherListing }); return; }
-    const heart = e.target.closest('[data-action="save"]');
-    if (heart) { e.preventDefault(); e.stopPropagation(); Promise.resolve(saveAction(heart.dataset.id, heart)); return; }
-    const store = e.target.closest('[data-action="store"]');
-    if (store) { e.preventDefault(); e.stopPropagation(); void openStorefront(store.dataset.vendorId); return; }
-    const view = e.target.closest('[data-action="view"]');
-    if (view) void openProduct(view.dataset.id, { sourceElement: view });
-  });
+  $('productGrid').addEventListener('click', onProductCardClick);
 
   // Keep the visible view in sync with browser Back / Forward navigation.
   const handleAppRouteChange = () => {
