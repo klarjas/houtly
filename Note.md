@@ -1279,3 +1279,15 @@ Approved from a clickable bot prototype and home-page pictures: «អនុញ�
 - The category's built-in types are now `ទូរស័ព្ទ`, `Tablet`, `Laptop`. Its name «បិតស្គ្រីនទូរស័ព្ទ និង Tablet» is unchanged (products save it).
 - The discount row is now «ផលិតផលបញ្ចុះតម្លៃ» and holds products only: no skins, no screen films (owner 2026-12-26; replaces «every kind» in 13.48). «ស្កុតទើបមកដល់» holds skins only, as before. A title the Admin typed for this row still wins. The loading skeleton has no Screen shape, because whether there are films is not known before the list arrives.
 - Tests: `npm run check`; the whole bot conversation against a fake Telegram and shop; the home page in a browser with made-up products at 1700, 1280, 820 and 390px. Not tested against real Telegram or the real database.
+
+## 13.54 Owner decision — the screen page: nothing hidden, picks move up (2026-12-26)
+
+Approved on a clickable demo («អនុញ្ញាត»). Backend change included; no table, column or SQL change. Where 13.53 differs, this section applies.
+
+- **Category page of screen films:** every film shows. Device (Phone / Tablet / Laptop, device first), machine brand and model, film type, quality, cut and size do not filter: matches move to the top, the others are slightly blurred (clear on hover). Picks sit in the left column; below 1024px they are also chips above the films. `screenChoices()`, `screenScore()`, `markScreenMatches()` in `app.js`. Price, discount and condition still filter as everywhere.
+- **One post per film type** on a device; it lists the cuts, sizes and models it covers. Sizes are not repeated as separate cards, and nothing is added under the card.
+- **Post Bot, Screen:** device → film (ថ្លា, Matte, Privacy, **Glass**) → quality (skippable) → cut (ready and / or cut to fit, ticked) → for ready ones: Laptop sizes (ticked or typed) and machine models typed with commas, «ម៉ាក ម៉ូដែល» (the first word is the brand; skippable) → name → price. One price per post.
+- Stored in `product_listing_details`: `detail_type` = the device; `specifications.screen_film|screen_quality|screen_cut|screen_size|screen_models` (comma-separated) and `compatibility`. `GET /api/marketplace/listings` sends `specifications` for films; the web edit form keeps these keys (`PUT …/listing-details`). They cannot be edited on the web: change them by posting again.
+- Fixed on the way: a long category name no longer pushes the filter button off a phone screen.
+- Tests: `npm run check`, the bot conversation against a fake Telegram, the page with made-up films at 1440 and 390px. Not tested against real Telegram or the database.
+

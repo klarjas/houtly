@@ -2283,13 +2283,13 @@ app.get('/api/marketplace/listings', async (req, res) => {
         await attachOriginalPrices(result.data);
         // Saved sub-category and type (3rd level) for category-page filters.
         const ids = (result.data || []).map(row => row.id).filter(Boolean);
-        const detailsResult = ids.length ? await supabase.from('product_listing_details').select('product_id,subcategory,detail_type').in('product_id', ids) : { data: [] };
+        const detailsResult = ids.length ? await supabase.from('product_listing_details').select('product_id,subcategory,detail_type,specifications').in('product_id', ids) : { data: [] };
         const detailsById = new Map((detailsResult.data || []).map(row => [String(row.product_id), row]));
         return (result.data || []).map(row => {
           const product = publicProduct(row);
           const firstImage = product.product_images?.[0]?.image_url || null;
           const details = detailsById.get(String(row.id));
-          return { ...product, subcategory: details?.subcategory || null, detail_type: details?.detail_type || null, listing_type: 'product', image_url: firstImage, price_label: row.price, listing_subtitle: row.vendors?.store_name || 'ហាងអ្នកលក់' };
+          return { ...product, subcategory: details?.subcategory || null, detail_type: details?.detail_type || null, ...(details?.specifications?.screen_film ? { specifications: details.specifications } : {}), listing_type: 'product', image_url: firstImage, price_label: row.price, listing_subtitle: row.vendors?.store_name || 'ហាងអ្នកលក់' };
         });
       })());
     }
@@ -2399,7 +2399,11 @@ app.put('/api/products/:id/listing-details', authenticate, async (req, res) => {
   const category = listingText(req.body?.category,80);
   const subcategory = listingText(req.body?.subcategory,100);
   const detailType = listingText(req.body?.detail_type,120);
-  const specifications = listingObject(req.body?.specifications);
+  let specifications = listingObject(req.body?.specifications);
+  // What the Post Bot noted about a screen film has no field in the web form, so editing there keeps it.
+  const { data: prior } = await supabase.from('product_listing_details').select('specifications').eq('product_id', product.id).maybeSingle();
+  const film = Object.entries(prior?.specifications || {}).filter(([key]) => key.startsWith('screen_') || (key === 'compatibility' && prior.specifications.screen_film));
+  if (film.length) specifications = { ...Object.fromEntries(film), ...specifications };
   const { data, error } = await supabase.from('product_listing_details').upsert({
     product_id:product.id,category,subcategory,detail_type:detailType,specifications,
     province_code:listingText(req.body?.province_code,2),district_code:listingText(req.body?.district_code,4),

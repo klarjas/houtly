@@ -388,6 +388,15 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ប្រភេទទាំងអស់": { 'zh-CN': "所有类别", en: "All categories" },
   "ប្រភេទ": { 'zh-CN': "类别", en: "Categories" },
   "មើលទាំងអស់": { 'zh-CN': "查看全部", en: "View all" },
+  "ម៉ាស៊ីនរបស់អ្នក": { 'zh-CN': "您的设备", en: "Your device" },
+  "ប្រភេទស្គ្រីន": { 'zh-CN': "贴膜类型", en: "Film type" },
+  "គុណភាព": { 'zh-CN': "质量", en: "Quality" },
+  "ធម្មតា": { 'zh-CN': "普通", en: "Standard" },
+  "ល្អ (Premium)": { 'zh-CN': "优质", en: "Premium" },
+  "ការកាត់": { 'zh-CN': "裁切方式", en: "Cut" },
+  "ទំហំ (អ៊ីញ)": { 'zh-CN': "尺寸（英寸）", en: "Size (inches)" },
+  "ទំហំស្រាប់": { 'zh-CN': "现成尺寸", en: "Ready size" },
+  "កាត់តាមតម្រូវ": { 'zh-CN': "定制裁切", en: "Cut to fit" },
   "ស្ថានភាព": { 'zh-CN': "状态", en: "Condition" },
   "ថ្មី": { 'zh-CN': "全新", en: "New" },
   "ចាស់": { 'zh-CN': "二手", en: "Used" },
@@ -690,6 +699,15 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ការបញ្ជាទិញថ្មីៗ": { 'zh-CN': "最近订单", en: "Recent orders" },
   "បានរក្សាទុកថ្មីៗ": { 'zh-CN': "最近收藏", en: "Recently saved" },
   "មើលទាំងអស់": { 'zh-CN': "查看全部", en: "View all" },
+  "ម៉ាស៊ីនរបស់អ្នក": { 'zh-CN': "您的设备", en: "Your device" },
+  "ប្រភេទស្គ្រីន": { 'zh-CN': "贴膜类型", en: "Film type" },
+  "គុណភាព": { 'zh-CN': "质量", en: "Quality" },
+  "ធម្មតា": { 'zh-CN': "普通", en: "Standard" },
+  "ល្អ (Premium)": { 'zh-CN': "优质", en: "Premium" },
+  "ការកាត់": { 'zh-CN': "裁切方式", en: "Cut" },
+  "ទំហំ (អ៊ីញ)": { 'zh-CN': "尺寸（英寸）", en: "Size (inches)" },
+  "ទំហំស្រាប់": { 'zh-CN': "现成尺寸", en: "Ready size" },
+  "កាត់តាមតម្រូវ": { 'zh-CN': "定制裁切", en: "Cut to fit" },
   "ការបញ្ជាទិញ និងសំណើតថ្លៃ": { 'zh-CN': "订单与议价", en: "Orders and offers" },
   "ទំនិញដែលអ្នកទិញនឹងបង្ហាញនៅទីនេះ។": { 'zh-CN': "您购买的商品会显示在这里。", en: "Items you buy will show up here." },
   "ស្វែងរកទំនិញ": { 'zh-CN': "浏览商品", en: "Browse items" },
@@ -4540,7 +4558,9 @@ function renderCategoryFilters() {
   const sub = state.activeSubcategory || 'all', category = state.activeCategory;
   const goods = state.products.filter(item => item.listing_type === 'product' && !isRetiredPosSystemListing(item));
   const inSub = sub === 'all' ? goods : goods.filter(item => inferMarketplaceSubcategory(item) === sub);
-  const scoped = state.activeDetailType === 'all' ? inSub : inSub.filter(item => isProductOfType(item, state.activeDetailType));
+  const screenPage = sub !== 'all' && sub === screenSubcategory();
+  // The screen page hides nothing by device, so its counts are of every film.
+  const scoped = screenPage || state.activeDetailType === 'all' ? inSub : inSub.filter(item => isProductOfType(item, state.activeDetailType));
   const link = (attrs, name, count, { on = false, kid = '', own = false } = {}) => `<li><button type="button" class="hf-link${kid}" ${attrs} aria-pressed="${on}"><span${own ? ' data-user-content' : ''}>${name}</span>${count === '' ? '' : `<small>(${count})</small>`}</button></li>`;
   const block = (title, body) => `<section><h3>${title}</h3>${body}</section>`;
   // Every category stays in the list; the chosen one opens its types under it (owner 2026-12-23). Clicking it again folds them.
@@ -4551,7 +4571,7 @@ function renderCategoryFilters() {
     const open = typeRoot(state.activeDetailType), ofType = new Map();
     inSub.forEach(item => ofType.set(productTypeOf(item), (ofType.get(productTypeOf(item)) || 0) + 1));
     const under = subcategoryTypeKids(category, sub, open).map(kid => ({ value: open + TYPE_MARK + kid, name: shopNameText(kid) })).map(kid => ({ ...kid, count: inSub.filter(item => isProductOfType(item, kid.value)).length })).filter(kid => kid.count || kid.value === state.activeDetailType);
-    kids = subcategoryTypes(category, sub).filter(type => ofType.get(type) || type === open).map(type => link(`data-category-type="${esc(type)}"`, esc(shopNameText(type)), ofType.get(type) || 0, { on: state.activeDetailType === type, kid: ' is-kid' })
+    kids = subcategoryTypes(category, sub).filter(type => ofType.get(type) || type === open).map(type => link(`data-category-type="${esc(type)}"`, esc((screenPage && SCREEN_TYPES.find(([, value]) => value === type)?.[0]) || shopNameText(type)), ofType.get(type) || 0, { on: state.activeDetailType === type, kid: ' is-kid', own: screenPage })
       + (type === open ? under.map(kid => link(`data-category-type="${esc(kid.value)}"`, esc(kid.name), kid.count, { on: state.activeDetailType === kid.value, kid: ' is-kid is-kid-2' })).join('') : '')).join('');
   }
   // A category hidden by the Admin can still be open through its address.
@@ -4560,8 +4580,10 @@ function renderCategoryFilters() {
     const on = item.value === sub;
     return link(`${place}="${esc(item.value)}"${on && kids ? ` aria-expanded="${!state.categoryTypesClosed}"` : ''}`, esc(item.name), counts.get(item.value) || 0, { on, own: item.own }) + (on && !state.categoryTypesClosed ? kids : '');
   }).join('');
-  let html = block('ប្រភេទ', `<ul>${list}</ul>`);
+  let html = block('ប្រភេទ', `<ul>${list}</ul>`) + (screenPage ? screenFilterHtml() : '');
   FILTER_SPECS.forEach(([key, label, aliases]) => {
+    // Machines and sizes are already listed above on the screen page.
+    if (key === 'fit' && screenPage) return;
     const counts = new Map(), chosen = new Set(state.activeSpecFilters[key] || []);
     // «Fits» only makes sense inside one category.
     if (key !== 'fit' || sub !== 'all') scoped.forEach(item => specFilterValues(item, key, aliases).forEach(value => counts.set(value, (counts.get(value) || 0) + 1)));
@@ -4583,8 +4605,8 @@ function renderCategoryFilters() {
   // Rewriting the same markup would drop the focus of the field in use.
   if (root.dataset.html === html) return;
   const held = root.contains(document.activeElement) ? document.activeElement : null;
-  const attr = held && ['data-spec-filter', 'data-price-filter', 'data-price-go', 'data-condition-pick', 'data-category-type', 'data-home-subcategory'].find(name => held.hasAttribute(name));
-  const again = attr ? `[${attr}="${CSS.escape(held.getAttribute(attr))}"]` + (attr === 'data-spec-filter' ? `[value="${CSS.escape(held.value)}"]` : '') : '';
+  const attr = held && ['data-screen-pick', 'data-spec-filter', 'data-price-filter', 'data-price-go', 'data-condition-pick', 'data-category-type', 'data-home-subcategory'].find(name => held.hasAttribute(name));
+  const again = attr ? `[${attr}="${CSS.escape(held.getAttribute(attr))}"]` + (attr === 'data-spec-filter' ? `[value="${CSS.escape(held.value)}"]` : attr === 'data-screen-pick' ? `[data-value="${CSS.escape(held.dataset.value)}"]` : '') : '';
   root.innerHTML = html; root.dataset.html = html;
   if (again) root.querySelector(again)?.focus({ preventScroll: true });
 }
@@ -5164,6 +5186,69 @@ SCREEN_WIDE.addEventListener('change', () => { if (state.products.length) render
 const screenSubcategory = () => getMarketplaceSubcategories('computer_accessories').find(item => item.slug === 'phone-screen-protectors')?.value || '';
 const shelfCardCount = grid => grid.querySelectorAll(':scope > :not(.hs-screen)').length;
 let screenBlock = null;
+/* The screen page never hides a film: what the buyer picks moves to the top, the rest is slightly blurred (owner 2026-12-26). */
+const emptyScreenPick = () => ({ film: new Set(), quality: new Set(), cut: new Set(), size: new Set(), brand: '', model: '' });
+const SCREEN_GROUPS = [['film', 'screen_film', 'ប្រភេទស្គ្រីន'], ['quality', 'screen_quality', 'គុណភាព'], ['cut', 'screen_cut', 'ការកាត់'], ['size', 'screen_size', 'ទំហំ (អ៊ីញ)']];
+const screenValues = (item, key) => String(item.specifications?.[key] || item.listing_details?.specifications?.[key] || '').split(',').map(value => value.trim()).filter(Boolean);
+const screenMachine = model => { const [brand, ...rest] = model.split(' '); return { brand, model: rest.join(' ') }; };
+const isScreenItem = item => item.listing_type === 'product' && inferMarketplaceSubcategory(item) === screenSubcategory();
+const isScreenPage = () => document.querySelector('.view.active')?.id === 'view-category' && state.activeSubcategory !== 'all' && state.activeSubcategory === screenSubcategory();
+const screenDevice = () => SCREEN_TYPES.some(([, type]) => type === state.activeDetailType) ? state.activeDetailType : '';
+// The choices on offer come from the films themselves; a pick that the chosen device cannot have is dropped.
+function screenChoices() {
+  const pick = state.screenPick ||= emptyScreenPick(), device = screenDevice();
+  const all = state.products.filter(isScreenItem), items = device ? all.filter(item => productTypeOf(item) === device) : all;
+  if (device && device !== 'Laptop') pick.size.clear();
+  const tally = values => { const counts = new Map(); items.forEach(item => new Set(values(item)).forEach(value => counts.set(value, (counts.get(value) || 0) + 1))); return counts; };
+  const machines = device ? tally(item => screenValues(item, 'screen_models').map(value => screenMachine(value).brand)) : new Map();
+  if (!machines.has(pick.brand)) pick.brand = pick.model = '';
+  const models = pick.brand ? tally(item => screenValues(item, 'screen_models').map(screenMachine).filter(value => value.brand === pick.brand && value.model).map(value => value.model)) : new Map();
+  if (!models.has(pick.model)) pick.model = '';
+  const sorted = counts => [...counts].sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }));
+  const groups = SCREEN_GROUPS.filter(([name]) => name !== 'size' || !device || device === 'Laptop')
+    .map(([name, key, title]) => ({ name, title, options: sorted(tally(item => screenValues(item, key))), on: value => pick[name].has(value) })).filter(group => group.options.length);
+  if (machines.size) groups.unshift({ name: 'brand', title: 'ម៉ាស៊ីនរបស់អ្នក', options: sorted(machines), on: value => pick.brand === value, under: { name: 'model', options: sorted(models), on: value => pick.model === value } });
+  return { pick, groups };
+}
+function screenScore(item) {
+  const pick = state.screenPick ||= emptyScreenPick(), device = screenDevice();
+  let score = device && productTypeOf(item) === device ? 10 : 0;
+  SCREEN_GROUPS.forEach(([name, key]) => { if (screenValues(item, key).some(value => pick[name].has(value))) score += 1; });
+  if (pick.brand && screenValues(item, 'screen_models').map(screenMachine).some(value => value.brand === pick.brand && (!pick.model || value.model === pick.model))) score += 1;
+  return score;
+}
+// Words we chose are translated; sizes, machines and film names stay as the seller wrote them.
+const screenWord = value => ['ទំហំស្រាប់', 'កាត់តាមតម្រូវ', 'ធម្មតា', 'ល្អ (Premium)'].includes(value) ? esc(marketplaceUiText(value)) : `<span data-user-content>${esc(value)}</span>`;
+function screenFilterHtml() {
+  const button = (group, value, count, kid) => `<li><button type="button" class="hf-link${kid || ''}" data-screen-pick="${group.name}" data-value="${esc(value)}" aria-pressed="${group.on(value)}">${screenWord(value)}<small>(${count})</small></button></li>`;
+  return screenChoices().groups.map(group => `<section><h3>${esc(marketplaceUiText(group.title))}</h3><ul>` + group.options.map(([value, count]) => button(group, value, count)
+    + (group.under && group.on(value) ? group.under.options.map(([kid, kids]) => button(group.under, kid, kids, ' is-kid')).join('') : '')).join('') + '</ul></section>').join('');
+}
+// Below 1024px the filters are in a drawer, so the same choices also stand above the films.
+function renderScreenBar() {
+  const grid = $('productGrid');
+  let bar = $('screenPickBar');
+  if (!isScreenPage()) { bar?.remove(); return; }
+  if (!bar) { bar = document.createElement('div'); bar.id = 'screenPickBar'; bar.className = 'hs-screen-bar'; }
+  if (bar.nextElementSibling !== grid) grid.before(bar);
+  const chip = (attrs, label, on) => `<button type="button" ${attrs} aria-pressed="${on}">${label}</button>`;
+  const rows = [SCREEN_TYPES.map(([label, type]) => chip(`data-category-type="${esc(type)}"`, `<span data-user-content>${label}</span>`, screenDevice() === type))];
+  screenChoices().groups.forEach(group => [group, group.under].forEach(list => { if (list?.options.length) rows.push(list.options.map(([value]) => chip(`data-screen-pick="${list.name}" data-value="${esc(value)}"`, screenWord(value), list.on(value)))); }));
+  const html = rows.map(row => '<div>' + row.join('') + '</div>').join('');
+  if (bar.lastHtml !== html) { bar.innerHTML = html; bar.lastHtml = html; }
+}
+function markScreenMatches(items) {
+  const scores = isScreenPage() ? items.map(screenScore) : [];
+  const best = Math.max(0, ...scores);
+  [...$('productGrid').children].forEach((card, index) => card.classList.toggle('is-dim', Boolean(best) && scores[index] < best));
+}
+function pickScreen(name, value) {
+  const pick = state.screenPick ||= emptyScreenPick();
+  if (name === 'brand') { pick.brand = pick.brand === value ? '' : value; pick.model = ''; }
+  else if (name === 'model') pick.model = pick.model === value ? '' : value;
+  else if (!pick[name].delete(value)) pick[name].add(value);
+  renderProducts();
+}
 function placeScreenBlock(items, subcategory, shelfCount) {
   if (!items.length) { screenBlock?.remove(); return; }
   if (!screenBlock) {
@@ -5187,6 +5272,7 @@ function placeScreenBlock(items, subcategory, shelfCount) {
   else if (shelf && shelf.previousElementSibling !== screenBlock) shelf.before(screenBlock);
 }
 function renderProducts() {
+  const rankScreen = isScreenPage();
   const list = state.products.filter((item) => {
     if (isRetiredPosSystemListing(item)) return false;
     if (state.searchTerm && productSearchRank(item, state.searchTerm) < 0) return false;
@@ -5210,7 +5296,7 @@ function renderProducts() {
       if (state.activeSubcategory !== 'all' && inferMarketplaceSubcategory(item) !== state.activeSubcategory) return false;
       if (state.categoryUnsortedOnly && inferMarketplaceSubcategory(item)) return false;
       if (state.activeDetailType === CATEGORY_OTHER) { if (subcategoryTypes(item.category, inferMarketplaceSubcategory(item)).includes(productTypeOf(item))) return false; }
-      else if (state.activeDetailType !== 'all' && !isProductOfType(item, state.activeDetailType)) return false;
+      else if (!rankScreen && state.activeDetailType !== 'all' && !isProductOfType(item, state.activeDetailType)) return false;
       for (const [key, selected] of Object.entries(state.activeSpecFilters || {})) {
         if (!selected?.length) continue;
         const aliases = {
@@ -5253,12 +5339,14 @@ function renderProducts() {
     }
     return new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime();
   });
+  // A stable sort: films that match as well keep the order chosen above.
+  if (rankScreen) list.sort((a, b) => screenScore(b) - screenScore(a));
   // Refresh renders cached listings first, then fresh ones. Only touch the DOM when
   // the markup actually changed so cards and images do not flash or jump.
   // Category pages show the results in pages of CATEGORY_PAGE_SIZE with a "show more" button.
   const inCategoryView = document.querySelector('.view.active')?.id === 'view-category';
   // New filters/sort/route start again at the first 20.
-  const filterSignature = [state.productsWantedKey, state.searchTerm, inCategoryView, Boolean(state.categoryUnsortedOnly), state.activeCondition, state.activePriceType, state.activeSubcategory, state.activeDetailType, JSON.stringify(state.activeSpecFilters || {}), state.activeLocation, state.activeLocationDistrict, state.specPriceMin, state.specPriceMax, state.marketplaceSort].join('|');
+  const filterSignature = [state.productsWantedKey, state.searchTerm, inCategoryView, Boolean(state.categoryUnsortedOnly), state.activeCondition, state.activePriceType, state.activeSubcategory, state.activeDetailType, JSON.stringify(state.activeSpecFilters || {}), rankScreen && JSON.stringify(state.screenPick, (key, value) => value instanceof Set ? [...value] : value), state.activeLocation, state.activeLocationDistrict, state.specPriceMin, state.specPriceMax, state.marketplaceSort].join('|');
   if (filterSignature !== state.productFilterSignature) {
     state.productFilterSignature = filterSignature;
     if (!state.restoreCategoryVisibleCount) state.categoryVisibleCount = PRODUCT_PAGE_SIZE;
@@ -5288,6 +5376,8 @@ function renderProducts() {
     state.lastProductGridHtml = productGridHtml;
   }
   placeScreenBlock(screenItems, screenValue, shelfList.length);
+  renderScreenBar();
+  markScreenMatches(visibleList);
   updateProductGridFooter();
   window.HoutlySignboard?.syncProducts();
   const categoryCount=$('categoryResultCount');
@@ -5840,6 +5930,7 @@ function openCategoryPage(category, subcategory='all', options={}) {
  const samePage=document.querySelector('.view.active')?.id==='view-category';
  state.categoryUnsortedOnly=false; state.activeSpecFilters={}; state.activeDetailType=options.detailType||'all'; state.specPriceMin=''; state.specPriceMax=''; state.activeLocation=''; state.activeLocationDistrict=''; state.categoryVisibleCount=CATEGORY_PAGE_SIZE;
  state.activeCategory=category; state.activeSubcategory=selected.value;
+  if (!options.restoreSnapshot) state.screenPick = emptyScreenPick();
   state.activeCondition='all'; state.categoryStatus='all'; state.activePriceType='all'; state.activeListingType=category==='property'?'real_estate':'product'; state.searchTerm='';
  const restoredCategoryState = restoreCategoryRouteState(options.restoreSnapshot, category, selected.value);
  state.restoreCategoryVisibleCount = restoredCategoryState;
@@ -14515,6 +14606,8 @@ function bindEvents() {
     if (state.activeSubcategory !== 'all') openCategoryPage(state.activeCategory, 'all');
     state.categoryUnsortedOnly = !state.categoryUnsortedOnly; state.activeDetailType = 'all'; renderProducts(); return;
   }
+  const screenPick = e.target.closest('[data-screen-pick]');
+  if (screenPick) { pickScreen(screenPick.dataset.screenPick, screenPick.dataset.value); return; }
   const typeLink = e.target.closest('[data-category-type]');
   if (typeLink) { const type = typeLink.dataset.categoryType; state.activeDetailType = state.activeDetailType !== type ? type : type.includes(TYPE_MARK) ? typeRoot(type) : 'all'; renderProducts(); return; }
   const subCategory = e.target.closest('[data-category-sub]');
