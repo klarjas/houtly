@@ -1235,4 +1235,4 @@ Approved («អនុញ្ញាតទាំង៤»). Where 13.34 or earlier l
 - **Opening screen:** no subtitle under the shop name (the Admin's splash subtitle is not shown there either).
 - **Skin form:** one box «ពិពណ៌នា». Text in the short box is joined in front of the long one (`oneDescription()`, `syncSkinDescription()`); saving a skin writes one description without the `HOUTLY:MORE` marker. Old skins change only when saved. Accessories keep both boxes.
 - **Skin product page:** no «ព័ត៌មានទំនិញ» (no specs table, tab or sheet row, no code row on phones). PC opens on «ការពិពណ៌នា»; free gifts stand under it.
-- **PC product page, every product:** the service row (safety, delivery, support) is at the foot of the right panel, not under the photo; icons stand above the words from 768 to 1239px.
+- **PC product page, every product:** the service row (safety, delivery, support) is in the right panel between the buy buttons and the tabs, not under the photo; icons stand above the words from 768 to 1239px.

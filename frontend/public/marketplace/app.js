@@ -7272,6 +7272,11 @@ function renderProductDetail(options = {}) {
           </div>` : ''}
         </div>
 
+        ${contactOnly ? '' : `<ul class="product-trust-row" aria-label="Houtly">
+          <li>${ic('shield-check', 26)}<span><b>សុវត្ថិភាព</b><small>ការទិញ</small></span></li>
+          <li>${ic('truck', 26)}<span><b>ដឹកជញ្ជូនលឿន</b><small>ទូទាំងប្រទេស</small></span></li>
+          <li>${ic('headphones', 26)}<span><b>ជំនួយអតិថិជន</b><small>010 33 33 38</small></span></li>
+        </ul>`}
         ${sheetMenuHtml}
         <!-- PC: details, description and reviews in tabs under the buy buttons (owner 2026-12-23). -->
       <div class="product-tabs-card">
@@ -7319,11 +7324,6 @@ function renderProductDetail(options = {}) {
         </div>
         <div class="product-tab-panel" role="tabpanel" id="productPanelPlace" aria-labelledby="productTabPlace" hidden>${window.HoutlySignboard?.placeHtml?.() || ''}</div>
       </div>
-        ${contactOnly ? '' : `<ul class="product-trust-row" aria-label="Houtly">
-          <li>${ic('shield-check', 26)}<span><b>សុវត្ថិភាព</b><small>ការទិញ</small></span></li>
-          <li>${ic('truck', 26)}<span><b>ដឹកជញ្ជូនលឿន</b><small>ទូទាំងប្រទេស</small></span></li>
-          <li>${ic('headphones', 26)}<span><b>ជំនួយអតិថិជន</b><small>010 33 33 38</small></span></li>
-        </ul>`}
       </div>
     </section>
 
