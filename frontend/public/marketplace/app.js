@@ -152,6 +152,9 @@ function composeProductDescription(short, full) {
   return head ? head + PRODUCT_DESC_SEPARATOR + body : body;
 }
 const MARKETPLACE_UI_MESSAGES = Object.freeze({
+  "បញ្ជាទិញញឹកញាប់ពេក។ សូមរង់ចាំ ឬទាក់ទងហាងតាមលេខ 010 33 33 38។": { en: "Too many orders. Please wait, or call the shop on 010 33 33 38.", 'zh-CN': "下单过于频繁。请稍候，或致电店铺 010 33 33 38。" },
+  "ផ្ញើសារញឹកញាប់ពេក។ សូមរង់ចាំមួយនាទី។": { en: "Too many messages. Please wait a minute.", 'zh-CN': "消息发送过于频繁，请等待一分钟。" },
+  "វាយលេខកូដខុសច្រើនពេក។ សូមព្យាយាមម្ដងទៀតក្រោយ ២៤ ម៉ោង។": { en: "Too many wrong codes. Please try again after 24 hours.", 'zh-CN': "验证码错误次数过多，请在 24 小时后重试。" },
   "តាមដាន ហ៊ួត លី": { en: "Follow Hout Ly", 'zh-CN': "关注发利" },
   "សេវាកម្មអតិថិជន": { en: "Customer service", 'zh-CN': "客户服务" },
   "បញ្ជាទិញរបស់ខ្ញុំ": { en: "My orders", 'zh-CN': "我的订单" },

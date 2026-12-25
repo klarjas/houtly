@@ -1209,3 +1209,10 @@ Asked with «ឆែកកូដណាដែលមិនប្រើហើយល�
 - Removed: functions nothing calls (`app.js`), translation sentences found nowhere in the code, the `phsar-*.svg` icons, and style rules whose class or id no script or page can produce. `backend` `npm run check` lists the files that exist.
 - **Rule for removing styles or functions:** delete only what is proved unused; when in doubt keep it. A class built from parts (`'is-' + x`, `toast--${type}`) counts as used for the whole prefix.
 - Not decided: the code of retired features that is still wired in (seller dashboard, property and others) and server routes with no caller in the site. Telegram webhooks are called from outside; never treat them as unused.
+
+## 13.47 Limits per account (owner 2026-12-25)
+
+After a security check, approved with «អនុញ្ញាត backend». No table or SQL change.
+
+- Orders (`POST /api/orders`): 5 in an hour and 20 in a day. Customer chat messages (`POST /api/chat/messages`): 20 in a minute. Wrong one-time codes: 10 in 24 hours, counted apart for account recovery and for a signed-in password change.
+- Only successful orders and messages count. The counts are in server memory (`accountLimit()`, `otpWrong()` in `backend/server.js`), so a restart or deploy starts them again and it assumes one server instance.

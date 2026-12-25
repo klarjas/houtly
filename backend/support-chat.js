@@ -1,7 +1,7 @@
 import { gzipSync, gunzipSync } from 'node:zlib';
 
 export function registerSupportChat(app, deps) {
-  const { supabase, authenticate, requireAdmin, teamWith, telegram, sendTelegramMessage, telegramStorageChatId, deleteTelegramMessage, clean, fail, isUserOnline } = deps;
+  const { supabase, authenticate, requireAdmin, teamWith, telegram, sendTelegramMessage, telegramStorageChatId, deleteTelegramMessage, clean, fail, isUserOnline, chatLimit } = deps;
   const archiveDays = 30;
   let archivePromise = null;
 
@@ -150,7 +150,7 @@ export function registerSupportChat(app, deps) {
     } catch (e) { console.error('Support chat load failed:', e.message); fail(res, 500, 'មិនអាចផ្ទុកប្រវត្តិឆាតបានទេ។'); }
   });
 
-  app.post('/api/chat/messages', authenticate, async (req, res) => {
+  app.post('/api/chat/messages', authenticate, chatLimit, async (req, res) => {
     const body = clean(req.body.body, 4000);
     if (!body) return fail(res, 400, 'សូមសរសេរសារជាមុនសិន។');
     try {
