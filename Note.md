@@ -872,6 +872,7 @@ Approved on a demo with «អនុញ្ញាតទាំងអស់», backe
 
 - Left column: the Admin banner (`#homeTopCarousel`, images from «Brand & បដា»; the old text overlay is hidden), then «ផលិតផលទើបមកដល់» (3 newest products that are not skins) and «ស្កុតទើបមកដល់» (3 newest skins). A row with nothing in it is hidden from customers.
 - Right column: «ប្រភេទ» (all categories). Phones and tablets stack the columns.
+- 2026-12-25 (owner: «ស្កុតទើបមកដល់ខាងលើ ផលិតផល»): «ស្កុតទើបមកដល់» comes before «ផលិតផលទើបមកដល់»: above it when the rows stack, on the left when they stand side by side.
 - «សាកបិត» (the try-on) is removed from the home page by the owner. Do not add it back. This replaces the home order in 13.19.
 - Code: `renderNewest()` / `syncProducts()` in `houtly-signboard.js`; markup `.hs-left`, `#hsNewProducts`, `#hsNewSkins`, `.hs-cats` in `index.html`.
 - 2026-12-21: the round «+» post button is hidden; on PC Admin posts from «ប្រកាស» in the header (all widths) or the «+» beside each home row.
