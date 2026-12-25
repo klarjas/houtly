@@ -2401,9 +2401,10 @@ app.put('/api/products/:id/listing-details', authenticate, async (req, res) => {
   const detailType = listingText(req.body?.detail_type,120);
   let specifications = listingObject(req.body?.specifications);
   // What the Post Bot noted about a screen film has no field in the web form, so editing there keeps it.
-  const { data: prior } = await supabase.from('product_listing_details').select('specifications').eq('product_id', product.id).maybeSingle();
+  const { data: prior } = await supabase.from('product_listing_details').select('specifications,subcategory').eq('product_id', product.id).maybeSingle();
   const film = Object.entries(prior?.specifications || {}).filter(([key]) => key.startsWith('screen_') || (key === 'compatibility' && prior.specifications.screen_film));
-  if (film.length) specifications = { ...Object.fromEntries(film), ...specifications };
+  // The screen form sends every film key itself, and a product moved elsewhere is no longer a film.
+  if (film.length && !('screen_film' in specifications) && prior.subcategory === subcategory) specifications = { ...Object.fromEntries(film), ...specifications };
   const { data, error } = await supabase.from('product_listing_details').upsert({
     product_id:product.id,category,subcategory,detail_type:detailType,specifications,
     province_code:listingText(req.body?.province_code,2),district_code:listingText(req.body?.district_code,4),

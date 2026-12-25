@@ -1376,11 +1376,16 @@ html body #supportChat.tg-chat .tg-row-wrap:hover :is(.tg-l1 time, .tg-badge) { 
 html[data-theme] body #productFormModal.pf { --pf-in: var(--hs-soft); --pf-line: var(--hs-edge); padding: 20px; }
 html[data-theme] body #productFormModal.pf .pf-box { display: grid; width: min(980px, 100%); max-width: none; max-height: calc(100dvh - 40px); grid-template-rows: auto minmax(0, 1fr); margin: 0; padding: 0; overflow: hidden; border: 0; border-radius: 12px; background: var(--theme-surface); box-shadow: none; color: var(--theme-text); font-size: 15px; }
 #productFormModal.pf button { border: 0; background: none; cursor: pointer; }
-#productFormModal.pf [hidden], #productFormModal.pf[data-form="skin"] [data-not-skin] { display: none; }
+#productFormModal.pf [hidden], #productFormModal.pf:is([data-form="skin"], [data-form="screen"]) [data-not-skin], #productFormModal.pf:not([data-form="screen"]) [data-screen-only], #productFormModal.pf[data-form="screen"] #productSpecificationFields { display: none; }
+.pf-ticks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.pf-ticks legend { float: left; width: 100%; padding: 0; }
+.pf-tick { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; margin: 0; cursor: pointer; }
+.pf-tick input { width: 18px; height: 18px; accent-color: var(--theme-accent); }
+html[data-theme] body #productFormModal.pf .pf-ticks .field { flex: 1 1 140px; }
 .pf-head { display: flex; align-items: center; gap: 20px; padding: 14px 14px 12px 24px; }
 html[data-theme] body #productFormModal.pf .pf-head h2 { flex: 1; margin: 0; color: var(--theme-heading); font-size: 20px; font-weight: 600; }
 .pf-close { display: grid; width: 44px; height: 44px; place-items: center; color: #e02020; }
-.pf-seg { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 9px; background: var(--pf-in); }
+.pf-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 3px; border-radius: 9px; background: var(--pf-in); }
 .pf-seg button { min-width: 112px; height: 38px; padding: 0 12px; border-radius: 7px; color: var(--theme-muted); font-size: 15px; font-weight: 500; }
 #productFormModal.pf .pf-seg [aria-checked="true"] { background: var(--theme-surface); color: var(--theme-accent); font-weight: 600; }
 html[data-theme="dark"] #productFormModal.pf .pf-seg [aria-checked="true"] { background: #3a3a3a; }
@@ -1412,7 +1417,7 @@ html[data-theme] body #productFormModal.pf .pf-photo.is-main { grid-column: 1 / 
 .pf-grid { display: grid; min-width: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 12px 14px; }
 .pf-wide { grid-column: 1 / -1; }
 .pf-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 14px; }
-#productFormModal.pf[data-form="skin"] .pf-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#productFormModal.pf:is([data-form="skin"], [data-form="screen"]) .pf-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .pf-f { position: relative; display: block; min-width: 0; margin: 0; }
 html[data-theme] body #productFormModal.pf .label { display: block; margin: 0 0 5px; color: var(--theme-muted); font-size: 13.5px; font-weight: 500; line-height: 1.5; }
 #productFormModal.pf .label i { color: #e02020; font-style: normal; }
