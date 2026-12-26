@@ -1811,11 +1811,13 @@ html[data-theme] body:not(#hs) > .hs-foot > .shell > p { margin: 0; color: var(-
   .hs-foot-tel { display: flex; align-items: center; gap: 16px; }
   /* Phone and map icons share one 24px column, so the numbers, the street and the button start on one line. */
   .hs-foot-tel > .is-icon { box-sizing: content-box; margin-right: -7px; padding-inline: 2.5px; }
-  /* Pin before the street; «មើលលើផែនទី» follows the street in a pink outline (owner 2026-12-26). */
+  /* Pin before the street; «មើលលើផែនទី» follows the street with a pink underline (owner 2026-12-26). */
   .hs-foot-place { display: flex; align-items: flex-start; gap: 9px; }
   .hs-foot-place > svg { box-sizing: content-box; width: 19px; margin: 2px -2px 0 0; padding-inline: 2.5px; }
   .hs-foot-cols .hs-foot-place p { margin: 0; }
-  .hs-foot-cols .hs-foot-place .hs-foot-map { display: inline-flex; min-height: 26px; margin-left: 6px; padding: 0 10px; border: 1px solid var(--hs-accent); border-radius: 999px; font-size: 13px; vertical-align: middle; }
+  .hs-foot-cols .hs-foot-place .hs-foot-map { display: inline-flex; min-height: 26px; margin-left: 6px; border-bottom: 1px solid var(--hs-accent); font-size: 14px; vertical-align: middle; }
+  /* WeChat has no web address: a label until the shop's ID is given. */
+  .hs-foot-wechat { display: flex; min-height: 32px; align-items: center; gap: 9px; color: var(--foot-ink); font-size: 15px; }
   .hs-foot-cols :is(a, button):active { color: var(--hs-accent); text-decoration: underline; text-underline-offset: 4px; }
   .hs-foot-cols .hs-foot-tel a { font-size: 18px; font-weight: 700; white-space: nowrap; }
   .hs-foot-cats { display: grid; }
