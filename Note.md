@@ -1004,6 +1004,7 @@ Approved from a live demo («ស្រាល អនុញ្ញាត»). Fronte
 - **Phones:** the compact footer as before: sign, numbers and three icons (Telegram, map, Facebook) in one row, © and street under it, then the payment logos. No TikTok on phones, there is no room (owner).
 - **TikTok (PC only):** https://www.tiktok.com/@houtly099333338 is written in `index.html`. Unlike the other three links it cannot be changed in Admin yet: `contactLinks` in the backend knows only Telegram, map and Facebook. Icon from Simple Icons (CC0).
 - **Payment logos:** Admin › ការកំណត់ › ហាង › «ធនាគារដែលទទួលយក», up to 6, 240 × 150 px. With none the line is hidden. Only what the shop really accepts; the site itself takes KHQR / bank transfer and cash on delivery, no cards.
+- **Developer credit (owner 2026-12-26):** «អភិវឌ្ឍដោយ Thel Venture» after the © line (own line on phones), the name opening the developer's LinkedIn in a new tab. Same colour and size as ©.
 - Storage: no backend or database change. The logos are kept with the category pictures under `sub:pay-1` … `sub:pay-6` (`/api/admin/category-image`), like the brand logos.
 
 | Location | Purpose |

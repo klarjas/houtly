@@ -1791,6 +1791,14 @@ html[data-theme] body:not(#hs) > .hs-foot > .shell > p { margin: 0; color: var(-
 .hs-foot-cols { display: none; }
 .hs-foot-pay { display: flex; align-items: center; gap: 10px; font-size: 14px; }
 .hs-foot-pay[hidden] { display: none; }
+.hs-foot-dev { display: block; }
+.hs-foot-dev a { color: inherit; font-weight: 700; }
+.hs-foot-dev a:active, .hs-foot-dev a:focus-visible { color: var(--hs-accent); text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 768px) {
+  .hs-foot-dev { display: inline; }
+  .hs-foot-dev::before { content: "·"; margin-inline: 6px 10px; }
+}
+@media (hover: hover) { .hs-foot-dev a:hover { color: var(--hs-accent); text-decoration: underline; text-underline-offset: 4px; } }
 .hs-foot-pay > span { white-space: nowrap; }
 .hs-foot-pay > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .hs-foot-pay img { display: block; width: 42px; height: 26px; border-radius: 4px; background: #fff; object-fit: cover; }

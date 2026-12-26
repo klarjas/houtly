@@ -2090,6 +2090,7 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "អ្នកត្រូវចូលគណនីម្តងទៀត ដើម្បីមើលការបញ្ជាទិញ និងទំនិញដែលបានរក្សាទុក។": { en: "You will need to sign in again to see your orders and saved items.", 'zh-CN': "您需要重新登录才能查看订单和收藏的商品。" },
   "នៅបន្ត": { en: "Stay", 'zh-CN': "留在此处" },
   "ទំនិញដែលអ្នកបើកមើល នឹងបង្ហាញនៅទីនេះ។": { en: "Items you open will appear here.", 'zh-CN': "您浏览过的商品会显示在这里。" },
+  "អភិវឌ្ឍដោយ": { en: "Developed by", 'zh-CN': "网站开发" },
   "រក្សាសិទ្ធិដោយ ហ៊ួត លី": { en: "Hout Ly", 'zh-CN': "发利 版权所有" },
   "ផ្លូវកម្ពុជាក្រោម St.128 ហួសស្តុប DN ~250m": { en: "St. 128, ~250 m past DN lights", 'zh-CN': "128路，过DN红绿灯约250米" },
   "ផែនទី (Google Maps)": { en: "Map (Google Maps)", 'zh-CN': "地图（Google Maps）" },
