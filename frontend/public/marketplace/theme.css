@@ -671,8 +671,6 @@ html[data-theme="colorful"] {
 }
 
 /* Shared cards, page panels and account surfaces */
-html[data-theme="colorful"] .storefront-profile,
-html[data-theme="colorful"] .storefront-skeleton-card,
 html[data-theme="colorful"] .product-card,
 html[data-theme="colorful"] .product-reviews,
 html[data-theme="colorful"] .product-related-section,
@@ -683,7 +681,6 @@ html[data-theme="colorful"] .modal-box {
   border-color: var(--theme-border);
   box-shadow: var(--theme-shadow);
 }
-html[data-theme="colorful"] .storefront-profile h1,
 html[data-theme="colorful"] .product-detail-title,
 html[data-theme="colorful"] #view-admin h1,
 html[data-theme="colorful"] #view-admin h2,
@@ -751,55 +748,16 @@ html[data-theme="colorful"] .product-mobile-actions button {
 }
 
 /* Storefront and seller workspace */
-html[data-theme="colorful"] .storefront-profile,
-html[data-theme="colorful"] .storefront-skeleton-card,
-html[data-theme="colorful"] .seller-filter {
-  background: var(--theme-surface);
-  color: var(--theme-text);
-  border-color: var(--theme-border);
-}
-html[data-theme="colorful"] .store-filter-link,
-html[data-theme="colorful"] .seller-tab,
-html[data-theme="colorful"] .seller-filter {
+html[data-theme="colorful"] .store-filter-link {
   color: var(--theme-text);
 }
-html[data-theme="colorful"] .store-filter-link.active,
-html[data-theme="colorful"] .seller-tab.is-active,
-html[data-theme="colorful"] .seller-filter.is-active {
+html[data-theme="colorful"] .store-filter-link.active {
   background: var(--theme-accent-soft);
   border-color: var(--theme-accent);
   color: var(--theme-accent-strong);
 }
 
 /* Messaging surfaces across buyer, seller and support conversations */
-html[data-theme="colorful"] #sellerChatForm,
-html[data-theme="colorful"] #sellerChatMessages {
-  background: var(--theme-surface);
-  color: var(--theme-text);
-  border-color: var(--theme-border);
-}
-html[data-theme="colorful"] .seller-chat-product-card,
-html[data-theme="colorful"] .seller-chat-draft-product {
-  background: var(--theme-surface-raised);
-  color: var(--theme-text);
-  border-color: var(--theme-border);
-}
-html[data-theme="colorful"] .seller-chat-product-info small,
-html[data-theme="colorful"] .seller-chat-product-info strong,
-html[data-theme="colorful"] .seller-chat-draft-meta small,
-html[data-theme="colorful"] .seller-chat-draft-meta strong {
-  color: var(--theme-accent-strong);
-}
-html[data-theme="colorful"] .seller-chat-draft-meta b {
-  color: var(--theme-heading);
-}
-html[data-theme="colorful"] .seller-chat-product-card > img,
-html[data-theme="colorful"] .seller-chat-product-placeholder,
-html[data-theme="colorful"] .seller-chat-draft-thumb {
-  background: var(--theme-surface-soft);
-  color: var(--theme-accent-strong);
-  border-color: var(--theme-border);
-}
 
 /* Admin, profile, dialogs, controls and mobile navigation */
 html[data-theme="colorful"] #view-admin .rounded-2xl.border,
@@ -857,13 +815,6 @@ html[data-theme] #telegramLoginWidgetWrap {
   border-color: var(--theme-border);
   color: var(--theme-text);
 }
-html[data-theme] #sellerChatHeaderAvatar {
-  background: var(--theme-surface-soft);
-  border-color: var(--theme-border);
-}
-html[data-theme] #sellerChatHeaderTitle {
-  color: var(--theme-heading);
-}
 html[data-theme] #navAvatar,
 html[data-theme] #profileAvatar,
 html[data-theme] #avatarCam {
@@ -918,22 +869,6 @@ html[data-theme="colorful"] .product-lightbox-count {
 }
 
 /* Listing type chooser, job/property forms, location picker and image album */
-html[data-theme="colorful"] .cambodia-location-picker {
-  color: var(--theme-text);
-}
-html[data-theme="colorful"] .cambodia-location-picker select,
-html[data-theme="colorful"] .cambodia-location-picker input:not([type="hidden"]) {
-  background: var(--theme-control);
-  color: var(--theme-control-text);
-  border-color: var(--theme-border);
-}
-html[data-theme="colorful"] .cambodia-location-picker select:focus {
-  border-color: var(--theme-accent);
-  box-shadow: 0 0 0 3px var(--theme-accent-soft);
-}
-html[data-theme="colorful"] .cambodia-location-picker [data-location-summary] {
-  color: var(--theme-muted);
-}
 html[data-theme="colorful"] .product-album-empty,
 html[data-theme="colorful"] .product-album-item {
   border-color: var(--theme-border);
@@ -972,67 +907,8 @@ html[data-theme="colorful"] .product-album-empty small {
 }
 
 /* Seller/buyer chat modal: every pane, message, control and hover state */
-html[data-theme="colorful"] #sellerChatModal #sellerChatMessages,
-html[data-theme="colorful"] #sellerChatModal #sellerChatForm {
-  background: var(--theme-surface);
-  color: var(--theme-text);
-  border-color: var(--theme-border);
-}
-html[data-theme="colorful"] #sellerChatModal>section>header {
-  background: var(--theme-header);
-  color: var(--theme-heading);
-  border-color: var(--theme-border);
-}
-html[data-theme="colorful"] #sellerChatModal>section>header b,
-html[data-theme="colorful"] #sellerChatModal #sellerChatHeaderTitle {
-  color: var(--theme-heading);
-}
-html[data-theme="colorful"] #sellerChatModal>section>header span {
-  color: var(--theme-muted);
-}
-html[data-theme="colorful"] #sellerChatModal .seller-chat-product-card,
-html[data-theme="colorful"] #sellerChatModal .seller-chat-draft-product {
-  background: var(--theme-surface-raised);
-  color: var(--theme-text);
-  border-color: var(--theme-border);
-}
-html[data-theme="colorful"] #sellerChatModal #sellerChatForm input,
-html[data-theme="colorful"] #sellerChatModal #sellerChatForm textarea {
-  background: var(--theme-control);
-  color: var(--theme-control-text);
-  border-color: var(--theme-border);
-}
-html[data-theme="colorful"] #sellerChatModal .seller-chat-product-info small,
-html[data-theme="colorful"] #sellerChatModal .seller-chat-product-info strong,
-html[data-theme="colorful"] #sellerChatModal .seller-chat-draft-meta small,
-html[data-theme="colorful"] #sellerChatModal .seller-chat-draft-meta strong {
-  color: var(--theme-accent-strong);
-}
 
 /* Admin cards, launchers, management popups and Official Shop editor */
-html[data-theme="colorful"] #view-admin .admin-control-card,
-html[data-theme="colorful"] #view-admin .admin-applications-card {
-  background: var(--theme-surface);
-  color: var(--theme-text);
-  border-color: var(--theme-border);
-  box-shadow: var(--theme-shadow);
-}
-html[data-theme="colorful"] #view-admin .admin-applications-heading small {
-  color: var(--theme-muted);
-}
-html[data-theme="colorful"] #view-admin .admin-applications-heading h2 {
-  color: var(--theme-heading);
-}
-html[data-theme="colorful"] #view-admin .admin-applications-card .rounded-2xl.bg-white {
-  background: var(--theme-surface-raised);
-  color: var(--theme-text);
-  border-color: var(--theme-border);
-}
-html[data-theme="colorful"] #view-admin .admin-applications-card .field {
-  background: var(--theme-control);
-  color: var(--theme-control-text);
-  border-color: var(--theme-border);
-}
 
 /* Maintenance screen: replace the inherited dark glass treatment in Colorful. */
 html[data-theme="colorful"] .maintenance-overlay {
@@ -1319,25 +1195,17 @@ html[data-theme="colorful"] .maintenance-admin-pill {
 html[data-theme="colorful"] .maintenance-switch:checked { background: #2563EB; }
 
 /* Product detail and storefront title/price colors follow the active theme. */
-html[data-theme="dark"] #view-product .product-detail-page:has(.product-primary-actions) .product-detail-title,
-html[data-theme="dark"] #view-store .storefront-title-line h1,
-html[data-theme="dark"] #view-store #storeProductGrid .cd .cb h3 {
+html[data-theme="dark"] #view-product .product-detail-page:has(.product-primary-actions) .product-detail-title {
   color: var(--theme-heading);
 }
 html[data-theme="dark"] #view-product .product-detail-page:has(.product-primary-actions) .product-facts-price {
   color: var(--product-detail-accent-text);
 }
-html[data-theme="dark"] #view-store #storeProductGrid .cd .pr {
-  color: var(--theme-accent);
-}
 
-html[data-theme="colorful"] #view-product .product-detail-page:has(.product-primary-actions) .product-detail-title,
-html[data-theme="colorful"] #view-store .storefront-title-line h1,
-html[data-theme="colorful"] #view-store #storeProductGrid .cd .cb h3 {
+html[data-theme="colorful"] #view-product .product-detail-page:has(.product-primary-actions) .product-detail-title {
   color: var(--theme-product-title);
 }
-html[data-theme="colorful"] #view-product .product-detail-page:has(.product-primary-actions) .product-facts-price,
-html[data-theme="colorful"] #view-store #storeProductGrid .cd .pr {
+html[data-theme="colorful"] #view-product .product-detail-page:has(.product-primary-actions) .product-facts-price {
   color: var(--theme-product-price);
 }
 

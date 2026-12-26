@@ -192,8 +192,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ផ្ទៃងងឹត": { en: "Dark mode", 'zh-CN': "深色模式" },
   "ផ្ទៃភ្លឺ": { en: "Light mode", 'zh-CN': "浅色模式" },
   "គ្រឿងកុំព្យូទ័រ": { en: "Accessories", 'zh-CN': "电脑配件" },
-  "សូមបញ្ជាក់មូលហេតុដែលអ្នកចង់រាយការណ៍ ដើម្បីឱ្យអ្នកលក់អាចពិនិត្យបានត្រឹមត្រូវ។": { en: "Explain why you are reporting this so the seller can review it properly.", 'zh-CN': "请说明举报原因，以便卖家准确审核。" },
-  "បានផ្ញើរបាយការណ៍ទៅអ្នកលក់រួចរាល់។": { en: "Report sent to the seller.", 'zh-CN': "举报已发送给卖家。" },
   "ប្រព័ន្ធ Login មិនទាន់ភ្ជាប់ Supabase ទេ។ សូមទាក់ទងអ្នកលក់។": { en: "Sign-in is not available yet. Please contact the seller.", 'zh-CN': "登录功能暂不可用，请联系卖家。" },
   // Storefront cards, categories and filters (2026-12-22)
   "មានបញ្ចុះតម្លៃ": { en: "On sale", 'zh-CN': "有折扣" },
@@ -448,7 +446,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ចលនា": { 'zh-CN': "变动", en: "Moves" },
   "ស្កេន": { 'zh-CN': "扫描", en: "Scan" },
   "ក្រុម": { 'zh-CN': "团队", en: "Team" },
-  "Dashboard ហាង": { 'zh-CN': "店铺后台", en: "Shop dashboard" },
   "មិនទាន់មានចលនាស្តុកទេ": { 'zh-CN': "还没有库存变动", en: "No stock moves yet" },
   "ផ្ទេរស្តុក": { 'zh-CN': "库存调拨", en: "Stock transfers" },
   "ផ្ទេរ": { 'zh-CN': "调拨", en: "Transfer" },
@@ -644,8 +641,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "មិនអាចសម្អាតបញ្ជីបានទេ។": { 'zh-CN': "无法清空记录。", en: "Couldn't clear the list." },
   "មិនទាន់មានការជូនដំណឹងថ្មីទេ។": { 'zh-CN': "暂无新通知。", en: "No new notifications." },
   "ចង់លក់? អាចបើកហាងពេលក្រោយបាន។": { 'zh-CN': "想卖东西？之后可以随时开店。", en: "Want to sell? You can open a shop later." },
-  "អ្នកបានជ្រើស «អ្នកលក់» ពេលបង្កើតគណនី។": { 'zh-CN': "您在创建账户时选择了“卖家”。", en: "You chose “Seller” when creating your account." },
-  "មិនទាន់ចង់បើកហាងទេ? គណនីនៅជាអ្នកទិញ ហើយអាចបើកហាងពេលក្រោយបាន។": { 'zh-CN': "还不想开店？账户将保持为买家，之后可以再开店。", en: "Not ready to open a shop? Your account stays a buyer and you can open one later." },
   "ពេលក្រោយ": { 'zh-CN': "以后再说", en: "Later" },
   "បានបង្កើតគណនីអ្នកទិញ។ ចង់លក់? អាចបើកហាងបាននៅក្នុងគណនី។": { 'zh-CN': "买家账户已创建。想卖东西？可在账户中开店。", en: "Buyer account created. Want to sell? Open a shop from your account." },
   "ប្រភេទគណនី": { 'zh-CN': "账户类型", en: "Account type" },
@@ -750,18 +745,14 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "សូមប្រើរូប JPG, PNG ឬ WEBP ដែលមានទំហំមិនលើស 20MB។": { 'zh-CN': "请使用不超过 20MB 的 JPG、PNG 或 WEBP 图片。", en: "Use a JPG, PNG, or WEBP image no larger than 20MB." },
   "សូមជ្រើសរើសរូបភាពជាមុនសិន។": { 'zh-CN': "请先选择图片。", en: "Please select an image first." },
   "មិនមានលេខសម្គាល់ទំនិញទេ។": { 'zh-CN': "缺少商品 ID。", en: "Product ID is missing." },
-  "Google Maps តំណ មិនត្រឹមត្រូវ។": { 'zh-CN': "Google Maps 链接无效。", en: "The Google Maps link is invalid." },
   "បើកផែនទី": { 'zh-CN': "打开地图", en: "Open map" },
-  "បានចម្លង តំណ រួចរាល់!": { 'zh-CN': "链接已复制！", en: "Link copied!" },
   "បានរក្សាទុកប្រកាស!": { 'zh-CN': "帖子已保存！", en: "Post saved!" },
   "បានផ្ញើរបាយការណ៍ទៅអ្នកគ្រប់គ្រងរួចរាល់។": { 'zh-CN': "举报已发送给管理员。", en: "Report sent to Admin." },
   "បានផ្ញើការវាយតម្លៃរួចរាល់។": { 'zh-CN': "评价已提交。", en: "Review submitted." },
-  "មិនមានព័ត៌មានហាងនេះទេ។": { 'zh-CN': "未找到该店铺信息。", en: "Shop information is unavailable." },
   "សូមប្រើ JPG / PNG / WEBP មិនលើស ២០MB ក្នុងមួយរូប។": { 'zh-CN': "请使用 JPG、PNG 或 WEBP 图片，每张不超过 20MB。", en: "Use JPG, PNG, or WEBP images up to 20MB each." },
   "បានរក្សាទុកការកែប្រែផលិតផល។": { 'zh-CN': "商品修改已保存。", en: "Product changes saved." },
   "ហាងនេះត្រូវបានបិទដោយអ្នកគ្រប់គ្រង។": { 'zh-CN': "该店铺已被管理员停用。", en: "This shop has been disabled by Admin." },
   "សូមប្រើ JPG, PNG ឬ WEBP ប៉ុណ្ណោះ។": { 'zh-CN': "仅支持 JPG、PNG 或 WEBP 格式。", en: "Only JPG, PNG, or WEBP files are allowed." },
-  "រូបភាពនីមួយៗមិនអាចធំជាង 20MB បានទេ។": { 'zh-CN': "每张图片不能超过 20MB。", en: "Each image must be no larger than 20MB." },
   "អាចដាក់រូបភាពបានអតិបរមា ១០ រូប។": { 'zh-CN': "最多可上传 10 张图片。", en: "You can upload up to 10 images." },
   "បានដកទីតាំងលំនាំដើមចេញ។": { 'zh-CN': "默认位置已移除。", en: "Default location removed." },
   "សូមជ្រើសរើសទីតាំងដល់កម្រិតភូមិជាមុនសិន។": { 'zh-CN': "请先选择到村级的位置。", en: "Please select a location down to the village level first." },
@@ -774,25 +765,15 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "បានចូលគណនីជោគជ័យ!": { 'zh-CN': "登录成功！", en: "Signed in successfully!" },
   "បានរក្សាទុកទំនិញជោគជ័យ!": { 'zh-CN': "商品保存成功！", en: "Product saved successfully!" },
   "បានលុបទំនិញរួចរាល់។": { 'zh-CN': "商品已删除。", en: "Product deleted." },
-  "បានផ្ញើសំណើតម្លៃជោគជ័យ!": { 'zh-CN': "报价请求已发送！", en: "Price request sent successfully!" },
-  "បានដាក់ពាក្យស្នើសុំអ្នកលក់ជោគជ័យ!": { 'zh-CN': "卖家申请已提交！", en: "Seller application submitted successfully!" },
   "បានរក្សាទុកព័ត៌មានប្រវត្តិរូបជោគជ័យ!": { 'zh-CN': "个人资料保存成功！", en: "Profile saved successfully!" },
   "បានប្ដូររូបភាពប្រវត្តិរូបជោគជ័យ!": { 'zh-CN': "头像更换成功！", en: "Profile photo updated successfully!" },
-  "ព័ត៌មានបន្ថែមមិនត្រឹមត្រូវទេ។": { 'zh-CN': "补充信息无效。", en: "Additional information is invalid." },
-  "បានកែប្រែប្រកាសជោគជ័យ។": { 'zh-CN': "帖子更新成功。", en: "Post updated successfully." },
   "បានផ្ញើ OTP តាម Telegram។": { 'zh-CN': "验证码已通过 Telegram 发送。", en: "OTP sent via Telegram." },
   "បានប្ដូរពាក្យសម្ងាត់ជោគជ័យ!": { 'zh-CN': "密码修改成功！", en: "Password changed successfully!" },
   "បានសង្គ្រោះពាក្យសម្ងាត់ជោគជ័យ។ សូមចូលគណនីម្ដងទៀត។": { 'zh-CN': "密码重置成功。请重新登录。", en: "Password reset successfully. Please sign in again." },
-  "បានធ្វើបច្ចុប្បន្នភាពសំណើតម្លៃ។": { 'zh-CN': "报价请求已更新。", en: "Price request updated." },
-  "បានធ្វើបច្ចុប្បន្នភាពការបញ្ជាទិញ។": { 'zh-CN': "订单已更新。", en: "Order updated." },
-  "បានរក្សាទុកព័ត៌មានហាង។": { 'zh-CN': "店铺信息已保存。", en: "Shop information saved." },
   "បានរក្សាទុក Brand ជោគជ័យ!": { 'zh-CN': "品牌保存成功！", en: "Brand saved successfully!" },
   "បានបង្កើតផលិតផលអ្នកផ្គត់ផ្គង់ជោគជ័យ។": { 'zh-CN': "供应商商品创建成功。", en: "Supplier product created successfully." },
-  "បានធ្វើបច្ចុប្បន្នភាពពាក្យស្នើសុំ។": { 'zh-CN': "申请已更新。", en: "Application updated." },
   "មិនអាចភ្ជាប់ប្រព័ន្ធបានទេ៖ ": { 'zh-CN': "系统连接失败：", en: "Could not connect to the system: " },
   "មិនអាចទាញការកំណត់ប្រព័ន្ធបានទេ៖ ": { 'zh-CN': "无法加载系统设置：", en: "Could not load system settings: " },
-  "មិនអាចផ្ទុក Dashboard៖ ": { 'zh-CN': "无法加载控制面板：", en: "Could not load dashboard: " },
-  "មិនអាចផ្ទុកអ្នកគ្រប់គ្រង៖ ": { 'zh-CN': "无法加载管理后台：", en: "Could not load Admin: " },
   "មិនអាចទាញយកការងារបានទេ៖ ": { 'zh-CN': "无法加载职位：", en: "Could not load jobs: " },
   "មិនអាចទាញយកប្រកាសបានទេ៖ ": { 'zh-CN': "无法加载帖子：", en: "Could not load posts: " },
   "មូលហេតុ": { 'zh-CN': "原因", en: "Reason" },
@@ -812,7 +793,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "អ្នកបានវាយតម្លៃការបញ្ជាទិញដែលមានរួចហើយ។": { 'zh-CN': "您已评价过现有订单。", en: "You have already reviewed an existing order." },
   "អាចវាយតម្លៃបានក្រោយពេលការបញ្ជាទិញពីហាងនេះត្រូវបានបញ្ចប់។": { 'zh-CN': "该店铺订单完成后即可评价。", en: "You can review after an order from this shop is completed." },
   "ទំនិញ": { 'zh-CN': "商品", en: "Product" },
-  "សំណើតថ្លៃ": { 'zh-CN': "议价请求", en: "Price offer" },
   "អ្នកលក់": { 'zh-CN': "卖家", en: "Seller" },
   "អ្នកលក់បានផ្ទៀងផ្ទាត់": { 'zh-CN': "已认证卖家", en: "Verified seller" },
   "ប្រភេទ": { 'zh-CN': "类别", en: "Category" },
@@ -826,45 +806,23 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "អស់ស្តុក": { 'zh-CN': "缺货", en: "Out of stock" },
   "កែប្រែ": { 'zh-CN': "编辑", en: "Edit" },
   "បង្ហាញផលិតផលនៅលើហាង": { 'zh-CN': "在店铺中显示商品", en: "Show product in shop" },
-  "កំពុងផ្ទុកព័ត៌មានហាង": { 'zh-CN': "正在加载店铺信息", en: "Loading shop information" },
   "មិនទាន់មានពិន្ទុ": { 'zh-CN': "暂无评分", en: "Not rated yet" },
   "មុខទំនិញ": { 'zh-CN': "件商品", en: "products" },
   "ពិនិត្យ": { 'zh-CN': "条评价", en: "reviews" },
   "ស្វែងរកទំនិញក្នុងហាង": { 'zh-CN': "搜索店铺商品", en: "Search shop products" },
-  "ស្វែងរកក្នុងហាងនេះ...": { 'zh-CN': "搜索此店铺...", en: "Search this shop..." },
-  "មិនអាចផ្ទុកទំនិញបន្ថែមបានទេ។ សូមព្យាយាមម្តងទៀត។": { 'zh-CN': "无法加载更多商品。请重试。", en: "Could not load more products. Please try again." },
   "មិនទាន់មានការបញ្ជាទិញ។": { 'zh-CN': "暂无订单。", en: "No orders yet." },
   "មិនទាន់មានសំណើតម្លៃ។": { 'zh-CN': "暂无报价请求。", en: "No price offers yet." },
-  "ស្វែងរកប្រកាស...": { 'zh-CN': "搜索帖子...", en: "Search posts..." },
-  "មុខតំណែង / Job Title": { 'zh-CN': "职位名称", en: "Job title" },
-  "ចំណងជើងអចលនទ្រព្យ": { 'zh-CN': "房产标题", en: "Property title" },
-  "ចំនួនត្រូវជ្រើសរើស": { 'zh-CN': "招聘人数", en: "Number of vacancies" },
   "ប្រភេទការងារ": { 'zh-CN': "工作类型", en: "Employment type" },
-  "ប្រាក់ខែចាប់ពី (USD)": { 'zh-CN': "最低薪资 (USD)", en: "Salary from (USD)" },
-  "ប្រាក់ខែដល់ (USD)": { 'zh-CN': "最高薪资 (USD)", en: "Salary up to (USD)" },
-  "ជំនាញ (បំបែកដោយក្បៀស)": { 'zh-CN': "技能（用逗号分隔）", en: "Skills (comma-separated)" },
   "ភាសា (បំបែកដោយក្បៀស)": { 'zh-CN': "语言（用逗号分隔）", en: "Languages (comma-separated)" },
-  "អត្ថប្រយោជន៍ (បំបែកដោយក្បៀស)": { 'zh-CN': "福利（用逗号分隔）", en: "Benefits (comma-separated)" },
   "មិនទាន់មានរូបភាព": { 'zh-CN': "暂无图片", en: "No images yet" },
-  "រក្សារូបនេះ": { 'zh-CN': "保留此图片", en: "Keep this image" },
-  "ជ្រើសរើសរូបថ្មី (JPG / PNG / WEBP · 20MB)": { 'zh-CN': "选择新图片（JPG / PNG / WEBP · 20MB）", en: "Choose new image (JPG / PNG / WEBP · 20MB)" },
-  "ប្រចាំថ្ងៃ": { 'zh-CN': "每日", en: "Daily" },
-  "ប្រចាំឆ្នាំ": { 'zh-CN': "每年", en: "Yearly" },
-  "ប្រភេទអចលនទ្រព្យលម្អិត": { 'zh-CN': "详细房产类型", en: "Detailed property type" },
-  "កុំព្យូទ័រ (Computers)": { 'zh-CN': "电脑", en: "Computers" },
-  "គ្រឿងបន្លាស់កុំព្យូទ័រ (Accessories)": { 'zh-CN': "电脑配件", en: "Computer accessories" },
-  "ទូរស័ព្ទ & អេឡិចត្រូនិក": { 'zh-CN': "手机与电子产品", en: "Phones & electronics" },
-  "រថយន្ត & ម៉ូតូ": { 'zh-CN': "汽车与摩托车", en: "Cars & motorbikes" },
   "អចលនទ្រព្យ": { 'zh-CN': "房地产", en: "Real estate" },
   "សម្លៀកបំពាក់": { 'zh-CN': "服装", en: "Fashion" },
-  "គ្រឿងសង្ហារិម": { 'zh-CN': "家具", en: "Furniture" },
   "ភ្នំពេញ": { 'zh-CN': "金边", en: "Phnom Penh" },
   "សមាជិក Houtly": { 'zh-CN': "Houtly 会员", en: "Houtly member" },
   "អ្នកគ្រប់គ្រង": { 'zh-CN': "管理员", en: "Administrator" },
   "អ្នកលក់ទូទៅ": { 'zh-CN': "普通卖家", en: "Regular seller" },
   "មើលស្ថានភាពហាង": { 'zh-CN': "查看店铺状态", en: "View shop status" },
   "បើកហាងលក់នៅ Houtly": { 'zh-CN': "在 Houtly 开设店铺", en: "Open a shop on Houtly" },
-  "មិនទាន់មានសំណើតថ្លៃទេ": { 'zh-CN': "暂无议价请求", en: "No price offers yet" },
   "មិនទាន់មានការបញ្ជាទិញទេ": { 'zh-CN': "暂无订单", en: "No orders yet" },
   "ទទួលយក": { 'zh-CN': "接受", en: "Accept" },
   "បដិសេធ": { 'zh-CN': "拒绝", en: "Reject" },
@@ -887,8 +845,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "សូមជ្រើសរើសទីតាំងរហូតដល់កម្រិតភូមិ។": { 'zh-CN': "请选择到村级的位置。", en: "Please select a location down to the village level." },
   "សូមជ្រើសរើសទីតាំងដល់កម្រិតភូមិ។": { 'zh-CN': "请选择到村级的位置。", en: "Please select a location down to the village level." },
   "បានទាញ និងរក្សាទុករូប ": { 'zh-CN': "已下载并保存图片 ", en: "Downloaded and saved image " },
-  "មិនអាចកំណត់ទំនិញសម្រាប់សំណើតម្លៃបានទេ។": { 'zh-CN': "无法为报价请求指定商品。", en: "Could not select a product for the price offer." },
-  "សូមជ្រើសរើសឯកសាររូបភាព។": { 'zh-CN': "请选择图片文件。", en: "Please select an image file." },
   "បានបង្កើតគណនី។ សូមពិនិត្យ Email ឬ SMS ដើម្បីផ្ទៀងផ្ទាត់ មុនចូលប្រើ។": { 'zh-CN': "账户创建成功。请先检查电子邮件或短信并完成验证，然后再登录。", en: "Account created. Check your email or SMS and verify before signing in." },
   "បានចូលគណនី ប៉ុន្តែព័ត៌មានប្រវត្តិរូបមិនទាន់អាចទាញបានទេ។": { 'zh-CN': "登录成功，但暂时无法加载个人资料。", en: "Signed in, but profile information could not be loaded yet." },
   "រូបភាពនីមួយៗមិនអាចធំជាង ២០MB បានទេ។": { 'zh-CN': "每张图片不能超过 20MB。", en: "Each image must not exceed 20MB." },
@@ -900,26 +856,19 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "បានស្នើសុំ OTP សង្គ្រោះតាម Telegram។": { 'zh-CN': "已通过 Telegram 请求恢复验证码。", en: "Recovery OTP requested via Telegram." },
   "កំពុងផ្ទុកទំនិញ...": { 'zh-CN': "正在加载商品...", en: "Loading products..." },
   "មិនអាចផុសរូបភាពបានទេ។": { 'zh-CN': "无法发布图片。", en: "Could not post the image." },
-  "មិនអាចបើកព័ត៌មានប្រកាសបានទេ។": { 'zh-CN': "无法打开帖子详情。", en: "Could not open listing details." },
   "បានរក្សាទុក": { 'zh-CN': "已收藏", en: "Saved" },
   "មិនអាចរក្សាទុកបានទេ។": { 'zh-CN': "无法保存。", en: "Could not save." },
-  "រាយការណ៍ប្រកាស": { 'zh-CN': "举报帖子", en: "Report post" },
   "សូមបញ្ជាក់មូលហេតុដែលអ្នកចង់រាយការណ៍ ដើម្បីឱ្យអ្នកគ្រប់គ្រងអាចពិនិត្យបានត្រឹមត្រូវ។": { 'zh-CN': "请说明举报原因，以便管理员准确审核。", en: "Explain why you are reporting this so Admin can review it properly." },
-  "ឧ. ព័ត៌មានមិនត្រឹមត្រូវ ឬសង្ស័យថាបោកប្រាស់...": { 'zh-CN': "例如：信息不实或疑似诈骗...", en: "E.g. incorrect information or suspected fraud..." },
-  "មិនអាចរាយការណ៍បានទេ។": { 'zh-CN': "无法提交举报。", en: "Could not submit the report." },
   "មិនអាចផ្ញើការវាយតម្លៃបានទេ។": { 'zh-CN': "无法提交评价。", en: "Could not submit the review." },
   "មិនអាចរក្សាទុកផលិតផលបានទេ។": { 'zh-CN': "无法保存商品。", en: "Could not save the product." },
   "មិនអាចដកទីតាំងលំនាំដើមបានទេ។": { 'zh-CN': "无法移除默认位置。", en: "Could not remove the default location." },
   "មិនអាចរក្សាទុកទីតាំងលំនាំដើមបានទេ។": { 'zh-CN': "无法保存默认位置。", en: "Could not save the default location." },
   "មិនអាចផ្ទុកទីតាំងកម្ពុជាបានទេ។": { 'zh-CN': "无法加载柬埔寨地区位置。", en: "Could not load Cambodia locations." },
   "មិនអាចបង្ហោះប្រកាសបានទេ។": { 'zh-CN': "无法发布帖子。", en: "Could not publish the listing." },
-  "មិនអាចផ្ទុកផលិតផលបានទេ។": { 'zh-CN': "无法加载商品。", en: "Could not load products." },
   "មិនអាចរក្សាទុក ជម្រើស បានទេ។": { 'zh-CN': "无法保存变体。", en: "Could not save the variant." },
   "មិនអាចបន្ថែម ជម្រើស បានទេ។": { 'zh-CN': "无法添加变体。", en: "Could not add the variant." },
   "រក្សាទុកផលិតផល": { 'zh-CN': "保存商品", en: "Save product" },
-  "មិនអាចរក្សាទុកព័ត៌មានហាងបានទេ។": { 'zh-CN': "无法保存店铺信息。", en: "Could not save shop information." },
   "មិនអាចឆាតជាមួយអ្នកផុសបានទេ។": { 'zh-CN': "无法与发布者聊天。", en: "Could not chat with the poster." },
-  "មិនអាចឆាតជាមួយហាងបានទេ។": { 'zh-CN': "无法与店铺聊天。", en: "Could not chat with the shop." },
   "បានទទួលការបញ្ជាទិញ។ ស្ថានភាពទូទាត់កំពុងរង់ចាំការផ្ទៀងផ្ទាត់។": { 'zh-CN': "订单已收到。付款状态正在等待确认。", en: "Order received. Payment status is pending verification." },
   "បានបញ្ជាទិញជោគជ័យ!": { 'zh-CN': "下单成功！", en: "Order placed successfully!" },
   "មិនអាចចូលតាម Telegram បានទេ។": { 'zh-CN': "无法通过 Telegram 登录。", en: "Could not sign in with Telegram." },
@@ -927,25 +876,10 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "មិនអាចចូលគណនីបានទេ។": { 'zh-CN': "无法登录账户。", en: "Could not sign in." },
   "មិនអាចរក្សាទុកទំនិញបានទេ។": { 'zh-CN': "无法保存商品。", en: "Could not save the item." },
   "លុបទំនិញ": { 'zh-CN': "删除商品", en: "Delete product" },
-  "តើអ្នកពិតជាចង់លុបទំនិញនេះមែនទេ? សកម្មភាពនេះមិនអាចត្រឡប់ក្រោយបានទេ។": { 'zh-CN': "确定要删除此商品吗？此操作无法撤销。", en: "Are you sure you want to delete this product? This action cannot be undone." },
-  "មិនអាចផ្ញើសំណើតម្លៃបានទេ។": { 'zh-CN': "无法发送报价请求。", en: "Could not send the price offer." },
-  "មិនអាចដាក់ពាក្យបានទេ។": { 'zh-CN': "无法提交申请。", en: "Could not submit the application." },
   "មិនអាចរក្សាទុកប្រវត្តិរូបបានទេ។": { 'zh-CN': "无法保存个人资料。", en: "Could not save the profile." },
   "មិនអាចបង្ហោះរូបភាពបានទេ។": { 'zh-CN': "无法上传图片。", en: "Could not upload the image." },
-  "លុបប្រកាស": { 'zh-CN': "删除帖子", en: "Delete listing" },
-  "បន្តសុពលភាពប្រកាស": { 'zh-CN': "续期帖子", en: "Renew listing" },
-  "បញ្ចប់សុពលភាពប្រកាស": { 'zh-CN': "结束帖子有效期", en: "End listing" },
-  "តើអ្នកចង់បន្តសកម្មភាពនេះមែនទេ?": { 'zh-CN': "确定要继续此操作吗？", en: "Do you want to continue this action?" },
   "បញ្ជាក់": { 'zh-CN': "确认", en: "Confirm" },
-  "ប្រកាសនេះមានប្រវត្តិលក់ ដូច្នេះបានដាក់ Archive។": { 'zh-CN': "此帖子有销售记录，因此已归档。", en: "This listing has sales history, so it was archived." },
-  "បានលុបប្រកាសរួចរាល់។": { 'zh-CN': "帖子已删除。", en: "Listing deleted." },
-  "បានបន្តសុពលភាពប្រកាសជោគជ័យ។": { 'zh-CN': "帖子续期成功。", en: "Listing renewed successfully." },
-  "បានបញ្ចប់សុពលភាពប្រកាស។": { 'zh-CN': "帖子有效期已结束。", en: "Listing has expired." },
-  "មិនអាចធ្វើសកម្មភាពបានទេ។": { 'zh-CN': "无法执行此操作。", en: "Could not complete the action." },
-  "មិនអាចកែប្រែប្រកាសបានទេ។": { 'zh-CN': "无法编辑帖子。", en: "Could not edit the listing." },
   "មិនអាចផ្ញើ OTP បានទេ។": { 'zh-CN': "无法发送验证码。", en: "Could not send the OTP." },
-  "មិនអាចកែស្ថានភាពសំណើបានទេ។": { 'zh-CN': "无法更新请求状态。", en: "Could not update the request status." },
-  "មិនអាចកែស្ថានភាពការបញ្ជាទិញបានទេ។": { 'zh-CN': "无法更新订单状态。", en: "Could not update the order status." },
   "ស្ថានភាពបច្ចុប្បន្ន៖ការថែទាំ": { 'zh-CN': "当前状态：维护中", en: "Current status: Maintenance" },
   "ស្ថានភាពបច្ចុប្បន្ន៖ កំពុងដំណើរការ": { 'zh-CN': "当前状态：运行中", en: "Current status: Operational" },
   "បានរក្សាទុកការកំណត់ការថែទាំ។": { 'zh-CN': "维护设置已保存。", en: "Maintenance settings saved." },
@@ -957,7 +891,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ផលិតផលមានប្រវត្តិបញ្ជាទិញ ដូច្នេះបានលាក់ជំនួសការលុប។": { 'zh-CN': "该商品有订单记录，因此已隐藏而非删除。", en: "This product has order history, so it was hidden instead of deleted." },
   "បានលុបផលិតផលរួចរាល់។": { 'zh-CN': "商品已删除。", en: "Product deleted." },
   "មិនអាចលុបផលិតផលបានទេ។": { 'zh-CN': "无法删除商品。", en: "Could not delete the product." },
-  "មិនអាចពិនិត្យពាក្យស្នើសុំបានទេ។": { 'zh-CN': "无法审核申请。", en: "Could not review the application." },
   "ទំនិញដែលបានរក្សាទុក": { 'zh-CN': "已收藏商品", en: "Saved items" },
   "តម្រងទំនិញ": { 'zh-CN': "商品筛选", en: "Product filters" },
   "ការងារទាំងអស់": { 'zh-CN': "所有职位", en: "All jobs" },
@@ -1002,7 +935,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ហាង": { 'zh-CN': "店铺", en: "Shop" },
   "កែរូបគម្រប": { 'zh-CN': "编辑封面图片", en: "Edit cover photo" },
   "គណនីអ្នកប្រើប្រាស់": { 'zh-CN': "用户账户", en: "User account" },
-  "ចុះឈ្មោះក្លាយជាអ្នកលក់": { 'zh-CN': "注册成为卖家", en: "Register as a seller" },
   "ផលិតផលដែលអ្នកចាប់អារម្មណ៍": { 'zh-CN': "您感兴趣的商品", en: "Products you're interested in" },
   "ការទិញ និងសំណើតថ្លៃ": { 'zh-CN': "购买与议价请求", en: "Purchases & price offers" },
   "ស្ថានភាពហាង": { 'zh-CN': "店铺状态", en: "Shop status" },
@@ -1021,7 +953,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ADMIN CONTROL CENTER": { km: "មជ្ឈមណ្ឌលគ្រប់គ្រងអ្នកគ្រប់គ្រង", 'zh-CN': "管理控制中心", en: "ADMIN CONTROL CENTER" },
   "SMART PRODUCT GALLERY": { km: "វិចិត្រសាលផលិតផលឆ្លាតវៃ", 'zh-CN': "智能商品图库", en: "SMART PRODUCT GALLERY" },
   "OFFICIAL SHOP MANAGEMENT": { km: "ការគ្រប់គ្រងហាងផ្លូវការ", 'zh-CN': "官方店铺管理", en: "OFFICIAL SHOP MANAGEMENT" },
-  "SELLER REGISTRATION": { km: "ការចុះឈ្មោះអ្នកលក់", 'zh-CN': "卖家注册", en: "SELLER REGISTRATION" },
   "SELLER STUDIO": { km: "ផ្ទាំងការងារអ្នកលក់", 'zh-CN': "卖家工作室", en: "SELLER STUDIO" },
   "ភ្ជាប់ Telegram និងប្ដូរពាក្យសម្ងាត់": { 'zh-CN': "关联 Telegram 并更改密码", en: "Connect Telegram & change password" },
   "Telegram Login មិនទាន់ភ្ជាប់": { 'zh-CN': "Telegram 登录尚未关联", en: "Telegram Login not connected" },
@@ -1043,19 +974,11 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "គ្រប់គ្រងហាង & ទំនិញ": { 'zh-CN': "管理店铺和商品", en: "Manage shop & products" },
   "គ្រប់គ្រងការផ្សាយ និងតាមដានលទ្ធផលហាងរបស់អ្នក": { 'zh-CN': "管理商品发布并跟踪店铺表现", en: "Manage listings and track your shop performance" },
   "មើលផ្សារ": { 'zh-CN': "查看商城", en: "View marketplace" },
-  "ហាងរបស់អ្នកមិនទាន់បានផ្ទៀងផ្ទាត់ទេ": { 'zh-CN': "您的店铺尚未通过验证", en: "Your shop is not verified yet" },
-  "សូមដាក់ពាក្យស្នើសុំ ហើយរង់ចាំអ្នកគ្រប់គ្រងពិនិត្យឯកសារ។": { 'zh-CN': "请提交申请并等待管理员审核文件。", en: "Please submit an application and wait for Admin to review your documents." },
-  "ចុះឈ្មោះអ្នកលក់": { 'zh-CN': "注册卖家", en: "Register as seller" },
-  "ហាងរបស់អ្នកមិនទាន់បានផ្ទៀងផ្ទាត់": { 'zh-CN': "您的店铺尚未验证", en: "Your shop is not verified" },
   "អ្នកអាចបន្តដាក់លក់បានធម្មតា។ ផ្ទៀងផ្ទាត់ដោយស្ម័គ្រចិត្ត ដើម្បីបង្កើនទំនុកចិត្ត។": { 'zh-CN': "您可以继续正常销售。自愿完成验证可提升买家信任。", en: "You can continue selling as usual. Voluntary verification can increase buyer trust." },
   "ស្នើសុំផ្ទៀងផ្ទាត់": { 'zh-CN': "申请验证", en: "Request verification" },
   "ទំនិញកំពុងលក់": { 'zh-CN': "在售商品", en: "Active listings" },
-  "ចំនួនអ្នកមើល": { 'zh-CN': "浏览量", en: "Views" },
-  "ពិន្ទុផ្កាយមធ្យម": { 'zh-CN': "平均星级", en: "Average rating" },
-  "លក់បានជោគជ័យ": { 'zh-CN': "成功销售", en: "Successful sales" },
   "ផលិតផលរបស់ខ្ញុំ": { 'zh-CN': "我的商品", en: "My products" },
   "ព័ត៌មានហាង": { 'zh-CN': "店铺信息", en: "Shop information" },
-  "ស្វែងរកតាមឈ្មោះទំនិញ...": { 'zh-CN': "按商品名称搜索...", en: "Search by product name..." },
   "កំពុងលក់": { 'zh-CN': "在售", en: "Active" },
   "ត្រូវការបន្តសុពលភាព": { 'zh-CN': "需要续期", en: "Needs renewal" },
   "លក់រួច": { 'zh-CN': "已售出", en: "Sold" },
@@ -1066,14 +989,8 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "សកម្មភាព": { 'zh-CN': "操作", en: "Actions" },
   "ការបញ្ជាទិញ និងការដឹកជញ្ជូន": { 'zh-CN': "订单与配送", en: "Orders & delivery" },
   "សំណើតថ្លៃពីអ្នកទិញ": { 'zh-CN': "买家的议价请求", en: "Offers from buyers" },
-  "រូបគម្របហាង": { 'zh-CN': "店铺封面", en: "Shop cover" },
   "រូបគម្របហាង (JPG / PNG / WEBP)": { 'zh-CN': "店铺封面图片（JPG / PNG / WEBP）", en: "Shop cover image (JPG / PNG / WEBP)" },
   "រូបសញ្ញាហាង (JPG / PNG / WEBP)": { 'zh-CN': "店铺 Logo（JPG / PNG / WEBP）", en: "Shop logo (JPG / PNG / WEBP)" },
-  "ឈ្មោះហាង *": { 'zh-CN': "店铺名称 *", en: "Shop name *" },
-  "ទីតាំងហាង": { 'zh-CN': "店铺位置", en: "Shop location" },
-  "ឧ. បឹងកេងកង ភ្នំពេញ": { 'zh-CN': "例如：金边 BKK 区", en: "e.g. BKK, Phnom Penh" },
-  "សរសេរអំពីហាងរបស់អ្នក ទំនិញដែលមានលក់ សេវាកម្ម និងអ្វីដែលអតិថិជនគួរដឹង...": { 'zh-CN': "介绍您的店铺、在售商品、服务以及客户需要了解的信息...", en: "Describe your shop, products, services, and what customers should know..." },
-  "រក្សាទុកព័ត៌មានហាង": { 'zh-CN': "保存店铺信息", en: "Save shop information" },
   "ផ្ទាំងគ្រប់គ្រងប្រព័ន្ធ & អ្នកលក់": { 'zh-CN': "系统与卖家管理面板", en: "System & seller dashboard" },
   "សិទ្ធិអ្នកគ្រប់គ្រង": { 'zh-CN': "管理员权限", en: "Administrator access" },
   "ស្ថានភាពប្រព័ន្ធ (របៀបថែទាំ)": { 'zh-CN': "系统状态（维护模式）", en: "System status (Maintenance Mode)" },
@@ -1118,7 +1035,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "មិនទាន់មានរូបសញ្ញា": { 'zh-CN': "尚无 Logo", en: "No logo yet" },
   "មិនទាន់មានគម្រប": { 'zh-CN': "尚无封面", en: "No cover yet" },
   "កំពុងរង់ចាំ": { km: "កំពុងរង់ចាំ", 'zh-CN': "待处理", en: "Pending" },
-  "បានអនុម័ត": { km: "បានអនុម័ត", 'zh-CN': "已批准", en: "Approved" },
   "បានបដិសេធ": { km: "បានបដិសេធ", 'zh-CN': "已拒绝", en: "Rejected" },
   "ពាក្យស្នើសុំអ្នកលក់": { 'zh-CN': "卖家申请", en: "Seller applications" },
   "សូមស្វាគមន៍មកកាន់ Houtly": { 'zh-CN': "欢迎来到 Houtly", en: "Welcome to Houtly" },
@@ -1141,8 +1057,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "បញ្ចូលលេខកូដ Telegram": { 'zh-CN': "输入 Telegram 验证码", en: "Enter Telegram code" },
   "ផ្ទៀងផ្ទាត់ និងសង្គ្រោះគណនី": { 'zh-CN': "验证并恢复账户", en: "Verify & recover account" },
   "ត្រឡប់ទៅចូលគណនី": { 'zh-CN': "返回登录", en: "Back to sign in" },
-  "លេខទូរស័ព្ទ / Telegram *": { 'zh-CN': "电话号码 / Telegram *", en: "Phone number / Telegram *" },
-  "អាសយដ្ឋានហាង *": { 'zh-CN': "店铺地址 *", en: "Shop address *" },
   "ឯកសារផ្ទៀងផ្ទាត់ (ជាជម្រើសសម្រាប់អ្នកចុះឈ្មោះថ្មី)": { 'zh-CN': "验证文件（新注册用户可选）", en: "Verification document (optional for new sellers)" },
   "ចុចដើម្បីបង្ហោះឯកសារ": { 'zh-CN': "点击上传文件", en: "Click to upload document" },
   "បង្កើតហាង / ដាក់ស្នើផ្ទៀងផ្ទាត់": { 'zh-CN': "创建店铺 / 提交验证", en: "Create shop / submit verification" },
@@ -1179,24 +1093,15 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ផ្ទះ ដី ខុនដូ និងអចលនទ្រព្យផ្សេងៗ": { 'zh-CN': "房屋、土地、公寓及其他房产", en: "Houses, land, condos and other properties" },
   "បង្ហោះប្រកាសការងារ": { 'zh-CN': "发布招聘信息", en: "Post a job" },
   "មុខតំណែង / Job Title *": { 'zh-CN': "职位名称 / Job Title *", en: "Job title *" },
-  "ក្រុមហ៊ុន / អ្នកជ្រើសរើស": { 'zh-CN': "公司 / 招聘方", en: "Company / Recruiter" },
   "ឈ្មោះក្រុមហ៊ុន": { 'zh-CN': "公司名称", en: "Company name" },
   "ទីតាំងការងារ * (ជ្រើសរើសដល់កម្រិតភូមិ)": { 'zh-CN': "工作地点 *（请选择到村级）", en: "Job location * (select down to village level)" },
   "ផ្នែករង": { 'zh-CN': "子类别", en: "Subcategory" },
   "ជ្រើសរើសមុខតំណែង": { 'zh-CN': "选择职位", en: "Select position" },
-  "ពេញម៉ោង": { 'zh-CN': "全职", en: "Full-time" },
-  "ក្រៅម៉ោង": { 'zh-CN': "兼职", en: "Part-time" },
-  "កិច្ចសន្យា": { 'zh-CN': "合同制", en: "Contract" },
-  "ហាត់ការ": { 'zh-CN': "实习", en: "Internship" },
   "ម៉ោងធ្វើការ": { 'zh-CN': "工作时间", en: "Work schedule" },
   "ប្រាក់ខែអប្បបរមា (USD)": { 'zh-CN': "最低薪资 (USD)", en: "Minimum salary (USD)" },
   "ប្រាក់ខែអតិបរមា (USD)": { 'zh-CN': "最高薪资 (USD)", en: "Maximum salary (USD)" },
-  "របៀបបង្ហាញប្រាក់ខែ": { 'zh-CN': "薪资周期", en: "Salary period" },
-  "ប្រចាំខែ": { 'zh-CN': "每月", en: "Monthly" },
-  "ប្រចាំម៉ោង": { 'zh-CN': "每小时", en: "Hourly" },
   "ចរចា": { 'zh-CN': "面议", en: "Negotiable" },
   "បទពិសោធន៍": { 'zh-CN': "工作经验", en: "Experience" },
-  "កម្រិតសិក្សា": { 'zh-CN': "学历要求", en: "Education level" },
   "ឧ. 1-2 ឆ្នាំ / មិនទាមទារ": { 'zh-CN': "例如：1-2 年 / 不限", en: "e.g. 1–2 years / Not required" },
   "ព័ត៌មានលម្អិត និងតួនាទីការងារ *": { 'zh-CN': "职位详情和工作职责 *", en: "Job details and responsibilities *" },
   "ជំនាញដែលត្រូវការ (បំបែកដោយសញ្ញាក្បៀស)": { 'zh-CN': "所需技能（用逗号分隔）", en: "Required skills (comma-separated)" },
@@ -1209,33 +1114,17 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "បង្ហោះការងារ": { 'zh-CN': "发布职位", en: "Post job" },
   "បង្ហោះអចលនទ្រព្យ": { 'zh-CN': "发布房产", en: "Post property" },
   "ប្រភេទអចលនទ្រព្យ *": { 'zh-CN': "房产类别 *", en: "Property type *" },
-  "ចំណងជើងប្រកាស *": { 'zh-CN': "帖子标题 *", en: "Listing title *" },
   "តម្លៃ (USD)": { 'zh-CN': "价格 (USD)", en: "Price (USD)" },
   "រយៈពេល / ប្រភេទតម្លៃ": { 'zh-CN': "价格周期 / 类型", en: "Price period / type" },
   "តម្លៃសរុប": { 'zh-CN': "总价", en: "Total price" },
-  "ទំហំ (m²)": { 'zh-CN': "面积 (m²)", en: "Area (m²)" },
   "បន្ទប់គេង": { 'zh-CN': "卧室", en: "Bedrooms" },
   "បន្ទប់ទឹក": { 'zh-CN': "浴室", en: "Bathrooms" },
   "បង្ហាញត្រឹមភូមិ": { 'zh-CN': "显示到村级", en: "Shown down to village level" },
-  "ការពិពណ៌នាលម្អិត *": { 'zh-CN': "详细描述 *", en: "Detailed description *" },
   "ពិពណ៌នាព័ត៌មានលម្អិត...": { 'zh-CN': "填写详细信息...", en: "Describe the details..." },
-  "ស្នើសុំតម្លៃរបស់អ្នក": { 'zh-CN': "提交您的报价", en: "Make your offer" },
-  "តម្លៃដែលអ្នកចង់ទិញ (USD)": { 'zh-CN': "您的购买报价 (USD)", en: "Your offer price (USD)" },
-  "សារជូនអ្នកលក់": { 'zh-CN': "给卖家的留言", en: "Message to seller" },
-  "សួស្តី ខ្ញុំចាប់អារម្មណ៍លើទំនិញនេះ...": { 'zh-CN': "您好，我对这件商品感兴趣...", en: "Hello, I'm interested in this item..." },
-  "ផ្ញើសំណើតម្លៃ": { 'zh-CN': "发送报价", en: "Send offer" },
-  "ឆាតអ្នកទិញ និងអ្នកលក់": { 'zh-CN': "买家与卖家聊天", en: "Buyer & seller chat" },
-  "ត្រឡប់ទៅឆាតទាំងអស់": { 'zh-CN': "返回所有聊天", en: "Back to all chats" },
   "បិទសំឡេង": { 'zh-CN': "静音", en: "Mute" },
-  "បង្រួមឆាត": { 'zh-CN': "收起聊天", en: "Minimize chat" },
-  "ប្រអប់សារ": { 'zh-CN': "收件箱", en: "Inbox" },
   "ធ្វើបច្ចុប្បន្នភាព": { 'zh-CN': "刷新", en: "Refresh" },
-  "មិនអាចផ្ទុកសន្ទនាបានទេ។": { 'zh-CN': "无法加载对话。", en: "Couldn't load the conversation." },
   "កំពុងផ្ទុកសារ": { 'zh-CN': "正在加载消息", en: "Loading messages" },
-  "ត្រឡប់ទៅប្រអប់សារ": { 'zh-CN': "返回收件箱", en: "Back to inbox" },
-  "ជ្រើសរើសសន្ទនា": { 'zh-CN': "选择对话", en: "Select a conversation" },
   "ព័ត៌មានផលិតផលនឹងបង្ហាញនៅទីនេះ": { 'zh-CN': "商品信息将在此显示", en: "Product information will appear here" },
-  "ជ្រើសរើសសន្ទនាមួយ ដើម្បីចាប់ផ្ដើម។": { 'zh-CN': "选择一个对话以开始。", en: "Select a conversation to start." },
   "ផ្ញើរូបភាព": { 'zh-CN': "发送图片", en: "Send image" },
   "ផ្ញើ": { 'zh-CN': "发送", en: "Send" },
   "ជ្រើសរើសទីតាំង": { 'zh-CN': "选择地点", en: "Choose location" },
@@ -1244,10 +1133,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "លក្ខខណ្ឌ និងអត្ថប្រយោជន៍": { 'zh-CN': "要求与福利", en: "Requirements & benefits" },
   "ទំនាក់ទំនង និងតំណ": { 'zh-CN': "联系方式与链接", en: "Contact & links" },
   "វីដេអូ និងផែនទី": { 'zh-CN': "视频与地图", en: "Video & map" },
-  "Google Maps តំណ": { 'zh-CN': "Google 地图链接", en: "Google Maps link" },
   "YouTube Video តំណ": { 'zh-CN': "YouTube 视频链接", en: "YouTube video link" },
-  "សូមផ្ញើរូប JPG, PNG ឬ WEBP ត្រឹមត្រូវ។": { 'zh-CN': "请发送有效的 JPG、PNG 或 WEBP 图片。", en: "Please send a valid JPG, PNG or WEBP image." },
-  "រូបភាពមិនអាចលើស 8MB បានទេ។": { 'zh-CN': "图片不能超过 8MB。", en: "The image cannot be larger than 8MB." },
   "សរសេរសារ…": { 'zh-CN': "输入消息...", en: "Write a message..." },
   "ផ្ញើសារ": { 'zh-CN': "发送消息", en: "Send message" },
   "មើលវីដេអូ YouTube": { 'zh-CN': "观看 YouTube 视频", en: "Watch YouTube video" },
@@ -1265,17 +1151,11 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ផ្ទះល្វែង": { 'zh-CN': "公寓", en: "Apartment" },
   "ផ្ទះអាជីវកម្ម": { 'zh-CN': "商业房屋", en: "Commercial property" },
   "ដីពាណិជ្ជកម្ម": { 'zh-CN': "商业用地", en: "Commercial land" },
-  "ចំនួនជាន់": { 'zh-CN': "楼层数", en: "Number of floors" },
   "ចរចាប្រាក់ខែ": { 'zh-CN': "薪资面议", en: "Salary negotiable" },
   "ការិយាល័យ": { 'zh-CN': "办公室", en: "Office" },
   "ឃ្លាំង": { 'zh-CN': "仓库", en: "Warehouse" },
   "វីឡា": { 'zh-CN': "别墅", en: "Villa" },
-  "ជំនាញបច្ចេកទេស": { 'zh-CN': "技术技能", en: "Technical skills" },
   "ភាសា": { 'zh-CN': "语言", en: "Language" },
-  "វេនការងារ": { 'zh-CN': "工作班次", en: "Work shift" },
-  "ប្លង់កម្មសិទ្ធិ": { 'zh-CN': "产权证", en: "Ownership title" },
-  "ប្រាក់កក់": { 'zh-CN': "押金", en: "Deposit" },
-  "ជាន់ទី": { 'zh-CN': "楼层", en: "Floor" },
   "ទាក់ទងសួរតម្លៃ": { 'zh-CN': "请联系询价", en: "Contact for price" },
   "មិនទាមទារ": { 'zh-CN': "不要求", en: "Not required" },
   "មិនទាមទារបទពិសោធន៍": { 'zh-CN': "无需经验", en: "No experience required" },
@@ -1296,13 +1176,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ដីកសិកម្ម": { 'zh-CN': "农业用地", en: "Agricultural land" },
   "ដីឧស្សាហកម្ម": { 'zh-CN': "工业用地", en: "Industrial land" },
   "ដីចម្ការ": { 'zh-CN': "种植园土地", en: "Plantation land" },
-  "វិញ្ញាបនបត្រ": { 'zh-CN': "证书", en: "Certificate" },
-  "ប្រភេទផ្ទះ": { 'zh-CN': "房屋类型", en: "House type" },
-  "ចំណតរថយន្ត": { 'zh-CN': "停车位", en: "Parking space" },
-  "ទំហំមុខដី": { 'zh-CN': "土地临街宽度", en: "Land frontage" },
-  "ទំហំបណ្តោយ": { 'zh-CN': "土地长度", en: "Land length" },
-  "ផ្លូវចូល": { 'zh-CN': "通道", en: "Access road" },
-  "ប្រភេទអាជីវកម្ម": { 'zh-CN': "业务类型", en: "Business type" },
   "ទំហំសំណង់": { 'zh-CN': "建筑面积", en: "Building size" },
   "ចំណត": { 'zh-CN': "停车位", en: "Parking" },
   "មិនអាចបើកសន្ទនាបានទេ។": { 'zh-CN': "无法打开聊天。", en: "Could not open the chat." },
@@ -1372,10 +1245,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "Shop ID": { km: "លេខសម្គាល់ហាង", en: "Shop ID", 'zh-CN': "店铺 ID" },
   "Official Shop": { km: "ហាងផ្លូវការ", en: "Official Shop", 'zh-CN': "官方店铺" },
   "ឈ្មោះហាង": { km: "ឈ្មោះហាង", en: "Shop name", 'zh-CN': "店铺名称" },
-  "រូបសញ្ញាហាង": { km: "រូបសញ្ញាហាង", en: "Shop logo", 'zh-CN': "店铺标志" },
-  "គម្របហាង": { km: "រូបភាពគម្របហាង", en: "Shop cover", 'zh-CN': "店铺封面" },
-  "SELLER VERIFICATION": { km: "ការផ្ទៀងផ្ទាត់អ្នកលក់", en: "SELLER VERIFICATION", 'zh-CN': "卖家认证" },
-  "ពិនិត្យ និងគ្រប់គ្រងសំណើចុះឈ្មោះអ្នកលក់": { km: "ពិនិត្យ និងគ្រប់គ្រងសំណើចុះឈ្មោះអ្នកលក់", en: "Review and manage seller registration requests", 'zh-CN': "审核和管理卖家注册申请" },
   "OpenCart Adapter": { km: "អាដាប់ទ័រ OpenCart", en: "OpenCart Adapter", 'zh-CN': "OpenCart 适配器" },
   "Category *": { km: "ប្រភេទទំនិញ *", en: "Category *", 'zh-CN': "商品分类 *" },
   "Supplier URL (Admin only)": { km: "URL របស់អ្នកផ្គត់ផ្គង់ (សម្រាប់អ្នកគ្រប់គ្រងប៉ុណ្ណោះ)", en: "Supplier URL (Admin only)", 'zh-CN': "供应商网址（仅管理员）" },
@@ -1396,11 +1265,9 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "JOB LISTING": { km: "ប្រកាសការងារ", en: "JOB LISTING", 'zh-CN': "招聘信息" },
   "ប្រភេទការងារ *": { km: "ប្រភេទការងារ *", en: "Job category *", 'zh-CN': "工作类别 *" },
   "មុខតំណែងលម្អិត": { km: "មុខតំណែងលម្អិត", en: "Specific position", 'zh-CN': "具体职位" },
-  "Freelance": { km: "ការងារឯករាជ្យ", en: "Freelance", 'zh-CN': "自由职业" },
   "+ បន្ថែមរូប": { km: "+ បន្ថែមរូបភាព", en: "+ Add image", 'zh-CN': "+ 添加图片" },
   "REAL ESTATE LISTING": { km: "ប្រកាសអចលនទ្រព្យ", en: "REAL ESTATE LISTING", 'zh-CN': "房产信息" },
   "ប្រភេទលម្អិត": { km: "ប្រភេទលម្អិត", en: "Specific type", 'zh-CN': "具体类型" },
-  "PRICE OFFER": { km: "ការស្នើសុំតម្លៃ", en: "PRICE OFFER", 'zh-CN': "价格报价" },
   "កំពុងផ្ទុកសារ...": { km: "កំពុងផ្ទុកសារ...", en: "Loading messages...", 'zh-CN': "正在加载消息..." },
   "HOUTLY · SYSTEM UPDATE": { km: "HOUTLY · ការធ្វើបច្ចុប្បន្នភាពប្រព័ន្ធ", en: "HOUTLY · SYSTEM UPDATE", 'zh-CN': "HOUTLY · 系统更新" },
   "Admin Login": { km: "ចូលគណនីអ្នកគ្រប់គ្រង", en: "Admin Login", 'zh-CN': "管理员登录" },
@@ -1435,18 +1302,12 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ការបន្តសុពលភាព": { km: "ការបន្តសុពលភាព", en: "Renewals", 'zh-CN': "商品续期" },
   "បន្ថែមផលិតផល": { km: "បន្ថែមផលិតផល", en: "Add product", 'zh-CN': "添加商品" },
   "ផលិតផលសរុប": { km: "ផលិតផលសរុប", en: "Total products", 'zh-CN': "商品总数" },
-  "ដល់ពេល Renew": { km: "ដល់ពេល Renew", en: "Due to renew", 'zh-CN': "待续期" },
-  "ផុតសុពលភាព": { km: "ផុតសុពលភាព", en: "Expired", 'zh-CN': "已过期" },
   "ទិដ្ឋភាពស្តុក": { km: "ទិដ្ឋភាពស្តុក", en: "Inventory overview", 'zh-CN': "库存概览" },
   "សង្ខេបស្ថានភាពផលិតផលក្នុងហាងរបស់អ្នក": { km: "សង្ខេបស្ថានភាពផលិតផលក្នុងហាងរបស់អ្នក", en: "A summary of your shop's products", 'zh-CN': "您店铺商品状态摘要" },
   "មើលផលិតផល": { km: "មើលផលិតផល", en: "View products", 'zh-CN': "查看商品" },
   "ស្តុកជិតអស់": { km: "ស្តុកជិតអស់", en: "Low stock", 'zh-CN': "库存不足" },
   "ត្រូវការយកចិត្តទុកដាក់": { km: "ត្រូវការយកចិត្តទុកដាក់", en: "Needs attention", 'zh-CN': "需要关注" },
   "ជ្រើសរើសផលិតផលដែលអាច Renew ទាំងអស់": { km: "ជ្រើសរើសផលិតផលដែលអាច Renew ទាំងអស់", en: "Select all renewable products", 'zh-CN': "选择所有可续期商品" },
-  "Renew ដែលបានជ្រើស": { km: "Renew ដែលបានជ្រើស", en: "Renew selected", 'zh-CN': "续期所选商品" },
-  "មិនមានផលិតផលដល់ពេល Renew ទេ": { km: "មិនមានផលិតផលដល់ពេល Renew ទេ", en: "No products are due for renewal", 'zh-CN': "目前没有到期商品" },
-  "Renew ផលិតផលជាក្រុម": { km: "Renew ផលិតផលជាក្រុម", en: "Bulk renew products", 'zh-CN': "批量续期商品" },
-  "សូមជ្រើសរើសផលិតផលដែលអាច Renew បាន។": { km: "សូមជ្រើសរើសផលិតផលដែលអាច Renew បាន។", en: "Select products that are eligible for renewal.", 'zh-CN': "请选择符合续期条件的商品。" },
   "ផលិតផលអាច Renew បាន": { km: "ផលិតផលអាច Renew បាន", en: "Products eligible for renewal", 'zh-CN': "符合续期条件的商品" },
   "ជ្រើសរើសផលិតផលអាច Renew ក្នុងបញ្ជីនេះទាំងអស់": { km: "ជ្រើសរើសផលិតផលអាច Renew ក្នុងបញ្ជីនេះទាំងអស់", en: "Select all renewable products in this view", 'zh-CN': "选择此列表中所有可续期商品" },
   "មិនកំណត់ចំនួន": { km: "មិនកំណត់ចំនួន", en: "Unlimited quantity", 'zh-CN': "不限数量" },
@@ -1457,14 +1318,8 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ទុកទទេ = មានស្តុក · 0 = អស់ស្តុក": { en: "Leave empty = in stock · 0 = out of stock", 'zh-CN': "留空 = 有货 · 0 = 缺货" },
   "ចំនួនស្តុក": { 'zh-CN': "库存数量", en: "Stock quantity" },
   "ចំនួនស្តុក (មិនបាច់បំពេញក៏បាន)": { 'zh-CN': "库存数量（可选）", en: "Stock quantity (optional)" },
-  "មិនកំណត់": { 'zh-CN': "不限", en: "Unlimited" },
-  "ចុចដើម្បីបើកសន្ទនា": { 'zh-CN': "点击打开对话", en: "Tap to open the conversation" },
   "ប្រភេទមេ": { 'zh-CN': "主类别", en: "Main categories" },
-  "តម្រងទំនិញក្នុងហាង": { 'zh-CN': "店铺筛选", en: "Shop filters" },
   "ទំនិញក្នុងហាង": { 'zh-CN': "店铺商品", en: "Shop products" },
-  "តម្លៃខ្ពស់បំផុត": { 'zh-CN': "最高价格", en: "Maximum price" },
-  "មិនមានទំនិញដែលត្រូវនឹងការស្វែងរកទេ": { 'zh-CN': "没有符合搜索的商品", en: "No products match your search" },
-  "សូមសាកល្បងពាក្យស្វែងរក ឬតម្រងផ្សេង។": { 'zh-CN': "请尝试其他搜索词或筛选条件。", en: "Try another search or filter." },
   "កម្ពុជា": { 'zh-CN': "柬埔寨", en: "Cambodia" },
   "រូបពីអ្នកទិញ": { 'zh-CN': "买家图片", en: "Buyer photos" },
   "មានរូបភាព": { 'zh-CN': "有图片", en: "With photos" },
@@ -1489,13 +1344,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "អនឡាញ": { 'zh-CN': "在线", en: "Online" },
   "បណ្ណសារ": { 'zh-CN': "归档", en: "Archive" },
   "← ប្រអប់សារ": { 'zh-CN': "← 收件箱", en: "← Inbox" },
-  "ដាក់ក្នុងបណ្ណសារ": { 'zh-CN': "归档", en: "Archive" },
-  "យកចេញពីបណ្ណសារ": { 'zh-CN': "取消归档", en: "Unarchive" },
-  "មិនមានសន្ទនាក្នុងបណ្ណសារទេ។": { 'zh-CN': "没有已归档的对话。", en: "No archived conversations." },
-  "បានដាក់សន្ទនាក្នុងបណ្ណសារ។": { 'zh-CN': "对话已归档。", en: "Conversation archived." },
-  "បានយកសន្ទនាចេញពីបណ្ណសារ។": { 'zh-CN': "对话已移回收件箱。", en: "Conversation moved back to the inbox." },
-  "មិនអាចរក្សាទុកសន្ទនាក្នុងបណ្ណសារបានទេ។": { 'zh-CN': "无法归档对话。", en: "Could not archive the conversation." },
-  "សួរអំពីផលិតផលនេះ": { 'zh-CN': "咨询此商品", en: "Ask about this product" },
   // Product types (3rd level)
   "Gaming Laptop": { 'zh-CN': "游戏本", en: "Gaming Laptop" },
   "Office / Business": { 'zh-CN': "办公 / 商务", en: "Office / Business" },
@@ -1689,7 +1537,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ជិតសាលារៀន": { 'zh-CN': "近学校", en: "Near schools" },
   "ជិតផ្សារ": { 'zh-CN': "近市场", en: "Near markets" },
   "មានចំណត": { 'zh-CN': "有停车位", en: "Parking" },
-  "ស្លាក": { 'zh-CN': "标签", en: "Tags" },
   "វាយស្លាក ហើយចុច Enter": { 'zh-CN': "输入标签后按回车", en: "Type a tag and press Enter" },
   "បន្ថែមស្លាក": { 'zh-CN': "添加标签", en: "Add tag" },
   "ដកស្លាកចេញ": { 'zh-CN': "移除标签", en: "Remove tag" },
@@ -1731,8 +1578,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ទីតាំងការងារ *": { 'zh-CN': "工作地点 *", en: "Job location *" },
   "ទីតាំងអចលនទ្រព្យ *": { 'zh-CN': "房产位置 *", en: "Property location *" },
   "ការងារផ្សេងទៀត": { 'zh-CN': "其他工作", en: "More jobs" },
-  "ជំនាញដែលត្រូវការ": { 'zh-CN': "所需技能", en: "Required skills" },
-  "អត្ថប្រយោជន៍": { 'zh-CN': "福利", en: "Benefits" },
   "ភ្លេចពាក្យសម្ងាត់?": { 'zh-CN': "忘记密码？", en: "Forgot password?" },
   "ឬ": { 'zh-CN': "或", en: "or" },
   "ដំណឹង": { 'zh-CN': "通知", en: "Alerts" },
@@ -1745,7 +1590,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "តម្លៃដើម មុនបញ្ចុះ (USD)": { 'zh-CN': "原价（折扣前，USD）", en: "Original price before discount (USD)" },
   "មិនចាំបាច់": { 'zh-CN': "可不填", en: "Optional" },
   "បន្ទប់ជួល និងអចលនទ្រព្យ": { 'zh-CN': "出租房与房产", en: "Rentals & property" },
-  "មិនទាន់មានអចលនទ្រព្យទេ": { 'zh-CN': "暂无房产", en: "No properties yet" },
   "ប្តូររូប": { 'zh-CN': "更换图片", en: "Change picture" },
   "ដករូបចេញ": { 'zh-CN': "移除图片", en: "Remove picture" },
   "សូមប្រើ JPG / PNG / WEBP មិនលើស 20MB។": { 'zh-CN': "请使用不超过 3MB 的 JPG / PNG / WEBP。", en: "Please use JPG / PNG / WEBP up to 3MB." },
@@ -1754,12 +1598,8 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "អចលនទ្រព្យស្រដៀងគ្នា": { 'zh-CN': "类似房产", en: "Similar properties" },
   "ប្រាក់ខែ": { 'zh-CN': "薪资", en: "Salary" },
   "ផុសដោយ": { 'zh-CN': "发布者", en: "Posted by" },
-  "លេខទូរស័ព្ទ (មិនបាច់បំពេញក៏បាន)": { 'zh-CN': "电话（可不填）", en: "Phone (optional)" },
-  "Telegram (មិនបាច់បំពេញក៏បាន)": { 'zh-CN': "Telegram（可不填）", en: "Telegram (optional)" },
   "ទំនាក់ទំនង": { 'zh-CN': "联系方式", en: "Contact" },
   "ហៅទូរស័ព្ទ": { 'zh-CN': "拨打电话", en: "Call" },
-  "លេខទូរស័ព្ទមិនត្រឹមត្រូវទេ។": { 'zh-CN': "电话号码无效。", en: "Invalid phone number." },
-  "Telegram username មិនត្រឹមត្រូវទេ។": { 'zh-CN': "Telegram 用户名无效。", en: "Invalid Telegram username." },  "Product Studio": { km: "Product Studio", 'zh-CN': "产品工作室", en: "Product Studio" },
   "ផ្ទាំងអ្នកគ្រប់គ្រង": { 'zh-CN': "管理后台", en: "Admin dashboard" },
   "ម៉ឺនុយអ្នកគ្រប់គ្រង": { 'zh-CN': "管理菜单", en: "Admin menu" },
   "ប្រព័ន្ធ": { 'zh-CN': "系统", en: "System" },
@@ -1772,14 +1612,7 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ពាក្យស្នើសុំ": { 'zh-CN': "申请", en: "Applications" },
   "បដា": { 'zh-CN': "横幅", en: "Banners" },
   "Watermark": { 'zh-CN': "水印", en: "Watermark" },
-  "បានបដិសេធ / បិទ": { 'zh-CN': "已拒绝 / 已关闭", en: "Rejected / closed" },
   "មិនទាន់ដាក់ឯកសារ": { 'zh-CN': "未上传文件", en: "No document yet" },
-  "ឯកសារមិនគ្រប់": { 'zh-CN': "文件不全", en: "Missing documents" },
-  "ឯកសារមិនទាន់គ្រប់ ៣ ដូច្នេះមិនទាន់អាចអនុម័តបានទេ។": { 'zh-CN': "三份文件尚未齐全，暂时无法批准。", en: "Not all three documents are in yet, so it cannot be approved." },
-  "ម្ចាស់កាន់អត្តសញ្ញាណប័ណ្ណនៅហាង": { 'zh-CN': "店主在店内手持身份证", en: "Owner holding ID at the shop" },
-  "មុខហាង": { 'zh-CN': "店面", en: "Shop front" },
-  "មូលហេតុបដិសេធ · ចុចដើម្បីបន្ថែមអត្ថបទគំរូ": { 'zh-CN': "拒绝原因 · 点击添加模板文字", en: "Reason · tap to add a ready-made message" },
-  "ឯកសារដែលបានជ្រើស នឹងត្រូវដាក់ម្តងទៀត · អ្នកលក់ឃើញសារនេះ": { 'zh-CN': "所选文件需重新上传 · 卖家会看到此消息", en: "Chosen documents must be sent again · the seller sees this message" },
   "កែចំនួន": { 'zh-CN': "调整数量", en: "Adjusted" },
   "កែព័ត៌មាន": { 'zh-CN': "编辑", en: "Edit" },
   "កែព័ត៌មានទំនិញ": { 'zh-CN': "编辑商品", en: "Edit item" },
@@ -1848,101 +1681,28 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "អ្នកផ្គត់ផ្គង់": { 'zh-CN': "供应商", en: "Supplier" },
   "ឯកជន": { 'zh-CN': "私密", en: "Private" },
   "ចាប់ពី": { 'zh-CN': "起", en: "from" },
-  "ដាក់ស្នើ": { 'zh-CN': "提交", en: "Submit" },
-  "កែឯកសារ": { 'zh-CN': "修改文件", en: "Fix documents" },
   "កំពុងពិនិត្យ": { 'zh-CN': "审核中", en: "Under review" },
-  "ពាក្យស្នើសុំមិនទាន់ឆ្លងកាត់": { 'zh-CN': "申请未通过", en: "Application not approved yet" },
-  "កែតាមសារខាងលើ ហើយដាក់ស្នើម្តងទៀត។": { 'zh-CN': "请按上述说明修改后重新提交。", en: "Fix what the message above says, then submit again." },
-  "ដាក់ម្តងទៀត": { 'zh-CN': "重新上传", en: "Send again" },
-  "បញ្ជាក់ការបដិសេធ": { 'zh-CN': "确认拒绝", en: "Confirm rejection" },
-  "សារទៅអ្នកលក់": { 'zh-CN': "给卖家的消息", en: "Message to the seller" },
-  "សូមជ្រើសមូលហេតុ ឬសរសេរសារទៅអ្នកលក់។": { 'zh-CN': "请选择原因或给卖家写一条消息。", en: "Choose a reason or write a message to the seller." },
-  "រូបម្ចាស់កាន់អត្តសញ្ញាណប័ណ្ណមិនច្បាស់": { 'zh-CN': "店主手持身份证照片不清晰", en: "Owner-with-ID photo unclear" },
-  "អត្តសញ្ញាណប័ណ្ណមិនច្បាស់": { 'zh-CN': "身份证不清晰", en: "ID card unclear" },
-  "ឈ្មោះមិនត្រូវនឹងគណនី": { 'zh-CN': "姓名与账户不符", en: "Name doesn't match account" },
-  "រូបមុខហាងមិនច្បាស់": { 'zh-CN': "店面照片不清晰", en: "Shop front photo unclear" },
-  "ព័ត៌មានហាងមិនត្រឹមត្រូវ": { 'zh-CN': "店铺信息不正确", en: "Shop details incorrect" },
-  "មើលពេញអេក្រង់": { 'zh-CN': "全屏查看", en: "View full screen" },
-  "មិនអាចបង្ហាញ PDF នេះបានទេ។": { 'zh-CN': "无法显示此 PDF。", en: "Couldn't show this PDF." },
-  "មិនទាន់ដាក់": { 'zh-CN': "未上传", en: "Not uploaded" },
-  "រូបម្ចាស់កាន់អត្តសញ្ញាណប័ណ្ណនៅហាង": { 'zh-CN': "店主在店内手持身份证的照片", en: "Photo of the owner holding their ID card at the shop" },
-  "អត្តសញ្ញាណប័ណ្ណ": { 'zh-CN': "身份证", en: "ID card" },
-  "រូបមុខហាង": { 'zh-CN': "店面照片", en: "Shop front photo" },
-  "រូបភាព · ឲ្យឃើញមុខ និងហាង": { 'zh-CN': "图片 · 需看清人脸和店铺", en: "Photo · face and shop clearly visible" },
-  "រូបភាព ឬ PDF · ឲ្យអានអក្សរបានច្បាស់": { 'zh-CN': "图片或 PDF · 文字清晰可读", en: "Photo or PDF · text clearly readable" },
-  "រូបភាព · ឲ្យឃើញស្លាកហាង": { 'zh-CN': "图片 · 需看清店铺招牌", en: "Photo · shop sign visible" },
-  "ដាក់គ្រប់ទាំង ៣ ដើម្បីស្នើផ្ទៀងផ្ទាត់ · ហាងថ្មីអាចដាក់ពេលក្រោយ · ទំហំអតិបរមា 20MB": { 'zh-CN': "提交全部 3 份文件以申请验证 · 新店铺可稍后提交 · 最大 20MB", en: "Upload all 3 to request verification · new shops can add them later · max 20MB" },
   "ជ្រើស": { 'zh-CN': "选择", en: "Choose" },
-  "បានដាក់រួច": { 'zh-CN': "已上传", en: "On file" },
   "រួចរាល់": { 'zh-CN': "已选择", en: "Ready" },
-  "សូមដាក់ឯកសារគ្រប់ទាំង ៣។": { 'zh-CN': "请上传全部 3 份文件。", en: "Please upload all 3 documents." },
   "រូបភាព (JPG, PNG, WEBP) ឬ PDF · ទំហំអតិបរមា 20MB": { 'zh-CN': "图片（JPG、PNG、WEBP）或 PDF · 最大 20MB", en: "Image (JPG, PNG, WEBP) or PDF · Maximum size 20MB" },
-  "ឯកសារ PDF": { 'zh-CN': "PDF 文件", en: "PDF document" },
   "បើកមើល": { 'zh-CN': "打开查看", en: "Open" },
-  "សូមជ្រើសរើសរូបភាព ឬឯកសារ PDF។": { 'zh-CN': "请选择图片或 PDF 文件。", en: "Please choose an image or a PDF file." },
-  "ឯកសារត្រូវមានទំហំមិនលើស 20MB។": { 'zh-CN': "文件不能超过 20MB。", en: "The file must be 20MB or smaller." },
-  "ស្វែងរក ID ហាង ឈ្មោះ ឬលេខទូរសព្ទ...": { 'zh-CN': "搜索店铺 ID、名称或电话...", en: "Search shop ID, name or phone..." },
-  "ស្វែងរកពាក្យស្នើសុំ": { 'zh-CN': "搜索申请", en: "Search applications" },
-  "រកមិនឃើញពាក្យស្នើសុំដែលត្រូវនឹងការស្វែងរកទេ។": { 'zh-CN': "没有符合搜索的申请。", en: "No applications match your search." },
-  "ព័ត៌មានពាក្យស្នើសុំ": { 'zh-CN': "申请详情", en: "Application details" },
   "មើលព័ត៌មាន": { 'zh-CN': "查看详情", en: "View details" },
-  "ID ហាង": { 'zh-CN': "店铺 ID", en: "Shop ID" },
-  "លេខទូរសព្ទ": { 'zh-CN': "电话", en: "Phone" },
-  "ម្ចាស់គណនី": { 'zh-CN': "账户所有者", en: "Account owner" },
-  "ថ្ងៃស្នើសុំ": { 'zh-CN': "申请日期", en: "Applied on" },
-  "ថ្ងៃពិនិត្យ": { 'zh-CN': "审核日期", en: "Reviewed on" },
   "កំណត់សម្គាល់": { 'zh-CN': "备注", en: "Note" },
-  "ឯកសារផ្ទៀងផ្ទាត់": { 'zh-CN': "验证文件", en: "Verification documents" },
   "កំពុងផ្ទុកឯកសារ...": { 'zh-CN': "正在加载文件...", en: "Loading document..." },
-  "មិនអាចបើកឯកសារបានទេ។": { 'zh-CN': "无法打开文件。", en: "Could not open the document." },
   "បើកក្នុងផ្ទាំងថ្មី": { 'zh-CN': "在新标签页打开", en: "Open in new tab" },
   "ហាងនេះមិនទាន់ដាក់ឯកសារ ដូច្នេះមិនទាន់អាចអនុម័តបានទេ។": { 'zh-CN': "该店铺尚未上传文件，暂时无法批准。", en: "This shop has not uploaded a document yet, so it cannot be approved." },
-  "កំណត់សម្គាល់ (មិនចាំបាច់)": { 'zh-CN': "备注（可选）", en: "Note (optional)" },
   "បានបិទ": { 'zh-CN': "已关闭", en: "Closed" },
   "ឯកសារ": { 'zh-CN': "文件", en: "Document" },
-  "មើលឯកសារ": { 'zh-CN': "查看文件", en: "View document" },
-  "គ្មានឯកសារ": { 'zh-CN': "无文件", en: "No document" },
   "អនុម័ត": { 'zh-CN': "批准", en: "Approve" },
-  "មិនមានពាក្យស្នើសុំក្នុងផ្នែកនេះទេ។": { 'zh-CN': "此处没有申请。", en: "No applications here." },
-  "វាយ ID ហាង ឬកូដផុស...": { 'zh-CN': "输入店铺 ID 或帖子编号...", en: "Type a shop ID or post code..." },
-  "ស្វែងរក ID ហាង ឬកូដផុស": { 'zh-CN': "搜索店铺 ID 或帖子编号", en: "Search a shop ID or post code" },
   "ស្វែងរក": { 'zh-CN': "搜索", en: "Search" },
-  "ID ហាង ឧ.": { 'zh-CN': "店铺 ID 例如", en: "Shop ID e.g." },
-  "កូដផុស ឧ.": { 'zh-CN': "帖子编号 例如", en: "post code e.g." },
-  "(មាននៅលើទំព័រផុសនីមួយៗ)": { 'zh-CN': "（显示在每个帖子页面）", en: "(shown on every post page)" },
-  "ឬឈ្មោះហាង": { 'zh-CN': "或店铺名称", en: "or a shop name" },
-  "ការផុសដែលអ្នកប្រើរាយការណ៍": { 'zh-CN': "用户举报的帖子", en: "Posts reported by users" },
-  "គ្មានការរាយការណ៍ថ្មីទេ 🎉": { 'zh-CN': "没有新举报 🎉", en: "No new reports 🎉" },
-  "រកមិនឃើញហាង ឬការផុសនេះទេ។": { 'zh-CN': "未找到店铺或帖子。", en: "No shop or post found." },
-  "រកមិនឃើញការផុសដែលមានកូដនេះទេ។": { 'zh-CN': "没有此编号的帖子。", en: "No post with this code." },
-  "ហាងនេះមិនទាន់មានការផុសទេ។": { 'zh-CN': "该店铺还没有帖子。", en: "This shop has no posts yet." },
-  "ជ្រើសទាំងអស់": { 'zh-CN': "全选", en: "Select all" },
-  "លុបដែលបានជ្រើស": { 'zh-CN': "删除所选", en: "Delete selected" },
   "មើល": { 'zh-CN': "查看", en: "View" },
-  "មិនអីទេ": { 'zh-CN': "忽略", en: "Dismiss" },
-  "លុបភ្លាម": { 'zh-CN': "立即删除", en: "Delete now" },
   "លុប": { 'zh-CN': "删除", en: "Delete" },
-  "បិទហាង": { 'zh-CN': "关闭店铺", en: "Close shop" },
-  "បើកហាងវិញ": { 'zh-CN': "重新开放店铺", en: "Reopen shop" },
   "លុបការផុស": { 'zh-CN': "删除帖子", en: "Delete post" },
-  "ពាក្យណែនាំទៅម្ចាស់ (មិនចាំបាច់)": { 'zh-CN': "给发布者的建议（可选）", en: "Advice for the owner (optional)" },
-  "ឧ. សូមប្រើរូបថតពិតរបស់ទំនិញ": { 'zh-CN': "例如：请使用商品的真实照片", en: "e.g. please use real photos of the item" },
   "លុប និងជូនដំណឹង": { 'zh-CN': "删除并通知", en: "Delete and notify" },
   "ព័ត៌មានក្លែងក្លាយ / បោកប្រាស់": { 'zh-CN': "虚假信息 / 诈骗", en: "Fake info / scam" },
   "ទំនិញហាមឃាត់": { 'zh-CN': "违禁物品", en: "Prohibited item" },
   "រូបភាពមិនសមរម្យ": { 'zh-CN': "不当图片", en: "Inappropriate image" },
   "ផុសស្ទួន / Spam": { 'zh-CN': "重复 / 垃圾信息", en: "Duplicate / spam" },
-  "បានលុបការផុស": { 'zh-CN': "帖子已删除", en: "Post deleted" },
-  "បានបិទហាង": { 'zh-CN': "店铺已关闭", en: "Shop closed" },
-  "បានបើកហាងវិញ": { 'zh-CN': "店铺已重新开放", en: "Shop reopened" },
-  "ហាងនេះនឹងលែងបង្ហាញ ហើយមិនអាចលក់បានទៀតទេ។ បន្តដែរឬទេ?": { 'zh-CN': "该店铺将被隐藏且无法再销售。继续吗？", en: "This shop will be hidden and can no longer sell. Continue?" },
-  "មិនអាចស្វែងរកបានទេ។": { 'zh-CN': "无法搜索。", en: "Search failed." },
-  "មិនអាចផ្ទុករបាយការណ៍បានទេ។": { 'zh-CN': "无法加载举报。", en: "Could not load reports." },
-  "មិនអាចលុបការផុសបានទេ។": { 'zh-CN': "无法删除帖子。", en: "Could not delete the post." },
-  "សូមវាយ ID ហាង ឬកូដផុស។": { 'zh-CN': "请输入店铺 ID 或帖子编号。", en: "Type a shop ID or post code." },
-  "សូមជ្រើសការផុស។": { 'zh-CN': "请选择帖子。", en: "Select a post." },
-  "សូមដំណើរការ SQL migration សម្រាប់ការពិនិត្យការផុសជាមុនសិន។": { 'zh-CN': "请先运行帖子审核的 SQL 迁移。", en: "Please run the moderation SQL migration first." },
-  "គណនីរបស់អ្នកត្រូវបានបិទមិនឲ្យផុស ព្រោះបំពានច្បាប់ការផុស។ សូមទាក់ទង Admin។": { km: "គណនីរបស់អ្នកត្រូវបានបិទមិនឲ្យផុស ព្រោះបំពានច្បាប់ការផុស។ សូមទាក់ទងអ្នកលក់។", 'zh-CN': "您的账户因违反发帖规则已被禁止发帖。请联系卖家。", en: "Your account can no longer post because it broke the posting rules. Please contact the seller." },
   "ផលិតផលអ្នកផ្គត់ផ្គង់": { 'zh-CN': "供应商商品", en: "Supplier products" },
   "កូដ": { 'zh-CN': "编号", en: "Code" },
   "ចម្លងកូដផុស": { 'zh-CN': "复制帖子编号", en: "Copy post code" },
@@ -2042,15 +1802,10 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ការផុសរបស់អ្នកត្រូវបានលុប": { 'zh-CN': "您的帖子已被删除", en: "Your post was removed" },
   "ហាង/គណនីរបស់អ្នកត្រូវបានបិទ": { 'zh-CN': "您的店铺/账户已被关闭", en: "Your shop/account was closed" },
   "អានលក្ខខណ្ឌប្រើប្រាស់": { 'zh-CN': "阅读使用条款", en: "Read the Terms of Use" },
-  "ឈប់តាមដាន": { 'zh-CN': "取消关注", en: "Unfollow" },
   "តម្រង": { 'zh-CN': "筛选", en: "Filters" },
   "មើលលទ្ធផល": { 'zh-CN': "查看结果", en: "Show results" },
-  "ប្រភេទការផុស": { 'zh-CN': "帖子类型", en: "Post type" },
-  "មិនមានការផុសដែលត្រូវនឹងការស្វែងរកទេ": { 'zh-CN': "没有符合搜索的帖子", en: "No posts match your search" },
-  "កំពុងតាមដាន": { 'zh-CN': "已关注", en: "Following" },
   "តាមដាន": { 'zh-CN': "关注", en: "Follow" },
   "ម៉ាក": { 'zh-CN': "品牌", en: "Brand" },
-  "ស្វែងរកក្នុងហាងនេះ": { 'zh-CN': "搜索本店", en: "Search this shop" },
   "ផ្ទាំងគ្រប់គ្រងហាង": { 'zh-CN': "店铺管理", en: "Shop dashboard" },
   "សាកល្បងផ្ទាល់": { en: "Live demo", 'zh-CN': "在线演示" },
   "មិនប៉ះពាល់ទិន្នន័យហាងពិត": { en: "Does not affect real shop data", 'zh-CN': "不会影响真实店铺数据" },
@@ -2092,19 +1847,8 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "កំពុងបង្ហោះរូបភាព...": { 'zh-CN': "正在上传图片…", en: "Uploading image…" },
   // Telegram-style chat (list + conversation)
   "ស្វែងរកសន្ទនា": { 'zh-CN': "搜索对话", en: "Search chats" },
-  "បើកសំឡេង": { 'zh-CN': "开启声音", en: "Unmute" },
-  "សរសេរសារទៅអ្នកលក់": { 'zh-CN': "给卖家写消息", en: "Write a message to the seller" },
-  "ជ្រើសរើសរូបភាពសម្រាប់ផ្ញើក្នុងសារ": { 'zh-CN': "选择要发送的图片", en: "Choose an image to send" },
-  "ឆាតបណ្ណសារ": { 'zh-CN': "已归档聊天", en: "Archived chats" },
   "ដកចេញ": { 'zh-CN': "取消归档", en: "Unarchive" },
-  "រកមិនឃើញសន្ទនា។": { 'zh-CN': "未找到对话。", en: "No chats found." },
-  "មិនទាន់មានសន្ទនាទេ។": { 'zh-CN': "还没有对话。", en: "No conversations yet." },
-  "ផលិតផលកំពុងសួរ": { 'zh-CN': "正在咨询的商品", en: "Product in question" },
-  "មិនទាន់មានសារទេ។ សូមចាប់ផ្ដើមសន្ទនា។": { 'zh-CN': "还没有消息。开始对话吧。", en: "No messages yet. Start the conversation." },
-  "ផលិតផលដែលបានសួរ": { 'zh-CN': "咨询的商品", en: "Product asked about" },
   "អ្នកប្រើប្រាស់": { 'zh-CN': "用户", en: "User" },
-  "រូបភាពក្នុងសារ": { 'zh-CN': "消息中的图片", en: "Image in message" },
-  "មើលរូបភាពធំ": { 'zh-CN': "查看大图", en: "View larger image" },
   "កំពុងផ្ទុកទីតាំង…": { 'zh-CN': "正在加载地点…", en: "Loading locations…" },
   "ផ្សារ": { en: "Market", 'zh-CN': "市场" },
   "បញ្ជី": { en: "List", 'zh-CN': "列表" },
@@ -2138,7 +1882,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "ក្រដាសស": { en: "White paper", 'zh-CN': "白纸" },
   "បៃតងការពារភ្នែក": { en: "Eye-care green", 'zh-CN': "护眼绿" },
   "យប់": { en: "Night", 'zh-CN': "夜间" },
-  "របៀបបង្ហាញ": { en: "Page view", 'zh-CN': "显示方式" },
   "បន្ថយអក្សរ": { en: "Smaller text", 'zh-CN': "缩小文字" },
   "ពង្រីកអក្សរ": { en: "Larger text", 'zh-CN': "放大文字" },
   "អ្នកនិពន្ធ": { en: "Author", 'zh-CN': "作者" },
@@ -2172,7 +1915,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "មិនអាចផ្ទុកបានទេ។": { km: "មិនអាចផ្ទុកបានទេ។", 'zh-CN': "无法加载信息。", en: "Could not load the information." },
 
   "ផ្ញើសារ": { km: "ផ្ញើសារ", en: "Send message", 'zh-CN': "发送消息" },
-  "មិនទាន់មានសារទេ។": { km: "មិនទាន់មានសារទេ។", en: "No messages yet.", 'zh-CN': "暂无消息。" },
   "មិនអាចផ្ទុកប្រវត្តិឆាតបានទេ។": { km: "មិនអាចផ្ទុកប្រវត្តិឆាតបានទេ។", en: "Could not load chat history.", 'zh-CN': "无法加载聊天记录。" },
   "មិនអាចផ្ញើសារបានទេ។": { km: "មិនអាចផ្ញើសារបានទេ។", en: "Could not send the message.", 'zh-CN': "无法发送消息。" },
 
@@ -2213,7 +1955,6 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "ព័ត៌មានបន្ថែម": { en: "More info", 'zh-CN': "更多信息" },
   "ឆាតសួរព័ត៌មាន": { en: "Ask in chat", 'zh-CN': "聊天咨询" },
   "តំណ": { en: "Link", 'zh-CN': "链接" },
-  "បានចម្លងតំណ · បិទភ្ជាប់ក្នុង WeChat": { en: "Link copied · paste it in WeChat", 'zh-CN': "链接已复制 · 请粘贴到微信" },
   "ចម្លងតំណ": { en: "Copy link", 'zh-CN': "复制链接" },
   "ហៅ": { en: "Call", 'zh-CN': "致电" },
   "ចុចអានមុនទិញ": { en: "Tap to read before buying", 'zh-CN': "购买前请阅读" },
@@ -2224,8 +1965,6 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "+ ដាក់រូប": { en: "+ Add photo", 'zh-CN': "+ 添加图片" },
   "មិនទាន់មានរូប": { en: "No photo yet", 'zh-CN': "尚无图片" },
   "បានជ្រើសរើស ១ រូប": { en: "1 photo selected", 'zh-CN': "已选择 1 张图片" },
-  "ហាងរបស់អ្នកមិនទាន់មានផលិតផលទេ។": { en: "Your shop has no products yet.", 'zh-CN': "你的店铺还没有商品。" },
-  "ដាក់លក់ផលិតផល": { en: "Sell a product", 'zh-CN': "发布商品" },
   "អំពីហាង": { en: "About the shop", 'zh-CN': "关于店铺" },
   "ត្រូវបានបដិសេធ": { en: "Rejected", 'zh-CN': "已拒绝" },
   "ត្រូវបានបិទ": { en: "Blocked", 'zh-CN': "已封禁" },
@@ -2330,7 +2069,6 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "សំណង់ និងវិស្វកម្ម": { en: "Construction & Engineering", 'zh-CN': "建筑与工程" },
   "រោងចក្រ និងផលិតកម្ម": { en: "Factory & Manufacturing", 'zh-CN': "工厂与制造" },
   "សម្រស់ និងសេវាកម្ម": { en: "Beauty & Services", 'zh-CN': "美容与服务" },
-  "ប្រាក់ខែអតិបរមា ត្រូវតែធំជាង ឬស្មើប្រាក់ខែអប្បបរមា។": { en: "Maximum salary must be greater than or equal to the minimum salary.", 'zh-CN': "最高薪资必须大于或等于最低薪资。" },
   "ចែករំលែក": { en: "Share", 'zh-CN': "分享" },
   "ការពិពណ៌នា": { en: "Description", 'zh-CN': "描述" },
   "លុប": { en: "Delete", 'zh-CN': "删除" },
@@ -2365,12 +2103,10 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "វាយតម្លៃ": { en: "Rate", 'zh-CN': "评价" },
   "ឆាតជាមួយអ្នកលក់": { en: "Chat with seller", 'zh-CN': "联系卖家" },
   "ទំនិញស្រដៀងគ្នា": { en: "Similar items", 'zh-CN': "相似商品" },
-  "ផលិតផលដែលបានសួរ": { en: "Product asked about", 'zh-CN': "咨询的商品" },
   "ព័ត៌មានបច្ចេកទេសសំខាន់ៗ": { en: "Key specifications", 'zh-CN': "主要规格" },
   "លក្ខណៈបច្ចេកទេស": { en: "Specifications", 'zh-CN': "规格参数" },
   "មានទំនិញក្នុងស្តុក": { en: "In stock", 'zh-CN': "有货" },
   "អស់ពីស្តុក": { en: "Out of stock", 'zh-CN': "缺货" },
-  "មើលហាង": { en: "View shop", 'zh-CN': "查看店铺" },
   "ម៉ាក": { en: "Brand", 'zh-CN': "品牌" },
   "ម៉ាក :": { en: "Brand:", 'zh-CN': "品牌：" },
   "រាយការណ៍": { en: "Report", 'zh-CN': "举报" },
@@ -2386,11 +2122,8 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "ចំនួនអ្នកកំពុងអនឡាញ": { en: "People online", 'zh-CN': "在线人数" },
   "ទីតាំងរបស់អ្នក ប្រទេសកម្ពុជា": { en: "Your location: Cambodia", 'zh-CN': "您的位置：柬埔寨" },
   "ចាប់ផ្តើម៖ ": { en: "Started: ", 'zh-CN': "开始：" },
-  "ផុតកំណត់៖ ": { en: "Expires: ", 'zh-CN': "到期：" },
-  "រូបសញ្ញាហាង": { en: "Shop logo", 'zh-CN': "店铺标志" },
   "រូបប្រវត្តិរូប": { en: "Profile photo", 'zh-CN': "头像" },
   "រូបអ្នកប្រើ": { en: "User photo", 'zh-CN': "用户头像" },
-  "សរសេរសារទៅអ្នកលក់": { en: "Write a message to the seller", 'zh-CN': "给卖家写消息" },
   "ស្ថិតិហាង": { en: "Shop statistics", 'zh-CN': "店铺统计" },
   "ស្វែងរកទំនិញ": { en: "Search products", 'zh-CN': "搜索商品" },
   "ស្វែងរកឈ្មោះផលិតផលក្នុងវិចិត្រសាលរូបភាព": { en: "Search product names in the gallery", 'zh-CN': "在图库中搜索商品名称" },
@@ -2400,7 +2133,6 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "មិនទាន់មានផលិតផលដែលបានផុសទេ។": { en: "No published products yet.", 'zh-CN': "暂无已发布的商品。" },
   "រូបភាពមុន": { en: "Previous image", 'zh-CN': "上一张图片" },
   "រូបភាពបន្ទាប់": { en: "Next image", 'zh-CN': "下一张图片" },
-  "ចំនួនអ្នកមើល": { en: "Views", 'zh-CN': "浏览量" },
   "ទំព័រដើម Houtly": { en: "Houtly home", 'zh-CN': "Houtly 首页" },
   "តំណរហ័ស": { en: "Quick links", 'zh-CN': "快捷链接" },
   "ទីតាំងទំព័រ": { en: "Breadcrumb", 'zh-CN': "页面路径" },
@@ -2427,18 +2159,12 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "ផ្ទុកព័ត៌មានហាងឡើងវិញ": { en: "Reload shop information", 'zh-CN': "重新加载店铺信息" },
   "ម៉ឺនុយ": { en: "Menu", 'zh-CN': "菜单" },
   "012 345 678 ឬ name@email.com": { en: "012 345 678 or name@email.com", 'zh-CN': "012 345 678 或 name@email.com" },
-  "ឧ. ហាងទូរស័ព្ទ សុភា": { en: "e.g. Sophea Phone Shop", 'zh-CN': "例如：Sophea 手机店" },
-  "ផ្ទះលេខ... ផ្លូវ... ខណ្ឌ... រាជធានី/ខេត្ត": { en: "House no... Street... District... City/Province", 'zh-CN': "门牌号... 街道... 区... 城市/省" },
-  "ជ្រើសរើសរាជធានី ឬខេត្ត": { en: "Choose city or province", 'zh-CN': "选择城市或省份" },
-  "ជ្រើសរើសស្រុក ឬខណ្ឌ": { en: "Choose district", 'zh-CN': "选择区县" },
-  "ជ្រើសរើសឃុំ ឬសង្កាត់": { en: "Choose commune", 'zh-CN': "选择乡镇" },
   "https://maps.app.goo.gl/... ឬ https://www.google.com/maps/...": { en: "https://maps.app.goo.gl/... or https://www.google.com/maps/...", 'zh-CN': "https://maps.app.goo.gl/... 或 https://www.google.com/maps/..." },
   "ឧ. IT Support": { en: "e.g. IT Support", 'zh-CN': "例如：IT 支持" },
   "ជ្រើសរើសរូបភាពសម្រាប់ប្រកាស": { en: "Choose images for the post", 'zh-CN': "选择帖子图片" },
   "ឧ. ផ្ទះវីឡាលក់នៅបុរី...": { en: "e.g. Villa for sale in Borey...", 'zh-CN': "例如：Borey 别墅出售..." },
   "ទំហំផ្ទៃក្រឡា": { en: "Area size", 'zh-CN': "面积" },
   "ចំនួន": { en: "Quantity", 'zh-CN': "数量" },
-  "ជ្រើសរើសរូបភាពសម្រាប់ផ្ញើក្នុងសារ": { en: "Choose an image to send", 'zh-CN': "选择要发送的图片" },
   "ថែមកាដូសម្រាប់អ្នក": { en: "Free gift for you", 'zh-CN': "赠品" },
   "កំពុងផ្ទុកព័ត៌មានលម្អិត": { en: "Loading details", 'zh-CN': "正在加载详情" },
   "ផែនទីទីតាំងផលិតផល": { en: "Product location map", 'zh-CN': "商品位置地图" },
@@ -2454,9 +2180,6 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "ឧ. Monitor Arm": { en: "e.g. Monitor Arm", 'zh-CN': "例如：Monitor Arm" },
   "លុបផលិតផល": { en: "Delete product", 'zh-CN': "删除商品" },
   "ទំព័រផលិតផល": { en: "Product page", 'zh-CN': "商品页面" },
-  "ដកផលិតផលចេញ": { en: "Remove product", 'zh-CN': "移除商品" },
-  "មើលរូបភាពធំ": { en: "View large image", 'zh-CN': "查看大图" },
-  "កំពុងផ្ទុកសន្ទនា": { en: "Loading conversation", 'zh-CN': "正在加载对话" },
   "ឈ្មោះអ្នកទទួល": { en: "Recipient name", 'zh-CN': "收件人姓名" },
   "អាសយដ្ឋានដឹកជញ្ជូន": { en: "Delivery address", 'zh-CN': "收货地址" },
   "ចាក់វីដេអូ": { en: "Play video", 'zh-CN': "播放视频" },
@@ -2475,11 +2198,7 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "ថ្មីបំផុត": { en: "Newest", 'zh-CN': "最新" },
   "តម្រង": { en: "Filters", 'zh-CN': "筛选" },
   "តម្រៀប": { en: "Sort", 'zh-CN': "排序" },
-  "តម្លៃ ($)": { en: "Price ($)", 'zh-CN': "价格（$）" },
   "ប្រភេទរង": { en: "Sub-categories", 'zh-CN': "子分类" },
-  "របៀបបង្ហាញ": { en: "View mode", 'zh-CN': "显示方式" },
-  "បង្ហាញជាក្រឡា": { en: "Grid view", 'zh-CN': "网格视图" },
-  "បង្ហាញជាបញ្ជី": { en: "List view", 'zh-CN': "列表视图" },
   "សម្អាតទាំងអស់": { en: "Clear all", 'zh-CN': "全部清除" },
   "តម្លៃតិចបំផុត": { en: "Minimum price", 'zh-CN': "最低价格" },
   "តម្លៃច្រើនបំផុត": { en: "Maximum price", 'zh-CN': "最高价格" },
@@ -2491,16 +2210,9 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "សម្លៀកបំពាក់ ស្បែកជើង និងគ្រឿងតុបតែង": { en: "Clothing, shoes and accessories", 'zh-CN': "服装、鞋类和配饰" },
   "គ្រឿងសង្ហារិមសម្រាប់គេហដ្ឋាន និងការិយាល័យ": { en: "Furniture for home and office", 'zh-CN': "家居和办公家具" },
   "ហាងផ្ទៀងផ្ទាត់រួច": { en: "Verified shop", 'zh-CN': "认证店铺" },
-  "ប្តូររូបគម្រប": { en: "Change cover", 'zh-CN': "更换封面" },
-  "ប្តូររូបសញ្ញាហាង": { en: "Change shop logo", 'zh-CN': "更换店铺标志" },
   "JPG / PNG / WEBP · ចុចលើរូបដើម្បីប្តូរ": { en: "JPG / PNG / WEBP · tap the picture to change it", 'zh-CN': "JPG / PNG / WEBP · 点击图片更换" },
   "តាមដាន": { en: "Follow", 'zh-CN': "关注" },
-  "កំពុងតាមដាន": { en: "Following", 'zh-CN': "已关注" },
   "អ្នកតាមដាន": { en: "Followers", 'zh-CN': "粉丝" },
-  "បានតាមដានហាង": { en: "You are following this shop", 'zh-CN': "已关注店铺" },
-  "បានឈប់តាមដានហាង": { en: "You unfollowed this shop", 'zh-CN': "已取消关注" },
-  "មិនអាចតាមដានហាងបានទេ សូមព្យាយាមម្តងទៀត។": { en: "Could not follow the shop. Please try again.", 'zh-CN': "无法关注店铺，请重试。" },
-  "អ្នកមិនអាចតាមដានហាងខ្លួនឯងបានទេ។": { en: "You cannot follow your own shop.", 'zh-CN': "不能关注自己的店铺。" },
   "មិនទាន់ផ្ទៀងផ្ទាត់": { en: "Not verified", 'zh-CN': "未认证" },
   "កែព័ត៌មានហាង": { en: "Edit shop info", 'zh-CN': "编辑店铺信息" },
   "មិនទាន់មានការណែនាំហាង · ចុច «កែព័ត៌មានហាង» ដើម្បីសរសេរ": { en: "No shop description yet · tap «Edit shop info» to add one", 'zh-CN': "暂无店铺介绍 · 点击「编辑店铺信息」添加" },
@@ -2508,63 +2220,36 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "អ្នកមើល": { en: "views", 'zh-CN': "浏览" },
   "លក់បាន": { en: "sold", 'zh-CN': "已售" },
   "សម័យចូលគណនីបានផុតកំណត់ សូមចូលគណនីម្តងទៀត។": { en: "Your session has expired. Please log in again.", 'zh-CN': "登录已过期，请重新登录。" },
-  "ផ្ទាំងដើម": { en: "Dashboard", 'zh-CN': "概览" },
   "ការលក់": { en: "Sales", 'zh-CN': "销售" },
   "បន្តសុពលភាព": { en: "Renewals", 'zh-CN': "续期" },
-  "ចែករំលែកហាង": { en: "Share shop", 'zh-CN': "分享店铺" },
   "បញ្ជាទិញ": { en: "Orders", 'zh-CN': "订单" },
   "តម្រៀប៖": { en: "Sort:", 'zh-CN': "排序：" },
-  "អ្នកមើលច្រើន": { en: "Most viewed", 'zh-CN': "浏览最多" },
-  "ជិតផុតកំណត់": { en: "Expiring soon", 'zh-CN': "即将到期" },
   "ផុតកំណត់": { en: "Expires", 'zh-CN': "到期" },
   "ផ្ទៀងផ្ទាត់": { en: "Verify", 'zh-CN': "认证" },
-  "ម៉ឺនុយហាង": { en: "Shop menu", 'zh-CN': "店铺菜单" },
   "ផ្នែក": { en: "Sections", 'zh-CN': "分区" },
   "ទូទៅ": { en: "General", 'zh-CN': "常规" },
-  "ការប្រកាស": { en: "Posts", 'zh-CN': "帖子" },
   "មិនទាន់មានការងារទេ": { en: "No jobs yet", 'zh-CN': "暂无职位" },
-  "តើអ្នកចង់លុបប្រកាសនេះមែនទេ?": { en: "Delete this post?", 'zh-CN': "确定删除此帖子吗？" },
-  "បានលុបប្រកាស": { en: "Post deleted", 'zh-CN': "帖子已删除" },
-  "មិនអាចលុបប្រកាសបានទេ": { en: "Could not delete the post", 'zh-CN': "无法删除帖子" },
-  "កំពុងផ្សាយ": { en: "Active", 'zh-CN': "发布中" },
-  "ជួលរួច": { en: "Rented", 'zh-CN': "已出租" },
   "បានបិទ": { en: "Closed", 'zh-CN': "已关闭" },
-  "តាមការចរចា": { en: "Negotiable", 'zh-CN': "面议" },
   "មើល": { en: "View", 'zh-CN': "查看" },
   "ប្រភេទ៖": { en: "Category:", 'zh-CN': "分类：" },
   "ស្វែងរកការងារ...": { en: "Search jobs...", 'zh-CN': "搜索职位..." },
   "ស្វែងរកអចលនទ្រព្យ...": { en: "Search real estate...", 'zh-CN': "搜索房产..." },
-  "ថ្មីថ្ងៃនេះ": { en: "New today", 'zh-CN': "今日新订单" },
   "ត្រូវរៀបចំ/ដឹក": { en: "To prepare/ship", 'zh-CN': "待备货/配送" },
-  "បញ្ចប់ខែនេះ": { en: "Completed this month", 'zh-CN': "本月完成" },
-  "ចំណូលខែនេះ": { en: "Revenue this month", 'zh-CN': "本月收入" },
-  "ស្វែងរកលេខបញ្ជាទិញ ឈ្មោះ ឬទូរស័ព្ទ...": { en: "Search order no., name or phone...", 'zh-CN': "搜索订单号、姓名或电话..." },
-  "រយៈពេល៖": { en: "Period:", 'zh-CN': "期间：" },
-  "7 ថ្ងៃចុងក្រោយ": { en: "Last 7 days", 'zh-CN': "最近7天" },
-  "30 ថ្ងៃចុងក្រោយ": { en: "Last 30 days", 'zh-CN': "最近30天" },
-  "90 ថ្ងៃចុងក្រោយ": { en: "Last 90 days", 'zh-CN': "最近90天" },
-  "ការទូទាត់៖": { en: "Payment:", 'zh-CN': "付款：" },
   "បានបង់": { en: "Paid", 'zh-CN': "已付款" },
   "មិនទាន់បង់": { en: "Unpaid", 'zh-CN': "未付款" },
   "បង់ពេលទទួល": { en: "Pay on delivery", 'zh-CN': "货到付款" },
   "រង់ចាំផ្ទៀងផ្ទាត់": { en: "Awaiting check", 'zh-CN': "待核实" },
-  "បានសងវិញ": { en: "Refunded", 'zh-CN': "已退款" },
   "លេខ": { en: "No.", 'zh-CN': "编号" },
   "ការទូទាត់": { en: "Payment", 'zh-CN': "付款" },
-  "ទាញយក Excel": { en: "Download Excel", 'zh-CN': "下载 Excel" },
   "KHQR / ផ្ទេរប្រាក់": { en: "KHQR / bank transfer", 'zh-CN': "KHQR / 银行转账" },
   "ប្រាក់សុទ្ធពេលទទួល": { en: "Cash on delivery", 'zh-CN': "货到付款" },
   "ថែម៖": { en: "Gift:", 'zh-CN': "赠品：" },
   "វិធី": { en: "Method", 'zh-CN': "方式" },
   "ថ្ងៃបញ្ជាទិញ": { en: "Order date", 'zh-CN': "下单日期" },
-  "បោះពុម្ព": { en: "Print", 'zh-CN': "打印" },
   "ចម្លង": { en: "Copy", 'zh-CN': "复制" },
   "ចម្លងលេខ": { en: "Copy number", 'zh-CN': "复制号码" },
   "បានចម្លង": { en: "Copied", 'zh-CN': "已复制" },
   "បោះបង់ការបញ្ជាទិញ": { en: "Cancel order", 'zh-CN': "取消订单" },
-  "តើអ្នកចង់បោះបង់ការបញ្ជាទិញនេះមែនទេ?": { en: "Cancel this order?", 'zh-CN': "确定取消此订单吗？" },
-  "មិនមានការបញ្ជាទិញក្នុងបញ្ជីនេះទេ": { en: "No orders in this list", 'zh-CN': "此列表中没有订单" },
-  "សាកប្តូរតម្រង ឬរយៈពេល": { en: "Try another filter or period", 'zh-CN': "请尝试其他筛选或期间" },
   "ភ្ជាប់តាំងពី": { en: "Linked since", 'zh-CN': "关联于" },
   "បានភ្ជាប់": { en: "Connected", 'zh-CN': "已连接" },
   "ជូនដំណឹងតាម Telegram": { en: "Telegram notifications", 'zh-CN': "Telegram 通知" },
@@ -2572,8 +2257,6 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "បញ្ជាក់ការបញ្ជាទិញ · ទទួលយក · កំពុងដឹក · បានបញ្ចប់": { en: "Confirmation · accepted · shipping · completed", 'zh-CN': "下单确认 · 已接受 · 配送中 · 已完成" },
   "ការបញ្ជាទិញថ្មីក្នុងហាងខ្ញុំ": { en: "New orders in my shop", 'zh-CN': "我店铺的新订单" },
   "មានប៊ូតុង «ទទួលយក» ក្នុង Telegram ភ្លាម": { en: "With an «Accept» button right in Telegram", 'zh-CN': "在 Telegram 中直接「接受」" },
-  "សំណើតថ្លៃថ្មី": { en: "New price offers", 'zh-CN': "新的议价" },
-  "ពេលអ្នកទិញស្នើតថ្លៃ": { en: "When a buyer makes an offer", 'zh-CN': "买家议价时" },
   "បើក Bot ក្នុង Telegram": { en: "Open the bot in Telegram", 'zh-CN': "在 Telegram 中打开机器人" },
   "ផ្តាច់": { en: "Disconnect", 'zh-CN': "断开" },
   "តាមដានការបញ្ជាទិញតាម Telegram": { en: "Track orders on Telegram", 'zh-CN': "在 Telegram 跟踪订单" },
@@ -2613,8 +2296,6 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "កែ": { en: "Edit", 'zh-CN': "编辑" },
   "បន្ថែមអាសយដ្ឋាន": { en: "Add address", 'zh-CN': "添加地址" },
   "រក្សាទុកអាសយដ្ឋាន ដើម្បីរើសម្តងបាន ពេលបញ្ជាទិញ។": { en: "Save an address to pick it in one tap at checkout.", 'zh-CN': "保存地址，下单时一键选择。" },
-  "មិនទាន់តាមដានហាងណាទេ": { en: "You don't follow any shops yet", 'zh-CN': "还没有关注任何店铺" },
-  "ចុច «តាមដាន» នៅទំព័រហាង ដើម្បីឃើញទំនិញថ្មីៗរបស់ហាងនោះនៅទីនេះ។": { en: "Tap «Follow» on a shop page to see its new products here.", 'zh-CN': "在店铺页点「关注」，即可在这里看到新品。" },
   "ទំនិញក្នុងការបញ្ជាទិញនេះលែងមានលក់ ឬអស់ស្តុកហើយ។": { en: "The items in this order are no longer for sale or out of stock.", 'zh-CN': "此订单的商品已下架或缺货。" },
   "បានដាក់ចូលកន្ត្រក": { en: "Added to cart", 'zh-CN': "已加入购物车" },
   "លុបអាសយដ្ឋាន": { en: "Delete address", 'zh-CN': "删除地址" },
@@ -2634,36 +2315,17 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "បើក Bot": { en: "Open bot", 'zh-CN': "打开机器人" },
   "ភ្ជាប់": { en: "Connect", 'zh-CN': "连接" },
   "ការជូនដំណឹង": { en: "Notifications", 'zh-CN': "通知" },
-  "កែប្រែប្រកាស": { en: "Edit post", 'zh-CN': "编辑帖子" },
   "មិនទាន់មាន": { en: "Not set", 'zh-CN': "未设置" },
-  "ការណែនាំហាង": { en: "About the shop", 'zh-CN': "店铺介绍" },
-  "សូមបញ្ចូលឈ្មោះហាង។": { en: "Please enter the shop name.", 'zh-CN': "请输入店铺名称。" },
   "ផ្ទាំងគ្រប់គ្រងហាង": { en: "Shop dashboard", 'zh-CN': "店铺管理" },
   "ហាងរបស់ខ្ញុំ": { en: "My shop", 'zh-CN': "我的店铺" },
-  "ត្រូវធ្វើ": { en: "To do", 'zh-CN': "待办" },
   "ស្ថានភាពស្តុក": { en: "Stock status", 'zh-CN': "库存状态" },
-  "ផលិតផលមានអ្នកមើលច្រើន": { en: "Most viewed products", 'zh-CN': "浏览最多的商品" },
   "ការបញ្ជាទិញថ្មី": { en: "New orders", 'zh-CN': "新订单" },
-  "សំណើតថ្លៃរង់ចាំឆ្លើយ": { en: "Offers waiting for reply", 'zh-CN': "待回复的议价" },
-  "គ្មានអ្វីត្រូវធ្វើទេ · ហាងរបស់អ្នករៀបរយ": { en: "Nothing to do · your shop is all set", 'zh-CN': "暂无待办 · 店铺一切正常" },
-  "ជ្រើសទាំងអស់ដែលអាច Renew": { en: "Select all renewable", 'zh-CN': "全选可续期商品" },
-  "រង់ចាំឆ្លើយ": { en: "Waiting", 'zh-CN': "待回复" },
   "កំពុងរៀបចំ": { en: "Preparing", 'zh-CN': "备货中" },
   "កំពុងដឹក": { en: "Shipping", 'zh-CN': "配送中" },
   "បានបញ្ចប់": { en: "Completed", 'zh-CN': "已完成" },
   "បានបោះបង់": { en: "Cancelled", 'zh-CN': "已取消" },
-  "មិនទាន់មានសំណើតថ្លៃទេ": { en: "No offers yet", 'zh-CN': "暂无议价" },
-  "ពេលអ្នកទិញស្នើតថ្លៃ វានឹងបង្ហាញនៅទីនេះ": { en: "Offers from buyers will show here", 'zh-CN': "买家的议价会显示在这里" },
   "មិនទាន់មានការបញ្ជាទិញទេ": { en: "No orders yet", 'zh-CN': "暂无订单" },
-  "ការបញ្ជាទិញថ្មីនឹងបង្ហាញនៅទីនេះ": { en: "New orders will show here", 'zh-CN': "新订单会显示在这里" },
-  "មិនមានទំនិញក្នុងបញ្ជីនេះទេ": { en: "No products in this list", 'zh-CN': "此列表中没有商品" },
   "មិនទាន់មានផលិតផលទេ": { en: "No products yet", 'zh-CN': "暂无商品" },
-  "សាកប្តូរតម្រង ឬពាក្យស្វែងរក": { en: "Try another filter or search", 'zh-CN': "请尝试其他筛选或搜索词" },
-  "ចុច «បន្ថែមផលិតផល» ដើម្បីចាប់ផ្តើមលក់": { en: "Tap «Add product» to start selling", 'zh-CN': "点击「添加商品」开始销售" },
-  "អ្នកអាចបន្តដាក់លក់បានធម្មតា។ ផ្ទៀងផ្ទាត់ ដើម្បីទទួលបានសញ្ញា ✓ និងការទុកចិត្តពីអ្នកទិញ។": { en: "You can keep selling. Verify to get the ✓ badge and more buyer trust.", 'zh-CN': "您可以继续销售。完成认证可获得 ✓ 标志和买家信任。" },
-  "ពិន្ទុផ្កាយមធ្យម": { en: "Average rating", 'zh-CN': "平均评分" },
-  "លក់បានជោគជ័យ": { en: "Completed sales", 'zh-CN': "成交数" },
-  "បន្តសុពលភាព · ៧ ថ្ងៃ": { en: "Renew · 7 days", 'zh-CN': "续期 · 7 天" },
 
 });
 
@@ -2890,7 +2552,6 @@ const state = {
   telegramAuthPending: false,
   myOrders: [],
   myPosts: [],
-  myPostEditing: null,
 
   // Seller
   sellerProductCache: [],
@@ -3570,10 +3231,6 @@ const isSellerAccount = () => false;
 const shopAccount = () => null;
 const accountDisplayName = () => shopAccount()?.store_name || profileName();
 const accountAvatarUrl = () => { const shop = shopAccount(); return shop ? (shop.store_logo_url || '') : (state.me?.profile?.avatar_url || ''); };
-async function openShopSettings() {
-  await showView('seller');
-  document.querySelector('[data-seller-tab="shop"]')?.click();
-}
 const isVerifiedSeller = () => state.me?.vendor?.status === 'approved';
 const isInternalAuthEmail = (email) => /@auth\.houtly\.invalid$/i.test(String(email || '').trim());
 const profileName = () => state.me?.profile?.display_name || state.session?.user?.user_metadata?.display_name || (isInternalAuthEmail(state.session?.user?.email) ? '' : state.session?.user?.email?.split('@')[0]) || 'គណនីអ្នកប្រើប្រាស់';
@@ -3696,7 +3353,6 @@ async function refreshSession(onSession) {
 
   syncHeader();
   applyMaintenanceUI();
-  if (state.session) void syncVendorPresence();
   invAfterSession();
   if (state.session && state.sitePresenceStarted) void sendSitePresence();  // signed in: count this person now
   return Boolean(state.session);
@@ -3881,7 +3537,7 @@ document.addEventListener('click', event => {
   state.scrollSaveTimer = setTimeout(() => { state.scrollSaveTimer = null; saveRouteStateSnapshot(); }, 100);
 }, true);
 function showView(name, options = {}) {
-  if (name === 'seller') name = 'home';
+  if (name === 'seller' || name === 'store') name = 'home';  // one shop: no seller pages (13.18)
   if (PRIVATE_VIEWS.includes(name) && (state.session || options.optimistic)) window.HoutlyPrivate.attach();
   const previousView = document.querySelector('.view.active')?.id?.replace(/^view-/, '') || '';
   if (name !== 'product' && typeof closeProductSheet === 'function') closeProductSheet();
@@ -3901,7 +3557,6 @@ function showView(name, options = {}) {
       state.searchTerm = ''; if ($('searchInput')) $('searchInput').value = '';
       state.categoryUnsortedOnly = false;
       $('view-category')?.classList.remove('is-subcategory-page');
-      setListingType('all');
     }
     // Also restore the Home layout when returning from a product/detail route.
     restoreCategoryLayoutToHome();
@@ -3917,10 +3572,6 @@ function showView(name, options = {}) {
     if (name === 'admin' && !isStaff()) {
       if (options.fromHistory) name = 'home';
       else { toast('មុខងារនេះសម្រាប់អ្នកគ្រប់គ្រងប៉ុណ្ណោះ។', 'error'); return Promise.resolve(false); }
-    }
-    if (name === 'seller') {
-      if (options.fromHistory) name = 'home';
-      else { toast('Houtly ជាហាងផ្លូវការតែមួយ។ មិនមានគណនីអ្នកលក់ទេ។', 'warning'); return Promise.resolve(false); }
     }
   }
 
@@ -3945,11 +3596,7 @@ function showView(name, options = {}) {
   const routeHash = name === 'category'
     ? categoryRoute(state.activeCategory, state.activeSubcategory)
     : name === 'product'
-    ? (state.currentProduct?.listing_type && ['job', 'real_estate'].includes(state.currentProduct.listing_type)
-      ? 'product/' + encodeURIComponent(state.currentProduct.listing_type) + '/' + encodeURIComponent(state.currentProduct.id)
-      : (state.currentProduct?.id ? 'product/' + encodeURIComponent(state.currentProduct.id) : (options.optimistic ? appRouteFromLocation() : 'product')))
-    : name === 'store'
-      ? (state.currentStoreId ? 'store/' + encodeURIComponent(state.currentStoreId) : (options.optimistic ? appRouteFromLocation() : 'store'))
+      ? (state.currentProduct?.id ? 'product/' + encodeURIComponent(state.currentProduct.id) : (options.optimistic ? appRouteFromLocation() : 'product'))
       : name;
 
   try {
@@ -3968,11 +3615,9 @@ function showView(name, options = {}) {
   const tasks = [];
   if (!options.deferLoad) {
     if (name === 'profile') tasks.push(renderProfile());
-    if (name === 'seller') tasks.push(renderSeller());
     if (name === 'stock') tasks.push(renderStockApp());
     if (name === 'admin') tasks.push(renderAdmin());
     if (name === 'product') tasks.push(Promise.resolve().then(() => renderProductDetail()));
-    if (name === 'store') tasks.push(Promise.resolve().then(() => renderStorefront()));
   }
   return Promise.all(tasks).then(() => true);
 }
@@ -4059,7 +3704,6 @@ function syncHeader() {
 
   window.HoutlySignboard?.syncMenu?.();
   // Seller chat is retired: the customer-to-Admin chat opens from the header, the phone bar and product pages.
-  $('supportChatLauncher')?.classList.add('hidden');
   document.body.classList.toggle('is-shop-account', Boolean(logged && shopAccount()));
   $('navName').textContent = logged ? accountDisplayName() : 'ភ្ញៀវ';
   $('menuUserName').textContent = logged ? accountDisplayName() : 'សួស្តី!';
@@ -4082,7 +3726,6 @@ function syncHeader() {
 
   const menu = $('profileMenu');
   // Shop accounts: «គណនីរបស់ខ្ញុំ» is already the shop (with «គ្រប់គ្រងហាង» on the account page), so no second item.
-  menu.querySelector('[data-action="seller-dashboard"]')?.classList.toggle('hidden', !seller);
   menu.querySelector('[data-action="admin"]')?.classList.toggle('hidden', !admin);
   menu.querySelector('[data-action="profile"]').classList.toggle('hidden', !logged);
 
@@ -4658,18 +4301,6 @@ function placeCategoryPath() {
   else if (path.parentElement !== page) page.prepend(path);
 }
 wideCategory.addEventListener('change', placeCategoryPath);
-function verifiedStoreBadge(vendorId, showKhmerLabel = false) {
-  const id = String(vendorId || '');
-  const onlineClass = id && state.vendorPresenceIds.has(id) ? ' is-online' : '';
-  const label = showKhmerLabel ? '<span class="verified-store-label">បានផ្ទៀងផ្ទាត់</span>' : '';
-  const points = Array.from({ length: 24 }, (_, idx) => {
-    const angle = (-90 + idx * 15) * Math.PI / 180;
-    const radius = idx % 2 === 0 ? 10.7 : 9.45;
-    return `${idx === 0 ? 'M' : 'L'}${(12 + Math.cos(angle) * radius).toFixed(2)} ${(12 + Math.sin(angle) * radius).toFixed(2)}`;
-  }).join(' ') + ' Z';
-
-  return `<span class="verified-store-badge${onlineClass}" data-vendor-id="${esc(id)}"><span class="badge-container" tabindex="0" aria-label="បានផ្ទៀងផ្ទាត់"><svg class="verified-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${points}" fill="currentColor" stroke="currentColor" stroke-width=".45" stroke-linejoin="round"/><path d="m7.8 12.2 2.7 2.7 5.8-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="badge-tooltip" role="tooltip">បានផ្ទៀងផ្ទាត់</span></span></span>${label}`;
-}
 
 function displayProductCode(product = {}) {
   const savedCode=String(product.product_code||'').trim();
@@ -5529,12 +5160,8 @@ function onProductCardClick(e) {
   if(copyId){e.preventDefault();e.stopPropagation();void copyProductCode(copyId);return;}
   const listingHeart = e.target.closest('[data-action="save-listing"]');
   if (listingHeart) { e.preventDefault(); e.stopPropagation(); void toggleSave(listingHeart.dataset.saveType, listingHeart.dataset.saveId, listingHeart).catch(() => {}); return; }
-  const otherListing = e.target.closest('[data-action="view-listing"]');
-  if (otherListing) { openMarketplaceListing(otherListing.dataset.type, otherListing.dataset.id, { sourceElement: otherListing }); return; }
   const heart = e.target.closest('[data-action="save"]');
   if (heart) { e.preventDefault(); e.stopPropagation(); Promise.resolve(saveAction(heart.dataset.id, heart)); return; }
-  const store = e.target.closest('[data-action="store"]');
-  if (store) { e.preventDefault(); e.stopPropagation(); void openStorefront(store.dataset.vendorId); return; }
   const view = e.target.closest('[data-action="view"]');
   if (view) void openProduct(view.dataset.id, { sourceElement: view });
 }
@@ -6035,32 +5662,7 @@ function setCategory(category) {
   void loadProducts();
 }
 
-function setListingType(type) {
-  state.activeSpecFilters = {};
-  state.activeSubcategory = 'all';
-  state.activeDetailType = 'all';
-  state.specPriceMin = '';
-  state.specPriceMax = '';
-  state.activeListingType = 'product';
-  state.activeCategory = 'computer_accessories';
-  updateMarketplaceCategoryHeading();
-  document.querySelectorAll('[data-category]').forEach((b) => b.classList.toggle('active', b.dataset.category === 'all'));
-  document.querySelectorAll('[data-listing-type]').forEach((b) => b.classList.toggle('active', b.dataset.listingType === state.activeListingType));
-  document.querySelectorAll('[data-property-type]').forEach((b) => b.classList.toggle('active', b.dataset.propertyType === state.activeSubcategory));
-  void loadProducts();
-}
 
-function setPropertyType(type) {
-  const selected=resolveMarketplaceSubcategory('property',type);
-  if(!selected) return;
-  state.activeSubcategory=selected.value;
-  document.querySelectorAll('[data-property-type]').forEach((b) => b.classList.toggle('active', b.dataset.propertyType === state.activeSubcategory));
-  if (document.querySelector('.view.active')?.id === 'view-category' && state.activeCategory === 'property') {
-    syncAppRoute(categoryRoute('property',state.activeSubcategory));
-    renderCategoryPage('property');
-  }
-  void loadProducts();
-}
 
 // Stock is an availability flag: a product stays in stock until the seller marks it out of stock.
 function isInStock(value, quantity = null) {
@@ -6073,18 +5675,10 @@ function stockQuantityOf(item) {
   const q = item?.stock_quantity;
   return q === undefined || q === null || q === '' ? null : Number(q);
 }
-function stockQuantityInputMarkup(attrs, value) {
-  const v = value === undefined || value === null || value === '' ? '' : String(Number(value));
-  return '<input ' + attrs + ' type="number" min="0" step="1" inputmode="numeric" placeholder="មិនកំណត់" value="' + v + '">';
-}
 // Form value -> API value ('' means unlimited).
 function stockQuantityPayload(value) {
   const v = String(value ?? '').trim();
   return v === '' ? null : Math.max(0, Math.floor(Number(v)) || 0);
-}
-function stockSelectMarkup(attrs, value) {
-  const inStock = isInStock(value);
-  return '<select ' + attrs + '><option value="1"' + (inStock ? ' selected' : '') + '>មានស្តុក</option><option value="0"' + (inStock ? '' : ' selected') + '>អស់ស្តុក</option></select>';
 }
 
 // Buyer reviews: rating summary with bars, buyers' photos, filter, review cards with photos.
@@ -6625,84 +6219,6 @@ function persistDetailPageRoute(context) {
   } catch {}
 }
 
-async function openMarketplaceListing(type, id, options = {}) {
-  if (type === 'real_estate') {
-    void showView('home');
-    return false;
-  }
-  if (document.body.classList.contains('product-transition-lock')) return false;
-  // Opened from «similar» on a detail page (the detail view is already showing).
-  const fromDetailPage = Boolean($('view-product')?.classList.contains('active')) && !options.fromHistory;
-  if (!id || type !== 'real_estate') return false;
-  const transitionSource = (options.fromHistory || options.routeSyncNavigationId != null)
-    ? null : (options.transitionSource || captureProductDetailTransitionSource(options.sourceElement));
-  clearProductDetailTransition();
-  if (transitionSource && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-    document.body.classList.add('product-transition-lock');
-  }
-  const cachedItem = state.products.find(row => row.listing_type === type && String(row.id) === String(id));
-  const context = createDetailPageContext(type, id, { ...options, transitionSource }, cachedItem);
-  if (!context) { clearProductDetailTransition(); return false; }
-  const { listingId, detailKey, isCurrent } = context;
-
-  const shellReady = await showDetailPageShell(context);
-  recordRecentlyViewed(type, listingId);
-    if (!shellReady || !isCurrent()) {
-    if (!isCurrent()) clearProductDetailTransition();
-    return false;
-  }
-  persistDetailPageRoute(context);
-
-  // Speed: the card already holds this listing (same rows as the list API), so show it at once and
-  // refresh from the server in the background; only a deep link has to wait for the request.
-  const showListing = item => {
-    state.currentMarketplaceListing = item;
-    state.currentProduct = item;
-    state.detailHydratedKey = detailKey;
-    renderProductDetail();
-    if (options.restoreScrollY != null) restoreRouteScroll({ scrollY: options.restoreScrollY });
-  };
-  // "Similar" lists come from recentJobs / recentProperties; until the refresh lands, use what the page already has.
-  const similarKey = 'recentProperties';
-  if (!(state[similarKey] || []).length) state[similarKey] = state.products.filter(row => row.listing_type === type);
-  const similarCountAtFirstRender = (state[similarKey] || []).length;
-  // Until the list arrives, the «similar» section shows placeholders (like products) instead of nothing.
-  state.similarLoadingType = type;
-  // Opened from «similar» on a detail page: show the loading placeholders first (like products),
-  // then the listing - as soon as fresh data arrives, or after 450ms from what we already have.
-  const holdUntil = fromDetailPage ? Date.now() + 450 : 0;
-  let latestItem = null, holdTimer = 0;
-  const present = item => {
-    latestItem = item;
-    const wait = holdUntil - Date.now();
-    if (wait <= 0) { showListing(item); return; }
-    if (!holdTimer) holdTimer = setTimeout(() => { if (isCurrent() && latestItem) showListing(latestItem); }, wait);
-  };
-  if (fromDetailPage) window.scrollTo({ top: 0, behavior: 'instant' });
-  if (cachedItem) present({ ...cachedItem, listing_type: type });
-  try {
-    const result = await api('/api/marketplace/listings?limit=100&type=' + encodeURIComponent(type)).finally(() => { if (state.similarLoadingType === type) state.similarLoadingType = null; });
-    if (!isCurrent()) return Boolean(cachedItem);
-        if (type === 'real_estate') state.recentProperties = result.data || [];
-    const freshItem = (result.data || []).find(row => String(row.id) === listingId);
-    if (!freshItem && !cachedItem) throw new Error('មិនមានព័ត៌មានប្រកាសនេះទេ។');
-    const merged = { ...(cachedItem || {}), ...(freshItem || {}), listing_type: type };
-    if (!isCurrent()) return Boolean(cachedItem);
-    if (!cachedItem || JSON.stringify(merged) !== JSON.stringify(state.currentProduct) || (result.data || []).length !== similarCountAtFirstRender || !similarCountAtFirstRender || holdTimer) present(merged);
-    return true;
-  } catch (error) {
-    if (!isCurrent()) return false;
-    if (!cachedItem) {
-      clearProductDetailTransition();
-      toast(error.message || 'មិនអាចបើកព័ត៌មានប្រកាសបានទេ។', 'error');
-      void showView('home');
-      return false;
-    }
-    // The request failed, but the listing from the card is already on screen.
-    console.warn('Could not refresh listing:', error);
-    return true;
-  }
-}
 
 // Start loading a product (and its seller's ratings) as soon as the pointer rests on or presses its
 // card, so the detail page is often ready by the time the click lands. Entries live 20 seconds.
@@ -6908,135 +6424,7 @@ function buyerSafetyTips() {
   const tips = (state.siteBranding?.buyerSafetyTips || []).map(tip => String(tip || '').trim()).filter(Boolean);
   return tips.length ? tips : DEFAULT_BUYER_SAFETY_TIPS;
 }
-function setImageGalleryBlur(target, url) {
-  if (!target || !url) return;
-  target.style.setProperty('--gallery-bg', 'url("' + String(url).replace(/["\\]/g, '\\$&') + '")');
-}
 
-// Share sheet: Facebook, Telegram, WhatsApp, WeChat, Messenger-free "more" (phone share) and copy link.
-const SHARE_GLYPHS = {
-  facebook: '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z"/></svg>',
-  telegram: '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M20.7 4.3 3.4 11c-1.2.5-1.2 1.2-.2 1.5l4.4 1.4 1.7 5.2c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.1-2.1 4.5 3.3c.8.5 1.4.2 1.6-.8l2.9-13.6c.3-1.2-.4-1.7-1.4-1.3ZM8.6 13.6l9.5-6c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.4-1.6-4.9Z"/></svg>',
-  whatsapp: '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.5 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5Zm0 17.1c-1.4 0-2.8-.4-4-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 19.6Zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.6-.4Z"/></svg>',
-  wechat: '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M9 4C5.1 4 2 6.6 2 9.8c0 1.8 1 3.4 2.6 4.5l-.6 2 2.3-1.2c.8.2 1.7.4 2.7.4h.4a5.6 5.6 0 0 1-.2-1.5c0-3.2 3-5.7 6.7-5.7h.4C15.7 5.7 12.6 4 9 4Zm-2.4 4.4a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Zm4.8 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8ZM22 14c0-2.7-2.6-4.8-5.9-4.8s-5.9 2.1-5.9 4.8 2.6 4.8 5.9 4.8c.7 0 1.4-.1 2-.3l1.9 1-.5-1.7c1.5-.9 2.5-2.3 2.5-3.8Zm-7.8-.8a.7.7 0 1 1 0-1.5.7.7 0 0 1 0 1.5Zm3.8 0a.7.7 0 1 1 0-1.5.7.7 0 0 1 0 1.5Z"/></svg>'
-};
-function openShareSheet({ url, title }) {
-  document.getElementById('shareSheet')?.remove();
-  const text = String(title || '');
-  const enc = encodeURIComponent;
-  const targets = [
-    ['facebook', 'Facebook', '#1877F2', 'https://www.facebook.com/sharer/sharer.php?u=' + enc(url)],
-    ['telegram', 'Telegram', '#229ED9', 'https://t.me/share/url?url=' + enc(url) + '&text=' + enc(text)],
-    ['whatsapp', 'WhatsApp', '#25D366', 'https://wa.me/?text=' + enc(text ? text + ' ' + url : url)],
-    ['wechat', 'WeChat', '#07C160', '']
-  ];
-  const sheet = document.createElement('div');
-  sheet.id = 'shareSheet';
-  sheet.className = 'share-sheet';
-  sheet.innerHTML = `<div class="share-sheet-backdrop" data-share-close></div>
-    <div class="share-sheet-panel" role="dialog" aria-modal="true" aria-label="ចែករំលែក">
-      <div class="share-sheet-head"><b>ចែករំលែក</b><button type="button" class="share-sheet-x" data-share-close aria-label="បិទ">${ic('x', 20)}</button></div>
-      <div class="share-sheet-grid">
-        ${targets.map(([key, label, color, href]) => `<button type="button" class="share-sheet-item" data-share-to="${key}" data-href="${esc(href)}"><span class="share-sheet-icon" style="background:${color}">${SHARE_GLYPHS[key]}</span><span>${label}</span></button>`).join('')}
-        ${navigator.share ? `<button type="button" class="share-sheet-item" data-share-to="more"><span class="share-sheet-icon is-plain">${ic('share', 22)}</span><span>ផ្សេងទៀត</span></button>` : ''}
-      </div>
-      <div class="share-sheet-link"><input type="text" readonly value="${esc(url)}" aria-label="តំណ"><button type="button" data-share-to="copy">${ic('clipboard', 16)} ចម្លងតំណ</button></div>
-    </div>`;
-  const close = () => { sheet.classList.remove('open'); setTimeout(() => sheet.remove(), 200); document.removeEventListener('keydown', onKey); };
-  const onKey = event => { if (event.key === 'Escape') close(); };
-  const copy = async message => {
-    try { await navigator.clipboard.writeText(url); toast(message || 'បានចម្លង តំណ រួចរាល់!'); }
-    catch { const input = sheet.querySelector('.share-sheet-link input'); input.select(); document.execCommand?.('copy'); toast(message || 'បានចម្លង តំណ រួចរាល់!'); }
-  };
-  sheet.addEventListener('click', async event => {
-    if (event.target.closest('[data-share-close]')) { close(); return; }
-    const button = event.target.closest('[data-share-to]');
-    if (!button) return;
-    const to = button.dataset.shareTo;
-    if (to === 'copy') { await copy(); return; }
-    if (to === 'more') { try { await navigator.share({ title: text, url }); close(); } catch {} return; }
-    // WeChat has no web share link: copy the link (or use the phone's share menu) and open WeChat.
-    if (to === 'wechat') {
-      if (navigator.share && window.matchMedia('(max-width: 860px)').matches) { try { await navigator.share({ title: text, url }); close(); return; } catch {} }
-      await copy('បានចម្លងតំណ · បិទភ្ជាប់ក្នុង WeChat');
-      return;
-    }
-    window.open(button.dataset.href, '_blank', 'noopener,noreferrer');
-    close();
-  });
-  document.addEventListener('keydown', onKey);
-  document.body.appendChild(sheet);
-  requestAnimationFrame(() => sheet.classList.add('open'));
-}
-function bindListingDetailActions(root, item) {
-  // Keep a stable map skeleton visible until the embedded map reports that it has loaded.
-  root.querySelectorAll('.detail-map-frame iframe[data-detail-map]').forEach(iframe => {
-    const frame = iframe.closest('.detail-map-frame');
-    if (!frame || iframe.dataset.mapStateBound === 'true') return;
-    iframe.dataset.mapStateBound = 'true';
-    const fallback = frame.querySelector('.detail-map-fallback');
-    let settled = false;
-    const showLoaded = () => {
-      settled = true;
-      clearTimeout(loadTimeout);
-      frame.classList.add('is-loaded');
-      frame.classList.remove('is-error');
-      if (fallback) fallback.hidden = true;
-    };
-    const showError = () => {
-      if (settled) return;
-      settled = true;
-      frame.classList.add('is-error');
-      if (fallback) fallback.hidden = false;
-    };
-    const loadTimeout = setTimeout(showError, 15000);
-    iframe.addEventListener('load', showLoaded, { once: true });
-    iframe.addEventListener('error', showError, { once: true });
-  });
-  // Shared job and real-estate galleries should open the same full-screen photo viewer as job albums.
-  const listingMainImage = item.listing_type !== 'product'
-    ? root.querySelector('.product-listing-main-image')
-    : null;
-  const listingGalleryStage = listingMainImage?.closest('.product-gallery-stage');
-  if (listingMainImage) setImageGalleryBlur(listingGalleryStage, listingMainImage.currentSrc || listingMainImage.src);
-  const jobAlbumMain = root.querySelector('.job-album-main');
-  if (jobAlbumMain) setImageGalleryBlur(jobAlbumMain, jobAlbumMain.querySelector('img')?.currentSrc || jobAlbumMain.querySelector('img')?.src);
-  listingMainImage?.addEventListener('click', () => {
-    const imageUrls = [
-      listingMainImage.currentSrc || listingMainImage.src,
-      ...Array.from(root.querySelectorAll('[data-shared-listing-image] img'), image => image.currentSrc || image.src)
-    ].filter(Boolean);
-    const currentUrl = listingMainImage.currentSrc || listingMainImage.src;
-    const uniqueUrls = [...new Set(imageUrls)];
-    openReviewPhotoViewer(uniqueUrls, Math.max(0, uniqueUrls.indexOf(currentUrl)));
-  });
-  root.querySelectorAll('[data-detail-action]').forEach(button => button.addEventListener('click', async () => {
-    const action = button.dataset.detailAction;
-    if (action === 'map') {
-      const url = button.dataset.mapUrl || '';
-      try { const parsed = new URL(url); if (parsed.protocol === 'https:' && (parsed.hostname.endsWith('google.com') || parsed.hostname.endsWith('goo.gl'))) window.open(url, '_blank', 'noopener,noreferrer'); else toast('Google Maps តំណ មិនត្រឹមត្រូវ។','warning'); } catch { toast('Google Maps តំណ មិនត្រឹមត្រូវ។','warning'); }
-      return;
-    }
-    if (action === 'share') {
-      const route = item.listing_type === 'product' ? 'product/' + encodeURIComponent(item.id) : 'product/' + encodeURIComponent(item.listing_type) + '/' + encodeURIComponent(item.id);
-      openShareSheet({ url: location.origin + appPathForRoute(route), title: item.title || 'Houtly' });
-      return;
-    }
-    if (!requireLogin()) return;
-    if (action === 'save') {
-      void toggleSave(item.listing_type, item.id, button).catch(() => {});
-      return;
-    }
-    if (action === 'report') {
-      const reason = await appDialog({ mode:'prompt', title:'រាយការណ៍ប្រកាស', message:'សូមបញ្ជាក់មូលហេតុដែលអ្នកចង់រាយការណ៍ ដើម្បីឱ្យអ្នកលក់អាចពិនិត្យបានត្រឹមត្រូវ។', placeholder:'ឧ. ព័ត៌មានមិនត្រឹមត្រូវ ឬសង្ស័យថាបោកប្រាស់...' });
-      if (!reason || !reason.trim()) return;
-      button.disabled = true;
-      try { await api('/api/listing-reports',{method:'POST',body:JSON.stringify({listing_type:item.listing_type,id:item.id,reason:reason.trim()})}); toast('បានផ្ញើរបាយការណ៍ទៅអ្នកលក់រួចរាល់។'); }
-      catch(error){ toast(error.message || 'មិនអាចរាយការណ៍បានទេ។','error'); }
-      finally { button.disabled = false; }
-    }
-  }));
-}
 function listingSaveButtonAttrs(item) {
   const saved = isItemSaved(item.listing_type, item.id);
   return `data-detail-action="save" data-save-type="${esc(item.listing_type)}" data-save-id="${esc(item.id)}" aria-pressed="${saved}" class="${saved ? 'is-saved saved' : ''}"`;
@@ -7285,8 +6673,6 @@ function bindRelatedProducts() {
     if (save) { e.preventDefault(); e.stopPropagation(); Promise.resolve(saveAction(save.dataset.id, save)); return; }
     const view = e.target.closest('[data-action="view"]');
     if (view) { void openProduct(view.dataset.id, { sourceElement: view }); return; }
-    const store = e.target.closest('[data-action="store"]');
-    if (store) void openStorefront(store.dataset.vendorId);
   });
 }
 // A page load shows the product before the shop list is in: «ទំនិញស្រដៀងគ្នា» joins it then, the rest is not drawn again.
@@ -7534,7 +6920,6 @@ function renderProductDetail(options = {}) {
     state.currentVariantId = variant.id;
     renderProductDetail();
   }));
-  bindListingDetailActions($('productDetail'), {...p,listing_type:'product'});
   $('productDetail').querySelector('[data-product-crumb="home"]')?.addEventListener('click', () => void showView('home'));
   $('productDetail').querySelector('[data-product-crumb="category"]')?.addEventListener('click', () => openCategoryPage(p.category, 'all'));
   $('productDetail').querySelector('[data-product-crumb="sub"]')?.addEventListener('click', () => openCategoryPage(p.category, inferMarketplaceSubcategory(p) || 'all'));
@@ -7708,7 +7093,6 @@ function renderProductDetail(options = {}) {
   $('productDetail').querySelectorAll('[data-product-action]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const kind = btn.dataset.productAction;
-      if (kind === 'store' && v.id) void openStorefront(v.id);
       const qty = Math.max(1, Number(document.querySelector('#productDetail [data-product-qty-value]')?.textContent) || 1);
       if (kind === 'buy') {
         if (qty === 1) openCheckout(p);
@@ -7721,13 +7105,6 @@ function renderProductDetail(options = {}) {
       }
       if (kind === 'cart') addToCart(p, { variant: selectedVariant, price: effectivePrice, quantity: qty });
       if (kind === 'save') Promise.resolve(saveAction(p.id, btn));
-      if (kind === 'offer') {
-        if (!requireLogin()) return;
-        state.currentOfferProduct = {...p, price: effectivePrice, variant_id: selectedVariant?.id || null};
-        $('offerProductName').textContent = `${p.title} · ${money(effectivePrice)}`;
-        $('offerAmount').value = effectivePrice;
-        openModal('offerModal');
-      }
       // Seller chat is retired (Note.md 13.18): product questions go to the customer-to-Admin support chat.
       if (kind === 'chat') void window.openHoutlySupportChat?.({ product: p });
     });
@@ -7781,438 +7158,13 @@ function closeProductLightbox() {
 /* --------------------------------------------------------------------------
    9. Storefront View
    -------------------------------------------------------------------------- */
-async function openStorefront(vendorId, options = {}) {
-  if (!vendorId) { toast('មិនមានព័ត៌មានហាងនេះទេ។', 'warning'); return false; }
-  const storeId = String(vendorId);
-  const isCurrent = () => options.routeSyncNavigationId == null || options.routeSyncNavigationId === state.routeSyncNavigationId;
-  Object.assign(state, {
-    currentStoreId: storeId, currentStoreCategory: 'all', currentStoreSubcategory: 'all', currentStoreSearch: '',
-    currentStoreProducts: [], currentStoreCategoryData: [], currentStorePage: 1, currentStoreLimit: 50,
-    currentStoreTotal: 0, currentStoreLoading: true, currentStoreSkeletonVisible: true, currentStoreLoadError: false,
-    currentStoreMoreLoading: false, currentStoreMoreError: false,
-    currentStoreCondition: 'all', currentStorePriceMin: '', currentStorePriceMax: '', currentStoreSort: state.currentStoreSort || 'newest',
-    currentStoreBrand: 'all', currentStoreKind: 'product', currentStoreListings: [], currentStoreListingCat: 'all', currentStoreMoreOpen: false
-  });
-  try {
-    sessionStorage.setItem('houtly.currentStoreId', storeId);
-    sessionStorage.setItem('houtly.activeView', 'store');
-    await showView('store', { preserveScroll: Boolean(options.preserveScroll) });
-    if (!isCurrent()) return false;
-    void loadStoreFollow(storeId);
-    const [result, catalogue, taxonomy] = await Promise.all([
-      api('/api/vendors/' + encodeURIComponent(storeId) + '/ratings').catch(error => {
-        console.warn('Could not load storefront ratings:', error.message);
-        return { data: null };
-      }),
-      api('/api/products?page=1&limit=' + state.currentStoreLimit + '&vendor_id=' + encodeURIComponent(storeId) + '&include_out_of_stock=true'),
-      api('/api/vendors/' + encodeURIComponent(storeId) + '/categories').catch(() => ({ data: [] }))
-    ]);
-    if (!isCurrent()) return false;
-    state.currentStoreSkeletonVisible = false;
-    state.currentStoreData = result.data || null;
-    state.currentStoreProducts = catalogue.data || [];
-    state.currentStoreCategoryData = taxonomy.data || [];
-    state.currentStorePage = Number(catalogue.page || 1);
-    state.currentStoreTotal = Number(catalogue.total || 0);
-    state.currentStoreLoading = false;
-    state.currentStoreLoadError = false;
-    renderStorefront();
-    // The shop's own jobs and real-estate posts (tabs appear only when there are some).
-    void api('/api/marketplace/listings?limit=50&type=real_estate&vendor_id=' + encodeURIComponent(storeId)).then(r => r.data || []).catch(() => [])
-      .then(homes => { if (!isCurrent() || String(state.currentStoreId) !== storeId) return; state.currentStoreListings = homes; if (homes.length) renderStorefront(); });
-    return true;
-  } catch (error) {
-    if (!isCurrent()) return false;
-    state.currentStoreSkeletonVisible = false;
-    state.currentStoreLoading = false;
-    state.currentStoreLoadError = true;
-    renderStorefront();
-    console.warn('Could not load storefront:', error.message);
-    return false;
-  }
-}
 
-async function loadMoreStoreProducts() {
-  if (!state.currentStoreId || state.currentStoreMoreLoading ||
-      state.currentStorePage * state.currentStoreLimit >= state.currentStoreTotal) return;
-  state.currentStoreMoreLoading = true;
-  state.currentStoreMoreError = false;
-  renderStorefront();
-  const nextPage = state.currentStorePage + 1;
-  try {
-    const result = await api('/api/products?page=' + nextPage + '&limit=' +
-      state.currentStoreLimit + '&vendor_id=' + encodeURIComponent(state.currentStoreId) + '&include_out_of_stock=true');
-    const existing = new Set(state.currentStoreProducts.map(product => String(product.id)));
-    state.currentStoreProducts = state.currentStoreProducts.concat(
-      (result.data || []).filter(product => !existing.has(String(product.id)))
-    );
-    state.currentStorePage = Number(result.page || nextPage);
-    state.currentStoreTotal = Number(result.total ?? state.currentStoreTotal);
-  } catch (error) {
-    state.currentStoreMoreError = true;
-    console.warn('Could not load more store products:', error.message);
-  } finally {
-    state.currentStoreMoreLoading = false;
-    renderStorefront();
-  }
-}
 
-const STORE_CATEGORY_LABELS = {
-  computers: 'កុំព្យូទ័រ (Computers)',
-  computer_accessories: 'គ្រឿងបន្លាស់កុំព្យូទ័រ (Accessories)',
-  phones: 'ទូរស័ព្ទ & អេឡិចត្រូនិក',
-  vehicles: 'រថយន្ត & ម៉ូតូ',
-  property: 'អចលនទ្រព្យ',
-  fashion: 'សម្លៀកបំពាក់',
-  furniture: 'គ្រឿងសង្ហារិម'
-};
-function storeCategoryLabel(category) {
-  const key = String(category || '').trim();
-  if (!key || /^others?$/i.test(key)) return 'ផ្សេងៗ';
-  return STORE_CATEGORY_LABELS[key] || key;
-}
-// One answer per product, used for the list, the counts and the filter so the numbers always add up.
-const STORE_OTHER_SUB = '__other';
-function storeCategoryOf(product) {
-  const key = String(product?.category || '').trim();
-  return key || 'other';
-}
-function storeSubcategoryOf(product) {
-  const inferred = inferMarketplaceSubcategory(product);
-  if (inferred) return inferred;
-  const raw = String(product?.subcategory || '').trim();
-  if (!raw || /^others?$/i.test(raw)) return STORE_OTHER_SUB;
-  // Saved short keys such as "laptop" map to the matching sub-category name.
-  const key = raw.toLowerCase().replace(/[^a-z0-9]+/g, '');
-  const match = key.length > 2 && getMarketplaceSubcategories(storeCategoryOf(product)).find(option =>
-    [option.slug, option.label_en, option.value].some(text => String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, '').startsWith(key)));
-  return match ? match.value : raw;
-}
-function storeSubcategoryLabel(value) {
-  return value === STORE_OTHER_SUB ? 'ផ្សេងៗ' : value;
-}
-function storePublicProducts(products = state.currentStoreProducts) {
-  return (products || []).filter(product =>
-    product && Number(product.stock) > 0 && storeCategoryOf(product) === 'computer_accessories'
-  );
-}
-function storeCategoryOptions(products = state.currentStoreProducts) {
-  const taxonomy = Array.isArray(state.currentStoreCategoryData) ? state.currentStoreCategoryData : [];
-  const keys = new Set(taxonomy.map(item => String(item.category || '').trim()).filter(Boolean));
-  storePublicProducts(products).forEach(product => keys.add(storeCategoryOf(product)));
-  return [...keys].map(key => [key, storeCategoryLabel(key)]);
-}
-function storeSubcategoryOptions(category = state.currentStoreCategory, products = state.currentStoreProducts) {
-  if (category === 'all') return [];
-  const order = getMarketplaceSubcategories(category).map(item => item.value);
-  const rank = value => value === STORE_OTHER_SUB ? 999 : (order.indexOf(value) < 0 ? 500 : order.indexOf(value));
-  const values = [...new Set(storePublicProducts(products).filter(p => storeCategoryOf(p) === category).map(storeSubcategoryOf))];
-  return values.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b)).map(value => [value, storeSubcategoryLabel(value)]);
-}
-function storeProductMatchesFilters(product) {
-  if (Number(product.stock) <= 0) return false;
-  if (state.currentStoreCategory !== 'all' && storeCategoryOf(product) !== state.currentStoreCategory) return false;
-  if (state.currentStoreSubcategory !== 'all' && storeSubcategoryOf(product) !== state.currentStoreSubcategory) return false;
-  if (state.currentStoreCondition && state.currentStoreCondition !== 'all') {
-    const condition = String(product.condition || '').toLowerCase();
-    const isNew = condition.includes('new') || condition.includes('ថ្មី');
-    if (state.currentStoreCondition === 'new' ? !isNew : isNew) return false;
-  }
-  const price = Number(product.display_price ?? product.price);
-  if (state.currentStorePriceMin !== '' && state.currentStorePriceMin != null && price < Number(state.currentStorePriceMin)) return false;
-  if (state.currentStorePriceMax !== '' && state.currentStorePriceMax != null && price > Number(state.currentStorePriceMax)) return false;
-  if (state.currentStoreBrand && state.currentStoreBrand !== 'all' && productBrandOf(product) !== state.currentStoreBrand) return false;
-  const query = state.currentStoreSearch.trim().toLowerCase();
-  return !query || (String(product.title || '') + ' ' + String(product.description || '')).toLowerCase().includes(query);
-}
-function storeVisibleProducts() {
-  const list = state.currentStoreProducts.filter(storeProductMatchesFilters);
-  const priceOf = item => Number(item.display_price ?? item.price) || 0;
-  if (state.currentStoreSort === 'low') list.sort((a, b) => priceOf(a) - priceOf(b));
-  else if (state.currentStoreSort === 'high') list.sort((a, b) => priceOf(b) - priceOf(a));
-  else list.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
-  return list;
-}
-function storeProductCount(category, subcategory = 'all') {
-  return storePublicProducts().filter(p => (category === 'all' || storeCategoryOf(p) === category) && (subcategory === 'all' || storeSubcategoryOf(p) === subcategory)).length;
-}
-// Store catalogue laid out like a category page: main categories on top, sub-categories and filters on the left.
-function storeKindCounts() {
-  const other = state.currentStoreListings || [];
-  return { product: storePublicProducts().length, real_estate: other.filter(x => x.listing_type === 'real_estate').length };
-}
-// Shop page: «ផលិតផល · ការងារ · អចលនទ្រព្យ» tabs, shown only when the shop really posted more than products.
-function renderStoreCatalogTop() {
-  const counts = storeKindCounts();
-  const kinds = [['product', 'ផលិតផល'], ['real_estate', 'អចលនទ្រព្យ']].filter(([k]) => counts[k]);
-  if (kinds.length < 2) return '';
-  const on = counts[state.currentStoreKind] ? state.currentStoreKind : kinds[0][0];
-  return '<div class="store-kinds" role="tablist" aria-label="ប្រភេទការផុស">' + kinds.map(([k, l]) => `<button type="button" role="tab" class="${k === on ? 'is-active' : ''}" aria-selected="${k === on}" data-store-kind="${k}"><span>${esc(l)}</span><small>${counts[k]}</small></button>`).join('') + '</div>';
-}
-// Jobs / real-estate tab of a shop: same cards as their category pages.
-function storeListingsMainHtml() {
-  const kind = storeActiveKind();
-  const q = String(state.currentStoreSearch || '').trim().toLowerCase();
-  const cat = state.currentStoreListingCat || 'all';
-  const rows = (state.currentStoreListings || []).filter(x => x.listing_type === kind && (cat === 'all' || x.category === cat) && (!q || String(x.title || '').toLowerCase().includes(q)));
-  return '<div class="store-listings"><div class="store-cat-toolbar"><span class="store-cat-count">' + rows.length + ' ការផុស</span></div>' +
-    (rows.length ? '<div class="store-home-grid">' + rows.map((x, i) => marketplaceCard(x, i)).join('') + '</div>' : '<div class="storefront-empty"><span>' + ic('home', 30) + '</span><strong>មិនមានការផុសដែលត្រូវនឹងការស្វែងរកទេ</strong></div>') + '</div>';
-}
-function storeActiveKind() {
-  const counts = storeKindCounts();
-  if (counts[state.currentStoreKind]) return state.currentStoreKind;
-  return counts.product ? 'product' : counts.real_estate ? 'real_estate' : 'product';
-}
 
-function renderStoreCatalogSidebar() {
-  const kind = storeActiveKind();
-  const search = '<section class="store-cat-group"><input id="storeSearchInput" type="search" placeholder="ស្វែងរកក្នុងហាងនេះ..." value="' + esc(state.currentStoreSearch) + '" class="field" aria-label="ស្វែងរកក្នុងហាងនេះ"></section>';
-  if (kind !== 'product') {
-    const rows = (state.currentStoreListings || []).filter(x => x.listing_type === kind);
-    const cats = [...new Set(rows.map(x => x.category).filter(Boolean))];
-    const label = c => LISTING_TAXONOMY.real_estate?.[c]?.label_km || c;
-    const cat = state.currentStoreListingCat || 'all';
-    return '<aside class="store-cat-sidebar" aria-label="តម្រង">' + search + (cats.length > 1 ? '<section class="store-cat-group"><h3>ប្រភេទ</h3>' + [['all', 'ទាំងអស់', rows.length], ...cats.map(c => [c, label(c), rows.filter(x => x.category === c).length])].map(([k, l, n]) => `<button type="button" data-store-listing-cat="${esc(k)}" class="store-cat-link${k === cat ? ' active' : ''}"><span>${esc(l)}</span><small>${n}</small></button>`).join('') + '</section>' : '') + '</aside>';
-  }
-  const order = Object.keys(MARKETPLACE_TAXONOMY);
-  const rank = key => { const i = order.indexOf(key); return i < 0 ? 99 : i; };
-  const categories = storeCategoryOptions().slice().sort((x, y) => rank(x[0]) - rank(y[0]));
-  const catName = (key, label) => key === 'all' ? 'ទាំងអស់' : (MARKETPLACE_TAXONOMY[key]?.label_km || label);
-  const catSelect = categories.length > 1 ? '<section class="store-cat-group"><h3>ប្រភេទ</h3><label class="store-cat-select"><select id="storeCategorySelect" aria-label="ប្រភេទ">' +
-    [['all', 'ទាំងអស់'], ...categories].map(([key, label]) => `<option value="${esc(key)}" ${state.currentStoreCategory === key ? 'selected' : ''}>${esc(catName(key, label))} (${storeProductCount(key).toLocaleString('en-US')})</option>`).join('') + '</select></label></section>' : '';
-  const subs = storeSubcategoryOptions();
-  const subMarkup = subs.length ? '<section class="store-cat-group"><h3>ប្រភេទរង</h3><div id="storeSubcategoryFilters">' + [['all','ទាំងអស់'], ...subs].map(([key,label]) => {
-    const on = state.currentStoreSubcategory === key;
-    const count = storeProductCount(state.currentStoreCategory, key);
-    return '<button type="button" data-store-subcategory="' + esc(key) + '" class="store-cat-link' + (on ? ' active' : '') + (count ? '' : ' is-empty') + '" aria-pressed="' + on + '"><span>' + esc(label) + '</span><small>' + count.toLocaleString('en-US') + '</small></button>';
-  }).join('') + '</div></section>' : '';
-  const inCat = storePublicProducts().filter(p => state.currentStoreCategory === 'all' || storeCategoryOf(p) === state.currentStoreCategory);
-  const brands = new Map(); inCat.forEach(p => { const b = productBrandOf(p); if (b) brands.set(b, (brands.get(b) || 0) + 1); });
-  const brandList = [...brands].sort((a, b) => b[1] - a[1]);
-  const brand = state.currentStoreBrand || 'all';
-  const brandMarkup = brandList.length > 1 ? '<section class="store-cat-group"><h3>ម៉ាក</h3><div class="store-brands">' + [['all', inCat.length], ...brandList].map(([b, n]) => `<button type="button" data-store-brand="${esc(b)}" class="store-brand${b === brand ? ' active' : ''}" aria-pressed="${b === brand}"><i></i><span>${esc(b === 'all' ? 'ទាំងអស់' : b)}</span><small>${n}</small></button>`).join('') + '</div></section>' : '';
-  const prices = storePublicProducts().map(p => Number(p.display_price ?? p.price)).filter(v => Number.isFinite(v) && v > 0);
-  const floor = prices.length ? Math.floor(Math.min(...prices)) : 0, ceil = prices.length ? Math.ceil(Math.max(...prices)) : 0;
-  const cond = state.currentStoreCondition || 'all';
-  const more = '<section class="store-cat-group"><h3>ស្ថានភាព</h3><div class="store-cat-segment">' + [['all','ទាំងអស់'],['new','ថ្មី'],['used','ប្រើរួច']].map(([k,l]) => '<button type="button" data-store-condition="' + k + '" class="' + (cond === k ? 'active' : '') + '" aria-pressed="' + (cond === k) + '">' + l + '</button>').join('') + '</div></section>' +
-    brandMarkup +
-    (prices.length ? '<section class="store-cat-group"><h3>តម្លៃ ($)</h3><div class="store-cat-price"><input type="number" min="0" step="1" data-store-price="min" placeholder="' + floor + '" value="' + esc(state.currentStorePriceMin || '') + '" aria-label="តម្លៃទាបបំផុត"><span>–</span><input type="number" min="0" step="1" data-store-price="max" placeholder="' + ceil + '" value="' + esc(state.currentStorePriceMax || '') + '" aria-label="តម្លៃខ្ពស់បំផុត"></div></section>' : '');
-  // Phone: search and category stay visible; the rest folds under «តម្រង».
-  return '<aside class="store-cat-sidebar" aria-label="តម្រងទំនិញក្នុងហាង">' + search + catSelect + subMarkup +
-    `<details class="store-more" ${state.currentStoreMoreOpen ? 'open' : ''}><summary>${ic('sliders', 15)}<span>តម្រង</span>${ic('chevronDown', 15)}</summary>${more}</details><div class="store-more-pc">${more}</div></aside>`;
-}
 
-function storeProductsMarkup(visible) {
-  if (!visible.length) return '<div class="storefront-empty"><span>' + ic('package', 30) + '</span><strong>មិនមានទំនិញដែលត្រូវនឹងការស្វែងរកទេ</strong><p>សូមសាកល្បងពាក្យស្វែងរក ឬតម្រងផ្សេង។</p></div>';
-  return '<div id="storeProductGrid">' + visible.map(productCard).join('') + '</div>';
-}
 
-function renderStorefront() {
-  const root = $('storefrontContent');
-  if (!root) return;
-  root.onclick = handleStorefrontAction;
-  if (state.currentStoreLoading && !state.currentStoreSkeletonVisible) return;
-  if (state.currentStoreLoading) {
-    const bar = (width, height, extra = '') => `<span class="skeleton store-sk-bar ${extra}" style="width:${width};height:${height}px" aria-hidden="true"></span>`;
-    root.innerHTML = `<div class="storefront-skeleton" role="status" aria-label="កំពុងផ្ទុកព័ត៌មានហាង">
-      <section class="storefront-public store-sk-shell">
-        <div class="skeleton store-sk-cover"></div>
-        <div class="store-sk-profile"><span class="skeleton store-sk-avatar"></span><div class="store-sk-identity">
-          ${bar('42%',18)}${bar('64%',8)}${bar('82%',8)}
-        </div></div>
-        <div class="store-sk-stats">${Array.from({length:4},()=>`<div>${bar('48%',15)}${bar('72%',7)}</div>`).join('')}</div>
-      </section>
-      <div class="store-sk-toolbar">${bar('32%',34)}${bar('44%',30)}${bar('14%',10)}</div>
-      <section class="storefront-products-section"><div class="storefront-section-heading"><h2>ទំនិញក្នុងហាង</h2></div>
-        <div class="storefront-skeleton-grid">${Array.from({length:8},()=>`<div class="storefront-skeleton-card"><span class="skeleton"></span>${bar('82%',10)}${bar('48%',9)}${bar('36%',8)}</div>`).join('')}</div>
-      </section>
-      <section class="storefront-reviews"><div class="storefront-section-heading"><h2>មតិយោបល់ពីអ្នកទិញ</h2></div>
-        <div class="store-sk-review-list">${Array.from({length:2},()=>`<div>${bar('26%',9)}${bar('18%',8)}${bar('84%',8)}${bar('62%',8)}</div>`).join('')}</div>
-      </section>
-    </div>`;
-    return;
-  }
-  if (state.currentStoreLoadError || !state.currentStoreData) {
-    root.innerHTML = `<div class="storefront-error"><span>${ic('alert', 28)}</span>
-      <h2>មិនអាចផ្ទុកព័ត៌មានហាងបានទេ</h2>
-      <p>សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិត ហើយព្យាយាមម្តងទៀត។</p>
-      <button type="button" class="storefront-retry" data-store-retry>ព្យាយាមម្តងទៀត</button>
-    </div>`;
-    return;
-  }
 
-  const data = state.currentStoreData;
-  const query = state.currentStoreSearch.trim().toLowerCase();
-  const visible = storeVisibleProducts();
-  const rating = Number(data.rating || 0);
-  const ratingLabel = rating ? rating.toFixed(1) : '—';
-  const reviewCount = Number(data.review_count || 0);
-  const memberSince = data.created_at
-    ? new Date(data.created_at).toLocaleDateString('km-KH', { year: 'numeric', month: 'short' }) : '—';
-  const hasMore = state.currentStorePage * state.currentStoreLimit < state.currentStoreTotal;
-  const reviews = Array.isArray(data.reviews) ? data.reviews : [];
 
-  root.innerHTML = `
-    <section class="storefront-public">
-      <div class="storefront-cover">${data.store_cover_url ? `<img src="${esc(data.store_cover_url)}" alt="" onerror="this.remove()">` : ''}</div>
-      <div class="storefront-profile">
-        <div class="storefront-avatar"><div class="storefront-avatar-ring">
-          ${data.store_logo_url
-            ? `<img src="${esc(data.store_logo_url)}" alt="${esc(data.store_name || 'ហាងអ្នកលក់')}" loading="lazy" onerror="this.remove()">`
-            : avatarFallbackMarkup(data.store_name || 'ហាងអ្នកលក់')}
-        </div></div>
-        <div class="storefront-identity">
-          <div class="storefront-title-line"><h1>${esc(data.store_name || 'ហាងអ្នកលក់')}</h1>${data.verified ? verifiedStoreBadge(data.id, true) : ''}<span class="storefront-title-actions">${storeFollowButtonHtml(data)}<button hidden disabled type="button" class="storefront-chat-button" data-store-chat aria-label="ឆាតជាមួយហាង" title="ឆាតជាមួយហាង">${ic('chat', 18)}<span class="sr-only">ឆាត</span></button></span></div>
-          <p class="storefront-meta"><span>${esc(normalizeKhLocation(data.store_location))}</span>
-            <span>${Number(state.currentStoreTotal || 0).toLocaleString('km-KH')} មុខទំនិញ</span>
-            ${rating ? `<span>★ ${esc(ratingLabel)} (${reviewCount} ពិនិត្យ)</span>` : ''}
-            <span>${ic('users', 13)} <b data-store-followers>${storeFollowerCount(data).toLocaleString('en-US')}</b> អ្នកតាមដាន</span>
-            ${data.public_shop_id ? `<span>ID ${esc(data.public_shop_id)}</span>` : ''}
-          </p>
-          ${data.description ? `<p class="storefront-description">${esc(data.description)}</p>` : ''}
-        </div>
-      </div>
-    </section>
-    <section class="store-catalog storefront-products-section" aria-label="ទំនិញក្នុងហាង">
-      ${renderStoreCatalogTop()}
-      <div class="store-cat-body">
-        ${renderStoreCatalogSidebar()}
-        <div class="store-cat-main${storeActiveKind() !== 'product' ? ' is-listings' : ''}">${storeActiveKind() !== 'product' ? storeListingsMainHtml() : ''}
-          <div class="store-cat-toolbar">
-            <span class="store-cat-count" id="storeResultCount">${visible.length.toLocaleString('km-KH')} ផលិតផល</span>
-            <div class="store-cat-controls">
-              <label class="category-sort"><span class="sr-only">តម្រៀប</span><select id="storeSortSelect" aria-label="តម្រៀប"><option value="newest" ${state.currentStoreSort==='newest'?'selected':''}>ថ្មីបំផុត</option><option value="low" ${state.currentStoreSort==='low'?'selected':''}>តម្លៃទាបទៅខ្ពស់</option><option value="high" ${state.currentStoreSort==='high'?'selected':''}>តម្លៃខ្ពស់ទៅទាប</option></select></label>
-              <span class="category-view-toggle" role="group" aria-label="របៀបបង្ហាញ"><button type="button" class="${state.currentStoreGridMode==='list'?'':'is-active'}" data-store-grid-mode="grid" aria-pressed="${state.currentStoreGridMode!=='list'}" aria-label="បង្ហាញជាក្រឡា">${ic('grid',16)}</button><button type="button" class="${state.currentStoreGridMode==='list'?'is-active':''}" data-store-grid-mode="list" aria-pressed="${state.currentStoreGridMode==='list'}" aria-label="បង្ហាញជាបញ្ជី">${ic('file',16)}</button></span>
-            </div>
-          </div>
-          <div class="store-cat-results${state.currentStoreGridMode==='list'?' is-list':''}">${storeProductsMarkup(visible)}</div>
-      ${state.currentStoreMoreError ? '<div class="storefront-more-error">មិនអាចផ្ទុកទំនិញបន្ថែមបានទេ។ សូមព្យាយាមម្តងទៀត។</div>' : ''}
-          ${hasMore ? `<div class="storefront-load-more-wrap"><button type="button" class="storefront-load-more" data-store-load-more ${state.currentStoreMoreLoading ? 'disabled' : ''}>${state.currentStoreMoreLoading ? '<span class="loader" aria-hidden="true"></span>' : 'បង្ហាញបន្ថែម'}</button></div>` : ''}
-        </div>
-      </div>
-    </section>
-    ${reviews.length ? `
-      <section class="storefront-reviews">
-        <div class="storefront-section-heading"><h2>មតិយោបល់ពីអ្នកទិញ</h2><span>${reviewCount} ការពិនិត្យ</span></div>
-        <div class="storefront-review-list">
-          ${reviews.map(review => {
-            const stars = Math.max(0, Math.min(5, Number(review.rating) || 0));
-            const reviewDate = review.created_at ? new Date(review.created_at).toLocaleDateString('km-KH', { year: 'numeric', month: 'short', day: 'numeric' }) : '';
-            return `<article class="storefront-review">
-              <div class="storefront-review-top"><strong>${esc(review.buyer_name || 'អ្នកទិញ')}</strong><time>${esc(reviewDate)}</time></div>
-              <div class="storefront-review-stars" aria-label="${stars} ក្នុង 5 ផ្កាយ">${'★'.repeat(stars)}<span>${'★'.repeat(5-stars)}</span></div>
-              ${review.comment ? `<p>${esc(review.comment)}</p>` : ''}
-            </article>`;
-          }).join('')}
-        </div>
-      </section>` : ''}
-  `;
-
-  $('storeSearchInput')?.addEventListener('input', event => {
-    state.currentStoreSearch = event.target.value;
-    if (storeActiveKind() !== 'product') { const box = document.querySelector('#view-store .store-listings'); if (box) box.outerHTML = storeListingsMainHtml(); return; }
-    updateStorefrontProductResults();
-  });
-  root.querySelectorAll('[data-store-price]').forEach(input => input.addEventListener('input', () => {
-    const value = input.value.trim();
-    if (input.dataset.storePrice === 'min') state.currentStorePriceMin = value; else state.currentStorePriceMax = value;
-    updateStorefrontProductResults();
-  }));
-  $('storeSortSelect')?.addEventListener('change', event => { state.currentStoreSort = event.target.value; updateStorefrontProductResults(); });
-  $('storeCategorySelect')?.addEventListener('change', event => { state.currentStoreCategory = event.target.value; state.currentStoreSubcategory = 'all'; state.currentStoreBrand = 'all'; renderStorefront(); uxIn(document.querySelector('#view-store .store-cat-results')); });
-  root.querySelector('.store-more')?.addEventListener('toggle', event => { state.currentStoreMoreOpen = event.currentTarget.open; });
-  root.querySelector('.store-catalog')?.addEventListener('click', event => {
-    const kindBtn = event.target.closest('[data-store-kind]');
-    if (kindBtn) { state.currentStoreKind = kindBtn.dataset.storeKind; state.currentStoreListingCat = 'all'; renderStorefront(); uxIn(document.querySelector('#view-store .store-cat-body')); return; }
-    const listingCat = event.target.closest('[data-store-listing-cat]');
-    if (listingCat) { state.currentStoreListingCat = listingCat.dataset.storeListingCat; renderStorefront(); return; }
-    const viewListing = event.target.closest('.store-listings [data-action="view-listing"]');
-    if (viewListing) { void showView('home'); return; }
-    const brandBtn = event.target.closest('[data-store-brand]');
-    if (brandBtn) { state.currentStoreBrand = brandBtn.dataset.storeBrand; state.currentStoreMoreOpen = Boolean(brandBtn.closest('details[open]')); renderStorefront(); return; }
-    const category = event.target.closest('[data-store-category]');
-    if (category) { state.currentStoreCategory = category.dataset.storeCategory; state.currentStoreSubcategory = 'all'; renderStorefront(); return; }
-    const sub = event.target.closest('[data-store-subcategory]');
-    if (sub) { state.currentStoreSubcategory = sub.dataset.storeSubcategory; renderStorefront(); return; }
-    const condition = event.target.closest('[data-store-condition]');
-    if (condition) { state.currentStoreCondition = condition.dataset.storeCondition; state.currentStoreMoreOpen = Boolean(condition.closest('details[open]')); renderStorefront(); return; }
-    const mode = event.target.closest('[data-store-grid-mode]');
-    if (mode) { state.currentStoreGridMode = mode.dataset.storeGridMode; renderStorefront(); }
-  });
-}
-
-function updateStorefrontProductResults() {
-  const results = $('storefrontContent')?.querySelector('.store-cat-results');
-  if (!results) return;
-  const visible = storeVisibleProducts();
-  const markup = storeProductsMarkup(visible);
-  if (markup !== results.innerHTML) results.innerHTML = markup;
-  const resultCount = $('storeResultCount');
-  if (resultCount) resultCount.textContent = visible.length.toLocaleString('km-KH') + ' ផលិតផល';
-}
-
-// ---- Follow a shop («តាមដាន») ----
-// state.storeFollow[vendorId] = { following, followers } once known for the signed-in user.
-function storeFollowerCount(data) {
-  const known = state.storeFollow?.[data?.id];
-  return Number(known ? known.followers : data?.follower_count || 0);
-}
-function storeFollowButtonHtml(data) {
-  if (!data?.id || String(state.me?.vendor?.id || '') === String(data.id)) return '';
-  const following = !!state.storeFollow?.[data.id]?.following;
-  return `<button type="button" class="storefront-follow-button${following ? ' is-following' : ''}" data-store-follow aria-pressed="${following}" aria-label="${following ? 'កំពុងតាមដាន' : 'តាមដាន'}" title="${following ? 'កំពុងតាមដាន' : 'តាមដាន'}">${ic(following ? 'usercheck' : 'userplus', 18)}<span class="sr-only">${following ? 'កំពុងតាមដាន' : 'តាមដាន'}</span></button>`;
-}
-function paintStoreFollow(vendorId) {
-  const info = state.storeFollow?.[vendorId];
-  if (!info || String(state.currentStoreId) !== String(vendorId)) return;
-  document.querySelectorAll('#view-store [data-store-follow]').forEach(btn => {
-    btn.classList.toggle('is-following', info.following);
-    btn.setAttribute('aria-pressed', String(info.following));
-    const label = info.following ? 'កំពុងតាមដាន' : 'តាមដាន';
-    btn.setAttribute('aria-label', label); btn.title = label;
-    btn.innerHTML = `${ic(info.following ? 'usercheck' : 'userplus', 18)}<span class="sr-only">${label}</span>`;
-  });
-  document.querySelectorAll('#view-store [data-store-followers]').forEach(node => { node.textContent = Number(info.followers || 0).toLocaleString('en-US'); });
-}
-async function loadStoreFollow(vendorId) {
-  if (!vendorId || !state.session) return;
-  try {
-    const r = await api('/api/vendors/' + encodeURIComponent(vendorId) + '/follow');
-    state.storeFollow = { ...(state.storeFollow || {}), [vendorId]: r.data || { following: false, followers: 0 } };
-    paintStoreFollow(vendorId);
-  } catch { /* table not created yet or offline: keep the public count */ }
-}
-async function toggleStoreFollow(vendorId) {
-  if (!vendorId || !requireLogin()) return;
-  const before = state.storeFollow?.[vendorId] || { following: false, followers: storeFollowerCount(state.currentStoreData) };
-  const next = { following: !before.following, followers: Math.max(0, before.followers + (before.following ? -1 : 1)) };
-  state.storeFollow = { ...(state.storeFollow || {}), [vendorId]: next };
-  paintStoreFollow(vendorId);
-  try {
-    const r = await api('/api/vendors/' + encodeURIComponent(vendorId) + '/follow', { method: 'PUT', body: JSON.stringify({ follow: next.following }) });
-    state.storeFollow[vendorId] = r.data || next;
-    paintStoreFollow(vendorId);
-    toast(next.following ? 'បានតាមដានហាង' : 'បានឈប់តាមដានហាង');
-  } catch (error) {
-    state.storeFollow[vendorId] = before;
-    paintStoreFollow(vendorId);
-    toast(error.message || 'មិនអាចតាមដានហាងបានទេ សូមព្យាយាមម្តងទៀត។', 'error');
-    if (/ផុតកំណត់/.test(error.message || '')) openAuth?.();
-  }
-}
-function handleStorefrontAction(event) {
-  if (event.target.closest('[data-store-retry]')) {
-    void openStorefront(state.currentStoreId, { preserveScroll: true });
-    return;
-  }
-  if (event.target.closest('[data-store-load-more]')) { void loadMoreStoreProducts(); return; }
-  if (event.target.closest('[data-store-chat]')) { void startStoreChat(state.currentStoreId); return; }
-  if (event.target.closest('[data-store-follow]')) { void toggleStoreFollow(state.currentStoreId); return; }
-  const heart = event.target.closest('[data-action="save"]');
-  if (heart) { event.preventDefault(); event.stopPropagation(); Promise.resolve(saveAction(heart.dataset.id, heart)); return; }
-  const view = event.target.closest('[data-action="view"]');
-  if (view) void openProduct(view.dataset.id, { sourceElement: view });
-}
 
 /* --------------------------------------------------------------------------
    10. Profile, Orders & Saved Items
@@ -8343,23 +7295,11 @@ async function toggleSave(type, id, button) {
   }
 }
 
-async function loadSavedListings() {
-  // Saved property posts are retired and their table is not in the database (Note.md 13.32): nothing is asked for.
-  state.savedListings = [];
-  state.savedListingKeys = new Set(state.savedListings.map(item => saveKey(item.listing_type, item.id)));
-  updateSavedCount();
-  document.querySelectorAll('[data-save-type][data-save-id]').forEach(node => syncListingSaveButtons(node.dataset.saveType, node.dataset.saveId, state.savedListingKeys.has(saveKey(node.dataset.saveType, node.dataset.saveId))));
-  return state.savedListings;
-}
 
-/* Saved products and saved posts as one list, newest first. */
+/* Saved products, newest first. */
 async function loadAllSaved() {
   const products = await loadSaved();
-  const listings = await (state.savedListingsLoading || loadSavedListings()).catch(() => []);
-  const entries = [
-    ...products.filter(row => row.products).map(row => ({ type: 'product', id: row.products.id, at: row.created_at, product: row.products })),
-    ...listings.map(item => ({ type: item.listing_type, id: item.id, at: item.saved_at, listing: item }))
-  ];
+  const entries = products.filter(row => row.products).map(row => ({ type: 'product', id: row.products.id, at: row.created_at, product: row.products }));
   return entries.sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')));
 }
 
@@ -8406,9 +7346,6 @@ async function loadSaved() {
     if (!productId) return;
     syncProductSaveButtons(productId, state.savedIds.has(productId));
   });
-  if (!state.savedListingsLoading) {
-    state.savedListingsLoading = loadSavedListings().catch(() => []).finally(() => { state.savedListingsLoading = null; });
-  }
 
   return r.data || [];
 }
@@ -8422,10 +7359,6 @@ async function loadOrders() {
   return state.myOrders;
 }
 
-async function loadOffers() {
-  const r = await api('/api/offers');
-  return r.data || [];
-}
 
 // The first opening of the account page shows blocks in its shape until its own data is in (Note.md 13.41).
 // Not for the Admin and staff, whose page has another shape.
@@ -8502,12 +7435,11 @@ const ACCOUNT_SECTION_TITLES = { viewed: 'បានមើល', security: 'សុ
 const ORDER_STATUS_LABELS = { pending: ['រង់ចាំ', 'is-pending'], paid: ['បានបង់ប្រាក់', 'is-active'], processing: ['កំពុងរៀបចំ', 'is-active'], shipped: ['កំពុងដឹក', 'is-active'], completed: ['បានទទួល', 'is-done'], cancelled: ['បានលុបចោល', 'is-cancelled'] };
 
 async function loadAccountSnapshot() {
-  const [orders, offers, saved] = await Promise.all([
+  const [orders, saved] = await Promise.all([
     loadOrders().catch(() => null),
-    loadOffers().catch(() => null),
     loadAllSaved().catch(() => null)
   ]);
-  return { orders, offers, saved };
+  return { orders, saved };
 }
 
 async function renderAccountStats() {
@@ -8515,12 +7447,11 @@ async function renderAccountStats() {
   if (!root) return;
   const snapshot = await (state.accountSnapshot || loadAccountSnapshot());
   const list = value => Array.isArray(value) ? value : null;
-  const orders = list(snapshot.orders), offers = list(snapshot.offers), saved = list(snapshot.saved);
+  const orders = list(snapshot.orders), saved = list(snapshot.saved);
   const set = (key, value) => { const node = root.querySelector(`[data-account-stat="${key}"]`); if (node) node.textContent = value == null ? '—' : Number(value).toLocaleString('km-KH'); };
   set('active', orders ? orders.filter((o) => ['pending', 'paid', 'processing', 'shipped'].includes(o.status)).length : null);
   set('orders', orders?.length);
   set('saved', saved?.length);
-  set('offers', offers?.length);
 }
 
 const ORDER_STATUS_ICONS = { pending: 'clock', paid: 'clock', processing: 'package', shipped: 'truck', completed: 'checkcircle', cancelled: 'xcircle' };
@@ -8587,7 +7518,7 @@ async function renderAccountOverview() {
   // Each of these fills its own place when it arrives; the page does not wait for them (Note.md 13.41).
   void renderAccountAddress();
   void renderOrderBotCard();
-  void renderAccountFeed(home);
+  void renderAccountFeed();
 }
 async function renderAccountAddress() {
   const root = $('accAddress'); if (!root) return;
@@ -8602,13 +7533,13 @@ async function syncAccountBadges() {
   set('accSavedBadge', (saved || []).length);
 }
 // «សម្រាប់អ្នក»: new items from followed shops first, then the newest products (standard product cards).
-async function renderAccountFeed(home) {
+async function renderAccountFeed() {
   const root = $('accFeed'); if (!root) return;
   if (!state.accountFeed) {
     let rows = [];
     try { rows = (await api('/api/marketplace/listings?limit=20&type=product', { silent: true })).data || []; } catch {}
     const seen = new Set();
-    state.accountFeed = [...(home?.new_from_follows || []), ...rows].filter(p => p && p.id && !seen.has(p.id) && seen.add(p.id)).slice(0, 20);
+    state.accountFeed = rows.filter(p => p && p.id && !seen.has(p.id) && seen.add(p.id)).slice(0, 20);
   }
   const html = state.accountFeed.map(p => productCard(p)).join('');
   root.closest('.hs-acc-feed-wrap').hidden = !html;
@@ -8656,17 +7587,6 @@ async function renderAccountAddressesTab(editing = null) {
     ${!list.length && editing !== 'new' ? '<p class="acc-muted">រក្សាទុកអាសយដ្ឋាន ដើម្បីរើសម្តងបាន ពេលបញ្ជាទិញ។</p>' : ''}
   </div>`;
 }
-// ---- «ហាងដែលខ្ញុំតាមដាន» ----
-async function renderAccountFollowsTab() {
-  let shops = [];
-  try { shops = (await api('/api/me/follows')).data || []; } catch {}
-  $('profileActivityCount').textContent = shops.length ? shops.length + ' ហាង' : '';
-  $('profileTabContent').innerHTML = shops.length ? `<div class="acc-shops">${shops.map(v => `<div class="acc-shop" data-acc-shop-open="${esc(v.id)}">
-      <span class="acc-shop-logo">${v.store_logo_url ? `<img src="${esc(v.store_logo_url)}" alt="" loading="lazy">` : esc(Array.from(v.store_name || '?')[0])}</span>
-      <span class="acc-shop-main"><b>${esc(v.store_name || '')}${v.verified ? verifiedStoreBadge('') : ''}</b><small>${Number(v.product_count || 0)} ទំនិញ${v.new_count ? ` · <em>${Number(v.new_count)} ថ្មី</em>` : ''}</small></span>
-      <button type="button" class="acc-unfollow" data-acc-unfollow="${esc(v.id)}">${ic('check', 13)} កំពុងតាមដាន</button></div>`).join('')}</div>`
-    : '<div class="acc-empty"><b>មិនទាន់តាមដានហាងណាទេ</b><p>ចុច «តាមដាន» នៅទំព័រហាង ដើម្បីឃើញទំនិញថ្មីៗរបស់ហាងនោះនៅទីនេះ។</p></div>';
-}
 // ---- actions (account page) ----
 async function buyAgain(orderId) {
   const order = (state.myOrders || []).find(o => String(o.id) === String(orderId));
@@ -8704,14 +7624,6 @@ document.addEventListener('click', async event => {
   const again = t.closest('[data-acc-again]'); if (again) { void buyAgain(again.dataset.accAgain); return; }
   const review = t.closest('[data-acc-review]'); if (review) { void openReviewFor(review.dataset.accReview); return; }
   if (t.closest('[data-acc-shop]')) { void showView('home'); return; }
-  const shopOpen = t.closest('[data-acc-shop-open]');
-  const unfollow = t.closest('[data-acc-unfollow]');
-  if (unfollow) {
-    try { await api('/api/vendors/' + encodeURIComponent(unfollow.dataset.accUnfollow) + '/follow', { method: 'PUT', body: JSON.stringify({ follow: false }) }); await uxRemove(unfollow.closest('.acc-shop')); toast('បានឈប់តាមដានហាង'); void renderAccountFollowsTab(); }
-    catch (error) { toast(error.message || 'មិនអាចធ្វើបានទេ', 'error'); }
-    return;
-  }
-  if (shopOpen) { void openStorefront(shopOpen.dataset.accShopOpen); return; }
   if (t.closest('[data-acc-addr-new]')) { void renderAccountAddressesTab('new'); return; }
   if (t.closest('[data-acc-addr-cancel]')) { void renderAccountAddressesTab(); return; }
   const edit = t.closest('[data-acc-addr-edit]'); if (edit) { void renderAccountAddressesTab(edit.dataset.accAddrEdit); return; }
@@ -8759,8 +7671,6 @@ document.addEventListener('click', event => {
   if (t.closest?.('#accFeed')) {
     const save = t.closest('[data-action="save"]');
     if (save) { event.preventDefault(); event.stopPropagation(); Promise.resolve(saveAction(save.dataset.id, save)); return; }
-    const store = t.closest('[data-action="store"]');
-    if (store) { event.preventDefault(); event.stopPropagation(); void openStorefront(store.dataset.vendorId); return; }
     const view = t.closest('[data-action="view"]');
     if (view) void openProduct(view.dataset.id, { sourceElement: view });
   }
@@ -8809,7 +7719,6 @@ async function renderOrderBotCard() {
     <div class="acc-tg-set"${accSheet.kind === 'telegram' ? '' : ' hidden'}>
       ${toggle('notify_buyer', 'ការបញ្ជាទិញរបស់ខ្ញុំ', 'បញ្ជាក់ការបញ្ជាទិញ · ទទួលយក · កំពុងដឹក · បានបញ្ចប់')}
       ${seller ? toggle('notify_seller', 'ការបញ្ជាទិញថ្មីក្នុងហាងខ្ញុំ', 'មានប៊ូតុង «ទទួលយក» ក្នុង Telegram ភ្លាម') : ''}
-      ${seller ? toggle('notify_offers', 'សំណើតថ្លៃថ្មី', 'ពេលអ្នកទិញស្នើតថ្លៃ') : ''}
       <button type="button" class="acc-tg-unlink" data-order-bot-unlink>ផ្តាច់ Telegram</button>
     </div>`
   : `
@@ -9024,7 +7933,7 @@ async function accMiniAction(event) {
   }
   const remove = event.target.closest('[data-mini-remove]');
   if (!remove) {
-    if (event.target.closest('[data-mini-open]')) leaveAccSheet(() => { if (type === 'product') void openProduct(id); else void openMarketplaceListing(type, id); });
+    if (event.target.closest('[data-mini-open]')) leaveAccSheet(() => { if (type === 'product') void openProduct(id); });
     return true;
   }
   if (row.classList.contains('ux-out')) return true;
@@ -9127,31 +8036,18 @@ async function renderProfileTab() {
     } else if (state.profileTab === 'viewed') {
       await renderAccountViewedTab();
     } else if (state.profileTab === 'history') {
-      const [allOrders, offers] = await Promise.all([loadOrders(), loadOffers()]);
+      const allOrders = await loadOrders();
       const filter = ACCOUNT_ORDER_GROUPS[state.orderFilter] ? state.orderFilter : 'all';
       const orders = filter === 'all' ? allOrders : allOrders.filter(o => ACCOUNT_ORDER_GROUPS[filter].includes(o.status));
       const chips = `<div class="hs-seg hs-order-filter" role="group" aria-label="ស្ថានភាពការបញ្ជាទិញ">${Object.keys(ACCOUNT_ORDER_FILTER_LABELS).map(k => `<button type="button" data-order-filter="${k}" aria-pressed="${k === filter}">${esc(ACCOUNT_ORDER_FILTER_LABELS[k])}</button>`).join('')}</div>`;
       $('profileActivityCount').textContent = orders.length ? String(orders.length) : '';
-      const offerHtml = offers.map(o => `<div class="hs-order is-plain"><span class="hs-order-main"><b data-user-content>${esc(o.products?.title || 'ទំនិញ')}</b><small>${esc(fmtDate(o.created_at))}</small></span><span class="hs-order-side"><strong>${money(o.offer_price)}</strong><span class="hs-order-st">${esc(o.status)}</span></span></div>`).join('');
-      $('profileTabContent').innerHTML = allOrders.length || offers.length
-        ? `${chips}${orders.map(o => accountOrderRow(o, true)).join('') || '<p class="hs-acc-none">មិនមានការបញ្ជាទិញក្នុងស្ថានភាពនេះទេ</p>'}${offerHtml ? `<h4 class="hs-acc-sub">សំណើតថ្លៃ</h4>${offerHtml}` : ''}`
+      $('profileTabContent').innerHTML = allOrders.length
+        ? `${chips}${orders.map(o => accountOrderRow(o, true)).join('') || '<p class="hs-acc-none">មិនមានការបញ្ជាទិញក្នុងស្ថានភាពនេះទេ</p>'}`
         : accountNoneHtml('មិនទាន់មានការបញ្ជាទិញ', 'ពេលអ្នកបញ្ជាទិញ ជំហានដឹកជញ្ជូននឹងបង្ហាញនៅទីនេះ។');
     } else if (state.profileTab === 'reviews') {
       await renderAccountReviewsTab();
     } else if (state.profileTab === 'addresses') {
       await renderAccountAddressesTab();
-    } else if (state.profileTab === 'follows') {
-      await renderAccountFollowsTab();
-    } else if (state.profileTab === 'my-posts') {
-      await renderMyPosts();
-    } else {
-      const v = state.me.vendor;
-      if (v) await renderAccountShopTab(v);
-      else {
-        $('profileActivityCount').textContent = '';
-        $('profileTabContent').innerHTML = `<div class="rounded-2xl theme-surface-soft-bg p-4"><b class="text-xs">ចុះឈ្មោះក្លាយជាអ្នកលក់</b><p class="mt-1 text-[11px] text-slate-600">បញ្ចូលព័ត៌មានហាង ដើម្បីចាប់ផ្តើមដាក់លក់។</p><button id="applySellerFromTab" class="mt-3 rounded-full brand-gradient px-5 py-2 text-[11px] font-bold text-white">ចុះឈ្មោះអ្នកលក់</button></div>`;
-      }
-      $('applySellerFromTab')?.addEventListener('click', openSellerModal);
     }
   } catch (e) {
     $('profileTabContent').innerHTML = `<p class="text-xs text-rose-600">${esc(e.message)}</p>`;
@@ -9167,352 +8063,16 @@ function shopLogoMarkup(v) {
   const initial = Array.from(String(v.store_name || '').trim())[0] || '7';
   return logo ? `<img src="${esc(logo)}" alt="" loading="lazy">` : `<span class="acc-shop-initial" aria-hidden="true">${esc(initial)}</span>`;
 }
-async function renderAccountShopTab(v) {
-  // «ហាងរបស់ខ្ញុំ» = the shop's products, straight away. Name, ID, place, phone and the
-  // edit/manage buttons are already in the page header, so nothing else is repeated here.
-  const content = $('profileTabContent');
-  const limit = 24;
-  const phoneActions = `<div class="acc-shop-actions acc-shop-phone-only">
-      <button type="button" class="acc-btn" data-open-shop-settings>${ic('pencil', 15)} <span>កែព័ត៌មានហាង</span></button>
-      <button type="button" class="acc-btn acc-btn-primary" data-account-shop="manage">${ic('layers', 15)} <span>គ្រប់គ្រងហាង</span></button>
-    </div>`;
-  content.innerHTML = `<div class="acc-shop-grid">${Array.from({ length: 5 }, () => '<div class="acc-shop-skel"></div>').join('')}</div>${phoneActions}`;
-  const bind = () => content.querySelector('[data-account-shop="manage"]')?.addEventListener('click', () => void showView('seller'));
-  bind();
-  let result;
-  try {
-    result = await api('/api/products?page=1&limit=' + limit + '&vendor_id=' + encodeURIComponent(v.id) + '&include_out_of_stock=true');
-  } catch (error) {
-    if (state.profileTab !== 'seller') return;
-    content.innerHTML = `<div class="acc-shop-empty"><p>មិនអាចផ្ទុកផលិតផលបានទេ។</p><button type="button" class="acc-btn" data-account-shop="retry">ព្យាយាមម្តងទៀត</button></div>${phoneActions}`;
-    content.querySelector('[data-account-shop="retry"]')?.addEventListener('click', () => void renderAccountShopTab(v));
-    bind();
-    return;
-  }
-  if (state.profileTab !== 'seller') return;
-  const products = result?.data || [];
-  const total = Number(result?.total || products.length);
-  $('profileActivityCount').textContent = total.toLocaleString('km-KH') + ' ផលិតផល';
-  content.innerHTML = products.length
-    ? `<div class="acc-shop-grid">${products.map(productCard).join('')}</div>
-       ${total > products.length ? `<button type="button" class="acc-shop-more" data-account-shop="view">មើលទាំង ${total.toLocaleString('km-KH')} ផលិតផល ${ic('chevronRight', 15)}</button>` : ''}${phoneActions}`
-    : `<div class="acc-shop-empty">${ic('package', 28)}<p>ហាងរបស់អ្នកមិនទាន់មានផលិតផលទេ។</p><button type="button" class="acc-btn acc-btn-primary" data-account-shop="manage">${ic('plus', 15)} <span>ដាក់លក់ផលិតផល</span></button></div>${phoneActions}`;
-  bind();
-  content.querySelectorAll('[data-account-shop="manage"]').forEach(btn => btn.addEventListener('click', () => void showView('seller')));
-  content.querySelector('[data-account-shop="view"]')?.addEventListener('click', () => void openStorefront(v.id));
-  content.querySelector('.acc-shop-grid')?.addEventListener('click', e => {
-    const save = e.target.closest('[data-action="save"]');
-    if (save) { e.preventDefault(); e.stopPropagation(); Promise.resolve(saveAction(save.dataset.id, save)); return; }
-    const store = e.target.closest('[data-action="store"]');
-    if (store) { e.preventDefault(); e.stopPropagation(); void openStorefront(v.id); return; }
-    const view = e.target.closest('[data-action="view"]');
-    if (view) void openProduct(view.dataset.id, { sourceElement: view });
-  });
-}
 
-async function renderMyPosts() {
-  const result = await api('/api/my-posts');
-  state.myPosts = result.data || [];
-  state.myPostEditing = null;
-  $('profileActivityCount').textContent = `${state.myPosts.length} ប្រកាស`;
-  $('profileTabContent').innerHTML = `
-    <div class="space-y-3">
-      <div class="flex flex-wrap gap-2">
-        <input id="myPostsSearch" class="field min-w-[180px] flex-1" type="search" placeholder="ស្វែងរកប្រកាស..." />
-        <select id="myPostsFilter" class="field w-auto min-w-[145px]">
-          <option value="all">គ្រប់ប្រភេទ</option>
-          <option value="product">ផលិតផល</option>
-          <option value="job">ការងារ</option>
-          <option value="property">អចលនទ្រព្យ</option>
-          <option value="rental">ផ្ទះ/បន្ទប់ជួល</option>
-          <option value="land">ដី</option>
-          <option value="house_sale">ផ្ទះលក់</option>
-          <option value="social_post">Community Post</option>
-          <option value="story">Story</option>
-        </select>
-      </div>
-      <div id="myPostsList" class="space-y-3"></div>
-    </div>`;
-  $('myPostsSearch')?.addEventListener('input', renderMyPostsList);
-  $('myPostsFilter')?.addEventListener('change', renderMyPostsList);
-  renderMyPostsList();
-}
 
-function renderMyPostSimpleEditForm(post) {
-  return `
-    <form data-my-post-edit-form data-type="${esc(post.type)}" data-id="${esc(post.id)}" class="mt-3 grid gap-2 rounded-xl bg-slate-50 p-3">
-      ${post.type === 'social_post'
-        ? `<label class="text-[10px] font-semibold">Caption<textarea name="caption" class="field mt-1" maxlength="500" rows="3">${esc(post.caption || '')}</textarea></label>`
-        : `<label class="text-[10px] font-semibold">ចំណងជើង<input name="title" class="field mt-1" maxlength="160" required value="${esc(post.title || '')}"></label>
-           <label class="text-[10px] font-semibold">ពិពណ៌នា<textarea name="description" class="field mt-1" rows="3" maxlength="5000">${esc(post.type === 'product' ? productDescriptionParts(post).full : stripProductDescMarkers(post.description))}</textarea></label>
-           <label class="text-[10px] font-semibold">ទីតាំង<input name="location" class="field mt-1" maxlength="300" value="${esc(post.location || '')}"></label>
-           <label class="text-[10px] font-semibold">YouTube Video Link<input name="youtube_video_url" class="field mt-1" type="url" maxlength="1000" value="${esc(post.youtube_video_url || '')}"></label>
-           ${post.type === 'job'
-             ? `<div class="grid grid-cols-2 gap-2"><label class="text-[10px]">ប្រាក់ខែចាប់ពី<input name="salary_min" class="field mt-1" type="number" min="0" step="any" value="${esc(post.salary_min ?? '')}"></label><label class="text-[10px]">ប្រាក់ខែដល់<input name="salary_max" class="field mt-1" type="number" min="0" step="any" value="${esc(post.salary_max ?? '')}"></label></div>`
-             : post.type === 'product'
-               ? `<div class="grid grid-cols-2 gap-2"><label class="text-[10px]">តម្លៃ<input name="price" class="field mt-1" type="number" min="0" step="any" value="${esc(post.price ?? 0)}"></label><label class="text-[10px]">ស្តុក${stockSelectMarkup('name="stock" class="field mt-1"', post.stock)}</label><label class="text-[10px]">ចំនួនស្តុក${stockQuantityInputMarkup('name="stock_quantity" class="field mt-1"', post.stock_quantity)}</label></div>`
-               : `<label class="text-[10px]">តម្លៃ<input name="price" class="field mt-1" type="number" min="0" step="any" value="${esc(post.price ?? post.rent_amount ?? '')}"></label>`}`}
-      <div class="flex justify-end gap-2"><button type="button" data-my-post-action="cancel" data-type="${esc(post.type)}" data-id="${esc(post.id)}" class="rounded-full border border-slate-200 px-4 py-2 text-[10px] font-bold">បោះបង់</button><button type="submit" class="brand-gradient rounded-full px-4 py-2 text-[10px] font-bold text-white">រក្សាទុក</button></div>
-    </form>`;
-}
 
-function renderMyPostFullEditForm(post) {
-  const isJob = post.type === 'job';
-  const categories = Object.entries(isJob ? LISTING_TAXONOMY.jobs : LISTING_TAXONOMY.properties);
-  const hasCurrentCategory = categories.some(([key]) => key === String(post.category || ''));
-  const currentCategoryLabel = isJob ? String(post.category || '') : (MARKETPLACE_TAXONOMY.property?.types?.[post.category] || post.category);
-  const currentCategoryOption = post.category && !hasCurrentCategory ? `<option value="${esc(post.category)}" selected>${esc(currentCategoryLabel)}</option>` : '';
-  const categoryOptions = currentCategoryOption + categories.map(([key, item]) => `<option value="${esc(key)}" ${post.category === key ? 'selected' : ''}>${esc(isJob ? key : (MARKETPLACE_TAXONOMY.property?.types?.[key] || item.label || item.name || key))}</option>`).join('');
-  const images = Array.isArray(post.image_items) ? post.image_items : [];
-  const specs = post.specifications && typeof post.specifications === 'object' ? { ...post.specifications } : {};
-  const googleMapUrl = specs.google_map_url || '';
-  delete specs.google_map_url;
-  const contactPhone = specs.contact_phone || '', contactTelegram = specs.contact_telegram || '';
-  delete specs.contact_phone; delete specs.contact_telegram;
-  const imageMarkup = images.map((image, index) => `<label class="my-post-image-choice"><img src="${esc(image.image_url)}" alt="រូបភាព ${index + 1}" loading="lazy"><span><input type="checkbox" data-keep-listing-image value="${esc(image.key)}" checked> រក្សារូបនេះ</span></label>`).join('');
-  // The detail fields of this category (same as the posting form), filled with what was saved.
-  const specLabels = LISTING_SPEC_FIELDS[isJob ? 'jobs' : 'properties'][post.category] || [];
-  const specKeys = [...new Set([...specLabels.map((_, index) => 'spec_' + index), ...Object.keys(specs)])];
-  const specMarkup = specKeys.map(key => {
-    const index = /^spec_(\d+)$/.test(key) ? Number(key.slice(5)) : -1;
-    const label = index >= 0 ? (specLabels[index] || key) : key;
-    return `<label><span class="label">${esc(label)}</span><input class="field mt-1" data-edit-spec="${esc(key)}" maxlength="200" value="${esc(specs[key] ?? '')}" placeholder="${esc(label)}"></label>`;
-  }).join('');
-  return `
-    <form data-my-post-edit-form data-type="${esc(post.type)}" data-id="${esc(post.id)}" class="my-post-full-edit-form mt-3 grid gap-3 rounded-xl p-3">
-      <div class="grid gap-3 sm:grid-cols-2">
-        <label class="sm:col-span-2"><span class="label">${isJob ? 'មុខតំណែង / Job Title' : 'ចំណងជើងអចលនទ្រព្យ'} *</span><input name="title" class="field mt-1" maxlength="160" required value="${esc(post.title || '')}"></label>
-        <label><span class="label">${isJob ? 'ប្រភេទការងារ' : 'ប្រភេទអចលនទ្រព្យ'} *</span><select name="category" class="field mt-1" required>${categoryOptions}</select></label>
-        ${isJob ? `<label><span class="label">ក្រុមហ៊ុន / អ្នកជ្រើសរើស</span><input name="company_name" class="field mt-1" maxlength="160" value="${esc(post.company_name || '')}"></label>` : ''}
-        <div class="sm:col-span-2 cambodia-location-picker" data-location-picker="edit" data-province="${esc(post.province_code || '')}" data-district="${esc(post.district_code || '')}" data-commune="${esc(post.commune_code || '')}" data-village="${esc(post.village_code || '')}">
-          <span class="label">ទីតាំង</span>
-          <div class="grid gap-2 sm:grid-cols-2 mt-1">
-            <select class="field" data-location-level="province" aria-label="ជ្រើសរើសរាជធានី ឬខេត្ត"><option value="">ជ្រើសរើសរាជធានី/ខេត្ត</option></select>
-            <select class="field" data-location-level="district" aria-label="ជ្រើសរើសស្រុក ឬខណ្ឌ" disabled><option value="">ជ្រើសរើសស្រុក/ខណ្ឌ</option></select>
-            <select class="field" data-location-level="commune" aria-label="ជ្រើសរើសឃុំ ឬសង្កាត់" disabled><option value="">ជ្រើសរើសឃុំ/សង្កាត់</option></select>
-            <select class="field" data-location-level="village" aria-label="ជ្រើសរើសភូមិ" disabled><option value="">ជ្រើសរើសភូមិ</option></select>
-          </div>
-          <input type="hidden" name="location" data-location-value value="${esc(post.location || '')}">
-          <input type="hidden" name="province_code" data-location-code="province" value="${esc(post.province_code || '')}"><input type="hidden" name="district_code" data-location-code="district" value="${esc(post.district_code || '')}"><input type="hidden" name="commune_code" data-location-code="commune" value="${esc(post.commune_code || '')}"><input type="hidden" name="village_code" data-location-code="village" value="${esc(post.village_code || '')}">
-          <small class="block mt-1 text-[11px]" style="color:var(--theme-muted)" data-location-summary>${esc(fullLocationText(post.location))}</small>
-        </div>
-        ${isJob
-          ? `<label><span class="label">ចំនួនត្រូវជ្រើសរើស</span><input name="vacancies" class="field mt-1" type="number" min="1" max="999" value="${esc(post.vacancies ?? 1)}"></label>
-             <label><span class="label">ប្រភេទការងារ</span><select name="employment_type" class="field mt-1"><option value="full_time" ${post.employment_type === 'full_time' ? 'selected' : ''}>ពេញម៉ោង</option><option value="part_time" ${post.employment_type === 'part_time' ? 'selected' : ''}>ក្រៅម៉ោង</option><option value="contract" ${post.employment_type === 'contract' ? 'selected' : ''}>កិច្ចសន្យា</option><option value="internship" ${post.employment_type === 'internship' ? 'selected' : ''}>ហាត់ការ</option><option value="freelance" ${post.employment_type === 'freelance' ? 'selected' : ''}>Freelance</option></select></label>
-             <label><span class="label">ប្រាក់ខែចាប់ពី (USD)</span><input name="salary_min" class="field mt-1" type="number" min="0" step="any" value="${esc(post.salary_min ?? '')}"></label>
-             <label><span class="label">ប្រាក់ខែដល់ (USD)</span><input name="salary_max" class="field mt-1" type="number" min="0" step="any" value="${esc(post.salary_max ?? '')}"></label>
-             <label><span class="label">របៀបបង្ហាញប្រាក់ខែ</span><select name="salary_period" class="field mt-1"><option value="monthly" ${post.salary_period === 'monthly' ? 'selected' : ''}>ប្រចាំខែ</option><option value="daily" ${post.salary_period === 'daily' ? 'selected' : ''}>ប្រចាំថ្ងៃ</option><option value="hourly" ${post.salary_period === 'hourly' ? 'selected' : ''}>ប្រចាំម៉ោង</option><option value="negotiable" ${post.salary_period === 'negotiable' ? 'selected' : ''}>ចរចា</option></select></label>
-             <label><span class="label">ម៉ោងធ្វើការ</span><input name="work_schedule" class="field mt-1" value="${esc(post.work_schedule || '')}"></label>
-             <label><span class="label">បទពិសោធន៍</span><input name="experience" class="field mt-1" value="${esc(post.experience || '')}"></label>
-             <label><span class="label">កម្រិតសិក្សា</span><input name="education" class="field mt-1" value="${esc(post.education || '')}"></label>
-             <label class="sm:col-span-2"><span class="label">ជំនាញ (បំបែកដោយក្បៀស)</span><input name="skills_text" class="field mt-1" value="${esc(Array.isArray(post.skills) ? post.skills.join(', ') : '')}"></label>
-             <label class="sm:col-span-2"><span class="label">អត្ថប្រយោជន៍ (បំបែកដោយក្បៀស)</span><input name="benefits_text" class="field mt-1" value="${esc(Array.isArray(post.benefits) ? post.benefits.join(', ') : '')}"></label>`
-          : `<label><span class="label">តម្លៃ (USD)</span><input name="price" class="field mt-1" type="number" min="0" step="any" value="${esc(post.price ?? '')}"></label>
-             <label><span class="label">របៀបកំណត់តម្លៃ</span><select name="price_period" class="field mt-1"><option value="total" ${post.price_period === 'total' ? 'selected' : ''}>តម្លៃសរុប</option><option value="monthly" ${post.price_period === 'monthly' ? 'selected' : ''}>ប្រចាំខែ</option><option value="daily" ${post.price_period === 'daily' ? 'selected' : ''}>ប្រចាំថ្ងៃ</option><option value="yearly" ${post.price_period === 'yearly' ? 'selected' : ''}>ប្រចាំឆ្នាំ</option><option value="negotiable" ${post.price_period === 'negotiable' ? 'selected' : ''}>ចរចា</option></select></label>
-             <label><span class="label">ទំហំ (m²)</span><input name="area_sqm" class="field mt-1" type="number" min="0" step="any" value="${esc(post.area_sqm ?? '')}"></label>
-             <label><span class="label">បន្ទប់គេង</span><input name="bedrooms" class="field mt-1" type="number" min="0" step="1" value="${esc(post.bedrooms ?? '')}"></label>
-             <label><span class="label">បន្ទប់ទឹក</span><input name="bathrooms" class="field mt-1" type="number" min="0" step="1" value="${esc(post.bathrooms ?? '')}"></label>
-             <label><span class="label">អាសយដ្ឋានលម្អិត</span><input name="address" class="field mt-1" maxlength="300" value="${esc(post.address || '')}"></label>`}
-        <label><span class="label">លេខទូរស័ព្ទ (មិនបាច់បំពេញក៏បាន)</span><input name="contact_phone" class="field mt-1" type="tel" maxlength="40" inputmode="tel" placeholder="012 345 678" value="${esc(contactPhone)}"></label>
-        <label><span class="label">Telegram (មិនបាច់បំពេញក៏បាន)</span><input name="contact_telegram" class="field mt-1" maxlength="64" placeholder="@username" value="${esc(contactTelegram ? '@' + contactTelegram : '')}"></label>
-        ${isJob ? `<input type="hidden" name="youtube_video_url" value="${esc(post.youtube_video_url || '')}">` : `<label class="sm:col-span-2"><span class="label">YouTube Video Link</span><input name="youtube_video_url" class="field mt-1" type="url" maxlength="1000" placeholder="https://www.youtube.com/watch?v=..." value="${esc(post.youtube_video_url || '')}"></label>`}
-        <label class="sm:col-span-2"><span class="label">Google Maps Link</span><input name="google_map_url" class="field mt-1" type="url" maxlength="1000" value="${esc(googleMapUrl)}"></label>
-        <label class="sm:col-span-2"><span class="label">ការពិពណ៌នាលម្អិត *</span><textarea name="description" class="field mt-1" rows="5" maxlength="5000" required>${esc(post.description || '')}</textarea></label>
-        <input type="hidden" name="subcategory" value="${esc(post.subcategory || '')}"><input type="hidden" name="detail_type" value="${esc(post.detail_type || '')}"><input type="hidden" name="days_off" value="${esc(post.days_off || '')}"><input type="hidden" name="languages_text" value="${esc(Array.isArray(post.languages) ? post.languages.join(', ') : '')}"><input type="hidden" name="short_description" value="${esc(post.short_description || '')}">
-        ${specMarkup ? `<h3 class="sm:col-span-2 my-post-edit-subtitle">លក្ខណៈសម្បត្តិលម្អិត</h3>${specMarkup}` : ''}
-        <input type="hidden" name="specifications" value="${esc(JSON.stringify(specs))}">
-        <input type="hidden" name="keep_image_message_ids" value="[]">
-      </div>
-      ${isJob ? `      <div class="grid gap-2">
-        <span class="label">រូបភាព ១ (រូបសញ្ញាក្រុមហ៊ុន ឬ ប័ណ្ណប្រកាស) · ដោះធីកដើម្បីលុប</span>
-        <div class="my-post-image-grid">${images.slice(0, 1).map(image => `<label class="my-post-image-choice"><img src="${esc(image.image_url)}" alt="រូបភាពបច្ចុប្បន្ន" loading="lazy"><span><input type="checkbox" data-keep-listing-image value="${esc(image.key)}" checked> រក្សារូបនេះ</span></label>`).join('') || '<span class="text-[10px] text-slate-400">មិនទាន់មានរូបភាព</span>'}</div>
-        <label><span class="label">ដាក់ ឬប្តូររូប (JPG / PNG / WEBP · 20MB)</span><input class="field mt-1" type="file" name="images" accept="image/jpeg,image/png,image/webp" data-job-edit-photo></label>
-      </div>` : `      <div class="grid gap-2">
-        <span class="label">រូបភាពបច្ចុប្បន្ន · ដោះធីករូបដែលចង់លុប</span>
-        <div class="my-post-image-grid">${imageMarkup || '<span class="text-[10px] text-slate-400">មិនទាន់មានរូបភាព</span>'}</div>
-        <label><span class="label">បន្ថែមរូបភាព (JPG / PNG / WEBP · 20MB/រូប · អតិបរមា ១០ រូបសរុប)</span><input class="field mt-1" type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple></label>
-      </div>`}
-      <div class="flex justify-end gap-2"><button type="button" data-my-post-action="cancel" data-type="${esc(post.type)}" data-id="${esc(post.id)}" class="rounded-full border border-slate-200 px-4 py-2 text-[10px] font-bold">បោះបង់</button><button type="submit" class="brand-gradient rounded-full px-4 py-2 text-[10px] font-bold text-white">រក្សាទុកព័ត៌មានទាំងអស់</button></div>
-    </form>`;
-}
 
-function renderMyPostLegacyRealEstateEditForm(post) {
-  const categories = Object.entries(LISTING_TAXONOMY.properties);
-  const hasCurrentCategory = categories.some(([key]) => key === String(post.category || ''));
-  const currentCategoryOption = post.category && !hasCurrentCategory ? `<option value="${esc(post.category)}" selected>${esc(post.category)}</option>` : '';
-  const categoryOptions = currentCategoryOption + categories.map(([key, item]) => `<option value="${esc(key)}" ${post.category === key ? 'selected' : ''}>${esc(item.label || item.name || key)}</option>`).join('');
-  const image = (post.image_items || [])[0];
-  const isRental = post.type === 'rental';
-  const isLand = post.type === 'land';
-  return `
-    <form data-my-post-edit-form data-type="${esc(post.type)}" data-id="${esc(post.id)}" class="my-post-full-edit-form mt-3 grid gap-3 rounded-xl p-3">
-      <div class="grid gap-3 sm:grid-cols-2">
-        <label class="sm:col-span-2"><span class="label">ចំណងជើងប្រកាស *</span><input name="title" class="field mt-1" maxlength="160" required value="${esc(post.title || '')}"></label>
-        <label><span class="label">ប្រភេទអចលនទ្រព្យ</span><select name="category" class="field mt-1">${categoryOptions}</select></label>
-        <label><span class="label">ទីតាំង</span><input name="location" class="field mt-1" maxlength="120" value="${esc(post.location || '')}"></label>
-        <label class="sm:col-span-2"><span class="label">អាសយដ្ឋានលម្អិត</span><input name="address" class="field mt-1" maxlength="300" value="${esc(post.address || '')}"></label>
-        <label><span class="label">តម្លៃ (USD)</span><input name="price" class="field mt-1" type="number" min="0" step="any" value="${esc(post.price ?? post.rent_amount ?? '')}"></label>
-        ${isRental ? `<label><span class="label">រយៈពេលជួល</span><select name="rent_period" class="field mt-1"><option value="monthly" ${post.rent_period === 'monthly' ? 'selected' : ''}>ប្រចាំខែ</option><option value="daily" ${post.rent_period === 'daily' ? 'selected' : ''}>ប្រចាំថ្ងៃ</option><option value="yearly" ${post.rent_period === 'yearly' ? 'selected' : ''}>ប្រចាំឆ្នាំ</option></select></label>` : ''}
-        ${!isLand ? `<label><span class="label">ប្រភេទអចលនទ្រព្យលម្អិត</span><input name="property_type" class="field mt-1" value="${esc(post.property_type || '')}"></label>` : `<label><span class="label">ប្រភេទដី</span><input name="land_type" class="field mt-1" value="${esc(post.land_type || '')}"></label>`}
-        <label><span class="label">ទំហំ (m²)</span><input name="area_sqm" class="field mt-1" type="number" min="0" step="any" value="${esc(post.area_sqm ?? '')}"></label>
-        ${!isLand ? `<label><span class="label">បន្ទប់គេង</span><input name="bedrooms" class="field mt-1" type="number" min="0" step="1" value="${esc(post.bedrooms ?? '')}"></label><label><span class="label">បន្ទប់ទឹក</span><input name="bathrooms" class="field mt-1" type="number" min="0" step="1" value="${esc(post.bathrooms ?? '')}"></label><label><span class="label">គ្រឿងសង្ហារិម</span><input name="furnished" class="field mt-1" value="${esc(post.furnished || '')}"></label>` : `<label><span class="label">ប្លង់កម្មសិទ្ធិ</span><input name="title_deed" class="field mt-1" value="${esc(post.title_deed || '')}"></label><label><span class="label">ផ្លូវចូល</span><input name="road_access" class="field mt-1" value="${esc(post.road_access || '')}"></label>`}
-        ${!isLand && !isRental ? `<label><span class="label">ប្លង់កម្មសិទ្ធិ</span><input name="title_deed" class="field mt-1" value="${esc(post.title_deed || '')}"></label>` : ''}
-        <label class="sm:col-span-2"><span class="label">YouTube Video Link</span><input name="youtube_video_url" class="field mt-1" type="url" maxlength="1000" value="${esc(post.youtube_video_url || '')}"></label>
-        <label class="sm:col-span-2"><span class="label">ការពិពណ៌នាលម្អិត *</span><textarea name="description" class="field mt-1" rows="5" maxlength="5000" required>${esc(post.description || '')}</textarea></label>
-        <input type="hidden" name="keep_image_message_ids" value="[]">
-      </div>
-      <div class="grid gap-2">
-        <span class="label">រូបភាពបច្ចុប្បន្ន · ដោះធីកដើម្បីលុប</span>
-        <div class="my-post-image-grid">${image ? `<label class="my-post-image-choice"><img src="${esc(image.image_url)}" alt="រូបភាពបច្ចុប្បន្ន"><span><input type="checkbox" data-keep-listing-image value="${esc(image.key)}" checked> រក្សារូបនេះ</span></label>` : '<span class="text-[10px] text-slate-400">មិនទាន់មានរូបភាព</span>'}</div>
-        <label><span class="label">ជ្រើសរើសរូបថ្មី (JPG / PNG / WEBP · 20MB)</span><input class="field mt-1" type="file" name="image" accept="image/jpeg,image/png,image/webp"></label>
-      </div>
-      <div class="flex justify-end gap-2"><button type="button" data-my-post-action="cancel" data-type="${esc(post.type)}" data-id="${esc(post.id)}" class="rounded-full border border-slate-200 px-4 py-2 text-[10px] font-bold">បោះបង់</button><button type="submit" class="brand-gradient rounded-full px-4 py-2 text-[10px] font-bold text-white">រក្សាទុកព័ត៌មានទាំងអស់</button></div>
-    </form>`;
-}
 
-// Editing a job / real-estate post opens this side panel (phone: full-height sheet), from the account or the shop dashboard.
-function myPostEditFormHtml(post) {
-  return ['job', 'property'].includes(post.type) ? renderMyPostFullEditForm(post) : ['rental', 'land', 'house_sale'].includes(post.type) ? renderMyPostLegacyRealEstateEditForm(post) : renderMyPostSimpleEditForm(post);
-}
-function openPostEditDrawer(post) {
-  if (!post) return;
-  let drawer = $('postEditDrawer');
-  if (!drawer) {
-    drawer = document.createElement('div');
-    drawer.id = 'postEditDrawer'; drawer.className = 'pe-drawer'; drawer.hidden = true;
-    drawer.innerHTML = `<div class="pe-dim" data-pe-close></div><aside class="pe-panel" role="dialog" aria-modal="true" aria-labelledby="postEditTitle"><header class="pe-head"><button type="button" class="pe-x" data-pe-close aria-label="បិទ" title="បិទ">${ic('x', 18)}</button><span class="pe-title"><b id="postEditTitle">កែប្រែប្រកាស</b><small id="postEditSub"></small></span></header><div class="pe-body" id="postEditBody"></div></aside>`;
-    document.body.appendChild(drawer);
-    drawer.addEventListener('click', event => { if (event.target.closest('[data-pe-close], [data-my-post-action="cancel"]')) closePostEditDrawer(); });
-  }
-  $('postEditSub').textContent = post.title || post.caption || '';
-  $('postEditBody').innerHTML = myPostEditFormHtml(post);
-  $('postEditBody').querySelectorAll('[data-location-picker="edit"]').forEach(root => {
-    void initCambodiaLocationPicker(root, root.querySelector('[data-location-value]')?.value || '', { province_code: root.dataset.province, district_code: root.dataset.district, commune_code: root.dataset.commune, village_code: root.dataset.village });
-  });
-  drawer.hidden = false;
-  document.documentElement.classList.add('pe-open');
-  requestAnimationFrame(() => drawer.classList.add('is-open'));
-}
-function closePostEditDrawer() {
-  const drawer = $('postEditDrawer'); if (!drawer || drawer.hidden) return;
-  drawer.classList.remove('is-open');
-  document.documentElement.classList.remove('pe-open');
-  setTimeout(() => { drawer.hidden = true; $('postEditBody').innerHTML = ''; }, 200);
-}
-document.addEventListener('keydown', event => { if (event.key === 'Escape') closePostEditDrawer(); });
 
-function renderMyPostsList() {
-  const target = $('myPostsList');
-  if (!target) return;
-  const term = String($('myPostsSearch')?.value || '').trim().toLowerCase();
-  const filter = $('myPostsFilter')?.value || 'all';
-  const rows = state.myPosts.filter(post =>
-    (filter === 'all' || post.type === filter) &&
-    (!term || String(post.title || post.caption || '').toLowerCase().includes(term) ||
-      String(post.description || '').toLowerCase().includes(term))
-  );
-  target.innerHTML = rows.map(post => {
-    const key = post.type + ':' + post.id;
-    const editing = state.myPostEditing === key;
-    const status = post.status === 'active' ? 'កំពុងផ្សាយ'
-      : ['expired','archived'].includes(post.status) ? 'ផុតសុពលភាព'
-      : post.status === 'sold' ? 'លក់រួច' : post.status === 'rented' ? 'ជួលរួច'
-      : post.status === 'closed' ? 'បានបិទ' : post.status;
-    const amount = post.price ?? post.rent_amount ?? post.salary_min;
-    const image = post.image_url ? `<img src="${esc(post.image_url)}" alt="" class="h-16 w-16 shrink-0 rounded-xl object-cover">` : `<div class="grid h-16 w-16 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-400">${ic('image',20)}</div>`;
-    const editForm = editing ? (['job','property'].includes(post.type) ? renderMyPostFullEditForm(post) : ['rental','land','house_sale'].includes(post.type) ? renderMyPostLegacyRealEstateEditForm(post) : renderMyPostSimpleEditForm(post)) : '';
-    return `
-      <article class="rounded-2xl border border-slate-100 bg-white p-3" data-my-post-card="${esc(key)}">
-        <div class="flex items-start gap-3">
-          ${image}
-          <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-center gap-2"><span class="text-[9px] font-bold text-slate-500">${esc(post.type_label || post.type)}</span><span class="rounded-full bg-slate-100 px-2 py-1 text-[9px] font-bold text-slate-600">${esc(status)}</span></div>
-            <b class="mt-1 block truncate text-xs">${esc(post.title || post.caption || 'Story')}</b>
-            <p class="mt-1 line-clamp-2 text-[10px] text-slate-500">${esc(stripProductDescMarkers(post.description) || post.caption || '')}</p>
-            <div class="mt-1 text-[9px] text-slate-400">${post.created_at ? fmtDate(post.created_at) : ''}${amount != null ? ' · ' + money(amount) : ''}</div>
-          </div>
-        </div>
-        <div class="mt-3 flex flex-wrap gap-2">
-          ${post.editable ? `<button type="button" data-my-post-action="edit" data-type="${esc(post.type)}" data-id="${esc(post.id)}" class="rounded-full border border-slate-200 px-3 py-2 text-[9px] font-bold text-slate-700">កែប្រែ</button>` : ''}
-          ${post.renewable ? `<button type="button" data-my-post-action="renew" data-type="${esc(post.type)}" data-id="${esc(post.id)}" class="rounded-full theme-surface-soft-bg px-3 py-2 text-[9px] font-bold theme-accent-text">Renew</button>` : ''}
-          ${post.type !== 'social_post' && post.status === 'active' ? `<button type="button" data-my-post-action="expire" data-type="${esc(post.type)}" data-id="${esc(post.id)}" class="rounded-full bg-amber-50 px-3 py-2 text-[9px] font-bold text-amber-700">Expire</button>` : ''}
-          <button type="button" data-my-post-action="delete" data-type="${esc(post.type)}" data-id="${esc(post.id)}" class="rounded-full bg-rose-50 px-3 py-2 text-[9px] font-bold text-rose-700">លុប</button>
-        </div>
-        ${editForm}
-      </article>`;
-  }).join('') || '<div class="py-10 text-center text-xs text-slate-400">មិនទាន់មានប្រកាសក្នុងប្រភេទនេះទេ។</div>';
-  target.querySelectorAll('[data-location-picker="edit"]').forEach(root => {
-    void initCambodiaLocationPicker(root, root.querySelector('[data-location-value]')?.value || '', { province_code: root.dataset.province, district_code: root.dataset.district, commune_code: root.dataset.commune, village_code: root.dataset.village });
-  });
-}
 
 /* --------------------------------------------------------------------------
    11. Seller Center & Admin Panel
    -------------------------------------------------------------------------- */
-// Seller dashboard: verification link reflects where the application stands.
-function sellerVerifyLinkHtml(vendor) {
-  const docs = vendor?.verification_docs || {};
-  const ready = SELLER_DOC_KINDS.every(k => docs[k]) || Boolean(vendor?.document_url);
-  if (vendor?.status === 'rejected') return `<button type="button" class="sd-link is-danger" data-sd-verify>${ic('alert', 14)} កែឯកសារ</button>`;
-  if (vendor?.status === 'pending' && ready) return `<span class="sd-link is-muted">${ic('clock', 14)} កំពុងពិនិត្យ</span>`;
-  return `<button type="button" class="sd-link" data-sd-verify>${ic('shield', 14)} ផ្ទៀងផ្ទាត់</button>`;
-}
-// Seller verification documents: three pickers, each shows a thumbnail (photo) or file icon (PDF).
-const SELLER_DOC_KINDS = ['owner_with_id', 'id_card', 'shop_front'];
-function syncSellerDocCount() {
-  const onFile = state.sellerDocsOnFile || {};
-  const n = SELLER_DOC_KINDS.filter(kind => onFile[kind] || document.querySelector(`[data-seller-doc-input="${kind}"]`)?.files?.[0]).length;
-  const el = document.querySelector('[data-doc-count]');
-  if (el) { el.textContent = n + '/3'; el.classList.toggle('is-done', n === 3); }
-}
-function resetSellerDocPickers(onFile = {}, vendor = null) {
-  state.sellerDocsOnFile = onFile;
-  state.sellerDocsRequired = Boolean(vendor) && !vendor?.document_url;  // an existing shop must send all three
-  const rejected = vendor?.status === 'rejected';
-  // A rejected application shows the admin's message above the documents.
-  const box = $('sellerDocs');
-  box?.querySelector('.seller-reject-note')?.remove();
-  if (rejected && box) {
-    const note = document.createElement('div');
-    note.className = 'seller-reject-note';
-    note.innerHTML = `<b>${ic('alert', 15)} ពាក្យស្នើសុំមិនទាន់ឆ្លងកាត់</b>${vendor.review_note ? `<p>${esc(vendor.review_note)}</p>` : ''}<small>កែតាមសារខាងលើ ហើយដាក់ស្នើម្តងទៀត។</small>`;
-    box.querySelector('.label')?.after(note);
-  }
-  SELLER_DOC_KINDS.forEach(kind => {
-    const row = document.querySelector(`[data-seller-doc="${kind}"]`); if (!row) return;
-    const input = row.nextElementSibling; if (input?.dataset.sellerDocInput) input.value = '';
-    const old = row.dataset.previewUrl; if (old) { URL.revokeObjectURL(old); delete row.dataset.previewUrl; }
-    row.classList.remove('is-picked', 'is-missing');
-    row.classList.toggle('is-on-file', Boolean(onFile[kind]));
-    row.querySelector('[data-doc-thumb]').innerHTML = ic(onFile[kind] ? 'check' : kind === 'id_card' ? 'file' : 'image', 20);
-    row.querySelector('[data-doc-state]').textContent = onFile[kind] ? 'បានដាក់រួច' : rejected ? 'ដាក់ម្តងទៀត' : 'ជ្រើស';
-    row.classList.toggle('is-redo', rejected && !onFile[kind]);
-  });
-  syncSellerDocCount();
-}
-function pickSellerDoc(input) {
-  const kind = input.dataset.sellerDocInput, file = input.files?.[0];
-  const row = document.querySelector(`[data-seller-doc="${kind}"]`); if (!row || !file) return;
-  const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
-  const isImage = ['image/jpeg', 'image/png', 'image/webp'].includes(file.type);
-  const allowPdf = kind === 'id_card';
-  const fail = message => { input.value = ''; uxDone(row, false); toast(message, 'error'); };
-  if (!(isImage || (allowPdf && isPdf))) return fail(allowPdf ? 'សូមជ្រើសរើសរូបភាព ឬឯកសារ PDF។' : 'សូមជ្រើសរើសឯកសាររូបភាព។');
-  if (file.size > 20 * 1024 * 1024) return fail('ឯកសារត្រូវមានទំហំមិនលើស 20MB។');
-  const old = row.dataset.previewUrl; if (old) URL.revokeObjectURL(old);
-  const thumb = row.querySelector('[data-doc-thumb]');
-  if (isImage) { const url = URL.createObjectURL(file); row.dataset.previewUrl = url; thumb.innerHTML = `<img src="${url}" alt="">`; }
-  else { delete row.dataset.previewUrl; thumb.innerHTML = ic('file', 20); }
-  row.querySelector('[data-doc-note]').textContent = file.name;
-  row.querySelector('[data-doc-state]').innerHTML = ic('check', 14) + ' រួចរាល់';
-  row.classList.add('is-picked'); row.classList.remove('is-missing', 'is-redo');
-  // Calm feedback: the thumbnail pops in; the counter updates.
-  thumb.classList.remove('is-pop'); void thumb.offsetWidth; thumb.classList.add('is-pop');
-  syncSellerDocCount();
-}
-function openSellerModal() {
-  toast('Houtly ជាហាងអនឡាញតែមួយ មិនអនុញ្ញាតឱ្យបង្កើតហាង ឬចុះឈ្មោះអ្នកលក់ទេ។', 'error');
-}
 
 function revokeProductImagePreviews() {
   (state.selectedProductImages || []).forEach((item) => {
@@ -9663,35 +8223,6 @@ function renderListingAlbum(root) {
   if(input)input.disabled=max>1&&items.length>=max;
   const add=root.querySelector('.product-album-add');
   if(add&&max===1)add.textContent=items.length?'ប្តូររូប':'+ ដាក់រូប';
-}
-function bindListingImageAlbums() {
-  document.querySelectorAll('[data-listing-image-album]').forEach(root=>{
-    if(root.dataset.albumBound==='true')return;
-    listingImageAlbums.set(root,[]);
-    const input=root.querySelector('[data-listing-image-input]');
-    input?.addEventListener('change',()=>{
-      const max=listingAlbumMax(root);
-      let items=listingImageAlbums.get(root)||[];
-      if(max===1&&input.files?.length){items.forEach(item=>item.previewUrl&&URL.revokeObjectURL(item.previewUrl));items=[];}
-      const allowed=new Set(['image/jpeg','image/png','image/webp']);
-      for(const file of Array.from(input.files||[])){
-        if(!allowed.has(file.type)){toast('សូមប្រើ JPG, PNG ឬ WEBP ប៉ុណ្ណោះ។','error');continue;}
-        if(file.size > 20 * 1024 * 1024){toast('រូបភាពនីមួយៗមិនអាចធំជាង 20MB បានទេ។','error');continue;}
-        if(items.length>=max){if(max>1)toast('អាចដាក់រូបភាពបានអតិបរមា ១០ រូប។','error');break;}
-        items.push({file,previewUrl:URL.createObjectURL(file)});
-      }
-      listingImageAlbums.set(root,items);renderListingAlbum(root);input.value='';
-    });
-    root.querySelector('[data-listing-image-grid]')?.addEventListener('click',event=>{
-      const main=event.target.closest('[data-listing-image-main]');
-      const remove=event.target.closest('[data-listing-image-remove]');
-      const items=listingImageAlbums.get(root)||[];
-      if(main){const index=Number(main.dataset.listingImageMain);if(items[index])items.unshift(items.splice(index,1)[0]);}
-      if(remove){const index=Number(remove.dataset.listingImageRemove);const item=items[index];if(item?.previewUrl)URL.revokeObjectURL(item.previewUrl);items.splice(index,1);}
-      listingImageAlbums.set(root,items);renderListingAlbum(root);
-    });
-    root.dataset.albumBound='true';renderListingAlbum(root);
-  });
 }
 
 /* --------------------------------------------------------------------------
@@ -10527,36 +9058,6 @@ const LISTING_TAXONOMY = {
   }
 };
 
-const LISTING_SPEC_FIELDS = {
-  jobs: {
-    it: ['ជំនាញបច្ចេកទេស','ភាសាកម្មវិធី','កម្រិតជំនាញ','Remote / On-site'],
-    office: ['កម្មវិធីដែលប្រើ','ជំនាញការិយាល័យ','ភាសា','បទពិសោធន៍'],
-    sales: ['ផលិតផល / សេវាកម្ម','គោលដៅលក់','ភាសា','បទពិសោធន៍'],
-    transport: ['ប្រភេទបណ្ណបើកបរ','ប្រភេទយានយន្ត','តំបន់ដឹកជញ្ជូន','បទពិសោធន៍'],
-    hospitality: ['ជំនាញ','ភាសា','វេនការងារ','បទពិសោធន៍'],
-    construction: ['ជំនាញបច្ចេកទេស','វិញ្ញាបនបត្រ','គម្រោងធ្លាប់ធ្វើ','បទពិសោធន៍'],
-    education: ['មុខវិជ្ជាបង្រៀន','កម្រិតសិក្សា','ភាសាបង្រៀន','វិញ្ញាបនបត្រ'],
-    healthcare: ['ជំនាញឯកទេស','អាជ្ញាបណ្ណ','បទពិសោធន៍','វេនការងារ'],
-    factory: ['ជំនាញម៉ាស៊ីន','វេនការងារ','បទពិសោធន៍','សុវត្ថិភាពការងារ'],
-    agriculture: ['ប្រភេទដំណាំ / សត្វ','ជំនាញបច្ចេកទេស','ទីតាំងការងារ','បទពិសោធន៍'],
-    services: ['ជំនាញសេវាកម្ម','ឧបករណ៍ប្រើប្រាស់','បទពិសោធន៍','ម៉ោងធ្វើការ'],
-    other: ['ជំនាញដែលត្រូវការ','លក្ខខណ្ឌបន្ថែម']
-  },
-  properties: {
-    house_sale: ['ប្រភេទផ្ទះ','ចំនួនជាន់','ទំហំដី (m²)','ទំហំសំណង់ (m²)','ប្លង់កម្មសិទ្ធិ','ចំណតរថយន្ត'],
-    house_rent: ['ប្រភេទផ្ទះ','ចំនួនជាន់','គ្រឿងសង្ហារិម','ចំណតរថយន្ត','ប្រាក់កក់'],
-    condo_sale: ['ជាន់ទី','ទំហំយូនីត (m²)','គ្រឿងសង្ហារិម','អគាររួមមាន','ប្លង់កម្មសិទ្ធិ'],
-    apartment_rent: ['ជាន់ទី','ទំហំបន្ទប់ (m²)','គ្រឿងសង្ហារិម','សេវារួមមាន','ប្រាក់កក់'],
-    land: ['ទំហំមុខដី','ទំហំបណ្តោយ','ប្រភេទប្លង់','ផ្លូវចូល','ប្រភេទដី'],
-    land_rent: ['ទំហំមុខដី','ទំហំបណ្តោយ','ផ្លូវចូល','គោលបំណងជួល'],
-    commercial_sale: ['ប្រភេទអាជីវកម្ម','ទំហំសំណង់','ចំនួនជាន់','ចំណត','ប្លង់កម្មសិទ្ធិ'],
-    commercial_rent: ['ប្រភេទអាជីវកម្ម','ទំហំសំណង់','ចំនួនជាន់','ចំណត','ប្រាក់កក់'],
-    room_rent: ['ទំហំបន្ទប់','ជាន់ទី','គ្រឿងសង្ហារិម','បន្ទប់ទឹកផ្ទាល់ខ្លួន','ច្បាប់ស្នាក់នៅ'],
-    properties_wanted: ['ថវិកាអតិបរមា','តំបន់ដែលចង់បាន','ប្រភេទដែលត្រូវការ','ពេលវេលាត្រូវការ'],
-    agent_services: ['ប្រភេទសេវាកម្ម','តំបន់បម្រើសេវា','កម្រៃជើងសារ','បទពិសោធន៍'],
-    others_properties: ['ប្រភេទអចលនទ្រព្យ','ទំហំ','លក្ខណៈពិសេស']
-  }
-};
 
 function normalizeListingFormTaxonomy() {
   const jobLabels={it:'បច្ចេកវិទ្យាព័ត៌មាន',office:'ការិយាល័យ និងរដ្ឋបាល',sales:'លក់ និងទីផ្សារ',transport:'ដឹកជញ្ជូន',hospitality:'ភោជនីយដ្ឋាន និងសណ្ឋាគារ',construction:'សំណង់ និងវិស្វកម្ម',education:'អប់រំ',healthcare:'សុខាភិបាល',factory:'រោងចក្រ និងផលិតកម្ម',agriculture:'កសិកម្ម',services:'សម្រស់ និងសេវាកម្ម',other:'ការងារផ្សេងៗ'};
@@ -11471,587 +9972,15 @@ function updateShortDescriptionCounter() {
   counter.textContent = `៣ បន្ទាត់ · ${graphemeCounts.map((count, index) => `បន្ទាត់ ${index + 1}: ${count}`).join(' / ')} · កំណត់តាមទំហំកាត`;
 }
 
-async function renderSeller() {
-  const v = state.me?.vendor;
-  if (!v || v.status === 'blocked') {
-    $('sellerGate').classList.remove('hidden');
-    $('sellerDashboardContent').classList.add('hidden');
-    return;
-  }
-  $('sellerGate').classList.add('hidden');
-  $('sellerDashboardContent').classList.remove('hidden');
-  $('sellerVerificationNotice').classList.toggle('hidden', isVerifiedSeller());
-  $('sellerVerificationNotice').classList.toggle('flex', !isVerifiedSeller());
-  // fills the «ស្តុក» low-stock badge
 
-  try {
-    const [stats, productsRes, offers, ordersRes, postsRes] = await Promise.all([
-      api('/api/vendor/overview'),
-      api('/api/vendor/products'),
-      loadOffers(),
-      api('/api/vendor/orders'),
-      api('/api/my-posts').catch(() => ({ data: [] }))
-    ]);
-    state.sellerPosts = (postsRes?.data || []).filter(p => SELLER_PROPERTY_TYPES.includes(p.type));
-    const kpi = stats?.data || {};
-    const count = value => Number.isFinite(Number(value)) ? Number(value).toLocaleString('en-US') : '0';
-    const ownProducts = productsRes.data || [];
-    $('kpiListings').textContent = count(kpi.activeListings ?? ownProducts.filter(p => p.status === 'active').length);
-    $('kpiViews').textContent = count(kpi.totalViews ?? ownProducts.reduce((sum, p) => sum + Number(p.view_count || 0), 0));
-    $('kpiRating').textContent = kpi.averageRating ? Number(kpi.averageRating).toFixed(1) : '—';
-    $('kpiSales').textContent = count(kpi.completedSales);
-    if ($('kpiFollowers')) $('kpiFollowers').textContent = count(kpi.followers);
-    state.sellerShopKpi = { listings: count(kpi.activeListings ?? ownProducts.filter(p => p.status === 'active').length), views: count(kpi.totalViews ?? ownProducts.reduce((sum, p) => sum + Number(p.view_count || 0), 0)), followers: count(kpi.followers), rating: kpi.averageRating ? Number(kpi.averageRating).toFixed(1) : '' };
-    state.sellerShopStatsText = [count(kpi.activeListings ?? ownProducts.filter(p => p.status === 'active').length) + ' កំពុងលក់', count(kpi.totalViews ?? ownProducts.reduce((sum, p) => sum + Number(p.view_count || 0), 0)) + ' អ្នកមើល', count(kpi.followers) + ' អ្នកតាមដាន'].join(' · ');
 
-    state.sellerProductCache = productsRes.data || [];
-    $('sellerProductsCount').textContent = String(state.sellerProductCache.length);
-    const received = (offers || []).filter((o) => o.vendor_id === v.id);
-    const sellerOrders = ordersRes.data || [];
-    $('sellerOffersCount').textContent = String(received.length);
-    $('sellerOrdersCount').textContent = String(sellerOrders.length);
 
-    renderSellerInventorySummary();
-    renderSellerProductList();
-    applySellerInventoryView();
-    document.querySelectorAll('#view-seller [data-admin-only]').forEach(n => { n.hidden = !isAdmin(); });
-    renderSellerShopProfile(productsRes.vendor || v);
-    renderSellerHead(productsRes.vendor || v);
-    renderSellerOverview(sellerOrders, received);
-    renderSellerPosts();
-    document.querySelectorAll('[data-sd-mirror]').forEach(node => { node.textContent = $(node.dataset.sdMirror)?.textContent || node.textContent; });
-    switchSellerTab(state.sellerActiveTab || 'overview');
 
-    const offerStatus = { pending: 'រង់ចាំឆ្លើយ', accepted: 'បានទទួលយក', rejected: 'បានបដិសេធ' };
-    $('sellerOffers').innerHTML = received.map((o) => `
-      <article class="sd-row sd-trx">
-        <div class="sd-row-main"><b>${esc(o.products?.title || 'ទំនិញ')}</b><small>${esc(o.buyer_name || 'អ្នកទិញ')}${o.buyer_phone ? ' · ' + esc(o.buyer_phone) : ''}</small>${o.message ? `<small class="sd-quote">“${esc(o.message)}”</small>` : ''}</div>
-        <div class="sd-row-side"><b class="sd-price">${money(o.offer_price)}</b><small class="sd-status is-${esc(o.status || 'pending')}">${esc(offerStatus[o.status] || o.status || '')}</small></div>
-        ${o.status === 'pending' ? `<div class="sd-row-actions"><button type="button" data-offer-action="rejected" data-id="${esc(o.id)}" class="sd-act is-danger">បដិសេធ</button><button type="button" data-offer-action="accepted" data-id="${esc(o.id)}" class="sd-act is-main">ទទួលយក</button></div>` : ''}
-      </article>`).join('') || sellerEmptyState('tag', 'មិនទាន់មានសំណើតថ្លៃទេ', 'ពេលអ្នកទិញស្នើតថ្លៃ វានឹងបង្ហាញនៅទីនេះ');
 
-    state.sellerOrderRows = sellerOrders;
-    renderSellerOrders();
-  } catch (e) {
-    toast('មិនអាចផ្ទុក Dashboard៖ ' + e.message, 'error');
-  } finally {
-    $('sellerDashboardContent').classList.add('is-ready');  // swap the skeleton for the real panels
-    uxIn(document.querySelector('#view-seller .sd-main'));
-  }
-}
 
-// Products stay listed until an Admin removes them (owner decision 2026-12-23): nothing expires, nothing needs renewing.
-function productExpiry() {
-  return { label: '—', date: '—', daysLeft: null, canRenew: false };
-}
 
-function sellerInventoryStatus(product) {
-  const expiry = productExpiry(product);
-  const due = product?.status === 'active' && expiry.daysLeft !== null && expiry.daysLeft <= 0 && expiry.canRenew;
-  const expired = product?.status === 'active' && expiry.daysLeft !== null && expiry.daysLeft <= 0 && !expiry.canRenew;
-  return { ...expiry, due, expired };
-}
 
-function applySellerInventoryView() {
-  const view = state.sellerInventoryView || 'overview';
-  const products = $('inventoryViewProducts');
-  if (products) products.hidden = false;
-  document.querySelectorAll('[data-inventory-nav]').forEach(button => button.classList.toggle('is-active', button.dataset.inventoryNav === view));
-  if (view === 'renewals') {
-    state.sellerActiveFilter = 'due';
-    document.querySelectorAll('[data-seller-filter]').forEach(button => button.classList.toggle('is-active', button.dataset.sellerFilter === 'due'));
-    renderSellerProductList();
-  }
-}
 
-function renderSellerInventorySummary() {
-  const products = state.sellerProductCache || [];
-  const rows = products.map(product => ({ product, renewal: sellerInventoryStatus(product) }));
-  const set = (id, value) => { const node = $(id); if (node) node.textContent = Number(value || 0).toLocaleString(); };
-  set('inventoryTotalProducts', products.length);
-  set('inventoryActiveProducts', rows.filter(x => x.product.status === 'active' && !x.renewal.due && !x.renewal.expired).length);
-  set('inventoryDueProducts', rows.filter(x => x.renewal.due).length);
-  set('inventoryExpiredProducts', rows.filter(x => x.renewal.expired).length);
-  set('inventoryInStockCount', products.filter(p => isInStock(p.stock, stockQuantityOf(p))).length);
-  set('inventoryOutOfStockCount', products.filter(p => !isInStock(p.stock, stockQuantityOf(p))).length);
-  set('inventoryUnlimitedStockCount', products.filter(p => isInStock(p.stock, stockQuantityOf(p)) && stockQuantityOf(p) === null).length);
-  const attention = $('inventoryAttentionList');
-  if (attention) {
-    const due = rows.filter(x => x.renewal.due).slice(0, 3);
-    const outOfStock = products.filter(p => !isInStock(p.stock, stockQuantityOf(p))).slice(0, 3);
-    attention.innerHTML = [
-      ...due.map(({product}) => '<div class="inventory-attention-row"><span class="inventory-attention-dot is-warning"></span><span>' + esc(product.title || 'ផលិតផល') + '</span><small data-i18n="ដល់ពេល Renew">ដល់ពេល Renew</small></div>'),
-      ...outOfStock.map(product => '<div class="inventory-attention-row"><span class="inventory-attention-dot is-danger"></span><span>' + esc(product.title || 'ផលិតផល') + '</span><small data-i18n="អស់ស្តុក">អស់ស្តុក</small></div>')
-    ].join('') || '<p class="inventory-empty" data-i18n="មិនមានផលិតផលដល់ពេល Renew ទេ">មិនមានផលិតផលដល់ពេល Renew ទេ</p>';
-  }
-}
-
-function renderSellerProductSelectionState() {
-  const inputs = Array.from(document.querySelectorAll('#sellerProducts [data-seller-product-select]'));
-  const eligible = inputs.filter(input => !input.disabled);
-  const selected = eligible.filter(input => input.checked);
-  const count = $('sellerBulkSelectionCount');
-  const bulk = $('sellerBulkRenew');
-  const selectAll = $('sellerSelectAllEligible');
-  if (count) count.textContent = 'បានជ្រើសរើស ' + selected.length.toLocaleString();
-  if (bulk) bulk.disabled = selected.length === 0;
-  if (selectAll) {
-    selectAll.checked = eligible.length > 0 && selected.length === eligible.length;
-    selectAll.indeterminate = selected.length > 0 && selected.length < eligible.length;
-    selectAll.disabled = eligible.length === 0;
-  }
-  state.sellerSelectedProductIds = selected.map(input => input.value);
-  syncSellerBarRenew();
-}
-
-function sellerProductMatchesFilter(p, filter) {
-  const renewal = sellerInventoryStatus(p);
-  if (filter === 'all') return true;
-  if (filter === 'out') return !isInStock(p.stock, stockQuantityOf(p));
-  if (filter === 'due') return renewal.due;
-  if (filter === 'expired') return renewal.expired;
-  if (filter === 'active') return p.status === 'active' && !renewal.due && !renewal.expired;
-  return p.status === filter;
-}
-function renderSellerProductList() {
-  const target = $('sellerProducts');
-  if (!target) return;
-  const all = state.sellerProductCache || [];
-  const term = String($('sellerProductSearch')?.value || '').trim().toLowerCase();
-  const filter = state.sellerActiveFilter || 'all';
-  const category = state.sellerCategoryFilter || 'all';
-  const matchesTerm = p => !term || [p.title, p.category, p.sku].some(value => String(value || '').toLowerCase().includes(term));
-  // counts on the status tabs (search applied, category not)
-  document.querySelectorAll('#view-seller [data-filter-count]').forEach(node => { node.textContent = all.filter(p => matchesTerm(p) && sellerProductMatchesFilter(p, node.dataset.filterCount)).length.toLocaleString('en-US'); });
-  // category chips for the current status tab
-  const inStatus = all.filter(p => matchesTerm(p) && sellerProductMatchesFilter(p, filter));
-  const cats = new Map();
-  inStatus.forEach(p => { const key = p.category || 'other'; cats.set(key, (cats.get(key) || 0) + 1); });
-  const catSelect = $('sellerCategorySelect');
-  if (catSelect) {
-    if (category !== 'all' && !cats.has(category)) cats.set(category, 0);
-    catSelect.innerHTML = `<option value="all">ទាំងអស់ (${inStatus.length})</option>` + [...cats.entries()].sort((a, b) => b[1] - a[1]).map(([key, n]) => `<option value="${esc(key)}">${esc(String(CATEGORIES[key] || key).replace(/\s*\([^)]*\)\s*$/, ''))} (${n})</option>`).join('');
-    catSelect.value = category;
-  }
-  const sort = $('sellerProductSort')?.value || 'new';
-  const sorters = {
-    new: (a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0),
-    views: (a, b) => Number(b.view_count || 0) - Number(a.view_count || 0),
-    'price-low': (a, b) => Number(a.price || 0) - Number(b.price || 0),
-    'price-high': (a, b) => Number(b.price || 0) - Number(a.price || 0),
-    expiry: (a, b) => (sellerInventoryStatus(a).daysLeft ?? 1e9) - (sellerInventoryStatus(b).daysLeft ?? 1e9)
-  };
-  const filtered = inStatus.filter(p => category === 'all' || (p.category || 'other') === category).sort(sorters[sort] || sorters.new);
-  const statusText = { active: 'កំពុងលក់', sold: 'លក់ដាច់', archived: 'បានរក្សាទុក', pending: 'រង់ចាំពិនិត្យ', rejected: 'បានបដិសេធ', hidden: 'លាក់' };
-  target.innerHTML = filtered.map(p => {
-    const expiry = sellerInventoryStatus(p);
-    const selected = (state.sellerSelectedProductIds || []).includes(String(p.id));
-    const inStock = isInStock(p.stock, stockQuantityOf(p));
-    const qty = stockQuantityOf(p);
-    const stockText = !inStock ? 'អស់ស្តុក' : qty !== null ? 'នៅសល់ ' + qty : 'មានស្តុក';
-    const status = expiry.expired ? ['expired', 'ផុតសុពលភាព'] : expiry.due ? ['due', 'ដល់ពេល Renew'] : [p.status || 'muted', statusText[p.status] || p.status || ''];
-    const canRenew = expiry.canRenew && p.status === 'active';
-    const views = Number(p.view_count || 0).toLocaleString('en-US');
-    const late = expiry.daysLeft !== null && expiry.daysLeft <= 0;
-    return `
-    <article class="sd-row sd-prod">
-      <label class="sd-check"><input type="checkbox" data-seller-product-select value="${esc(p.id)}" ${canRenew ? '' : 'disabled'} ${selected ? 'checked' : ''} aria-label="ជ្រើសរើស ${esc(p.title || 'ផលិតផល')}"></label>
-      <div class="sd-cell-product"><span class="sd-thumb">${productImage(p) ? `<img src="${esc(productImage(p))}" alt="" loading="lazy">` : ic('image', 20)}</span><span class="sd-row-main"><b>${esc(p.title)}</b><small>${esc(CATEGORIES[p.category] || p.category || 'ទូទៅ')}</small>
-        <span class="sd-meta sd-ph"><span class="sd-prod-price">${money(p.price)}</span><span class="sd-status is-${esc(status[0])}">${esc(status[1])}</span><span class="${inStock ? '' : 'is-danger'}">${esc(stockText)}</span><span>${ic('eye', 12)} ${views}</span></span></span></div>
-      <span class="sd-cell sd-prod-price">${money(p.price)}</span>
-      <span class="sd-cell sd-status is-${esc(status[0])}">${esc(status[1])}</span>
-      <span class="sd-cell ${inStock ? 'sd-muted' : 'is-danger'}">${esc(stockText)}</span>
-      <span class="sd-cell sd-muted">${views}</span>
-      <span class="sd-cell ${late ? 'is-danger' : 'sd-muted'}" title="ផុតកំណត់៖ ${esc(expiry.date)}">${esc(expiry.label)}</span>
-      <div class="sd-row-actions">
-        ${canRenew ? `<button type="button" data-seller-action="renew" data-id="${esc(p.id)}" class="sd-act" title="បន្តសុពលភាព · ៧ ថ្ងៃ" aria-label="Renew">${ic('refresh-cw', 16)}</button>` : ''}
-        <button type="button" data-seller-action="edit" data-id="${esc(p.id)}" class="sd-act" title="កែប្រែ" aria-label="កែប្រែ">${ic('edit', 16)}</button>
-        <button type="button" data-seller-action="delete" data-id="${esc(p.id)}" class="sd-act is-danger" title="លុប" aria-label="លុប">${ic('trash', 16)}</button>
-      </div>
-    </article>`;
-  }).join('') || sellerEmptyState('package', all.length ? 'មិនមានទំនិញក្នុងបញ្ជីនេះទេ' : 'មិនទាន់មានផលិតផលទេ', all.length ? 'សាកប្តូរតម្រង ឬពាក្យស្វែងរក' : 'ចុច «បន្ថែមផលិតផល» ដើម្បីចាប់ផ្តើមលក់');
-  renderSellerProductSelectionState();
-}
-
-function sellerEmptyState(icon, title, hint) {
-  return `<div class="sd-empty">${ic(icon, 28)}<b>${esc(title)}</b>${hint ? `<small>${esc(hint)}</small>` : ''}</div>`;
-}
-// Top of the shop dashboard: the shop itself (logo, name, ✓, @id, place).
-function renderSellerHead(vendor) {
-  if (!vendor) return;
-  const name = vendor.store_name || 'ហាងរបស់ខ្ញុំ';
-  const logo = vendor.store_logo_url ? `<img src="${esc(vendor.store_logo_url)}" alt="">` : esc(Array.from(name).slice(0, 3).join('').toUpperCase() || '7');
-  const place = normalizeKhLocation(vendor.store_location || vendor.address || '');
-  const verified = vendor.status === 'approved';
-  const badge = verified ? verifiedStoreBadge('') : '';
-  const side = $('sellerSideShop');
-  if (side) side.innerHTML = `<span class="sd-logo">${logo}</span><div class="sd-shop-copy"><b>${esc(name)}</b><span>${vendor.public_shop_id ? '@' + esc(vendor.public_shop_id) : esc(place)} ${badge}</span></div>`;
-  // Phone: a page title only — the shop itself (logo, name, numbers) is shown once, in «ហាង».
-  const head = $('sellerHeadShop');
-  if (head) head.innerHTML = `<h1 class="sd-ptitle">គ្រប់គ្រងហាង</h1>${verified ? '' : sellerVerifyLinkHtml(vendor)}<button type="button" class="sd-btn-icon sd-phead-btn" data-sd-share-shop aria-label="ចែករំលែកហាង" title="ចែករំលែកហាង">${ic('share', 18)}</button><button type="button" class="sd-btn sd-btn-main sd-btn-icon" data-sd-add aria-label="បន្ថែមផលិតផល" title="បន្ថែមផលិតផល">${ic('plus', 18)}</button>`;
-  document.querySelectorAll('[data-sd-mirror]').forEach(node => { node.textContent = $(node.dataset.sdMirror)?.textContent || node.textContent; });
-}
-// «ទិដ្ឋភាពទូទៅ»: what needs doing now, then the products people look at most.
-function renderSellerOverview(orders = [], offers = []) {
-  const products = state.sellerProductCache || [];
-  const rows = products.map(p => ({ p, r: sellerInventoryStatus(p) }));
-  const todo = [
-    ['file', 'ការបញ្ជាទិញថ្មី', orders.filter(o => (o.fulfillment_status || 'pending') === 'pending').length, 'orders:'],
-    ['tag', 'សំណើតថ្លៃរង់ចាំឆ្លើយ', offers.filter(o => o.status === 'pending').length, 'offers:'],
-    ['refresh-cw', 'ដល់ពេល Renew', rows.filter(x => x.r.due).length, 'products:due'],
-    ['clock', 'ផុតសុពលភាព', rows.filter(x => x.r.expired).length, 'products:expired'],
-    ['package', 'អស់ស្តុក', products.filter(p => !isInStock(p.stock, stockQuantityOf(p))).length, 'products:out']
-  ];
-  const badges = {
-    'orders-new': orders.filter(o => (o.fulfillment_status || 'pending') === 'pending').length,
-    'offers-new': offers.filter(o => o.status === 'pending').length,
-    due: rows.filter(x => x.r.due || x.r.expired).length,
-    'inv-low': invOwnLowCount()  // «ស្តុក» low-stock count (this updater redraws every badge)
-  };
-  document.querySelectorAll('#view-seller [data-sd-count]').forEach(node => { const n = badges[node.dataset.sdCount] || 0; node.textContent = n > 99 ? '99+' : n ? String(n) : ''; node.hidden = !n; });
-  const list = $('sellerTodoList');
-  if (list) {
-    const open = todo.filter(t => t[2] > 0);
-    list.innerHTML = open.length ? open.map(([icon, label, n, go]) => `<button type="button" class="sd-todo-row" data-sd-go="${go}"><span class="sd-todo-icon">${ic(icon, 17)}</span><span class="sd-todo-label">${esc(label)}</span><b>${n.toLocaleString('en-US')}</b>${ic('chevronRight', 16)}</button>`).join('')
-      : `<div class="sd-allgood">${ic('checkcircle', 20)}<span>គ្មានអ្វីត្រូវធ្វើទេ · ហាងរបស់អ្នករៀបរយ</span></div>`;
-  }
-  const top = $('sellerTopProducts');
-  if (top) {
-    const best = products.filter(p => p.status === 'active').sort((a, b) => Number(b.view_count || 0) - Number(a.view_count || 0)).slice(0, 5);
-    top.innerHTML = best.map((p, i) => `<button type="button" class="sd-top-row" data-seller-action="edit" data-id="${esc(p.id)}"><span class="sd-rank">${i + 1}</span><span class="sd-thumb">${productImage(p) ? `<img src="${esc(productImage(p))}" alt="" loading="lazy">` : ic('image', 18)}</span><span class="sd-row-main"><b>${esc(p.title)}</b><span class="sd-prod-price">${money(p.price)}</span></span><span class="sd-views">${ic('eye', 13)} ${Number(p.view_count || 0).toLocaleString('en-US')}</span></button>`).join('')
-      || sellerEmptyState('package', 'មិនទាន់មានផលិតផលទេ', 'ចុច «បន្ថែមផលិតផល» ដើម្បីចាប់ផ្តើមលក់');
-  }
-}
-// «ការប្រកាស» in the shop dashboard: products, jobs, real estate — only the kinds the shop really posted.
-const SELLER_PROPERTY_TYPES = ['property', 'rental', 'land', 'house_sale'];
-function sellerPostStatus(post) {
-  const st = post.status;
-  if (st === 'active') return ['active', 'កំពុងផ្សាយ'];
-  if (['expired', 'archived'].includes(st)) return ['expired', 'ផុតសុពលភាព'];
-  if (st === 'sold') return ['sold', 'លក់រួច'];
-  if (st === 'rented') return ['sold', 'ជួលរួច'];
-  if (st === 'closed') return ['muted', 'បានបិទ'];
-  return ['muted', st || ''];
-}
-function renderSellerPosts() {
-  const posts = state.sellerPosts || [];
-    const property = posts.filter(p => SELLER_PROPERTY_TYPES.includes(p.type));
-  const counts = { product: (state.sellerProductCache || []).length, property: property.length };
-  counts.all = counts.product + counts.property;
-  document.querySelectorAll('#view-seller [data-sd-kind]').forEach(node => { node.hidden = !counts[node.dataset.sdKind]; });
-  document.querySelectorAll('#view-seller [data-sd-post-count]').forEach(node => { node.textContent = String(counts[node.dataset.sdPostCount] || 0); });
-  const row = post => {
-    const [stKey, stText] = sellerPostStatus(post);
-    const amount = money(post.price ?? post.rent_amount ?? 0);
-    const kind = 'real_estate';
-    return `<article class="sd-row sd-post">
-      <div class="sd-cell-product"><span class="sd-thumb">${post.image_url ? `<img src="${esc(post.image_url)}" alt="" loading="lazy">` : ic('home', 20)}</span><span class="sd-row-main"><b>${esc(post.title || '')}</b><small>${esc(post.type_label || '')}${post.location ? ' · ' + esc(normalizeKhLocation(post.location)) : ''}</small>
-        <span class="sd-meta sd-ph"><span class="sd-prod-price">${amount}</span><span class="sd-status is-${esc(stKey)}">${esc(stText)}</span><span>${ic('eye', 12)} ${Number(post.view_count || 0).toLocaleString('en-US')}</span></span></span></div>
-      <span class="sd-cell sd-prod-price">${amount}</span>
-      <span class="sd-cell sd-status is-${esc(stKey)}">${esc(stText)}</span>
-      <span class="sd-cell sd-muted">${Number(post.view_count || 0).toLocaleString('en-US')}</span>
-      <span class="sd-cell sd-muted">${post.created_at ? esc(fmtDate(post.created_at)) : ''}</span>
-      <div class="sd-row-actions">
-        <button type="button" class="sd-act" data-sd-post-open="${esc(kind)}" data-id="${esc(post.id)}" title="មើល" aria-label="មើល">${ic('eye', 16)}</button>
-        ${post.renewable && SELLER_PROPERTY_TYPES.includes(post.type) ? `<button type="button" class="sd-act" data-sd-post-renew="${esc(post.type)}" data-id="${esc(post.id)}" title="បន្តសុពលភាពប្រកាស" aria-label="បន្តសុពលភាពប្រកាស">${ic('refresh-cw', 16)}</button>` : ''}
-        ${post.editable ? `<button type="button" class="sd-act" data-sd-post-edit="${esc(post.type)}" data-id="${esc(post.id)}" title="កែប្រែ" aria-label="កែប្រែ">${ic('edit', 16)}</button>` : ''}
-        <button type="button" class="sd-act is-danger" data-sd-post-delete="${esc(post.type)}" data-id="${esc(post.id)}" title="លុប" aria-label="លុប">${ic('trash', 16)}</button>
-      </div>
-    </article>`;
-  };
-  // category chips per kind: «ទាំងអស់» + each category with its count
-  const catKey = post => String(post.category || post.real_estate_type || post.property_type || post.type);
-  const catLabel = (post, key) => MARKETPLACE_TAXONOMY.property?.types?.[key] || post.type_label || key;
-  state.sellerPostCategory = state.sellerPostCategory || {};
-  const withChips = (kind, list) => {  // category dropdown + search for one kind
-    const chosen = state.sellerPostCategory[kind] || 'all';
-    const cats = new Map();
-    list.forEach(post => { const key = catKey(post); const c = cats.get(key) || { label: catLabel(post, key), n: 0 }; c.n++; cats.set(key, c); });
-    const select = document.querySelector('#view-seller [data-sd-post-select="' + kind + '"]');
-    if (select) {
-      select.innerHTML = `<option value="all">ទាំងអស់ (${list.length})</option>` + [...cats.entries()].sort((a, b) => b[1].n - a[1].n).map(([key, c]) => `<option value="${esc(key)}">${esc(c.label)} (${c.n})</option>`).join('');
-      select.value = cats.has(chosen) ? chosen : 'all';
-    }
-    const term = String(document.querySelector('#view-seller [data-sd-post-search="' + kind + '"]')?.value || '').trim().toLowerCase();
-    if (term) list = list.filter(post => [post.title, post.description, post.location, post.company_name].some(v => String(v || '').toLowerCase().includes(term)));
-    return chosen === 'all' ? list : list.filter(post => catKey(post) === chosen);
-  };
-    if ($('sellerPropertyPosts')) $('sellerPropertyPosts').innerHTML = withChips('property', property).map(row).join('') || sellerEmptyState('home', 'មិនទាន់មានអចលនទ្រព្យទេ', '');
-  // if the open section has nothing any more, go back to the dashboard
-  if (state.sellerActiveTab === 'property' && !property.length) state.sellerActiveTab = 'shop';
-}
-
-// ===== Shop dashboard › ការបញ្ជាទិញ: list (tabs, search, period, payment) + detail drawer =====
-const SELLER_ORDER_STATUS = { pending: ['new', 'ការបញ្ជាទិញថ្មី'], processing: ['prep', 'កំពុងរៀបចំ'], shipped: ['ship', 'កំពុងដឹក'], completed: ['done', 'បានបញ្ចប់'], cancelled: ['cancel', 'បានបោះបង់'] };
-const SELLER_ORDER_NEXT = { pending: ['processing', 'ទទួលយក'], processing: ['shipped', 'ដឹកជញ្ជូន'], shipped: ['completed', 'បញ្ចប់'] };
-function sellerOrderPayment(order = {}) {
-  const method = order.payment_method === 'bank_transfer' ? 'KHQR / ផ្ទេរប្រាក់' : order.payment_method === 'cash_on_delivery' ? 'ប្រាក់សុទ្ធពេលទទួល' : (order.payment_method || '—');
-  const ps = order.payment_status || 'unpaid';
-  const status = ps === 'paid' ? ['paid', 'បានបង់'] : ps === 'refunded' ? ['muted', 'បានសងវិញ'] : ps === 'pending_verification' ? ['unpaid', 'រង់ចាំផ្ទៀងផ្ទាត់'] : order.payment_method === 'cash_on_delivery' ? ['unpaid', 'បង់ពេលទទួល'] : ['unpaid', 'មិនទាន់បង់'];
-  return { method, status, paid: ps === 'paid' };
-}
-// Free gifts of a product come from its «កាដូ: …» lines.
-function sellerOrderItemGifts(row) {
-  const cached = (state.sellerProductCache || []).find(p => String(p.id) === String(row.product_id));
-  const description = row.products?.description || cached?.description || '';
-  try { return productDetailContentParts(productDescriptionParts({ description }).full || description).freeGifts || []; } catch { return []; }
-}
-function sellerOrderGroups() {
-  const groups = new Map();
-  (state.sellerOrderRows || []).forEach(row => {
-    const id = String(row.order_id || '');
-    if (!groups.has(id)) groups.set(id, { id, order: row.orders || {}, items: [] });
-    groups.get(id).items.push(row);
-  });
-  return [...groups.values()].map(g => {
-    const statuses = g.items.map(i => i.fulfillment_status || 'pending');
-    const rank = ['pending', 'processing', 'shipped', 'completed', 'cancelled'];
-    const status = statuses.every(st => st === 'cancelled') ? 'cancelled' : rank.find(st => statuses.includes(st) && st !== 'cancelled') || 'pending';
-    const total = g.items.reduce((sum, i) => sum + Number(i.unit_price || 0) * Number(i.quantity || 0), 0);
-    return { ...g, status, total, created: g.order.created_at ? new Date(g.order.created_at) : null };
-  });
-}
-function sellerOrderWhen(date) {
-  if (!date) return '';
-  const now = new Date(), day = 864e5;
-  const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-  const time = date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-  if (date.getTime() >= startToday) return 'ថ្ងៃនេះ ' + time;
-  if (date.getTime() >= startToday - day) return 'ម្សិលមិញ ' + time;
-  return fmtDate(date.toISOString());
-}
-function sellerOrderItemHtml(row, big = false, more = 0) {
-  const product = (state.sellerProductCache || []).find(p => String(p.id) === String(row.product_id));
-  const img = product && productImage(product);
-  const gifts = big ? sellerOrderItemGifts(row) : [];  // options + gifts only in the detail panel
-  return `<div class="sdo-item${big ? ' is-big' : ''}"><span class="sd-thumb">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ic('image', 18)}</span><span class="sdo-item-copy"><b>${esc(row.products?.title || product?.title || 'ទំនិញ')}</b>${big && row.variant_label ? `<span class="sdo-opts">${String(row.variant_label).split(/\s*[·|]\s*/).filter(Boolean).map(v => `<span class="sdo-variant">${esc(v)}</span>`).join('')}</span>` : ''}<small>${money(row.unit_price)} × ${Number(row.quantity || 1)}${more > 0 ? ` · +${more} មុខទៀត` : ''}</small>${gifts.length ? `<span class="sdo-gift">${ic('giftbag', 13)} ថែម៖ ${esc(gifts.join(' · '))}</span>` : ''}</span>${big ? `<b class="sd-price">${money(Number(row.unit_price || 0) * Number(row.quantity || 0))}</b>` : ''}</div>`;
-}
-function renderSellerOrders() {
-  const target = $('sellerOrders');
-  if (!target) return;
-  const all = sellerOrderGroups();
-  const now = new Date();
-  const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-  const startMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
-  const set = (id, v) => { const n = $(id); if (n) n.textContent = v; };
-  set('sdoNewToday', all.filter(o => o.status === 'pending' && o.created && o.created.getTime() >= startToday).length);
-  set('sdoToShip', all.filter(o => o.status === 'processing' || o.status === 'shipped').length);
-  const doneMonth = all.filter(o => o.status === 'completed' && o.created && o.created.getTime() >= startMonth);
-  set('sdoDoneMonth', doneMonth.length);
-  set('sdoRevenue', money(doneMonth.reduce((sum, o) => sum + o.total, 0)));
-  const term = String($('sellerOrderSearch')?.value || '').trim().toLowerCase();
-  const period = $('sellerOrderPeriod')?.value || '30';
-  const pay = $('sellerOrderPay')?.value || 'all';
-  const inScope = all.filter(o => {
-    if (period !== 'all' && o.created && o.created.getTime() < Date.now() - Number(period) * 864e5) return false;
-    if (pay !== 'all' && (sellerOrderPayment(o.order).paid ? 'paid' : 'unpaid') !== pay) return false;
-    if (term && ![o.id, o.order.customer_name, o.order.customer_phone, ...o.items.map(i => i.products?.title)].some(v => String(v || '').toLowerCase().includes(term))) return false;
-    return true;
-  });
-  document.querySelectorAll('#view-seller [data-order-count]').forEach(node => {
-    const n = node.dataset.orderCount === 'all' ? inScope.length : inScope.filter(o => o.status === node.dataset.orderCount).length;
-    node.textContent = n; if (node.classList.contains('sd-dot')) node.hidden = !n;
-  });
-  const filter = state.sellerOrderFilter || 'all';
-  const rows = inScope.filter(o => filter === 'all' || o.status === filter);
-  target.innerHTML = rows.map(o => {
-    const [stKey, stText] = SELLER_ORDER_STATUS[o.status] || ['muted', o.status];
-    const next = SELLER_ORDER_NEXT[o.status];
-    const payInfo = sellerOrderPayment(o.order);
-    const first = o.items[0];
-    return `<article class="sd-row sdo-row${o.status === 'pending' ? ' is-new' : ''}" data-sdo-open="${esc(o.id)}" tabindex="0">
-      <span class="sdo-id"><b>#${esc(o.id.slice(0, 8).toUpperCase())}</b><small>${esc(sellerOrderWhen(o.created))}</small></span>
-      <span class="sdo-items">${sellerOrderItemHtml(first, false, o.items.length - 1)}</span>
-      <span class="sdo-buyer"><b>${esc(o.order.customer_name || 'អ្នកទិញ')}</b><small>${esc(o.order.customer_phone || '')}${o.order.delivery_address ? ' · ' + esc(o.order.delivery_address) : ''}</small></span>
-      <b class="sd-price sdo-sum">${money(o.total)}</b>
-      <span class="sdo-pay">${esc(payInfo.method)}<small class="is-${payInfo.status[0]}">${esc(payInfo.status[1])}</small></span>
-      <span class="sdo-st is-${stKey}">${esc(stText)}</span>
-      <span class="sd-row-actions">${next ? `<button type="button" class="sd-act is-main" data-order-status="${next[0]}" data-order-id="${esc(o.id)}">${next[1]}</button>` : ''}<span class="sdo-chev">${ic('chevronRight', 16)}</span></span>
-    </article>`;
-  }).join('') || sellerEmptyState('file', all.length ? 'មិនមានការបញ្ជាទិញក្នុងបញ្ជីនេះទេ' : 'មិនទាន់មានការបញ្ជាទិញទេ', all.length ? 'សាកប្តូរតម្រង ឬរយៈពេល' : 'ការបញ្ជាទិញថ្មីនឹងបង្ហាញនៅទីនេះ');
-  if (state.sellerOpenOrderId) openSellerOrder(state.sellerOpenOrderId, true);
-}
-function openSellerOrder(id, refresh = false) {
-  const o = sellerOrderGroups().find(x => x.id === String(id));
-  const drawer = $('sellerOrderDrawer'), panel = drawer?.querySelector('.sd-opanel');
-  if (drawer && drawer.parentElement !== document.body) document.body.appendChild(drawer); // above the bottom menu and any stacking context
-  if (!o || !panel) { closeSellerOrder(); return; }
-  state.sellerOpenOrderId = o.id;
-  const [stKey, stText] = SELLER_ORDER_STATUS[o.status] || ['muted', o.status];
-  const steps = [['pending', 'ថ្មី'], ['processing', 'កំពុងរៀបចំ'], ['shipped', 'កំពុងដឹក'], ['completed', 'បានបញ្ចប់']];
-  const at = steps.findIndex(([k]) => k === o.status);
-  const payInfo = sellerOrderPayment(o.order);
-  const next = SELLER_ORDER_NEXT[o.status];
-  const phone = String(o.order.customer_phone || '').trim();
-  panel.innerHTML = `
-    <header class="sdo-head"><button type="button" class="sdo-back" data-sdo-close aria-label="ត្រឡប់ក្រោយ">${ic('chevronLeft', 20)}</button><h2 id="sellerOrderTitle">#${esc(o.id.slice(0, 8).toUpperCase())}</h2><span class="sdo-st is-${stKey}">${esc(stText)}</span><button type="button" class="sdo-x" data-sdo-close aria-label="បិទ">${ic('x', 20)}</button></header>
-    <div class="sdo-body">
-      ${o.status === 'cancelled' ? '' : `<div class="sdo-sec"><div class="sdo-steps">${steps.map(([k, label], i) => `<span class="sdo-step${i < at || o.status === 'completed' ? ' is-done' : i === at ? ' is-cur' : ''}"><i>${i < at || o.status === 'completed' ? ic('check', 13) : i + 1}</i>${esc(label)}${i === 0 ? `<small>${esc(sellerOrderWhen(o.created))}</small>` : ''}</span>`).join('')}</div></div>`}
-      <div class="sdo-sec"><h4>ទំនិញ</h4>${o.items.map(row => sellerOrderItemHtml(row, true)).join('')}<div class="sdo-total"><span>សរុប</span><b class="sd-price">${money(o.total)}</b></div></div>
-      <div class="sdo-sec"><h4>អ្នកទិញ</h4><div class="sdo-who"><span class="sdo-av">${esc(Array.from(o.order.customer_name || '?')[0])}</span><span class="sdo-who-copy"><b>${esc(o.order.customer_name || 'អ្នកទិញ')}</b><small>${esc(phone || '—')}</small></span>${phone ? `<a class="sdo-ib" href="tel:${esc(phone.replace(/[^\d+]/g, ''))}" aria-label="ហៅ" title="ហៅ">${ic('call', 17)}</a><button type="button" class="sdo-ib" data-sdo-copy="${esc(phone)}" aria-label="ចម្លងលេខ" title="ចម្លងលេខ">${ic('copy', 17)}</button>` : ''}</div></div>
-      <div class="sdo-sec"><h4>ដឹកជញ្ជូន</h4><div class="sdo-kv"><span>អាសយដ្ឋាន</span><span>${esc(o.order.delivery_address || '—')}${o.order.delivery_address ? ` <button type="button" class="sd-link" data-sdo-copy="${esc(o.order.delivery_address)}">${ic('copy', 13)} ចម្លង</button>` : ''}</span></div>${o.order.delivery_note ? `<div class="sdo-note">📝 ${esc(o.order.delivery_note)}</div>` : ''}</div>
-      <div class="sdo-sec"><h4>ការទូទាត់</h4><div class="sdo-kv"><span>វិធី</span><span>${esc(payInfo.method)}</span><span>ស្ថានភាព</span><span class="sdo-pay-st is-${payInfo.status[0]}">${esc(payInfo.status[1])}</span><span>ថ្ងៃបញ្ជាទិញ</span><span>${esc(sellerOrderWhen(o.created))}</span></div></div>
-    </div>
-    <footer class="sdo-foot">${['pending', 'processing'].includes(o.status) ? `<button type="button" class="sdo-cancel" data-order-status="cancelled" data-order-id="${esc(o.id)}">បោះបង់</button>` : ''}<button type="button" class="sd-btn-ghost" data-sdo-print>${ic('printer', 16)}<span>បោះពុម្ព</span></button>${next ? `<button type="button" class="sd-btn sd-btn-main" data-order-status="${next[0]}" data-order-id="${esc(o.id)}">${ic('check', 16)}<span>${next[1]}</span></button>` : ''}</footer>`;
-  drawer.hidden = false;
-  if (!refresh) { document.body.classList.add('sdo-open'); panel.querySelector('.sdo-x')?.focus({ preventScroll: true }); }
-}
-function closeSellerOrder() {
-  state.sellerOpenOrderId = null;
-  const drawer = $('sellerOrderDrawer'); if (drawer) drawer.hidden = true;
-  document.body.classList.remove('sdo-open');
-}
-async function setSellerOrderStatus(orderId, status) {
-  if (status === 'cancelled' && !(await appDialog({ mode: 'confirm', title: 'បោះបង់ការបញ្ជាទិញ', message: 'តើអ្នកចង់បោះបង់ការបញ្ជាទិញនេះមែនទេ?', confirmLabel: 'បោះបង់ការបញ្ជាទិញ' }))) return;
-  try {
-    await api('/api/vendor/orders/' + encodeURIComponent(orderId), { method: 'PATCH', body: JSON.stringify({ status }) });
-    toast('បានធ្វើបច្ចុប្បន្នភាពការបញ្ជាទិញ។');
-    await renderSeller();
-  } catch (err) { toast(err.message || 'មិនអាចកែស្ថានភាពការបញ្ជាទិញបានទេ។', 'error'); }
-}
-function printSellerOrder() {
-  const panel = $('sellerOrderDrawer')?.querySelector('.sdo-body'); if (!panel) return;
-  const title = $('sellerOrderTitle')?.textContent || '';
-  const w = window.open('', '_blank', 'width=720,height=900'); if (!w) return;
-  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:system-ui,"Noto Sans Khmer",sans-serif;padding:24px;color:#111}h1{font-size:20px}h4{margin:18px 0 6px;color:#555;font-size:13px}img{width:48px;height:48px;object-fit:cover;border-radius:8px}svg{width:14px;height:14px}.sdo-item{display:flex;gap:10px;align-items:center;margin:6px 0}.sdo-item-copy{flex:1;display:flex;flex-direction:column}.sdo-kv{display:grid;grid-template-columns:110px 1fr;gap:4px 10px}button,.sdo-ib,.sdo-steps{display:none!important}.sdo-total{display:flex;justify-content:space-between;font-weight:700;border-top:1px dashed #ccc;margin-top:6px;padding-top:6px}</style></head><body><h1>${esc(document.title.split('|')[0] || 'Houtly')} · ${esc(title)}</h1>${panel.innerHTML}</body></html>`);
-  w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
-}
-function exportSellerOrdersCsv() {
-  const rows = [['Order', 'Date', 'Product', 'Option', 'Gift', 'Qty', 'Unit price', 'Line total', 'Buyer', 'Phone', 'Address', 'Payment', 'Payment status', 'Status']];
-  sellerOrderGroups().forEach(o => o.items.forEach(i => rows.push(['#' + o.id.slice(0, 8).toUpperCase(), o.created ? o.created.toISOString().slice(0, 16).replace('T', ' ') : '', i.products?.title || '', i.variant_label || '', sellerOrderItemGifts(i).join(' · '), i.quantity, i.unit_price, Number(i.unit_price || 0) * Number(i.quantity || 0), o.order.customer_name || '', o.order.customer_phone || '', o.order.delivery_address || '', o.order.payment_method || '', o.order.payment_status || '', i.fulfillment_status || ''])));
-  const csv = '﻿' + rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'orders-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-}
-const SELLER_POST_TABS = ['products', 'property'];
-const SELLER_PAGE_TITLES = { inventory: 'ស្តុក', supplier: 'ផលិតផលអ្នកផ្គត់ផ្គង់', property: 'ការប្រកាស', overview: 'ផ្ទាំងដើម', products: 'ការប្រកាស', orders: 'ការបញ្ជាទិញ', offers: 'សំណើតថ្លៃ', shop: 'ព័ត៌មានហាង' };
-function switchSellerTab(tab, filter) {
-  if (tab === 'inventory') { inv.section = 'items'; void showView('stock'); return; }  // old links: «ស្តុក» has its own page (account menu)
-  if (!tab || tab === 'overview') tab = 'shop';  // «ផ្ទាំងដើម» was removed: the shop page is the first page
-  if (tab === 'offers' || tab === 'supplier') tab = 'shop';  // removed from the shop dashboard
-  // «ការប្រកាស» opens the first kind the shop has (products, then jobs, then real estate)
-  if (tab === 'posts') {
-    const kinds = { products: (state.sellerProductCache || []).length, property: (state.sellerPosts || []).filter(p => SELLER_PROPERTY_TYPES.includes(p.type)).length };
-    tab = SELLER_POST_TABS.includes(state.sellerLastPostTab) && kinds[state.sellerLastPostTab] ? state.sellerLastPostTab : (SELLER_POST_TABS.find(k => kinds[k]) || 'products');
-  }
-  if (SELLER_POST_TABS.includes(tab)) state.sellerLastPostTab = tab;
-  state.sellerActiveTab = tab;
-  const kindBar = $('sellerKindTabs'); if (kindBar) kindBar.hidden = !SELLER_POST_TABS.includes(tab);
-  document.querySelectorAll('#view-seller [data-seller-tab]').forEach(b => b.classList.toggle('is-active', b.dataset.sellerTab === tab));
-  document.querySelectorAll('#view-seller [data-seller-panel]').forEach(p => { const show = p.dataset.sellerPanel === tab; if (show && p.hidden) uxIn(p); p.hidden = !show; });
-  document.querySelectorAll('#view-seller .sd-sec [data-seller-tab="posts"]').forEach(b => b.classList.toggle('is-active', SELLER_POST_TABS.includes(tab)));
-  if (tab === 'products' && filter) {
-    state.sellerActiveFilter = filter; state.sellerSelectedProductIds = [];
-    document.querySelectorAll('[data-seller-filter]').forEach(b => b.classList.toggle('is-active', b.dataset.sellerFilter === filter));
-    renderSellerProductList();
-  }
-  const activeFilter = tab === 'products' ? (state.sellerActiveFilter || 'all') : '';
-  document.querySelectorAll('#view-seller .sd-nav[data-sd-go]').forEach(b => {
-    const [t, f] = b.dataset.sdGo.split(':');
-    b.classList.toggle('is-active', t === tab || (t === 'posts' && SELLER_POST_TABS.includes(tab)));
-  });
-  const title = $('sellerPageTitle'); if (title) title.textContent = SELLER_PAGE_TITLES[tab] || '';
-  const exportBtn = $('sellerOrdersExport'); if (exportBtn) exportBtn.hidden = tab !== 'orders';
-  const addBtn = $('addProductBtn'); if (addBtn) addBtn.hidden = tab === 'inventory';  // «ស្តុក» has its own «បន្ថែមទំនិញ»
-
-  if (tab !== 'orders') closeSellerOrder();
-  syncSellerBarRenew();
-  document.querySelector('.sd-sec [data-seller-tab="' + tab + '"]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
-}
-function syncSellerBarRenew() {
-  const btn = $('sellerBarRenew'); if (!btn) return;
-  const n = (state.sellerSelectedProductIds || []).length;
-  btn.hidden = state.sellerActiveTab !== 'products' || !n;
-  const label = btn.querySelector('span:last-child'); if (label) label.textContent = 'Renew ' + n + ' មុខ';
-}
-
-function renderSellerShopProfile(vendor) {
-  if (!vendor) return;
-  state.sellerShopVendor = vendor;
-  $('sellerShopName').value = vendor.store_name || '';
-  $('sellerShopLocation').value = vendor.store_location || vendor.address || '';
-  $('sellerShopDescription').value = vendor.description || '';
-  $('sellerShopLogoPreview').innerHTML = vendor.store_logo_url ? `<img src="${esc(vendor.store_logo_url)}" alt="">` : ic('store', 24);
-  $('sellerShopCoverPreview').innerHTML = vendor.store_cover_url ? `<img src="${esc(vendor.store_cover_url)}" alt="">` : '<span>រូបគម្របហាង</span>';
-  renderSellerShopFields();
-}
-// «ព័ត៌មានហាង»: each value is plain text with a small ✏️ beside it; tap it to edit just that value in place.
-const SHOP_FIELDS = [
-  { key: 'store_name', input: 'sellerShopName', label: 'ឈ្មោះហាង', max: 80, required: true },
-  { key: 'store_location', input: 'sellerShopLocation', label: 'ទីតាំងហាង', max: 160, placeholder: 'ឧ. បឹងកេងកង ភ្នំពេញ' },
-  { key: 'description', input: 'sellerShopDescription', label: 'ការណែនាំហាង', max: 1000, multi: true, placeholder: 'សរសេរអំពីហាងរបស់អ្នក ទំនិញដែលមានលក់ សេវាកម្ម និងអ្វីដែលអតិថិជនគួរដឹង...' }
-];
-function shopFieldEditor(f, value) {
-  const attrs = `data-si-input="${f.key}" maxlength="${f.max}" placeholder="${esc(f.placeholder || '')}"`;
-  return `<span class="sd-si-edit">${f.multi ? `<textarea ${attrs} rows="4">${esc(value)}</textarea>` : `<input ${attrs} value="${esc(value)}">`}
-    <span class="sd-si-ok"><button type="button" class="sd-si-cancel" data-si-cancel>បោះបង់</button><button type="button" class="sd-si-save" data-si-save="${f.key}">${ic('check', 15)}<span>រក្សាទុក</span></button></span></span>`;
-}
-function renderSellerShopFields() {
-  const v = state.sellerShopVendor || state.me?.vendor || {};
-  const editing = state.sellerShopEditing || '';
-  const value = f => $(f.input)?.value || '';
-  const pen = key => `<button type="button" class="sd-si-pen" data-si-edit="${key}" aria-label="កែ" title="កែ">${ic('edit', 15)}</button>`;
-  const name = SHOP_FIELDS[0];
-  const head = $('sellerShopStats');
-  const kpi = state.sellerShopKpi || {};
-  const rating = kpi.rating ? `★ ${esc(kpi.rating)}` : 'មិនទាន់មានការវាយតម្លៃ';
-  if (head) head.innerHTML = `<h2 class="sd-si-name"><span>${esc(value(name))}</span>${v.status === 'approved' ? verifiedStoreBadge('') : ''}${pen('store_name')}</h2>
-    <p class="sd-si-meta">${v.public_shop_id ? '@' + esc(v.public_shop_id) + ' · ' : ''}<span class="sd-si-statline">${esc(state.sellerShopStatsText || '')}</span><span class="sd-si-rate">${rating}</span></p>`;
-  const kpis = $('sellerShopKpis');
-  if (kpis) kpis.innerHTML = [['listings', 'កំពុងលក់'], ['views', 'អ្នកមើល'], ['followers', 'អ្នកតាមដាន']]
-    .map(([key, label]) => `<div><b>${esc(kpi[key] || '0')}</b><span>${label}</span></div>`).join('');
-  const box = $('sellerShopFields'); if (!box) return;
-  const icons = { store_name: 'store', store_location: 'pin', description: 'file' };
-  // Each row opens its own editor (whole row on phone, ✏️ on PC); the name row shows on PC only while editing.
-  box.innerHTML = `<h3 class="sd-si-title">ព័ត៌មានហាង</h3>` + SHOP_FIELDS.map(f => {
-    const isName = f.key === 'store_name';
-    if (editing === f.key) return `<div class="sd-si-row is-editing${isName ? ' is-name' : ''}"><span class="sd-si-label">${esc(f.label)}</span>${shopFieldEditor(f, value(f))}</div>`;
-    return `<div class="sd-si-row${isName ? ' is-name' : ''}" data-si-edit="${f.key}" role="button" tabindex="0" aria-label="${esc(f.label)}">
-      <span class="sd-si-ico">${ic(icons[f.key], 17)}</span>
-      <span class="sd-si-label">${esc(f.label)}</span>
-      <span class="sd-si-val${value(f) ? '' : ' is-empty'}${f.multi ? ' is-multi' : ''}">${value(f) ? esc(value(f)) : 'មិនទាន់មាន'}${pen(f.key)}</span>
-      <span class="sd-si-chev">${ic('chevron-right', 16)}</span>
-    </div>`;
-  }).join('');
-  const field = document.querySelector('#sellerTabShop [data-si-input]');
-  if (field) { field.focus(); field.setSelectionRange?.(field.value.length, field.value.length); }
-}
-async function saveSellerShopProfile(patch = {}, files = {}) {
-  const form = new FormData();
-  const changed = Object.keys(patch)[0] || (files.logo ? 'logo' : files.cover ? 'cover' : '');
-  const photo = files.logo ? document.querySelector('#sellerTabShop .sd-si-logo') : files.cover ? document.querySelector('#sellerTabShop .sd-si-cover') : null;
-  const pick = (key, input) => (key in patch ? patch[key] : $(input)?.value || '').trim();
-  const name = pick('store_name', 'sellerShopName');
-  if (!name) { toast('សូមបញ្ចូលឈ្មោះហាង។', 'error'); return false; }
-  photo?.classList.add('ux-uploading');
-  form.append('store_name', name);
-  form.append('store_location', pick('store_location', 'sellerShopLocation'));
-  form.append('description', pick('description', 'sellerShopDescription'));
-  if (files.logo) form.append('logo', files.logo);
-  if (files.cover) form.append('cover', files.cover);
-  try {
-    await api('/api/vendor/profile', { method: 'PATCH', body: form });
-    state.sellerShopEditing = '';
-    await refreshSession(); await renderSeller();
-    photo?.classList.remove('ux-uploading');
-    uxFlash(changed === 'store_name' ? (window.matchMedia('(max-width: 760px)').matches ? '#sellerTabShop .sd-si-row.is-name' : '#sellerTabShop .sd-si-name') : changed === 'logo' ? '#sellerTabShop .sd-si-logo' : changed === 'cover' ? '#sellerTabShop .sd-si-cover' : document.querySelector(`#sellerTabShop [data-si-edit="${changed}"]`)?.closest('.sd-si-row'));
-    toast('បានរក្សាទុកព័ត៌មានហាង។');
-    return true;
-  } catch (err) { photo?.classList.remove('ux-uploading'); toast(err.message || 'មិនអាចរក្សាទុកព័ត៌មានហាងបានទេ។', 'error'); return false; }
-}
-document.addEventListener('click', event => {
-  const t = event.target; if (!t.closest?.('#sellerTabShop')) return;
-  const edit = t.closest('[data-si-edit]'); if (edit) { state.sellerShopEditing = edit.dataset.siEdit; renderSellerShopFields(); return; }
-  if (t.closest('[data-si-cancel]')) { state.sellerShopEditing = ''; renderSellerShopFields(); return; }
-  const save = t.closest('[data-si-save]');
-  if (save) { const input = document.querySelector('#sellerTabShop [data-si-input]'); save.disabled = true; void saveSellerShopProfile({ [save.dataset.siSave]: input?.value || '' }).finally(() => { save.disabled = false; }); }
-});
-document.addEventListener('keydown', event => {
-  const row = event.target.closest?.('#sellerTabShop .sd-si-row[data-si-edit]');
-  if (row && event.target === row && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); state.sellerShopEditing = row.dataset.siEdit; renderSellerShopFields(); return; }
-  const input = event.target.closest?.('#sellerTabShop [data-si-input]'); if (!input) return;
-  if (event.key === 'Escape') { state.sellerShopEditing = ''; renderSellerShopFields(); }
-  else if (event.key === 'Enter' && input.tagName === 'INPUT') { event.preventDefault(); document.querySelector('#sellerTabShop [data-si-save]')?.click(); }
-});
 
 async function loadAdminImageWatermark() {
   try {
@@ -12184,8 +10113,6 @@ function switchAdminPanel(key) {
   if (key === 'orders') window.HoutlyOrders?.open();
   if (key === 'products') void loadAdminProducts();
   if (key === 'settings') window.HoutlySettings?.open();
-  if (key === 'moderation' && !state.modLoaded) void renderModeration();
-  if (key === 'applications' && state.adminVendors && !$('adminApplications')?.children.length) renderAdminApplications();
 }
 document.addEventListener('click', event => {
   const go = event.target.closest?.('#view-admin [data-admin-go]');
@@ -12198,383 +10125,12 @@ document.addEventListener('click', event => {
   switchAdminPanel(go.dataset.adminGo);
   if (isStaff() && state.adminLoadedFor !== state.session?.user?.id) void renderAdmin();
 });
-function renderAdminApplications() {
-  const q = adminAppQueryKey(state.adminAppQuery);
-  const vendors = (state.adminVendors || []).filter(v => !q || adminAppSearchText(v).includes(q));
-  // «រង់ចាំ» = only requests an admin can act on (same rule as the count card and badge).
-  // Shops that registered without a document are listed apart, so the numbers always match.
-  const groups = { pending: vendors.filter(v => v.status === 'pending' && v.docs_ready), approved: vendors.filter(v => v.status === 'approved'), rejected: vendors.filter(v => ['rejected', 'blocked'].includes(v.status)), nodoc: vendors.filter(v => v.status === 'pending' && !v.docs_ready) };
-  if (!groups.nodoc.length) delete groups.nodoc;
-  let tab = groups[state.adminAppTab] ? state.adminAppTab : 'pending';
-  // While searching, jump to the first tab that has a match.
-  if (q && !groups[tab].length) tab = Object.keys(groups).find(k => groups[k].length) || tab;
-  const labels = { pending: 'រង់ចាំ', approved: 'បានអនុម័ត', rejected: 'បានបដិសេធ / បិទ', nodoc: 'ឯកសារមិនគ្រប់' };
-  const statusText = { pending: 'រង់ចាំ', approved: 'បានអនុម័ត', rejected: 'បានបដិសេធ', blocked: 'បានបិទ' };
-  const box = $('adminApplications'); if (!box) return;
-  box.innerHTML = `<div class="ad-seg" role="tablist">${Object.keys(groups).map(k => `<button type="button" class="${k === tab ? 'is-active' : ''}" data-admin-app-tab="${k}">${esc(labels[k])} <small>${groups[k].length}</small></button>`).join('')}</div>
-    ${groups[tab].map(v => `<div class="ad-row" data-admin-vendor="${esc(v.id)}">
-      <button type="button" class="ad-app-open" data-admin-app-open="${esc(v.id)}" title="មើលព័ត៌មាន"><span class="ad-shop-logo">${v.store_logo_url ? `<img src="${esc(v.store_logo_url)}" alt="">` : esc(Array.from(v.store_name || '?').slice(0, 2).join('').toUpperCase())}</span>
-      <span class="ad-row-main"><b>${esc(v.store_name || '')}</b><small>${[v.public_shop_id ? 'ID ' + v.public_shop_id : '', v.contact_phone, normalizeKhLocation(v.store_location || v.address || ''), v.created_at ? fmtDate(v.created_at) : ''].filter(Boolean).map(esc).join(' · ')}</small></span></button>
-      ${(v.documents || []).length ? `<button type="button" class="ad-doc" data-admin-app-open="${esc(v.id)}" title="មើលឯកសារ" aria-label="មើលឯកសារ">${ic('file', 18)}<span>ឯកសារ</span><small>${v.docs_ready ? '✓' : (v.documents || []).length + '/3'}</small></button>` : '<span class="ad-muted">គ្មានឯកសារ</span>'}
-      <span class="ad-row-acts">${v.status === 'pending' && v.docs_ready ? `<button type="button" class="ad-quiet" data-admin-review="rejected" data-id="${esc(v.id)}">បដិសេធ</button><button type="button" class="ad-line" data-admin-review="approved" data-id="${esc(v.id)}">${ic('check', 14)} អនុម័ត</button>` : `<span class="ad-state is-${esc(v.status)}">${esc(statusText[v.status] || v.status)}</span>`}</span>
-    </div>`).join('') || `<p class="ad-empty">${q ? 'រកមិនឃើញពាក្យស្នើសុំដែលត្រូវនឹងការស្វែងរកទេ។' : 'មិនមានពាក្យស្នើសុំក្នុងផ្នែកនេះទេ។'}</p>`}`;
-}
-// Search by shop ID / code, store name, phone or owner. Spaces, dashes and case are ignored,
-// so «h004», «H-004» and «012 345 678» all match.
-function adminAppQueryKey(value) { return String(value || '').toLowerCase().replace(/[\s\-_.·]/g, ''); }
-function adminAppSearchText(v) {
-  return adminAppQueryKey([v.public_shop_id, v.shop_code, v.store_name, v.contact_phone, v.profiles?.display_name, v.profiles?.phone].filter(Boolean).join('|'));
-}
 document.addEventListener('input', event => {
   if (event.target?.id !== 'adminAppSearch') return;
   state.adminAppQuery = event.target.value;
-  renderAdminApplications();
 });
 
-// Application details: shop info, the verification document (fetched with the admin's token,
-// because the document route needs the Authorization header) and approve / reject.
-function adminDocumentBlobUrls() { return (state.adminDocBlobs ||= []); }
-const ADMIN_DOC_LABELS = { owner_with_id: 'ម្ចាស់កាន់អត្តសញ្ញាណប័ណ្ណនៅហាង', id_card: 'អត្តសញ្ញាណប័ណ្ណ', shop_front: 'មុខហាង', legacy: 'ឯកសារ' };
-function adminDocTiles(v) {
-  const have = Object.fromEntries((v.documents || []).map(d => [d.kind, d]));
-  const kinds = have.legacy && !['owner_with_id', 'id_card', 'shop_front'].some(k => have[k]) ? ['legacy'] : ['owner_with_id', 'id_card', 'shop_front'];
-  return `<div class="ad-doc-grid">${kinds.map(kind => `<figure class="ad-doc-tile">
-      <figcaption>${esc(ADMIN_DOC_LABELS[kind])}</figcaption>
-      ${have[kind] ? `<div class="ad-doc-media" data-doc-url="${esc(have[kind].url)}"><span class="skeleton"></span></div>` : `<div class="ad-doc-media is-missing">${ic('image', 20)}<small>មិនទាន់ដាក់</small></div>`}
-    </figure>`).join('')}</div>`;
-}
-function adminDocSize(bytes) { return bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(bytes / 1024)) + ' KB'; }
-async function loadAdminVendorDocument(url, box) {
-  if (!box) return;
-  try {
-    const headers = state.session?.access_token ? { Authorization: 'Bearer ' + state.session.access_token } : {};
-    const response = await fetch(url, { headers, cache: 'no-store' });
-    if (!response.ok) throw new Error(String(response.status));
-    const blob = await response.blob();
-    const blobUrl = URL.createObjectURL(blob);
-    adminDocumentBlobUrls().push(blobUrl);
-    const isImage = (blob.type || '').startsWith('image/');
-    // Opens inside the site: photos in the full-screen photo viewer, PDFs in the PDF viewer (no new tab).
-    box.dataset.blob = blobUrl; box.dataset.blobType = isImage ? 'image' : 'pdf';
-    box.innerHTML = isImage
-      ? `<button type="button" class="ad-doc-open" data-doc-open title="មើលពេញអេក្រង់" aria-label="មើលពេញអេក្រង់"><img src="${blobUrl}" alt=""><span class="ad-doc-zoom">${ic('maximize', 14)}</span></button>`
-      : `<button type="button" class="ad-doc-file" data-doc-open><span class="ad-doc-file-ic">${ic('file', 22)}</span><b>${blob.type === 'application/pdf' ? 'PDF' : 'ឯកសារ'}</b><small>${esc(adminDocSize(blob.size))}</small><span class="ad-doc-file-go">${ic('eye', 14)} បើកមើល</span></button>`;
-    uxIn(box);
-  } catch {
-    box.innerHTML = `<p class="ad-doc-err">មិនអាចបើកឯកសារបានទេ។</p>`;
-  }
-}
-function closeAdminVendorDialog() {
-  const dlg = $('adminAppDialog'); if (!dlg || dlg.hidden) return;
-  const release = state.adminAppDialogBack; state.adminAppDialogBack = null; release?.();
-  dlg.classList.remove('is-open');
-  setTimeout(() => { dlg.hidden = true; dlg.innerHTML = ''; adminDocumentBlobUrls().splice(0).forEach(u => URL.revokeObjectURL(u)); }, 160);
-  state.adminAppOpenedFrom?.focus?.({ preventScroll: true });
-}
-function openAdminVendorDialog(id, opener) {
-  const v = (state.adminVendors || []).find(x => String(x.id) === String(id)); if (!v) return;
-  state.adminAppOpenedFrom = opener || null;
-  let dlg = $('adminAppDialog');
-  if (!dlg) { dlg = document.createElement('div'); dlg.id = 'adminAppDialog'; dlg.className = 'ad-dlg ad-app-dlg'; dlg.hidden = true; document.body.appendChild(dlg); }
-  const statusText = { pending: 'រង់ចាំ', approved: 'បានអនុម័ត', rejected: 'បានបដិសេធ', blocked: 'បានបិទ' };
-  const owner = v.profiles || {};
-  const rows = [
-    ['ID ហាង', [v.public_shop_id, v.shop_code && v.shop_code !== v.public_shop_id ? v.shop_code : ''].filter(Boolean).join(' · ')],
-    ['លេខទូរសព្ទ', v.contact_phone],
-    ['ទីតាំង', normalizeKhLocation(v.store_location || v.address || '')],
-    ['ម្ចាស់គណនី', [owner.display_name, owner.phone].filter(Boolean).join(' · ')],
-    ['ថ្ងៃស្នើសុំ', v.created_at ? fmtDate(v.created_at) : ''],
-    ['ថ្ងៃពិនិត្យ', v.reviewed_at ? fmtDate(v.reviewed_at) : ''],
-    ['កំណត់សម្គាល់', v.review_note],
-    ['ការពិពណ៌នា', v.description]
-  ].filter(([, value]) => value);
-  const canReview = v.status === 'pending';
-  dlg.innerHTML = `<div class="ad-dlg-dim" data-app-dlg-close></div><div class="ad-dlg-box" role="dialog" aria-modal="true" aria-labelledby="adminAppDlgTitle">
-    <div class="ad-dlg-head"><h3 id="adminAppDlgTitle">ព័ត៌មានពាក្យស្នើសុំ</h3><button type="button" class="ad-ib" data-app-dlg-close title="បិទ" aria-label="បិទ">${ic('x', 18)}</button></div>
-    <div class="ad-dlg-post"><span class="ad-shop-logo">${v.store_logo_url ? `<img src="${esc(v.store_logo_url)}" alt="">` : esc(Array.from(v.store_name || '?').slice(0, 2).join('').toUpperCase())}</span>
-      <span class="ad-row-main"><b>${esc(v.store_name || '')}</b><small class="ad-state is-${esc(v.status)}">${esc(statusText[v.status] || v.status)}</small></span></div>
-    <dl class="ad-info">${rows.map(([k, value]) => `<div><dt>${esc(k)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
-    <p class="ad-lbl">ឯកសារផ្ទៀងផ្ទាត់</p>
-    ${adminDocTiles(v)}
-    ${v.docs_ready ? '' : '<p class="ad-doc-err is-muted">ឯកសារមិនទាន់គ្រប់ ៣ ដូច្នេះមិនទាន់អាចអនុម័តបានទេ។</p>'}
-    ${canReview ? `<div class="ad-reject" data-app-reject hidden>
-      <p class="ad-lbl">មូលហេតុបដិសេធ · ចុចដើម្បីបន្ថែមអត្ថបទគំរូ</p>
-      <div class="ad-chips ad-reject-chips">${ADMIN_REJECT_TEMPLATES.map((t, i) => `<label><input type="checkbox" data-reject-tpl="${i}"><span>${esc(t.label)}</span></label>`).join('')}</div>
-      <p class="ad-hint-sm">ឯកសារដែលបានជ្រើស នឹងត្រូវដាក់ម្តងទៀត · អ្នកលក់ឃើញសារនេះ</p>
-    </div>
-    <p class="ad-lbl" data-app-note-label>កំណត់សម្គាល់ (មិនចាំបាច់)</p><textarea data-app-note maxlength="1000" rows="2"></textarea>
-    <div class="ad-dlg-foot"><button type="button" class="ad-quiet" data-app-reject-start>បដិសេធ</button><button type="button" class="ad-danger-line" data-app-review="rejected" data-id="${esc(v.id)}" hidden>${ic('x', 14)} បញ្ជាក់ការបដិសេធ</button>${v.docs_ready ? `<button type="button" class="ad-line" data-app-review="approved" data-id="${esc(v.id)}">${ic('check', 14)} អនុម័ត</button>` : ''}</div>` : ''}
-  </div>`;
-  dlg.hidden = false; requestAnimationFrame(() => dlg.classList.add('is-open'));
-  if (!state.adminAppDialogBack) state.adminAppDialogBack = overlayBackGuard(closeAdminVendorDialog);
-  dlg.onkeydown = e => { if (e.key === 'Escape') closeAdminVendorDialog(); };
-  dlg.querySelector('.ad-dlg-head .ad-ib')?.focus({ preventScroll: true });
-  dlg.querySelectorAll('[data-doc-url]').forEach(box => void loadAdminVendorDocument(box.dataset.docUrl, box));
-}
-// Rejection reasons: each adds a ready-made sentence to the note; document reasons also ask the
-// seller to send that document again (it is cleared on the server).
-const ADMIN_REJECT_TEMPLATES = [
-  { doc: 'owner_with_id', label: 'រូបម្ចាស់កាន់អត្តសញ្ញាណប័ណ្ណមិនច្បាស់', text: 'សូមថតរូបម្ចាស់កាន់អត្តសញ្ញាណប័ណ្ណនៅហាងម្តងទៀត ឲ្យឃើញមុខ អត្តសញ្ញាណប័ណ្ណ និងហាងច្បាស់។' },
-  { doc: 'id_card', label: 'អត្តសញ្ញាណប័ណ្ណមិនច្បាស់', text: 'សូមថតអត្តសញ្ញាណប័ណ្ណម្តងទៀត ឲ្យអានឈ្មោះ និងលេខបានច្បាស់ ហើយមិនទាន់ផុតកំណត់។' },
-  { doc: 'id_card', label: 'ឈ្មោះមិនត្រូវនឹងគណនី', text: 'ឈ្មោះលើអត្តសញ្ញាណប័ណ្ណមិនត្រូវនឹងម្ចាស់គណនី។ សូមដាក់អត្តសញ្ញាណប័ណ្ណរបស់ម្ចាស់ហាងពិតប្រាកដ។' },
-  { doc: 'shop_front', label: 'រូបមុខហាងមិនច្បាស់', text: 'សូមថតរូបមុខហាងម្តងទៀត ឲ្យឃើញស្លាកហាង និងទីតាំងច្បាស់។' },
-  { doc: '', label: 'ព័ត៌មានហាងមិនត្រឹមត្រូវ', text: 'សូមកែឈ្មោះហាង លេខទូរសព្ទ ឬអាសយដ្ឋានឲ្យត្រឹមត្រូវ ហើយដាក់ស្នើម្តងទៀត។' }
-];
-document.addEventListener('click', event => {
-  const start = event.target.closest?.('#adminAppDialog [data-app-reject-start]'); if (!start) return;
-  const dlg = $('adminAppDialog');
-  const panel = dlg.querySelector('[data-app-reject]');
-  const opening = panel.hidden;
-  panel.hidden = !opening;
-  dlg.querySelector('[data-app-review="rejected"]').hidden = !opening;
-  dlg.querySelector('[data-app-review="approved"]')?.toggleAttribute('hidden', opening);
-  start.textContent = marketplaceUiText(opening ? 'បោះបង់' : 'បដិសេធ');
-  dlg.querySelector('[data-app-note-label]').textContent = marketplaceUiText(opening ? 'សារទៅអ្នកលក់' : 'កំណត់សម្គាល់ (មិនចាំបាច់)');
-  if (opening) { uxIn(panel); panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
-});
-document.addEventListener('change', event => {
-  const box = event.target.closest?.('#adminAppDialog [data-reject-tpl]'); if (!box) return;
-  const note = $('adminAppDialog').querySelector('[data-app-note]');
-  const text = ADMIN_REJECT_TEMPLATES[Number(box.dataset.rejectTpl)].text;
-  const lines = note.value.split('\n').map(l => l.trim()).filter(Boolean).filter(l => l !== text);
-  if (box.checked) lines.push(text);
-  note.value = lines.join('\n');
-  note.style.height = 'auto'; note.style.height = Math.min(220, note.scrollHeight + 2) + 'px';
-});
-// Full-screen PDF viewer inside the site (PDF.js, loaded only when a PDF is opened). Phone Back closes it.
-const PDFJS_URL = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';
-let pdfjsPromise = null;
-function loadPdfJs() {
-  pdfjsPromise ||= import(PDFJS_URL).then(lib => { lib.GlobalWorkerOptions.workerSrc = PDFJS_URL.replace('pdf.min.mjs', 'pdf.worker.min.mjs'); return lib; })
-    .catch(error => { pdfjsPromise = null; throw error; });
-  return pdfjsPromise;
-}
-function openPdfViewer(url, title = 'PDF') {
-  document.getElementById('pdfViewer')?.remove();
-  const box = document.createElement('div');
-  box.id = 'pdfViewer'; box.className = 'pv-viewer pdf-viewer';
-  box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', title);
-  box.innerHTML = `<div class="pv-top"><button type="button" class="pv-btn" data-pv-close aria-label="បិទ">${ic('chevronLeft', 26)}</button><span class="pv-count">${esc(title)}</span></div>
-    <div class="pdf-pages" data-pdf-pages><span class="skeleton pdf-sk"></span></div>`;
-  let releaseBack = () => {};
-  const onKey = e => { if (e.key === 'Escape') close(); };
-  const close = () => { releaseBack(); document.removeEventListener('keydown', onKey); box.classList.remove('open'); setTimeout(() => { box.remove(); syncBodyScrollLock(); }, 180); };
-  box.addEventListener('click', e => { if (e.target.closest('[data-pv-close]')) close(); });
-  document.addEventListener('keydown', onKey);
-  document.body.appendChild(box); syncBodyScrollLock();
-  requestAnimationFrame(() => box.classList.add('open'));
-  releaseBack = overlayBackGuard(close);
-  const pages = box.querySelector('[data-pdf-pages]');
-  (async () => {
-    try {
-      const pdfjs = await loadPdfJs();
-      const doc = await pdfjs.getDocument(url).promise;
-      pages.innerHTML = '';
-      const width = Math.min(pages.clientWidth - 24, 900);
-      for (let n = 1; n <= doc.numPages && box.isConnected; n++) {
-        const page = await doc.getPage(n);
-        const base = page.getViewport({ scale: 1 });
-        const ratio = window.devicePixelRatio || 1;
-        const viewport = page.getViewport({ scale: (width / base.width) * ratio });
-        const canvas = document.createElement('canvas');
-        canvas.width = viewport.width; canvas.height = viewport.height;
-        canvas.style.width = width + 'px'; canvas.className = 'pdf-page';
-        pages.appendChild(canvas);
-        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-      }
-    } catch {
-      // PDF.js unavailable: the browser's own viewer on PC, a plain message on phones.
-      pages.innerHTML = window.matchMedia('(min-width: 761px)').matches
-        ? `<iframe class="pdf-frame" src="${url}" title="${esc(title)}"></iframe>`
-        : '<p class="pdf-err">មិនអាចបង្ហាញ PDF នេះបានទេ។</p>';
-    }
-  })();
-}
-document.addEventListener('click', event => {
-  const docBtn = event.target.closest?.('#adminAppDialog [data-doc-open]'); if (!docBtn) return;
-  const box = docBtn.closest('[data-doc-url]'); if (!box?.dataset.blob) return;
-  if (box.dataset.blobType === 'pdf') { openPdfViewer(box.dataset.blob, box.closest('.ad-doc-tile')?.querySelector('figcaption')?.textContent || 'PDF'); return; }
-  const images = [...document.querySelectorAll('#adminAppDialog [data-blob-type="image"]')];
-  openReviewPhotoViewer(images.map(b => b.dataset.blob), Math.max(0, images.indexOf(box)));
-});
-document.addEventListener('click', async event => {
-  const open = event.target.closest?.('[data-admin-app-open]');
-  if (open) { openAdminVendorDialog(open.dataset.adminAppOpen, open); return; }
-  if (event.target.closest?.('[data-app-dlg-close]')) { closeAdminVendorDialog(); return; }
-  const review = event.target.closest?.('#adminAppDialog [data-app-review]'); if (!review) return;
-  const dlg = $('adminAppDialog');
-  const vendorId = review.dataset.id; if (!vendorId) return;
-  const isReject = review.dataset.appReview === 'rejected';
-  const noteEl = dlg.querySelector('[data-app-note]');
-  if (isReject && !noteEl?.value.trim()) { uxDone(noteEl, false); noteEl?.focus(); toast('សូមជ្រើសមូលហេតុ ឬសរសេរសារទៅអ្នកលក់។', 'error'); return; }
-  const redoDocs = isReject ? [...new Set([...dlg.querySelectorAll('[data-reject-tpl]:checked')].map(b => ADMIN_REJECT_TEMPLATES[Number(b.dataset.rejectTpl)].doc).filter(Boolean))] : [];
-  try {
-    await api('/api/admin/vendors/' + encodeURIComponent(vendorId), { method: 'PATCH', body: JSON.stringify({ status: review.dataset.appReview, review_note: noteEl?.value.trim() || '', redo_docs: redoDocs }) });
-    if (!uxReduced()) await new Promise(r => setTimeout(r, 550));  // let the ✓ on the button be seen
-    closeAdminVendorDialog();
-    await renderAdmin();
-    uxFlash(`#adminApplications [data-admin-vendor="${CSS.escape(String(vendorId))}"]`);
-    toast('បានធ្វើបច្ចុប្បន្នភាពពាក្យស្នើសុំ។');
-  } catch (error) { toast(error.message || 'មិនអាចពិនិត្យពាក្យស្នើសុំបានទេ។', 'error'); }
-});
-document.addEventListener('click', event => {
-  const t = event.target.closest?.('[data-admin-app-tab]'); if (!t) return;
-  state.adminAppTab = t.dataset.adminAppTab; renderAdminApplications(); uxIn($('adminApplications'));
-});
 
-// ===== «ពិនិត្យការផុស» =====
-const MOD_REASONS = { fake: 'ព័ត៌មានក្លែងក្លាយ / បោកប្រាស់', banned: 'ទំនិញហាមឃាត់', image: 'រូបភាពមិនសមរម្យ', spam: 'ផុសស្ទួន / Spam', other: 'ផ្សេងៗ' };
-const MOD_MAX = 3;
-function modPostPrice(p) {
-  if (p.type === 'job') return p.price != null ? (p.price_max ? money(p.price) + ' – ' + money(p.price_max) : money(p.price)) : 'តាមការចរចា';
-  return p.price != null ? money(p.price) : '';
-}
-function modPostRow(p, { select = false, big = false } = {}) {
-  const shop = p.vendor?.store_name ? `ហាង ${esc(p.vendor.store_name)}${p.vendor.public_shop_id ? ' · ' + esc(p.vendor.public_shop_id) : ''}` : (p.owner?.display_name ? 'គណនី ' + esc(p.owner.display_name) : '');
-  return `<div class="ad-row ad-post${big ? ' is-big' : ''}" data-mod-row="${esc(p.type)}:${esc(p.id)}">
-    ${select ? `<label class="ad-check"><input type="checkbox" data-mod-select="${esc(p.type)}:${esc(p.id)}"><span></span></label>` : ''}
-    <span class="ad-thumb">${p.image_url ? `<img src="${esc(p.image_url)}" alt="" loading="lazy">` : ic(p.type === 'job' ? 'briefcase' : p.type === 'product' ? 'package' : 'home', 20)}</span>
-    <span class="ad-row-main"><b>${esc(p.title || p.type_label)}</b>
-      <small><span class="ad-code">${esc(p.code)}</span> · <span>${esc(p.type_label)}</span>${modPostPrice(p) ? ' · ' + esc(modPostPrice(p)) : ''} · ${esc(fmtDate(p.created_at))}${p.status && p.status !== 'active' ? ' · ' + esc(p.status) : ''}${p.reports ? ` · <span class="ad-flag">${ic('flag', 12)} ${p.reports} រាយការណ៍</span>` : ''}</small>
-      ${!select && shop ? `<small>${shop}</small>` : ''}
-      ${p.reasons?.length ? `<small class="ad-reasons">“${esc(p.reasons.slice(0, 2).join('” · “'))}”</small>` : ''}
-    </span>
-    <span class="ad-row-acts">
-      <button type="button" class="ad-ib" data-mod-open="${esc(p.type)}:${esc(p.id)}" title="មើល" aria-label="មើល">${ic('eye', 17)}</button>
-      ${p.reports && !select ? `<button type="button" class="ad-quiet" data-mod-dismiss="${esc(p.type)}:${esc(p.id)}">មិនអីទេ</button>` : ''}
-      ${big ? `<button type="button" class="ad-danger-line" data-mod-delete="${esc(p.type)}:${esc(p.id)}">${ic('trash', 15)} លុបភ្លាម</button>` : `<button type="button" class="ad-ib is-danger" data-mod-delete="${esc(p.type)}:${esc(p.id)}" title="លុប" aria-label="លុប">${ic('trash', 17)}</button>`}
-    </span>
-  </div>`;
-}
-function modFind(key) { return (state.modPosts || []).find(p => p.type + ':' + p.id === key); }
-async function renderModeration(q = state.modQuery || '') {
-  const box = $('adminModResult'); if (!box) return;
-  state.modLoaded = true; state.modQuery = q;
-  box.innerHTML = '<div class="ad-loading"><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></div>';
-  try {
-    if (!q) {
-      const res = await api('/api/admin/moderation/reports');
-      state.modPosts = res.data || [];
-      syncReportsBadge(res.total || 0);
-      box.innerHTML = `<p class="ad-sec">${ic('flag', 14)} ការផុសដែលអ្នកប្រើរាយការណ៍ <small>${state.modPosts.length}</small></p>` +
-        (state.modPosts.map(p => modPostRow(p)).join('') || '<p class="ad-empty">គ្មានការរាយការណ៍ថ្មីទេ 🎉</p>');
-    } else {
-      const { data } = await api('/api/admin/moderation/search?q=' + encodeURIComponent(q));
-      if (data.kind === 'none') { state.modPosts = []; box.innerHTML = '<p class="ad-empty">រកមិនឃើញហាង ឬការផុសនេះទេ។</p>'; }
-      else if (data.kind === 'shops') {
-        state.modPosts = [];
-        box.innerHTML = `<p class="ad-sec">រកឃើញហាង ${data.shops.length}</p>` + data.shops.map(v => `<button type="button" class="ad-row ad-pick" data-mod-q="${esc(v.public_shop_id || v.store_name)}"><span class="ad-shop-logo">${v.store_logo_url ? `<img src="${esc(v.store_logo_url)}" alt="">` : esc(Array.from(v.store_name || '?')[0])}</span><span class="ad-row-main"><b>${esc(v.store_name)}</b><small>${esc(v.public_shop_id || '')}${v.status === 'blocked' ? ' · បានបិទ' : ''}</small></span>${ic('chevron-right', 16)}</button>`).join('');
-      } else if (data.kind === 'posts') {
-        state.modPosts = data.posts || [];
-        box.innerHTML = state.modPosts.length ? `<p class="ad-sec">រកឃើញការផុស ${state.modPosts.length}</p>` + state.modPosts.map(p => modPostRow(p, { big: true })).join('') : '<p class="ad-empty">រកមិនឃើញការផុសដែលមានកូដនេះទេ។</p>';
-      } else {
-        const v = data.shop; state.modShop = v; state.modPosts = data.posts || [];
-        const kinds = [['all', 'ទាំងអស់'], ['product', 'ផលិតផល'], ['job', 'ការងារ'], ['property', 'អចលនទ្រព្យ'], ['other', 'ផ្សេងៗ']];
-        const kindOf = p => ['product', 'job', 'property'].includes(p.type) ? p.type : 'other';
-        const counts = Object.fromEntries(kinds.map(([k]) => [k, k === 'all' ? state.modPosts.length : state.modPosts.filter(p => kindOf(p) === k).length]));
-        const kind = counts[state.modKind] ? state.modKind : 'all';
-        const list = state.modPosts.filter(p => kind === 'all' || kindOf(p) === kind);
-        const blocked = v.status === 'blocked';
-        box.innerHTML = `<div class="ad-shead">
-            <span class="ad-shop-logo is-big">${v.store_logo_url ? `<img src="${esc(v.store_logo_url)}" alt="">` : esc(Array.from(v.store_name || '?').slice(0, 2).join(''))}</span>
-            <span class="ad-row-main"><b>${esc(v.store_name)}${blocked ? ' <em class="ad-state is-blocked">បានបិទ</em>' : ''}</b><small>${[v.public_shop_id ? 'ID ' + v.public_shop_id : '', v.contact_phone, normalizeKhLocation(v.store_location || v.address || ''), state.modPosts.length + ' ផុស'].filter(Boolean).map(x => '<span>' + esc(x) + '</span>').join(' · ')}</small>
-              <span class="ad-strikes">${Array.from({ length: MOD_MAX }, (_, i) => `<i class="${i < data.strikes ? (data.strikes >= MOD_MAX ? 'is-red' : 'is-on') : ''}"></i>`).join('')}<small>ការព្រមាន ${data.strikes}/${MOD_MAX}</small></span></span>
-            ${blocked ? `<button type="button" class="ad-line" data-mod-unblock="${esc(v.user_id)}">${ic('check', 15)} បើកហាងវិញ</button>` : `<button type="button" class="ad-danger-line" data-mod-block="${esc(v.id)}">${ic('ban', 15)} បិទហាង</button>`}
-          </div>
-          <div class="ad-seg">${kinds.filter(([k]) => counts[k] || k === 'all').map(([k, l]) => `<button type="button" class="${k === kind ? 'is-active' : ''}" data-mod-kind="${k}">${esc(l)} <small>${counts[k]}</small></button>`).join('')}</div>
-          ${list.length ? `<div class="ad-bulk"><label class="ad-check"><input type="checkbox" data-mod-all><span></span></label><span>ជ្រើសទាំងអស់</span><span class="ad-sp"></span><button type="button" class="ad-danger-text" data-mod-bulk disabled>${ic('trash', 15)} លុបដែលបានជ្រើស <b data-mod-count></b></button></div>` : ''}
-          ${list.map(p => modPostRow(p, { select: true })).join('') || '<p class="ad-empty">ហាងនេះមិនទាន់មានការផុសទេ។</p>'}`;
-      }
-    }
-    uxIn(box);
-  } catch (error) {
-    state.modLoaded = false;
-    box.innerHTML = `<p class="ad-empty is-error">${esc(error.message || 'មិនអាចផ្ទុកបានទេ')}</p>`;
-  }
-}
-function syncReportsBadge(n) {
-  ['adminReportsBadge', 'adminReportsBadgeTab'].forEach(id => { const b = $(id); if (b) { b.textContent = n > 99 ? '99+' : String(n || ''); b.hidden = !n; } });
-}
-function syncModBulk() {
-  const picked = document.querySelectorAll('#adminModResult [data-mod-select]:checked').length;
-  const btn = document.querySelector('#adminModResult [data-mod-bulk]'); if (!btn) return;
-  btn.disabled = !picked; btn.querySelector('[data-mod-count]').textContent = picked ? '(' + picked + ')' : '';
-}
-// Delete dialog: reason chips, note for the owner, «ការព្រមាន N/3».
-function modDeleteDialog(posts) {
-  return new Promise(resolve => {
-    let dlg = $('modDeleteDialog');
-    if (!dlg) { dlg = document.createElement('div'); dlg.id = 'modDeleteDialog'; dlg.className = 'ad-dlg'; document.body.appendChild(dlg); }
-    const first = posts[0];
-    const strikes = Math.max(0, ...posts.map(p => Number(p.strikes || 0)));
-    const next = Math.min(MOD_MAX, strikes + 1);
-    const owners = new Set(posts.map(p => p.owner_id).filter(Boolean)).size;
-    dlg.innerHTML = `<div class="ad-dlg-dim" data-mdlg-close></div><form class="ad-dlg-box" role="dialog" aria-modal="true" aria-labelledby="modDlgTitle">
-      <h3 id="modDlgTitle">${posts.length > 1 ? 'លុបការផុស ' + posts.length : 'លុបការផុស'}</h3>
-      <div class="ad-dlg-post">${posts.length > 1 ? `<span class="ad-thumb">${ic('trash', 20)}</span><span class="ad-row-main"><b>${posts.length} ការផុស</b><small>${esc(posts.slice(0, 3).map(p => p.code).join(' · '))}${posts.length > 3 ? ' …' : ''}</small></span>` : `<span class="ad-thumb">${first.image_url ? `<img src="${esc(first.image_url)}" alt="">` : ic('package', 20)}</span><span class="ad-row-main"><b>${esc(first.title || first.type_label)}</b><small><span class="ad-code">${esc(first.code)}</span>${first.vendor?.store_name ? ' · ' + esc(first.vendor.store_name) : ''}</small></span>`}</div>
-      <p class="ad-lbl">មូលហេតុ</p>
-      <div class="ad-chips">${Object.entries(MOD_REASONS).map(([k, l], i) => `<label><input type="radio" name="reason" value="${k}" ${i === 0 ? 'checked' : ''}><span>${esc(l)}</span></label>`).join('')}</div>
-      <p class="ad-lbl">ពាក្យណែនាំទៅម្ចាស់ (មិនចាំបាច់)</p>
-      <textarea name="note" maxlength="600" rows="2" placeholder="ឧ. សូមប្រើរូបថតពិតរបស់ទំនិញ"></textarea>
-      ${owners ? `<div class="ad-warn${next >= MOD_MAX ? ' is-red' : ''}"><span class="ad-strikes">${Array.from({ length: MOD_MAX }, (_, i) => `<i class="${i < next ? (next >= MOD_MAX ? 'is-red' : 'is-on') : ''}"></i>`).join('')}</span><span>${next >= MOD_MAX ? 'លើកទី ' + MOD_MAX + ' — ហាង/គណនីនឹងត្រូវបិទដោយស្វ័យប្រវត្តិ' : 'នេះជាការព្រមានលើកទី ' + next + '/' + MOD_MAX + ' · លើកទី ' + MOD_MAX + ' ហាងនឹងត្រូវបិទ'}</span></div>` : ''}
-      <div class="ad-dlg-foot"><button type="button" class="ad-quiet" data-mdlg-close>បោះបង់</button><button type="submit" class="ad-danger-line">${ic('trash', 15)} លុប និងជូនដំណឹង</button></div>
-    </form>`;
-    const close = value => { dlg.classList.remove('is-open'); setTimeout(() => { dlg.hidden = true; }, 160); resolve(value); };
-    dlg.hidden = false; requestAnimationFrame(() => dlg.classList.add('is-open'));
-    dlg.querySelectorAll('[data-mdlg-close]').forEach(b => b.addEventListener('click', () => close(null)));
-    dlg.querySelector('form').addEventListener('submit', event => {
-      event.preventDefault();
-      const f = new FormData(event.currentTarget);
-      close({ reason: f.get('reason') || 'other', note: String(f.get('note') || '').trim(), submitter: event.submitter });
-    });
-    dlg.onkeydown = e => { if (e.key === 'Escape') close(null); };
-    dlg.querySelector('textarea')?.focus({ preventScroll: true });
-  });
-}
-async function modDelete(posts) {
-  if (!posts.length) return;
-  const choice = await modDeleteDialog(posts);
-  if (!choice) return;
-  try {
-    const { data } = await api('/api/admin/moderation/delete', { method: 'POST', body: JSON.stringify({ items: posts.map(p => ({ type: p.type, id: p.id })), reason: choice.reason, note: choice.note }) });
-    await Promise.all(posts.map(p => uxRemove(document.querySelector(`#adminModResult [data-mod-row="${CSS.escape(p.type + ':' + p.id)}"]`))));
-    const owner = data.owners?.[0];
-    toast(owner?.blocked ? 'បានលុប · ហាង/គណនីត្រូវបានបិទ (លើកទី ' + owner.strike + ')' : owner ? 'បានលុប និងជូនដំណឹង · ការព្រមាន ' + owner.strike + '/' + (data.max_strikes || MOD_MAX) : 'បានលុបការផុស', owner?.blocked ? 'warning' : 'success');
-    await renderModeration();
-  } catch (error) { toast(error.message || 'មិនអាចលុបការផុសបានទេ។', 'error'); }
-}
-document.addEventListener('click', async event => {
-  const t = event.target; if (!t.closest?.('#adminModResult, #adminModSearchRun')) return;
-  if (t.closest('#adminModSearchRun')) { void renderModeration($('adminModSearch').value.trim()); return; }
-  const pick = t.closest('[data-mod-q]'); if (pick) { $('adminModSearch').value = pick.dataset.modQ; void renderModeration(pick.dataset.modQ); return; }
-  const kind = t.closest('[data-mod-kind]'); if (kind) { state.modKind = kind.dataset.modKind; void renderModeration(); return; }
-  const open = t.closest('[data-mod-open]');
-  if (open) { const [type, id] = open.dataset.modOpen.split(':'); if (type === 'product') void openProduct(id); else void openMarketplaceListing(type === 'job' ? 'job' : 'real_estate', id); return; }
-  const del = t.closest('[data-mod-delete]'); if (del) { void modDelete([modFind(del.dataset.modDelete)].filter(Boolean)); return; }
-  if (t.closest('[data-mod-bulk]')) { void modDelete([...document.querySelectorAll('#adminModResult [data-mod-select]:checked')].map(x => modFind(x.dataset.modSelect)).filter(Boolean)); return; }
-  const dismiss = t.closest('[data-mod-dismiss]');
-  if (dismiss) {
-    const [type, id] = dismiss.dataset.modDismiss.split(':');
-    try { await api('/api/admin/moderation/reports/dismiss', { method: 'POST', body: JSON.stringify({ type, id }) }); await uxRemove(dismiss.closest('.ad-row')); void renderModeration(); } catch (error) { toast(error.message, 'error'); }
-    return;
-  }
-  const block = t.closest('[data-mod-block]');
-  if (block) {
-    if (!(await appDialog({ mode: 'confirm', title: 'បិទហាង', message: 'ហាងនេះនឹងលែងបង្ហាញ ហើយមិនអាចលក់បានទៀតទេ។ បន្តដែរឬទេ?', confirmLabel: 'បិទហាង', danger: true }))) return;
-    try { await api('/api/admin/vendors/' + encodeURIComponent(block.dataset.modBlock), { method: 'PATCH', body: JSON.stringify({ status: 'blocked', review_note: 'បិទដោយអ្នកគ្រប់គ្រង' }) }); toast('បានបិទហាង'); await renderModeration(); } catch (error) { toast(error.message, 'error'); }
-    return;
-  }
-  const unblock = t.closest('[data-mod-unblock]');
-  if (unblock) { try { await api('/api/admin/moderation/unblock', { method: 'POST', body: JSON.stringify({ user_id: unblock.dataset.modUnblock }) }); toast('បានបើកហាងវិញ'); await renderModeration(); } catch (error) { toast(error.message, 'error'); } }
-});
-document.addEventListener('change', event => {
-  const all = event.target.closest?.('#adminModResult [data-mod-all]');
-  if (all) document.querySelectorAll('#adminModResult [data-mod-select]').forEach(x => { x.checked = all.checked; });
-  if (event.target.closest?.('#adminModResult')) syncModBulk();
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Enter' && event.target.id === 'adminModSearch') { event.preventDefault(); void renderModeration(event.target.value.trim()); }
-});
 
 async function renderAdmin() {
   if (!isStaff()) return;
@@ -12585,73 +10141,17 @@ async function renderAdmin() {
   switchAdminPanel(state.adminPanel || 'products');
   if (can('settings')) loadAdminImageWatermark();
   if (!isAdmin()) return;  // the rest is system and retired panels
-  api('/api/admin/moderation/reports').then(res => syncReportsBadge(res.total || 0)).catch(() => {});
   $('maintenanceToggle').checked = state.maintenanceMode;
   $('maintenanceMessageInput').value = state.maintenanceMessage;
   if ($('buyerSafetyTipsInput')) $('buyerSafetyTipsInput').value = buyerSafetyTips().join('\n');
   loadAdminImageWatermark();
-
-  // All Admin sections are regular panels; edit forms use their own focused dialogs.
-  // First load: shimmer skeleton on the counters and the list instead of «0» / an empty list.
-  if (!state.adminVendors) {
-    ['adminPendingCount', 'adminApprovedCount', 'adminRejectedCount'].forEach(id => { const n = $(id); if (n) n.innerHTML = '<span class="skeleton ad-sk-num"></span>'; });
-    const list = $('adminApplications');
-    if (list) list.innerHTML = '<div class="ad-loading" role="status" aria-label="កំពុងផ្ទុក...">' + '<span class="skeleton"></span>'.repeat(3) + '</div>';
-  }
-  try {
-    const res = await api('/api/admin/vendors');
-    const vendors = res.data || [];
-    $('adminPendingCount').textContent = vendors.filter((v) => v.status === 'pending' && v.docs_ready).length;
-    $('adminApprovedCount').textContent = vendors.filter((v) => v.status === 'approved').length;
-    $('adminRejectedCount').textContent = vendors.filter((v) => ['rejected', 'blocked'].includes(v.status)).length;
-    state.adminVendors = vendors;
-    renderAdminApplications();
-    document.querySelectorAll('[data-admin-pending-badge]').forEach(badge => { const n = vendors.filter(v => v.status === 'pending' && v.docs_ready).length; badge.textContent = n; badge.hidden = !n; });
-  } catch (e) {
-    const message = e?.message || 'មិនអាចផ្ទុកទិន្នន័យអ្នកគ្រប់គ្រងបានទេ។';
-    const applications = $('adminApplications');
-    if (applications) applications.innerHTML = '<p class="ad-empty is-error">' + esc(message) + '</p>';
-    ['adminPendingCount', 'adminApprovedCount', 'adminRejectedCount'].forEach(id => { const n = $(id); if (n?.querySelector('.skeleton')) n.textContent = '—'; });
-    state.adminLoadedFor = null;
-    toast('មិនអាចផ្ទុកអ្នកគ្រប់គ្រង៖ ' + message, 'error');
-  }
 }
 
 /* --------------------------------------------------------------------------
    12. Unified Buyer / Seller Chat System
    -------------------------------------------------------------------------- */
-function scrollSellerChatToBottom() {
-  const target = $('sellerChatMessages');
-  if (!target) return;
-  const apply = () => { target.scrollTop = target.scrollHeight; };
-  apply();
-  requestAnimationFrame(() => { apply(); setTimeout(apply, 60); });
-}
 
-function renderSellerChatDraftProduct() {
-  const banner = $('sellerChatProductBanner');
-  if (!banner) return;
-  const p = state.chatDraftProduct;
-  if (!p) {
-    banner.classList.add('hidden');
-    banner.classList.remove('is-closing');
-    banner.innerHTML = '';
-    return;
-  }
-  const img = productImage(p);
-  banner.classList.remove('hidden', 'is-closing');
-  banner.innerHTML = `
-    <div class="seller-chat-draft-thumb">${img ? `<img src="${esc(img)}" alt="">` : ic('bag', 20)}</div>
-    <div class="seller-chat-draft-meta"><small>សួរអំពីផលិតផលនេះ</small><b>${esc(p.title || 'ផលិតផល')}</b><strong>${money(p.price)}</strong></div>
-    <button type="button" class="seller-chat-draft-close" data-dismiss-draft-product aria-label="ដកផលិតផលចេញ">${ic('x', 14)}</button>`;
-}
 
-function dismissSellerChatDraftProduct() {
-  const banner = $('sellerChatProductBanner');
-  if (!banner || banner.classList.contains('hidden')) { state.chatDraftProduct = null; return; }
-  banner.classList.add('is-closing');
-  setTimeout(() => { state.chatDraftProduct = null; renderSellerChatDraftProduct(); }, 230);
-}
 
 // Telegram-style helpers: date chips, list times and initial avatars (site theme colours).
 function chatDayKey(value) {
@@ -12683,405 +10183,20 @@ function chatAvatarHtml(name, url, key, extraClass = '') {
   return `<span class="tg-av ${extraClass}" aria-hidden="true">${esc(initials || '?')}</span>`;
 }
 
-function renderSellerChatMessages(messages, forceScroll = false) {
-  const target = $('sellerChatMessages');
-  if (!target) return;
-  const wasNearBottom = forceScroll || (target.scrollHeight - target.scrollTop - target.clientHeight < 110);
 
-  let lastConv = null;
-  let lastDay = '';
-  const list = messages || [];
-  const multi = new Set(list.map(m => m._conv?.id).filter(Boolean)).size > 1;
-  const isOwn = msg => (typeof msg._own === 'boolean' ? msg._own : msg.sender_role === state.chatMode);
-  target.innerHTML = list.map((msg, index) => {
-    const own = isOwn(msg);
-    const senderIsShop = msg.sender_role === 'seller';
-    const participant = msg._conv || state.chatConversation || {};
-    // Several conversations in one thread: a small «អំពី …» line where the topic changes.
-    let topic = '';
-    // Telegram-style date chip where the day changes.
-    const day = chatDayLabel(msg.created_at);
-    if (day && day !== lastDay) { topic += `<div class="tg-day"><span>${esc(day)}</span></div>`; lastDay = day; }
-    if (multi && msg._conv && msg._conv.id !== lastConv) {
-      const label = msg._conv.product?.title || '';
-      if (label) topic += `<div class="seller-chat-topic tg-topic">${ic('bag', 13)}<span>${esc(label)}</span></div>`;
-    }
-    if (msg._conv) lastConv = msg._conv.id;
-    const senderName = senderIsShop
-      ? (participant.vendor?.store_name || 'ហាងអ្នកលក់')
-      : (participant.buyer?.display_name || 'អ្នកទិញ');
-    const senderAvatar = senderIsShop ? participant.vendor?.store_logo_url : participant.buyer?.avatar_url;
-    const avatar = chatAvatarHtml(senderName, senderAvatar, msg.sender_id || senderName, 'tg-av-xs');
-    let content = '';
-    if (msg.message_type === 'product') {
-      const prod = msg.product || null;
-      const img = prod?.image_url
-        ? `<img src="${esc(prod.image_url)}" alt="${esc(prod.title || 'ផលិតផល')}" loading="lazy">`
-        : `<span class="seller-chat-product-placeholder">${ic('bag', 24)}</span>`;
-      content = `<article class="seller-chat-product-card" ${prod?.id ? `data-chat-product-id="${esc(prod.id)}"` : ''}>${img}<div class="seller-chat-product-info"><small>ផលិតផលដែលបានសួរ</small><b>${esc(prod?.title || msg.body || 'ផលិតផល')}</b>${prod ? `<strong>${money(prod.price)}</strong>` : '<span class="seller-chat-product-unavailable">ព័ត៌មានផលិតផលមិនទាន់មាន</span>'}</div></article>`;
-    } else if (msg.message_type === 'image' && (msg.media_url || msg.local_image_url)) {
-      const src = msg.local_image_url || state.chatLocalImages?.[String(msg.id)] || msg.media_url;
-      content = `<img class="seller-chat-image" src="${esc(src)}" alt="រូបភាពក្នុងសារ" loading="lazy" role="button" tabindex="0" aria-label="មើលរូបភាពធំ">`;
-    } else {
-      content = `<p>${esc(msg.body || '').replace(/\n/g, '<br>')}</p>`;
-    }
-    const time = esc(new Date(msg.created_at).toLocaleTimeString('km-KH', { hour: '2-digit', minute: '2-digit' }));
-    // Group consecutive messages from the same side: only the last one gets the tail (and avatar on PC).
-    const next = list[index + 1];
-    const last = !next || isOwn(next) !== own || chatDayLabel(next.created_at) !== day || (multi && next._conv?.id !== msg._conv?.id);
-    const prev = list[index - 1];
-    const gap = Boolean(prev && isOwn(prev) !== own);
-    // Only «sent» is known (no read receipts yet), so own messages show a single tick.
-    const tick = !own ? '' : msg._sending
-      ? '<svg class="tg-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 8.5V12l2 1.5"/></svg>'
-      : '<svg class="tg-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4 4L18 7.5"/></svg>';
-    const kind = msg.message_type === 'image' && (msg.media_url || msg.local_image_url) ? 'is-image' : msg.message_type === 'product' ? 'is-product' : '';
-    return topic + `<div class="tg-msg ${own ? 'own' : 'other'}${last ? ' is-last' : ''}${gap ? ' is-gap' : ''}">${own ? '' : avatar}<div class="tg-bubble ${kind}">${content}<small class="tg-meta">${time}${tick}</small></div></div>`;
-  }).join('') || '<p class="tg-hello">មិនទាន់មានសារទេ។ សូមចាប់ផ្ដើមសន្ទនា។</p>';
 
-  if (wasNearBottom) scrollSellerChatToBottom();
-}
 
-// Skeletons use the same row/bubble classes as the real chat, and as many rows / the same bubble
-// sides and kinds as the person had last time (kept on this device), so loading looks like the real list.
-const CHAT_SK_COUNT_KEY = 'houtly.chatInboxCount';
-const CHAT_SK_SHAPE_KEY = 'houtly.chatSkShape:';
-function chatInboxSkeleton() {
-  let count = 3;
-  try { const saved = Number(localStorage.getItem(CHAT_SK_COUNT_KEY)); if (saved > 0) count = Math.min(8, saved); } catch {}
-  const widths = [[46, 72], [38, 58], [52, 80], [42, 64], [56, 70], [34, 76], [48, 60], [40, 68]];
-  return '<div class="chat-sk-inbox is-real-shape" role="status" aria-label="កំពុងផ្ទុកសារ">' + widths.slice(0, count).map(([n, t]) =>
-    `<div class="tg-row-wrap"><span class="tg-row"><span class="tg-av skeleton"></span><span class="tg-row-body"><span class="tg-l1"><span class="skeleton chat-sk-name" style="width:${n}%"></span><span class="skeleton chat-sk-time"></span></span><span class="tg-l2"><span class="skeleton chat-sk-text" style="width:${t}%"></span></span></span></span></div>`).join('') + '</div>';
-}
-function rememberChatThreadShape(conversationId, messages) {
-  if (!conversationId || !Array.isArray(messages)) return;
-  const isOwn = msg => (typeof msg._own === 'boolean' ? msg._own : msg.sender_role === state.chatMode);
-  const shape = messages.slice(-8).map(msg => [isOwn(msg) ? 'out' : 'in', ['image', 'product'].includes(msg.message_type) ? msg.message_type : (String(msg.body || '').length > 60 ? 'long' : 'text')]);
-  try { localStorage.setItem(CHAT_SK_SHAPE_KEY + conversationId, JSON.stringify(shape)); } catch {}
-}
-// One row per person (like Messenger): every conversation with the same other person — about any
-// product or post, in either direction — is grouped, and opening it shows them as one thread.
-function chatOtherUserKey(chat) {
-  if (!chat) return '';
-  const id = chat.current_role === 'buyer' ? (chat.vendor?.user_id || chat.recipient_id || (chat.vendor_id ? 'shop:' + chat.vendor_id : '')) : chat.buyer_id;
-  return String(id || 'chat:' + chat.id);
-}
-function chatPeople(rows) {
-  const people = new Map();
-  rows.forEach(chat => {
-    const key = chatOtherUserKey(chat);
-    if (!people.has(key)) people.set(key, { key, chats: [] });
-    people.get(key).chats.push(chat);
-  });
-  return [...people.values()].map(person => {
-    person.chats.sort((a, b) => new Date(b.last_message_at || 0) - new Date(a.last_message_at || 0));
-    person.lead = person.chats[0];
-    person.unread = person.chats.reduce((sum, chat) => sum + Number(chat.unread_count || 0), 0);
-    person.online = person.chats.some(chat => chat.other_online);
-    person.archived = person.chats.every(chat => chat.archived);
-    return person;
-  }).sort((a, b) => new Date(b.lead.last_message_at || 0) - new Date(a.lead.last_message_at || 0));
-}
-// The conversation ids shown together with this one (same person); the opened one stays the reply target.
-function chatGroupIds(conversationId) {
-  const chat = state.chatInbox.find(row => String(row.id) === String(conversationId));
-  if (!chat) return [String(conversationId)];
-  const key = chatOtherUserKey(chat);
-  const ids = state.chatInbox.filter(row => chatOtherUserKey(row) === key).map(row => String(row.id));
-  return ids.includes(String(conversationId)) ? ids : [String(conversationId), ...ids];
-}
-function renderSellerChatInbox() {
-  const target = $('sellerChatInboxList');
-  if (!target) return;
-  // Until the first inbox load finishes, show a skeleton rather than «no conversations yet».
-  if (!state.chatInboxLoaded && !state.chatInbox.length) { target.innerHTML = chatInboxSkeleton(); return; }
-  const total = state.chatInbox.reduce((sum, row) => sum + Number(row.unread_count || 0), 0);
-  const badge = $('sellerChatUnreadBadge');
-  badge.textContent = total > 99 ? '99+' : String(total);
-  badge.classList.toggle('hidden', !total);
-  const accChat = $('accChatBadge');
-  if (accChat) { accChat.textContent = total > 99 ? '99+' : String(total || ''); accChat.hidden = !total; }
 
-  // Archived chats stay out of the inbox until a new message arrives (server decides `archived`).
-  const people = chatPeople(state.chatInbox);
-  const archivedCount = people.filter(person => person.archived).length;
-  const showArchived = Boolean(state.chatShowArchived && archivedCount);
-  if (!archivedCount) state.chatShowArchived = false;
-  const activeKey = state.chatConversationId ? chatOtherUserKey(state.chatInbox.find(row => String(row.id) === String(state.chatConversationId))) : '';
-  const rows = people.filter(person => person.archived === showArchived).map(person => ({ ...person.lead, unread_count: person.unread, other_online: person.online, archived: person.archived, _key: person.key, _ids: person.chats.map(chat => chat.id).join(',') }));
-  $('sellerChatArchiveBack').hidden = !showArchived;
-  const otherIsShopOf = chat => String(chat.other_role || '').toLowerCase() === 'seller';
-  const query = String(state.chatSearch || '').trim().toLowerCase();
-  const nameOf = chat => otherIsShopOf(chat)
-    ? (chat.vendor?.store_name || 'ហាងអ្នកលក់')
-    : (chat.buyer?.display_name || chat.other_name || 'អ្នកប្រើប្រាស់');
-  // Searching looks through every conversation (archived too), like Telegram.
-  const source = query
-    ? people.map(person => ({ ...person.lead, unread_count: person.unread, other_online: person.online, archived: person.archived, _key: person.key, _ids: person.chats.map(chat => chat.id).join(',') }))
-        .filter(chat => nameOf(chat).toLowerCase().includes(query) || String(chat.last_message_preview || '').toLowerCase().includes(query))
-    : rows;
-  // Telegram-style «Archived chats» row at the top of the main list.
-  const archivedPeople = people.filter(person => person.archived);
-  const archiveRow = !showArchived && !query && archivedCount
-    ? `<div class="tg-row-wrap"><button type="button" class="tg-row tg-row-archive" data-chat-open-archive><span class="tg-av" aria-hidden="true">${ic('archive', 24)}</span><span class="tg-row-body"><span class="tg-l1"><b>ឆាតបណ្ណសារ</b></span><span class="tg-l2"><span>${esc(archivedPeople.map(person => nameOf(person.lead)).join(', '))}</span></span></span></button></div>`
-    : '';
-  target.innerHTML = archiveRow + source.map((chat) => {
-    // Show the other participant: shop identity to buyers, personal identity to shop owners.
-    const otherIsShop = otherIsShopOf(chat);
-    const displayName = nameOf(chat);
-    const avatarUrl = otherIsShop ? chat.vendor?.store_logo_url : chat.buyer?.avatar_url;
-    const online = chat.other_online ? '<i class="tg-dot" aria-hidden="true"></i>' : '';
-    const unreadCount = Number(chat.unread_count) || 0;
-    const unread = unreadCount > 0 ? `<span class="tg-badge">${unreadCount > 99 ? '99+' : unreadCount}</span>` : '';
-    const archiveLabel = chat.archived ? 'យកចេញពីបណ្ណសារ' : 'ដាក់ក្នុងបណ្ណសារ';
-    const avatar = chatAvatarHtml(displayName, avatarUrl, chat._key).replace('</span>', online + '</span>');
-    return `<div class="tg-row-wrap"><button type="button" data-unified-chat="${esc(chat.id)}" class="tg-row ${unreadCount > 0 ? 'unread' : ''} ${chat._key === activeKey ? 'active' : ''}">${avatar}<span class="tg-row-body"><span class="tg-l1"><b>${esc(displayName)}</b><time>${esc(chatListTime(chat.last_message_at))}</time></span><span class="tg-l2"><span>${esc(chat.last_message_preview || 'ចុចដើម្បីបើកសន្ទនា')}</span>${unread}</span></span></button><button type="button" class="tg-row-action" data-chat-archive="${esc(chat._ids)}" data-archived="${chat.archived ? '1' : '0'}" aria-label="${archiveLabel}" title="${archiveLabel}">${ic(chat.archived ? 'inbox' : 'archive', 20)}<span>${chat.archived ? 'ដកចេញ' : 'បណ្ណសារ'}</span></button></div>`;
-  }).join('') || `<p class="tg-empty">${query ? 'រកមិនឃើញសន្ទនា។' : showArchived ? 'មិនមានសន្ទនាក្នុងបណ្ណសារទេ។' : 'មិនទាន់មានសន្ទនាទេ។'}</p>`;
-}
 
-async function setSellerChatArchived(idList, archived) {
-  const ids = String(idList).split(',').filter(Boolean);  // a person row archives all of their conversations
-  const chats = state.chatInbox.filter(row => ids.includes(String(row.id)));
-  const mark = value => chats.forEach(row => { row.archived = value; });
-  mark(archived);
-  renderSellerChatInbox();
-  try {
-    await Promise.all(ids.map(id => api('/api/seller-chat/conversations/' + encodeURIComponent(id) + '/archive', { method: 'PATCH', body: JSON.stringify({ archived }) })));
-    toast(archived ? 'បានដាក់សន្ទនាក្នុងបណ្ណសារ។' : 'បានយកសន្ទនាចេញពីបណ្ណសារ។');
-  } catch (error) {
-    mark(!archived);
-    renderSellerChatInbox();
-    toast(error.message || 'មិនអាចរក្សាទុកសន្ទនាក្នុងបណ្ណសារបានទេ។', 'error');
-  }
-}
 
-async function loadUnifiedSellerChatInbox() {
-  // Buyer-to-seller messaging is retired on Houtly; Admin support chat remains separate.
-  state.chatInbox = [];
-  state.chatInboxLoaded = true;
-}
 
-// Fetch every conversation with the same person (one thread per person), oldest message first.
-async function fetchSellerChatThread(conversationId) {
-  const ids = chatGroupIds(conversationId);
-  const results = await Promise.all(ids.map(id => id === String(conversationId)
-    ? api('/api/seller-chat/conversations/' + encodeURIComponent(id))
-    : api('/api/seller-chat/conversations/' + encodeURIComponent(id)).catch(() => null)));
-  const data = results[ids.indexOf(String(conversationId))]?.data || {};
-  const conv = data.conversation || {};
-  // One thread per person: messages of every conversation with them, oldest first; each keeps its own side.
-  const messages = results.flatMap(result => {
-    const c = result?.data?.conversation; if (!c) return [];
-    const role = String(c.current_role || 'buyer').toLowerCase();
-    return (result.data.messages || []).map(m => ({ ...m, _own: m.sender_role === role, _conv: c }));
-  }).sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
-  return { ids, conv, messages };
-}
 
-// Fingerprint of what is on screen, so polling does not rebuild (and blink) an unchanged thread.
-function sellerChatThreadKey(messages) {
-  return messages.length + '|' + messages.map(m => m.id || m._tmpId || '').slice(-3).join(',') + '|' + (messages[messages.length - 1]?.created_at || '');
-}
 
-function applySellerChatThread(thread, { scrollToBottom = false, fromCache = false } = {}) {
-  const { ids, conv, messages } = thread;
-  state.chatGroupConversationIds = ids;
-  // Marked read on open: clear the unread counts of the grouped rows here too.
-  if (!fromCache) state.chatInbox.forEach(row => { if (ids.includes(String(row.id))) row.unread_count = 0; });
 
-  // current_role identifies the viewer; display the opposite participant's identity.
-  state.chatConversation = conv;
-  const currentRole = String(conv.current_role || state.chatMode || 'buyer').toLowerCase();
-  state.chatMode = currentRole === 'seller' ? 'seller' : 'buyer';
-  const otherIsShop = state.chatMode === 'buyer';
-  if (!fromCache) rememberChatThreadShape(String(state.chatConversationId || conv.id), messages);
-  const otherName = otherIsShop
-    ? (conv.vendor?.store_name || 'ហាងអ្នកលក់')
-    : (conv.buyer?.display_name || 'អ្នកទិញ');
-  const otherAvatar = otherIsShop ? conv.vendor?.store_logo_url : conv.buyer?.avatar_url;
-  $('sellerChatHeaderTitle').textContent = otherName;
-  const headerStatus = $('sellerChatHeaderStatus');
-  if (headerStatus) {
-    // Telegram shows presence under the name; without «last seen» data, show who they are instead.
-    headerStatus.textContent = conv.other_online ? 'អនឡាញ' : (otherIsShop ? 'ហាង' : 'អ្នកទិញ');
-    headerStatus.classList.toggle('is-online', Boolean(conv.other_online));
-  }
-  $('sellerChatHeaderIdentity').classList.remove('hidden');
-  const otherKey = chatOtherUserKey(state.chatInbox.find(row => String(row.id) === String(conv.id)) || conv);
-  $('sellerChatHeaderAvatar').innerHTML = chatAvatarHtml(otherName, otherAvatar, otherKey);
-  // Pinned bar (like Telegram's pinned message): the product this conversation is about.
-  const pinned = $('sellerChatPinned');
-  if (pinned) {
-    const product = conv.product;
-    pinned.hidden = !product?.id;
-    if (product?.id) {
-      pinned.dataset.chatProductId = product.id;
-      pinned.innerHTML = `${product.image_url ? `<img src="${esc(product.image_url)}" alt="">` : `<span class="tg-pinned-ph">${ic('bag', 18)}</span>`}<span class="tg-pinned-text"><b>ផលិតផលកំពុងសួរ</b><span>${esc(product.title || 'ផលិតផល')} · ${money(product.price)}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3l5 5-3 1-4 4 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 4-4z"/></svg>`;
-    } else { pinned.innerHTML = ''; delete pinned.dataset.chatProductId; }
-  }
 
-  state.chatLoadedMessages = messages;
-  const shown = sellerChatShownMessages(ids, messages);
-  const key = sellerChatThreadKey(shown);
-  if (scrollToBottom || key !== state.chatRenderedKey) {
-    state.chatRenderedKey = key;
-    renderSellerChatMessages(shown, scrollToBottom);
-  }
-  $('sellerChatModal').classList.add('is-thread');
-  $('sellerChatModal').classList.remove('is-empty');
-}
 
-// Server messages + messages still being sent (outbox). Sending bubbles always stay on screen,
-// so a background check that returns an older list can never make a just-sent message vanish.
-function sellerChatShownMessages(ids, messages) {
-  const inThread = m => ids.map(String).includes(String(m.conversation_id));
-  return [...messages, ...(state.chatPendingMedia || []).filter(inThread), ...(state.chatOutbox || []).filter(inThread)];
-}
-function rerenderSellerChatThread(scrollToBottom = true) {
-  const ids = state.chatGroupConversationIds || [String(state.chatConversationId)];
-  const shown = sellerChatShownMessages(ids, state.chatLoadedMessages || []);
-  state.chatRenderedKey = sellerChatThreadKey(shown);
-  renderSellerChatMessages(shown, scrollToBottom);
-}
 
-async function loadSellerChatConversation(scrollToBottom = false) {
-  const conversationId = state.chatConversationId;
-  if (!conversationId || !state.session) return null;
-  const seq = ++state.chatLoadSeq;
-  const thread = await fetchSellerChatThread(conversationId);
-  // The person may have opened another chat while this one was loading.
-  if (String(state.chatConversationId) !== String(conversationId)) return null;
-  // A newer load already put a fresher list on screen: drop this older answer.
-  if (seq < state.chatAppliedSeq) return null;
-  state.chatAppliedSeq = seq;
-  state.chatThreadCache[String(conversationId)] = thread;
-  applySellerChatThread(thread, { scrollToBottom });
-  return thread;
-}
 
-// While a conversation is open and visible, check for new messages every few seconds.
-function startSellerChatPolling() {
-  stopSellerChatPolling();
-  state.chatPollTimer = setInterval(async () => {
-    if (document.hidden || !state.chatConversationId || !$('sellerChatModal')?.classList.contains('open')) return;
-    if (state.chatPollBusy || state.chatSending) return;
-    state.chatPollBusy = true;
-    const before = state.chatRenderedKey;
-    try {
-      await loadSellerChatConversation(false);
-      if (state.chatRenderedKey !== before) void loadUnifiedSellerChatInbox();
-    } catch (error) { /* network blip: try again on the next tick */ }
-    finally { state.chatPollBusy = false; }
-  }, 4000);
-}
-function stopSellerChatPolling() {
-  if (state.chatPollTimer) clearInterval(state.chatPollTimer);
-  state.chatPollTimer = null;
-}
-
-// Shimmer skeleton while a conversation loads: chat bubbles on both sides.
-function sellerChatMessagesSkeleton(conversationId) {
-  let shape = null;
-  try { shape = JSON.parse(localStorage.getItem(CHAT_SK_SHAPE_KEY + conversationId) || 'null'); } catch {}
-  if (!Array.isArray(shape) || !shape.length) shape = [['in', 'text'], ['out', 'text'], ['in', 'long'], ['out', 'text']];
-  const width = { text: 44, long: 70 };
-  return '<div class="chat-sk-thread" role="status" aria-label="កំពុងផ្ទុកសន្ទនា">' + shape.map(([side, kind], i) =>
-    `<span class="skeleton chat-sk-bubble is-${side === 'out' ? 'out' : 'in'} is-${kind}"${width[kind] ? ` style="width:${width[kind] + (i % 3) * 6}%"` : ''}></span>`).join('') + '</div>';
-}
-// PC: the chat panel slides in at its final width. Only a change while it is already open
-// (list → conversation) animates the width; opening from closed no longer shrinks/grows the panel.
-function holdSellerChatWidth() {
-  const modal = $('sellerChatModal');
-  if (!modal || modal.classList.contains('open')) return;
-  modal.classList.add('tg-no-resize');
-  requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.remove('tg-no-resize')));
-}
-// While a conversation loads for the first time, its header already shows the real name and photo
-// from the chat list row (only the messages are a skeleton).
-function showSellerChatHeaderFromInbox(conversationId) {
-  const row = (state.chatInbox || []).find(item => String(item.id) === String(conversationId));
-  if (!row) return;
-  const otherIsShop = String(row.current_role || state.chatMode || 'buyer') !== 'seller';
-  const name = otherIsShop ? (row.vendor?.store_name || 'ហាងអ្នកលក់') : (row.buyer?.display_name || 'អ្នកទិញ');
-  const avatar = otherIsShop ? row.vendor?.store_logo_url : row.buyer?.avatar_url;
-  $('sellerChatHeaderTitle').textContent = name;
-  const status = $('sellerChatHeaderStatus');
-  if (status) { status.textContent = otherIsShop ? 'ហាង' : 'អ្នកទិញ'; status.classList.remove('is-online'); }
-  $('sellerChatHeaderAvatar').innerHTML = chatAvatarHtml(name, avatar, chatOtherUserKey(row));
-  $('sellerChatHeaderIdentity').classList.remove('hidden');
-}
-async function openSellerChat(conversationId, mode, draftProduct = null) {
-  state.chatConversationId = conversationId;
-  state.chatDraftProduct = draftProduct || null;
-  state.chatRenderedKey = '';
-  renderSellerChatInbox();
-  renderSellerChatDraftProduct();
-  if (mode) state.chatMode = mode;
-
-  holdSellerChatWidth();
-  openModal('sellerChatModal');
-  // Show the conversation right away: the last copy we have (instant), else a skeleton while it loads.
-  const cached = state.chatThreadCache[String(conversationId)];
-  if (cached) applySellerChatThread(cached, { scrollToBottom: true, fromCache: true });
-  else {
-    showSellerChatHeaderFromInbox(conversationId);
-    $('sellerChatMessages').innerHTML = sellerChatMessagesSkeleton(conversationId);
-    $('sellerChatModal').classList.add('is-thread');
-    $('sellerChatModal').classList.remove('is-empty');
-  }
-  // PC (mouse/keyboard): ready to type. Phone/tablet (touch): no auto-focus, so the keyboard
-  // only opens when the person taps the message box (like Telegram).
-  if (window.matchMedia?.('(hover: hover) and (pointer: fine)').matches) setTimeout(() => $('sellerChatInput')?.focus(), 80);
-  // Conversation and inbox load at the same time instead of one after the other.
-  void loadUnifiedSellerChatInbox();
-  try { await loadSellerChatConversation(true); }
-  catch (error) { if (!cached) $('sellerChatMessages').innerHTML = '<p class="tg-hello">មិនអាចផ្ទុកសន្ទនាបានទេ។</p>'; }
-  startSellerChatPolling();
-}
-
-async function openSellerChatInbox() {
-  if (!requireLogin()) return;
-  state.chatConversationId = null;
-  state.chatDraftProduct = null;
-  renderSellerChatDraftProduct();
-  holdSellerChatWidth();
-  resetSellerChatThread();
-  renderSellerChatInbox();
-  openModal('sellerChatModal');
-  await loadUnifiedSellerChatInbox();
-}
-
-// Back to the chat list: phone slides the conversation away; PC shows the empty «choose a chat» state.
-function resetSellerChatThread() {
-  stopSellerChatPolling();
-  state.chatRenderedKey = '';
-  const modal = $('sellerChatModal');
-  modal.classList.remove('is-thread');
-  modal.classList.add('is-empty');
-  $('sellerChatHeaderIdentity').classList.add('hidden');
-  const pinned = $('sellerChatPinned');
-  if (pinned) { pinned.hidden = true; pinned.innerHTML = ''; }
-  $('sellerChatMessages').innerHTML = '<p class="tg-hello">ជ្រើសរើសសន្ទនាមួយ ដើម្បីចាប់ផ្ដើម។</p>';
-}
-
-async function startStoreChat(vendorId) {
-  if (!requireLogin()) return;
-  const storeId = String(vendorId || '').trim();
-  if (!storeId) { toast('មិនមានព័ត៌មានហាងនេះទេ។', 'warning'); return; }
-  try {
-    await loadUnifiedSellerChatInbox();
-    const existing = state.chatInbox.find(conversation => String(conversation.vendor_id || conversation.vendor?.id || '') === storeId);
-    if (existing?.id) { await openSellerChat(existing.id, 'buyer', null); return; }
-    const result = await api('/api/seller-chat/store-conversations', { method: 'POST', body: JSON.stringify({ vendor_id: storeId }) });
-    if (!result.data?.id) throw new Error('មិនអាចបើកសន្ទនាជាមួយហាងបានទេ។');
-    await openSellerChat(result.data.id, 'buyer', null);
-  } catch (error) { toast(error.message || 'មិនអាចឆាតជាមួយហាងបានទេ។', 'error'); }
-}
-
-function minimizeSellerChatPanel() {
-  stopSellerChatPolling();
-  closeModal('sellerChatModal');
-}
 
 // Product card / pinned product in a chat: on phone the chat covers the whole screen,
 // so close it first (same as the close button) and show the product like on PC.
@@ -13093,110 +10208,10 @@ function isCurrentCategorySelection(category, sub = 'all') {
     && !state.categoryUnsortedOnly && (state.activeDetailType || 'all') === 'all';
 }
 
-function openProductFromChat(productId) {
-  if (!productId) return;
-  if (window.matchMedia('(max-width: 767px)').matches && $('sellerChatModal')?.classList.contains('open')) minimizeSellerChatPanel();
-  void openProduct(productId);
-}
 
-// Preview sheet for a picked chat photo: big photo, «បោះបង់» and «ផ្ញើ» (like Telegram).
-function openSellerChatImageSendSheet(file) {
-  document.querySelector('.chat-photo-sheet')?.remove();
-  const conversationId = state.chatConversationId;
-  const localUrl = URL.createObjectURL(file);
-  const sheet = document.createElement('div');
-  sheet.className = 'chat-photo-sheet';
-  sheet.setAttribute('role', 'dialog');
-  sheet.setAttribute('aria-modal', 'true');
-  sheet.setAttribute('aria-label', 'ផ្ញើរូបភាព');
-  sheet.innerHTML = '<div class="chat-photo-sheet-panel"><header><button type="button" class="chat-photo-sheet-cancel">បោះបង់</button><b>ផ្ញើរូបភាព</b><span></span></header>'
-    + '<div class="chat-photo-sheet-img"><img alt=""></div>'
-    + '<footer><button type="button" class="chat-photo-sheet-send" aria-label="ផ្ញើ" title="ផ្ញើ"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6V10l12.6 2-12.6 2z"/></svg></button></footer></div>';
-  sheet.querySelector('img').src = localUrl;
-  let releaseBack = () => {};
-  let sent = false;
-  let closing = false;
-  const close = () => {
-    if (closing) return;
-    closing = true;
-    releaseBack();
-    const done = () => { sheet.remove(); syncBodyScrollLock(); if (!sent) URL.revokeObjectURL(localUrl); };
-    if (prefersReducedMotion()) { done(); return; }
-    sheet.classList.remove('is-open');           // backdrop fades and the panel slides out together
-    setTimeout(done, DRAWER_MOTION_MS);
-  };
-  sheet.addEventListener('click', (event) => {
-    if (event.target === sheet || event.target.closest('.chat-photo-sheet-cancel')) { close(); return; }
-    if (event.target.closest('.chat-photo-sheet-send')) {
-      sent = true;
-      close();
-      void sendSellerChatImage(file, localUrl, conversationId);
-    }
-  });
-  document.body.appendChild(sheet);
-  syncBodyScrollLock();
-  void sheet.offsetWidth;                         // start from the closed state, then animate in
-  sheet.classList.add('is-open');
-  releaseBack = overlayBackGuard(close);
-  sheet.querySelector('.chat-photo-sheet-send')?.focus({ preventScroll: true });
-}
 
-// Upload a chat photo. It shows at once (with a clock) and keeps the local copy on screen
-// until the stored photo has loaded, so it never disappears for a moment.
-async function sendSellerChatImage(file, localUrl, conversationId) {
-  if (!file || !conversationId) return;
-  const temp = { _tmpId: 'tmp-img-' + Date.now(), _sending: true, _own: true, conversation_id: conversationId, sender_role: state.chatMode, message_type: 'image', local_image_url: localUrl, created_at: new Date().toISOString() };
-  state.chatOutbox = [...(state.chatOutbox || []), temp];
-  rerenderSellerChatThread(true);
-  const form = new FormData(); form.append('image', file);
-  state.chatSending = true;
-  const leaveOutbox = () => { state.chatOutbox = (state.chatOutbox || []).filter(m => m !== temp); };
-  try {
-    const res = await api('/api/seller-chat/conversations/' + encodeURIComponent(conversationId) + '/image', { method: 'POST', body: form, silent: true });
-    const saved = res?.data?.message;
-    if (saved?.id) {
-      state.chatLocalImages = state.chatLocalImages || {};
-      state.chatLocalImages[String(saved.id)] = localUrl;
-    }
-    void loadUnifiedSellerChatInbox();
-    const seq = ++state.chatLoadSeq;
-    const thread = await fetchSellerChatThread(conversationId);
-    leaveOutbox();
-    if (String(state.chatConversationId) === String(conversationId) && seq >= state.chatAppliedSeq) {
-      state.chatAppliedSeq = seq;
-      state.chatThreadCache[String(conversationId)] = thread;
-      applySellerChatThread(thread, { scrollToBottom: true });
-    } else if (String(state.chatConversationId) === String(conversationId)) rerenderSellerChatThread(true);
-    // Once the stored photo is in the browser cache, later redraws use it and the local copy is freed.
-    const stored = (thread?.messages || []).find(m => String(m.id) === String(saved?.id))?.media_url || saved?.media_url;
-    if (stored && saved?.id) {
-      const probe = new Image();
-      probe.onload = () => { delete state.chatLocalImages[String(saved.id)]; URL.revokeObjectURL(localUrl); };
-      probe.src = stored;
-    }
-  } catch (err) {
-    leaveOutbox();
-    URL.revokeObjectURL(localUrl);
-    if (String(state.chatConversationId) === String(conversationId)) rerenderSellerChatThread(true);
-    toast(err.message || 'មិនអាចផ្ញើរូបភាពបានទេ។', 'error');
-  } finally { state.chatSending = false; }
-}
 
-function toggleSellerChatPanel() {
-  const modal = $('sellerChatModal');
-  if (modal.classList.contains('open')) { minimizeSellerChatPanel(); return; }
-  // Opening the chat always starts at the list of all chats; a conversation opens when a name is tapped.
-  void openSellerChatInbox();
-}
 
-function syncSellerChatComposer() {
-  const input = $('sellerChatInput');
-  const send = $('sellerChatSend');
-  if (!input || !send) return;
-  send.disabled = input.disabled || (!input.value.trim() && !state.chatDraftProduct);
-  input.style.height = 'auto';
-  input.style.height = Math.min(100, Math.max(40, input.scrollHeight)) + 'px';
-}
 
 /* --------------------------------------------------------------------------
    13. Checkout, Telegram & Presence Helpers
@@ -13378,7 +10393,7 @@ function bindSavedDrawer() {
     const open = event.target.closest('[data-open-saved-id]');
     if (open) {
       closeModal('savedDrawer');
-      if (open.dataset.openSavedType === 'product') void openProduct(open.dataset.openSavedId); else void openMarketplaceListing(open.dataset.openSavedType, open.dataset.openSavedId);
+      if (open.dataset.openSavedType === 'product') void openProduct(open.dataset.openSavedId);
       return;
     }
     const remove = event.target.closest('[data-remove-saved-id]');
@@ -13417,7 +10432,7 @@ function bindViewedDrawer() {
     if (open) {
       const item = find(open.dataset.viewedOpen); if (!item) return;
       closeModal('viewedDrawer');
-      if (item.listing_type === 'product') void openProduct(item.id); else void openMarketplaceListing(item.listing_type, item.id);
+      if (item.listing_type === 'product') void openProduct(item.id);
       return;
     }
     const cart = event.target.closest('[data-viewed-cart]');
@@ -13722,7 +10737,7 @@ async function completeTelegramLogin(identity) {
     toast(payload.data?.isNewUser
       ? 'បានបង្កើតគណនី និងចូលតាម Telegram ជោគជ័យ!'
       : 'បានចូលគណនីតាម Telegram ជោគជ័យ!');
-    void Promise.all([loadSaved(), loadOrders(), loadUnifiedSellerChatInbox()])
+    void Promise.all([loadSaved(), loadOrders()])
       .catch(error => console.warn('Could not load Telegram account data:', error.message));
   } catch (error) {
     toast(error.message || 'មិនអាចចូលតាម Telegram បានទេ។', 'error');
@@ -13806,7 +10821,6 @@ function closeRules(agreed = false) {
   const sheet = $('rulesSheet'); if (!sheet || sheet.hidden) return;
   if (agreed && sheet.dataset.agree && $('authAgree')) { $('authAgree').checked = true; syncAuthAgree(); uxFlash($('authAgreeWrap')); }
   sheet.classList.remove('is-open');
-  if (!$('postEditDrawer') || $('postEditDrawer').hidden) document.documentElement.classList.remove('pe-open');
   setTimeout(() => { sheet.hidden = true; }, 200);
 }
 document.addEventListener('click', event => {
@@ -14238,12 +11252,6 @@ function openListingVideoPopup(url, title = 'វីដេអូ', meta = {}) {
   });
 }
 
-async function syncVendorPresence() {
-  const nextId = state.session && !document.hidden && state.me?.vendor?.status === 'approved' ? String(state.me.vendor.id || '') : '';
-  if (nextId) {
-    try { await fetch('/api/vendor/presence?tab_id=' + encodeURIComponent(state.vendorPresenceTabId), { method: 'POST', headers: { Authorization: 'Bearer ' + state.session.access_token } }); } catch {}
-  }
-}
 
 /* --------------------------------------------------------------------------
    14. Event Bindings & Bootstrapping
@@ -14360,7 +11368,6 @@ function initIcons() {
   $('bellIcon').innerHTML = ic('bell', 18);
   $('chevronIcon').innerHTML = ic('chev', 13);
   $('menuUserIcon').innerHTML = ic('user', 15);
-  $('menuStoreIcon').innerHTML = ic('store', 15);
   $('menuAdminIcon').innerHTML = ic('shield', 15);
   $('menuStockIcon').innerHTML = ic('archive', 15);
   $('menuSaveIcon').innerHTML = ic('heart', 15);
@@ -14368,17 +11375,9 @@ function initIcons() {
   $('emptyIcon').innerHTML = ic('search', 24);
   $('coverCam').innerHTML = ic('camera', 18);
   $('avatarCam').insertAdjacentHTML('afterbegin', ic('camera', 18));
-  $('sellerGateIcon').innerHTML = ic('shield', 22);
-  $('kpiListingsIcon').innerHTML = ic('package', 15);
-  $('kpiViewsIcon').innerHTML = ic('eye', 15);
-  $('kpiRatingIcon').innerHTML = ic('star', 15);
-  $('kpiSalesIcon').innerHTML = ic('checkcircle', 15);
-  $('addProductIcon').innerHTML = ic('plus', 15);
-  resetSellerDocPickers();
   $('year').textContent = new Date().getFullYear();
 
   document.querySelectorAll('[data-icon]').forEach((node) => { node.innerHTML = ic(node.dataset.icon, Number(node.dataset.iconSize) || 18); });
-  document.querySelectorAll('[data-seller-icon]').forEach((node) => { node.innerHTML = ic(node.dataset.sellerIcon, 16); });
   initNavIcons();
   document.querySelectorAll('.close-btn').forEach((b) => { b.innerHTML = ic('x', 20); });
 }
@@ -14452,12 +11451,6 @@ function bindEvents() {
   }
 
   // Search & Category Filters
-  document.querySelectorAll('[data-property-type]').forEach((button) => {
-    button.addEventListener('click', () => setPropertyType(button.dataset.propertyType));
-  });
-  document.querySelectorAll('[data-listing-type]').forEach((button) => {
-    button.addEventListener('click', () => setListingType(button.dataset.listingType));
-  });
   $('homeShortsPopupClose')?.addEventListener('click', closeListingVideoPopup);
   (() => {
     const dialog = $('homeShortsPopup');
@@ -14600,12 +11593,8 @@ function bindEvents() {
   if (homeNav) { openCategoryPage(homeNav.dataset.category); return; }
   const homeBack = e.target.closest('[data-category-home]');
   if (homeBack) { leaveCategoryPage(); return; }
-  const homeProperty = e.target.closest('[data-home-property]');
-  if (homeProperty) { void openMarketplaceListing('real_estate', homeProperty.dataset.homeProperty, { sourceElement: homeProperty }); return; }
   const homeProduct = e.target.closest('[data-home-product]');
   if (homeProduct) { void openProduct(homeProduct.dataset.homeProduct); return; }
-  const homeStore = e.target.closest('[data-home-store]');
-  if (homeStore) { void openStorefront(homeStore.dataset.homeStore); return; }
   if (e.target.closest('[data-category-unsorted]')) {
     if (state.activeSubcategory !== 'all') openCategoryPage(state.activeCategory, 'all');
     state.categoryUnsortedOnly = !state.categoryUnsortedOnly; state.activeDetailType = 'all'; renderProducts(); return;
@@ -14785,24 +11774,10 @@ function bindEvents() {
       void showView('home', { fromHistory: true, preserveScroll: true });
       return;
     }
-    if (routeName === 'product' && routeParts[1] === 'real_estate' && routeParts[2]) {
-      let listingId = '';
-      try { listingId = decodeURIComponent(routeParts[2]); } catch {}
-      if (activeView === 'product' && String(state.currentProduct?.id || '') === listingId && state.currentProduct?.listing_type === routeParts[1]) return;
-      const navigationId = ++state.routeSyncNavigationId;
-      void openMarketplaceListing(routeParts[1], listingId, { preserveScroll: true, routeSyncNavigationId: navigationId });
-      return;
-    }
     if (routeName === 'product' && routeId) {
       if (activeView === 'product' && String(state.currentProduct?.id || '') === routeId && !state.currentProduct?.listing_type) return;
       const navigationId = ++state.routeSyncNavigationId;
       void openProduct(routeId, { preserveScroll: true, routeSyncNavigationId: navigationId });
-      return;
-    }
-    if (routeName === 'store' && routeId) {
-      if (activeView === 'store' && String(state.currentStoreId || '') === routeId) return;
-      const navigationId = ++state.routeSyncNavigationId;
-      void openStorefront(routeId, { preserveScroll: true, routeSyncNavigationId: navigationId });
       return;
     }
 
@@ -14853,7 +11828,6 @@ function bindEvents() {
   $('productDetailType').addEventListener('change', () => renderProductSpecFields($('productCategory').value));
   $('productSubcategory').addEventListener('change', () => renderProductTypeOptions($('productCategory').value, ''));
   bindPostAuto();
-  bindListingImageAlbums();
   bindPostingDraftPersistence();
   applySiteTheme(document.documentElement.dataset.theme, false);
   $('themeToggleBtn')?.addEventListener('click', () => {
@@ -14884,11 +11858,9 @@ function bindEvents() {
   document.querySelectorAll('[data-action]').forEach((b) => b.addEventListener('click', () => {
     const a = b.dataset.action;
     if (a === 'profile') showView('profile');
-    if (a === 'seller-dashboard') showView('seller');
     if (a === 'admin') showView('admin');
     if (a === 'stock') showView('stock');
     if (a === 'saved') void openSavedDrawer();
-    if (a === 'open-chat') void openSellerChatInbox();
     if (a === 'post-ad') {
       if (!requireLogin()) return;
       if (!can('post')) { toast('មានតែ Admin Houtly ប៉ុណ្ណោះដែលអាចប្រកាសផលិតផលបាន។', 'error'); return; }
@@ -14999,7 +11971,6 @@ function bindEvents() {
       closeModal('authModal');
       if (profileLoaded) toast(isRegister ? 'បានបង្កើតគណនីអតិថិជនជោគជ័យ!' : 'បានចូលគណនីជោគជ័យ!');
       else toast('បានចូលគណនី ប៉ុន្តែព័ត៌មានប្រវត្តិរូបមិនទាន់អាចទាញបានទេ។', 'warning');
-      void syncVendorPresence();
     } catch (err) {
       toast(/captcha/i.test(err.message || '') ? 'មិនទាន់ផ្ទៀងផ្ទាត់ថាមិនមែនជា Bot ទេ។ សូមសាកម្ដងទៀត។' : err.message || 'មិនអាចចូលគណនីបានទេ។', 'error');
     } finally {
@@ -15009,9 +11980,6 @@ function bindEvents() {
   });
 
   // Seller Dashboard & Forms
-  $('addProductBtn').addEventListener('click', () => renderProductForm());
-  $('sellerGateApply').addEventListener('click', openSellerModal);
-  $('sellerVerifyNow').addEventListener('click', openSellerModal);
   $('productShortDesc')?.addEventListener('input', updateShortDescriptionCounter);
   $('productYoutubeVideoUrl')?.addEventListener('input', updateProductYoutubePreview);
   $('productImage')?.addEventListener('change', (event) => {
@@ -15247,7 +12215,6 @@ function bindEvents() {
         detailsFailed = true;
         throw detailsError;
       }
-      if (state.profileTab === 'my-posts' && $('view-profile')?.classList.contains('active')) void renderMyPosts();
       if (another) prepareNextProduct();
       else { resetProductFormAfterSave(); await refreshAccessoriesAfterProductSave(id); }
       saveSucceeded = true;
@@ -15285,216 +12252,11 @@ function bindEvents() {
     }
   });
 
-  $('sellerDashboardContent').addEventListener('click', async (e) => {
-    const inventoryNav = e.target.closest('[data-inventory-nav]');
-    if (inventoryNav) {
-      const view = inventoryNav.dataset.inventoryNav;
-      state.sellerInventoryView = view;
-      state.sellerActiveFilter = view === 'renewals' ? 'due' : 'all';
-      document.querySelectorAll('[data-seller-filter]').forEach(button => button.classList.toggle('is-active', button.dataset.sellerFilter === state.sellerActiveFilter));
-      applySellerInventoryView();
-      renderSellerProductList();
-      return;
-    }
-    const bulkRenew = e.target.closest('#sellerBulkRenew');
-    if (bulkRenew) {
-      const ids = (state.sellerSelectedProductIds || []).slice();
-      const eligible = ids.filter(id => {
-        const product = state.sellerProductCache.find(item => String(item.id) === String(id));
-        return product && product.status === 'active' && sellerInventoryStatus(product).canRenew;
-      });
-      if (!eligible.length) { toast('សូមជ្រើសរើសផលិតផលដែលអាច Renew បាន។', 'error'); return; }
-      const confirmed = await appDialog({ mode: 'confirm', title: 'Renew ផលិតផលជាក្រុម', message: 'តើអ្នកចង់ Renew ផលិតផលចំនួន ' + eligible.length + ' មុខ រយៈពេល ៧ ថ្ងៃទៀតមែនទេ?', confirmLabel: 'Renew ' + eligible.length + ' ផលិតផល' });
-      if (!confirmed) return;
-      bulkRenew.disabled = true;
-      let succeeded = 0;
-      const failed = [];
-      for (const id of eligible) {
-        try { await api('/api/products/' + encodeURIComponent(id), { method: 'PATCH', body: JSON.stringify({ renew: true }) }); succeeded++; }
-        catch (error) { failed.push(error.message || id); }
-      }
-      state.sellerSelectedProductIds = [];
-      toast('Renew បាន ' + succeeded + '/' + eligible.length + ' ផលិតផល' + (failed.length ? ' · បរាជ័យ ' + failed.length + ' មុខ' : ''));
-      await Promise.all([renderSeller(), loadProducts()]);
-      return;
-    }
-    const postOpen = e.target.closest('[data-sd-post-open]');
-    if (postOpen) { void openMarketplaceListing(postOpen.dataset.sdPostOpen, postOpen.dataset.id); return; }
-    const postEdit = e.target.closest('[data-sd-post-edit]');
-    if (postEdit) {
-      const { sdPostEdit: type, id } = postEdit.dataset;
-      openPostEditDrawer((state.sellerPosts || []).find(post => post.type === type && String(post.id) === String(id)));
-      return;
-    }
-    const postRenew = e.target.closest('[data-sd-post-renew]');
-    if (postRenew) {
-      const type = postRenew.dataset.sdPostRenew, id = postRenew.dataset.id;
-      try {
-        await api('/api/my-posts/' + encodeURIComponent(type) + '/' + encodeURIComponent(id), { method: 'PATCH', body: JSON.stringify({ action: 'renew' }) });
-        await renderSeller();
-        toast('បានបន្តសុពលភាពប្រកាសជោគជ័យ។');
-      } catch (error) { toast(error.message || 'មិនអាចធ្វើសកម្មភាពបានទេ។', 'error'); }
-      return;
-    }
-    const postDelete = e.target.closest('[data-sd-post-delete]');
-    if (postDelete) {
-      const type = postDelete.dataset.sdPostDelete, id = postDelete.dataset.id;
-      if (!(await appDialog({ mode: 'confirm', title: 'លុបប្រកាស', message: 'តើអ្នកចង់លុបប្រកាសនេះមែនទេ?', confirmLabel: 'លុប' }))) return;
-      try {
-        await api('/api/my-posts/' + encodeURIComponent(type) + '/' + encodeURIComponent(id), { method: 'DELETE' });
-        await uxRemove(postDelete.closest('.sd-row'));
-        state.sellerPosts = (state.sellerPosts || []).filter(p => !(p.type === type && String(p.id) === String(id)));
-        renderSellerPosts(); switchSellerTab(state.sellerActiveTab || 'overview');
-        toast('បានលុបប្រកាស');
-      } catch (error) { toast(error.message || 'មិនអាចលុបប្រកាសបានទេ', 'error'); }
-      return;
-    }
-    const postCat = e.target.closest('[data-sd-post-cat]');
-    if (postCat) { const [kind, key] = postCat.dataset.sdPostCat.split(/:(.*)/); state.sellerPostCategory = { ...(state.sellerPostCategory || {}), [kind]: key }; renderSellerPosts(); return; }
-    const cat = e.target.closest('[data-sd-cat]');
-    if (cat) { state.sellerCategoryFilter = cat.dataset.sdCat; state.sellerSelectedProductIds = []; renderSellerProductList(); return; }
-    if (e.target.closest('[data-sd-add]')) { renderProductForm(); return; }
-    if (e.target.closest('#sellerBarRenew')) { $('sellerBulkRenew')?.click(); return; }
-    const go = e.target.closest('[data-sd-go]');
-    if (go) { const [tab, filter] = go.dataset.sdGo.split(':'); switchSellerTab(tab, filter || null); return; }
-    if (e.target.closest('[data-sd-verify]')) { openSellerModal(); return; }
-    if (e.target.closest('#sellerShareShop, [data-sd-share-shop]')) { const v = state.me?.vendor; if (v?.id) openShareSheet({ url: location.origin + appPathForRoute('store/' + encodeURIComponent(v.id)), title: v.store_name || 'Houtly' }); return; }
-    if (e.target.closest('#sellerViewShop, [data-sd-view-shop]')) { const id = state.me?.vendor?.id; if (id) void openStorefront(id); return; }
-    const tab = e.target.closest('[data-seller-tab]');
-    if (tab) { switchSellerTab(tab.dataset.sellerTab); return; }
-    const actionBtn = e.target.closest('[data-seller-action]');
-    if (actionBtn) {
-      const id = actionBtn.dataset.id;
-      if (actionBtn.dataset.sellerAction === 'renew') {
-        const product = state.sellerProductCache.find((x) => String(x.id) === String(id));
-        const expiry = product ? productExpiry(product) : null;
-        if (!product || !expiry?.canRenew || product.status !== 'active') { toast('ផលិតផលនេះមិនអាចបន្តសុពលភាពបានទេ។', 'error'); return; }
-        if (!(await appDialog({ title: 'បន្តការផ្សាយផលិតផល', message: 'តើអ្នកចង់បន្តការផ្សាយ "' + product.title + '" រយៈពេល ៧ ថ្ងៃទៀតមែនទេ?', confirmLabel: 'បន្តសុពលភាព៧ ថ្ងៃ' }))) return;
-        actionBtn.disabled = true;
-        try {
-          await api('/api/products/' + encodeURIComponent(id), { method: 'PATCH', body: JSON.stringify({ renew: true }) });
-          state.sellerSelectedProductIds = [];
-          toast('បានបន្តសុពលភាពផលិតផល ៧ ថ្ងៃជោគជ័យ។');
-          await Promise.all([renderSeller(), loadProducts()]);
-        } catch (error) {
-          toast(error.message || 'មិនអាចបន្តសុពលភាពផលិតផលបានទេ។', 'error');
-          actionBtn.disabled = false;
-        }
-      } else if (actionBtn.dataset.sellerAction === 'edit') {
-        const prod = state.sellerProductCache.find((x) => String(x.id) === String(id));
-        if (prod) renderProductForm(prod);
-      } else if (actionBtn.dataset.sellerAction === 'delete') {
-        if (!(await appDialog({ title:'លុបទំនិញ', message:'តើអ្នកពិតជាចង់លុបទំនិញនេះមែនទេ? សកម្មភាពនេះមិនអាចត្រឡប់ក្រោយបានទេ។', confirmLabel:'លុបទំនិញ', danger:true }))) return;
-        await api('/api/products/' + id, { method: 'DELETE' });
-        toast('បានលុបទំនិញរួចរាល់។');
-        await Promise.all([renderSeller(), loadProducts()]);
-      }
-    }
-  });
 
   // Unified Chat Events
-  $('supportChatLauncher').addEventListener('click', toggleSellerChatPanel);
-  $('sellerChatClose').addEventListener('click', minimizeSellerChatPanel);
-  $('sellerChatHeaderBack').addEventListener('click', () => void openSellerChatInbox());
-  $('sellerChatInboxList').addEventListener('click', (e) => {
-    if (e.target.closest('[data-chat-open-archive]')) { state.chatShowArchived = true; renderSellerChatInbox(); return; }
-    const archiveBtn = e.target.closest('[data-chat-archive]');
-    if (archiveBtn) { e.stopPropagation(); void setSellerChatArchived(archiveBtn.dataset.chatArchive, archiveBtn.dataset.archived !== '1'); return; }
-    const btn = e.target.closest('[data-unified-chat]');
-    if (btn) void openSellerChat(btn.dataset.unifiedChat);
-  });
   // Telegram-style list header: archive back, search, refresh.
-  $('sellerChatArchiveBack')?.addEventListener('click', () => { state.chatShowArchived = false; renderSellerChatInbox(); });
-  $('sellerChatSearch')?.addEventListener('input', (e) => { state.chatSearch = e.target.value; renderSellerChatInbox(); });
   // No refresh button: the list reloads by itself (on open, after sending, on new messages, and every ~20 s while open).
-  $('sellerChatPinned')?.addEventListener('click', () => {
-    openProductFromChat($('sellerChatPinned').dataset.chatProductId);
-  });
   // Phone: swipe right from the left edge of a conversation goes back to the chat list.
-  (() => {
-    const shell = document.querySelector('#sellerChatModal .tg-shell');
-    if (!shell) return;
-    let startX = null, startY = 0;
-    shell.addEventListener('touchstart', (e) => {
-      const rect = shell.getBoundingClientRect();
-      const x = e.touches[0].clientX - rect.left;
-      startX = x < 24 ? x : null; startY = e.touches[0].clientY;
-    }, { passive: true });
-    shell.addEventListener('touchend', (e) => {
-      if (startX === null) return;
-      const rect = shell.getBoundingClientRect();
-      const dx = e.changedTouches[0].clientX - rect.left - startX;
-      const dy = Math.abs(e.changedTouches[0].clientY - startY);
-      startX = null;
-      if (dx < 70 || dy > 50 || !window.matchMedia('(max-width: 767px)').matches) return;
-      if ($('sellerChatModal').classList.contains('is-thread')) void openSellerChatInbox();
-    }, { passive: true });
-  })();
-  $('sellerChatProductBanner')?.addEventListener('click', (e) => {
-    if (e.target.closest('[data-dismiss-draft-product]')) {
-      dismissSellerChatDraftProduct();
-      syncSellerChatComposer();
-    }
-  });
-  $('sellerChatInput').addEventListener('input', syncSellerChatComposer);
-  $('sellerChatInput').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('sellerChatForm').requestSubmit(); }
-  });
-  $('sellerChatForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const input = $('sellerChatInput');
-    const body = input.value.trim();
-    if ((!body && !state.chatDraftProduct) || !state.chatConversationId) return;
-
-    const draft = state.chatDraftProduct;
-    const conversationId = state.chatConversationId;
-    // Optimistic send (like Telegram): the message appears at once with a clock, then gets its tick.
-    const tmpId = 'tmp-' + Date.now();
-    const now = new Date().toISOString();
-    const temp = [];
-    if (draft) temp.push({ _tmpId: tmpId + '-p', _sending: true, _own: true, conversation_id: conversationId, sender_role: state.chatMode, message_type: 'product', product: { id: draft.id, title: draft.title, price: draft.price, image_url: productImage(draft) }, created_at: now });
-    if (body) temp.push({ _tmpId: tmpId, _sending: true, _own: true, conversation_id: conversationId, sender_role: state.chatMode, message_type: 'text', body, created_at: now });
-    input.value = '';
-    state.chatDraftProduct = null;
-    renderSellerChatDraftProduct();
-    syncSellerChatComposer();
-    state.chatOutbox = [...(state.chatOutbox || []), ...temp];
-    rerenderSellerChatThread(true);
-    state.chatSending = true;
-    const leaveOutbox = () => { state.chatOutbox = (state.chatOutbox || []).filter(m => !temp.includes(m)); };
-    try {
-      if (draft) {
-        await api(`/api/seller-chat/conversations/${encodeURIComponent(conversationId)}/messages`, {
-          method: 'POST', silent: true,
-          body: JSON.stringify({ product_id: draft.id, message_type: 'product', body: draft.title || '' })
-        });
-      }
-      if (body) {
-        await api(`/api/seller-chat/conversations/${encodeURIComponent(conversationId)}/messages`, {
-          method: 'POST', silent: true,
-          body: JSON.stringify({ body })
-        });
-      }
-      void loadUnifiedSellerChatInbox();
-      // Swap the sending bubbles for the saved ones in one step (no gap on screen).
-      const seq = ++state.chatLoadSeq;
-      const thread = await fetchSellerChatThread(conversationId);
-      leaveOutbox();
-      if (String(state.chatConversationId) === String(conversationId) && seq >= state.chatAppliedSeq) {
-        state.chatAppliedSeq = seq;
-        state.chatThreadCache[String(conversationId)] = thread;
-        applySellerChatThread(thread, { scrollToBottom: true });
-      } else if (String(state.chatConversationId) === String(conversationId)) rerenderSellerChatThread(true);
-    } catch (err) {
-      // Not sent: take the sending bubbles away and give the text back so nothing is lost.
-      leaveOutbox();
-      if (String(state.chatConversationId) === String(conversationId)) rerenderSellerChatThread(true);
-      if (body && !input.value) input.value = body;
-      if (draft && !state.chatDraftProduct) { state.chatDraftProduct = draft; renderSellerChatDraftProduct(); }
-      syncSellerChatComposer();
-      toast(err.message, 'error');
-    } finally { state.chatSending = false; }
-  });
 
   // Modals & Lightbox Close
   document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => {
@@ -15552,13 +12314,6 @@ function bindEvents() {
   $('productLightboxZoomOut')?.setAttribute('data-detail-zoom', 'out');
   $('productLightboxZoomReset')?.setAttribute('data-detail-zoom', 'reset');
 
-  $('offerForm')?.addEventListener('submit', async (e) => {
-    e.preventDefault(); if (!requireLogin()) return;
-    const product = state.currentOfferProduct || state.currentProduct;
-    if (!product?.id) { toast('មិនអាចកំណត់ទំនិញសម្រាប់សំណើតម្លៃបានទេ។', 'error'); return; }
-    try { await api('/api/offers', { method: 'POST', body: JSON.stringify({ product_id: product.id, offer_price: Number($('offerAmount')?.value || 0), message: $('offerMessage')?.value?.trim() || '' }) }); closeModal('offerModal'); $('offerForm').reset(); toast('បានផ្ញើសំណើតម្លៃជោគជ័យ!'); }
-    catch (err) { toast(err.message || 'មិនអាចផ្ញើសំណើតម្លៃបានទេ។', 'error'); }
-  });
 
   // Shared image preview for image upload controls across the marketplace.
   // Product album and existing profile/document previews keep their dedicated flows.
@@ -15612,27 +12367,6 @@ function bindEvents() {
     preview.appendChild(grid);
   });
 
-  document.addEventListener('change', event => {
-    const input = event.target.closest?.('[data-seller-doc-input]');
-    if (input) pickSellerDoc(input);
-  });
-  $('sellerApplyForm')?.addEventListener('submit', async (e) => {
-    e.preventDefault(); if (!requireLogin()) return;
-    const form = new FormData(); form.append('store_name', $('shopName')?.value.trim() || ''); form.append('contact_phone', $('shopContact')?.value.trim() || ''); form.append('address', $('shopAddress')?.value.trim() || '');
-    const docInputs = [...document.querySelectorAll('[data-seller-doc-input]')];
-    const picked = docInputs.filter(i => i.files?.[0]);
-    const onFile = state.sellerDocsOnFile || {};
-    // Once documents are sent, all three must be there (picked now or already on file).
-    const missing = picked.length || state.sellerDocsRequired ? docInputs.filter(i => !i.files?.[0] && !onFile[i.dataset.sellerDocInput]) : [];
-    if (missing.length) {
-      missing.forEach(i => { const row = document.querySelector(`[data-seller-doc="${i.dataset.sellerDocInput}"]`); row?.classList.add('is-missing'); uxDone(row, false); });
-      toast('សូមដាក់ឯកសារគ្រប់ទាំង ៣។', 'error');
-      return;
-    }
-    picked.forEach(i => form.append(i.dataset.sellerDocInput, i.files[0]));
-    try { await api('/api/vendors/register', { method: 'POST', body: form }); closeModal('sellerModal'); $('sellerApplyForm').reset(); await refreshSession(); toast('បានដាក់ពាក្យស្នើសុំអ្នកលក់ជោគជ័យ!'); await showView('seller'); }
-    catch (err) { toast(err.message || 'មិនអាចដាក់ពាក្យបានទេ។', 'error'); }
-  });
 
   const selectProfileTab = (tab) => { if (!['overview', 'saved', 'viewed', 'history', 'my-posts', 'seller', 'reviews', 'addresses', 'follows'].includes(tab) || !requireLogin()) return; state.profileTab = tab; state.orderFilter = 'all'; document.querySelectorAll('[data-profile-tab]').forEach((b) => { const active = b.dataset.profileTab === tab; b.classList.toggle('is-active', active); b.classList.toggle('active', active); }); void renderProfileTab(); };
   document.querySelectorAll('[data-profile-tab]').forEach((b) => b.addEventListener('click', () => { selectProfileTab(b.dataset.profileTab); if (!ACC_PHONE.matches && window.matchMedia('(max-width: 860px)').matches) window.scrollTo({ top: 0 }); }));
@@ -15643,9 +12377,6 @@ function bindEvents() {
     catch (err) { toast(err.message || 'មិនអាចរក្សាទុកប្រវត្តិរូបបានទេ។', 'error'); }
   });
   // Profile settings dialogs (forms and Telegram widget IDs remain unchanged).
-  document.addEventListener('click', event => {
-    if (event.target.closest('[data-open-shop-settings]')) { event.preventDefault(); void openShopSettings(); }
-  });
   document.querySelectorAll('[data-open-profile-modal]').forEach((button) => {
     button.addEventListener('click', () => {
       if (button.dataset.openProfileModal === 'telegramSecurityModal' && ACC_PHONE.matches) { openAccSheet('security', 'សុវត្ថិភាព', { mount: $('accSecurityBody') }); return; }
@@ -15709,177 +12440,18 @@ function bindEvents() {
     if (jump) { selectProfileTab(jump.dataset.profileJump); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     const viewLink = e.target.closest('[data-view]');
     if (viewLink) { void showView(viewLink.dataset.view); return; }
-    const action = e.target.closest('[data-my-post-action]');
-    if (action) {
-      const { type, id } = action.dataset;
-      if (action.dataset.myPostAction === 'edit') {
-        // Products: the full product editor (photos, category, specs, discount…), same as when posting.
-        if (type === 'product') {
-          void api('/api/products/' + encodeURIComponent(id)).then(result => { if (result?.data) renderProductForm(result.data); }).catch(error => toast(error.message || 'មិនអាចបើកទំនិញនេះបានទេ។', 'error'));
-          return;
-        }
-        openPostEditDrawer((state.myPosts || []).find(post => post.type === type && String(post.id) === String(id)));
-        return;
-      }
-      if (action.dataset.myPostAction === 'cancel') {
-        state.myPostEditing = null;
-        renderMyPostsList();
-        return;
-      }
-      const labels = { renew:'បន្តសុពលភាពប្រកាសនេះ?', expire:'បញ្ចប់សុពលភាពប្រកាសនេះ?', delete:'លុបប្រកាសនេះមែនទេ?' };
-      const verb = action.dataset.myPostAction;
-      if (!(await appDialog({ title:verb === 'delete' ? 'លុបប្រកាស' : verb === 'renew' ? 'បន្តសុពលភាពប្រកាស' : 'បញ្ចប់សុពលភាពប្រកាស', message:labels[verb] || 'តើអ្នកចង់បន្តសកម្មភាពនេះមែនទេ?', confirmLabel:verb === 'delete' ? 'លុបប្រកាស' : 'បញ្ជាក់', danger:verb === 'delete' }))) return;
-      try {
-        let response;
-        if (verb === 'delete') response = await api('/api/my-posts/' + encodeURIComponent(type) + '/' + encodeURIComponent(id), { method:'DELETE' });
-        else response = await api('/api/my-posts/' + encodeURIComponent(type) + '/' + encodeURIComponent(id), { method:'PATCH', body:JSON.stringify({ action:verb }) });
-        toast(verb === 'delete' && response?.archived ? 'ប្រកាសនេះមានប្រវត្តិលក់ ដូច្នេះបានដាក់ Archive។' : verb === 'delete' ? 'បានលុបប្រកាសរួចរាល់។' : verb === 'renew' ? 'បានបន្តសុពលភាពប្រកាសជោគជ័យ។' : 'បានបញ្ចប់សុពលភាពប្រកាស។');
-        await renderMyPosts();
-      } catch (err) { toast(err.message || 'មិនអាចធ្វើសកម្មភាពបានទេ។', 'error'); }
-      return;
-    }
     const open = e.target.closest('[data-open-product]');
     if (open) { void openProduct(open.dataset.openProduct); return; }
     const openSaved = e.target.closest('[data-open-saved-id]');
     if (openSaved) {
       const type = openSaved.dataset.openSavedType;
       if (type === 'product') void openProduct(openSaved.dataset.openSavedId);
-      else void openMarketplaceListing(type, openSaved.dataset.openSavedId);
       return;
     }
     const removeSaved = e.target.closest('[data-remove-saved-id]');
     if (removeSaved) { void toggleSave(removeSaved.dataset.removeSavedType, removeSaved.dataset.removeSavedId, removeSaved).catch(() => {}); return; }
     const remove = e.target.closest('[data-remove-saved]');
     if (remove) Promise.resolve(saveAction(remove.dataset.removeSaved, remove));
-  });
-  document.addEventListener('submit', async (e) => {
-    const form = e.target.closest?.('[data-my-post-edit-form]');
-    if (!form) return;
-    e.preventDefault();
-    const type = form.dataset.type, id = form.dataset.id, values = new FormData(form);
-    const payload = { action:'edit' };
-    let requestBody = null;
-    if (['job','property','rental','land','house_sale'].includes(type)) {
-      const get = name => String(values.get(name) ?? '');
-      payload.title = get('title');
-      payload.description = get('description');
-      payload.short_description = get('short_description');
-      payload.category = get('category');
-      payload.subcategory = get('subcategory');
-      payload.detail_type = get('detail_type');
-      payload.location = get('location');
-      payload.youtube_video_url = get('youtube_video_url');
-      payload.province_code = get('province_code');
-      payload.district_code = get('district_code');
-      payload.commune_code = get('commune_code');
-      payload.village_code = get('village_code');
-      const specsField = get('specifications');
-      let specifications = {};
-      try { specifications = JSON.parse(specsField || '{}'); } catch { toast('ព័ត៌មានបន្ថែមមិនត្រឹមត្រូវទេ។', 'error'); return; }
-      const googleMapUrl = get('google_map_url');
-      if (googleMapUrl) specifications.google_map_url = googleMapUrl;
-      else delete specifications.google_map_url;
-      if (values.has('contact_phone')) {
-        const phone = get('contact_phone').trim();
-        const telegram = get('contact_telegram').trim().replace(/^https?:\/\/(t\.me|telegram\.me)\//i, '').replace(/^@/, '');
-        if (phone && !/^[+\d][\d\s\-().]{5,30}$/.test(phone)) { toast('លេខទូរស័ព្ទមិនត្រឹមត្រូវទេ។', 'error'); return; }
-        if (telegram && !/^[A-Za-z0-9_]{5,32}$/.test(telegram)) { toast('Telegram username មិនត្រឹមត្រូវទេ។', 'error'); return; }
-        if (phone) specifications.contact_phone = phone; else delete specifications.contact_phone;
-        if (telegram) specifications.contact_telegram = telegram; else delete specifications.contact_telegram;
-      }
-      form.querySelectorAll('[data-edit-spec]').forEach(input => {
-        const value = String(input.value || '').trim();
-        if (value) specifications[input.dataset.editSpec] = value; else delete specifications[input.dataset.editSpec];
-      });
-      payload.specifications = specifications;
-      // A job keeps one photo: choosing a new one replaces the old one.
-      if (type === 'job' && form.querySelector('[data-job-edit-photo]')?.files?.length) form.querySelectorAll('[data-keep-listing-image]').forEach(input => { input.checked = false; });
-      if (type === 'job') {
-        if (get('salary_min').trim() !== '' && get('salary_max').trim() !== '' && Number(get('salary_max')) < Number(get('salary_min'))) {
-          toast('ប្រាក់ខែអតិបរមា ត្រូវតែធំជាង ឬស្មើប្រាក់ខែអប្បបរមា។', 'error'); return;
-        }
-        payload.company_name = get('company_name');
-        payload.vacancies = get('vacancies');
-        payload.salary_min = get('salary_min');
-        payload.salary_max = get('salary_max');
-        payload.salary_period = get('salary_period');
-        payload.employment_type = get('employment_type');
-        payload.work_schedule = get('work_schedule');
-        payload.days_off = get('days_off');
-        payload.experience = get('experience');
-        payload.education = get('education');
-        payload.skills = get('skills_text').split(',').map(value => value.trim()).filter(Boolean);
-        payload.languages = get('languages_text').split(',').map(value => value.trim()).filter(Boolean);
-        payload.benefits = get('benefits_text').split(',').map(value => value.trim()).filter(Boolean);
-      } else if (type === 'property') {
-        payload.address = get('address');
-        payload.price = get('price');
-        payload.price_period = get('price_period');
-        payload.area_sqm = get('area_sqm');
-        payload.bedrooms = get('bedrooms');
-        payload.bathrooms = get('bathrooms');
-      } else {
-        payload.address = get('address');
-        payload.price = get('price');
-        payload.area_sqm = get('area_sqm');
-        if (type === 'rental') {
-          payload.rent_period = get('rent_period');
-          payload.property_type = get('property_type');
-          payload.bedrooms = get('bedrooms');
-          payload.bathrooms = get('bathrooms');
-          payload.furnished = get('furnished');
-        } else if (type === 'land') {
-          payload.land_type = get('land_type');
-          payload.title_deed = get('title_deed');
-          payload.road_access = get('road_access');
-        } else {
-          payload.property_type = get('property_type');
-          payload.bedrooms = get('bedrooms');
-          payload.bathrooms = get('bathrooms');
-          payload.furnished = get('furnished');
-          payload.title_deed = get('title_deed');
-        }
-      }
-      const keepImageIds = Array.from(form.querySelectorAll('[data-keep-listing-image]:checked')).map(input => input.value);
-      if (form.querySelector('[data-keep-listing-image], input[name="images"]')) values.set('keep_image_message_ids', JSON.stringify(keepImageIds));
-      else values.delete('keep_image_message_ids');
-      values.set('payload', JSON.stringify(payload));
-      requestBody = values;
-    } else {
-      if (type === 'social_post') payload.caption = values.get('caption') || '';
-      else {
-        payload.title = values.get('title') || '';
-        payload.description = values.get('description') || '';
-        if (type === 'product') {
-          // Keep the short caption; the textarea only holds the full description.
-          const original = (state.myPosts || []).find(post => post.type === 'product' && String(post.id) === String(id));
-          payload.description = composeProductDescription(original ? productDescriptionParts(original).short : '', payload.description);
-        }
-        payload.location = values.get('location') || '';
-        if (type === 'job') {
-          payload.salary_min = values.get('salary_min');
-          payload.salary_max = values.get('salary_max');
-        } else if (type === 'product') {
-          payload.price = values.get('price');
-          payload.stock = values.get('stock');
-          payload.stock_quantity = stockQuantityPayload(values.get('stock_quantity'));
-        } else payload.price = values.get('price');
-      }
-      requestBody = JSON.stringify(payload);
-    }
-    try {
-      await api('/api/my-posts/' + encodeURIComponent(type) + '/' + encodeURIComponent(id), { method:'PATCH', body:requestBody });
-      state.myPostEditing = null;
-      closePostEditDrawer();
-      toast('បានកែប្រែប្រកាសជោគជ័យ។');
-      if (document.querySelector('#view-seller.active')) {
-        await renderSeller();
-        uxFlash(document.querySelector(`#view-seller [data-sd-post-edit="${CSS.escape(type)}"][data-id="${CSS.escape(id)}"]`)?.closest('.sd-row'));
-      } else if (state.profileTab === 'my-posts' && $('myPostsList')) {
-        await renderMyPosts();
-        uxFlash(document.querySelector(`[data-my-post-card="${CSS.escape(type + ':' + id)}"]`));
-      }
-    } catch (err) { toast(err.message || 'មិនអាចកែប្រែប្រកាសបានទេ។', 'error'); }
   });
 
   $('telegramConnectLink')?.addEventListener('click', (event) => { if (!event.currentTarget.hasAttribute('href')) event.preventDefault(); });
@@ -15892,42 +12464,6 @@ function bindEvents() {
   $('requestRecoveryOtpBtn')?.addEventListener('click', async () => { try { await api('/api/auth/telegram/recovery/request', { method: 'POST', body: JSON.stringify({ email: $('recoveryEmail')?.value.trim() || '' }) }); toast('បានស្នើសុំ OTP សង្គ្រោះតាម Telegram។'); } catch (err) { toast(err.message || 'មិនអាចស្នើសុំ OTP បានទេ។', 'error'); } });
   $('telegramRecoveryForm')?.addEventListener('submit', async (e) => { e.preventDefault(); try { await api('/api/auth/telegram/recovery/confirm', { method: 'POST', body: JSON.stringify({ email: $('recoveryEmail')?.value.trim() || '', code: $('recoveryOtp')?.value.trim() || '', password: $('recoveryNewPassword')?.value || '' }) }); $('telegramRecoveryForm').reset(); $('backToLoginBtn')?.click(); toast('បានសង្គ្រោះពាក្យសម្ងាត់ជោគជ័យ។ សូមចូលគណនីម្ដងទៀត។'); } catch (err) { toast(err.message || 'មិនអាចសង្គ្រោះពាក្យសម្ងាត់បានទេ។', 'error'); } });
 
-  $('sellerProductSearch')?.addEventListener('input', () => renderSellerProductList());
-  $('sellerProductSort')?.addEventListener('change', () => renderSellerProductList());
-  $('sellerCategorySelect')?.addEventListener('change', event => { state.sellerCategoryFilter = event.target.value; state.sellerSelectedProductIds = []; renderSellerProductList(); });
-  $('sellerDashboardContent')?.addEventListener('change', event => { const sel = event.target.closest('[data-sd-post-select]'); if (sel) { state.sellerPostCategory = { ...(state.sellerPostCategory || {}), [sel.dataset.sdPostSelect]: sel.value }; renderSellerPosts(); } });
-  $('sellerDashboardContent')?.addEventListener('input', event => { if (event.target.closest('[data-sd-post-search]')) renderSellerPosts(); });
-  document.querySelectorAll('[data-seller-filter]').forEach((b) => b.addEventListener('click', () => { state.sellerActiveFilter = b.dataset.sellerFilter; state.sellerCategoryFilter = 'all'; state.sellerSelectedProductIds = []; document.querySelectorAll('[data-seller-filter]').forEach((x) => x.classList.toggle('is-active', x === b)); renderSellerProductList(); }));
-  $('sellerProducts')?.addEventListener('change', event => { if (event.target.matches('[data-seller-product-select]')) renderSellerProductSelectionState(); });
-  $('sellerSelectAllEligible')?.addEventListener('change', event => {
-    document.querySelectorAll('#sellerProducts [data-seller-product-select]:not(:disabled)').forEach(input => { input.checked = event.target.checked; });
-    renderSellerProductSelectionState();
-  });
-  $('sellerOffers')?.addEventListener('click', async (e) => { const b = e.target.closest('[data-offer-action]'); if (!b) return; try { await api('/api/offers/' + encodeURIComponent(b.dataset.id), { method: 'PATCH', body: JSON.stringify({ status: b.dataset.offerAction }) }); await renderSeller(); toast('បានធ្វើបច្ចុប្បន្នភាពសំណើតម្លៃ។'); } catch (err) { toast(err.message || 'មិនអាចកែស្ថានភាពសំណើបានទេ។', 'error'); } });
-  $('sellerOrders')?.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-order-status]');
-    if (b) { e.stopPropagation(); void setSellerOrderStatus(b.dataset.orderId, b.dataset.orderStatus); return; }
-    const row = e.target.closest('[data-sdo-open]'); if (row) openSellerOrder(row.dataset.sdoOpen);
-  });
-  $('sellerOrders')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const row = e.target.closest('[data-sdo-open]'); if (row) openSellerOrder(row.dataset.sdoOpen); } });
-  $('sellerOrderDrawer')?.addEventListener('click', (e) => {
-    if (e.target.closest('[data-sdo-close]')) { closeSellerOrder(); return; }
-    const b = e.target.closest('[data-order-status]'); if (b) { void setSellerOrderStatus(b.dataset.orderId, b.dataset.orderStatus); return; }
-    const copy = e.target.closest('[data-sdo-copy]'); if (copy) { navigator.clipboard?.writeText(copy.dataset.sdoCopy).then(() => toast('បានចម្លង')).catch(() => {}); return; }
-    if (e.target.closest('[data-sdo-print]')) printSellerOrder();
-  });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.sellerOpenOrderId) closeSellerOrder(); });
-  ['sellerOrderSearch', 'sellerOrderPeriod', 'sellerOrderPay'].forEach(id => $(id)?.addEventListener(id === 'sellerOrderSearch' ? 'input' : 'change', () => renderSellerOrders()));
-  document.querySelectorAll('[data-order-filter]').forEach(b => b.addEventListener('click', () => { state.sellerOrderFilter = b.dataset.orderFilter; document.querySelectorAll('[data-order-filter]').forEach(x => x.classList.toggle('is-active', x === b)); renderSellerOrders(); }));
-  $('sellerOrdersExport')?.addEventListener('click', exportSellerOrdersCsv);
-  [['sellerShopCover', 'sellerShopCoverPreview'], ['sellerShopLogo', 'sellerShopLogoPreview']].forEach(([inputId, previewId]) => $(inputId)?.addEventListener('change', event => {
-    const file = event.target.files?.[0];
-    if (!file || !/^image\/(jpeg|png|webp)$/.test(file.type)) return;
-    const preview = $(previewId); if (!preview) return;
-    const img = document.createElement('img'); img.alt = ''; img.src = URL.createObjectURL(file);
-    preview.replaceChildren(img);
-    void saveSellerShopProfile({}, inputId === 'sellerShopLogo' ? { logo: file } : { cover: file }).finally(() => { event.target.value = ''; });
-  }));
   $('maintenanceAdminLogin')?.addEventListener('click', (event) => { event.preventDefault(); openAuth(); });
   const saveBuyerSafetyTips = async (tips, message) => {
     const button = $('saveBuyerSafetyTips');
@@ -15964,68 +12500,9 @@ function bindEvents() {
     }
   });
   
-  $('adminApplications')?.addEventListener('click', async (e) => { const b = e.target.closest('[data-admin-review]'); if (!b) return; try { await api('/api/admin/vendors/' + encodeURIComponent(b.dataset.id), { method: 'PATCH', body: JSON.stringify({ status: b.dataset.adminReview }) }); await renderAdmin(); toast('បានធ្វើបច្ចុប្បន្នភាពពាក្យស្នើសុំ។'); } catch (err) { toast(err.message || 'មិនអាចពិនិត្យពាក្យស្នើសុំបានទេ។', 'error'); } });
 
   // Open chat images in an in-page lightbox; never navigate to a new tab.
-  $('sellerChatMessages')?.addEventListener('click', (e) => {
-    const productCard = e.target.closest('.seller-chat-product-card[data-chat-product-id]');
-    if (productCard) { e.preventDefault(); openProductFromChat(productCard.dataset.chatProductId); return; }
-    const image = e.target.closest('.seller-chat-image');
-    if (!image) return;
-    e.preventDefault();
-    document.querySelector('.seller-chat-image-preview-close')?.click();
-    const overlay = document.createElement('div');
-    overlay.className = 'seller-chat-image-preview';
-    overlay.setAttribute('role', 'dialog');
-    overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', 'មើលរូបភាព');
-    const close = document.createElement('button');
-    close.type = 'button';
-    close.className = 'seller-chat-image-preview-close';
-    close.setAttribute('aria-label', 'បិទ');
-    close.textContent = '×';
-    const fullImage = document.createElement('img');
-    fullImage.src = image.currentSrc || image.src;
-    fullImage.alt = image.alt || 'រូបភាពក្នុងសារ';
-    overlay.append(close, fullImage);
-    let releaseBack = () => {};
-    const closePreview = () => { releaseBack(); overlay.remove(); syncBodyScrollLock(); };
-    overlay.addEventListener('click', (event) => {
-      if (event.target === overlay || event.target === close) closePreview();
-    });
-    document.body.appendChild(overlay);
-    syncBodyScrollLock();
-    releaseBack = overlayBackGuard(closePreview);
-  });
-  $('sellerChatMessages')?.addEventListener('keydown', (e) => {
-    const productCard = e.target.closest('.seller-chat-product-card[data-chat-product-id]');
-    if (productCard && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openProductFromChat(productCard.dataset.chatProductId); return; }
-    const image = e.target.closest('.seller-chat-image');
-    if (image && (e.key === 'Enter' || e.key === ' ')) {
-      e.preventDefault();
-      image.click();
-    }
-  });
-  $('sellerChatChooseImage')?.addEventListener('click', () => $('sellerChatImageInput')?.click());
   // Telegram-style: picking a photo opens a preview sheet (Cancel / Send); the photo never sits in the text box.
-  $('sellerChatImageInput')?.addEventListener('change', () => {
-    const inputEl = $('sellerChatImageInput');
-    const file = inputEl.files?.[0];
-    inputEl.value = '';  // the same photo can be picked again right away
-    if (!file || !state.chatConversationId) return;
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) { toast('សូមផ្ញើរូប JPG, PNG ឬ WEBP ត្រឹមត្រូវ។', 'error'); return; }
-    if (file.size > 8 * 1024 * 1024) { toast('រូបភាពមិនអាចលើស 8MB បានទេ។', 'error'); return; }
-    openSellerChatImageSendSheet(file);
-  });
-  $('sellerChatMute')?.addEventListener('click', () => {
-    state.chatMuted = !state.chatMuted;
-    const b = $('sellerChatMute');
-    const label = state.chatMuted ? 'បើកសំឡេង' : 'បិទសំឡេង';
-    b.setAttribute('aria-pressed', String(state.chatMuted)); b.setAttribute('aria-label', label); b.title = label;
-    b.innerHTML = state.chatMuted
-      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6m0-6-5 6"/></svg>'
-      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
-  });
 
 }
 
@@ -16046,10 +12523,6 @@ async function sendSitePresence(leave = false) {
     ping = fetch('/api/user/presence', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + state.session.access_token }, body: JSON.stringify({ leave, tab_id: state.sitePresenceTabId }), keepalive: leave }).catch(() => {});
   }
   // While the chat panel is open, refresh the inbox so online dots stay current.
-  if (!leave && !document.hidden && $('sellerChatModal')?.classList.contains('open') && Date.now() - (state.chatInboxRefreshedAt || 0) > 20_000) {
-    state.chatInboxRefreshedAt = Date.now();
-    void loadUnifiedSellerChatInbox();
-  }
   if (leave) return;
   // «អនឡាញ» counts signed-in people only (the server counts each person once).
   try {
@@ -16153,12 +12626,6 @@ function invFindByCode(code) {
   const c = String(code || '').replace(/\s+/g, '').toLowerCase();
   return c ? inv.items.find(i => String(i.barcode || '').toLowerCase() === c || String(i.sku || '').toLowerCase() === c) : null;
 }
-// The shop dashboard badge counts the person's own shop only (not a team they are in).
-const invOwnLowCount = () => (inv.loaded && inv.me?.is_owner ? inv.items.filter(invIsLow).length : 0);
-function invSyncLowBadge() {
-  const n = invOwnLowCount();
-  document.querySelectorAll('[data-sd-count="inv-low"]').forEach(b => { b.textContent = n ? String(n) : ''; b.hidden = !n; });
-}
 async function loadInventory(force = false) {
   if (inv.loading || (inv.loaded && !force)) return;
   inv.loading = true; inv.error = '';
@@ -16170,7 +12637,6 @@ async function loadInventory(force = false) {
   } catch (error) {
     inv.error = error.message || 'មិនអាចផ្ទុកស្តុកបានទេ។'; inv.errorCode = error.payload?.code || error.code || '';
   } finally { inv.loading = false; }
-  invSyncLowBadge();
 }
 function invSkeleton() {
   return '<div class="inv-sk" role="status" aria-label="កំពុងផ្ទុក...">' + '<span class="skeleton inv-sk-head"></span>' + Array.from({ length: 6 }, () => '<span class="skeleton inv-sk-row"></span>').join('') + '</div>';
@@ -16410,15 +12876,14 @@ function stkNavHtml() {
     ${btn('moves', 'refresh-cw')}
     ${btn('transfers', 'truck')}
     ${btn('locations', 'pin')}
-    ${invCan('team') || inv.me?.is_owner ? '<p class="stk-grp">ហាង</p>' : ''}
-    ${invCan('team') ? btn('team', 'users') : ''}
-    ${inv.me?.is_owner ? `<button type="button" class="stk-nav" data-stk-dash>${ic('store', 17)}<span>Dashboard ហាង</span></button>` : ''}`;
+    ${invCan('team') ? '<p class="stk-grp">ហាង</p>' : ''}
+    ${invCan('team') ? btn('team', 'users') : ''}`;
 }
 function stkTabsHtml() {
   const tab = (key, icon, label, attr = `data-stk-go="${key}"`) => `<button type="button" class="${inv.section === key || (key === 'items' && inv.section === 'low') ? 'is-active' : ''}" ${attr}>${ic(icon, 21)}<span>${esc(label)}</span></button>`;
   return `${tab('items', 'package', 'ទំនិញ')}${tab('moves', 'refresh-cw', 'ចលនា')}${tab('transfers', 'truck', 'ផ្ទេរ')}
     <button type="button" class="stk-tab-scan" data-stk-scan aria-label="ស្កេន barcode"><span>${ic('barcode', 22)}</span><span>ស្កេន</span></button>
-    ${tab('locations', 'pin', 'ទីតាំង')}${invCan('team') ? tab('team', 'users', 'ក្រុម') : inv.me?.is_owner ? tab('dash', 'store', 'ហាង', 'data-stk-dash') : tab('low', 'alert', 'ជិតអស់')}`;
+    ${tab('locations', 'pin', 'ទីតាំង')}${invCan('team') ? tab('team', 'users', 'ក្រុម') : tab('low', 'alert', 'ជិតអស់')}`;
 }
 async function renderStockApp() {
   inv.rootId = 'invRootStock';
@@ -16535,7 +13000,6 @@ document.addEventListener('click', async event => {
     if (Object.keys(inv.edits).length && !window.confirm(marketplaceUiText('បោះបង់ការកែដែលមិនទាន់រក្សាទុក?'))) return;
     inv.edits = {}; inv.section = go.dataset.stkGo; renderStockSection(); window.scrollTo({ top: 0 }); return;
   }
-  if (t.closest('[data-stk-dash]')) { void showView(inv.me?.is_owner ? 'seller' : 'profile'); return; }
   if (t.closest('[data-stk-scan]')) { openBarcodeScanner(code => { inv.section = 'items'; renderStockSection(); invHandleCode(code); }); return; }
   const item = t.closest('[data-stk-item]');
   if (item) { if (inv.items.some(i => i.id === item.dataset.stkItem)) void openInventoryItem(item.dataset.stkItem); else toast('ទំនិញនេះត្រូវបានលុបហើយ។'); return; }
@@ -16615,7 +13079,7 @@ async function saveInventoryEdits() {
     (data || []).forEach(r => { const item = inv.items.find(i => i.id === r.item_id); if (item) item.levels = { ...item.levels, [r.location_id]: { ...(item.levels?.[r.location_id] || {}), on_hand: r.on_hand } }; });
     const changed = Object.keys(inv.edits); inv.edits = {};
     succeeded = true;
-    setTimeout(() => { renderInventoryList(); changed.forEach(id => uxFlash(`[data-inv-item="${CSS.escape(id)}"]`)); invSyncLowBadge(); }, 450);
+    setTimeout(() => { renderInventoryList(); changed.forEach(id => uxFlash(`[data-inv-item="${CSS.escape(id)}"]`)); }, 450);
     toast('បានរក្សាទុកស្តុក។');
   } catch (error) { toast(error.message || 'មិនអាចរក្សាទុកស្តុកបានទេ។', 'error'); }
   finally { if (saveButton) { saveButton.disabled = false; uxDone(saveButton, succeeded); } }
@@ -16728,7 +13192,7 @@ async function invMoveStockDrawer(dlg, kind) {
     const item = inv.items.find(i => i.id === id);
     if (item) item.levels = { ...item.levels, [locId]: { ...(item.levels?.[locId] || {}), on_hand: data.on_hand } };
     delete inv.edits[id]; invStockDrawerClearBusy(dlg);
-    renderInventoryList(); invSyncLowBadge(); toast(kind === 'in' ? 'បានបញ្ចូលស្តុក។' : 'បានកាត់ស្តុក។');
+    renderInventoryList(); toast(kind === 'in' ? 'បានបញ្ចូលស្តុក។' : 'បានកាត់ស្តុក។');
     await openInventoryItem(id); uxFlash('[data-inv-item="' + CSS.escape(id) + '"]');
   } catch (error) { invStockDrawerClearBusy(dlg); toast(error.message || 'មិនអាចកែស្តុកបានទេ។', 'error'); }
 }
@@ -16742,7 +13206,7 @@ async function invAdjustStockDrawer(dlg, button) {
     const { data } = await invApi('/api/inventory/items/' + encodeURIComponent(id) + '/move', { method: 'POST', body: JSON.stringify({ location_id: locId, reason: 'adjust', delta, note: '' }) });
     item.levels = { ...item.levels, [locId]: { ...(item.levels?.[locId] || {}), on_hand: data.on_hand } };
     delete inv.edits[id]; invStockDrawerClearBusy(dlg);
-    renderInventoryList(); invSyncLowBadge(); toast('បានកែចំនួនស្តុក។');
+    renderInventoryList(); toast('បានកែចំនួនស្តុក។');
     await openInventoryItem(id); uxFlash('[data-inv-item="' + CSS.escape(id) + '"]');
   } catch (error) { invStockDrawerClearBusy(dlg); toast(error.message || 'មិនអាចកែស្តុកបានទេ។', 'error'); }
 }
@@ -16755,7 +13219,7 @@ async function invDeleteStockDrawer(dlg) {
     await invApi('/api/inventory/items/' + encodeURIComponent(id), { method: 'DELETE' });
     await uxRemove(row);
     inv.items = inv.items.filter(item => item.id !== id); delete inv.edits[id];
-    invCloseDialog('invItemDialog'); renderInventoryList(); invSyncLowBadge();
+    invCloseDialog('invItemDialog'); renderInventoryList();
     inv.drawerMode = 'view'; toast('បានលុបទំនិញ។');
   } catch (error) { invStockDrawerClearBusy(dlg); toast(error.message || 'មិនអាចលុបទំនិញបានទេ។', 'error'); }
 }
@@ -16808,7 +13272,7 @@ async function invMove(dlg, kind) {
     const item = inv.items.find(i => i.id === id);
     if (item) item.levels = { ...item.levels, [locId]: { ...(item.levels?.[locId] || {}), on_hand: data.on_hand } };
     delete inv.edits[id];
-    renderInventoryList(); invSyncLowBadge();
+    renderInventoryList();
     toast(kind === 'in' ? 'បានបញ្ចូលស្តុក។' : 'បានកាត់ស្តុក។');
     setTimeout(() => { void openInventoryItem(id); uxFlash(`[data-inv-item="${CSS.escape(id)}"]`); }, 450);
   } catch (error) { toast(error.message || 'មិនអាចកែស្តុកបានទេ។', 'error'); }
@@ -16948,7 +13412,7 @@ async function submitInventoryForm(form) {
     const result = await invApi('/api/inventory/items' + (id ? '/' + encodeURIComponent(id) : ''), { method: id ? 'PATCH' : 'POST', body });
     await loadInventory(true);
     if (stockDrawer) {
-      renderInventoryList(); invSyncLowBadge();
+      renderInventoryList();
       const targetId = id || result.data?.id;
       if (targetId) void openInventoryItem(targetId);
       else invCloseDialog(dialogId);
@@ -17099,7 +13563,7 @@ document.addEventListener('click', async event => {
       const row = document.querySelector(`[data-inv-item="${CSS.escape(del.dataset.invDelete)}"]`);
       invCloseDialog('invItemDialog'); await uxRemove(row);
       inv.items = inv.items.filter(i => i.id !== del.dataset.invDelete); delete inv.edits[del.dataset.invDelete];
-      renderInventoryList(); invSyncLowBadge(); toast('បានលុបទំនិញ។');
+      renderInventoryList(); toast('បានលុបទំនិញ។');
     } catch (error) { toast(error.message || 'មិនអាចលុបទំនិញបានទេ។', 'error'); }
   }
 });
@@ -17137,7 +13601,7 @@ document.addEventListener('change', async event => {
       return;
     }
     if (Object.keys(inv.edits).length && !window.confirm(marketplaceUiText('បោះបង់ការកែដែលមិនទាន់រក្សាទុក?'))) { t.value = inv.loc; return; }
-    inv.loc = t.value; inv.edits = {}; renderInventoryList(); uxIn(invRootEl()?.querySelector('[data-inv-list]')); invSyncLowBadge(); return;
+    inv.loc = t.value; inv.edits = {}; renderInventoryList(); uxIn(invRootEl()?.querySelector('[data-inv-list]')); return;
   }
   if (t.matches?.('.inv-dlg [data-inv-form] input[name="image"]')) {
     const file = t.files?.[0]; if (!file) return;
@@ -17186,9 +13650,6 @@ async function boot() {
     : ['seller', 'admin', 'stock'].includes(bootRouteParts[0]) ? bootRouteParts[0]
     : (document.documentElement.dataset.initialView || 'home');
   const initialProductId = document.documentElement.dataset.initialProductId || (bootRouteParts[0] === 'product' && !['job', 'real_estate'].includes(bootRouteParts[1]) ? bootRouteParts[1] || '' : '');
-  const initialListingType = document.documentElement.dataset.initialListingType || (bootRouteParts[0] === 'product' && ['job', 'real_estate'].includes(bootRouteParts[1]) ? bootRouteParts[1] : '');
-  const initialListingId = document.documentElement.dataset.initialListingId || (initialListingType ? bootRouteParts[2] || '' : '');
-  const initialStoreId = document.documentElement.dataset.initialStoreId || (bootRouteParts[0] === 'store' ? bootRouteParts[1] || '' : '');
 
   // Activate the requested route immediately; data and auth restoration continue in the background.
   void showView(initialView, { optimistic: true, deferLoad: true, preserveScroll: true, fromHistory: true });
@@ -17274,11 +13735,10 @@ async function boot() {
           }
           if (revision !== state.authRevision) return;
           syncHeader();
-          void syncVendorPresence();
           if (isGoogleOAuthSignIn) {
             closeModal('authModal');
             toast('បានចូលគណនីតាម Google ជោគជ័យ!');
-            void Promise.all([loadSaved(), loadOrders(), loadUnifiedSellerChatInbox()])
+            void Promise.all([loadSaved(), loadOrders()])
               .catch(error => console.warn('Could not load Google account data:', error.message));
           }
         });
@@ -17288,7 +13748,7 @@ async function boot() {
     }
 
     // The product shows as soon as it is in; the profile, shop list, orders, chats and saved items follow by themselves (Note.md 13.41, 13.42).
-    const opensProduct = initialView === 'product' && !initialCategory && !initialListingType && Boolean(initialProductId);
+    const opensProduct = initialView === 'product' && !initialCategory && Boolean(initialProductId);
     let productShown = null, listArrived;
     const listLoaded = new Promise(done => { listArrived = done; });
     const openFirstProduct = () => {
@@ -17349,13 +13809,9 @@ async function boot() {
       : bootRouteParts[0] === 'category'
         ? (openCategoryPage(initialCategory || '__missing__', initialCategorySubroute, { fromHistory: true, preserveScroll: true, restoreSnapshot: initialRouteSnapshot }), [loadProducts()])
         : [loadProducts()];
-    if (!initialCategory && initialView === 'product' && initialListingType && initialListingId) {
-      tasks.push(openMarketplaceListing(initialListingType, initialListingId, { preserveScroll: true, restoreScrollY: initialRouteSnapshot?.scrollY }));
-    } else if (!initialCategory && initialView === 'product' && initialProductId) {
+    if (!initialCategory && initialView === 'product' && initialProductId) {
       void tasks[0].catch(() => {}).then(addRelatedProducts).finally(listArrived);
       openFirstProduct();
-    } else if (!initialCategory && initialView === 'store' && initialStoreId) {
-      tasks.push(openStorefront(initialStoreId, { preserveScroll: true }));
     } else if (!initialCategory) {
       tasks.push(showView(initialView, { preserveScroll: true }));
     }
@@ -17364,7 +13820,7 @@ async function boot() {
     const shownAfter = initialView === 'profile' ? tasks : [...tasks, ...(initialView === 'home' && !initialCategory ? [homeLoaded] : [])];
 
     if (state.session) {
-      tasks.push(Promise.all([loadSaved(), loadOrdersShared(), loadUnifiedSellerChatInbox()]).catch((error) => {
+      tasks.push(Promise.all([loadSaved(), loadOrdersShared()]).catch((error) => {
         console.warn('Could not restore some account data:', error.message);
       }));
     }

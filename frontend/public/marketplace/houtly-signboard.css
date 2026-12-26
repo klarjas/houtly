@@ -251,7 +251,6 @@ html[data-theme] body #view-profile .hs-order .acc-thumb { width: 64px; height: 
 .hs-order-st { display: inline-flex; align-items: center; gap: 6px; color: var(--hs-accent); font-size: 14px; }
 .hs-order-st.is-off { color: var(--theme-muted); }
 .hs-acc-none { padding: 18px 0; color: var(--theme-muted); font-size: 14px; }
-html[data-theme] body #view-profile .hs-acc-sub { margin: 26px 0 8px; color: var(--theme-heading); font-size: 16px; font-weight: 600; }
 .hs-none { display: grid; justify-items: center; gap: 8px; padding: 38px 20px; border-radius: 18px 18px 18px 48px; background: var(--hs-tint); text-align: center; }
 .hs-none b { color: var(--theme-heading); font-size: 17px; font-weight: 600; }
 .hs-none p { margin: 0 0 6px; color: var(--theme-muted); font-size: 14px; }
@@ -343,10 +342,9 @@ html body #view-admin .ad-prod-open:focus-visible { outline: 2px solid var(--the
 html body #view-admin .ad-prod-row .ad-state { font-size: 12.5px; }
 html body #view-admin .ad-prod-row .ad-state.is-active { color: var(--theme-success, #16a34a); }
 html body #view-admin .ad-prod-row .ad-state.is-archived { color: var(--theme-muted); }
-html body #view-admin .ad-prod-row .ad-danger-line { border-color: var(--theme-danger); color: var(--theme-danger); }
 html body #view-admin .ad-empty { padding: 32px 0; color: var(--theme-muted); text-align: center; font-size: 13.5px; }
 @media (max-width: 640px) {
-  html body #view-admin .ad-prod-row .ad-row-acts .ad-line, html body #view-admin .ad-prod-row .ad-danger-line { height: 36px; padding: 0 10px; }
+  html body #view-admin .ad-prod-row .ad-row-acts .ad-line { height: 36px; padding: 0 10px; }
 }
 
 /* Product page: the shop block is gone (Houtly is one shop), so chat sits as an icon after the heart. */

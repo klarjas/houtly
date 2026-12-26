@@ -14,7 +14,7 @@ import { registerShoppingAssistant } from './shopping-assistant.js';
 import { registerOrderBotRoutes } from './order-bot.js';
 import { registerPostBotRoutes } from './post-bot.js';
 import { registerAccountHomeRoutes } from './account-home.js';
-import { registerModerationRoutes, postingBlocked } from './moderation.js';
+import { registerNoticeRoutes } from './notices.js';
 import { registerInventoryRoutes } from './inventory.js';
 import { randomUUID, randomBytes, randomInt, createHash, createHmac, timingSafeEqual, createCipheriv, createDecipheriv } from 'node:crypto';
 import { lookup } from 'node:dns/promises';
@@ -315,13 +315,6 @@ async function telegramDiagnosticCall(method, body, call = telegram) {
   } catch (error) {
     return { ok: false, error: clean(error.message, 300) };
   }
-}
-async function requireVendor(req, res, nextMiddleware) {
-  const { data: vendor, error } = await vendorFor(req.user.id);
-  if (error || !vendor) return fail(res, 403, 'Vendor account not found');
-  if (vendor.status === 'blocked') return fail(res, 403, 'Vendor account is blocked');
-  req.vendor = vendor;
-  return nextMiddleware();
 }
 const telegramStorageChatId = () => process.env.TELEGRAM_STORAGE_CHAT_ID || process.env.TELEGRAM_CHANNEL_ID || '';
 function assertTelegramBotConfig() {
@@ -981,64 +974,6 @@ app.post('/api/site/presence', (_req, res) => {
   return res.json({ data: { count: onlineUserCount() } });
 });
 
-const VENDOR_PRESENCE_TTL_MS = 65_000;
-const vendorPresence = new Map();
-function pruneVendorPresence() {
-  const cutoff = Date.now() - VENDOR_PRESENCE_TTL_MS;
-  for (const [presenceKey, lastSeen] of vendorPresence) {
-    if (lastSeen < cutoff) vendorPresence.delete(presenceKey);
-  }
-}
-function vendorPresenceTabId(req) {
-  const tabId = clean(req.query.tab_id, 80);
-  return /^[A-Za-z0-9-]{12,80}$/.test(tabId) ? tabId : null;
-}
-// Popular stores for the home page: ranked by total product views, then product count.
-let popularVendorsCache = { at: 0, data: [] };
-app.get('/api/vendors/popular', async (_req, res) => {
-  try {
-    if (Date.now() - popularVendorsCache.at < 5 * 60_000) return res.json({ data: popularVendorsCache.data });
-    const { data, error } = await supabase.from('products')
-      .select('vendor_id,view_count,vendors!inner(id,store_name,store_location,store_logo_file_id,status)')
-      .eq('status', 'active').limit(5000);
-    if (error) throw error;
-    const byVendor = new Map();
-    for (const row of data || []) {
-      const v = row.vendors;
-      if (!v || ['rejected', 'suspended', 'banned'].includes(String(v.status || ''))) continue;
-      const entry = byVendor.get(v.id) || { id: v.id, store_name: v.store_name || 'ហាងអ្នកលក់', store_location: v.store_location || '', store_logo_url: v.store_logo_file_id ? mediaProxyUrl(v.store_logo_file_id) : '', verified: v.status === 'approved', product_count: 0, view_count: 0 };
-      entry.product_count += 1;
-      entry.view_count += Number(row.view_count) || 0;
-      byVendor.set(v.id, entry);
-    }
-    const ranked = [...byVendor.values()].sort((a, b) => b.view_count - a.view_count || b.product_count - a.product_count).slice(0, 6);
-    popularVendorsCache = { at: Date.now(), data: ranked };
-    return res.json({ data: ranked });
-  } catch (err) {
-    return fail(res, 500, err.message || 'Unable to load popular stores');
-  }
-});
-app.get('/api/vendors/online', (_req, res) => {
-  pruneVendorPresence();
-  res.set('Cache-Control', 'no-store');
-  const vendorIds = [...new Set([...vendorPresence.keys()].map(key => key.split(':', 1)[0]))];
-  return res.json({ data: { vendor_ids: vendorIds } });
-});
-app.post('/api/vendor/presence', authenticate, requireVendor, (req, res) => {
-  if (req.vendor.status !== 'approved') return fail(res, 403, 'Only approved vendors can publish online presence');
-  const tabId = vendorPresenceTabId(req);
-  if (!tabId) return fail(res, 400, 'A valid browser tab ID is required');
-  vendorPresence.set(`${req.vendor.id}:${tabId}`, Date.now());
-  return res.status(204).end();
-});
-app.delete('/api/vendor/presence', authenticate, requireVendor, (req, res) => {
-  const tabId = vendorPresenceTabId(req);
-  if (!tabId) return fail(res, 400, 'A valid browser tab ID is required');
-  vendorPresence.delete(`${req.vendor.id}:${tabId}`);
-  return res.status(204).end();
-});
-setInterval(pruneVendorPresence, 20_000).unref?.();
-
 // Signed-in users who have the website open (Messenger-style "online" dot in chat).
 const USER_PRESENCE_TTL_MS = 70_000;
 // userId -> Map(tabId -> lastSeen): a person stays online while any of their tabs/devices pings.
@@ -1684,19 +1619,6 @@ const telegramMediaRateLimit = rateLimit({ windowMs: 60_000, limit: 600, standar
 const CAMBODIA_GEO_SETTING_KEY = 'cambodia_geo_locations';
 let cambodiaGeoRowsCache = null;
 let cambodiaGeoLoadPromise = null;
-function extractCambodiaGeoRowsServer(payload) {
-  if (Array.isArray(payload)) return payload;
-  if (!payload || typeof payload !== 'object') return [];
-  for (const key of ['data','records','results','items','rows','content']) {
-    const value = payload[key];
-    if (Array.isArray(value)) return value;
-    if (value && typeof value === 'object') {
-      const nested = extractCambodiaGeoRowsServer(value);
-      if (nested.length) return nested;
-    }
-  }
-  return [];
-}
 function parseCambodiaCsv(text) {
   const input = String(text || '').replace(/^\uFEFF/, '');
   const records = [];
@@ -1978,221 +1900,8 @@ async function keepProductsListed(){
   }
 }
 
-// Seller Live / YouTube Shorts links. Only verified sellers can publish.
-function youtubeShortsId(value) {
-  try {
-    const url = new URL(String(value || '').trim());
-    const host = url.hostname.toLowerCase().replace(/^www\./, '');
-    if (!['youtube.com','m.youtube.com'].includes(host)) return '';
-    return url.pathname.match(/^\/shorts\/([A-Za-z0-9_-]{11})\/?$/)?.[1] || '';
-  } catch { return ''; }
-}
-function normalizeYoutubeShortsUrl(value) {
-  const id = youtubeShortsId(value);
-  return id ? 'https://www.youtube.com/shorts/' + id : null;
-}
-function normalizeSellerMediaUrl(value) {
- const raw=clean(value,1000);let parsed;try{parsed=new URL(raw)}catch{return null}
- if(parsed.protocol!=='https:')return null;
- const host=parsed.hostname.toLowerCase().replace(/^www\./,'');
- const allowed=['facebook.com','fb.watch','m.facebook.com','youtube.com','youtu.be'];
- return allowed.includes(host)||host.endsWith('.youtube.com')||host.endsWith('.facebook.com')?parsed.toString():null;
-}
-function validateSellerMedia(mediaUrl,mediaType){
- if(!mediaUrl)return 'Please provide a valid public Facebook or YouTube HTTPS link.';
- if(!['live','video'].includes(mediaType))return 'Media type must be live or video.';
- if(mediaType==='video'&&!youtubeShortsId(mediaUrl))return 'សូមបញ្ចូលតែ Link YouTube Shorts ត្រឹមត្រូវប៉ុណ្ណោះ។';
- return null;
-}
-app.get('/api/vendor/media-links',authenticate,requireVendor,async(req,res)=>{
- if(req.vendor.status!=='approved')return fail(res,403,'Only verified sellers can manage Shorts / Live links');
- const {data,error}=await supabase.from('vendor_media_links').select('id,vendor_id,media_url,media_type,caption,is_active,created_at,updated_at').eq('vendor_id',req.vendor.id).order('created_at',{ascending:false}).limit(200);
- if(error)return fail(res,500,'Could not load shop media links');return res.json({data:data||[]});
-});
-app.post('/api/vendor/media-links',authenticate,requireVendor,async(req,res)=>{
- if(req.vendor.status!=='approved')return fail(res,403,'Only verified sellers can publish Shorts / Live links');
- const mediaType=clean(req.body?.media_type,10);
- if(!['live','video'].includes(mediaType))return fail(res,400,'Media type must be live or video.');
- try {
-  let data,error;
-  if(mediaType==='video'){
-   const mediaUrl=normalizeYoutubeShortsUrl(req.body?.media_url);
-   if(!mediaUrl)return fail(res,400,'សូមបញ្ចូល Link YouTube Shorts ត្រឹមត្រូវ (youtube.com/shorts/...)។');
-   const productIds=[...new Set((Array.isArray(req.body?.product_ids)?req.body.product_ids:[]).map(id=>clean(id,64)).filter(Boolean))];
-   if(productIds.length>2)return fail(res,400,'Shorts អាចភ្ជាប់ផលិតផលបានត្រឹម 2 មុខប៉ុណ្ណោះ។');
-   if(productIds.length){const {data:validProducts,error:productError}=await supabase.from('products').select('id').eq('vendor_id',req.vendor.id).eq('status','active').gt('stock',0).in('id',productIds);if(productError||!validProducts||validProducts.length!==productIds.length)return fail(res,400,'ផលិតផលដែលបានជ្រើសមិនត្រឹមត្រូវ ឬមិនមែនជាផលិតផលក្នុងហាងរបស់អ្នកទេ។');}
-   const result=await supabase.rpc('create_vendor_youtube_short',{p_vendor_id:req.vendor.id,p_media_url:mediaUrl,p_caption:clean(req.body?.caption,160)});
-   data=Array.isArray(result.data)?result.data[0]:result.data;error=result.error;
-   if(error){
-    if(/daily shorts limit/i.test(error.message||''))return fail(res,429,'អ្នកបានបង្ហោះ Shorts គ្រប់ 5 ក្នុងថ្ងៃនេះហើយ។ សូមសាកល្បងថ្ងៃស្អែក។');
-    throw error;
-   }
-   if(!data)throw new Error('Shorts record was not returned by the database.');
-   if(productIds.length){const links=productIds.map(product_id=>({media_link_id:data.id,product_id,vendor_id:req.vendor.id}));const {error:linkError}=await supabase.from('vendor_media_products').insert(links);if(linkError){await supabase.from('vendor_media_links').delete().eq('id',data.id).eq('vendor_id',req.vendor.id);throw linkError;}}
-  } else {
-   const mediaUrl=normalizeSellerMediaUrl(req.body?.media_url);
-   const invalid=validateSellerMedia(mediaUrl,mediaType);if(invalid)return fail(res,400,invalid);
-   const result=await supabase.from('vendor_media_links').insert({vendor_id:req.vendor.id,media_url:mediaUrl,media_type:mediaType,is_active:true}).select('id,vendor_id,media_url,media_type,is_active,created_at,updated_at').single();
-   data=result.data;error=result.error;if(error)throw error;
-  }
-  return res.status(201).json({data});
- } catch(error){
-  console.error('Seller media post save failed:',error.message);
-  return fail(res,500,'មិនអាចរក្សាទុក Link បានទេ។ សូមព្យាយាមម្ដងទៀត។');
- }
-});
-app.patch('/api/vendor/media-links/:id',authenticate,requireVendor,async(req,res)=>{
- if(req.vendor.status!=='approved')return fail(res,403,'Only verified sellers can manage Shorts / Live links');
- const {data:current,error:loadError}=await supabase.from('vendor_media_links').select('id,media_url,media_type').eq('id',req.params.id).eq('vendor_id',req.vendor.id).maybeSingle();
- if(loadError)return fail(res,500,'Could not load Shorts / Live link');if(!current)return fail(res,404,'Shorts / Live link not found');
- const patch={updated_at:new Date().toISOString()};
- if(typeof req.body?.caption==='string'&&current.media_type==='video')patch.caption=clean(req.body.caption,160);
- if(typeof req.body?.is_active==='boolean')patch.is_active=req.body.is_active;
- const legacyTelegram=String(current.media_url||'').startsWith('tgvideo:');
- if(legacyTelegram&&(req.body?.media_url!==undefined||req.body?.media_type!==undefined))return fail(res,409,'Telegram Shorts ចាស់មិនអាចកែបានទេ។ សូមលុបវា ហើយបង្ហោះ YouTube Shorts ថ្មី។');
- if(req.body?.media_url!==undefined){
-  const nextType=clean(req.body?.media_type??current.media_type,10);
-  const mediaUrl=nextType==='video'?normalizeYoutubeShortsUrl(req.body.media_url):normalizeSellerMediaUrl(req.body.media_url);
-  if(!mediaUrl)return fail(res,400,nextType==='video'?'សូមបញ្ចូល Link YouTube Shorts ត្រឹមត្រូវ។':'Please provide a valid public Live link.');
-  patch.media_url=mediaUrl;
- }
- if(req.body?.media_type!==undefined){const mediaType=clean(req.body.media_type,10);if(!['live','video'].includes(mediaType))return fail(res,400,'Media type must be live or video.');patch.media_type=mediaType;}
- if(Object.keys(patch).length===1)return fail(res,400,'No valid media changes provided');
- if(!legacyTelegram){const invalid=validateSellerMedia(patch.media_url??current.media_url,patch.media_type??current.media_type);if(invalid)return fail(res,400,invalid);}
- const {data,error}=await supabase.from('vendor_media_links').update(patch).eq('id',req.params.id).eq('vendor_id',req.vendor.id).select('id,vendor_id,media_url,media_type,is_active,created_at,updated_at').maybeSingle();
- if(error)return fail(res,500,'Could not update Live / Shorts link');if(!data)return fail(res,404,'Shorts / Live link not found');return res.json({data});
-});
-app.delete('/api/vendor/media-links/:id',authenticate,requireVendor,async(req,res)=>{
- if(req.vendor.status!=='approved')return fail(res,403,'Only verified sellers can manage Shorts / Live links');
- const {data,error}=await supabase.from('vendor_media_links').delete().eq('id',req.params.id).eq('vendor_id',req.vendor.id).select('id').maybeSingle();
- if(error)return fail(res,500,'Could not remove Live / Shorts link');if(!data)return fail(res,404,'Shorts / Live link not found');return res.json({success:true});
-});
-app.get('/api/vendor-media',async(req,res)=>{
- if(!db(res))return;
- const cutoff=new Date(Date.now()-24*60*60*1000).toISOString();
- const offset=Math.max(0,Math.min(10000,Number.parseInt(req.query.offset,10)||0));
- const vendorId=clean(req.query.vendor_id,64);
- let query=supabase.from('vendor_media_links').select('id,vendor_id,media_url,media_type,caption,created_at,vendors!inner(id,store_name,store_location,store_logo_file_id,status)').eq('is_active',true).eq('media_type','video').gte('created_at',cutoff).eq('vendors.status','approved').order('created_at',{ascending:false}).range(offset,offset+59);
- if(vendorId)query=query.eq('vendor_id',vendorId);
- const {data,error}=await query;
- if(error)return fail(res,500,'Could not load YouTube Shorts');
- return res.json({data:(data||[]).filter(row=>youtubeShortsId(row.media_url)).map(row=>({id:row.id,vendor_id:row.vendor_id,media_url:row.media_url,media_type:row.media_type,caption:row.caption||'',created_at:row.created_at,store_name:row.vendors?.store_name||'ហាងអ្នកលក់',store_location:row.vendors?.store_location||'',store_logo_url:mediaProxyUrl(row.vendors?.store_logo_file_id)}))});
-});
-app.get('/api/vendor-media/:id/products',async(req,res)=>{
- if(!db(res))return;
- const {data:media,error:mediaError}=await supabase.from('vendor_media_links').select('id,vendor_id,media_type,is_active,vendors!inner(status)').eq('id',req.params.id).eq('media_type','video').eq('is_active',true).eq('vendors.status','approved').maybeSingle();
- if(mediaError||!media)return fail(res,404,'Short video not found');
- const {data:links,error}=await supabase.from('vendor_media_products').select('product_id,sort_order,products!inner(id,product_code,title,price,stock,status,view_count,vendor_id,product_images(id,file_id,image_url,sort_order),vendors!inner(id,store_name,status))').eq('media_link_id',media.id).order('sort_order',{ascending:true});
- if(error)return fail(res,500,'Could not load Shorts products');
- const products=(links||[]).map(row=>row.products).filter(p=>p&&p.vendor_id===media.vendor_id&&p.status==='active'&&Number(p.stock)>0&&p.vendors?.status==='approved');
- const ids=products.map(p=>p.id);let sold={};
- if(ids.length){const {data:orders}=await supabase.from('order_items').select('product_id,quantity,fulfillment_status').in('product_id',ids).eq('fulfillment_status','completed');for(const item of orders||[])sold[item.product_id]=(sold[item.product_id]||0)+Number(item.quantity||1)}
- return res.json({data:products.map(p=>publicProduct({...p,sold_count:sold[p.id]||0}))});
-});
-app.get('/api/vendor-media/:id/shop-products',async(req,res)=>{
- if(!db(res))return;
- const {data:media,error:mediaError}=await supabase.from('vendor_media_links').select('id,vendor_id,media_type,is_active,vendors!inner(status)').eq('id',req.params.id).eq('media_type','video').eq('is_active',true).eq('vendors.status','approved').maybeSingle();
- if(mediaError||!media)return fail(res,404,'Short video not found');
- const {data:products,error}=await supabase.from('products').select('id,product_code,title,price,stock,status,view_count,vendor_id,product_images(id,file_id,image_url,sort_order),vendors!inner(id,store_name,status)').eq('vendor_id',media.vendor_id).eq('status','active').gt('stock',0).eq('vendors.status','approved').order('view_count',{ascending:false}).limit(200);
- if(error)return fail(res,500,'Could not load shop products');
- const ids=(products||[]).map(p=>p.id);let sold={};
- if(ids.length){const {data:orders,error:orderError}=await supabase.from('order_items').select('product_id,quantity,fulfillment_status').in('product_id',ids).eq('fulfillment_status','completed');if(orderError)return fail(res,500,'Could not rank shop products');for(const item of orders||[])sold[item.product_id]=(sold[item.product_id]||0)+Number(item.quantity||1)}
- const ranked=(products||[]).map(p=>({...p,sold_count:sold[p.id]||0})).sort((a,b)=>b.sold_count-a.sold_count||Number(b.view_count||0)-Number(a.view_count||0));
- return res.json({data:ranked.map(publicProduct)});
-});
-app.post('/api/vendor-media/:id/products',authenticate,requireVendor,async(req,res)=>{
- if(req.vendor.status!=='approved')return fail(res,403,'Only verified sellers can attach products to Shorts');
- const productId=clean(req.body?.product_id,64);
- const {data:media,error:mediaError}=await supabase.from('vendor_media_links').select('id,vendor_id,media_type').eq('id',req.params.id).eq('vendor_id',req.vendor.id).eq('media_type','video').maybeSingle();
- if(mediaError||!media)return fail(res,404,'Short video not found in your shop');
- const {data:product,error:productError}=await supabase.from('products').select('id,vendor_id,status,stock').eq('id',productId).eq('vendor_id',req.vendor.id).maybeSingle();
- if(productError||!product||product.status!=='active'||Number(product.stock)<=0)return fail(res,404,'Active product not found in your shop');
- const {count,error:countError}=await supabase.from('vendor_media_products').select('id',{count:'exact',head:true}).eq('media_link_id',media.id);
- if(countError)return fail(res,500,'Could not check linked products');
- const {data:existing}=await supabase.from('vendor_media_products').select('product_id').eq('media_link_id',media.id);
- if(!(existing||[]).some(row=>String(row.product_id)===String(product.id))&&(count||0)>=2)return fail(res,409,'Shorts អាចភ្ជាប់ផលិតផលបានត្រឹម 2 មុខប៉ុណ្ណោះ។');
- const {data,error}=await supabase.from('vendor_media_products').upsert({media_link_id:media.id,product_id:product.id,vendor_id:req.vendor.id},{onConflict:'media_link_id,product_id'}).select('product_id').single();
- if(error)return fail(res,500,'Could not attach product to Shorts');
- return res.status(201).json({data});
-});
-app.delete('/api/vendor-media/:id/products/:productId',authenticate,requireVendor,async(req,res)=>{
- if(req.vendor.status!=='approved')return fail(res,403,'Only verified sellers can manage Shorts products');
- const {data:media}=await supabase.from('vendor_media_links').select('id,vendor_id').eq('id',req.params.id).eq('vendor_id',req.vendor.id).maybeSingle();
- if(!media)return fail(res,404,'Short video not found in your shop');
- const {error}=await supabase.from('vendor_media_products').delete().eq('media_link_id',media.id).eq('product_id',req.params.productId).eq('vendor_id',req.vendor.id);
- if(error)return fail(res,500,'Could not remove product from Shorts');
- return res.json({success:true});
-});
-let vendorShortCleanupPromise=null;
-async function cleanupExpiredVendorShorts(){
- if(!supabase||vendorShortCleanupPromise)return vendorShortCleanupPromise;
- vendorShortCleanupPromise=(async()=>{
-  const cutoff=new Date(Date.now()-24*60*60*1000).toISOString();
-  const {data,error}=await supabase.from('vendor_media_links').delete().eq('media_type','video').like('media_url','https://www.youtube.com/shorts/%').lt('created_at',cutoff).select('id');
-  if(error){console.warn('Expired YouTube Shorts cleanup failed:',error.message);return 0;}
-  const count=data?.length||0;if(count)console.log('Expired YouTube Shorts removed:',count);return count;
- })().finally(()=>{vendorShortCleanupPromise=null});
- return vendorShortCleanupPromise;
-}
-
 // Legacy Social Feed API removed; its unused tables are dropped by the matching migration.
 
-// Public catalogue.
-app.get('/api/categories', async (_req, res) => {
-  if (!db(res)) return;
-  const cutoff = new Date(Date.now() - PRODUCT_PUBLIC_MAX_AGE_MS).toISOString();
-  let { data, error } = await supabase.from('products').select('category')
-    .eq('status', 'active')
-    .or(`renewed_at.gte.${cutoff},and(renewed_at.is.null,created_at.gte.${cutoff})`);
-
-  const missingRenewalColumn = error && (
-    error.code === '42703'
-    || /renewed_at.*(does not exist|schema cache)|column .*renewed_at/i.test(error.message || '')
-  );
-  if (missingRenewalColumn) {
-    ({ data, error } = await supabase.from('products').select('category')
-      .eq('status', 'active').gte('created_at', cutoff));
-  }
-  if (error) return fail(res, 500, 'Could not load categories');
-  res.json({ data: [...new Set((data || []).map(row => row.category).filter(Boolean))].sort() });
-});
-app.get('/api/vendors/:id/categories', async (req, res) => {
-  if (!db(res)) return;
-  const vendorId = clean(req.params.id, 36);
-  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(vendorId)) return fail(res, 400, 'Invalid vendor ID.');
-  const cutoff = new Date(Date.now() - PRODUCT_PUBLIC_MAX_AGE_MS).toISOString();
-  const loadProducts = legacy => {
-    let query = supabase.from('products').select('id,category')
-      .eq('vendor_id', vendorId).eq('status', 'active').gt('stock', 0);
-    query = legacy ? query.gte('created_at', cutoff) : query.or(`renewed_at.gte.${cutoff},and(renewed_at.is.null,created_at.gte.${cutoff})`);
-    return query;
-  };
-  let { data: products, error } = await loadProducts(false);
-  const missingRenewalColumn = error && (error.code === '42703' || /renewed_at.*(does not exist|schema cache)|column .*renewed_at/i.test(error.message || ''));
-  if (missingRenewalColumn) ({ data: products, error } = await loadProducts(true));
-  if (error) return fail(res, 500, 'Could not load shop categories.');
-  const ids = (products || []).map(row => row.id).filter(Boolean);
-  let details = [];
-  if (ids.length) {
-    const result = await supabase.from('product_listing_details').select('product_id,subcategory').in('product_id', ids);
-    if (result.error) return fail(res, 500, 'Could not load shop subcategories.');
-    details = result.data || [];
-  }
-  const subcategoryByProduct = new Map(details.map(row => [String(row.product_id), String(row.subcategory || '').trim()]));
-  const groups = new Map();
-  for (const product of products || []) {
-    const category = String(product.category || '').trim();
-    if (!category) continue;
-    if (!groups.has(category)) groups.set(category, new Set());
-    const subcategory = subcategoryByProduct.get(String(product.id));
-    if (subcategory) groups.get(category).add(subcategory);
-  }
-  const data = [...groups.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([category, subcategories]) => ({
-    category, subcategories: [...subcategories].sort((a, b) => a.localeCompare(b))
-  }));
-  res.set('Cache-Control', 'no-store');
-  return res.json({ data });
-});
 // Lightweight, cached category totals for the marketplace sidebar.
 // Count-only queries avoid downloading product rows, images and listing metadata.
 let marketplaceCategoryCountsCache = { at: 0, categoriesKey: '', data: null };
@@ -2376,19 +2085,14 @@ app.get('/api/marketplace/listings', async (req, res) => {
   }
 });
 
-// Independent job and real-estate publishing APIs. Product routes and Telegram product-upload flow are not modified.
-const PROPERTY_CATEGORIES = new Set(['house_sale','house_rent','condo_sale','apartment_rent','land','land_rent','commercial_sale','commercial_rent','room_rent','properties_wanted','agent_services','others_properties']);
 const listingText = (value, max = 5000) => clean(value, max);
 const listingObject = value => { if (value && typeof value === 'object' && !Array.isArray(value)) return value; if (typeof value === 'string') { try { const parsed = JSON.parse(value); return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {}; } catch {} } return {}; };
-const listingArray = value => { if (Array.isArray(value)) return value; if (typeof value === 'string') { try { const parsed = JSON.parse(value); return Array.isArray(parsed) ? parsed : []; } catch {} } return []; };
 // Owner My Posts APIs are retired; customer orders and Admin product management remain active.
 const orderBot = registerOrderBotRoutes(app, { supabase, authenticate, teamWith, workShop });
 registerPostBotRoutes(app, { supabase, authenticate, requireAdmin: requirePerm('post'), isAdmin: userId => can(userId, 'post'), publishProduct: publishBotProduct, homeCategories: async () => (await getHomeLayout()).categories, shop: { get: (...args) => botShop.get(...args), setPrice: (...args) => botShop.setPrice(...args), setStock: (...args) => botShop.setStock(...args), remove: (...args) => botShop.remove(...args) } });
-registerAccountHomeRoutes(app, { supabase, authenticate, productMaxAgeMs: PRODUCT_PUBLIC_MAX_AGE_MS, mediaProxyUrl });
-registerModerationRoutes(app, { supabase, authenticate, requireAdmin, mediaProxyUrl, deleteTelegramMessage, notifyUser: orderBot.notifyUser });
+registerAccountHomeRoutes(app, { supabase, authenticate });
+registerNoticeRoutes(app, { supabase, authenticate });
 registerInventoryRoutes(app, { supabase, authenticate, upload, uploadToTelegram, imageUploadError, deleteTelegramMessage, mediaProxyUrl, clean, fail });
-const POSTING_BLOCKED_MESSAGE = 'គណនីរបស់អ្នកត្រូវបានបិទមិនឲ្យផុស ព្រោះបំពានច្បាប់ការផុស។ សូមទាក់ទង Admin។';
-app.post('/api/real-estate', authenticate, (_req, res) => fail(res, 410, 'Real-estate listings are not supported on Houtly.'));
 
 // Store hierarchical product taxonomy outside the legacy product record and image workflow.
 app.put('/api/products/:id/listing-details', authenticate, async (req, res) => {
@@ -3655,78 +3359,17 @@ app.post('/api/me/media', authenticate, uploadLimit, upload.single('file'), asyn
 //   id_card       – the ID card itself
 //   shop_front    – the front of the shop
 const VERIFICATION_DOC_KINDS = Object.freeze(['owner_with_id', 'id_card', 'shop_front']);
-const VERIFICATION_DOC_ALLOW_PDF = Object.freeze({ owner_with_id: false, id_card: true, shop_front: false });
 function verificationDocs(vendor) {
   const docs = vendor?.verification_telegram_files;
   return docs && typeof docs === 'object' && !Array.isArray(docs) ? docs : {};
-}
-// Ready for review: all three new documents, or the single document of an older application.
-function verificationReady(vendor) {
-  const docs = verificationDocs(vendor);
-  return VERIFICATION_DOC_KINDS.every(kind => docs[kind]?.file_id) || Boolean(vendor?.document_file_id);
 }
 function verificationDocsStatus(vendor) {
   const docs = verificationDocs(vendor);
   return Object.fromEntries(VERIFICATION_DOC_KINDS.map(kind => [kind, Boolean(docs[kind]?.file_id)]));
 }
 
-// Houtly is a single-store E-commerce site. Customer accounts cannot register seller shops.
-app.post('/api/vendors/register', authenticate, (_req, res) => fail(res, 403, 'Houtly is an official single-store shop. Seller registration is disabled.'));
-app.get('/api/vendor/name-history', authenticate, requireVendor, async (req, res) => {
-  const { data, error } = await supabase.from('vendor_shop_name_history')
-    .select('id,previous_store_name,new_store_name,changed_at')
-    .eq('vendor_id', req.vendor.id).order('changed_at', { ascending: false }).limit(100);
-  if (error) return fail(res, 500, 'Could not load shop name history.');
-  return res.json({ data: data || [] });
-});
-app.get('/api/admin/vendors/:id/name-history', authenticate, requireAdmin, async (req, res) => {
-  const { data: vendor, error: vendorError } = await supabase.from('vendors')
-    .select('id,store_name').eq('id', req.params.id).maybeSingle();
-  if (vendorError || !vendor) return fail(res, 404, 'Store not found.');
-  const { data, error } = await supabase.from('vendor_shop_name_history')
-    .select('id,previous_store_name,new_store_name,changed_at')
-    .eq('vendor_id', vendor.id).order('changed_at', { ascending: false }).limit(100);
-  if (error) return fail(res, 500, 'Could not load shop name history.');
-  return res.json({ data: data || [], current_store_name: vendor.store_name });
-});
 
-app.patch('/api/vendor/profile', authenticate, upload.fields([{ name: 'logo', maxCount: 1 }, { name: 'cover', maxCount: 1 }]), async (req, res) => {
-  const { data: vendor, error: vendorError } = await vendorFor(req.user.id);
-  if (vendorError || !vendor) return fail(res, 404, 'Seller account not found.');
-  if (vendor.status === 'blocked') return fail(res, 403, 'Seller account is blocked.');
-  const store_name = clean(req.body.store_name, 80), store_location = clean(req.body.store_location, 160), description = clean(req.body.description, 1000);
-  if (store_name.length < 2) return fail(res, 400, 'Store name must contain at least 2 characters.');
-  const logo = req.files?.logo?.[0], cover = req.files?.cover?.[0];
-  for (const file of [logo, cover].filter(Boolean)) { const invalid = imageUploadError(file); if (invalid) return fail(res, 400, invalid); }
-  const uploaded = [];
-  try {
-    const logoMedia = logo ? await uploadToTelegram(logo) : null; if (logoMedia) uploaded.push(logoMedia);
-    const coverMedia = cover ? await uploadToTelegram(cover) : null; if (coverMedia) uploaded.push(coverMedia);
-    const patch = { store_name, store_location, description };
-    if (logoMedia) Object.assign(patch, { store_logo_file_id: logoMedia.fileId, store_logo_message_id: logoMedia.messageId });
-    if (coverMedia) Object.assign(patch, { store_cover_file_id: coverMedia.fileId, store_cover_message_id: coverMedia.messageId });
-    const { data, error } = await supabase.from('vendors').update(patch).eq('id', vendor.id).select().single();
-    if (error) throw error;
-    if (logoMedia && vendor.store_logo_message_id) await deleteTelegramMessage(vendor.store_logo_message_id);
-    if (coverMedia && vendor.store_cover_message_id) await deleteTelegramMessage(vendor.store_cover_message_id);
-    return res.json({ data: publicVendor(data) });
-  } catch (error) {
-    for (const item of uploaded) await deleteTelegramMessage(item.messageId);
-    console.error('Seller shop profile update failed:', error.message);
-    return fail(res, 500, 'Could not save shop profile.');
-  }
-});
 
-// Vendor product management.
-app.get('/api/vendor/products', authenticate, async (req, res) => {
-  const { data: vendor } = await vendorFor(req.user.id);
-  if (!vendor || vendor.status === 'blocked') return fail(res, 403, 'Active seller account required');
-  const { data, error } = await supabase.from('products')
-    .select('*,renewed_at,product_images(id,file_id,image_url,telegram_message_id,sort_order)')
-    .eq('vendor_id', vendor.id).order('created_at', { ascending: false });
-  if (error) return fail(res, 500, 'Could not load vendor products');
-  res.json({ data: (data || []).map(publicProduct), vendor: publicVendor(vendor) });
-});
 // The official store record of an Admin account (created or approved on first use).
 async function adminStore(userId) {
   const { data: existing, error: lookupError } = await vendorFor(userId);
@@ -3752,7 +3395,6 @@ async function adminStore(userId) {
 async function publishBotProduct(userId, { title, price, originalPrice, description, category, subcategory, detailType = '', specifications = {}, files, onPhoto }) {
   const refuse = message => { throw Object.assign(new Error(message), { userMessage: message }); };
   if (!await can(userId, 'post')) refuse('មានតែ Admin និងបុគ្គលិក Houtly ប៉ុណ្ណោះដែលអាចផុសបាន។');
-  if (await postingBlocked(supabase, userId)) refuse(POSTING_BLOCKED_MESSAGE);
   if (!files.length || files.some(file => imageUploadError(file))) refuse('រូបមិនត្រឹមត្រូវទេ។ សូមផ្ញើរូប JPG, PNG ឬ WEBP ថ្មី។');
   const vendor = await adminStore(userId), uploaded = [];
   let productId = null;
@@ -3785,7 +3427,6 @@ async function publishBotProduct(userId, { title, price, originalPrice, descript
   }
 }
 app.post('/api/products', authenticate, async (req, res) => {
-  if (await postingBlocked(supabase, req.user.id)) return fail(res, 403, POSTING_BLOCKED_MESSAGE);
   const title = clean(req.body.title, 160);
   const description = clean(req.body.description, 5000);
   const category = clean(req.body.category || 'General', 80);
@@ -4037,7 +3678,7 @@ app.delete('/api/products/:id/images/:imageId', authenticate, async (req, res) =
 });
 
 
-// Marketplace user data: wishlist, seller trust, offers and seller performance.
+// Saved products and shop reviews.
 app.get('/api/saved', authenticate, async (req, res) => {
   const { data, error } = await supabase.from('saved_products')
     .select('id,created_at,products!inner(id,title,description,price,stock,stock_quantity,category,location,condition,view_count,vendor_id,renewed_at,product_images(id,file_id,image_url,sort_order),vendors!inner(id,store_name,status,store_logo_file_id))')
@@ -4179,23 +3820,6 @@ app.delete('/api/recently-viewed', authenticate, async (req,res) => {
   if(error) return fail(res,500,'មិនអាចសម្អាតបញ្ជីបានទេ។');
   return res.json({data:{cleared:true}});
 });
-app.post('/api/listing-reports', authenticate, async (req,res) => {
-  const type=clean(req.body?.listing_type,20), id=clean(req.body?.id,80), reason=clean(req.body?.reason,1000);
-  if(!allowedSavedListingTypes.has(type)||!id||reason.length<3) return fail(res,400,'សូមបញ្ចូលមូលហេតុរាយការណ៍។');
-  try {
-    const listing=await verifyPublicListing(type,id);
-    if(!listing) return fail(res,404,'រកមិនឃើញប្រកាសនេះទេ។');
-    const {error}=await supabase.from('listing_reports').insert({reporter_id:req.user.id,listing_type:type,listing_id:String(id),reason});
-    if(error) {
-      if(error.code==='23505') return fail(res,409,'អ្នកបានរាយការណ៍ប្រកាសនេះរួចហើយ។');
-      throw error;
-    }
-    return res.status(201).json({data:{reported:true}});
-  } catch(error) {
-    console.error('Listing report failed:',error.message);
-    return fail(res,500,'មិនអាចផ្ញើរបាយការណ៍បានទេ។ សូមពិនិត្យ Migration។');
-  }
-});
 
 // ---- Follow a shop («តាមដានហាង») ----
 // The table comes from supabase/migrations/20261207100000_shop_follows.sql; until it is run, counts are 0.
@@ -4203,27 +3827,6 @@ async function shopFollowerCount(vendorId) {
   const { count, error } = await supabase.from('shop_follows').select('user_id', { count: 'exact', head: true }).eq('vendor_id', vendorId);
   return error ? 0 : Number(count || 0);
 }
-app.get('/api/vendors/:id/follow', authenticate, async (req, res) => {
-  const vendorId = clean(req.params.id, 60);
-  const [{ data, error }, followers] = await Promise.all([
-    supabase.from('shop_follows').select('user_id').eq('vendor_id', vendorId).eq('user_id', req.user.id).maybeSingle(),
-    shopFollowerCount(vendorId)
-  ]);
-  res.set('Cache-Control', 'no-store');
-  res.json({ data: { following: !error && !!data, followers } });
-});
-app.put('/api/vendors/:id/follow', authenticate, async (req, res) => {
-  const vendorId = clean(req.params.id, 60);
-  const follow = req.body?.follow !== false;
-  const { data: vendor } = await supabase.from('vendors').select('id,user_id,status').eq('id', vendorId).in('status', ['approved','pending','rejected']).maybeSingle();
-  if (!vendor) return fail(res, 404, 'Seller not found');
-  if (vendor.user_id === req.user.id) return fail(res, 400, 'អ្នកមិនអាចតាមដានហាងខ្លួនឯងបានទេ។');
-  const { error } = follow
-    ? await supabase.from('shop_follows').upsert({ user_id: req.user.id, vendor_id: vendor.id }, { onConflict: 'user_id,vendor_id', ignoreDuplicates: true })
-    : await supabase.from('shop_follows').delete().eq('user_id', req.user.id).eq('vendor_id', vendor.id);
-  if (error) { console.error('Shop follow failed:', error.message); return fail(res, 503, 'មិនអាចតាមដានហាងបានទេ សូមព្យាយាមម្តងទៀត។'); }
-  res.json({ data: { following: follow, followers: await shopFollowerCount(vendor.id) } });
-});
 app.get('/api/vendors/:id/ratings', async (req, res) => {
   if (!db(res)) return;
   const { data: vendor, error } = await supabase.from('vendors')
@@ -4309,73 +3912,7 @@ app.post('/api/vendors/:id/reviews', authenticate, uploadLimit, requireFinishedO
   res.status(201).json({ data: { ...data, images } });
 });
 
-app.get('/api/offers', authenticate, async (req, res) => {
-  const [{ data: vendor }, admin] = await Promise.all([vendorFor(req.user.id), isAdmin(req.user.id)]);
-  let query = supabase.from('offers').select('*,products(id,title,price,product_images(id,file_id,image_url,sort_order)),vendors(store_name)')
-    .order('created_at', { ascending: false }).limit(100);
-  if (admin) {
-    // Admin can review all offer records.
-  } else if (vendor && vendor.status !== 'blocked') {
-    query = query.or(`buyer_id.eq.${req.user.id},vendor_id.eq.${vendor.id}`);
-  } else {
-    query = query.eq('buyer_id', req.user.id);
-  }
-  const { data, error } = await query;
-  if (error) return fail(res, 500, 'Could not load offers');
-  const buyerIds = [...new Set((data || []).map(row => row.buyer_id))];
-  let buyerProfiles = {};
-  if (buyerIds.length) {
-    const { data: buyers } = await supabase.from('profiles').select('id,display_name,phone').in('id', buyerIds);
-    buyerProfiles = Object.fromEntries((buyers || []).map(row => [row.id, row]));
-  }
-  res.json({ data: (data || []).map(row => ({ ...row, buyer_name: buyerProfiles[row.buyer_id]?.display_name || 'អ្នកទិញ', buyer_phone: buyerProfiles[row.buyer_id]?.phone || null, products: row.products ? publicProduct(row.products) : null })) });
-});
-app.post('/api/products/:id/offers', authenticate, async (req, res) => {
-  const offer_price = Number(req.body.offer_price);
-  const message = clean(req.body.message, 1200);
-  if (!Number.isFinite(offer_price) || offer_price <= 0 || offer_price > 1_000_000_000) return fail(res, 400, 'Enter a valid offer price');
-  const { data: product } = await supabase.from('products')
-    .select('id,vendor_id,status,price,vendors!inner(status,user_id)')
-    .eq('id', req.params.id).eq('status', 'active').in('vendors.status', ['approved','pending','rejected']).gt('stock', 0).gte('renewed_at',new Date(Date.now()-PRODUCT_PUBLIC_MAX_AGE_MS).toISOString()).maybeSingle();
-  if (!product) return fail(res, 404, 'Product not available');
-  if (product.vendors.user_id === req.user.id) return fail(res, 400, 'You cannot make an offer on your own product');
-  const { data, error } = await supabase.from('offers').insert({
-    product_id: product.id, vendor_id: product.vendor_id, buyer_id: req.user.id, offer_price, message
-  }).select().single();
-  if (error) return fail(res, 400, 'Could not submit offer');
-  res.status(201).json({ data });
-  void orderBot.notifyOffer(data);
-});
-app.patch('/api/offers/:id', authenticate, async (req, res) => {
-  const status = clean(req.body.status, 20);
-  if (!['accepted','rejected'].includes(status)) return fail(res, 400, 'Invalid offer status');
-  const { data: vendor } = await vendorFor(req.user.id);
-  if (!vendor || vendor.status === 'blocked') return fail(res, 403, 'Active seller account required');
-  const { data: offer } = await supabase.from('offers').select('id,vendor_id,status').eq('id', req.params.id).maybeSingle();
-  if (!offer || offer.vendor_id !== vendor.id) return fail(res, 404, 'Offer not found for your store');
-  if (offer.status !== 'pending') return fail(res, 409, 'This offer has already been handled');
-  const { data, error } = await supabase.from('offers').update({ status, updated_at: new Date().toISOString() }).eq('id', offer.id).select().single();
-  if (error) return fail(res, 400, 'Could not update offer');
-  res.json({ data });
-});
 
-app.get('/api/vendor/overview', authenticate, requireVendor, async (req, res) => {
-  const [products, orders, reviews, followers] = await Promise.all([
-    supabase.from('products').select('id,status,view_count').eq('vendor_id', req.vendor.id),
-    supabase.from('order_items').select('id,quantity,fulfillment_status').eq('vendor_id', req.vendor.id),
-    supabase.from('seller_reviews').select('rating').eq('vendor_id', req.vendor.id),
-    shopFollowerCount(req.vendor.id)
-  ]);
-  const productRows = products.data || [], orderRows = orders.data || [], reviewRows = reviews.data || [];
-  res.json({ data: {
-    activeListings: productRows.filter(row => row.status === 'active').length,
-    totalViews: productRows.reduce((sum,row) => sum + Number(row.view_count || 0), 0),
-    averageRating: reviewRows.length ? Number((reviewRows.reduce((sum,row) => sum + row.rating, 0) / reviewRows.length).toFixed(2)) : null,
-    reviewCount: reviewRows.length,
-    followers,
-    completedSales: orderRows.filter(row => row.fulfillment_status === 'completed').reduce((sum,row) => sum + Number(row.quantity || 0), 0)
-  } });
-});
 
 // Checkout uses one atomic Postgres function; never trust prices sent by the browser.
 app.post('/api/orders', authenticate, ...orderLimits, async (req, res) => {
@@ -4423,34 +3960,6 @@ app.get('/api/orders', authenticate, async (req, res) => {
   res.json({ data: data || [] });
 });
 
-// Vendor order queue; vendor can only change fulfilment status for their own orders.
-app.get('/api/vendor/orders', authenticate, async (req, res) => {
-  const { data: vendor } = await vendorFor(req.user.id);
-  if (!vendor || vendor.status === 'blocked') return fail(res, 403, 'Active seller account required');
-  const { data: items, error } = await supabase.from('order_items')
-    .select('id,order_id,product_id,variant_id,variant_label,quantity,unit_price,fulfillment_status,products(title,description),orders(id,status,total,customer_name,customer_phone,delivery_address,delivery_note,payment_method,payment_status,created_at)')
-    .eq('vendor_id', vendor.id).order('created_at', { ascending: false, referencedTable: 'orders' });
-  if (error) return fail(res, 500, 'Could not load vendor orders');
-  // Ordering on the embedded table does not sort the parent rows, so sort newest orders first here.
-  const sorted = (items || []).sort((a, b) => new Date(b.orders?.created_at || 0) - new Date(a.orders?.created_at || 0));
-  res.json({ data: sorted, vendor: publicVendor(vendor) });
-});
-app.patch('/api/vendor/orders/:orderId', authenticate, async (req, res) => {
-  const { data: vendor } = await vendorFor(req.user.id);
-  if (!vendor || vendor.status === 'blocked') return fail(res, 403, 'Active vendor required');
-  const status = clean(req.body.status, 30);
-  if (!['processing','shipped','completed','cancelled'].includes(status)) return fail(res, 400, 'Invalid order status');
-  const { data: items } = await supabase.from('order_items').select('id').eq('order_id', req.params.orderId).eq('vendor_id', vendor.id);
-  if (!items?.length) return fail(res, 404, 'Order not found for this store');
-  const { data: aggregate, error: fulfillmentError } = await supabase.rpc('update_vendor_order_fulfillment', {
-    p_order_id: req.params.orderId,
-    p_vendor_id: vendor.id,
-    p_status: status
-  });
-  if (fulfillmentError) return fail(res, 400, fulfillmentError.message || 'Could not update fulfilment');
-  res.json({ success: true, fulfillment_status: status, order_status: aggregate });
-  void orderBot.notifyOrderStatus(req.params.orderId, status);
-});
 
 // Admin operations.
 app.get('/api/admin/overview', authenticate, requireAdmin, async (_req, res) => {
@@ -4467,111 +3976,8 @@ app.get('/api/admin/overview', authenticate, requireAdmin, async (_req, res) => 
     revenue: (orders.data || []).filter(x => ['paid','processing','shipped','completed'].includes(x.status)).reduce((s,x) => s + Number(x.total || 0), 0)
   } });
 });
-app.get('/api/admin/vendors', authenticate, requireAdmin, async (_req, res) => {
-  const { data, error } = await supabase.from('vendors')
-    .select('*,profiles(display_name,phone,province)').order('created_at', { ascending: false });
-  if (error) return fail(res, 500, 'Could not load vendors');
-  const enriched = (data || []).map(vendor => {
-    const { document_path, document_file_id, document_message_id, ...safeVendor } = vendor;
-    const base = `/api/admin/vendors/${encodeURIComponent(vendor.id)}/document`;
-    const docs = verificationDocs(vendor);
-    const documents = VERIFICATION_DOC_KINDS.filter(kind => docs[kind]?.file_id).map(kind => ({ kind, url: base + '?kind=' + kind, mime_type: docs[kind].mime_type || null }));
-    if (vendor.document_file_id) documents.push({ kind: 'legacy', url: base, mime_type: vendor.document_mime_type || null });
-    return { ...publicVendor(safeVendor), document_url: documents[0]?.url || null, documents, docs_ready: verificationReady(vendor) };
-  });
-  res.json({ data: enriched });
-});
-app.patch('/api/admin/vendors/:id/profile', authenticate, requireAdmin, upload.fields([{ name: 'logo', maxCount: 1 }, { name: 'cover', maxCount: 1 }]), async (req, res) => {
-  const { data: vendor, error: vendorError } = await supabase.from('vendors')
-    .select('id,store_name,description,store_location,address,status,store_logo_file_id,store_logo_message_id,store_cover_file_id,store_cover_message_id,public_shop_id,shop_code')
-    .eq('id', req.params.id).maybeSingle();
-  if (vendorError || !vendor) return fail(res, 404, 'Store not found.');
-  const store_name = clean(req.body.store_name, 80);
-  const store_location = clean(req.body.store_location, 160);
-  const description = clean(req.body.description, 1000);
-  if (store_name.length < 2) return fail(res, 400, 'Store name must contain at least 2 characters.');
-  const logo = req.files?.logo?.[0], cover = req.files?.cover?.[0];
-  for (const file of [logo, cover].filter(Boolean)) {
-    const invalid = imageUploadError(file);
-    if (invalid) return fail(res, 400, invalid);
-  }
-  const uploaded = [];
-  try {
-    const logoMedia = logo ? await uploadToTelegram(logo) : null;
-    if (logoMedia) uploaded.push(logoMedia);
-    const coverMedia = cover ? await uploadToTelegram(cover) : null;
-    if (coverMedia) uploaded.push(coverMedia);
-    const patch = { store_name, store_location, address: store_location, description };
-    if (logoMedia) Object.assign(patch, { store_logo_file_id: logoMedia.fileId, store_logo_message_id: logoMedia.messageId });
-    if (coverMedia) Object.assign(patch, { store_cover_file_id: coverMedia.fileId, store_cover_message_id: coverMedia.messageId });
-    const { data, error } = await supabase.from('vendors').update(patch).eq('id', vendor.id).select().single();
-    if (error) throw error;
-    if (logoMedia && vendor.store_logo_message_id) await deleteTelegramMessage(vendor.store_logo_message_id);
-    if (coverMedia && vendor.store_cover_message_id) await deleteTelegramMessage(vendor.store_cover_message_id);
-    res.set('Cache-Control', 'no-store');
-    return res.json({ data: publicVendor(data) });
-  } catch (error) {
-    for (const item of uploaded) await deleteTelegramMessage(item.messageId);
-    console.error('Admin shop profile update failed:', error.message);
-    return fail(res, 500, 'Could not save shop profile.');
-  }
-});
 
-app.get('/api/admin/vendors/:id/document', authenticate, requireAdmin, async (req, res) => {
-  try {
-    const { data: vendor, error } = await supabase.from('vendors')
-      .select('document_file_id,document_mime_type,verification_telegram_files').eq('id', req.params.id).maybeSingle();
-    const kind = clean(req.query.kind, 30);
-    const doc = kind ? verificationDocs(vendor)[kind] : null;
-    const fileId = kind ? (VERIFICATION_DOC_KINDS.includes(kind) ? doc?.file_id : null) : vendor?.document_file_id;
-    if (error || !fileId) return fail(res, 404, 'Seller verification document not found.');
-    return await streamTelegramFile(fileId, res, (kind ? doc?.mime_type : vendor.document_mime_type) || 'application/octet-stream',
-      'inline', 'private, no-store');
-  } catch (error) {
-    console.error('Seller document proxy failed:', error.message);
-    return fail(res, 502, error.message || 'Could not retrieve seller verification document.');
-  }
-});
 
-app.patch('/api/admin/vendors/:id', authenticate, requireAdmin, async (req, res) => {
-  const status = clean(req.body.status, 20);
-  if (!['approved','rejected','blocked','pending'].includes(status)) return fail(res, 400, 'Invalid vendor status');
-  const { data: currentVendor, error: currentVendorError } = await supabase.from('vendors').select('id,user_id,store_name,document_file_id,verification_telegram_files').eq('id', req.params.id).maybeSingle();
-  if (currentVendorError || !currentVendor) return fail(res, 404, 'Seller not found');
-  if (status === 'approved' && !verificationReady(currentVendor)) return fail(res, 400, 'All three verification documents are required before approving verification.');
-  const reviewNote = clean(req.body.review_note, 1000) || null;
-  const patch = { status, reviewed_at: new Date().toISOString(), review_note: reviewNote };
-  // Rejection can ask the seller to send specific documents again: those are cleared so the
-  // seller's form shows them as missing; the other documents stay on file.
-  const redoKinds = status === 'rejected' && Array.isArray(req.body.redo_docs)
-    ? [...new Set(req.body.redo_docs.map(String))].filter(kind => VERIFICATION_DOC_KINDS.includes(kind)) : [];
-  const priorDocs = verificationDocs(currentVendor);
-  if (redoKinds.length) patch.verification_telegram_files = Object.fromEntries(Object.entries(priorDocs).filter(([kind]) => !redoKinds.includes(kind)));
-  const { data, error } = await supabase.from('vendors').update(patch).eq('id', req.params.id).select().single();
-  if (error) return fail(res, 400, 'Could not update vendor');
-  for (const kind of redoKinds) if (priorDocs[kind]?.message_id) await deleteTelegramMessage(priorDocs[kind].message_id);
-  // Tell the seller on Telegram (when linked) so they know what to fix.
-  if (['approved', 'rejected'].includes(status)) {
-    const html = s => String(s || '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-    const docNames = { owner_with_id: 'រូបម្ចាស់កាន់អត្តសញ្ញាណប័ណ្ណនៅហាង', id_card: 'អត្តសញ្ញាណប័ណ្ណ', shop_front: 'រូបមុខហាង' };
-    const text = status === 'approved'
-      ? `✅ <b>Houtly · ហាង «${html(currentVendor.store_name)}» ត្រូវបានផ្ទៀងផ្ទាត់</b>\n\nអ្នកអាចលក់បានហើយ។`
-      : `⚠️ <b>Houtly · ពាក្យស្នើសុំហាង «${html(currentVendor.store_name)}» មិនទាន់ឆ្លងកាត់</b>`
-        + (reviewNote ? `\n\n📝 ${html(reviewNote)}` : '')
-        + (redoKinds.length ? `\n\n📎 សូមដាក់ម្តងទៀត៖ ${redoKinds.map(k => docNames[k]).join(' · ')}` : '')
-        + '\n\nសូមកែ ហើយដាក់ស្នើម្តងទៀតពីទំព័រហាងរបស់អ្នក។';
-    orderBot.notifyUser?.(currentVendor.user_id, text)?.catch?.(() => {});
-  }
-  if (status === 'approved') {
-    await supabase.from('profiles').update({ role: 'vendor' })
-      .eq('id', data.user_id).neq('role', 'admin');
-  }
-  if (status === 'blocked') {
-    const { data: targetProfile } = await supabase.from('profiles').select('role').eq('id', data.user_id).maybeSingle();
-    if (targetProfile?.role === 'vendor') await supabase.from('profiles').update({ role: 'customer' }).eq('id', data.user_id);
-  }
-  res.json({ data });
-});
 
 
 // Smart Product Gallery: discover exact-model image candidates for Admin review.
@@ -4688,73 +4094,6 @@ async function galleryFetchPage(rawUrl) {
     return { html, finalUrl: url.href };
   }
   throw new Error('Could not fetch source page.');
-}
-function galleryImageDimensions(buffer, mimeType) {
-  try {
-    if (mimeType === 'image/png' && buffer.length >= 24 && buffer.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10]))) {
-      return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
-    }
-    if (mimeType === 'image/webp' && buffer.length >= 30 && buffer.toString('ascii', 0, 4) === 'RIFF' && buffer.toString('ascii', 8, 12) === 'WEBP') {
-      const kind = buffer.toString('ascii', 12, 16);
-      if (kind === 'VP8X') return { width: 1 + buffer.readUIntLE(24, 3), height: 1 + buffer.readUIntLE(27, 3) };
-      if (kind === 'VP8 ' && buffer.length >= 30) return { width: buffer.readUInt16LE(26) & 0x3fff, height: buffer.readUInt16LE(28) & 0x3fff };
-      if (kind === 'VP8L' && buffer[20] === 0x2f) return { width: 1 + buffer[21] + ((buffer[22] & 0x3f) << 8), height: 1 + (buffer[22] >> 6) + (buffer[23] << 2) + ((buffer[24] & 0x0f) << 10) };
-    }
-    if (mimeType === 'image/jpeg' && buffer.length > 4 && buffer[0] === 0xff && buffer[1] === 0xd8) {
-      let offset = 2;
-      while (offset + 9 < buffer.length) {
-        if (buffer[offset] !== 0xff) { offset++; continue; }
-        const marker = buffer[offset + 1], size = buffer.readUInt16BE(offset + 2);
-        if ([0xc0,0xc1,0xc2,0xc3,0xc5,0xc6,0xc7,0xc9,0xca,0xcb,0xcd,0xce,0xcf].includes(marker)) {
-          return { height: buffer.readUInt16BE(offset + 5), width: buffer.readUInt16BE(offset + 7) };
-        }
-        if (size < 2) break;
-        offset += size + 2;
-      }
-    }
-  } catch {}
-  return null;
-}
-async function galleryFetchImage(rawUrl) {
-  let url = await gallerySafeRemoteUrl(rawUrl);
-  if (!url) throw new Error('Unsafe image URL.');
-  for (let attempt = 0; attempt <= 3; attempt++) {
-    const response = await fetch(url, { redirect: 'manual', headers: { 'user-agent': 'Houtly-ProductGallery/1.0', accept: 'image/jpeg,image/png,image/webp' }, signal: AbortSignal.timeout(15000) });
-    if ([301,302,303,307,308].includes(response.status)) {
-      const location = response.headers.get('location');
-      if (!location || attempt === 3) throw new Error('Too many image redirects.');
-      url = await gallerySafeRemoteUrl(new URL(location, url).href);
-      if (!url) throw new Error('Unsafe redirected image URL.');
-      continue;
-    }
-    if (!response.ok) throw new Error('Image source HTTP ' + response.status);
-    const mimeType = String(response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
-    if (!['image/jpeg','image/png','image/webp'].includes(mimeType)) throw new Error('Only JPG, PNG or WEBP are accepted.');
-    const MAX_REMOTE_IMAGE_BYTES = 20 * 1024 * 1024;
-    const length = Number(response.headers.get('content-length') || 0);
-    if (length > MAX_REMOTE_IMAGE_BYTES) throw new Error('Image is larger than 20MB.');
-    let buffer;
-    if (response.body?.getReader) {
-      const reader = response.body.getReader(), chunks = []; let received = 0;
-      for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        received += value.byteLength;
-        if (received > MAX_REMOTE_IMAGE_BYTES) { await reader.cancel().catch(() => {}); throw new Error('Image is larger than 20MB.'); }
-        chunks.push(value);
-      }
-      buffer = Buffer.concat(chunks);
-    } else buffer = Buffer.from(await response.arrayBuffer());
-    if (!buffer.length || buffer.length > MAX_REMOTE_IMAGE_BYTES) throw new Error('Image size is invalid.');
-    const signatureOk = mimeType === 'image/jpeg' ? buffer[0] === 0xff && buffer[1] === 0xd8
-      : mimeType === 'image/png' ? buffer.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10]))
-      : buffer.toString('ascii', 0, 4) === 'RIFF' && buffer.toString('ascii', 8, 12) === 'WEBP';
-    if (!signatureOk) throw new Error('Image file signature does not match its content type.');
-    const dimensions = galleryImageDimensions(buffer, mimeType);
-    if (!dimensions || dimensions.width < 600 || dimensions.height < 400) throw new Error('Image resolution is too small or could not be verified (minimum 600 × 400).');
-    return { buffer, mimeType, dimensions };
-  }
-  throw new Error('Could not download image.');
 }
 function galleryPageImageUrls(html) {
   const urls = [
@@ -4890,236 +4229,14 @@ async function discoverProductGalleryCandidates(productId) {
     message: 'Searched multiple public-web query patterns. Candidates remain private and await Admin review; model-only matches are clearly flagged for extra checking.'
   };
 }
-app.post('/api/admin/products/:id/gallery-search', authenticate, requireAdmin, async (req, res) => {
-  try {
-    const result = await discoverProductGalleryCandidates(req.params.id);
-    return res.json(result);
-  } catch (error) {
-    return fail(res, 502, 'External image search failed: ' + clean(error.message, 160));
-  }
-});
-app.get('/api/admin/gallery-products', authenticate, requireAdmin, async (req, res) => {
-  const term = clean(req.query.q, 100);
-  if (term.length < 2) return res.json({ data: [] });
-  const { data, error } = await supabase.from('products')
-    .select('id,title,category,product_images(id)')
-    .ilike('title', '%' + term.replace(/[,%_]/g, ' ') + '%')
-    .order('created_at', { ascending: false }).limit(30);
-  if (error) return fail(res, 500, 'Could not search products for Smart Gallery.');
-  return res.json({ data: (data || []).map(item => ({
-    id: item.id, title: item.title, category: item.category,
-    image_count: (item.product_images || []).length
-  })) });
-});
-app.get('/api/admin/product-gallery-candidates', authenticate, requireAdmin, async (req, res) => {
-  const status = clean(req.query.status || 'pending', 20);
-  if (!['pending','approved','rejected','failed','all'].includes(status)) return fail(res, 400, 'Invalid candidate status.');
-  let query = supabase.from('product_gallery_candidates').select('id,product_id,image_url,source_url,source_title,match_score,match_evidence,status,created_at,products(title)').order('created_at', { ascending: false }).limit(200);
-  if (status !== 'all') query = query.eq('status', status);
-  const { data, error } = await query;
-  if (error) return fail(res, 500, 'Could not load gallery candidates. Apply the Smart Product Gallery migration first.');
-  return res.json({ data: data || [] });
-});
-app.post('/api/admin/product-gallery-candidates/:id/approve', authenticate, requireAdmin, async (req, res) => {
-  const { data: candidate, error } = await supabase.from('product_gallery_candidates').select('*').eq('id', req.params.id).eq('status', 'pending').maybeSingle();
-  if (error || !candidate) return fail(res, 404, 'Pending image candidate not found.');
-  const { count, error: countError } = await supabase.from('product_images').select('id', { count: 'exact', head: true }).eq('product_id', candidate.product_id);
-  if (countError) return fail(res, 500, 'Could not check product image count.');
-  if ((count || 0) >= 10) return fail(res, 409, 'Maximum 10 product images reached.');
-  let uploaded = null;
-  try {
-    const remote = await galleryFetchImage(candidate.image_url);
-    const extension = remote.mimeType === 'image/png' ? 'png' : remote.mimeType === 'image/webp' ? 'webp' : 'jpg';
-    const file = { buffer: remote.buffer, mimetype: remote.mimeType, size: remote.buffer.length, originalname: 'gallery-' + candidate.id + '.' + extension };
-    const invalid = imageUploadError(file, 20 * 1024 * 1024);
-    if (invalid) return fail(res, 400, invalid);
-    uploaded = await uploadToTelegram(file, 20 * 1024 * 1024);
-    const { data: lastImage } = await supabase.from('product_images').select('sort_order').eq('product_id', candidate.product_id).order('sort_order', { ascending: false }).limit(1).maybeSingle();
-    const { data: image, error: imageError } = await supabase.from('product_images').insert({
-      product_id: candidate.product_id, telegram_message_id: uploaded.messageId, file_id: uploaded.fileId,
-      image_url: mediaProxyUrl(uploaded.fileId), sort_order: Number(lastImage?.sort_order ?? -1) + 1
-    }).select('id,product_id,file_id,telegram_message_id,image_url,sort_order').single();
-    if (imageError) throw new Error('Telegram upload succeeded but gallery record could not be saved.');
-    const { error: reviewError } = await supabase.from('product_gallery_candidates').update({
-      status: 'approved', telegram_message_id: uploaded.messageId, telegram_file_id: uploaded.fileId,
-      reviewed_by: req.user.id, reviewed_at: new Date().toISOString(), updated_at: new Date().toISOString()
-    }).eq('id', candidate.id).eq('status', 'pending');
-    if (reviewError) {
-      await supabase.from('product_images').delete().eq('id', image.id);
-      throw new Error('Could not finalize candidate approval.');
-    }
-    return res.json({ data: { ...image, image_url: mediaProxyUrl(image.file_id) }, status: 'approved' });
-  } catch (error) {
-    if (uploaded?.messageId) await deleteTelegramMessage(uploaded.messageId);
-    console.error('Smart Product Gallery approval failed:', error.message);
-    await supabase.from('product_gallery_candidates').update({ status: 'failed', reviewed_by: req.user.id, reviewed_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq('id', candidate.id).eq('status', 'pending');
-    return fail(res, 502, 'Could not add image to Telegram gallery: ' + clean(error.message, 160));
-  }
-});
-app.patch('/api/admin/product-gallery-candidates/:id', authenticate, requireAdmin, async (req, res) => {
-  if (clean(req.body.status, 20) !== 'rejected') return fail(res, 400, 'Only rejection is supported.');
-  const { data, error } = await supabase.from('product_gallery_candidates').update({
-    status: 'rejected', reviewed_by: req.user.id, reviewed_at: new Date().toISOString(), updated_at: new Date().toISOString()
-  }).eq('id', req.params.id).eq('status', 'pending').select().maybeSingle();
-  if (error) return fail(res, 500, 'Could not reject candidate.');
-  if (!data) return fail(res, 404, 'Pending candidate not found.');
-  return res.json({ data });
-});
-
-// Admin-only supplier product workspace. Supplier metadata never enters publicProduct responses.
-app.get('/api/admin/supplier-products', authenticate, requireAdmin, async (_req, res) => {
-  const { data: products, error } = await supabase.from('products')
-    .select('*,vendors(store_name,status),product_images(id,file_id,image_url,sort_order),product_variants(*)')
-    .order('created_at', { ascending: false });
-  if (error) return fail(res, 500, 'Could not load supplier products');
-  const ids = (products || []).map(product => product.id);
-  let sources = [];
-  let details = [];
-  if (ids.length) {
-    const [sourceResult, detailResult] = await Promise.all([
-      supabase.from('product_supplier_sources').select('*').in('product_id', ids),
-      supabase.from('product_listing_details').select('*').in('product_id', ids)
-    ]);
-    if (sourceResult.error) return fail(res, 500, 'Could not load supplier metadata');
-    if (detailResult.error) return fail(res, 500, 'Could not load product specifications');
-    sources = sourceResult.data || [];
-    details = detailResult.data || [];
-  }
-  const variantIds = (products || []).flatMap(product => (product.product_variants || []).map(variant => variant.id));
-  let variantSources = [];
-  if (variantIds.length) {
-    const { data, error: variantSourceError } = await supabase.from('product_supplier_variant_sources')
-      .select('*').in('variant_id', variantIds);
-    if (variantSourceError) return fail(res, 500, 'Could not load supplier variant metadata');
-    variantSources = data || [];
-  }
-  const sourceById = new Map(sources.map(row => [row.product_id, row]));
-  const detailById = new Map(details.map(row => [row.product_id, row]));
-  const variantSourceById = new Map(variantSources.map(row => [row.variant_id, row]));
-  res.json({ data: (products || []).filter(product => sourceById.has(product.id)).map(product => ({
-    ...publicProduct(product),
-    supplier_source: sourceById.get(product.id),
-    listing_details: detailById.get(product.id) || null,
-    product_variants: (product.product_variants || []).map(variant => ({
-      ...variant, supplier_source: variantSourceById.get(variant.id) || null
-    }))
-  })) });
-});
 
 
-app.put('/api/admin/supplier-products/:id/source', authenticate, requireAdmin, async (req, res) => {
-  const productId = clean(req.params.id, 64);
-  const supplierName = clean(req.body.supplier_name, 120);
-  const supplierUrl = clean(req.body.supplier_url, 1000);
-  const supplierCode = clean(req.body.supplier_product_code, 120);
-  const supplierPrice = Number(req.body.supplier_price);
-  if (!Number.isFinite(supplierPrice) || supplierPrice < 0) return fail(res, 400, 'Invalid supplier price');
-  if (supplierUrl && !/^https?:\/\//i.test(supplierUrl)) return fail(res, 400, 'Supplier URL must be http or https');
-  const { data: product, error: productError } = await supabase.from('products').select('id').eq('id', productId).maybeSingle();
-  if (productError) return fail(res, 500, 'Could not verify product');
-  if (!product) return fail(res, 404, 'Product not found');
-  const payload = {
-    product_id: productId, supplier_name: supplierName, supplier_url: supplierUrl,
-    supplier_price: supplierPrice, supplier_product_code: supplierCode,
-    notes: clean(req.body.notes, 2000), updated_at: new Date().toISOString()
-  };
-  const { data, error } = await supabase.from('product_supplier_sources')
-    .upsert(payload, { onConflict: 'product_id' }).select().single();
-  if (error) return fail(res, 400, 'Could not save supplier metadata');
-  res.json({ data });
-});
 
-app.put('/api/admin/supplier-products/:id/details', authenticate, requireAdmin, async (req, res) => {
-  const productId = clean(req.params.id, 64);
-  const { data: product, error: productError } = await supabase.from('products').select('id').eq('id', productId).maybeSingle();
-  if (productError) return fail(res, 500, 'Could not verify product');
-  if (!product) return fail(res, 404, 'Product not found');
-  const payload = {
-    product_id: productId,
-    category: clean(req.body.category, 80),
-    subcategory: clean(req.body.subcategory, 80),
-    detail_type: clean(req.body.detail_type, 80),
-    specifications: req.body.specifications && typeof req.body.specifications === 'object' && !Array.isArray(req.body.specifications) ? req.body.specifications : {},
-    updated_at: new Date().toISOString()
-  };
-  const { data, error } = await supabase.from('product_listing_details')
-    .upsert(payload, { onConflict: 'product_id' }).select().single();
-  if (error) return fail(res, 400, 'Could not save product specifications');
-  res.json({ data });
-});
 
-app.post('/api/admin/supplier-products/:id/variants', authenticate, requireAdmin, async (req, res) => {
-  const productId = clean(req.params.id, 64);
-  const optionValue = clean(req.body.option_value, 160);
-  const sku = clean(req.body.sku, 120);
-  const price = Number(req.body.price);
-  const stockFields = { stock: stockFlag(req.body.stock) };
-  if (!applyStockQuantity(stockFields, req.body)) return fail(res, 400, 'Invalid variant stock quantity');
-  const stock = stockFields.stock;
-  if (!optionValue || !Number.isFinite(price) || price < 0) return fail(res, 400, 'Invalid variant details');
-  const { data: product, error: productError } = await supabase.from('products').select('id').eq('id', productId).maybeSingle();
-  if (productError) return fail(res, 500, 'Could not verify product');
-  if (!product) return fail(res, 404, 'Product not found');
-  const payload = {
-    product_id: productId, sku, option_name: clean(req.body.option_name || 'Storage', 80),
-    option_value: optionValue, price, stock, stock_quantity: stockFields.stock_quantity ?? null,
-    attributes: req.body.attributes && typeof req.body.attributes === 'object' && !Array.isArray(req.body.attributes) ? req.body.attributes : {},
-    is_active: req.body.is_active !== false, sort_order: Number.isInteger(Number(req.body.sort_order)) ? Number(req.body.sort_order) : 0,
-    updated_at: new Date().toISOString()
-  };
-  const { data, error } = await supabase.from('product_variants').insert(payload).select().single();
-  if (error) return fail(res, 400, 'Could not create product variant');
-  res.status(201).json({ data });
-});
 
-app.patch('/api/admin/supplier-products/:id/variants/:variantId', authenticate, requireAdmin, async (req, res) => {
-  const patch = {};
-  for (const key of ['sku','option_name','option_value']) if (req.body[key] !== undefined) patch[key] = clean(req.body[key], key === 'option_value' ? 160 : 120);
-  if (req.body.price !== undefined) patch.price = Number(req.body.price);
-  if (req.body.stock !== undefined) patch.stock = stockFlag(req.body.stock);
-  if (!applyStockQuantity(patch, req.body)) return fail(res, 400, 'Invalid variant stock quantity');
-  if (req.body.is_active !== undefined) patch.is_active = Boolean(req.body.is_active);
-  if (req.body.sort_order !== undefined) patch.sort_order = Number(req.body.sort_order);
-  if (req.body.attributes !== undefined && req.body.attributes && typeof req.body.attributes === 'object' && !Array.isArray(req.body.attributes)) patch.attributes = req.body.attributes;
-  if (patch.price !== undefined && (!Number.isFinite(patch.price) || patch.price < 0)) return fail(res, 400, 'Invalid variant price');
-  if (patch.option_value !== undefined && !patch.option_value.trim()) return fail(res, 400, 'Variant option is required');
-  if (!Object.keys(patch).length) return fail(res, 400, 'No valid variant fields supplied');
-  patch.updated_at = new Date().toISOString();
-  const { data, error } = await supabase.from('product_variants').update(patch)
-    .eq('id', clean(req.params.variantId, 64)).eq('product_id', clean(req.params.id, 64)).select().maybeSingle();
-  if (error) return fail(res, 400, 'Could not update product variant');
-  if (!data) return fail(res, 404, 'Variant not found');
-  res.json({ data });
-});
 
-app.put('/api/admin/supplier-products/:id/variants/:variantId/source', authenticate, requireAdmin, async (req, res) => {
-  const productId = clean(req.params.id, 64);
-  const variantId = clean(req.params.variantId, 64);
-  const supplierPrice = Number(req.body.supplier_price);
-  const supplierCode = clean(req.body.supplier_product_code, 120);
-  const supplierUrl = clean(req.body.supplier_url, 1000);
-  if (!Number.isFinite(supplierPrice) || supplierPrice < 0) return fail(res, 400, 'Invalid supplier price');
-  if (supplierUrl && !/^https?:\/\//i.test(supplierUrl)) return fail(res, 400, 'Supplier URL must be http or https');
-  const { data: variant, error: variantError } = await supabase.from('product_variants')
-    .select('id').eq('id', variantId).eq('product_id', productId).maybeSingle();
-  if (variantError) return fail(res, 500, 'Could not verify product variant');
-  if (!variant) return fail(res, 404, 'Variant not found');
-  const { data, error } = await supabase.from('product_supplier_variant_sources').upsert({
-    variant_id: variantId, supplier_price: supplierPrice,
-    supplier_product_code: supplierCode, supplier_url: supplierUrl,
-    updated_at: new Date().toISOString()
-  }, { onConflict: 'variant_id' }).select().single();
-  if (error) return fail(res, 400, 'Could not save supplier variant metadata');
-  res.json({ data });
-});
 
-app.delete('/api/admin/supplier-products/:id/variants/:variantId', authenticate, requireAdmin, async (req, res) => {
-  const { data, error } = await supabase.from('product_variants').delete()
-    .eq('id', clean(req.params.variantId, 64)).eq('product_id', clean(req.params.id, 64)).select('id').maybeSingle();
-  if (error) return fail(res, 400, 'Could not delete product variant');
-  if (!data) return fail(res, 404, 'Variant not found');
-  res.json({ success: true });
-});
+
 
 app.get('/api/admin/products', authenticate, requirePerm('post', 'edit', 'delete'), async (_req, res) => {
   const { data, error } = await supabase.from('products').select('*,vendors(store_name,status),product_images(id,file_id,image_url,sort_order)').order('created_at', { ascending: false });
@@ -5255,9 +4372,6 @@ process.on('SIGTERM', () => {
 });
 
 const productListingTimer=setInterval(()=>{void keepProductsListed()},60*60*1000);
-const vendorShortCleanupTimer=setInterval(()=>{void cleanupExpiredVendorShorts()},5*60*1000);
-vendorShortCleanupTimer.unref?.();
-void cleanupExpiredVendorShorts();
 productListingTimer.unref?.();
 void keepProductsListed();
 

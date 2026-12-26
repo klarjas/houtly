@@ -232,13 +232,11 @@ Known problems that must not return: parts that appear before `app.js` and then 
 | Marketplace language | i18n.js and app.js translation catalogs | scripts/check-i18n.mjs and scripts/scan-marketplace-translations.mjs |
 | Marketplace theme | theme.css | theme controls in index.html/app.js; layout styles in style.css |
 | Marketplace phone layout | mobile-responsive.css | matching desktop rules in style.css and structure in index.html |
-| Buyer account / profile / addresses / follows | Marketplace account/profile sections in app.js | backend/account-home.js, backend/server.js and SQL migrations |
-| Seller dashboard / products / orders / shop | Marketplace seller sections in app.js and seller IDs in index.html | backend/server.js, my-posts.js, inventory.js, seller-chat.js |
-| Admin / moderation / platform settings | Marketplace admin sections in app.js and admin IDs in index.html | backend/server.js, moderation.js, product-studio.js |
+| Buyer account / profile / addresses | Marketplace account/profile sections in app.js | backend/account-home.js, backend/server.js and SQL migrations |
+| Admin / platform settings | Marketplace admin sections in app.js and `private-views.js` | backend/server.js, product-studio.js, houtly-settings.js |
 | Product Studio | frontend/src/app/product-studio/page.tsx | product-studio-panel.tsx, product-studio.module.css, backend/product-studio.js and GitHub Actions workflow |
 | Website product page / demo scaffold | frontend/src/app/website/page.tsx and website/demo/page.tsx | product-landing.tsx, product-landing.module.css, platform-config.ts |
 | Shared stock management | Marketplace stock view | backend/inventory.js and inventory migrations |
-| Buyer/seller chat | Marketplace chat UI in app.js | backend/seller-chat.js |
 | Support chat (customer ↔ Admin) | `houtly-chat.js` — `window.openHoutlySupportChat()` (Section 13.25); every entry point uses `data-support-chat` | backend/support-chat.js |
 | Storefront home (banner, newest rows, categories), product card, category page and drawer, signboard header | `houtly-signboard.js` and `houtly-signboard.css` (Sections 13.19, 13.23) | index.html `.hs-home`, `.hs-cat` |
 | Posting a product or a skin (website and Telegram) | `app.js` — `openListingTypeChooser()`, `renderProductForm(product, kind)`; `backend/post-bot.js` | `backend/server.js` `publishBotProduct()` (Section 13.20) |
@@ -300,11 +298,9 @@ Search these IDs in index.html, then find their references in app.js.
 | Home | view-home, `.hs-home` (`.hs-left`: homeTopCarousel, hsNewProductList, hsNewList; hsTiles), `.hs-shelf`, hsMap, homeDeals, homeCategoriesTitle (hidden), homePromoRail, homePropertyList |
 | Category results | marketplaceCategoryPage, view-category, categoryViewMount, categoryPageBreadcrumb, categoryResultsTitle, marketplaceTaxonomySidebar, marketplaceSubcategoryFilters, categoryResultsBar, productGrid, productLoadMore, productGridSentinel |
 | Product detail | view-product, productDetail |
-| Storefront | view-store, storefrontContent |
 | Profile/account | view-profile (`.hs-acc`: `.hs-acc-nav`, `#accLive`, `#accRecent`, `#accOrderBot`, `#accAddress`, `#accFeed`; `.acc-panel` section page), profileTabContent, profileForm, telegramSecurityModal |
-| Seller | view-seller, sellerDashboardContent, sellerTabProducts, (retired Jobs panel), sellerTabProperty, sellerTabOrders, sellerTabOffers, sellerTabShop |
 | Stock | view-stock, stockApp |
-| Admin | view-admin, adminPageTitle, adminVendorApplicationsPanel, adminModSearch |
+| Admin | view-admin, adminPageTitle |
 | Shared navigation | searchForm, siteLanguageControl, themeToggleBtn, notificationMenu, profileMenu |
 
 ## 13.4 Marketplace JavaScript — main function map
@@ -323,8 +319,7 @@ Search exact function names in frontend/public/marketplace/app.js.
 | UX feedback | uxBusy, uxDone, uxFlash, uxRemove, uxIn, toast |
 | System Sale card | openSystemSaleCardEditor, closeSystemSaleCardEditor, marketplaceCard (Website / Stock Management products only) |
 | Account/profile | Account and profile sections in app.js; search the current section headings, profile form IDs and event handlers; do not assume a single renderAccount function exists |
-| Seller/shop | Seller section in app.js; shop settings, product/order tabs, renewals and seller action handlers |
-| Admin | Admin section in app.js; vendor/product moderation, supplier products, gallery and platform settings |
+| Admin | Admin section in app.js; product list, orders and platform settings |
 | Inventory | Stock section in app.js; renderInventory and stock action handlers |
 
 For cart/checkout, search the current app.js for cart state, cart view and checkout event handlers before editing; do not rely on a guessed symbol name.
@@ -339,7 +334,7 @@ For cart/checkout, search the current app.js for cart state, cart view and check
 | `frontend/public/marketplace/app.js` — `enhanceLocationPicker()` | Replaces the four visible selects with one `.loc-pick-btn` (selects stay hidden and are still what is saved); called at the start of `initCambodiaLocationPicker()`; styles `.loc-pick-btn` in `style.css` |
 | `frontend/public/marketplace/app.js` — `openLocationStepSheet()` | Step list `.loc-sheet` (province → district → commune → village, search, back, «បញ្ចប់ត្រឹមនេះ»); sets each hidden select and fires `change`; phone Back via `overlayBackGuard()`; scroll lock via `syncBodyScrollLock()`; styles `.loc-sheet*` in `style.css` |
 | `frontend/public/marketplace/app.js` — `openFilledPostMore()` | Opens optional groups `<details class="post-more">` that already hold a value; called from `openModal()` and `restorePostingDraft()`; groups and styles in `index.html` / `style.css` (`.post-more`) |
-| `frontend/public/marketplace/app.js` — `DRAWER_MOTION_MS`, `prefersReducedMotion()` | Shared drawer/sheet motion duration (260 ms) and reduced-motion check (Note.md §5); used by `openCategoryFilterDrawer()` / `closeCategoryFilterDrawer()`, `openSellerChatImageSendSheet()` and `openLocationStepSheet()` |
+| `frontend/public/marketplace/app.js` — `DRAWER_MOTION_MS`, `prefersReducedMotion()` | Shared drawer/sheet motion duration (260 ms) and reduced-motion check (Note.md §5); used by `openCategoryFilterDrawer()` / `closeCategoryFilterDrawer()` and `openLocationStepSheet()` |
 | `frontend/public/marketplace/style.css` — block «Posting forms» at the end; `theme.css` colorful `.field` rule | Phone full-screen forms (≤640px), sticky header/submit bar, lighter fields, chooser bottom sheet; the old colorful property form field rule was removed from `theme.css` so the new field style applies |
 | Translations | `MARKETPLACE_UI_MESSAGES` in `app.js`: «ជ្រើសរើសទីតាំង», «ស្រុក/ខណ្ឌ», «រកមិនឃើញ», «លក្ខខណ្ឌ និងអត្ថប្រយោជន៍», «ទំនាក់ទំនង និងតំណ», «វីដេអូ និងផែនទី», «Google Maps តំណ», «YouTube Video តំណ» |
 | Tests | `npm run check`, `npm run translation:scan`; Playwright (mocked `/api/**`, geo rows): location path → codes, draft restore, property form, EN/中文 switch, Colorful/Dark, phone/PC |
@@ -358,7 +353,7 @@ For cart/checkout, search the current app.js for cart state, cart view and check
 7. Data/API: category and listing endpoints in backend/server.js plus the relevant Supabase tables/migrations.
 8. There is no dedicated Next.js route folder for each Marketplace category in the current tree. Category results are rendered by the Marketplace SPA.
 
-### Category page and chat — function and feature records
+### Category page and account — function and feature records
 
 | Location | Purpose; caller / route; related files and tests |
 |---|---|
@@ -366,15 +361,6 @@ For cart/checkout, search the current app.js for cart state, cart view and check
 | `frontend/public/marketplace/app.js` — `refreshMainCategoryChips()` | Redraws the main category chips only when their HTML changed; called after config load in `boot()` and after `uploadCategoryImage()` / `removeCategoryImage()` |
 | `frontend/public/marketplace/app.js` — `isCurrentCategorySelection()` | True when the category page already shows that category + sub-category with no extra list filter; the category click handler returns early so tapping the current category does not redraw or jump |
 | `frontend/public/marketplace/app.js` — `openCategoryFilterDrawer()`, `closeCategoryFilterDrawer()` | Phone (≤640px) «តម្រង»: the existing filter sidebar (`aside.amazon-filter-sidebar`) opens as a right side drawer; opened by `#categoryFilterToggle`; closed by `[data-close-category-filters]` (× / backdrop / «មើលលទ្ធផល»), phone Back (`overlayBackGuard()`), `hashchange` and `showView()` when leaving the category view; classes `filter-drawer-open` / `filter-drawer-closing` / `filter-drawer-seen` on `#view-category`; scroll lock in `syncBodyScrollLock()`; markup (head, backdrop, footer) in `index.html`; styles at the end of `style.css`; motion uses `DRAWER_MOTION_MS` / `prefersReducedMotion()` |
-| `frontend/public/marketplace/app.js` — `openSellerChat()` | Opens a buyer–seller conversation in `#sellerChatModal` (cached thread at once, then `loadUnifiedSellerChatInbox()` / thread load); focuses `#sellerChatInput` only on mouse/keyboard devices (`(hover: hover) and (pointer: fine)`) — on phone/tablet the keyboard opens only when the person taps the box; called from the chat list rows (`[data-unified-chat]` in `#sellerChatInboxList`), `startStoreChat()` (shop) |
-| `frontend/public/marketplace/app.js` — `holdSellerChatWidth()` | PC: when `#sellerChatModal` opens from closed, adds `tg-no-resize` for two frames so the panel slides in at its final width (no grow/shrink); the width still animates when switching list ↔ conversation while open; called by `openSellerChat()` and `openSellerChatInbox()`; CSS `.tg-chat.tg-no-resize .tg-shell` in `style.css` |
-| `frontend/public/marketplace/app.js` — `showSellerChatHeaderFromInbox()` | While an uncached conversation loads, fills the header name/photo/role from the chat list row (`state.chatInbox`) so only the messages are a skeleton; called by `openSellerChat()` |
-| `frontend/public/marketplace/app.js` — `chatInboxSkeleton()` | Chat list skeleton built with the real row classes (`.tg-row-wrap` / `.tg-av` / `.tg-l1` / `.tg-l2`) and as many rows as the last loaded list (`localStorage` key `houtly.chatInboxCount`, 1–8, default 3); used by `renderSellerChatInbox()` |
-| `frontend/public/marketplace/app.js` — `sellerChatMessagesSkeleton()`, `rememberChatThreadShape()` | Message skeleton with the same sides and kinds (text / long / image / product) as the last 8 real messages of that conversation (`localStorage` key `houtly.chatSkShape:<conversationId>`; only side + kind, never message text); shape saved by `applySellerChatThread()` on a fresh load; styles `.chat-sk-*` in `style.css` |
-| `frontend/public/marketplace/index.html` — chat list header | No refresh button: the list reloads by itself on open (`openSellerChatInbox()`), after sending, on new messages (`startSellerChatPolling()`), and about every 20 s while open (`sendSitePresence()`) |
-| `frontend/public/marketplace/app.js` — `openProductFromChat()` | Product card / pinned product in buyer–seller chat; on phone (≤767px) closes the full-screen chat with `minimizeSellerChatPanel()` before `openProduct()`; called from `#sellerChatMessages` click/keydown and `#sellerChatPinned` |
-| `frontend/public/marketplace/app.js` — `openSellerChatImageSendSheet()` | Telegram-style preview sheet (`.chat-photo-sheet`: «បោះបង់» / send) after a photo is picked in `#sellerChatImageInput`; checks JPG/PNG/WEBP and 8 MB; phone Back via `overlayBackGuard()`; styles `.chat-photo-sheet*` in `style.css` |
-| `frontend/public/marketplace/app.js` — `sendSellerChatImage()` | Uploads the photo (`POST /api/seller-chat/conversations/:id/image` in `backend/seller-chat.js`), shows it at once from `state.chatOutbox`, keeps the local copy in `state.chatLocalImages[messageId]` until the stored Telegram-proxy photo loads (no empty flash); called by `openSellerChatImageSendSheet()` |
 | Tests for the rows above | `npm run check`, `npm run translation:scan`; Playwright with mocked `/api/**` (phone 390px / PC 1400px, Colorful / Dark): drawer open/close frames and Back, same-category tap, chat card on phone vs PC, photo sheet and no-blink timeline |
 
 ### Product detail page — function and feature records
@@ -399,17 +385,6 @@ Design rules: Sections 13.21 and 13.24 (phones).
 | `frontend/public/marketplace/houtly-signboard.js` — `[data-support-chat]` | `data-about` prefills the order in the Admin chat |
 | `frontend/public/marketplace/houtly-signboard.css` — block «Account page» | All styles; the old `.acc2` blue account home was removed from `style.css` |
 | Tests | `npm run check`, `npm run translation:scan`; Playwright with mocked `/api/**`: customer / Admin, with and without orders, 320–1600px, both themes, three languages |
-
-### Shop dashboard «ហាង» tab (phone app style) — function and feature records
-
-| Location | Purpose; caller / route; related files and tests |
-|---|---|
-| `frontend/public/marketplace/index.html` — `#sellerTabShop` (`.sd-si-hero` wraps cover, logo, `#sellerShopStats`, `#sellerShopKpis`; `#sellerShopFields`; `.sd-si-acts` with `[data-sd-view-shop]` / `[data-sd-share-shop]`) | «គ្រប់គ្រងហាង» → «ហាង»: one shop card (cover, logo, name, ★ rating, three numbers), «ព័ត៌មានហាង» rows, «មើលហាង» / «ចែករំលែកហាង» |
-| `frontend/public/marketplace/app.js` — `renderSellerHead()` (phone `#sellerHeadShop`) | Phone header is the page title «គ្រប់គ្រងហាង» + verify link (unverified) + share + add (`[data-sd-add]`); the shop is no longer repeated above the tabs. PC sidebar `#sellerSideShop` unchanged |
-| `app.js` — `renderSellerShopFields()`, `SHOP_FIELDS`, `state.sellerShopKpi` (set in `renderSeller()` from `/api/vendor/overview`) | Renders name/meta (`.sd-si-statline` on PC, `.sd-si-rate` on phone), KPI tiles and one row per field with `[data-si-edit]` (whole row opens the editor; ✏️ stays on PC; the name row shows on PC only while editing). Keyboard Enter/Space on a row; save via `saveSellerShopProfile()` → `PATCH /api/vendor/profile` (unchanged) |
-| `app.js` — seller dashboard click handler (`#sellerShareShop, [data-sd-share-shop]`, `#sellerViewShop, [data-sd-view-shop]`) | Share sheet / open own storefront |
-| `frontend/public/marketplace/style.css` — block ««គ្រប់គ្រងហាង» → «ហាង» (phone)» at the end | ≤760px card layout, tap rows, outline action buttons, hides the site footer on `#view-seller` (`body:has(#view-seller.active) > footer`); ≥761px only hides the phone-only parts. No `!important` |
-| Tests | `npm run check`, `npm run translation:scan`; Playwright (mocked `/api/**`): phone 390, PC 1366; Colorful / Dark; row edit + cancel, PC name ✏️; unverified shop «ការប្រកាស» tab; EN / 中文 switch |
 
 ### Phone home (≤640px): blocks without boxes, hiding header row — function and feature records
 
@@ -491,9 +466,9 @@ server.js is the Express + Next.js integration point. It initializes middleware,
 | File | Responsibility |
 |---|---|
 | server.js | Server bootstrap, shared middleware, auth/admin/vendor helpers, Telegram media upload/proxy, core Marketplace APIs, Next.js integration and module registration |
-| account-home.js | Buyer account home, saved delivery addresses and followed shops; /api/me/addresses, /api/me/follows, /api/me/account-home |
+| account-home.js | Buyer account home and saved delivery addresses; /api/me/addresses, /api/me/account-home |
+| notices.js | Account notices (🔔) about removed posts; /api/me/notices* |
 | inventory.js | Private shop stock locations/items/levels/movements/history/transfers/team/invites; /api/inventory/* |
-| moderation.js | Admin moderation search/reports/delete/unblock and user notices; /api/admin/moderation/* and /api/me/notices* |
 | my-posts.js | Removed from backend source; `/api/my-posts*` is not registered. Historical tables/data/migrations are retained |
 | post-bot.js | Separate Telegram bot for Admin posting only; `GET /api/admin/post-bot`, `POST /api/post-bot/webhook` (Section 13.20) |
 | order-bot.js | Separate Telegram order-notification bot linking/preferences/webhook; /api/me/order-bot* and /api/order-bot/webhook |
@@ -507,16 +482,15 @@ server.js is the Express + Next.js integration point. It initializes middleware,
 | Module | Endpoint family |
 |---|---|
 | Inventory | /api/inventory/* — locations, items, movements, levels, history, transfers, lookup, team and invitations |
-| Seller chat | Retired from Houtly runtime; legacy tables/migrations/source retained without active API registration |
 | Support chat | /api/chat* and /api/admin/chats* — support messages, archives and Admin conversations |
 | Product Studio | /api/admin/product-studio, /api/admin/product-studio/upload, /api/admin/product-studio/:id/rollback |
-| Moderation | /api/admin/moderation/* and /api/me/notices* |
+| Notices | /api/me/notices* |
 | Owner posts | Retired from Houtly runtime; legacy source/data retained without active API registration |
-| Buyer account | /api/me/addresses*, /api/me/follows and /api/me/account-home |
+| Buyer account | /api/me/addresses* and /api/me/account-home |
 | Order bot | /api/me/order-bot* and /api/order-bot/webhook |
 | Shopping assistant | /api/assistant/chat |
 
-Core Marketplace APIs (products, categories, listings, vendors, orders, offers, reviews, saved items, branding/config, Telegram account/login/media and Admin management) remain in backend/server.js. Exact route inventory changes over time; search the current declaration and inspect its middleware, handler and database objects.
+Core Marketplace APIs (products, categories, listings, orders, reviews, saved items, branding/config, Telegram account/login/media and Admin management) remain in backend/server.js. Exact route inventory changes over time; search the current declaration and inspect its middleware, handler and database objects.
 
 Backend workspace files also include backend/package.json and backend/.env.example. The latter is a variable-name template only. Never copy real secrets into docs or commits.
 
@@ -1218,7 +1192,7 @@ Asked with «ឆែកកូដណាដែលមិនប្រើហើយល�
 
 - Removed: functions nothing calls (`app.js`), translation sentences found nowhere in the code, the `phsar-*.svg` icons, and style rules whose class or id no script or page can produce. `backend` `npm run check` lists the files that exist.
 - **Rule for removing styles or functions:** delete only what is proved unused; when in doubt keep it. A class built from parts (`'is-' + x`, `toast--${type}`) counts as used for the whole prefix.
-- Not decided: the code of retired features that is still wired in (seller dashboard, property and others) and server routes with no caller in the site. Telegram webhooks are called from outside; never treat them as unused.
+- The old marketplace code that was still wired in is removed (13.64). Telegram webhooks are called from outside; never treat them as unused.
 
 ## 13.47 Limits per account (owner 2026-12-25)
 
@@ -1361,3 +1335,12 @@ Approved («អនុញ្ញាត backend»). No table or SQL change.
 - **Unknown category:** a media rule that sets `display` beats the `hidden` attribute; `category-page.css` restores it for the product layout.
 - **A save that fails in part says so:** a failed category / details save is no longer only logged while the form reports success.
 - **Another account, or none,** clears the addresses, orders and viewed list kept in memory.
+
+## 13.64 Old marketplace features removed (2026-12-26)
+
+The owner approved («ឆែកមុខងារដែរសល់ពី marketplace ចាស់ ត្រូវលុបចោល»). Code only: no table, row, migration or Telegram file was deleted.
+
+- **Removed from the site:** storefront and follow, price offers, buyer-to-seller chat screens, seller registration and dashboard, property / job listing views, the old My Posts editor, Admin «ពិនិត្យការផុស» and seller applications, with their styles and translations. Old `seller` / `store` views open the home page.
+- **Removed from the server:** the routes of those screens (shop videos, vendors, offers, listing reports, vendor orders, supplier products, gallery candidates, moderation), the Shorts cleanup timer and the offer notification. `moderation.js` is replaced by `notices.js`: people can still read old notices about removed posts.
+- **Kept on purpose:** the Houtly vendor record (every product belongs to it), shop ratings and reviews, `/api/listing-saves` (saving a product), Telegram webhooks, the shopping assistant and chat archive routes (no caller in the site; not marketplace features, owner not asked to remove).
+- The database columns `notify_offers`, `posting_blocked_at` and the old tables stay unused. Do not bring these features back without a new owner request.

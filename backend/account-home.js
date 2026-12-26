@@ -1,7 +1,6 @@
-// Buyer account: saved delivery addresses, followed shops, and the account home
-// (reviews already written + new products from followed shops).
-// Table: supabase/migrations/20261207140000_buyer_addresses.sql (buyer_addresses). Follows use shop_follows.
-export function registerAccountHomeRoutes(app, { supabase, authenticate, productMaxAgeMs, mediaProxyUrl }) {
+// Buyer account: saved delivery addresses and the account home (reviews already written).
+// Table: supabase/migrations/20261207140000_buyer_addresses.sql (buyer_addresses).
+export function registerAccountHomeRoutes(app, { supabase, authenticate }) {
   const fail = (res, status, message) => res.status(status).json({ error: message });
   const clean = (value, max = 500) => String(value ?? '').trim().slice(0, max);
   const missingTable = error => ['42P01', 'PGRST205'].includes(error?.code);
@@ -66,44 +65,10 @@ export function registerAccountHomeRoutes(app, { supabase, authenticate, product
     res.json({ data: (await listAddresses(req.user.id)).data });
   });
 
-  // ---- Followed shops ----
-  const publicSince = () => new Date(Date.now() - productMaxAgeMs).toISOString();
-  async function followedVendors(userId) {
-    const { data, error } = await supabase.from('shop_follows').select('vendor_id,created_at,vendors(id,store_name,store_logo_file_id,public_shop_id,status,store_location)').eq('user_id', userId).order('created_at', { ascending: false });
-    if (error) { if (!missingTable(error)) console.error('Follows read failed:', error.message); return []; }
-    return (data || []).filter(row => row.vendors && row.vendors.status !== 'blocked');
-  }
-  app.get('/api/me/follows', authenticate, async (req, res) => {
-    const rows = await followedVendors(req.user.id);
-    const ids = rows.map(r => r.vendor_id);
-    const counts = new Map(), fresh = new Map();
-    if (ids.length) {
-      const { data: products } = await supabase.from('products').select('vendor_id,created_at').in('vendor_id', ids).eq('status', 'active').gte('renewed_at', publicSince()).limit(5000);
-      const weekAgo = Date.now() - 7 * 864e5;
-      (products || []).forEach(p => {
-        counts.set(p.vendor_id, (counts.get(p.vendor_id) || 0) + 1);
-        if (new Date(p.created_at).getTime() >= weekAgo) fresh.set(p.vendor_id, (fresh.get(p.vendor_id) || 0) + 1);
-      });
-    }
-    res.set('Cache-Control', 'no-store');
-    res.json({ data: rows.map(r => ({ ...r.vendors, store_logo_url: r.vendors.store_logo_file_id && mediaProxyUrl ? mediaProxyUrl(r.vendors.store_logo_file_id) : null, verified: r.vendors.status === 'approved', followed_at: r.created_at, product_count: counts.get(r.vendor_id) || 0, new_count: fresh.get(r.vendor_id) || 0 })) });
-  });
-
-  // ---- Account home: which completed orders still need a review + new products from followed shops ----
+  // ---- Account home: which completed orders still need a review ----
   app.get('/api/me/account-home', authenticate, async (req, res) => {
-    const [reviewsRes, follows] = await Promise.all([
-      supabase.from('seller_reviews').select('vendor_id,order_id').eq('buyer_id', req.user.id),
-      followedVendors(req.user.id)
-    ]);
-    const ids = follows.map(r => r.vendor_id);
-    let fresh = [];
-    if (ids.length) {
-      const { data } = await supabase.from('products')
-        .select('id,title,price,original_price,stock,stock_quantity,vendor_id,created_at,product_images(id,file_id,image_url,sort_order),vendors(store_name,status)')
-        .in('vendor_id', ids).eq('status', 'active').gte('renewed_at', publicSince()).order('created_at', { ascending: false }).limit(8);
-      fresh = data || [];
-    }
+    const { data } = await supabase.from('seller_reviews').select('vendor_id,order_id').eq('buyer_id', req.user.id);
     res.set('Cache-Control', 'no-store');
-    res.json({ data: { reviewed: reviewsRes.data || [], follows_count: follows.length, new_from_follows: fresh } });
+    res.json({ data: { reviewed: data || [] } });
   });
 }
