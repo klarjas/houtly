@@ -5048,7 +5048,7 @@ function renderCategoryNav() {
   // Bring the chosen one into sight inside the row (phones swipe it).
   if (root.dataset.shown !== sub) {
     const row = root.firstElementChild, chosen = row.querySelector('[aria-pressed="true"]');
-    if (chosen && row.clientWidth) { row.scrollTo({ left: chosen.offsetLeft - (row.clientWidth - chosen.offsetWidth) / 2, behavior: root.dataset.shown && !prefersReducedMotion() ? 'smooth' : 'instant' }); root.dataset.shown = sub; }
+    if (chosen && row.clientWidth) { row.scrollTo({ left: sub === 'all' ? 0 : chosen.offsetLeft - (row.clientWidth - chosen.offsetWidth) / 2, behavior: root.dataset.shown && !prefersReducedMotion() ? 'smooth' : 'instant' }); root.dataset.shown = sub; }
   }
   const back = $('hcCategoryBack');
   if (back) back.textContent = '← ទំព័រដើម';
