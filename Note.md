@@ -1307,3 +1307,7 @@ Approved («អនុញ្ញាត»). Backend change included; no table, colu
 ## 13.56 Owner decision — clearer buttons on the product photo (2026-12-26)
 
 Approved («Yes»). On phones the back, save and share buttons over the product photo have a 10% black pill (was 40%) with an 8px blur; the icons carry a small shadow so they still show on white photos. CSS only (`style.css`, `.k24-overlay`).
+
+## 13.57 Owner decision — three home categories per row on phones (2026-12-26)
+
+Approved («អនុញ្ញាត»). The phone home categories are three per row (was four) with 82px pictures (was 62px), showing up to nine. PC is unchanged. CSS only.

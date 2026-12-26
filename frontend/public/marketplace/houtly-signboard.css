@@ -669,10 +669,10 @@ html[data-theme] body #view-home .hs-shelf .hs-see-all { margin-left: auto; }
   html[data-theme] body #view-home :is(.hs-cats, .hs-shelf) h2 { font-size: 19px; }
   .hs-shelf { margin: 24px 0 8px; }
   .hs-tiles { margin-top: 4px; }
-  .hs-small { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 6px; margin: 0; padding: 0; overflow: visible; }
+  .hs-small { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 6px; margin: 0; padding: 0; overflow: visible; }
   .hs-small button { align-content: start; gap: 4px; padding: 2px 0; font-size: 13px; }
-  .hs-small button:nth-child(n + 9) { display: none; }
-  .hs-small :is(svg, .hs-cat-img) { width: 62px; height: 62px; }
+  .hs-small button:nth-child(n + 10) { display: none; }
+  .hs-small :is(svg, .hs-cat-img) { width: 82px; height: 82px; }
   .hs-small button > span:last-child { display: -webkit-box; overflow: hidden; width: 100%; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.6; }
 }
 
