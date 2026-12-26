@@ -1846,6 +1846,8 @@ html[data-theme] body:not(#hs) > .hs-foot > .shell > p { margin: 0; color: var(-
   .hs-foot-cols { position: relative; z-index: 1; grid-template-columns: repeat(5, auto); gap: 20px 24px; }
   /* Three columns have a fifth row; the footer sign rises beside it so no empty band is left (owner 2026-12-26). */
   html[data-theme] body:not(#hs) > .hs-foot > .shell { margin-top: -30px; }
+  /* The visit column is the short one, so the accepted banks move up under its address. */
+  .hs-foot > .shell > .hs-foot-pay { position: relative; top: -38px; }
 }
 @media (min-width: 768px) and (hover: hover) { .hs-foot-cols :is(a, button):hover { color: var(--hs-accent); text-decoration: underline; text-underline-offset: 4px; } }
 @media (max-width: 767px) {
