@@ -1811,8 +1811,8 @@ html[data-theme] body:not(#hs) > .hs-foot > .shell > p { margin: 0; color: var(-
   .hs-foot-tel { display: flex; align-items: center; gap: 16px; }
   /* Phone and map icons share one 24px column, so the numbers, the street and the button start on one line. */
   .hs-foot-tel > .is-icon { box-sizing: content-box; margin-right: -7px; padding-inline: 2.5px; }
-  /* The pin sits with «មើលផែនទី» (owner 2026-12-26); the street lines up with the phone numbers. */
-  .hs-foot-cols .hs-foot-place p { margin: 0 0 0 33px; }
+  /* The pin sits with «មើលផែនទី» (owner 2026-12-26); the street starts at the left edge with the icons. */
+  .hs-foot-cols .hs-foot-place p { margin: 0; padding-right: 33px; }
   .hs-foot-cols .hs-foot-map { display: flex; align-items: center; gap: 9px; }
   .hs-foot-map > svg { box-sizing: content-box; width: 19px; margin-right: -2px; padding-inline: 2.5px; }
   .hs-foot-cols :is(a, button):active { color: var(--hs-accent); text-decoration: underline; text-underline-offset: 4px; }
