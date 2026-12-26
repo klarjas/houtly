@@ -1742,6 +1742,17 @@ html[data-theme] body:not(#hs) #view-category .category-sort :is(select, .modern
   html[data-theme] body:not(#hs) .hc-cat-row > [aria-pressed="true"] { color: var(--theme-accent); }
   .hc-cat-row > [aria-pressed="true"]::after { content: ""; position: absolute; right: 14px; bottom: 0; left: 14px; height: 2px; border-radius: 2px; background: var(--theme-accent); }
   html[data-theme] body:not(#hs) #view-category #categoryResultsBar { margin: 0; padding: 4px 0; border-bottom: 0; }
+  /* Four categories fill the screen, and «ទាំងអស់» is a word beside the way back (owner 2026-12-26). */
+  .hc-category-nav { position: relative; }
+  html[data-theme] body:not(#hs) .hc-cat-row { position: static; }
+  html[data-theme] body:not(#hs) .hc-cat-row > button { flex: 0 0 25%; min-width: 0; }
+  html[data-theme] body:not(#hs) .hc-cat-row :is(svg, .hs-cat-img) { width: 66px; height: 66px; }
+  /* Long names take a second line instead of being cut; every name keeps room for two, so the row never changes height. */
+  html[data-theme] body:not(#hs) .hc-cat-row > button:not(.hc-cat-all) > span:last-child { min-height: calc(2 * 1.6em); white-space: normal; }
+  html[data-theme] body:not(#hs) .hc-cat-row > button.hc-cat-all { position: absolute; right: 0; bottom: 100%; display: flex; align-items: center; min-width: 44px; min-height: 44px; padding: 0; color: var(--theme-heading); font-size: 15px; font-weight: 600; }
+  html[data-theme] body:not(#hs) .hc-cat-row > button.hc-cat-all[aria-pressed="true"] { color: var(--theme-accent); }
+  html[data-theme] body:not(#hs) .hc-cat-row > button.hc-cat-all[aria-pressed="true"]::after { right: 0; bottom: 7px; left: 0; }
+  html[data-theme] body:not(#hs) .hc-cat-row > button.hc-cat-all > span:first-child { display: none; }
 }
 
 /* ---- Admin › គ្រប់គ្រងទំនិញ: three in a row, icons only ---- */

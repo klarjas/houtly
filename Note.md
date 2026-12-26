@@ -1311,3 +1311,7 @@ Approved («Yes»). On phones the back, save and share buttons over the product 
 ## 13.57 Owner decision — three home categories per row on phones (2026-12-26)
 
 Approved («អនុញ្ញាត»). The phone home categories are three per row (was four) with 82px pictures (was 62px), showing up to nine. PC is unchanged. CSS only.
+
+## 13.58 Owner decision — category page strip on phones (2026-12-26)
+
+Approved («អនុញ្ញាត»). Four categories fill the width with 66px pictures, the rest by swiping. «ទាំងអស់» left the strip and is a word at the top right, in line with «← ទំព័រដើម», underlined while chosen. CSS only; PC is unchanged.
