@@ -1303,3 +1303,7 @@ Approved («អនុញ្ញាត»). Backend change included; no table, colu
 - Tests: `npm run check`, `npm run translation:scan`, `npm run build`, a new post and an edit with a mocked API at 1440 (colorful) and 390px (dark). Not tested against the real database.
 
 **Tick boxes (owner 2026-12-26, «ល្អយកបែបហ្នឹងទាំងអស់»):** every checkbox on the site is a 20px round box with the mark in its middle and no press effect (`style.css`, replacing the old blue square with its splash; the category filter in `category-page.css`). Switches keep their own look. In the Screen form each choice is a soft borderless button holding the box.
+
+## 13.56 Owner decision — clearer buttons on the product photo (2026-12-26)
+
+Approved («Yes»). On phones the back, save and share buttons over the product photo have a 10% black pill (was 40%) with an 8px blur; the icons carry a small shadow so they still show on white photos. CSS only (`style.css`, `.k24-overlay`).

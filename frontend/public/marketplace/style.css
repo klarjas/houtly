@@ -7297,7 +7297,9 @@ html body .k24-detail{display:none}
   html body #view-product .k24-gallery{position:relative;margin-top:0!important}
   html body #view-product .k24-overlay{position:absolute;top:0;right:0;left:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 0;pointer-events:none}
   html body #view-product .k24-overlay > *{pointer-events:auto}
-  html body #view-product .k24-overlay .k24-back,html body #view-product .k24-overlay .k24-icons{border-radius:999px;background:rgba(0,0,0,.4);color:#fff}
+  html body #view-product .k24-overlay .k24-back,html body #view-product .k24-overlay .k24-icons{border-radius:999px;background:rgba(0,0,0,.1);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff}
+  /* The pill is nearly clear (owner 2026-12-26), so the icons carry their own shadow for white photos. */
+  html body #view-product .k24-overlay :is(.k24-back,.k24-icons) svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
   html body #view-product .k24-overlay .k24-icons button{color:#fff}
   html body #view-product .k24-back{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;background:transparent;color:var(--theme-text)}
   html body #view-product .k24-icons{display:flex;align-items:center}
