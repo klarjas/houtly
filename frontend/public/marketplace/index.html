@@ -738,16 +738,6 @@
     </section>
 
     <!-- 3. PUBLIC STORE VIEW -->
-    <section class="view" id="view-store">
-      <div class="shell py-5 sm:py-7">
-        <nav class="mb-4 flex items-center gap-2 text-[11px] text-slate-500">
-          <button type="button" data-view="home" class="font-semibold hover:text-slate-900">ទំព័រដើម</button>
-          <span>/</span>
-          <span class="font-semibold text-slate-800">ហាង</span>
-        </nav>
-        <div id="storefrontContent"></div>
-      </div>
-    </section>
 
     <!-- 4–6. Account, shop, stock and admin pages: in private-views.js, mounted only for people who are signed in -->
     <div hidden data-private-slot="views"></div>
@@ -821,69 +811,8 @@
   <div hidden data-private-slot="forms"></div>
 
   <!-- 4. Offer Modal -->
-  <div aria-hidden="true" class="modal" id="offerModal">
-    <section class="modal-box max-w-[420px] p-6">
-      <div class="mb-5 flex items-start justify-between">
-        <div>
-          <p class="text-[10px] font-bold theme-accent-text">PRICE OFFER</p>
-          <h2 class="mt-1 text-xl font-bold">ស្នើសុំតម្លៃរបស់អ្នក</h2>
-          <p class="mt-1 text-[10px] text-slate-400" id="offerProductName"></p>
-        </div>
-        <button class="close-btn" data-close="offerModal"></button>
-      </div>
-      <form class="space-y-3" id="offerForm">
-        <label class="block"><span class="label">តម្លៃដែលអ្នកចង់ទិញ (USD)</span><input class="field" id="offerAmount" min="0.01" required step="0.01" type="number" /></label>
-        <label class="block"><span class="label">សារជូនអ្នកលក់</span><textarea class="field min-h-[80px]" id="offerMessage" placeholder="សួស្តី ខ្ញុំចាប់អារម្មណ៍លើទំនិញនេះ..."></textarea></label>
-        <button type="submit" class="brand-gradient w-full rounded-full py-3 text-[12px] font-bold text-white">ផ្ញើសំណើតម្លៃ</button>
-      </form>
-    </section>
-  </div>
 
   <!-- 5. Unified Buyer / Seller Chat — Telegram-style side drawer: chat list + conversation -->
-  <div hidden aria-hidden="true" class="modal tg-chat is-empty" id="sellerChatModal">
-    <section class="modal-box tg-shell" aria-label="ឆាតអ្នកទិញ និងអ្នកលក់">
-
-      <!-- Chat list (left column on PC, first screen on phone) -->
-      <aside id="sellerChatInboxPane" class="tg-list">
-        <header class="tg-list-head">
-          <button id="sellerChatArchiveBack" type="button" class="tg-ico" aria-label="ត្រឡប់ទៅប្រអប់សារ" title="ត្រឡប់ទៅប្រអប់សារ" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-          <label class="tg-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="sellerChatSearch" type="search" placeholder="ស្វែងរក" aria-label="ស្វែងរកសន្ទនា" autocomplete="off"></label>
-          <button id="sellerChatClose" type="button" class="tg-ico" aria-label="បង្រួមឆាត" title="បង្រួមឆាត"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-        </header>
-        <div id="sellerChatInboxList" class="tg-rows"><div class="chat-sk-inbox" role="status" aria-label="កំពុងផ្ទុកសារ"><div class="chat-sk-row"><span class="skeleton chat-sk-av"></span><span class="chat-sk-lines"><span class="skeleton" style="width:58%"></span><span class="skeleton" style="width:82%"></span></span></div><div class="chat-sk-row"><span class="skeleton chat-sk-av"></span><span class="chat-sk-lines"><span class="skeleton" style="width:44%"></span><span class="skeleton" style="width:70%"></span></span></div><div class="chat-sk-row"><span class="skeleton chat-sk-av"></span><span class="chat-sk-lines"><span class="skeleton" style="width:66%"></span><span class="skeleton" style="width:52%"></span></span></div><div class="chat-sk-row"><span class="skeleton chat-sk-av"></span><span class="chat-sk-lines"><span class="skeleton" style="width:50%"></span><span class="skeleton" style="width:76%"></span></span></div></div></div>
-      </aside>
-
-      <!-- Conversation -->
-      <div id="sellerChatThread" class="tg-thread">
-        <header class="tg-thread-head">
-          <button id="sellerChatHeaderBack" type="button" class="tg-ico tg-back" aria-label="ត្រឡប់ទៅឆាតទាំងអស់" title="ត្រឡប់ទៅឆាតទាំងអស់"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-          <div id="sellerChatHeaderIdentity" class="tg-who hidden">
-            <div id="sellerChatHeaderAvatar" class="tg-head-av"></div>
-            <span class="tg-who-text"><b id="sellerChatHeaderTitle"></b><small id="sellerChatHeaderStatus"></small></span>
-          </div>
-          <button id="sellerChatMute" type="button" class="tg-ico" aria-label="បិទសំឡេង" aria-pressed="false" title="បិទសំឡេង"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button>
-        </header>
-        <button id="sellerChatPinned" type="button" class="tg-pinned" hidden></button>
-
-        <div class="tg-wall" aria-hidden="true"></div>
-        <div id="sellerChatMessages" class="tg-msgs" aria-live="polite">
-          <p class="tg-hello">ជ្រើសរើសសន្ទនាមួយ ដើម្បីចាប់ផ្ដើម។</p>
-        </div>
-
-        <!-- Dismissible Product Inquiry Draft Banner -->
-        <div id="sellerChatProductBanner" class="seller-chat-draft-product hidden" aria-live="polite"></div>
-
-        <form id="sellerChatForm" class="tg-compose">
-          <div class="tg-field">
-            <textarea id="sellerChatInput" aria-label="សរសេរសារទៅអ្នកលក់" rows="1" maxlength="4000" placeholder="សរសេរសារ…"></textarea>
-            <input id="sellerChatImageInput" aria-label="ជ្រើសរើសរូបភាពសម្រាប់ផ្ញើក្នុងសារ" type="file" accept="image/jpeg,image/png,image/webp" hidden />
-            <button id="sellerChatChooseImage" type="button" class="tg-ico tg-attach" title="ផ្ញើរូបភាព" aria-label="ផ្ញើរូបភាព"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20.5 11.5 12 20a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg></button>
-          </div>
-          <button id="sellerChatSend" class="tg-send" type="submit" aria-label="ផ្ញើសារ" title="ផ្ញើសារ"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6V10l12.6 2-12.6 2z"/></svg></button>
-        </form>
-      </div>
-    </section>
-  </div>
   <!-- Chat with the shop (houtly-chat.js): a customer sees one conversation, an Admin every customer -->
   <div class="modal tg-chat is-empty" id="supportChat" aria-hidden="true">
     <section class="modal-box tg-shell" role="dialog" aria-modal="true" aria-label="ឆាតជាមួយអ្នកលក់">
@@ -913,10 +842,6 @@
 
 
   <!-- Floating Chat Launcher -->
-  <button id="supportChatLauncher" type="button" class="hidden" aria-label="ឆាតអ្នកទិញ និងអ្នកលក់">
-    <span data-nav-icon="chat"></span>
-    <span id="sellerChatUnreadBadge" class="absolute -right-1 -top-1 hidden min-w-5 rounded-full bg-rose-600 px-1.5 py-0.5 text-[9px] font-bold text-white"></span>
-  </button>
 
   <!-- Global YouTube Video Popup: outside hidden marketplace views -->
   <dialog id="homeShortsPopup" class="home-shorts-popup" aria-label="មើលវីដេអូ YouTube">
