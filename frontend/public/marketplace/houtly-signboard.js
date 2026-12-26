@@ -439,7 +439,7 @@
     const theme = $id('menuTheme'), light = document.documentElement.dataset.theme === 'colorful', name = $id('menuLanguageName');
     if (name) name.textContent = { en: 'English', 'zh-CN': '简体中文' }[window.SiteI18n?.locale] || 'ខ្មែរ';
     if (!theme) return;
-    const html = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${light ? MOON : SUN}</svg><span>${esc(T(light ? 'ផ្ទៃងងឹត' : 'ផ្ទៃភ្លឺ'))}</span>`;
+    const html = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${light ? MOON : SUN}</svg><span>${esc(T(light ? 'ផ្ទៃងងឹត' : 'ផ្ទៃភ្លឺ'))}</span>`;
     if (theme.dataset.html !== html) { theme.innerHTML = html; theme.dataset.html = html; }
   }
   $id('menuLanguage')?.addEventListener('click', event => openLanguages(event.currentTarget.getAttribute('aria-expanded') !== 'true'));
