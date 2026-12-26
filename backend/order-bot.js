@@ -163,17 +163,6 @@ export function registerOrderBotRoutes(app, { supabase, authenticate, teamWith =
       await send(buyer.telegram_chat_id, `${icon} <b>${esc(label)}</b> ${shortId(order.id)}${where}`);
     } catch (error) { console.error('Order bot notifyOrderStatus failed:', error.message); }
   }
-  // A buyer made a price offer: tell the seller (only if they turned this on).
-  async function notifyOffer(offer) {
-    if (!configured() || !offer?.vendor_id) return;
-    try {
-      const { data: vendor } = await supabase.from('vendors').select('user_id').eq('id', offer.vendor_id).maybeSingle();
-      const seller = vendor && await linkFor(vendor.user_id);
-      if (!seller?.notify_offers) return;
-      const { data: product } = await supabase.from('products').select('title,price').eq('id', offer.product_id).maybeSingle();
-      await send(seller.telegram_chat_id, `🏷 <b>សំណើតថ្លៃថ្មី</b>\n${esc(product?.title || 'ទំនិញ')} · ${money(product?.price)} → <b>${money(offer.offer_price)}</b>${offer.message ? '\n“' + esc(offer.message) + '”' : ''}`);
-    } catch (error) { console.error('Order bot notifyOffer failed:', error.message); }
-  }
 
   // ---- Account settings ----
   app.get('/api/me/order-bot', authenticate, async (req, res) => {
@@ -183,7 +172,7 @@ export function registerOrderBotRoutes(app, { supabase, authenticate, teamWith =
     res.set('Cache-Control', 'no-store');
     res.json({ data: { configured: configured(), bot_username: name, linked: link ? {
       telegram_username: link.telegram_username, linked_at: link.linked_at,
-      notify_buyer: link.notify_buyer, notify_seller: link.notify_seller, notify_offers: link.notify_offers
+      notify_buyer: link.notify_buyer, notify_seller: link.notify_seller
     } : null } });
   });
   app.post('/api/me/order-bot/connect', authenticate, async (req, res) => {
@@ -199,9 +188,9 @@ export function registerOrderBotRoutes(app, { supabase, authenticate, teamWith =
   });
   app.patch('/api/me/order-bot', authenticate, async (req, res) => {
     const patch = {};
-    ['notify_buyer', 'notify_seller', 'notify_offers'].forEach(key => { if (typeof req.body?.[key] === 'boolean') patch[key] = req.body[key]; });
+    ['notify_buyer', 'notify_seller'].forEach(key => { if (typeof req.body?.[key] === 'boolean') patch[key] = req.body[key]; });
     if (!Object.keys(patch).length) return fail(res, 400, 'Nothing to update');
-    const { data, error } = await supabase.from('order_bot_links').update(patch).eq('user_id', req.user.id).select('notify_buyer,notify_seller,notify_offers').maybeSingle();
+    const { data, error } = await supabase.from('order_bot_links').update(patch).eq('user_id', req.user.id).select('notify_buyer,notify_seller').maybeSingle();
     if (error || !data) return fail(res, 404, 'Telegram មិនទាន់ភ្ជាប់ទេ។');
     res.json({ data });
   });
@@ -302,11 +291,5 @@ export function registerOrderBotRoutes(app, { supabase, authenticate, teamWith =
     } catch (error) { console.error('Order bot webhook failed:', error.message); }
   });
 
-  // Important account notices (e.g. a post removed by admin): sent whenever the account is linked.
-  async function notifyUser(userId, html) {
-    if (!configured() || !userId) return;
-    try { const link = await linkFor(userId); if (link?.telegram_chat_id) await send(link.telegram_chat_id, html); }
-    catch (error) { console.error('Order bot notifyUser failed:', error.message); }
-  }
-  return { notifyOrderPlaced, notifyOrderStatus, notifyOffer, notifyUser };
+  return { notifyOrderPlaced, notifyOrderStatus };
 }

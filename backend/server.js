@@ -3678,7 +3678,7 @@ app.delete('/api/products/:id/images/:imageId', authenticate, async (req, res) =
 });
 
 
-// Marketplace user data: wishlist, seller trust, offers and seller performance.
+// Saved products and shop reviews.
 app.get('/api/saved', authenticate, async (req, res) => {
   const { data, error } = await supabase.from('saved_products')
     .select('id,created_at,products!inner(id,title,description,price,stock,stock_quantity,category,location,condition,view_count,vendor_id,renewed_at,product_images(id,file_id,image_url,sort_order),vendors!inner(id,store_name,status,store_logo_file_id))')

@@ -793,7 +793,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "អ្នកបានវាយតម្លៃការបញ្ជាទិញដែលមានរួចហើយ។": { 'zh-CN': "您已评价过现有订单。", en: "You have already reviewed an existing order." },
   "អាចវាយតម្លៃបានក្រោយពេលការបញ្ជាទិញពីហាងនេះត្រូវបានបញ្ចប់។": { 'zh-CN': "该店铺订单完成后即可评价。", en: "You can review after an order from this shop is completed." },
   "ទំនិញ": { 'zh-CN': "商品", en: "Product" },
-  "សំណើតថ្លៃ": { 'zh-CN': "议价请求", en: "Price offer" },
   "អ្នកលក់": { 'zh-CN': "卖家", en: "Seller" },
   "អ្នកលក់បានផ្ទៀងផ្ទាត់": { 'zh-CN': "已认证卖家", en: "Verified seller" },
   "ប្រភេទ": { 'zh-CN': "类别", en: "Category" },
@@ -2258,8 +2257,6 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "បញ្ជាក់ការបញ្ជាទិញ · ទទួលយក · កំពុងដឹក · បានបញ្ចប់": { en: "Confirmation · accepted · shipping · completed", 'zh-CN': "下单确认 · 已接受 · 配送中 · 已完成" },
   "ការបញ្ជាទិញថ្មីក្នុងហាងខ្ញុំ": { en: "New orders in my shop", 'zh-CN': "我店铺的新订单" },
   "មានប៊ូតុង «ទទួលយក» ក្នុង Telegram ភ្លាម": { en: "With an «Accept» button right in Telegram", 'zh-CN': "在 Telegram 中直接「接受」" },
-  "សំណើតថ្លៃថ្មី": { en: "New price offers", 'zh-CN': "新的议价" },
-  "ពេលអ្នកទិញស្នើតថ្លៃ": { en: "When a buyer makes an offer", 'zh-CN': "买家议价时" },
   "បើក Bot ក្នុង Telegram": { en: "Open the bot in Telegram", 'zh-CN': "在 Telegram 中打开机器人" },
   "ផ្តាច់": { en: "Disconnect", 'zh-CN': "断开" },
   "តាមដានការបញ្ជាទិញតាម Telegram": { en: "Track orders on Telegram", 'zh-CN': "在 Telegram 跟踪订单" },
@@ -7722,7 +7719,6 @@ async function renderOrderBotCard() {
     <div class="acc-tg-set"${accSheet.kind === 'telegram' ? '' : ' hidden'}>
       ${toggle('notify_buyer', 'ការបញ្ជាទិញរបស់ខ្ញុំ', 'បញ្ជាក់ការបញ្ជាទិញ · ទទួលយក · កំពុងដឹក · បានបញ្ចប់')}
       ${seller ? toggle('notify_seller', 'ការបញ្ជាទិញថ្មីក្នុងហាងខ្ញុំ', 'មានប៊ូតុង «ទទួលយក» ក្នុង Telegram ភ្លាម') : ''}
-      ${seller ? toggle('notify_offers', 'សំណើតថ្លៃថ្មី', 'ពេលអ្នកទិញស្នើតថ្លៃ') : ''}
       <button type="button" class="acc-tg-unlink" data-order-bot-unlink>ផ្តាច់ Telegram</button>
     </div>`
   : `
