@@ -1263,7 +1263,7 @@ html[data-theme] body #view-profile :is(.hs-acc-sheet, .acc-panel) #accSecurityB
 @media (max-width: 374px) { .hs-mini { grid-template-columns: 72px minmax(0, 1fr); gap: 10px; } .hs-mini-img { width: 72px; height: 72px; } .hs-mini-acts { right: 2px; } .hs-mini-acts button { width: 40px; } .hs-mini:has(.hs-mini-heart) .hs-mini-main strong { padding-right: 114px; font-size: 16px; } }
 
 /* ===== Footer on phones: sign, numbers and named contact icons; © and street below (owner 2026-12-23) ===== */
-.hs-foot-links, .hs-foot-info, .hs-foot-street { display: none; }
+.hs-foot-links, .hs-foot-info, .hs-foot-street, .hs-foot-about { display: none; }
 @media (max-width: 767px) {
   html[data-theme] body > footer > .shell { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 6px 10px; padding-block: 14px; }
   html[data-theme] body > footer > .shell > * { margin: 0; }
@@ -1272,6 +1272,11 @@ html[data-theme] body #view-profile :is(.hs-acc-sheet, .acc-panel) #accSecurityB
   html[data-theme] body > footer > .shell > p { grid-area: 2 / 1 / 3 / -1; color: var(--theme-muted); font-size: clamp(9.5px, 3.05vw, 12px); line-height: 20px; white-space: nowrap; }
   html[data-theme] body:not(#hs) > .hs-foot > .shell > .hs-foot-dev { grid-row: 3; margin-top: -6px; }
   html[data-theme] body > footer > .shell > .hs-foot-street { display: block; grid-row: 4; justify-self: start; }
+  /* Phones carry the same hours, working days and shop line as PC, under the street (owner 2026-12-26). */
+  html[data-theme] body > footer > .shell > .hs-foot-about { display: grid; grid-area: 5 / 1 / 6 / -1; justify-items: start; color: var(--foot-ink); }
+  .hs-foot-about .hs-foot-hours { display: flex; align-items: center; min-height: 22px; gap: 7px; font-size: 12px; }
+  .hs-foot-about .hs-foot-hours > svg { width: 15px; height: 15px; margin: 0; padding: 0; }
+  .hs-foot-about-tag { margin-top: 4px; font-size: 12px; font-weight: 600; line-height: 20px; text-wrap: balance; }
   .hs-foot-info { display: grid; justify-items: start; }
   .hs-foot-info a { color: var(--theme-heading); font-size: 14px; font-weight: 600; line-height: 22px; white-space: nowrap; }
   .hs-foot-links { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
@@ -1841,6 +1846,11 @@ html[data-theme] body:not(#hs) > .hs-foot > .shell > p { margin: 0; color: var(-
   .hs-foot > .shell > .hs-foot-pay { grid-column: 3; grid-row: 1; justify-self: end; justify-content: flex-end; }
 }
 @media (min-width: 768px) and (max-width: 1099px) {
+  /* The visit column takes two places, so the category names keep their width. */
+  .hs-foot-cols > section:last-child { grid-column: span 2; }
+  /* The shop line has the whole width above the © line, so it stays on one line. */
+  .hs-foot > .shell > div:first-child { grid-column: 1 / -1; grid-row: 1; }
+  .hs-foot > .shell > div:first-child .hs-foot-tag { max-width: none; }
   /* A tablet column is too narrow for six logos: they take their own row at the bottom. */
   .hs-foot > .shell > .hs-foot-pay { grid-column: 1 / -1; grid-row: 3; justify-self: center; }
 }
@@ -1855,7 +1865,7 @@ html[data-theme] body:not(#hs) > .hs-foot > .shell > p { margin: 0; color: var(-
   html[data-theme] body:not(#hs) > .hs-foot { --foot-sky: 111px; overflow: hidden; box-shadow: 0 60px var(--foot); }
   .hs-foot-sky { width: 760px; margin-left: calc(50% - 319px); }
   html[data-theme] body:not(#hs) > .hs-foot .hs-foot-info a, html[data-theme] body:not(#hs) > .hs-foot .hs-foot-links a { color: var(--foot-ink); }
-  html[data-theme] body:not(#hs) > .hs-foot > .shell > .hs-foot-pay { grid-column: 1 / -1; grid-row: 5; font-size: 12px; }
+  html[data-theme] body:not(#hs) > .hs-foot > .shell > .hs-foot-pay { grid-column: 1 / -1; grid-row: 6; font-size: 12px; }
   .hs-foot-pay > div { gap: 6px; }
   .hs-foot-pay img { width: 36px; height: 22px; }
 }
