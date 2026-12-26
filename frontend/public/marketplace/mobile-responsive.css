@@ -241,13 +241,6 @@
 
   #view-product .product-buy-primary { grid-column: 1 / -1; }
 
-  #view-store .storefront-profile {
-    border-color: var(--mobile-line);
-    background: var(--mobile-surface);
-    color: var(--mobile-text);
-    box-shadow: none;
-  }
-
   #view-seller,
   #view-admin {
     overflow-wrap: anywhere;
@@ -284,13 +277,9 @@
 
   .modal-box input,
   .modal-box select,
-  .modal-box textarea,
-  #sellerChatForm input,
-  #sellerChatForm textarea {
+  .modal-box textarea {
     font-size: 16px;
   }
-
-  #supportChatLauncher { bottom: calc(82px + env(safe-area-inset-bottom)); }
   #toastArea { right: 10px; bottom: calc(78px + env(safe-area-inset-bottom)); }
 }
 
