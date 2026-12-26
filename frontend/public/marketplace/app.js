@@ -7555,7 +7555,7 @@ async function renderAccountOverview() {
   // Each of these fills its own place when it arrives; the page does not wait for them (Note.md 13.41).
   void renderAccountAddress();
   void renderOrderBotCard();
-  void renderAccountFeed(home);
+  void renderAccountFeed();
 }
 async function renderAccountAddress() {
   const root = $('accAddress'); if (!root) return;
@@ -7570,13 +7570,13 @@ async function syncAccountBadges() {
   set('accSavedBadge', (saved || []).length);
 }
 // «សម្រាប់អ្នក»: new items from followed shops first, then the newest products (standard product cards).
-async function renderAccountFeed(home) {
+async function renderAccountFeed() {
   const root = $('accFeed'); if (!root) return;
   if (!state.accountFeed) {
     let rows = [];
     try { rows = (await api('/api/marketplace/listings?limit=20&type=product', { silent: true })).data || []; } catch {}
     const seen = new Set();
-    state.accountFeed = [...(home?.new_from_follows || []), ...rows].filter(p => p && p.id && !seen.has(p.id) && seen.add(p.id)).slice(0, 20);
+    state.accountFeed = rows.filter(p => p && p.id && !seen.has(p.id) && seen.add(p.id)).slice(0, 20);
   }
   const html = state.accountFeed.map(p => productCard(p)).join('');
   root.closest('.hs-acc-feed-wrap').hidden = !html;
