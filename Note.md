@@ -1315,3 +1315,7 @@ Approved («អនុញ្ញាត»). The phone home categories are three per
 ## 13.58 Owner decision — category page strip on phones (2026-12-26)
 
 Approved («អនុញ្ញាត»). Four categories fill the width with 66px pictures, the rest by swiping. «ទាំងអស់» left the strip and is a word at the top right, in line with «← ទំព័រដើម», underlined while chosen. CSS only; PC is unchanged.
+
+## 13.59 Old category select no longer flashes on refresh (2026-12-26)
+
+Approved («អនុញ្ញាត»). While a page loaded, the retired «ប្រភេទទាំងអស់» select (`#searchCategory`) showed for a moment and pushed the search box aside: it was hidden only through the picker that `app.js` builds around it. It is now hidden by CSS from the first picture (`houtly-signboard.css`). The «ប្រភេទ» button in the search box is unchanged. CSS only.
