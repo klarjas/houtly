@@ -1327,3 +1327,7 @@ Approved («អនុញ្ញាត»). Four categories fill the width with 66p
 ## 13.59 The old search category select is deleted (2026-12-26)
 
 While a page loaded, the retired «ប្រភេទទាំងអស់» select showed for a moment and pushed the search box aside: `app.js` still built a second category picker that the signboard header hid. The select, its picker code, styles and two translations are deleted. The one category control in the search box is «ប្រភេទ» (`#hsCategoryBtn`). Submitting an empty search keeps the current category.
+
+## 13.60 «ទាំងអស់» brings the category strip back to its start (2026-12-26)
+
+Approved («អនុញ្ញាត»). On phones, tapping «ទាំងអស់» swiped the strip to its end: `renderCategoryNav()` centres the chosen button, and since 13.58 «ទាំងអស់» stands outside the row. It now goes to the start. A button moved out of a scrolling row must not be used as a scroll target.
