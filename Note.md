@@ -1348,3 +1348,16 @@ Approved («អនុញ្ញាត»). Frontend only; no backend, table or SQL
 - **Phone product bar:** buttons size to their words (`flex: 1 1 auto`), so «ដាក់កន្ត្រក» is whole down to 320px.
 - **Post form:** the three kinds stay on one line; on phones the columns follow the words.
 - Opening the cart or checkout removes a passing «added» message, which covered the totals (`openModal()`).
+
+## 13.63 Faults found in the whole-site bug and security check (2026-12-26)
+
+Approved («អនុញ្ញាត backend»). No table or SQL change.
+
+- **Options must be chosen:** the database function charges the base price when `variant_id` is empty, so `POST /api/orders` now refuses a product with active options sent without one. Keep this check in the server.
+- **Order fields:** name, phone (digits, at least 6) and address are checked in the browser (`checkoutProblem()`) and in the server; spaces alone do not count. Database errors are not shown to buyers as they are.
+- **Uploads:** the right to upload is checked **before** multer reads any file (`requireImageRight`, `requireFinishedOrder`), and member uploads have `uploadLimit`. A new upload route follows the same order.
+- **Sign-in limits** use `visitorKey` like the general limit; `req.ip` behind Cloudflare can be one proxy shared by everyone.
+- **Phone Back** closes the cart and checkout; they share one history step (`BACK_CLOSED_SHEETS` in `openModal()` / `closeModal()`).
+- **Unknown category:** a media rule that sets `display` beats the `hidden` attribute; `category-page.css` restores it for the product layout.
+- **A save that fails in part says so:** a failed category / details save is no longer only logged while the form reports success.
+- **Another account, or none,** clears the addresses, orders and viewed list kept in memory.

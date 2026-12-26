@@ -52,6 +52,8 @@ const accountLimit = (windowMs, limit, error) => rateLimit({ windowMs, limit, st
   skipFailedRequests: true, keyGenerator: req => String(req.user.id), message: { error } });
 const ORDERS_TOO_OFTEN = 'បញ្ជាទិញញឹកញាប់ពេក។ សូមរង់ចាំ ឬទាក់ទងហាងតាមលេខ 010 33 33 38។';
 const orderLimits = [accountLimit(60 * 60 * 1000, 5, ORDERS_TOO_OFTEN), accountLimit(24 * 60 * 60 * 1000, 20, ORDERS_TOO_OFTEN)];
+// Every try counts here: the photos are held in memory whether or not the request succeeds.
+const uploadLimit = rateLimit({ windowMs: 10 * 60 * 1000, limit: 20, standardHeaders: false, legacyHeaders: false, keyGenerator: req => String(req.user.id), message: { error: 'បង្ហោះរូបញឹកញាប់ពេក។ សូមរង់ចាំបន្តិច។' } });
 const chatLimit = accountLimit(60 * 1000, 20, 'ផ្ញើសារញឹកញាប់ពេក។ សូមរង់ចាំមួយនាទី។');
 // Wrong one-time codes in the last 24 hours. Asking for a new code does not clear them.
 const OTP_TOO_MANY = 'វាយលេខកូដខុសច្រើនពេក។ សូមព្យាយាមម្ដងទៀតក្រោយ ២៤ ម៉ោង។';
@@ -64,6 +66,7 @@ function otpWrong(key) {
 
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 20 * 1024 * 1024, files: 10 } });
 const fail = (res, status, message) => res.status(status).json({ error: message });
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 // Stock is an availability flag: in stock (1) until the seller marks it out of stock (0).
 // Accepts booleans, 'in_stock'/'out_of_stock' and legacy counts; missing means in stock.
 // Optional counted stock: null = unlimited; otherwise a whole number >= 0.
@@ -2875,6 +2878,7 @@ async function ensureTelegramWebhook(req) {
   });
 }
 const telegramOtpLimiter = rateLimit({
+  keyGenerator: visitorKey,
   windowMs: 10 * 60 * 1000,
   limit: 5,
   standardHeaders: 'draft-8',
@@ -2930,6 +2934,7 @@ app.get('/api/me/telegram', authenticate, async (req, res) => {
 });
 
 const telegramWidgetLinkLimiter = rateLimit({
+  keyGenerator: visitorKey,
   windowMs: 15 * 60 * 1000,
   limit: 8,
   standardHeaders: 'draft-8',
@@ -3195,6 +3200,7 @@ app.post('/api/telegram/webhook', async (req, res) => {
 });
 
 const telegramLoginLimiter = rateLimit({
+  keyGenerator: visitorKey,
   windowMs: 10 * 60 * 1000,
   limit: 5,
   standardHeaders: 'draft-8',
@@ -3224,6 +3230,7 @@ app.post('/api/auth/telegram/login/start', telegramLoginLimiter, async (req, res
 });
 
 const telegramWidgetLoginLimiter = rateLimit({
+  keyGenerator: visitorKey,
   windowMs: 15 * 60 * 1000,
   limit: 10,
   standardHeaders: 'draft-8',
@@ -3403,6 +3410,7 @@ app.post('/api/me/telegram/password-otp', authenticate, telegramOtpLimiter, asyn
 
 
 const recoveryOtpLimiter = rateLimit({
+  keyGenerator: visitorKey,
   windowMs: 15 * 60 * 1000,
   limit: 5,
   standardHeaders: 'draft-8',
@@ -3411,6 +3419,7 @@ const recoveryOtpLimiter = rateLimit({
 });
 
 const adminBootstrapLimiter = rateLimit({
+  keyGenerator: visitorKey,
   windowMs: 15 * 60 * 1000,
   limit: 3,
   standardHeaders: 'draft-8',
@@ -3607,7 +3616,7 @@ app.patch('/api/me/default-location', authenticate, async (req, res) => {
   return res.json({ data: { default_location: data.default_location } });
 });
 
-app.post('/api/me/media', authenticate, upload.single('file'), async (req, res) => {
+app.post('/api/me/media', authenticate, uploadLimit, upload.single('file'), async (req, res) => {
   try {
     const type = clean(req.body.type, 20);
     const file = req.file;
@@ -3952,15 +3961,10 @@ const botShop = {
     return removeProduct(product);
   }
 };
-app.post('/api/products/:id/images', authenticate, upload.array('images', 10), async (req, res) => {
-  const admin = await canFill(req.user.id, req.params.id);
-  const { data: vendor } = await vendorFor(req.user.id);
-  if (!admin) return fail(res, 403, 'Only Houtly administrators can manage product images.');
-  let productQuery = supabase.from('products').select('id').eq('id', req.params.id);
-  // Admins may manage official-store products without owning a separate vendor account.
-  // Non-admin sellers remain strictly scoped to their own vendor ID.
-  if (!admin) return fail(res, 403, 'Only Houtly administrators can manage product images.');
-  const { data: product } = await productQuery.maybeSingle();
+// Before multer: nobody without the right gets a file read into memory.
+const requireImageRight = async (req, res, nextMiddleware) => await canFill(req.user.id, req.params.id) ? nextMiddleware() : fail(res, 403, 'Only Houtly administrators can manage product images.');
+app.post('/api/products/:id/images', authenticate, requireImageRight, upload.array('images', 10), async (req, res) => {
+  const { data: product } = await supabase.from('products').select('id').eq('id', req.params.id).maybeSingle();
   if (!product) return fail(res, 404, 'Product not found');
   const files = req.files || [];
   if (!files.length || files.some(file => imageUploadError(file, 20 * 1024 * 1024))) {
@@ -4264,7 +4268,12 @@ app.get('/api/vendors/:id/ratings', async (req, res) => {
     reviews: (reviews || []).map(({ buyer_id, ...row }) => ({ ...row, buyer_name: buyerNames[buyer_id] || 'អ្នកទិញ', images: imagesByReview[row.id] || [] }))
   } });
 });
-app.post('/api/vendors/:id/reviews', authenticate, upload.array('images', 5), async (req, res) => {
+// A review needs a finished order, so without one no photos are read at all.
+const requireFinishedOrder = async (req, res, nextMiddleware) => {
+  const { data } = await supabase.from('orders').select('id').eq('customer_id', req.user.id).eq('status', 'completed').limit(1);
+  return data?.length ? nextMiddleware() : fail(res, 403, 'Only buyers with completed orders can review a seller');
+};
+app.post('/api/vendors/:id/reviews', authenticate, uploadLimit, requireFinishedOrder, upload.array('images', 5), async (req, res) => {
   const files = req.files || [];
   if (files.length > 5 || files.some(file => imageUploadError(file, 20 * 1024 * 1024))) {
     return fail(res, 400, 'រូបភាពត្រូវជា JPG, PNG ឬ WEBP មិនលើស ៥ រូប និងមិនលើស 10MB ក្នុងមួយរូប។');
@@ -4376,6 +4385,7 @@ app.post('/api/orders', authenticate, ...orderLimits, async (req, res) => {
     quantity: Number(item.quantity)
   })) : [];
   if (!items.length || items.length > 50 || items.some(item => !item.product_id || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 99)) return fail(res, 400, 'Invalid cart items');
+  if (items.some(item => !UUID.test(item.product_id) || (item.variant_id && !UUID.test(item.variant_id)))) return fail(res, 400, 'Invalid cart items');
   const args = {
     p_customer_id: req.user.id,
     p_customer_name: clean(req.body.customer_name, 100),
@@ -4385,10 +4395,21 @@ app.post('/api/orders', authenticate, ...orderLimits, async (req, res) => {
     p_payment_method: clean(req.body.payment_method, 30),
     p_items: items
   };
+  if (args.p_customer_name.length < 2) return fail(res, 400, 'សូមសរសេរឈ្មោះអ្នកទទួល។');
+  if (!/^\+?[0-9០-៩ ()-]+$/.test(args.p_customer_phone) || args.p_customer_phone.replace(/[^0-9០-៩]/g, '').length < 6) return fail(res, 400, 'សូមសរសេរលេខទូរស័ព្ទឱ្យត្រឹមត្រូវ។');
+  if (args.p_delivery_address.length < 5) return fail(res, 400, 'សូមសរសេរអាសយដ្ឋានដឹកជញ្ជូនឱ្យច្បាស់។');
+  // A product with options is priced by the option. Without one the database would charge the base price.
+  const { data: options, error: optionsError } = await supabase.from('product_variants').select('product_id').eq('is_active', true).in('product_id', items.map(item => item.product_id));
+  if (optionsError && !['42P01', 'PGRST205'].includes(optionsError.code)) { console.error('Product options could not be checked:', optionsError.message); return fail(res, 500, 'មិនអាចបញ្ជាទិញបានទេ។ សូមព្យាយាមម្ដងទៀត។'); }
+  const hasOptions = new Set((options || []).map(row => row.product_id));
+  if (items.some(item => !item.variant_id && hasOptions.has(item.product_id))) return fail(res, 400, 'ទំនិញនេះមានជម្រើស។ សូមបើកទំព័រទំនិញ ហើយជ្រើសរើសជម្រើសជាមុន។');
   const { data: orderId, error } = await supabase.rpc('place_marketplace_order', args);
   if (error) {
     console.error('Checkout rejected:', error.message);
-    return fail(res, 400, error.message.replace(/^.*?: /, '').slice(0, 220));
+    // The database answers in English; say it to the buyer in the shop's language.
+    const reason = /out of stock|only \d+ left|stock changed/i.test(error.message) ? 'ទំនិញខ្លះអស់ស្តុក ឬនៅសល់មិនគ្រប់។ សូមពិនិត្យកន្ត្រកម្ដងទៀត។'
+      : /no longer available/i.test(error.message) ? 'ទំនិញខ្លះលែងមានលក់ហើយ។ សូមដកវាចេញពីកន្ត្រក។' : 'មិនអាចបញ្ជាទិញបានទេ។ សូមព្យាយាមម្ដងទៀត។';
+    return fail(res, 400, reason);
   }
   const { data: order } = await supabase.from('orders').select('*,order_items(*,products(title))').eq('id', orderId).single();
   res.status(201).json({ data: order });
