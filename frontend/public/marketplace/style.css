@@ -1380,7 +1380,6 @@ textarea,
 .delivery-location small{font-size:9px;color:#c7ddd7}.delivery-location b{font-size:12px;color:#fff}
 .delivery-pin{font-size:23px;color:#f8d477}
 #searchForm{height:40px;min-width:220px;overflow:hidden;border-radius:6px;background:var(--theme-page);border:1px solid var(--theme-border);gap:0}
-#searchCategory{display:block;align-self:stretch;height:100%;max-width:150px;border:0;border-radius:0;background:#1E3144;color:#FFFFFF;font-size:11px}
 #searchIcon{display:none}
 #searchInput{height:100%;background:var(--theme-page);color:#FFFFFF;font-size:13px}
 #searchBtn{width:46px;height:100%;border:0;border-radius:0;background:var(--theme-accent-strong);color:#FFFFFF}
@@ -1974,12 +1973,6 @@ html, body, body > main {
 #searchForm:focus-within {
   border-color: var(--theme-accent);
   background: var(--theme-surface);
-}
-
-#searchCategory {
-  background: #1E3144;
-  color: #E5F3FC;
-  border-right: 1px solid var(--theme-border);
 }
 
 #searchInput,
@@ -2946,18 +2939,6 @@ html[data-theme="dark"] #view-seller .overflow-hidden.rounded-3xl.bg-white.soft-
   border-color: var(--theme-brand-mid);
   background: var(--theme-surface);
   box-shadow: 0 0 0 3px rgba(49, 98, 130, .18);
-}
-
-#searchForm #searchCategory {
-  height: 34px;
-  align-self: center;
-  padding: 0 11px;
-  border: 0;
-  border-radius: 980px;
-  background: var(--theme-surface-soft);
-  color: var(--theme-text);
-  font-size: 11px;
-  line-height: 1;
 }
 
 #searchForm #searchIcon {
@@ -3964,9 +3945,6 @@ html[data-theme="dark"] #authModal .auth-tab.active {
 }
 
 @media (max-width: 639px) {
-  #searchForm #searchCategory {
-    display: none;
-  }
 
   #searchForm #searchInput {
     flex: 1 1 0%;
@@ -5540,10 +5518,6 @@ body:has(#notificationList > *) #notificationBtn .notification-indicator{display
 .notification-empty{margin:0;padding:18px 4px;color:var(--theme-muted);font-size:12px;text-align:center}
 #notificationList:not(:empty) + .notification-empty{display:none}
 /* Category picker beside search: desktop/tablet only; phones get the full-width search. */
-@media (max-width:639px){
-  html[data-theme] body > header.hd .header-search-group .search-category-picker,
-  html[data-theme] body > header.hd .header-search-group #searchCategory{display:none}
-}
 
 /* Language picker keeps its own look while open/focused (text stays readable in both themes). */
 
@@ -6209,9 +6183,6 @@ html body #propertyListingForm button[type="submit"]{background:transparent!impo
 html body #propertyListingForm [data-close="propertyFormModal"]{border:1px solid var(--theme-border)!important;background:transparent!important;color:var(--theme-text)!important;font-weight:500!important}
 /* Other jobs: salary under the title */
 /* Job detail: small map under the contact list */
-/* Header category menu: room for all categories + ការងារ (no inner scroll) */
-html[data-theme] body > header.hd .search-category-menu{max-height:min(460px,75vh)}
-html[data-theme] body > header.hd .search-category-picker .search-category-menu{max-height:min(480px,80vh)!important}
 
 /* Home: rentals & property — three tiles per row (photo on top); titles blue, prices red */
 /* Home: latest jobs stay a list; poster name on top, next to the photo */

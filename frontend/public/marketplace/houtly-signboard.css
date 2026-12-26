@@ -49,7 +49,6 @@ html[data-theme="dark"] .hs-sign { content: url("/marketplace/icons/houtly-sign-
 html[data-theme] body > header.hd .site-brand-lockup > :is(.site-logo-mark, .min-w-0) { display: none; }
 .hs-badge { width: 52px; height: 52px; }
 .hs-sign { width: 152px; height: 62px; }
-html[data-theme] body > header.hd .search-category-picker { display: none; }
 html[data-theme] body > header.hd .header-search-group { min-width: 0; margin: 0; }
 html[data-theme] body > header.hd .header-search-group #searchForm { min-height: 46px; border: 1px solid var(--hs-line); border-radius: 12px; background: var(--hs-field); }
 html[data-theme] body > header.hd .header-search-group #searchForm:focus-within { border-color: var(--hs-accent); }
