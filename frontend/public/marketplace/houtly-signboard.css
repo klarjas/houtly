@@ -1824,6 +1824,8 @@ html[data-theme] body:not(#hs) > .hs-foot > .shell > p { margin: 0; color: var(-
   html[data-theme] body:not(#hs) > .hs-foot > .shell > p { font-size: 13px; }
   /* The © line stays in the middle whether or not the payment logos are shown (owner 2026-12-26). */
   .hs-foot > .shell > * { grid-row: 1; }
+  /* © and the developer credit sit level with the shop line under the sign (owner 2026-12-26). */
+  .hs-foot > .shell > p { align-self: end; }
   .hs-foot > .shell > p { grid-column: 2; text-align: center; }
   .hs-foot > .shell > p > span { white-space: nowrap; }
   /* The shop's own line under the footer sign (owner 2026-12-26). */
