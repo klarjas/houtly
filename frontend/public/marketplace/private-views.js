@@ -242,28 +242,6 @@
           <div class="admin-telegram-diagnostics-result mt-4" id="telegramDiagnosticsResult" aria-live="polite">ចុច «ពិនិត្យស្ថានភាព» ដើម្បីពិនិត្យការភ្ជាប់ Telegram។</div>
         </div>
             </section>
-            <section class="admin-section-panel" data-admin-panel="moderation" hidden>
-              <label class="ad-search"><span data-icon="search" data-icon-size="18"></span><input id="adminModSearch" type="search" autocomplete="off" placeholder="វាយ ID ហាង ឬកូដផុស..." aria-label="ស្វែងរក ID ហាង ឬកូដផុស" /><button type="button" id="adminModSearchRun" class="ad-search-go">ស្វែងរក</button></label>
-              <p class="ad-hint"><span>ID ហាង ឧ.</span> <code>S-1024</code> · <span>កូដផុស ឧ.</span> <code>P-A1B2C3D4</code> <span>(មាននៅលើទំព័រផុសនីមួយៗ)</span> · <span>ឬឈ្មោះហាង</span></p>
-              <div id="adminModResult" class="ad-mod"></div>
-            </section>
-            <section class="admin-section-panel" data-admin-panel="applications" hidden>
-                  <section hidden class="admin-control-card admin-applications-card" id="adminVendorApplicationsPanel">
-                    <header class="admin-applications-heading">
-                      <span class="admin-applications-icon" aria-hidden="true"><span data-icon="user-check" data-icon-size="20"></span></span>
-                      <div><p>SELLER VERIFICATION</p><h2>ពាក្យស្នើសុំអ្នកលក់</h2><small>ពិនិត្យ និងគ្រប់គ្រងសំណើចុះឈ្មោះអ្នកលក់</small></div>
-                    </header>
-                    <div class="mb-5 grid grid-cols-3 gap-3">
-                      <div class="rounded-2xl bg-white p-4 soft-shadow"><p class="text-[10px] text-slate-500">កំពុងរង់ចាំ</p><b class="mt-1 block text-2xl" id="adminPendingCount">0</b></div>
-                      <div class="rounded-2xl bg-white p-4 soft-shadow"><p class="text-[10px] text-slate-500">បានអនុម័ត</p><b class="mt-1 block text-2xl theme-accent-text" id="adminApprovedCount">0</b></div>
-                      <div class="rounded-2xl bg-white p-4 soft-shadow"><p class="text-[10px] text-slate-500">បានបដិសេធ</p><b class="mt-1 block text-2xl text-rose-600" id="adminRejectedCount">0</b></div>
-                    </div>
-                    <div class="admin-applications-list">
-                      <label class="ad-search ad-app-search"><span data-icon="search" data-icon-size="18"></span><input id="adminAppSearch" type="search" autocomplete="off" placeholder="ស្វែងរក ID ហាង ឈ្មោះ ឬលេខទូរសព្ទ..." aria-label="ស្វែងរកពាក្យស្នើសុំ" /></label>
-                      <div class="space-y-3" id="adminApplications"></div>
-                    </div>
-                  </section>
-            </section>
             <section class="admin-section-panel" data-admin-panel="settings" hidden><div class="st">
               <div class="st-tabs" id="adminSettingsTabs" role="tablist" aria-label="ការកំណត់"></div>
               <div id="adminSettingsList" role="tabpanel"></div>

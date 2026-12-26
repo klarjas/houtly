@@ -10169,9 +10169,6 @@ document.addEventListener('input', event => {
 });
 
 
-function syncReportsBadge(n) {
-  ['adminReportsBadge', 'adminReportsBadgeTab'].forEach(id => { const b = $(id); if (b) { b.textContent = n > 99 ? '99+' : String(n || ''); b.hidden = !n; } });
-}
 
 async function renderAdmin() {
   if (!isStaff()) return;
@@ -10182,35 +10179,10 @@ async function renderAdmin() {
   switchAdminPanel(state.adminPanel || 'products');
   if (can('settings')) loadAdminImageWatermark();
   if (!isAdmin()) return;  // the rest is system and retired panels
-  api('/api/admin/moderation/reports').then(res => syncReportsBadge(res.total || 0)).catch(() => {});
   $('maintenanceToggle').checked = state.maintenanceMode;
   $('maintenanceMessageInput').value = state.maintenanceMessage;
   if ($('buyerSafetyTipsInput')) $('buyerSafetyTipsInput').value = buyerSafetyTips().join('\n');
   loadAdminImageWatermark();
-
-  // All Admin sections are regular panels; edit forms use their own focused dialogs.
-  // First load: shimmer skeleton on the counters and the list instead of «0» / an empty list.
-  if (!state.adminVendors) {
-    ['adminPendingCount', 'adminApprovedCount', 'adminRejectedCount'].forEach(id => { const n = $(id); if (n) n.innerHTML = '<span class="skeleton ad-sk-num"></span>'; });
-    const list = $('adminApplications');
-    if (list) list.innerHTML = '<div class="ad-loading" role="status" aria-label="កំពុងផ្ទុក...">' + '<span class="skeleton"></span>'.repeat(3) + '</div>';
-  }
-  try {
-    const res = await api('/api/admin/vendors');
-    const vendors = res.data || [];
-    $('adminPendingCount').textContent = vendors.filter((v) => v.status === 'pending' && v.docs_ready).length;
-    $('adminApprovedCount').textContent = vendors.filter((v) => v.status === 'approved').length;
-    $('adminRejectedCount').textContent = vendors.filter((v) => ['rejected', 'blocked'].includes(v.status)).length;
-    state.adminVendors = vendors;
-    document.querySelectorAll('[data-admin-pending-badge]').forEach(badge => { const n = vendors.filter(v => v.status === 'pending' && v.docs_ready).length; badge.textContent = n; badge.hidden = !n; });
-  } catch (e) {
-    const message = e?.message || 'មិនអាចផ្ទុកទិន្នន័យអ្នកគ្រប់គ្រងបានទេ។';
-    const applications = $('adminApplications');
-    if (applications) applications.innerHTML = '<p class="ad-empty is-error">' + esc(message) + '</p>';
-    ['adminPendingCount', 'adminApprovedCount', 'adminRejectedCount'].forEach(id => { const n = $(id); if (n?.querySelector('.skeleton')) n.textContent = '—'; });
-    state.adminLoadedFor = null;
-    toast('មិនអាចផ្ទុកអ្នកគ្រប់គ្រង៖ ' + message, 'error');
-  }
 }
 
 /* --------------------------------------------------------------------------
@@ -12566,7 +12538,6 @@ function bindEvents() {
     }
   });
   
-  $('adminApplications')?.addEventListener('click', async (e) => { const b = e.target.closest('[data-admin-review]'); if (!b) return; try { await api('/api/admin/vendors/' + encodeURIComponent(b.dataset.id), { method: 'PATCH', body: JSON.stringify({ status: b.dataset.adminReview }) }); await renderAdmin(); toast('បានធ្វើបច្ចុប្បន្នភាពពាក្យស្នើសុំ។'); } catch (err) { toast(err.message || 'មិនអាចពិនិត្យពាក្យស្នើសុំបានទេ។', 'error'); } });
 
   // Open chat images in an in-page lightbox; never navigate to a new tab.
   // Telegram-style: picking a photo opens a preview sheet (Cancel / Send); the photo never sits in the text box.
