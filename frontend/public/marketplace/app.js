@@ -2090,6 +2090,27 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "អ្នកត្រូវចូលគណនីម្តងទៀត ដើម្បីមើលការបញ្ជាទិញ និងទំនិញដែលបានរក្សាទុក។": { en: "You will need to sign in again to see your orders and saved items.", 'zh-CN': "您需要重新登录才能查看订单和收藏的商品。" },
   "នៅបន្ត": { en: "Stay", 'zh-CN': "留在此处" },
   "ទំនិញដែលអ្នកបើកមើល នឹងបង្ហាញនៅទីនេះ។": { en: "Items you open will appear here.", 'zh-CN': "您浏览过的商品会显示在这里。" },
+  "ព័ត៌មានទិញ": { en: "Buying information", 'zh-CN': "购买须知" },
+  "របៀបបញ្ជាទិញ": { en: "How to order", 'zh-CN': "如何下单" },
+  "មើលលើផែនទី": { en: "View on map", 'zh-CN': "在地图上查看" },
+  "Houtly Shop មានអ៊ុតតួ និងស្ក្រីន Laptop Phone": { en: "Houtly Shop: skins and screen films for laptops and phones", 'zh-CN': "Houtly Shop：笔记本电脑和手机贴膜及屏幕保护膜" },
+  "ពិនិត្យម៉ូដែល និងទំហំឧបករណ៍របស់អ្នក រួចដាក់ទំនិញក្នុងកន្ត្រក។": { en: "Check your device model and size, then add the item to the cart.", 'zh-CN': "确认设备型号和尺寸，然后将商品加入购物车。" },
+  "ដាក់ព័ត៌មាន": { en: "Enter your details", 'zh-CN': "填写信息" },
+  "ដាក់អាសយដ្ឋាន និងលេខទូរស័ព្ទឱ្យត្រឹមត្រូវ ហើយជ្រើសវិធីទូទាត់។": { en: "Enter your address and phone number correctly and choose how to pay.", 'zh-CN': "请正确填写地址和电话号码，并选择付款方式。" },
+  "ហាងពិនិត្យស្តុកមុនរៀបចំទំនិញ។ បើអស់ស្តុក ឬតម្លៃខុស ហាងនឹងទាក់ទងអ្នក។": { en: "The shop checks stock before preparing your order. If an item is out of stock or a price is wrong, the shop will contact you.", 'zh-CN': "本店备货前会检查库存。如缺货或价格有误，本店会与您联系。" },
+  "ទទួលទំនិញ": { en: "Receive the order", 'zh-CN': "收货" },
+  "សូមពិនិត្យទំនិញពេលទទួល។": { en: "Please check the items when you receive them.", 'zh-CN': "收货时请检查商品。" },
+  "ថ្លៃដឹក": { en: "Delivery fee", 'zh-CN': "运费" },
+  "ថ្លៃដឹក និងពេលវេលាអាស្រ័យលើទីតាំង ហាងនឹងប្រាប់អ្នកមុនផ្ញើ។": { en: "The fee and time depend on your location. The shop will tell you before sending.", 'zh-CN': "运费和时间视地点而定，发货前本店会告知您。" },
+  "បង់ប្រាក់ពេលទំនិញដល់ដៃអ្នក។": { en: "Pay when the goods reach you.", 'zh-CN': "收到商品时付款。" },
+  "សូមពិនិត្យឈ្មោះអ្នកទទួលមុនផ្ទេរ។ ហាងមិនដែលសុំពាក្យសម្ងាត់ ឬលេខកូដ OTP របស់អ្នកទេ។": { en: "Check the recipient's name before you transfer. The shop never asks for your password or OTP code.", 'zh-CN': "转账前请核对收款人姓名。本店绝不会索要您的密码或 OTP 验证码。" },
+  "ពេលទទួលទំនិញ": { en: "When you receive it", 'zh-CN': "收货时" },
+  "សូមពិនិត្យទំនិញពេលទទួល។ បើខុស ឬខូច សូមផ្ញើរូបមកហាងឱ្យបានឆាប់។": { en: "Check the items when you receive them. If something is wrong or damaged, send the shop a photo soon.", 'zh-CN': "收货时请检查商品。如有错误或损坏，请尽快向本店发送照片。" },
+  "ការធានាអនុវត្តតាមអ្វីដែលសរសេរលើទំព័រទំនិញ។": { en: "The warranty is as written on the product page.", 'zh-CN': "保修以商品页面的说明为准。" },
+  "ស្កុត និងស្ក្រីន": { en: "Skins and screen films", 'zh-CN': "贴膜和屏幕保护膜" },
+  "អេក្រង់ការពារ និងស្កុតដែលបិទរួច មិនអាចប្តូរបានទេ លើកលែងតែខូចពីហាង។": { en: "Screen films and skins cannot be exchanged once applied, unless the shop damaged them.", 'zh-CN': "屏幕保护膜和贴膜一经贴上不可更换，本店造成的损坏除外。" },
+  "ម៉ោងបើក៖ ៨:០០ ព្រឹក – ៦:០០ ល្ងាច": { en: "Open 8:00 AM – 6:00 PM", 'zh-CN': "营业时间：上午 8:00 – 下午 6:00" },
+  "អភិវឌ្ឍដោយ": { en: "Developed by", 'zh-CN': "网站开发" },
   "រក្សាសិទ្ធិដោយ ហ៊ួត លី": { en: "Hout Ly", 'zh-CN': "发利 版权所有" },
   "ផ្លូវកម្ពុជាក្រោម St.128 ហួសស្តុប DN ~250m": { en: "St. 128, ~250 m past DN lights", 'zh-CN': "128路，过DN红绿灯约250米" },
   "ផែនទី (Google Maps)": { en: "Map (Google Maps)", 'zh-CN': "地图（Google Maps）" },
@@ -10801,14 +10822,34 @@ const SITE_TERMS = [
   ['ពេលទទួល និងការធានា', 'សូមពិនិត្យទំនិញពេលទទួល។ បើខុស ឬខូច សូមផ្ញើរូបមកហាងឱ្យបានឆាប់។ ការធានាអនុវត្តតាមអ្វីដែលសរសេរលើទំព័រទំនិញ។ អេក្រង់ការពារ និងស្កុតដែលបិទរួច មិនអាចប្តូរបានទេ លើកលែងតែខូចពីហាង។'],
   ['ឯកជនភាព', 'ហាងប្រើឈ្មោះ លេខទូរស័ព្ទ និងអាសយដ្ឋានរបស់អ្នក សម្រាប់ការបញ្ជាទិញ ដឹកជញ្ជូន និងទាក់ទងអ្នកប៉ុណ្ណោះ។ ហាងមិនលក់ព័ត៌មានរបស់អ្នកទេ។']
 ];
-function openRules({ agree = false } = {}) {
+// The footer's «ព័ត៌មានទិញ» pages. Only what checkout and the terms already promise.
+const SITE_HELP = {
+  order: ['របៀបបញ្ជាទិញ', [
+    ['ជ្រើសទំនិញ', 'ពិនិត្យម៉ូដែល និងទំហំឧបករណ៍របស់អ្នក រួចដាក់ទំនិញក្នុងកន្ត្រក។'],
+    ['ដាក់ព័ត៌មាន', 'ដាក់អាសយដ្ឋាន និងលេខទូរស័ព្ទឱ្យត្រឹមត្រូវ ហើយជ្រើសវិធីទូទាត់។'],
+    ['បញ្ជាក់ការបញ្ជាទិញ', 'ហាងពិនិត្យស្តុកមុនរៀបចំទំនិញ។ បើអស់ស្តុក ឬតម្លៃខុស ហាងនឹងទាក់ទងអ្នក។'],
+    ['ទទួលទំនិញ', 'សូមពិនិត្យទំនិញពេលទទួល។']]],
+  delivery: ['ការដឹកជញ្ជូន', [
+    ['ក្នុងក្រុង', '១ ថ្ងៃ'],
+    ['តាមបណ្តាលខេត្ត', 'យូរបំផុត ២ ថ្ងៃ'],
+    ['ថ្លៃដឹក', 'ថ្លៃដឹក និងពេលវេលាអាស្រ័យលើទីតាំង ហាងនឹងប្រាប់អ្នកមុនផ្ញើ។']]],
+  warranty: ['ការធានា', [
+    ['ពេលទទួលទំនិញ', 'សូមពិនិត្យទំនិញពេលទទួល។ បើខុស ឬខូច សូមផ្ញើរូបមកហាងឱ្យបានឆាប់។'],
+    ['ការធានា', 'ការធានាអនុវត្តតាមអ្វីដែលសរសេរលើទំព័រទំនិញ។'],
+    ['ស្កុត និងស្ក្រីន', 'អេក្រង់ការពារ និងស្កុតដែលបិទរួច មិនអាចប្តូរបានទេ លើកលែងតែខូចពីហាង។']]],
+  payment: ['ការទូទាត់', [
+    ['ទូទាត់ពេលទទួលទំនិញ', 'បង់ប្រាក់ពេលទំនិញដល់ដៃអ្នក។'],
+    ['KHQR / ផ្ទេរប្រាក់តាមធនាគារ', 'សូមពិនិត្យឈ្មោះអ្នកទទួលមុនផ្ទេរ។ ហាងមិនដែលសុំពាក្យសម្ងាត់ ឬលេខកូដ OTP របស់អ្នកទេ។']]]
+};
+function openRules({ agree = false, topic = '' } = {}) {
+  const [heading, rows] = SITE_HELP[topic] || ['លក្ខខណ្ឌប្រើប្រាស់', SITE_TERMS];
   let sheet = $('rulesSheet');
   if (!sheet) { sheet = document.createElement('div'); sheet.id = 'rulesSheet'; sheet.className = 'rules-sheet'; sheet.hidden = true; document.body.appendChild(sheet); }
   sheet.innerHTML = `<div class="rules-dim" data-rules-close></div>
     <section class="rules-box" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
-      <header class="rules-head"><span class="rules-icon">${ic('shield', 22)}</span><span class="rules-title"><b id="rulesTitle">លក្ខខណ្ឌប្រើប្រាស់</b><small>សម្រាប់អតិថិជនរបស់ហាង Houtly</small></span><button type="button" class="rules-x" data-rules-close aria-label="បិទ" title="បិទ">${ic('x', 20)}</button></header>
+      <header class="rules-head"><span class="rules-icon">${ic('shield', 22)}</span><span class="rules-title"><b id="rulesTitle">${esc(heading)}</b><small>សម្រាប់អតិថិជនរបស់ហាង Houtly</small></span><button type="button" class="rules-x" data-rules-close aria-label="បិទ" title="បិទ">${ic('x', 20)}</button></header>
       <div class="rules-body">
-        ${SITE_TERMS.map(([title, text], i) => `<div class="rules-row"><span class="rules-n">${i + 1}</span><span><b>${esc(title)}</b><p>${esc(text)}</p></span></div>`).join('')}
+        ${rows.map(([title, text], i) => `<div class="rules-row"><span class="rules-n">${i + 1}</span><span><b>${esc(title)}</b><p>${esc(text)}</p></span></div>`).join('')}
       </div>
       <footer class="rules-foot"><small>មានសំណួរ? សួរអ្នកលក់តាមឆាត</small><button type="button" class="rules-ok" data-rules-agree>${agree ? 'ខ្ញុំយល់ព្រម' : 'យល់ហើយ'}</button></footer>
     </section>`;
@@ -10826,6 +10867,8 @@ function closeRules(agreed = false) {
 document.addEventListener('click', event => {
   const open = event.target.closest?.('[data-open-rules]');
   if (open) { event.preventDefault(); openRules({ agree: Boolean(open.closest('#authModal')) }); return; }
+  const help = event.target.closest?.('[data-open-help]');
+  if (help) { openRules({ topic: help.dataset.openHelp }); return; }
   if (event.target.closest?.('#rulesSheet [data-rules-agree]')) { closeRules(true); return; }
   if (event.target.closest?.('#rulesSheet [data-rules-close]')) closeRules(false);
 });

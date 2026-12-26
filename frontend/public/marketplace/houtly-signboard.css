@@ -1270,7 +1270,8 @@ html[data-theme] body #view-profile :is(.hs-acc-sheet, .acc-panel) #accSecurityB
   html[data-theme] body #view-profile > .shell.account-shell { padding-bottom: 16px; }
   html[data-theme] body > footer .hc-footer-sign { display: block; width: 98px; height: 40px; margin-bottom: 0; }
   html[data-theme] body > footer > .shell > p { grid-area: 2 / 1 / 3 / -1; color: var(--theme-muted); font-size: clamp(9.5px, 3.05vw, 12px); line-height: 20px; white-space: nowrap; }
-  html[data-theme] body > footer > .shell > .hs-foot-street { display: block; grid-row: 3; justify-self: start; }
+  html[data-theme] body:not(#hs) > .hs-foot > .shell > .hs-foot-dev { grid-row: 3; margin-top: -6px; }
+  html[data-theme] body > footer > .shell > .hs-foot-street { display: block; grid-row: 4; justify-self: start; }
   .hs-foot-info { display: grid; justify-items: start; }
   .hs-foot-info a { color: var(--theme-heading); font-size: 14px; font-weight: 600; line-height: 22px; white-space: nowrap; }
   .hs-foot-links { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
@@ -1791,11 +1792,15 @@ html[data-theme] body:not(#hs) > .hs-foot > .shell > p { margin: 0; color: var(-
 .hs-foot-cols { display: none; }
 .hs-foot-pay { display: flex; align-items: center; gap: 10px; font-size: 14px; }
 .hs-foot-pay[hidden] { display: none; }
+.hs-foot-tag { display: none; }
+.hs-foot-dev a { color: inherit; font-weight: 700; }
+.hs-foot-dev a:active, .hs-foot-dev a:focus-visible { color: var(--hs-accent); text-decoration: underline; text-underline-offset: 4px; }
+@media (hover: hover) { .hs-foot-dev a:hover { color: var(--hs-accent); text-decoration: underline; text-underline-offset: 4px; } }
 .hs-foot-pay > span { white-space: nowrap; }
 .hs-foot-pay > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .hs-foot-pay img { display: block; width: 42px; height: 26px; border-radius: 4px; background: #fff; object-fit: cover; }
 @media (min-width: 768px) {
-  .hs-foot-cols { display: grid; grid-template-columns: auto auto minmax(0, max-content); justify-content: space-between; gap: 20px 32px; padding: 16px 40px 0; }
+  .hs-foot-cols { display: grid; grid-template-columns: auto auto minmax(0, max-content); justify-content: space-between; gap: 20px 32px; padding: 16px 92px 0 40px; }
   html[data-theme] .hs-foot-cols h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; color: var(--foot-ink); font-size: 16px; font-weight: 700; line-height: 1.7; }
   .hs-foot-cols :is(a, button) { display: flex; width: max-content; max-width: 100%; min-height: 32px; align-items: center; gap: 9px; color: var(--foot-ink); font-size: 15px; font-weight: 400; text-align: start; }
   .hs-foot-cols a[hidden] { display: none; }
@@ -1806,25 +1811,51 @@ html[data-theme] body:not(#hs) > .hs-foot > .shell > p { margin: 0; color: var(-
   .hs-foot-tel { display: flex; align-items: center; gap: 16px; }
   /* Phone and map icons share one 24px column, so the numbers, the street and the button start on one line. */
   .hs-foot-tel > .is-icon { box-sizing: content-box; margin-right: -7px; padding-inline: 2.5px; }
-  .hs-foot-place { display: flex; align-items: center; gap: 9px; }
+  /* Pin before the street; «មើលលើផែនទី» follows the street, underlined on hover (owner 2026-12-26). */
+  .hs-foot-place { display: flex; align-items: flex-start; gap: 9px; }
+  .hs-foot-place > svg { box-sizing: content-box; width: 19px; margin: 2px -2px 0 0; padding-inline: 2.5px; }
   .hs-foot-cols .hs-foot-place p { margin: 0; }
-  .hs-foot-cols .hs-foot-map { margin-left: 33px; }
+  .hs-foot-cols .hs-foot-place .hs-foot-map { display: inline-flex; min-height: 26px; margin-left: 6px; font-size: 14px; vertical-align: middle; }
+  .hs-foot-hours { display: flex; min-height: 32px; align-items: center; gap: 9px; color: var(--foot-quiet); font-size: 14.5px; }
+  .hs-foot-hours > svg { box-sizing: content-box; margin-right: -2px; padding-inline: 2.5px; }
+  /* WeChat has no web address: a label until the shop's ID is given. */
+  .hs-foot-wechat { display: flex; min-height: 32px; align-items: center; gap: 9px; color: var(--foot-ink); font-size: 15px; }
   .hs-foot-cols :is(a, button):active { color: var(--hs-accent); text-decoration: underline; text-underline-offset: 4px; }
   .hs-foot-cols .hs-foot-tel a { font-size: 18px; font-weight: 700; white-space: nowrap; }
-  .hs-foot-cats { display: grid; grid-template-columns: repeat(2, minmax(0, auto)); column-gap: 28px; }
+  .hs-foot-cats { display: grid; }
   .hs-foot-cols .hs-foot-cats button { width: auto; line-height: 1.5; }
   .hs-foot-cols :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
-  html[data-theme] body:not(#hs) > .hs-foot > .shell { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 20px; width: 100%; max-width: none; margin: 0; padding: 2px 40px 12px; }
+  html[data-theme] body:not(#hs) > .hs-foot > .shell { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px 20px; width: 100%; max-width: none; margin: 0; padding: 2px 40px 12px; }
   html[data-theme] body:not(#hs) > .hs-foot > .shell > p { font-size: 13px; }
+  /* The © line stays in the middle whether or not the payment logos are shown (owner 2026-12-26). */
+  .hs-foot > .shell > * { grid-row: 2; }
+  .hs-foot > .shell > div:first-child { grid-row: 1 / span 2; align-self: end; }
+  /* © and the developer credit sit level with the shop line under the sign (owner 2026-12-26). */
+  .hs-foot > .shell > p { align-self: end; }
+  .hs-foot > .shell > p { grid-column: 2; text-align: center; }
+  .hs-foot > .shell > p > span { white-space: nowrap; }
+  /* The shop's own line under the footer sign (owner 2026-12-26). */
+  .hs-foot-tag { display: block; margin: 4px 0 0; color: var(--foot-ink); font-size: 13px; font-weight: 600; }
+  /* Developer credit bottom right; «យើងទទួលយក» and the bank logos sit just above it (owner 2026-12-26). */
+  .hs-foot > .shell > .hs-foot-dev { grid-column: 3; justify-self: end; text-align: right; }
+  .hs-foot > .shell > .hs-foot-pay { grid-column: 3; grid-row: 1; justify-self: end; justify-content: flex-end; }
 }
-@media (min-width: 1100px) { .hs-foot-cols { grid-template-columns: repeat(4, auto); } }
+@media (min-width: 768px) and (max-width: 1099px) {
+  /* A tablet column is too narrow for six logos: they take their own row at the bottom. */
+  .hs-foot > .shell > .hs-foot-pay { grid-column: 1 / -1; grid-row: 3; justify-self: center; }
+}
+@media (min-width: 1200px) {
+  .hs-foot-cols { position: relative; z-index: 1; grid-template-columns: repeat(5, auto); gap: 20px 24px; }
+  /* Three columns have a fifth row; the footer sign rises beside it so no empty band is left (owner 2026-12-26). */
+  html[data-theme] body:not(#hs) > .hs-foot > .shell { margin-top: -30px; }
+}
 @media (min-width: 768px) and (hover: hover) { .hs-foot-cols :is(a, button):hover { color: var(--hs-accent); text-decoration: underline; text-underline-offset: 4px; } }
 @media (max-width: 767px) {
   /* The middle of the picture, at its own proportions; the ground runs on under the bottom bar. */
   html[data-theme] body:not(#hs) > .hs-foot { --foot-sky: 111px; overflow: hidden; box-shadow: 0 60px var(--foot); }
   .hs-foot-sky { width: 760px; margin-left: calc(50% - 319px); }
   html[data-theme] body:not(#hs) > .hs-foot .hs-foot-info a, html[data-theme] body:not(#hs) > .hs-foot .hs-foot-links a { color: var(--foot-ink); }
-  html[data-theme] body:not(#hs) > .hs-foot > .shell > .hs-foot-pay { grid-column: 1 / -1; grid-row: 4; font-size: 12px; }
+  html[data-theme] body:not(#hs) > .hs-foot > .shell > .hs-foot-pay { grid-column: 1 / -1; grid-row: 5; font-size: 12px; }
   .hs-foot-pay > div { gap: 6px; }
   .hs-foot-pay img { width: 36px; height: 22px; }
 }
