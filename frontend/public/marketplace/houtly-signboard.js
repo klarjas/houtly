@@ -150,8 +150,8 @@
     menu.innerHTML = `<button type="button" ${goTo('all')}><span class="hs-menu-all" aria-hidden="true">${ic('grid', 22)}</span><span>${esc(T('ទំនិញទាំងអស់'))}</span></button>`
       + homeCats().map(item => `<button type="button" ${goTo(item.value)}>${tileArt(item.slug)}<span>${catName(item)}</span></button>`).join('');
     const foot = $id('hsFootCats');
-    // The footer keeps the first three of the owner's category order (owner 2026-12-26).
-    if (foot) foot.innerHTML = homeCats().slice(0, 3).map(item => `<button type="button" ${goTo(item.value)}>${catName(item)}</button>`).join('')
+    // The footer keeps the first four of the owner's category order (owner 2026-12-26).
+    if (foot) foot.innerHTML = homeCats().slice(0, 4).map(item => `<button type="button" ${goTo(item.value)}>${catName(item)}</button>`).join('')
       + `<button type="button" ${goTo('all')}>${esc(T('ទំនិញទាំងអស់'))} ›</button>`;
     syncCategoryButton();
   }
