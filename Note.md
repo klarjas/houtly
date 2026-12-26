@@ -56,6 +56,14 @@
 - Group related changes into a coherent PR rather than making scattered patches.
 - Do not report a change as merged until the merge is actually verified.
 
+### Fixed problems stay fixed, and no leftover code (owner 2026-12-26, «ហាមអោយកើតឡើងម្តងទៀត … ទុកកូដលែងប្រើទេ»)
+
+- A problem that was reported and fixed must not come back. Before changing an area, read its Section 13 entries; after fixing a problem, record its cause and the rule that prevents it here, in the same PR.
+- Fix the cause in the code that owns it. Do not add new code on top that hides or overrides old code.
+- When code is replaced or retired, delete it in the same PR: markup, functions, styles and translations. Delete only what is proved unused (13.46). Stored data, tables and backend routes still need their own authorization (Section 3).
+
+Known problems that must not return: parts that appear before `app.js` and then change or move (13.41, 13.45, 13.59); blinking or scroll jumps (Section 5); extra requests on page load, which caused 429 (13.44); photos fetched again (13.41); a failed upload losing photos (13.52); strong borders while typing (Section 4).
+
 ## 3. Repository safety and protected systems
 
 - Admin authorization uses `public.user_roles` as the explicit Admin allowlist (`role = 'admin'`). Only trusted backend/service-role operations may assign or change roles; never let browser clients self-promote. Existing `profiles.role = 'admin'` remains a compatibility fallback for accounts not yet represented in `user_roles`.
@@ -1316,6 +1324,6 @@ Approved («អនុញ្ញាត»). The phone home categories are three per
 
 Approved («អនុញ្ញាត»). Four categories fill the width with 66px pictures, the rest by swiping. «ទាំងអស់» left the strip and is a word at the top right, in line with «← ទំព័រដើម», underlined while chosen. CSS only; PC is unchanged.
 
-## 13.59 Old category select no longer flashes on refresh (2026-12-26)
+## 13.59 The old search category select is deleted (2026-12-26)
 
-Approved («អនុញ្ញាត»). While a page loaded, the retired «ប្រភេទទាំងអស់» select (`#searchCategory`) showed for a moment and pushed the search box aside: it was hidden only through the picker that `app.js` builds around it. It is now hidden by CSS from the first picture (`houtly-signboard.css`). The «ប្រភេទ» button in the search box is unchanged. CSS only.
+While a page loaded, the retired «ប្រភេទទាំងអស់» select showed for a moment and pushed the search box aside: `app.js` still built a second category picker that the signboard header hid. The select, its picker code, styles and two translations are deleted. The one category control in the search box is «ប្រភេទ» (`#hsCategoryBtn`). Submitting an empty search keeps the current category.

@@ -2375,9 +2375,7 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "ថ្មីៗ": { en: "Just now", 'zh-CN': "刚刚" },
   "បានផ្ទៀងផ្ទាត់": { en: "Verified", 'zh-CN': "已认证" },
   "ចំនួនអ្នកកំពុងអនឡាញ": { en: "People online", 'zh-CN': "在线人数" },
-  "ជ្រើសរើសប្រភេទសម្រាប់ស្វែងរក": { en: "Choose a search category", 'zh-CN': "选择搜索类别" },
   "ទីតាំងរបស់អ្នក ប្រទេសកម្ពុជា": { en: "Your location: Cambodia", 'zh-CN': "您的位置：柬埔寨" },
-  "ប្រភេទស្វែងរក៖ ": { en: "Search category: ", 'zh-CN': "搜索类别：" },
   "ចាប់ផ្តើម៖ ": { en: "Started: ", 'zh-CN': "开始：" },
   "ផុតកំណត់៖ ": { en: "Expires: ", 'zh-CN': "到期：" },
   "រូបសញ្ញាហាង": { en: "Shop logo", 'zh-CN': "店铺标志" },
@@ -5950,7 +5948,7 @@ function openCategoryPage(category, subcategory='all', options={}) {
   state.activeCondition='all'; state.categoryStatus='all'; state.activePriceType='all'; state.activeListingType=category==='property'?'real_estate':'product'; state.searchTerm='';
  const restoredCategoryState = restoreCategoryRouteState(options.restoreSnapshot, category, selected.value);
  state.restoreCategoryVisibleCount = restoredCategoryState;
- if($('searchInput')) $('searchInput').value=state.searchTerm; if($('searchCategory')) $('searchCategory').value=category; syncSearchCategoryPicker();
+ if($('searchInput')) $('searchInput').value=state.searchTerm;
  const root=$('marketplaceCategoryPage'); const mount=$('categoryViewMount');
  const layout=document.querySelector('#view-home > .home-layout-shell') || mount?.querySelector('.home-layout-shell');
  if(root && layout && mount){ mount.append(root,layout); root.hidden=false; layout.hidden=false; }
@@ -6005,8 +6003,6 @@ function setCategory(category) {
   document.querySelector('.home-layout-shell')?.classList.remove('is-category-results');
   $('marketplaceCategoryPage')?.setAttribute('hidden','');
   updateMarketplaceCategoryHeading();
-  $('searchCategory').value = category;
-  syncSearchCategoryPicker();
   document.querySelectorAll('[data-category]').forEach((b) => b.classList.toggle('active', b.dataset.category === category));
   document.querySelectorAll('[data-listing-type]').forEach((b) => b.classList.toggle('active', b.dataset.listingType === state.activeListingType));
   void loadProducts();
@@ -6021,8 +6017,6 @@ function setListingType(type) {
   state.activeListingType = 'product';
   state.activeCategory = 'computer_accessories';
   updateMarketplaceCategoryHeading();
-  $('searchCategory').value = 'all';
-  syncSearchCategoryPicker();
   document.querySelectorAll('[data-category]').forEach((b) => b.classList.toggle('active', b.dataset.category === 'all'));
   document.querySelectorAll('[data-listing-type]').forEach((b) => b.classList.toggle('active', b.dataset.listingType === state.activeListingType));
   document.querySelectorAll('[data-property-type]').forEach((b) => b.classList.toggle('active', b.dataset.propertyType === state.activeSubcategory));
@@ -9776,99 +9770,8 @@ function categoryRoute(category, value='all') {
   return 'category/' + encodeURIComponent(category) + (item.value !== 'all' ? '/' + encodeURIComponent(item.slug) : '');
 }
 
-function syncSearchCategoryPicker() {
-  const select = $('searchCategory');
-  const picker = select?.closest('.search-category-picker');
-  if (!select || !picker) return;
-  const selected = select.selectedOptions[0];
-  const label = picker.querySelector('.search-category-label');
-  const trigger = picker.querySelector('.search-category-trigger');
-  if (label) label.textContent = selected?.textContent?.trim() || 'ប្រភេទទាំងអស់';
-  if (trigger) trigger.setAttribute('aria-label', 'ប្រភេទស្វែងរក៖ ' + (selected?.textContent?.trim() || 'ប្រភេទទាំងអស់'));
-  picker.querySelectorAll('[data-search-category-value]').forEach((item) => {
-    const active = item.dataset.searchCategoryValue === select.value;
-    item.setAttribute('aria-selected', String(active));
-    item.classList.toggle('is-selected', active);
-    const check = item.querySelector('.search-category-check');
-    if (check) check.textContent = active ? '✓' : '';
-  });
-}
-function enhanceSearchCategoryPicker() {
-  const select = $('searchCategory');
-  if (!select) return;
-  let picker = select.closest('.search-category-picker');
-  if (!picker) {
-    picker = document.createElement('div');
-    picker.className = 'search-category-picker';
-    select.parentNode.insertBefore(picker, select);
-    picker.append(select);
-    select.classList.add('search-category-native');
-    select.setAttribute('aria-hidden', 'true');
-    select.tabIndex = -1;
-
-    const trigger = document.createElement('button');
-    trigger.type = 'button';
-    trigger.className = 'search-category-trigger';
-    trigger.setAttribute('aria-haspopup', 'listbox');
-    trigger.setAttribute('aria-expanded', 'false');
-    trigger.innerHTML = '<span class="search-category-label"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>';
-    picker.append(trigger);
-
-    const menu = document.createElement('div');
-    menu.className = 'search-category-menu';
-    menu.id = 'searchCategoryMenu';
-    menu.setAttribute('role', 'listbox');
-    menu.setAttribute('aria-label', 'ប្រភេទផលិតផល');
-    picker.append(menu);
-
-    const close = () => {
-      picker.classList.remove('is-open');
-      trigger.setAttribute('aria-expanded', 'false');
-    };
-    trigger.addEventListener('click', () => {
-      const open = !picker.classList.contains('is-open');
-      picker.classList.toggle('is-open', open);
-      trigger.setAttribute('aria-expanded', String(open));
-    });
-    menu.addEventListener('click', (event) => {
-      const item = event.target.closest('[data-search-category-value]');
-      if (!item) return;
-      // "ការងារ" opens the jobs page (jobs are not a product category).
-            select.value = item.dataset.searchCategoryValue;
-      select.dispatchEvent(new Event('change', { bubbles: true }));
-      close();
-      trigger.focus();
-    });
-    document.addEventListener('click', (event) => {
-      if (!picker.contains(event.target)) close();
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && picker.classList.contains('is-open')) {
-        close();
-        trigger.focus();
-      }
-    });
-    select.addEventListener('change', syncSearchCategoryPicker);
-    window.addEventListener('houtly:locale-change', enhanceSearchCategoryPicker);
-  }
-
-  const menu = picker.querySelector('.search-category-menu');
-  if (menu) {
-    menu.innerHTML = Array.from(select.options).map((option) =>
-      '<button type="button" role="option" data-search-category-value="' + esc(option.value) +
-      '" aria-selected="' + String(option.selected) + '">' +
-      '<span>' + esc(option.textContent.trim()) + '</span><span class="search-category-check">' +
-      (option.selected ? '✓' : '') + '</span></button>'
-    ).join('');
-  }
-  syncSearchCategoryPicker();
-}
-
 function renderMarketplaceTaxonomyNavigation() {
   const categories=Object.entries(MARKETPLACE_TAXONOMY);
-  const option=$('searchCategory');
-  if(option) option.innerHTML='<option value="all">ប្រភេទទាំងអស់</option>'+categories.map(([id,meta])=>'<option value="'+esc(id)+'">'+esc(meta.label_km || meta.title)+'</option>').join('');
-  enhanceSearchCategoryPicker();
   const productCategory=$('productCategory');
   if(productCategory) productCategory.innerHTML='<option value="">ជ្រើសរើសប្រភេទ</option>'+categories.map(([id,meta])=>'<option value="'+esc(id)+'">'+esc(meta.label_km || meta.title)+'</option>').join('');
   const dock=$('marketplaceTaxonomyDock');
@@ -14627,7 +14530,6 @@ function bindEvents() {
       openCategoryPage('computer_accessories', inside ? sub : 'all'); $('searchInput').value = term;
     }
     state.searchTerm = term;
-    state.activeCategory = $('searchCategory').value;
     if (state.activeCategory !== 'all') state.activeListingType = 'product';
     updateMarketplaceCategoryHeading();
     document.querySelectorAll('[data-listing-type]').forEach((b) => b.classList.toggle('active', b.dataset.listingType === state.activeListingType));
@@ -14638,12 +14540,6 @@ function bindEvents() {
     if (e.target.value.trim() || !state.searchTerm) return;
     state.searchTerm = '';
     void loadProducts();
-  });
-  $('searchCategory').addEventListener('change', (e) => {
-    const category=e.target.value;
-    if(category!=='all') openCategoryPage(category);
-    else if(document.querySelector('.view.active')?.id==='view-category') leaveCategoryPage();
-    else setCategory('all');
   });
   document.addEventListener('click', (e) => {
   const homeLanding = e.target.closest('[data-home-nav="home"]');
@@ -17456,7 +17352,7 @@ if (typeof initProductImageSaveContextMenu === 'function') initProductImageSaveC
 // Phone: a bottom sheet with large rows.
 // Every single-choice select on the site, except the two that already have their own picker
 // (header category, language). Add data-native-select to keep a browser select.
-const MODERN_SELECT_TARGETS = 'select:not([multiple]):not(#searchCategory):not(#siteLanguageSelect):not([data-native-select])';
+const MODERN_SELECT_TARGETS = 'select:not([multiple]):not(#siteLanguageSelect):not([data-native-select])';
 let modernSelectOpen = null;
 function modernSelectLabel(select) { return select.selectedOptions[0]?.textContent?.trim() || select.options[0]?.textContent?.trim() || ''; }
 function syncModernSelect(select) {
