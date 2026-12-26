@@ -1792,6 +1792,7 @@ html[data-theme] body:not(#hs) > .hs-foot > .shell > p { margin: 0; color: var(-
 .hs-foot-cols { display: none; }
 .hs-foot-pay { display: flex; align-items: center; gap: 10px; font-size: 14px; }
 .hs-foot-pay[hidden] { display: none; }
+.hs-foot-tag { display: none; }
 .hs-foot-dev a { color: inherit; font-weight: 700; }
 .hs-foot-dev a:active, .hs-foot-dev a:focus-visible { color: var(--hs-accent); text-decoration: underline; text-underline-offset: 4px; }
 @media (hover: hover) { .hs-foot-dev a:hover { color: var(--hs-accent); text-decoration: underline; text-underline-offset: 4px; } }
@@ -1825,6 +1826,8 @@ html[data-theme] body:not(#hs) > .hs-foot > .shell > p { margin: 0; color: var(-
   .hs-foot > .shell > * { grid-row: 1; }
   .hs-foot > .shell > p { grid-column: 2; text-align: center; }
   .hs-foot > .shell > p > span { white-space: nowrap; }
+  /* The shop's own line under the footer sign (owner 2026-12-26). */
+  .hs-foot-tag { display: block; margin: 4px 0 0; color: var(--foot-ink); font-size: 13px; font-weight: 600; }
   /* Developer credit bottom right; payment logos, when set, take their own row under the © line. */
   .hs-foot > .shell > .hs-foot-dev { grid-column: 3; justify-self: end; text-align: right; }
   .hs-foot > .shell > .hs-foot-pay { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
