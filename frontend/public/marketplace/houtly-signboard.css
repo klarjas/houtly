@@ -1816,6 +1816,8 @@ html[data-theme] body:not(#hs) > .hs-foot > .shell > p { margin: 0; color: var(-
   .hs-foot-place > svg { box-sizing: content-box; width: 19px; margin: 2px -2px 0 0; padding-inline: 2.5px; }
   .hs-foot-cols .hs-foot-place p { margin: 0; }
   .hs-foot-cols .hs-foot-place .hs-foot-map { display: inline-flex; min-height: 26px; margin-left: 6px; font-size: 14px; vertical-align: middle; }
+  /* Under the address: a chat button for a skin price (owner 2026-12-26). */
+  html[data-theme] body:not(#hs) .hs-foot-cols button.hs-foot-ask { min-height: 34px; margin: 2px 0 0 33px; padding: 0 16px; border-radius: 999px; background: var(--hs-accent); color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; }
   /* WeChat has no web address: a label until the shop's ID is given. */
   .hs-foot-wechat { display: flex; min-height: 32px; align-items: center; gap: 9px; color: var(--foot-ink); font-size: 15px; }
   .hs-foot-cols :is(a, button):active { color: var(--hs-accent); text-decoration: underline; text-underline-offset: 4px; }
@@ -1846,8 +1848,6 @@ html[data-theme] body:not(#hs) > .hs-foot > .shell > p { margin: 0; color: var(-
   .hs-foot-cols { position: relative; z-index: 1; grid-template-columns: repeat(5, auto); gap: 20px 24px; }
   /* Three columns have a fifth row; the footer sign rises beside it so no empty band is left (owner 2026-12-26). */
   html[data-theme] body:not(#hs) > .hs-foot > .shell { margin-top: -30px; }
-  /* The visit column is the short one, so the accepted banks move up under its address. */
-  .hs-foot > .shell > .hs-foot-pay { position: relative; top: -38px; }
 }
 @media (min-width: 768px) and (hover: hover) { .hs-foot-cols :is(a, button):hover { color: var(--hs-accent); text-decoration: underline; text-underline-offset: 4px; } }
 @media (max-width: 767px) {
