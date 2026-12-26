@@ -1794,7 +1794,8 @@ html[data-theme] body:not(#hs) > .hs-foot > .shell > p { margin: 0; color: var(-
 .hs-foot-dev { display: block; }
 .hs-foot-dev a { color: inherit; font-weight: 700; }
 .hs-foot-dev a:active, .hs-foot-dev a:focus-visible { color: var(--hs-accent); text-decoration: underline; text-underline-offset: 4px; }
-@media (min-width: 768px) {
+/* Side by side needs room for the sign and six payment logos; narrower PCs keep two centred lines. */
+@media (min-width: 1280px) {
   .hs-foot-dev { display: inline; }
   .hs-foot-dev::before { content: "·"; margin-inline: 6px 10px; }
 }
@@ -1822,8 +1823,17 @@ html[data-theme] body:not(#hs) > .hs-foot > .shell > p { margin: 0; color: var(-
   .hs-foot-cats { display: grid; grid-template-columns: repeat(2, minmax(0, auto)); column-gap: 28px; }
   .hs-foot-cols .hs-foot-cats button { width: auto; line-height: 1.5; }
   .hs-foot-cols :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
-  html[data-theme] body:not(#hs) > .hs-foot > .shell { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 20px; width: 100%; max-width: none; margin: 0; padding: 2px 40px 12px; }
+  html[data-theme] body:not(#hs) > .hs-foot > .shell { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 20px; width: 100%; max-width: none; margin: 0; padding: 2px 40px 12px; }
   html[data-theme] body:not(#hs) > .hs-foot > .shell > p { font-size: 13px; }
+  /* The © line stays in the middle whether or not the payment logos are shown (owner 2026-12-26). */
+  .hs-foot > .shell > * { grid-row: 1; }
+  .hs-foot > .shell > p { grid-column: 2; text-align: center; }
+  .hs-foot > .shell > p > span { white-space: nowrap; }
+  .hs-foot > .shell > .hs-foot-pay { grid-column: 3; justify-self: end; justify-content: flex-end; }
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+  /* A tablet has no room beside the © line for six logos: they take their own row under it. */
+  .hs-foot > .shell > .hs-foot-pay { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
 }
 @media (min-width: 1100px) { .hs-foot-cols { grid-template-columns: repeat(4, auto); } }
 @media (min-width: 768px) and (hover: hover) { .hs-foot-cols :is(a, button):hover { color: var(--hs-accent); text-decoration: underline; text-underline-offset: 4px; } }
