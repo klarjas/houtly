@@ -152,6 +152,16 @@ function composeProductDescription(short, full) {
   return head ? head + PRODUCT_DESC_SEPARATOR + body : body;
 }
 const MARKETPLACE_UI_MESSAGES = Object.freeze({
+  "រកមិនឃើញប្រភេទឬផ្នែករងនេះទេ។ សូមពិនិត្យតំណភ្ជាប់ ឬត្រឡប់ទៅទំព័រដើម។": { en: "This category was not found. Check the link or go back to Home.", 'zh-CN': "找不到该分类。请检查链接或返回首页。" },
+  "សូមសរសេរឈ្មោះអ្នកទទួល។": { en: "Please enter the receiver’s name.", 'zh-CN': "请填写收货人姓名。" },
+  "សូមសរសេរលេខទូរស័ព្ទឱ្យត្រឹមត្រូវ។": { en: "Please enter a valid phone number.", 'zh-CN': "请填写正确的电话号码。" },
+  "សូមសរសេរអាសយដ្ឋានដឹកជញ្ជូនឱ្យច្បាស់។": { en: "Please enter a clear delivery address.", 'zh-CN': "请填写详细的收货地址。" },
+  "ទំនិញនេះមានជម្រើស។ សូមបើកទំព័រទំនិញ ហើយជ្រើសរើសជម្រើសជាមុន។": { en: "This product has options. Open its page and choose one first.", 'zh-CN': "该商品有多个规格，请打开商品页面先选择。" },
+  "ទំនិញខ្លះអស់ស្តុក ឬនៅសល់មិនគ្រប់។ សូមពិនិត្យកន្ត្រកម្ដងទៀត។": { en: "Some items are out of stock or not enough are left. Please check your cart.", 'zh-CN': "部分商品缺货或库存不足，请检查购物车。" },
+  "ទំនិញខ្លះលែងមានលក់ហើយ។ សូមដកវាចេញពីកន្ត្រក។": { en: "Some items are no longer sold. Please remove them from your cart.", 'zh-CN': "部分商品已下架，请从购物车中移除。" },
+  "មិនអាចបញ្ជាទិញបានទេ។ សូមព្យាយាមម្ដងទៀត។": { en: "The order could not be placed. Please try again.", 'zh-CN': "无法下单，请重试。" },
+  "បង្ហោះរូបញឹកញាប់ពេក។ សូមរង់ចាំបន្តិច។": { en: "Too many uploads. Please wait a moment.", 'zh-CN': "上传过于频繁，请稍候。" },
+  "ទំនិញបានរក្សាទុកហើយ ប៉ុន្តែប្រភេទ និងព័ត៌មានលម្អិតមិនទាន់ចូល។ សូមចុច «រក្សាទុក» ម្តងទៀត។": { en: "The product is saved, but its category and details are not. Press Save again.", 'zh-CN': "商品已保存，但分类和详细信息未保存。请再次点击“保存”。" },
   "ព័ត៌មានទំនិញបានរក្សាទុកហើយ ប៉ុន្តែរូបភាពមិនទាន់ចូលគ្រប់។ សូមចុច «រក្សាទុក» ម្ដងទៀត។": { en: "The details are saved, but not all photos are in. Press Save again.", 'zh-CN': "商品信息已保存，但图片尚未全部上传。请再次点击保存。" },
   "មិនទាន់ផ្ទៀងផ្ទាត់ថាមិនមែនជា Bot ទេ។ សូមសាកម្ដងទៀត។": { en: "The robot check did not pass. Please try again.", 'zh-CN': "人机验证未通过，请重试。" },
   "បញ្ជាទិញញឹកញាប់ពេក។ សូមរង់ចាំ ឬទាក់ទងហាងតាមលេខ 010 33 33 38។": { en: "Too many orders. Please wait, or call the shop on 010 33 33 38.", 'zh-CN': "下单过于频繁。请稍候，或致电店铺 010 33 33 38。" },
@@ -3271,6 +3281,16 @@ function openFilledPostMore(root) {
     if ([...group.querySelectorAll('input:not([type="hidden"]),textarea')].some(input => String(input.value || '').trim())) group.open = true;
   });
 }
+// Phone Back closes the cart or the checkout instead of leaving the page. They share one history step,
+// so going from the cart to the checkout does not add or drop one in between.
+const BACK_CLOSED_SHEETS = ['cartDrawer', 'checkoutModal'];
+let sheetBackRelease = null;
+function releaseSheetBack() {
+  queueMicrotask(() => {
+    if (!sheetBackRelease || BACK_CLOSED_SHEETS.some(id => $(id)?.classList.contains('open'))) return;
+    const release = sheetBackRelease; sheetBackRelease = null; release();
+  });
+}
 function openModal(id) {
   closeDropdowns();
   const modal = $(id);
@@ -3283,6 +3303,7 @@ function openModal(id) {
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
   syncBodyScrollLock();
+  if (BACK_CLOSED_SHEETS.includes(id) && !sheetBackRelease) sheetBackRelease = overlayBackGuard(() => { sheetBackRelease = null; BACK_CLOSED_SHEETS.forEach(closeModal); });
 }
 
 function closeModal(id) {
@@ -3291,6 +3312,7 @@ function closeModal(id) {
   el.classList.remove('open');
   el.setAttribute('aria-hidden', 'true');
   syncBodyScrollLock();
+  if (BACK_CLOSED_SHEETS.includes(id)) releaseSheetBack();
 }
 
 function appDialog({ mode = 'confirm', title = 'បញ្ជាក់សកម្មភាព', message = '', placeholder = 'សរសេរមូលហេតុនៅទីនេះ...', confirmLabel, confirmIcon = '', danger = false } = {}) {
@@ -3917,6 +3939,8 @@ function showView(name, options = {}) {
     btn.classList.toggle('active', btn.dataset.view === name);
   });
   document.documentElement.dataset.initialView = name;
+  // Results that come back (Forward) show the words they were searched with.
+  if (name === 'category' && state.searchTerm && $('searchInput')) $('searchInput').value = state.searchTerm;
   syncHomeHeader(true);
   const routeHash = name === 'category'
     ? categoryRoute(state.activeCategory, state.activeSubcategory)
@@ -5761,7 +5785,7 @@ function renderCategoryNotFound(category, subcategory='') {
  $('categoryResultsBar')?.setAttribute('hidden','');
  $('categorySubcategoryTiles')?.setAttribute('hidden','');
  const error=$('categoryNotFound');
- if(error){ error.hidden=false; error.textContent='រកមិនឃើញប្រភេទឬផ្នែករងនេះទេ ('+[category,subcategory].filter(Boolean).join(' / ')+')។ សូមពិនិត្យតំណភ្ជាប់ ឬត្រឡប់ទៅទំព័រដើម។'; }
+ if(error){ error.hidden=false; error.textContent='រកមិនឃើញប្រភេទឬផ្នែករងនេះទេ។ សូមពិនិត្យតំណភ្ជាប់ ឬត្រឡប់ទៅទំព័រដើម។'; }
  void showView('category',{fromHistory:true,preserveScroll:true});
 }
 // Top row of main categories for category pages.
@@ -6577,6 +6601,8 @@ async function showDetailPageShell(context) {
     deferLoad: true
   });
   if (!context.isCurrent()) return false;
+  // Back to a product page: a search typed after leaving it is not its search.
+  if ((context.options.fromHistory || context.options.routeSyncNavigationId) && $('searchInput')) $('searchInput').value = '';
   renderProductDetailSkeleton();
   if (context.options.transitionSource) {
     startProductDetailTransition(context.options.transitionSource);
@@ -13434,6 +13460,7 @@ function openCheckoutForItems(rows) {
   $('checkoutForm').querySelector('[name="payment_method"][value="cash_on_delivery"]').checked = true;
   $('checkoutPaymentNote').hidden = true;
   if ($('checkoutNote')) $('checkoutNote').value = '';
+  $('checkoutAddress').value = '';
   void fillCheckoutAddresses();
   openModal('checkoutModal');
 }
@@ -13456,7 +13483,7 @@ function initCart() {
     const remove = event.target.closest('[data-cart-remove]');
     if (remove) { saveCart((state.cart || []).filter(r => cartLineKey(r.product_id, r.variant_id) !== remove.dataset.cartRemove)); return; }
     const open = event.target.closest('[data-cart-open]');
-    if (open) { closeModal('cartDrawer'); void openProduct(open.dataset.cartOpen); }
+    if (open) { closeModal('cartDrawer'); setTimeout(() => void openProduct(open.dataset.cartOpen), 60); }  // after the panel's own Back step
   });
   $('cartCheckout')?.addEventListener('click', checkoutCart);
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && drawer.classList.contains('open')) closeModal('cartDrawer'); });
@@ -13492,6 +13519,13 @@ function showOrderDone(orderId, paymentMethod) {
   requestAnimationFrame(() => { openModal('orderDoneModal'); wrap.querySelector('.od-main').focus({ preventScroll: true }); });
 }
 
+// The same checks as the server, so the message comes before anything is sent. Spaces alone are not an answer.
+function checkoutProblem(name, phone, address) {
+  if (name.trim().length < 2) return ['checkoutName', 'សូមសរសេរឈ្មោះអ្នកទទួល។'];
+  if (!/^\+?[0-9០-៩ ()-]+$/.test(phone.trim()) || phone.replace(/[^0-9០-៩]/g, '').length < 6) return ['checkoutPhone', 'សូមសរសេរលេខទូរស័ព្ទឱ្យត្រឹមត្រូវ។'];
+  if (address.trim().length < 5) return ['checkoutAddress', 'សូមសរសេរអាសយដ្ឋានដឹកជញ្ជូនឱ្យច្បាស់។'];
+  return null;
+}
 function ensureCheckoutModal() {
   if (!$('checkoutModal')) {
     const wrap = document.createElement('div');
@@ -13523,6 +13557,8 @@ function ensureCheckoutModal() {
     }));
     $('checkoutForm').onsubmit = async e => {
       e.preventDefault();
+      const wrong = checkoutProblem($('checkoutName').value, $('checkoutPhone').value, $('checkoutAddress').value);
+      if (wrong) { toast(wrong[1], 'error'); $(wrong[0]).focus(); return; }
       const submit = $('checkoutSubmit');
       const original = submit.innerHTML;
       submit.disabled = true;
@@ -13575,6 +13611,7 @@ function openCheckout(p) {
   $('checkoutForm').querySelector('[name="payment_method"][value="cash_on_delivery"]').checked = true;
   $('checkoutPaymentNote').hidden = true;
   if ($('checkoutNote')) $('checkoutNote').value = '';
+  $('checkoutAddress').value = '';
   void fillCheckoutAddresses();
   openModal('checkoutModal');
 }
@@ -15121,6 +15158,7 @@ function bindEvents() {
     const originalSaveButtonHTML = saveButton?.innerHTML || '';
     let saveSucceeded = false;
     let productSaved = false;
+    let detailsFailed = false;
     let savedId = '';
     let uploadingPhotoItems = [];
     if (saveButton) {
@@ -15206,7 +15244,8 @@ function bindEvents() {
           })
         });
       } catch (detailsError) {
-        console.warn('Product taxonomy details were not saved:', detailsError.message);
+        detailsFailed = true;
+        throw detailsError;
       }
       if (state.profileTab === 'my-posts' && $('view-profile')?.classList.contains('active')) void renderMyPosts();
       if (another) prepareNextProduct();
@@ -15227,8 +15266,8 @@ function bindEvents() {
         productDetailMemory.delete(String(savedId));
         state.productsCacheByKey?.clear();
         renderProductImageAlbum();
-        console.warn('Product saved, but a photo step failed:', err.message);
-        toast(marketplaceUiText('ព័ត៌មានទំនិញបានរក្សាទុកហើយ ប៉ុន្តែរូបភាពមិនទាន់ចូលគ្រប់។ សូមចុច «រក្សាទុក» ម្ដងទៀត។') + (err.message ? ' (' + err.message + ')' : ''), 'warning');
+        console.warn('Product saved, but a later step failed:', err.message);
+        toast(detailsFailed ? marketplaceUiText('ទំនិញបានរក្សាទុកហើយ ប៉ុន្តែប្រភេទ និងព័ត៌មានលម្អិតមិនទាន់ចូល។ សូមចុច «រក្សាទុក» ម្តងទៀត។') : marketplaceUiText('ព័ត៌មានទំនិញបានរក្សាទុកហើយ ប៉ុន្តែរូបភាពមិនទាន់ចូលគ្រប់។ សូមចុច «រក្សាទុក» ម្ដងទៀត។') + (err.message ? ' (' + err.message + ')' : ''), 'warning');
         if (Number(payload.stock) === 0 || payload.stock_quantity === 0) {
           toast('ផលិតផលបានរក្សាទុករួច ប៉ុន្តែមិនបង្ហាញនៅទំព័រ Accessories ទេ ព្រោះស្ថានភាពអស់ស្តុក។ សូមប្ដូរទៅ «មានស្តុក» ដើម្បីបង្ហាញ។', 'warning');
         }
@@ -17204,6 +17243,8 @@ async function boot() {
         const previousUserId = state.session?.user?.id || null;
         const nextUserId = sessionSnapshot?.user?.id || null;
         state.session = sessionSnapshot;
+        // Another account, or none: nothing kept for the last one may show (a shared phone or PC).
+        if (previousUserId && previousUserId !== nextUserId) Object.assign(state, { addresses: null, recentlyViewed: null, myOrders: [], accountSnapshot: null, checkoutItems: null });
         const isGoogleOAuthSignIn = event === 'SIGNED_IN' && (() => {
           try {
             const pending = sessionStorage.getItem('houtly.googleOAuthPending') === '1';
