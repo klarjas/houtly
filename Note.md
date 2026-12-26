@@ -1004,7 +1004,7 @@ Approved from a live demo («ស្រាល អនុញ្ញាត»). Fronte
 - **Phones:** the compact footer as before: sign, numbers and three icons (Telegram, map, Facebook) in one row, © and street under it, then the payment logos. No TikTok on phones, there is no room (owner).
 - **TikTok (PC only):** https://www.tiktok.com/@houtly099333338 is written in `index.html`. Unlike the other three links it cannot be changed in Admin yet: `contactLinks` in the backend knows only Telegram, map and Facebook. Icon from Simple Icons (CC0).
 - **Payment logos:** Admin › ការកំណត់ › ហាង › «ធនាគារដែលទទួលយក», up to 6, 240 × 150 px. With none the line is hidden. Only what the shop really accepts; the site itself takes KHQR / bank transfer and cash on delivery, no cards.
-- **Developer credit (owner 2026-12-26):** «អភិវឌ្ឍដោយ Thelventure» (one word, owner) bottom right from 768px, with the © line in the middle and payment logos (when set) on their own row under it; on phones its own line below ©. The footer lists only the first six categories (owner). The name opens the developer's LinkedIn in a new tab. Same colour and size as ©.
+- **Developer credit (owner 2026-12-26):** «អភិវឌ្ឍដោយ Thelventure» (one word, owner) bottom right from 768px, with the © line in the middle and payment logos (when set) on their own row under it; on phones its own line below ©. The footer lists only the first six categories (owner). The name opens the developer's LinkedIn in a new tab. Same colour and size as ©. In the PC footer the map pin sits beside «មើលផែនទី», not beside the street.
 - Storage: no backend or database change. The logos are kept with the category pictures under `sub:pay-1` … `sub:pay-6` (`/api/admin/category-image`), like the brand logos.
 
 | Location | Purpose |
