@@ -909,29 +909,6 @@ html[data-theme="colorful"] .product-album-empty small {
 /* Seller/buyer chat modal: every pane, message, control and hover state */
 
 /* Admin cards, launchers, management popups and Official Shop editor */
-html[data-theme="colorful"] #view-admin .admin-control-card,
-html[data-theme="colorful"] #view-admin .admin-applications-card {
-  background: var(--theme-surface);
-  color: var(--theme-text);
-  border-color: var(--theme-border);
-  box-shadow: var(--theme-shadow);
-}
-html[data-theme="colorful"] #view-admin .admin-applications-heading small {
-  color: var(--theme-muted);
-}
-html[data-theme="colorful"] #view-admin .admin-applications-heading h2 {
-  color: var(--theme-heading);
-}
-html[data-theme="colorful"] #view-admin .admin-applications-card .rounded-2xl.bg-white {
-  background: var(--theme-surface-raised);
-  color: var(--theme-text);
-  border-color: var(--theme-border);
-}
-html[data-theme="colorful"] #view-admin .admin-applications-card .field {
-  background: var(--theme-control);
-  color: var(--theme-control-text);
-  border-color: var(--theme-border);
-}
 
 /* Maintenance screen: replace the inherited dark glass treatment in Colorful. */
 html[data-theme="colorful"] .maintenance-overlay {

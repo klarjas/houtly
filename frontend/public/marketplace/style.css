@@ -4301,28 +4301,6 @@ html[data-theme="dark"] #authModal .auth-tab.active {
 /* Official shop management — compact card with a centered edit popup. */
 
 /* Admin control center: three distinct management cards in one responsive row. */
-#view-admin .admin-control-card{min-width:0;margin:0;border-radius:18px}
-#view-admin .admin-applications-card{
-  padding:20px;
-  border:1px solid rgba(190,238,17,.16);
-  background:linear-gradient(155deg,var(--theme-surface-raised),var(--theme-surface) 72%);
-  color:#E5EDF6;
-  box-shadow:0 12px 28px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.035);
-}
-#view-admin .admin-applications-heading{display:flex;align-items:center;gap:11px;margin-bottom:17px}
-#view-admin .admin-applications-icon{display:grid;width:40px;height:40px;flex:0 0 auto;place-items:center;border:1px solid rgba(190,238,17,.2);border-radius:12px;background:rgba(190,238,17,.08);color:#BEEE11}
-#view-admin .admin-applications-heading p{margin:0;color:#BEEE11;font-size:9px;font-weight:800;letter-spacing:1px}
-#view-admin .admin-applications-heading h2{margin:3px 0;color:#F0F6FC;font-size:16px;font-weight:800}
-#view-admin .admin-applications-heading small{color:#91A6BA;font-size:10px;line-height:1.5}
-html[data-theme="dark"] #view-admin .admin-applications-card .rounded-2xl.bg-white{border:1px solid rgba(148,163,184,.12);background:rgba(8,17,27,.45);box-shadow:none}
-html[data-theme="dark"] #view-admin .admin-applications-card .text-slate-500{color:var(--theme-muted)}
-#view-admin .admin-applications-card #adminPendingCount{color:#F2C879}
-#view-admin .admin-applications-card #adminApprovedCount{color:#BEEE11}
-#view-admin .admin-applications-card #adminRejectedCount{color:#FDA4AF}
-#view-admin .admin-applications-list{max-height:620px;overflow:auto;padding-right:3px}
-@media(max-width:760px){
-  #view-admin .admin-applications-list{max-height:none;overflow:visible}
-}
 
 /* The edit form is part of the Official Shop popup, not a second overlay. */
 
@@ -7068,8 +7046,6 @@ html body #view-admin .admin-section-panel[hidden]{display:none!important}
 /* old boxed blocks become plain sections inside a panel */
 html body #view-admin .admin-section-panel > :is(div,section){margin:0 0 26px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
 html body #view-admin .admin-section-panel :is(h2){color:var(--theme-heading)!important;font-size:15px!important;font-weight:600!important}
-html body #view-admin .admin-section-panel .admin-applications-heading{display:none}
-html body #view-admin .admin-section-panel .admin-applications-card > div > .grid.grid-cols-3{display:none}
 html body #view-admin .admin-section-panel :is(.brand-gradient,.bg-slate-900){background:transparent!important;border:1px solid var(--theme-accent)!important;color:var(--theme-accent)!important;border-radius:12px!important;font-weight:600!important;font-size:13px!important}
 html body #view-admin .admin-section-panel :is(.bg-slate-50,.bg-white){background:color-mix(in srgb,var(--theme-text) 4%,var(--theme-surface))!important}
 /* rows */
@@ -7105,10 +7081,6 @@ html body #view-admin .ad-loading .skeleton{height:56px;border-radius:12px}
 html body #view-admin .ad-search{display:flex;align-items:center;gap:10px;max-width:640px;height:48px;padding:0 6px 0 14px;border:1px solid var(--theme-border);border-radius:13px;background:var(--theme-surface);color:var(--theme-muted)}
 html body #view-admin .ad-search:focus-within{border-color:var(--theme-accent)}
 html body #view-admin .ad-search input{flex:1;min-width:0;border:0;background:none;color:var(--theme-text);font-size:14.5px;outline:none}
-html body #view-admin .ad-search-go{height:36px;padding:0 14px;border:0;border-radius:10px;background:none;color:var(--theme-accent);font-weight:600;font-size:13px}
-html body #view-admin .ad-search-go:active{background:var(--theme-accent-soft)}
-html body #view-admin .ad-hint{margin:8px 2px 0;color:var(--theme-muted);font-size:12.5px;line-height:1.7}
-html body #view-admin .ad-hint code{padding:1px 6px;border-radius:6px;background:color-mix(in srgb,var(--theme-text) 8%,var(--theme-surface));color:var(--theme-text);font-size:12px}
 /* delete dialog */
 .ad-dlg[hidden]{display:none!important}
 .ad-dlg{position:fixed;inset:0;z-index:1300;display:flex;align-items:center;justify-content:center;padding:16px}
@@ -7215,15 +7187,10 @@ html body #view-store :is(.storefront-follow-button,.storefront-chat-button){dis
 html body #view-store :is(.storefront-follow-button,.storefront-chat-button):hover{color:var(--theme-accent)!important}
 html body #view-store :is(.storefront-follow-button,.storefront-chat-button) svg{width:19px;height:19px}
 /* Admin · seller applications: search + details dialog */
-html body #view-admin .ad-app-search{max-width:520px;height:44px;margin:0 0 10px}
-@media (max-width:760px){
-  html body #view-admin .ad-app-search{max-width:none;height:46px}
-}
 /* Admin · seller document as a file card (PDF) */
 /* Seller verification: three document pickers (plain rows, thin dividers) */
 /* Admin dialog: three document tiles */
 /* Shop page · real estate: 5 cards per row on PC (4 on narrow PC, 2 on phones) */
-html body #view-admin .ad-sk-num{display:block;width:44px;height:26px;border-radius:8px}
 html body .ad-loading .skeleton{display:block}
 /* Action feedback · style A: spinner while saving → the button's text turns into a drawn ✓ */
 button.ux-ok > *{opacity:0}
