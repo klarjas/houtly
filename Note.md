@@ -1335,3 +1335,16 @@ Approved («អនុញ្ញាត»). On phones, tapping «ទាំងអស
 ## 13.61 Category drawer: home and all goods as two words (2026-12-26)
 
 Approved («អនុញ្ញាត»). The top of the category drawer is «‹ ទំព័រដើម» on the left and «ទំនិញទាំងអស់ ›» on the right (`.hc-drawer-nav`, `renderCategoryDrawer()`), replacing the «ទំនិញទាំងអស់» box with its grid icon and arrow; its styles are deleted. «ទំព័រដើម» closes the drawer and goes home.
+
+## 13.62 Icons, close buttons and layout faults found in a whole-site check (2026-12-26)
+
+Approved («អនុញ្ញាត»). Frontend only; no backend, table or SQL change.
+
+- **Arrows are the chevron icon** (`ic('chevronLeft' | 'chevronRight', 18)`), never the text characters ‹ › ← →: category drawer top row, «ទំព័រដើម» on the category page, «មើលទាំងអស់». The product path separator «›» is not a button and stays.
+- **Line icons use stroke 2** (`ic()` and the icons written in `index.html` / `private-views.js`). Icons one taps or reads alone are 18px or more (cart −/+, camera, copy code, search, category chevron, filter). Marks inside small text stay small on purpose: the order-step circles (13.39), the Admin badge, the message ✓.
+- **Close ✕:** 20px in the muted text colour everywhere (the shop chat keeps 24px). Red is only for removing an item.
+- **Stock page** had its own blue palette in `style.css`; those blocks are deleted and it uses the site theme. Do not give one page its own colours.
+- **Phone footer:** © and the street are both `<p>` and shared one grid cell, so Khmer text overlapped. The street has its own row, the payment logos the next.
+- **Phone product bar:** buttons size to their words (`flex: 1 1 auto`), so «ដាក់កន្ត្រក» is whole down to 320px.
+- **Post form:** the three kinds stay on one line; on phones the columns follow the words.
+- Opening the cart or checkout removes a passing «added» message, which covered the totals (`openModal()`).

@@ -193,7 +193,6 @@ const MARKETPLACE_UI_MESSAGES = Object.freeze({
   "រូបនឹងមកដល់": { en: "Photo coming soon", 'zh-CN': "图片即将上传" },
   "ត្រូវនឹងម៉ូដែល / ទំហំ": { en: "Fits model / size", 'zh-CN': "适用型号 / 尺寸" },
   "មើលស្កុត": { en: "See skins", 'zh-CN': "查看贴膜" },
-  "← ទំព័រដើម": { en: "← Home", 'zh-CN': "← 首页" },
   "← ទំនិញទាំងអស់": { en: "← All products", 'zh-CN': "← 全部商品" },
   "ប្រភេទផលិតផល": { en: "Product categories", 'zh-CN': "商品分类" },
   "បិតស្គ្រីន និងអ៊ុតស្កុតកុំព្យូទ័រ គ្រប់ប្រភេទ": { en: "Screen protectors and computer skins of every kind", 'zh-CN': "各类屏幕保护膜与电脑贴膜" },
@@ -2967,7 +2966,7 @@ const state = {
 const $ = (id) => window.HoutlyPrivate.byId(id);  // also finds the account and admin screens while they are out of the page
 
 const ic = (name, size = 17, extra = '') =>
-  `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="${extra}">${ICON_PATHS[name] || ICON_PATHS.spark}</svg>`;
+  `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${extra}">${ICON_PATHS[name] || ICON_PATHS.spark}</svg>`;
 
 // Category/sub-category emoji are kept in the data for readability but rendered
 // as monochrome line icons (same style as the notification bell).
@@ -3277,6 +3276,8 @@ function openModal(id) {
   const modal = $(id);
   if (!modal) return;
   if (!modal.isConnected) window.HoutlyPrivate.attach();
+  // The cart and checkout show what was added themselves; a passing «added» message would cover their totals.
+  if (id === 'cartDrawer' || id === 'checkoutModal') $('toastArea')?.querySelector('.toast--success')?.remove();
   openFilledPostMore(modal);
   setTimeout(() => openFilledPostMore(modal), 0);
   modal.classList.add('open');
@@ -4798,7 +4799,7 @@ function openSystemSaleCardEditor(product) {
     <aside class="system-sale-editor-panel" role="dialog" aria-modal="true" aria-labelledby="systemSaleEditorTitle">
       <header class="system-sale-editor-header">
         <div><h2 id="systemSaleEditorTitle">${esc(marketplaceUiText('កែព័ត៌មានកាត'))}</h2><p>${esc(marketplaceUiText('អាចប្តូររូបភាព ចំណងជើង ព័ត៌មានសង្ខេប និងតម្លៃ។'))}</p></div>
-        <button type="button" class="system-sale-editor-close" data-system-sale-close aria-label="${esc(marketplaceUiText('បោះបង់'))}">${ic('x', 18)}</button>
+        <button type="button" class="system-sale-editor-close" data-system-sale-close aria-label="${esc(marketplaceUiText('បោះបង់'))}">${ic('x', 20)}</button>
       </header>
       <form class="system-sale-editor-form" id="systemSaleCardEditForm">
         <div class="system-sale-editor-image-field">
@@ -5051,7 +5052,7 @@ function renderCategoryNav() {
     if (chosen && row.clientWidth) { row.scrollTo({ left: sub === 'all' ? 0 : chosen.offsetLeft - (row.clientWidth - chosen.offsetWidth) / 2, behavior: root.dataset.shown && !prefersReducedMotion() ? 'smooth' : 'instant' }); root.dataset.shown = sub; }
   }
   const back = $('hcCategoryBack');
-  if (back) back.textContent = '← ទំព័រដើម';
+  if (back && !back.firstElementChild) back.innerHTML = ic('chevronLeft', 18) + '<span>ទំព័រដើម</span>';
 }
 document.addEventListener('click', event => {
   if (!event.target.closest?.('#hcCategoryBack')) return;
@@ -5278,7 +5279,7 @@ function placeScreenBlock(items, subcategory, shelfCount) {
   }
   const html = '<div class="hs-screen-head"><div class="hs-shelf-title"><h2>Screen</h2></div>'
     + '<div class="hs-screen-types" data-user-content>' + SCREEN_TYPES.map(([label, type]) => `<button type="button" data-screen-type="${esc(type)}">${label}</button>`).join('') + '</div>'
-    + `<button type="button" class="hs-screen-all" data-screen-all>${esc(marketplaceUiText('មើលទាំងអស់'))} ›</button></div>`
+    + `<button type="button" class="hs-screen-all" data-screen-all>${esc(marketplaceUiText('មើលទាំងអស់'))}${ic('chevronRight', 18)}</button></div>`
     + '<div class="hs-screen-list">' + items.slice(0, 3).map(marketplaceCard).join('') + '</div>';
   if (screenBlock.dataset.subcategory !== subcategory || screenBlock.lastHtml !== html) { screenBlock.innerHTML = html; screenBlock.lastHtml = html; screenBlock.dataset.subcategory = subcategory; }
   const grid = $('productGrid'), shelf = grid.parentElement.querySelector(':scope > .hs-shelf');
@@ -5801,8 +5802,8 @@ function renderCategoryDrawer() {
   const cell = (sub, art, name) => {
     return `<button type="button" class="hc-drawer-cell" data-cat-drawer-go="computer_accessories" data-cat-drawer-sub="${esc(sub)}"${current(sub)}><span class="hc-drawer-art" aria-hidden="true">${art}</span><span class="hc-drawer-name">${name}</span></button>`;
   };
-  root.innerHTML = '<div class="hc-drawer-nav"><button type="button" data-cat-drawer-home><span aria-hidden="true">‹</span><span>ទំព័រដើម</span></button>'
-    + `<button type="button" data-cat-drawer-go="computer_accessories" data-cat-drawer-sub="all"${current('all')}><span>ទំនិញទាំងអស់</span><span aria-hidden="true">›</span></button></div>`
+  root.innerHTML = '<div class="hc-drawer-nav"><button type="button" data-cat-drawer-home>' + ic('chevronLeft', 18) + '<span>ទំព័រដើម</span></button>'
+    + `<button type="button" data-cat-drawer-go="computer_accessories" data-cat-drawer-sub="all"${current('all')}><span>ទំនិញទាំងអស់</span>${ic('chevronRight', 18)}</button></div>`
     + (window.HoutlySignboard?.categories?.() || []).map(item => cell(item.value, item.art, item.name)).join('');
 }
 // Phone «តម្រង»: the filter sidebar slides in as a side drawer (same look as the cart panel).
@@ -6908,7 +6909,7 @@ function openShareSheet({ url, title }) {
   sheet.className = 'share-sheet';
   sheet.innerHTML = `<div class="share-sheet-backdrop" data-share-close></div>
     <div class="share-sheet-panel" role="dialog" aria-modal="true" aria-label="ចែករំលែក">
-      <div class="share-sheet-head"><b>ចែករំលែក</b><button type="button" class="share-sheet-x" data-share-close aria-label="បិទ">${ic('x', 18)}</button></div>
+      <div class="share-sheet-head"><b>ចែករំលែក</b><button type="button" class="share-sheet-x" data-share-close aria-label="បិទ">${ic('x', 20)}</button></div>
       <div class="share-sheet-grid">
         ${targets.map(([key, label, color, href]) => `<button type="button" class="share-sheet-item" data-share-to="${key}" data-href="${esc(href)}"><span class="share-sheet-icon" style="background:${color}">${SHARE_GLYPHS[key]}</span><span>${label}</span></button>`).join('')}
         ${navigator.share ? `<button type="button" class="share-sheet-item" data-share-to="more"><span class="share-sheet-icon is-plain">${ic('share', 22)}</span><span>ផ្សេងទៀត</span></button>` : ''}
@@ -13258,9 +13259,9 @@ function renderCart() {
         <div class="cart-row-bottom">
           <b>${money(row.price * row.quantity)}</b>
           <div class="cart-qty" role="group" aria-label="ចំនួន">
-            <button type="button" data-cart-step="-1" data-cart-key="${key}" aria-label="បន្ថយ">${ic('minus', 14)}</button>
+            <button type="button" data-cart-step="-1" data-cart-key="${key}" aria-label="បន្ថយ">${ic('minus', 18)}</button>
             <span>${row.quantity}</span>
-            <button type="button" data-cart-step="1" data-cart-key="${key}" aria-label="បន្ថែម" ${row.quantity >= (row.max || 99) ? 'disabled' : ''}>${ic('plus', 14)}</button>
+            <button type="button" data-cart-step="1" data-cart-key="${key}" aria-label="បន្ថែម" ${row.quantity >= (row.max || 99) ? 'disabled' : ''}>${ic('plus', 18)}</button>
           </div>
         </div>
       </div>
@@ -13753,7 +13754,7 @@ function openRules({ agree = false } = {}) {
   if (!sheet) { sheet = document.createElement('div'); sheet.id = 'rulesSheet'; sheet.className = 'rules-sheet'; sheet.hidden = true; document.body.appendChild(sheet); }
   sheet.innerHTML = `<div class="rules-dim" data-rules-close></div>
     <section class="rules-box" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
-      <header class="rules-head"><span class="rules-icon">${ic('shield', 22)}</span><span class="rules-title"><b id="rulesTitle">លក្ខខណ្ឌប្រើប្រាស់</b><small>សម្រាប់អតិថិជនរបស់ហាង Houtly</small></span><button type="button" class="rules-x" data-rules-close aria-label="បិទ" title="បិទ">${ic('x', 18)}</button></header>
+      <header class="rules-head"><span class="rules-icon">${ic('shield', 22)}</span><span class="rules-title"><b id="rulesTitle">លក្ខខណ្ឌប្រើប្រាស់</b><small>សម្រាប់អតិថិជនរបស់ហាង Houtly</small></span><button type="button" class="rules-x" data-rules-close aria-label="បិទ" title="បិទ">${ic('x', 20)}</button></header>
       <div class="rules-body">
         ${SITE_TERMS.map(([title, text], i) => `<div class="rules-row"><span class="rules-n">${i + 1}</span><span><b>${esc(title)}</b><p>${esc(text)}</p></span></div>`).join('')}
       </div>
@@ -14328,8 +14329,8 @@ function initIcons() {
   $('menuSaveIcon').innerHTML = ic('heart', 15);
   $('menuLoginIcon').innerHTML = ic('logout', 15);
   $('emptyIcon').innerHTML = ic('search', 24);
-  $('coverCam').innerHTML = ic('camera', 14);
-  $('avatarCam').insertAdjacentHTML('afterbegin', ic('camera', 13));
+  $('coverCam').innerHTML = ic('camera', 18);
+  $('avatarCam').insertAdjacentHTML('afterbegin', ic('camera', 18));
   $('sellerGateIcon').innerHTML = ic('shield', 22);
   $('kpiListingsIcon').innerHTML = ic('package', 15);
   $('kpiViewsIcon').innerHTML = ic('eye', 15);
@@ -14342,7 +14343,7 @@ function initIcons() {
   document.querySelectorAll('[data-icon]').forEach((node) => { node.innerHTML = ic(node.dataset.icon, Number(node.dataset.iconSize) || 18); });
   document.querySelectorAll('[data-seller-icon]').forEach((node) => { node.innerHTML = ic(node.dataset.sellerIcon, 16); });
   initNavIcons();
-  document.querySelectorAll('.close-btn').forEach((b) => { b.innerHTML = ic('x', 16); });
+  document.querySelectorAll('.close-btn').forEach((b) => { b.innerHTML = ic('x', 20); });
 }
 
 function applySiteTheme(theme, persist = true) {

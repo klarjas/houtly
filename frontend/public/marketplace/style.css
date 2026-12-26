@@ -2292,9 +2292,9 @@ html[data-theme="dark"] :is(#view-home,#view-product,#view-store,#view-profile,#
 }
 #view-profile #avatarCam svg{
   display:block;
-  width:13px;
-  height:13px;
-  flex:0 0 13px;
+  width:18px;
+  height:18px;
+  flex:0 0 18px;
 }
 #view-profile #avatarCam:hover{
   color:#FFFFFF}
@@ -8440,7 +8440,7 @@ html body #view-admin .ad-search input[type="search"]::-webkit-search-cancel-but
 /* ===== Post code chip (detail pages) ===== */
 .post-code-chip{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 4px;border:0;background:none;color:var(--theme-muted);font-size:12.5px;cursor:pointer}
 .post-code-chip b{color:var(--theme-text);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;font-weight:500}
-.post-code-chip svg{width:13px;height:13px}
+.post-code-chip svg{width:18px;height:18px}
 .post-code-chip:hover,.post-code-chip:hover b{color:var(--theme-accent)}
 .post-code-chip.is-copied,.post-code-chip.is-copied b{color:var(--theme-success,#16a34a)}
 /* ===== «លក្ខខណ្ឌប្រើប្រាស់» sheet ===== */
@@ -9302,72 +9302,7 @@ html body :is(#view-seller,#view-stock,.inv-dlg) button:is(.inv-main,.inv-in,.in
 @media(max-width:560px){#homeShortsPopup.home-shorts-popup{width:calc(100vw - 20px);min-width:0;max-width:none;max-height:calc(100dvh - 20px)}#homeShortsPopup .custom-youtube-controls{padding:6px 7px 8px}#homeShortsPopup .custom-youtube-control-row{gap:3px}#homeShortsPopup .custom-youtube-control-row button{min-width:27px;height:29px;padding:0 5px}#homeShortsPopup .custom-youtube-volume{width:54px}}
 @media(prefers-reduced-motion:reduce){#homeShortsPopup .custom-youtube-center-play{transition:none}}
 
-/* ===== #stock only: charcoal / Colorful palette + sticky inline product drawer ===== */
-/* The shared site header follows the stock palette only while #stock is the active view. */
-html[data-theme="dark"] body:has(#view-stock.active) {
-  --theme-page: #0F0F10;
-  --theme-header: #111214;
-  --theme-surface: #18191B;
-  --theme-surface-raised: #212226;
-  --theme-control: #212226;
-  --theme-text: #F3F4F6;
-  --theme-heading: #F3F4F6;
-  --theme-muted: #9CA3AF;
-  --theme-border: rgba(255,255,255,.075);
-  --theme-accent: #66C0F4;
-  --theme-accent-strong: #66C0F4;
-  --theme-accent-soft: rgba(102,192,244,.12);
-}
-html[data-theme="colorful"] body:has(#view-stock.active) {
-  --theme-page: #EEF3FA;
-  --theme-header: #FFFFFF;
-  --theme-surface: #FFFFFF;
-  --theme-surface-raised: #F1F5F9;
-  --theme-control: #F1F5F9;
-  --theme-text: #0F172A;
-  --theme-heading: #0F172A;
-  --theme-muted: #475569;
-  --theme-border: rgba(15,23,42,.08);
-  --theme-accent: #1D4ED8;
-  --theme-accent-strong: #1D4ED8;
-  --theme-accent-soft: rgba(29,78,216,.08);
-}
-html[data-theme="dark"] body #view-stock {
-  --theme-page: #0F0F10;
-  --theme-header: #111214;
-  --theme-surface: #18191B;
-  --theme-product-card: #18191B;
-  --theme-surface-raised: #212226;
-  --theme-surface-soft: #212226;
-  --theme-control: #212226;
-  --theme-control-text: #F3F4F6;
-  --theme-text: #F3F4F6;
-  --theme-heading: #F3F4F6;
-  --theme-muted: #9CA3AF;
-  --theme-border: rgba(255,255,255,.075);
-  --theme-accent: #66C0F4;
-  --theme-accent-strong: #66C0F4;
-  --theme-accent-soft: rgba(102,192,244,.12);
-  --theme-shadow: 0 12px 32px rgba(0,0,0,.22);
-}
-html[data-theme="colorful"] body #view-stock {
-  --theme-page: #EEF3FA;
-  --theme-header: #FFFFFF;
-  --theme-surface: #FFFFFF;
-  --theme-product-card: #FFFFFF;
-  --theme-surface-raised: #F1F5F9;
-  --theme-surface-soft: #F1F5F9;
-  --theme-control: #F1F5F9;
-  --theme-control-text: #0F172A;
-  --theme-text: #0F172A;
-  --theme-heading: #0F172A;
-  --theme-muted: #475569;
-  --theme-border: rgba(15,23,42,.08);
-  --theme-accent: #1D4ED8;
-  --theme-accent-strong: #1D4ED8;
-  --theme-accent-soft: rgba(29,78,216,.08);
-  --theme-shadow: 0 10px 28px rgba(15,23,42,.07);
-}
+/* ===== #stock only: sticky inline product drawer (colours come from the site theme) ===== */
 html body #view-stock .stk {
   background: var(--theme-page);
   border-color: var(--theme-border);
