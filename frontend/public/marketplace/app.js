@@ -5797,11 +5797,12 @@ function refreshMainCategoryChips() {
 function renderCategoryDrawer() {
   const root = $('categoryDrawerGrid'); if (!root) return;
   const onCategory = $('view-category')?.classList.contains('active');
-  const cell = (sub, art, name, more = '') => {
-    const on = onCategory && (state.activeSubcategory || 'all') === sub;
-    return `<button type="button" class="hc-drawer-cell" data-cat-drawer-go="computer_accessories" data-cat-drawer-sub="${esc(sub)}"${on ? ' aria-current="page"' : ''}><span class="hc-drawer-art" aria-hidden="true">${art}</span><span class="hc-drawer-name">${name}</span>${more}</button>`;
+  const current = sub => onCategory && (state.activeSubcategory || 'all') === sub ? ' aria-current="page"' : '';
+  const cell = (sub, art, name) => {
+    return `<button type="button" class="hc-drawer-cell" data-cat-drawer-go="computer_accessories" data-cat-drawer-sub="${esc(sub)}"${current(sub)}><span class="hc-drawer-art" aria-hidden="true">${art}</span><span class="hc-drawer-name">${name}</span></button>`;
   };
-  root.innerHTML = cell('all', ic('grid', 22), 'ទំនិញទាំងអស់', '<span class="hc-drawer-go" aria-hidden="true">→</span>')
+  root.innerHTML = '<div class="hc-drawer-nav"><button type="button" data-cat-drawer-home><span aria-hidden="true">‹</span><span>ទំព័រដើម</span></button>'
+    + `<button type="button" data-cat-drawer-go="computer_accessories" data-cat-drawer-sub="all"${current('all')}><span>ទំនិញទាំងអស់</span><span aria-hidden="true">›</span></button></div>`
     + (window.HoutlySignboard?.categories?.() || []).map(item => cell(item.value, item.art, item.name)).join('');
 }
 // Phone «តម្រង»: the filter sidebar slides in as a side drawer (same look as the cart panel).
@@ -5855,14 +5856,15 @@ document.addEventListener('click', event => {
   const drawer = $('categoryDrawer');
   if (!drawer || !drawer.contains(t)) return;
   if (t === drawer || t.closest('[data-close-cat-drawer]')) { closeCategoryDrawer(); return; }
-  const go = t.closest('[data-cat-drawer-go]');
+  const go = t.closest('[data-cat-drawer-go], [data-cat-drawer-home]');
   if (!go) return;
   const id = go.dataset.catDrawerGo, sub = go.dataset.catDrawerSub || 'all';
+  if (!id && $('view-home')?.classList.contains('active')) { closeCategoryDrawer(); return; }
   const release = categoryDrawerRelease; categoryDrawerRelease = null;
   if (!release) return;  // a second tap while the page is opening
   release();
   // The page opens behind the panel and the panel leaves after it, so the old page never shows in between.
-  setTimeout(() => { openCategoryPage(id, sub); requestAnimationFrame(() => closeModal('categoryDrawer')); }, 60);
+  setTimeout(() => { if (id) openCategoryPage(id, sub); else leaveCategoryPage(); requestAnimationFrame(() => closeModal('categoryDrawer')); }, 60);
 });
 
 // Phone header is one short row since the search box opens from an icon (2026-12-21), so it no longer

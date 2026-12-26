@@ -1331,3 +1331,7 @@ While a page loaded, the retired «ប្រភេទទាំងអស់» sel
 ## 13.60 «ទាំងអស់» brings the category strip back to its start (2026-12-26)
 
 Approved («អនុញ្ញាត»). On phones, tapping «ទាំងអស់» swiped the strip to its end: `renderCategoryNav()` centres the chosen button, and since 13.58 «ទាំងអស់» stands outside the row. It now goes to the start. A button moved out of a scrolling row must not be used as a scroll target.
+
+## 13.61 Category drawer: home and all goods as two words (2026-12-26)
+
+Approved («អនុញ្ញាត»). The top of the category drawer is «‹ ទំព័រដើម» on the left and «ទំនិញទាំងអស់ ›» on the right (`.hc-drawer-nav`, `renderCategoryDrawer()`), replacing the «ទំនិញទាំងអស់» box with its grid icon and arrow; its styles are deleted. «ទំព័រដើម» closes the drawer and goes home.
