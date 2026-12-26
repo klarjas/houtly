@@ -2109,7 +2109,7 @@ const MARKETPLACE_EXTRA_MESSAGES = Object.freeze({
   "ការធានាអនុវត្តតាមអ្វីដែលសរសេរលើទំព័រទំនិញ។": { en: "The warranty is as written on the product page.", 'zh-CN': "保修以商品页面的说明为准。" },
   "ស្កុត និងស្ក្រីន": { en: "Skins and screen films", 'zh-CN': "贴膜和屏幕保护膜" },
   "អេក្រង់ការពារ និងស្កុតដែលបិទរួច មិនអាចប្តូរបានទេ លើកលែងតែខូចពីហាង។": { en: "Screen films and skins cannot be exchanged once applied, unless the shop damaged them.", 'zh-CN': "屏幕保护膜和贴膜一经贴上不可更换，本店造成的损坏除外。" },
-  "សួរតម្លៃអ៊ុតតួ": { en: "Ask for a skin price", 'zh-CN': "咨询贴膜价格" },
+  "ម៉ោងបើក៖ ៨:០០ ព្រឹក – ៦:០០ ល្ងាច": { en: "Open 8:00 AM – 6:00 PM", 'zh-CN': "营业时间：上午 8:00 – 下午 6:00" },
   "អភិវឌ្ឍដោយ": { en: "Developed by", 'zh-CN': "网站开发" },
   "រក្សាសិទ្ធិដោយ ហ៊ួត លី": { en: "Hout Ly", 'zh-CN': "发利 版权所有" },
   "ផ្លូវកម្ពុជាក្រោម St.128 ហួសស្តុប DN ~250m": { en: "St. 128, ~250 m past DN lights", 'zh-CN': "128路，过DN红绿灯约250米" },
