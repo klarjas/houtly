@@ -1303,3 +1303,7 @@ Approved («អនុញ្ញាត»). Backend change included; no table, colu
 - Tests: `npm run check`, `npm run translation:scan`, `npm run build`, a new post and an edit with a mocked API at 1440 (colorful) and 390px (dark). Not tested against the real database.
 
 **Tick boxes (owner 2026-12-26, «ល្អយកបែបហ្នឹងទាំងអស់»):** every checkbox on the site is a 20px round box with the mark in its middle and no press effect (`style.css`, replacing the old blue square with its splash; the category filter in `category-page.css`). Switches keep their own look. In the Screen form each choice is a soft borderless button holding the box.
+
+## 13.57 Owner decision — three home categories per row on phones (2026-12-26)
+
+Approved («អនុញ្ញាត»). The phone home categories are three per row (was four) with 82px pictures (was 62px), showing up to nine. PC is unchanged. CSS only.
